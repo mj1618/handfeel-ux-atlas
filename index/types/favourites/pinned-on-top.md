@@ -3,7 +3,7 @@
 
 Pin a row and it stays first in its own list, however the rest is sorted.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/favourites.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/favourites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long lists of projects, chats, notes, customers or views where a few rows are used daily.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing new to learn: it is in the list; No extra place on the screen; Survives sorting and new rows
 - Costs: Only helps on that one page; The list seems out of order until the headings are read
 - Seen in: GitHub
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/favourites/pinned-on-top.html (add `?state=none-pinned`, `?state=full`, `?state=search`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/favourites/previews/pinned-on-top.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/favourites/previews/pinned-on-top-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/pinned-on-top.html (add `?state=none-pinned`, `?state=full`, `?state=search`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/previews/pinned-on-top.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/previews/pinned-on-top-phone.jpg)
 
 ## Anatomy
 
@@ -73,6 +73,6 @@ The pin is always shown at the start of the row. A swipe to the right may do the
 
 ## Also consider
 
-- [Pinned for the whole team](https://mj1618.github.io/handfeel-ui-library/index/types/favourites/pinned-for-the-team.md): One person pins up to three things that everybody sees first, each with a reason.
-- [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
-- [Saved views and columns](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md): Come back to the same way of looking at a list, with only the columns you need.
+- [Pinned for the whole team](https://mj1618.github.io/handfeel-ux-library/index/types/favourites/pinned-for-the-team.md): One person pins up to three things that everybody sees first, each with a reason.
+- [Lists and feeds](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
+- [Saved views and columns](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views.md): Come back to the same way of looking at a list, with only the columns you need.

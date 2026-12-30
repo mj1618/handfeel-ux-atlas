@@ -3,7 +3,7 @@
 
 Ready filters as chips, like "Owned by me"; press to turn on, press again to turn off.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/table-filters.md
 Rebuild it with the product's own components. 
 
 - Best for: A handful of questions that come up every day, phones, and work done standing up
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One press, and nothing opens; The words are answers, not field names, so newcomers understand them; Counts show what is worth pressing
 - Costs: Only the questions somebody thought of beforehand. Anything else needs another option beside it; The set has to be looked after as the work changes; It is not obvious which chips replace each other
 - Seen in: Jira (custom filters shown as buttons above a board), Android filter chips in Material components
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/one-press-chips.html (add `?state=none`, `?state=dead-ends`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/one-press-chips.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/one-press-chips-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/table-filters/one-press-chips.html (add `?state=none`, `?state=dead-ends`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/table-filters/previews/one-press-chips.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/table-filters/previews/one-press-chips-phone.jpg)
 
 ## Anatomy
 
@@ -73,19 +73,19 @@ One row that scrolls sideways to the edge of the screen, 40 px chips with a 44 p
 
 - phone: The same row, scrolling sideways. This is where it is at its best.
 - watch: Two or three of these as the first rows of the list.
-- car: At most two ready lists while driving, and the rest only when parked. See [Driving-State List](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/)
+- car: At most two ready lists while driving, and the rest only when parked. See [Driving-State List](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/)
 - kiosk: Large tiles with a picture each, on the first screen.
 
 ## Also consider
 
-- [Saved views and columns](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md): Come back to the same way of looking at a list, with only the columns you need.
-- [Filter dropdown bar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/row-of-dropdowns.md): The usual filters sit in a row above the list; each button shows what is chosen.
-- [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
-- [Filter sheet with result count](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/sheet-with-a-count.md): One button opens all filters in a sheet; "Show 34 companies" applies them.
-- [Hidden by filters count](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/hidden-by-filters.md): The end of the list says how many rows each filter hides, and one press shows them.
-- Alternative to [Saved view tabs](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-as-tabs.md) in Saved views and columns: Saved views stand as tabs above the table. A dot marks one you changed.
-- Alternative to [Scoped search](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/choose-where-to-look.md) in Search and results: Choose where to look, such as Orders or Items, right in the search field.
-- Alternative to [Range slider with histogram](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/range-over-stock.md) in Number, money and slider fields: Two handles under a bar chart that shows how many items sit at each price.
+- [Saved views and columns](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views.md): Come back to the same way of looking at a list, with only the columns you need.
+- [Filter dropdown bar](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/row-of-dropdowns.md): The usual filters sit in a row above the list; each button shows what is chosen.
+- [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
+- [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/sheet-with-a-count.md): One button opens all filters in a sheet; "Show 34 companies" applies them.
+- [Hidden by filters count](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/hidden-by-filters.md): The end of the list says how many rows each filter hides, and one press shows them.
+- Alternative to [Saved view tabs](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/views-as-tabs.md) in Saved views and columns: Saved views stand as tabs above the table. A dot marks one you changed.
+- Alternative to [Scoped search](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/choose-where-to-look.md) in Search and results: Choose where to look, such as Orders or Items, right in the search field.
+- Alternative to [Range slider with histogram](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/range-over-stock.md) in Number, money and slider fields: Two handles under a bar chart that shows how many items sit at each price.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Type your mobile number, then the six digits we text you.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products used on phones by everybody: delivery, bookings, local services, and countries where few people read email.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing to remember, and no typing of an address; The phone fills the code in by itself; You also have a number to reach people on
 - Costs: Every sign-in costs you a text; Numbers get new owners, and can be taken over; No signal or a new number locks people out
 - Seen in: Delivery, taxi and messaging apps, as the only way in, Products that follow the web.dev pattern for codes by text
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/phone-number-and-code.html (add `?state=sent`, `?state=wrong-code`, `?state=call-me`, `?state=is-it-you`, `?state=new-here`, `?state=lost`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/phone-number-and-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/phone-number-and-code-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/phone-number-and-code.html (add `?state=sent`, `?state=wrong-code`, `?state=call-me`, `?state=is-it-you`, `?state=new-here`, `?state=lost`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/previews/phone-number-and-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/previews/phone-number-and-code-phone.jpg)
 
 ## Anatomy
 
@@ -83,13 +83,13 @@ The best place for it. The number field opens the telephone keyboard, the browse
 
 ## The same job elsewhere
 
-- phone: The app reads the code from the text by itself, after one yes. See [Sign-in on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/sign-in-on-phone/component.json): Saved accounts rise in a sheet over the app: choose one, hold your finger on the sensor, and you are in. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/sign-in-on-phone/)
-- tv: A code to scan is quicker than a number typed with a remote. See [QR code sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/scan-with-your-phone.md): Scan a code with a phone that is already signed in, and confirm there.
+- phone: The app reads the code from the text by itself, after one yes. See [Sign-in on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/sign-in-on-phone/component.json): Saved accounts rise in a sheet over the app: choose one, hold your finger on the sensor, and you are in. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/sign-in-on-phone/)
+- tv: A code to scan is quicker than a number typed with a remote. See [QR code sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/scan-with-your-phone.md): Scan a code with a phone that is already signed in, and confirm there.
 - voice: On a call the number is known already; ask for the date of birth or a PIN instead.
 
 ## Also consider
 
-- [Magic link sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/link-by-email.md): No password: we email a link and a code that sign you in.
-- [One-time code input](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
-- [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md): One button, then your fingerprint, face or screen lock.
-- [Email code verification](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/email-code.md) in Connecting and verifying domains, banks and email: We email a 6-digit code to the address, and you type it here.
+- [Magic link sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/link-by-email.md): No password: we email a link and a code that sign you in.
+- [One-time code input](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
+- [Passkey sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/passkey-first.md): One button, then your fingerprint, face or screen lock.
+- [Email code verification](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/email-code.md) in Connecting and verifying domains, banks and email: We email a 6-digit code to the address, and you type it here.

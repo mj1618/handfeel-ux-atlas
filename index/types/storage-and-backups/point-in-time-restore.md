@@ -3,7 +3,7 @@
 
 Choose the minute before it went wrong, check it beside the live one, then switch.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products where a bad import or script can spoil thousands of records in a second.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Loses minutes of work, not a day; The spike in the graph shows when it happened; Nobody is moved until you have looked
 - Costs: Every change must be kept, which costs storage; Needs a second running copy for a while; More to understand than a list of copies
 - Seen in: Neon, Supabase, Dropbox Rewind
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/point-in-time-restore.html (add `?state=quiet-day`, `?state=open-beside`, `?state=switched`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/previews/point-in-time-restore.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/previews/point-in-time-restore-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/point-in-time-restore.html (add `?state=quiet-day`, `?state=open-beside`, `?state=switched`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/previews/point-in-time-restore.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/previews/point-in-time-restore-phone.jpg)
 
 ## Anatomy
 
@@ -79,6 +79,6 @@ Day and time side by side, the graph full width, then the panel, then the events
 
 ## Also consider
 
-- [List of backups](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/backup-list-and-restore.md): When the last good backup was made and tried out, and every earlier one to restore.
-- [Undo an import or bulk change](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/undo-bulk-change.md) in Change history and audit logs: Choose a past import, see what each record goes back to, and put hundreds back at once.
-- [Restore selected records](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/restore-selected-records.md): Compares a backup with now. Tick the records that should come back.
+- [List of backups](https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups/backup-list-and-restore.md): When the last good backup was made and tried out, and every earlier one to restore.
+- [Undo an import or bulk change](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/undo-bulk-change.md) in Change history and audit logs: Choose a past import, see what each record goes back to, and put hundreds back at once.
+- [Restore selected records](https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups/restore-selected-records.md): Compares a backup with now. Tick the records that should come back.

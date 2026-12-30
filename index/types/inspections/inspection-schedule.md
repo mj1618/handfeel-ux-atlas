@@ -3,7 +3,7 @@
 
 Places down, weeks across: each mark says done, due or missed, and opens to act on it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/inspections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/inspections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A manager with 5 to 100 places and checks that repeat.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Gaps and patterns show without reading; Missed ones ask for a reason, so the record is honest; Hand over or remind from the mark
 - Costs: Needs a wide screen; Marks have to be learned; Shows whether it was done, not how well
 - Seen in: Mitti: list and calendar with completed late, missed, overdue, ComplianceGo: due, late, missed as groups
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/inspections/inspection-schedule.html (add `?state=filtered-to-missed`, `?state=all-done`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/inspections/previews/inspection-schedule.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/inspections/previews/inspection-schedule-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/inspections/inspection-schedule.html (add `?state=filtered-to-missed`, `?state=all-done`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/inspections/previews/inspection-schedule.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/inspections/previews/inspection-schedule-phone.jpg)
 
 ## Anatomy
 
@@ -73,7 +73,7 @@ No table. First To do now as a list, overdue on top. Then each place with a stri
 
 ## Also consider
 
-- [Calendar of missing entries](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/which-days-are-missing.md) in Calendars: A month that marks the days nobody filled in; save one and the next opens.
-- [Weekly roster grid](https://mj1618.github.io/handfeel-ui-library/index/types/rosters/weekly-roster-grid.md) in Shift rosters: A row per person, a column per day. Type 7-3 in a field to give somebody a shift.
-- [Checklist grid](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/checklist-grid.md) in Task lists and task pages: Customers down the side, the same steps across the top. Tick where they meet.
-- Alternative to [Checklist template](https://mj1618.github.io/handfeel-ui-library/index/types/inspections/reusable-checklist.md): Write the steps once, with a role and a day each. Start a copy and it gets real dates and people.
+- [Calendar of missing entries](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/which-days-are-missing.md) in Calendars: A month that marks the days nobody filled in; save one and the next opens.
+- [Weekly roster grid](https://mj1618.github.io/handfeel-ux-library/index/types/rosters/weekly-roster-grid.md) in Shift rosters: A row per person, a column per day. Type 7-3 in a field to give somebody a shift.
+- [Checklist grid](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/checklist-grid.md) in Task lists and task pages: Customers down the side, the same steps across the top. Tick where they meet.
+- Alternative to [Checklist template](https://mj1618.github.io/handfeel-ux-library/index/types/inspections/reusable-checklist.md): Write the steps once, with a role and a day each. Start a copy and it gets real dates and people.

@@ -3,7 +3,7 @@
 
 You land on the page of your new request, where the status and all messages will stand.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-sent-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-sent-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Support tickets, claims, repairs and internal requests with questions back and forth
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One address for status, answers and files; Nothing to copy or keep; The team can ask for what is missing in the same place
 - Costs: Needs messages, status and email behind it; An open request with no news looks forgotten; Guests need a private link
 - Seen in: Zendesk requests, GitHub issues
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/form-sent-pages/request-page.html (add `?state=form`, `?state=needs-you`, `?state=answered`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-sent-pages/previews/request-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-sent-pages/previews/request-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-sent-pages/request-page.html (add `?state=form`, `?state=needs-you`, `?state=answered`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-sent-pages/previews/request-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-sent-pages/previews/request-page-phone.jpg)
 
 ## Anatomy
 
@@ -74,10 +74,10 @@ One column: title and status, messages, box, then the details under them.
 
 - phone: The same page as a chat, with the status fixed on top and the box above the keyboard.
 - watch: A notice when the team answers, with the offered choices as buttons.
-- email: Each answer by email, and a reply lands on the page. See [Comment email you can reply to](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/comment-email-with-reply.md) in Transactional emails: Shows the whole comment. Reply from your inbox, and the answer appears in the product.
+- email: Each answer by email, and a reply lands on the page. See [Comment email you can reply to](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/comment-email-with-reply.md) in Transactional emails: Shows the whole comment. Reply from your inbox, and the answer appears in the product.
 
 ## Also consider
 
-- [Page with a reference](https://mj1618.github.io/handfeel-ui-library/index/types/form-sent-pages/page-with-a-reference.md): A page says it is sent, gives a number to keep, and says what happens by which day.
-- [Approval chain tracker](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/who-has-it-now.md) in Progress and status trackers: The steps are people: who said yes, whose turn it is and how long they have had it.
-- [Application with approval](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/steps-with-approval.md) in Sign-up and joining: Apply in steps, then follow a status page until someone approves you.
+- [Page with a reference](https://mj1618.github.io/handfeel-ux-library/index/types/form-sent-pages/page-with-a-reference.md): A page says it is sent, gives a number to keep, and says what happens by which day.
+- [Approval chain tracker](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/who-has-it-now.md) in Progress and status trackers: The steps are people: who said yes, whose turn it is and how long they have had it.
+- [Application with approval](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/steps-with-approval.md) in Sign-up and joining: Apply in steps, then follow a status page until someone approves you.

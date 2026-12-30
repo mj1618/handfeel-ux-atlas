@@ -3,7 +3,7 @@
 
 Tiles of different sizes, each with a cropped picture; the biggest matters most.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: Four to six features of clearly different weight, with a product that looks good in small pieces
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows what matters most before a word is read; Pictures for all features in one or two screens; Lively without any movement
 - Costs: Each tile needs a picture made for its shape; A new feature means a new layout; On a phone it is an ordinary stack, as long as alternating rows
 - Seen in: Common on software home pages, Tabler (recommends it for feature sections)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/bento-feature-grid.html (add `?state=four`, `?state=long-text`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/bento-feature-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/bento-feature-grid-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/feature-sections/bento-feature-grid.html (add `?state=four`, `?state=long-text`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/feature-sections/previews/bento-feature-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/feature-sections/previews/bento-feature-grid-phone.jpg)
 
 ## Anatomy
 
@@ -73,8 +73,8 @@ One column with 12 px gaps under 640 px, in order of importance; wide tiles put 
 
 ## Also consider
 
-- [Feature grid](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/feature-grid.md): Three to six short features in equal columns: an icon, a title and one line.
-- [Bento grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/planned-mosaic.md) in Card grids: A few tiles of different sizes; the biggest one matters most.
+- [Feature grid](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/feature-grid.md): Three to six short features in equal columns: an icon, a title and one line.
+- [Bento grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/planned-mosaic.md) in Card grids: A few tiles of different sizes; the biggest one matters most.
 
 ## Tested by agents, not by people
 

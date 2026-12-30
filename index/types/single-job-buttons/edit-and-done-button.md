@@ -3,7 +3,7 @@
 
 Edit shows rename, move and remove tools on every row; Done puts them away.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/single-job-buttons.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/single-job-buttons.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lists that are read often and changed rarely: categories, team, favourites
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Quiet while reading; No delete button to hit by accident; One press for many changes
 - Costs: One more press before every change; Done must not be confused with Save
 - Seen in: Apple lists: Edit becomes Done, with delete and move, Home screens and favourites on phones
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/single-job-buttons/edit-and-done-button.html (add `?state=editing`, `?state=empty`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/single-job-buttons/previews/edit-and-done-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/single-job-buttons/previews/edit-and-done-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/single-job-buttons/edit-and-done-button.html (add `?state=editing`, `?state=empty`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/single-job-buttons/previews/edit-and-done-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/single-job-buttons/previews/edit-and-done-button-phone.jpg)
 
 ## Anatomy
 
@@ -76,8 +76,8 @@ Same. The number of expenses goes while editing, so the name has room. Buttons a
 
 ## Also consider
 
-- [Unlock to edit](https://mj1618.github.io/handfeel-ui-library/index/types/read-only-forms/unlock-to-edit.md) in Read-only and disabled forms: The form is locked until you press "Unlock to edit". Saving locks it again.
-- [Section edit mode](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/edit-the-group.md) in Details and inline editing: Edit turns one section into a form, with Save and Cancel for that section.
-- [Click-to-edit values](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/press-a-value.md) in Details and inline editing: Click a value to edit it in place. It saves by itself, with Undo in the row.
-- [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
-- Alternative to [Archive button](https://mj1618.github.io/handfeel-ui-library/index/types/single-job-buttons/archive-button.md): One press takes a thing out of the list; it is kept and can come back.
+- [Unlock to edit](https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms/unlock-to-edit.md) in Read-only and disabled forms: The form is locked until you press "Unlock to edit". Saving locks it again.
+- [Section edit mode](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/edit-the-group.md) in Details and inline editing: Edit turns one section into a form, with Save and Cancel for that section.
+- [Click-to-edit values](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/press-a-value.md) in Details and inline editing: Click a value to edit it in place. It saves by itself, with Undo in the row.
+- [Trees and reordering](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
+- Alternative to [Archive button](https://mj1618.github.io/handfeel-ux-library/index/types/single-job-buttons/archive-button.md): One press takes a thing out of the list; it is kept and can come back.

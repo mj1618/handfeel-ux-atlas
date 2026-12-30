@@ -3,7 +3,7 @@
 
 One tab per area, such as Money or Teachers, under one shared period.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dashboards.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with three to six areas that different people or moments ask about
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Each tab is short enough for one screen; An area can load, fail or be hidden by role on its own; A tab can be linked to and bookmarked
 - Costs: What is in a closed tab is not seen, so tabs have to carry marks; Even the income question takes a press, because it is behind a tab; Easy to grow into ten tabs
 - Seen in: Metabase, Grafana
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/dashboard-with-tabs-by-area.html (add `?state=other-tab`, `?state=part-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/dashboard-with-tabs-by-area.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/dashboard-with-tabs-by-area-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboards/dashboard-with-tabs-by-area.html (add `?state=other-tab`, `?state=part-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboards/previews/dashboard-with-tabs-by-area.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboards/previews/dashboard-with-tabs-by-area-phone.jpg)
 
 ## Anatomy
 
@@ -63,17 +63,17 @@ The period fills its own row, then the tabs. Marks shrink to the number, and sta
 
 ## The same job elsewhere
 
-- phone: The tabs stay in one row under the title, and the page under them is one column. See [Horizontal tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
+- phone: The tabs stay in one row under the title, and the page under them is one column. See [Horizontal tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
 - tv: The areas follow each other by themselves, 20 seconds each, with the name large.
 - tablet: Areas stand in a list at the left and the open one at the right.
 - watch: One area per page, a swipe goes to the next.
 
 ## Also consider
 
-- [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md): Four key figures on top, one chart under them, one table at the end.
-- [Customisable widget dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/arrange-it-yourself.md): Add, move, resize and remove widgets until the dashboard suits you.
-- [Horizontal tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
-- [Header and sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sections-on-top-pages-at-side.md) in App shells: The top bar picks an area, the sidebar shows the pages of that area.
+- [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/figures-then-detail.md): Four key figures on top, one chart under them, one table at the end.
+- [Customisable widget dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/arrange-it-yourself.md): Add, move, resize and remove widgets until the dashboard suits you.
+- [Horizontal tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
+- [Header and sidebar layout](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/sections-on-top-pages-at-side.md) in App shells: The top bar picks an area, the sidebar shows the pages of that area.
 
 ## Tested by agents, not by people
 

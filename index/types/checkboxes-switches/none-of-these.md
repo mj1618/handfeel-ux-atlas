@@ -3,7 +3,7 @@
 
 A separate last box says no to all of them, and unticks the rest.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches.md
 Rebuild it with the product's own components. 
 
 - Best for: Safety, health, legal and insurance questions where a no has to be on record
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No and not answered are two different things; People with nothing to declare need one press; The answer can be shown to somebody else later
 - Costs: One more choice to read; It unticks the others, which can surprise; Some will press it without reading the list
 - Seen in: GOV.UK Design System (checkboxes with a none option)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/none-of-these.html (add `?state=some`, `?state=none`, `?state=error`, `?state=answered`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/none-of-these.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/none-of-these-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/checkboxes-switches/none-of-these.html (add `?state=some`, `?state=none`, `?state=error`, `?state=answered`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/checkboxes-switches/previews/none-of-these.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/checkboxes-switches/previews/none-of-these-phone.jpg)
 
 ## Anatomy
 
@@ -76,18 +76,18 @@ One column, with whole rows of at least 44 px. Continue is full width, and the l
 ## The same job elsewhere
 
 - phone: One question to a screen, with None of these as the last row and Continue fixed at the bottom.
-- kiosk: A blank answer is pointed out before going on, and leaving it blank takes a second, clear press. See [Ballot Contest Marker](https://mj1618.github.io/handfeel-ui-library/components/kiosk/ballot-contest-marker/component.json): Mark a multi-seat contest, hit the limit, and swap a choice without the machine ever changing your vote for you. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/ballot-contest-marker/)
+- kiosk: A blank answer is pointed out before going on, and leaving it blank takes a second, clear press. See [Ballot Contest Marker](https://mj1618.github.io/handfeel-ux-library/components/kiosk/ballot-contest-marker/component.json): Mark a multi-seat contest, hit the limit, and swap a choice without the machine ever changing your vote for you. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/ballot-contest-marker/)
 - voice: Read the list, then ask: any of these, or none? Silence counts as not answered, and the question is asked again.
 - print: A box for None of these with a line for initials, so that a blank form can be sent back.
 
 ## Also consider
 
-- [Checkbox](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/plain-checkbox.md): Tick as many as you like; nothing changes until you press Save.
-- [Checkbox group with select all](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/ticks-with-select-all.md): A box on top ticks the whole group, and shows a dash when only some are ticked.
-- [Radio button list](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
-- [Radio with conditional fields](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
-- [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
-- [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
+- [Checkbox](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/plain-checkbox.md): Tick as many as you like; nothing changes until you press Save.
+- [Checkbox group with select all](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/ticks-with-select-all.md): A box on top ticks the whole group, and shows a dash when only some are ticked.
+- [Radio button list](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
+- [Radio with conditional fields](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
+- [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- [Inline validation on blur](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
 
 ## Tested by agents, not by people
 

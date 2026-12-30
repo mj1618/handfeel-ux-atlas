@@ -3,7 +3,7 @@
 
 One row per file: icon, full name, type and size, date, Download and a menu.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-lists.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/file-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Files on a customer, project, order or person that a team adds to and takes from
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The whole name can be read; Uploads, errors and finished files stand in one list; Sorts by date, name and size
 - Costs: Two plans with similar names look the same; Rows carry many small buttons
 - Seen in: IBM Carbon file uploader, Trello attachments on a card, GOV.UK attachments
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/lists/file-lists/file-rows.html (add `?state=empty`, `?state=many`, `?state=read-only`, `?state=loading`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/file-lists/previews/file-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/file-lists/previews/file-rows-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/file-lists/file-rows.html (add `?state=empty`, `?state=many`, `?state=read-only`, `?state=loading`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/file-lists/previews/file-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/file-lists/previews/file-rows-phone.jpg)
 
 ## Anatomy
 
@@ -76,17 +76,17 @@ Icon, name with type, size and day below, Download, menu. The person moves to th
 ## The same job elsewhere
 
 - phone: The same rows; the share sheet of the phone takes the place of Download.
-- tablet: List at the left, preview beside it. See [File preview with details panel](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/file-preview-with-details.md) in File viewers, galleries and players: Opens any kind of file over the list, with the next file one arrow away and comments beside it.
+- tablet: List at the left, preview beside it. See [File preview with details panel](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/file-preview-with-details.md) in File viewers, galleries and players: Opens any kind of file over the list, with the next file one arrow away and comments beside it.
 - desktop: Files can be dragged out of the list and into it.
 - terminal: A table with name, size and date; get 3 saves the third.
 - voice: "The newest file is the signed quote, from Tuesday." Reads three.
 
 ## Also consider
 
-- [File cards with a preview](https://mj1618.github.io/handfeel-ui-library/index/types/file-lists/file-cards-with-preview.md): A small picture of the first page or photo, with the name below.
-- [Folder tree with file table](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/folders-and-table.md) in File managers: Folders on the left, the files of the open folder in a table on the right.
-- [Dropzone with file list](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/dropzone-with-file-list.md) in File uploads: Drop files on one area or press it; each file gets its own row below.
-- [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
-- Alternative to [Attachment strip](https://mj1618.github.io/handfeel-ui-library/index/types/file-lists/attachment-strip.md): Small chips under a message or record; the rest waits behind +5.
-- Alternative to [File type icons](https://mj1618.github.io/handfeel-ui-library/index/types/file-lists/file-type-icons.md): One icon per kind of file, as a symbol, as letters or as a small preview.
-- Alternative to [Documents by type and date](https://mj1618.github.io/handfeel-ui-library/index/types/file-lists/documents-by-type-and-date.md): Statements, contracts and letters under their year, with tabs per type and new ones marked.
+- [File cards with a preview](https://mj1618.github.io/handfeel-ux-library/index/types/file-lists/file-cards-with-preview.md): A small picture of the first page or photo, with the name below.
+- [Folder tree with file table](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/folders-and-table.md) in File managers: Folders on the left, the files of the open folder in a table on the right.
+- [Dropzone with file list](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/dropzone-with-file-list.md) in File uploads: Drop files on one area or press it; each file gets its own row below.
+- [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- Alternative to [Attachment strip](https://mj1618.github.io/handfeel-ux-library/index/types/file-lists/attachment-strip.md): Small chips under a message or record; the rest waits behind +5.
+- Alternative to [File type icons](https://mj1618.github.io/handfeel-ux-library/index/types/file-lists/file-type-icons.md): One icon per kind of file, as a symbol, as letters or as a small preview.
+- Alternative to [Documents by type and date](https://mj1618.github.io/handfeel-ux-library/index/types/file-lists/documents-by-type-and-date.md): Statements, contracts and letters under their year, with tabs per type and new ones marked.

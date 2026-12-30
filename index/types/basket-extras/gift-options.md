@@ -3,7 +3,7 @@
 
 One switch opens wrapping, a card with your words, and a parcel without prices.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/basket-extras.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops where people buy presents for one person at a time
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everybody else sees one line; The card is seen as it will be printed; No price reaches the person
 - Costs: Wrapping costs time in the packing room; Several choices once it is open; Two addresses are easily mixed up
 - Seen in: Amazon, Etsy, Target, Apple
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/basket-extras/gift-options.html (add `?state=not-a-gift`, `?state=no-wrap`, `?state=their-address`, `?state=message-too-long`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/basket-extras/previews/gift-options.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/basket-extras/previews/gift-options-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/gift-options.html (add `?state=not-a-gift`, `?state=no-wrap`, `?state=their-address`, `?state=message-too-long`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/gift-options.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/gift-options-phone.jpg)
 
 ## Anatomy
 
@@ -83,6 +83,6 @@ One column. Wrapping stays three in a row. The preview of the card comes after t
 
 ## Also consider
 
-- [Gifts for several people, by address or link](https://mj1618.github.io/handfeel-ui-library/index/types/basket-extras/gift-recipients.md): Say who gets which present. Type their address, or let them fill it in by a link.
-- [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md): Pay for an order with as few questions as possible, and be sure it worked.
-- [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md): Let someone turn things on or off, or tick any number of choices.
+- [Gifts for several people, by address or link](https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras/gift-recipients.md): Say who gets which present. Type their address, or let them fill it in by a link.
+- [Checkouts](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts.md): Pay for an order with as few questions as possible, and be sure it worked.
+- [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches.md): Let someone turn things on or off, or tick any number of choices.

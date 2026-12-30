@@ -3,7 +3,7 @@
 
 Each booking is a ticket with a large code, one per person, ready to scan.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Trains, events, museums, cinemas and gyms: anything that is scanned at a door
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The code is on the screen as soon as the page opens; Next person with one press or swipe; Works without a signal; Door codes and names for tables sit in the same place
 - Costs: Built for five minutes at the door, poor for planning; Changing and cancelling are one press further away than in a list; A clash is a line on two small tickets, never a picture of the day; On a desktop computer the code is of little use
 - Seen in: Google Wallet, Apple Wallet
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/ticket-wallet.html (add `?state=used`, `?state=no-signal`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/ticket-wallet.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/ticket-wallet-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/my-bookings-pages/ticket-wallet.html (add `?state=used`, `?state=no-signal`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/my-bookings-pages/previews/ticket-wallet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/my-bookings-pages/previews/ticket-wallet-phone.jpg)
 
 ## Anatomy
 
@@ -79,19 +79,19 @@ The open ticket is the page, the others follow under it. A press on one brings i
 
 ## The same job elsewhere
 
-- phone: The wallet of the phone holds the same tickets and brings the right one to the lock screen near the hour. Offer "Add to wallet" beside the code. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ui-library/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/wallet-card-stack/)
+- phone: The wallet of the phone holds the same tickets and brings the right one to the lock screen near the hour. Offer "Add to wallet" beside the code. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ux-library/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/wallet-card-stack/)
 - watch: The code alone, as large as the face allows, bright, one person per turn.
 - kiosk: The other side: a reader at the gate that says the name, green or red, and how many of the group are through.
 - print: One ticket per person, four on a sheet, each with its code in letters.
-- Equivalent to [Certificate with a check code](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/certificate-with-code.md) in Printed documents and PDFs: One page with a name, a date and a code. Anybody can scan it and see if it is real.
+- Equivalent to [Certificate with a check code](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/certificate-with-code.md) in Printed documents and PDFs: One page with a name, a date and a code. Anybody can scan it and see if it is real.
 
 ## Also consider
 
-- [Next booking first](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/next-booking-first.md): The next booking fills the top with time, place and buttons. Later ones are short rows.
-- [Confirmation with ticket or download](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-with-ticket.md) in Order confirmation and thank-you pages: Your tickets with their codes, or your download, are right on the page.
-- [Event details with ticket box](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/event-details-with-ticket-box.md) in Event pages: Read about the event on the left; date, price and button stay in a box on the right.
-- Alternative to [Attendee names on each ticket](https://mj1618.github.io/handfeel-ui-library/index/types/ticket-pickers/name-on-each-ticket.md) in Ticket type and quantity pickers: Each ticket is a line for a name. Fill it in now, later, or send a link.
-- Alternative to [Ticket or pass QR code](https://mj1618.github.io/handfeel-ui-library/index/types/small-marks/ticket-qr-code.md) in QR codes, barcodes, date tiles, icon tiles and level marks: A code to show at the door: press it and it fills the screen in white.
+- [Next booking first](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/next-booking-first.md): The next booking fills the top with time, place and buttons. Later ones are short rows.
+- [Confirmation with ticket or download](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/confirmation-with-ticket.md) in Order confirmation and thank-you pages: Your tickets with their codes, or your download, are right on the page.
+- [Event details with ticket box](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/event-details-with-ticket-box.md) in Event pages: Read about the event on the left; date, price and button stay in a box on the right.
+- Alternative to [Attendee names on each ticket](https://mj1618.github.io/handfeel-ux-library/index/types/ticket-pickers/name-on-each-ticket.md) in Ticket type and quantity pickers: Each ticket is a line for a name. Fill it in now, later, or send a link.
+- Alternative to [Ticket or pass QR code](https://mj1618.github.io/handfeel-ux-library/index/types/small-marks/ticket-qr-code.md) in QR codes, barcodes, date tiles, icon tiles and level marks: A code to show at the door: press it and it fills the screen in white.
 
 ## Tested by agents, not by people
 

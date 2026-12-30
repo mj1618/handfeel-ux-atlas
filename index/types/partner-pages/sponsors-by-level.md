@@ -3,7 +3,7 @@
 
 Sponsor logos in rows by level: the more a firm gave, the larger its logo.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/partner-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Conferences, clubs, festivals, open projects with three or more sponsors
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows at once who gave most; Sponsors get what they paid for; A free place invites the next one
 - Costs: Small logos are hard to read; Says nothing about what the money does; Needs clean logo files
 - Seen in: Vue.js, ESLint, PyCon AU
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/partner-pages/sponsors-by-level.html (add `?state=early`, `?state=one-level`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/partner-pages/previews/sponsors-by-level.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/partner-pages/previews/sponsors-by-level-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/sponsors-by-level.html (add `?state=early`, `?state=one-level`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/previews/sponsors-by-level.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/partner-pages/previews/sponsors-by-level-phone.jpg)
 
 ## Anatomy
 
@@ -70,7 +70,7 @@ Sizes shrink to 30, 22, 17 and 14 px, so the steps stay visible. Rows wrap and s
 
 ## Also consider
 
-- [Sponsors list with what each pays for](https://mj1618.github.io/handfeel-ui-library/index/types/partner-pages/sponsors-list.md): A sentence for each sponsor: what it pays for, who it is, and a link.
-- [Customer logo strip](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/customer-logo-strip.md) in Testimonials and social proof: A row of customer logos under one sentence; press a logo to see who they are.
-- [Ways to give page](https://mj1618.github.io/handfeel-ui-library/index/types/ways-to-give/ways-to-give-page.md) in Donation pages and forms: Five ways on top: money, time, goods, a will, your work. Each one starts on this page.
-- Alternative to [Sponsor a slot](https://mj1618.github.io/handfeel-ui-library/index/types/partner-pages/sponsor-a-slot.md): Choose one thing, such as the coffee or a newsletter date, and see your name on it.
+- [Sponsors list with what each pays for](https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages/sponsors-list.md): A sentence for each sponsor: what it pays for, who it is, and a link.
+- [Customer logo strip](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/customer-logo-strip.md) in Testimonials and social proof: A row of customer logos under one sentence; press a logo to see who they are.
+- [Ways to give page](https://mj1618.github.io/handfeel-ux-library/index/types/ways-to-give/ways-to-give-page.md) in Donation pages and forms: Five ways on top: money, time, goods, a will, your work. Each one starts on this page.
+- Alternative to [Sponsor a slot](https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages/sponsor-a-slot.md): Choose one thing, such as the coffee or a newsletter date, and see your name on it.

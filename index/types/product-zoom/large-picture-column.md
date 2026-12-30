@@ -3,7 +3,7 @@
 
 All pictures stand large below each other, while price and button stay beside them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-zoom.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-zoom.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Fashion, furniture and art, with five to ten good pictures.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No controls to find or learn; Several pictures are compared by scrolling; Price and button never leave
 - Costs: Reviews and details move far down; Loads many large files; Closer than page width needs another way
 - Seen in: Many fashion and furniture shops
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/product-zoom/large-picture-column.html (add `?state=two-pictures`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-zoom/previews/large-picture-column.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-zoom/previews/large-picture-column-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/large-picture-column.html (add `?state=two-pictures`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/previews/large-picture-column.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/previews/large-picture-column-phone.jpg)
 
 ## Anatomy
 
@@ -68,7 +68,7 @@ Name and price first, then the pictures from edge to edge. Price and Add to bask
 
 ## Also consider
 
-- [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/gallery-with-sticky-buy-box.md) in Product pages: Pictures at the left. Price, choices and button stay in view at the right.
-- [Image gallery with thumbnails](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/image-gallery-with-thumbnails.md) in File viewers, galleries and players: One large picture in the page with small ones below it; press a small one to swap.
-- Alternative to [Grid of pictures](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries/grid-of-pictures.md) in Product picture galleries: Large pictures in two columns; scroll to see them while price and button stay beside.
-- Alternative to [360-degree spin](https://mj1618.github.io/handfeel-ui-library/index/types/product-zoom/spin-360.md): Drag sideways to turn the product and see it from every side.
+- [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/gallery-with-sticky-buy-box.md) in Product pages: Pictures at the left. Price, choices and button stay in view at the right.
+- [Image gallery with thumbnails](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/image-gallery-with-thumbnails.md) in File viewers, galleries and players: One large picture in the page with small ones below it; press a small one to swap.
+- Alternative to [Grid of pictures](https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries/grid-of-pictures.md) in Product picture galleries: Large pictures in two columns; scroll to see them while price and button stay beside.
+- Alternative to [360-degree spin](https://mj1618.github.io/handfeel-ux-library/index/types/product-zoom/spin-360.md): Drag sideways to turn the product and see it from every side.

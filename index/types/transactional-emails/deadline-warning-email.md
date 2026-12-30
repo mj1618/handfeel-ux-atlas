@@ -3,7 +3,7 @@
 
 Says what stops and on which day, what keeps working, and the one way to fix it.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails.md
 Rebuild it with the product's own components. 
 
 - Best for: Declined cards, trials that end, cards, domains and contracts that expire, storage that is full.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The day of the loss is in the subject, so it is found in a full inbox; Calm: people see at once what is not in danger; Fewer accounts are lost by accident
 - Costs: Looks like the emails fraudsters send, so it needs exact facts; Needs a series with an end, and must stop the moment it is solved; May reach somebody who cannot pay: the person at the desk, not the owner of the card
 - Seen in: Stripe: failed payment, expiring card, trial ending, Postmark templates for failed payments and trials
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/deadline-warning-email.html (add `?state=trial-ends`, `?state=card-expires`, `?state=stopped`, `?state=solved`, `?state=page`, `?state=inbox`, `?state=plain-text`, `?state=dark-mode`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/deadline-warning-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/deadline-warning-email-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/deadline-warning-email.html (add `?state=trial-ends`, `?state=card-expires`, `?state=stopped`, `?state=solved`, `?state=page`, `?state=inbox`, `?state=plain-text`, `?state=dark-mode`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/previews/deadline-warning-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/previews/deadline-warning-email-phone.jpg)
 
 ## Anatomy
 
@@ -85,20 +85,20 @@ The headline may take three lines. The table keeps two columns: the day wraps af
 
 ## The same job elsewhere
 
-- phone: One notification with the day and the amount. It opens the page to pay. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/)
-- web page: The page behind the button. See [Failed payment recovery](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/payment-failed.md) in Billing, payment methods and cancelling: Says what failed and until when all works, with a box beside it to pay right there.
-- web page: The same message across the product until it is solved. See [Required action banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
+- phone: One notification with the day and the amount. It opens the page to pay. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/)
+- web page: The page behind the button. See [Failed payment recovery](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/payment-failed.md) in Billing, payment methods and cancelling: Says what failed and until when all works, with a box beside it to pay right there.
+- web page: The same message across the product until it is solved. See [Required action banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
 - post: A letter for the last step when emails bounce or the contract asks for it.
-- Equivalent to [Updated terms prompt](https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent/terms-have-changed.md) in Terms and consent checkboxes: At your next visit it shows what changed, old beside new, and until when you can wait.
+- Equivalent to [Updated terms prompt](https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent/terms-have-changed.md) in Terms and consent checkboxes: At your next visit it shows what changed, old beside new, and until when you can wait.
 
 ## Also consider
 
-- [Email with one button](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/email-with-one-button.md): One sentence says what happened, and one button does the next step.
-- [Failed payment recovery](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/payment-failed.md) in Billing, payment methods and cancelling: Says what failed and until when all works, with a box beside it to pay right there.
-- [Payment reminder schedule](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/payment-reminder-schedule.md) in Payments in and reminders: Reminders stand on a line around the due date. Press one to change its day and words.
-- [Limit warning in context](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/told-in-time.md) in Usage and limits: When an upload will not fit, it says so before it starts and offers ways to finish.
-- Alternative to [Renewal or cancelled email](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/renewal-email.md): Says what renews or ends, on which day and for how much, with one button to change it.
-- Alternative to [Abandoned cart email](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/left-cart-reminder.md) in Newsletters and promotion emails: Shows the things left in the cart with the total, and one button back to it.
+- [Email with one button](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/email-with-one-button.md): One sentence says what happened, and one button does the next step.
+- [Failed payment recovery](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/payment-failed.md) in Billing, payment methods and cancelling: Says what failed and until when all works, with a box beside it to pay right there.
+- [Payment reminder schedule](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/payment-reminder-schedule.md) in Payments in and reminders: Reminders stand on a line around the due date. Press one to change its day and words.
+- [Limit warning in context](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/told-in-time.md) in Usage and limits: When an upload will not fit, it says so before it starts and offers ways to finish.
+- Alternative to [Renewal or cancelled email](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/renewal-email.md): Says what renews or ends, on which day and for how much, with one button to change it.
+- Alternative to [Abandoned cart email](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/left-cart-reminder.md) in Newsletters and promotion emails: Shows the things left in the cart with the total, and one button back to it.
 
 ## Tested by agents, not by people
 

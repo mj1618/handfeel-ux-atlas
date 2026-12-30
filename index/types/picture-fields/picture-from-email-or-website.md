@@ -3,7 +3,7 @@
 
 Type an email or web address and the photo or logo appears by itself, ready to keep or remove.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/picture-fields.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/picture-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Customer lists, suppliers and contacts, where nobody will upload pictures for others.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A list of customers with logos, with no work; Works for records that are imported too; Whoever has a public picture need not upload it again
 - Costs: Sometimes it finds an old or a wrong logo; An outside service learns the address; Many small companies and most private people are not found
 - Seen in: HubSpot (company pictures filled in automatically), Gravatar, used by Slack and others (picture of an email address), Bank and invoice apps (logos of shops)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/picture-fields/picture-from-email-or-website.html (add `?state=new-customer`, `?state=looking`, `?state=nothing-found`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/picture-fields/previews/picture-from-email-or-website.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/picture-fields/previews/picture-from-email-or-website-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/picture-fields/picture-from-email-or-website.html (add `?state=new-customer`, `?state=looking`, `?state=nothing-found`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/picture-fields/previews/picture-from-email-or-website.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/picture-fields/previews/picture-from-email-or-website-phone.jpg)
 
 ## Anatomy
 
@@ -81,6 +81,6 @@ The same; the picture stands under the address, so it is seen above the keyboard
 
 ## Also consider
 
-- [Company lookup that fills the form](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/company-lookup.md) in Search and pick fields: Pick a company from the public register; its number and address fill in.
-- [Initials or avatar builder](https://mj1618.github.io/handfeel-ui-library/index/types/picture-fields/initials-or-avatar-builder.md): No photo needed: pick letters and a colour, or put a small figure together from parts.
-- [Profile picture upload](https://mj1618.github.io/handfeel-ui-library/index/types/picture-fields/profile-picture-upload.md): The round picture with Change and Remove; a chosen photo is positioned in a circle.
+- [Company lookup that fills the form](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/company-lookup.md) in Search and pick fields: Pick a company from the public register; its number and address fill in.
+- [Initials or avatar builder](https://mj1618.github.io/handfeel-ux-library/index/types/picture-fields/initials-or-avatar-builder.md): No photo needed: pick letters and a colour, or put a small figure together from parts.
+- [Profile picture upload](https://mj1618.github.io/handfeel-ux-library/index/types/picture-fields/profile-picture-upload.md): The round picture with Change and Remove; a chosen photo is positioned in a circle.

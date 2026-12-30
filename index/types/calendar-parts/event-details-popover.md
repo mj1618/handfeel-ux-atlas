@@ -3,7 +3,7 @@
 
 Press an event and a small card opens beside it with the facts, your answer and Edit.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/calendar-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Quick looks: when, where, who, join the call, say yes or no.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The calendar stays where it is; Closes with a press anywhere; Answering takes two presses
 - Costs: Covers the events beside it; Little room: long notes are cut
 - Seen in: Google Calendar, BusyCal
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/event-details-popover.html (add `?state=my-event`, `?state=cancelled`, `?state=private`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/previews/event-details-popover.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/previews/event-details-popover-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendar-parts/event-details-popover.html (add `?state=my-event`, `?state=cancelled`, `?state=private`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendar-parts/previews/event-details-popover.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendar-parts/previews/event-details-popover-phone.jpg)
 
 ## Anatomy
 
@@ -75,12 +75,12 @@ A sheet from the bottom with the same order, answers and buttons across the full
 
 ## The same job elsewhere
 
-- phone: A sheet from the bottom, or a page when there is more to read. See [Calendar on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/calendars-on-phone/)
-- watch: One screen with time and place, and the three answers below. See [Calendar on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/calendars-on-watch/component.json): Opens at your next event, with the free time around it. The crown goes event by event, today and on. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/calendars-on-watch/)
-- car: Only title, start and “Take me there”. See [Calendar in a car](https://mj1618.github.io/handfeel-ui-library/components/car/calendars-on-car/component.json): The next stop with its drive time, and whether you will be late. Navigate or tell them with one press. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/calendars-on-car/)
+- phone: A sheet from the bottom, or a page when there is more to read. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/)
+- watch: One screen with time and place, and the three answers below. See [Calendar on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/calendars-on-watch/component.json): Opens at your next event, with the free time around it. The crown goes event by event, today and on. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/calendars-on-watch/)
+- car: Only title, start and “Take me there”. See [Calendar in a car](https://mj1618.github.io/handfeel-ux-library/components/car/calendars-on-car/component.json): The next stop with its drive time, and whether you will be late. Navigate or tell them with one press. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/calendars-on-car/)
 
 ## Also consider
 
-- [Event details drawer](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts/event-details-drawer.md): Details stay open at the side with people, files and notes, while you press through events.
-- [Quick event popover](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/name-it-in-place.md) in Event forms and repeats: Click or drag in the calendar, type a title in the small box beside it, and press Enter.
-- Alternative to [Attendee list inside an event](https://mj1618.github.io/handfeel-ui-library/index/types/group-bookings/attendees-in-an-event.md) in Classes and guest lists: Names with their answers inside the event card, with your own answer, adding and reminding.
+- [Event details drawer](https://mj1618.github.io/handfeel-ux-library/index/types/calendar-parts/event-details-drawer.md): Details stay open at the side with people, files and notes, while you press through events.
+- [Quick event popover](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/name-it-in-place.md) in Event forms and repeats: Click or drag in the calendar, type a title in the small box beside it, and press Enter.
+- Alternative to [Attendee list inside an event](https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings/attendees-in-an-event.md) in Classes and guest lists: Names with their answers inside the event card, with your own answer, adding and reminding.

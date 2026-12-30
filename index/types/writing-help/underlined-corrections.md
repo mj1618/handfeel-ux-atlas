@@ -3,7 +3,7 @@
 
 Mistakes are underlined as you write; press one to see the fix and change or ignore it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/writing-help.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/writing-help.md
 Rebuild it with the product's own components. 
 
 - Best for: Text that customers will read, written by people who know what they want to say.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Finds what you did not see; You decide word by word, with the reason beside it; Your own voice stays
 - Costs: Wrong marks are tiring and get ignored; Underlines distract while thinking; Says little about whether the text works as a whole
 - Seen in: Grammarly, Google Docs, Microsoft Word
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/underlined-corrections.html (add `?state=wrong-fact`, `?state=all-clear`, `?state=off`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/previews/underlined-corrections.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/previews/underlined-corrections-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/writing-help/underlined-corrections.html (add `?state=wrong-fact`, `?state=all-clear`, `?state=off`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/writing-help/previews/underlined-corrections.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/writing-help/previews/underlined-corrections-phone.jpg)
 
 ## Anatomy
 
@@ -78,14 +78,14 @@ The card stands at the bottom edge and the page scrolls so that the word stays i
 ## The same job elsewhere
 
 - phone: A tap on the word opens the card at the bottom edge, or the fix is offered above the keyboard.
-- email: The same check as a list beside the message, just before it is sent. See [Reply with pre-send checks](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/checks-before-you-send.md) in Message composers: Beside your text: what does not match the order, and which questions are still open.
+- email: The same check as a list beside the message, just before it is sent. See [Reply with pre-send checks](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/checks-before-you-send.md) in Message composers: Beside your text: what does not match the order, and which questions are still open.
 
 ## Also consider
 
-- [Rewrite selected text](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/change-what-you-marked.md): Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
-- [Reply with pre-send checks](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/checks-before-you-send.md) in Message composers: Beside your text: what does not match the order, and which questions are still open.
-- [Suggested corrections list](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/suggested-corrections-list.md) in Versions and suggested changes: A list beside the text gives each mistake, the reason and better wordings to choose from.
-- Alternative to [Uncertain words marked in the text](https://mj1618.github.io/handfeel-ui-library/index/types/ai-notices/uncertain-words-marked.md) in AI warnings and limits: Doubtful words are shaded in the text. Press one to choose another reading or type it.
+- [Rewrite selected text](https://mj1618.github.io/handfeel-ux-library/index/types/writing-help/change-what-you-marked.md): Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
+- [Reply with pre-send checks](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/checks-before-you-send.md) in Message composers: Beside your text: what does not match the order, and which questions are still open.
+- [Suggested corrections list](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/suggested-corrections-list.md) in Versions and suggested changes: A list beside the text gives each mistake, the reason and better wordings to choose from.
+- Alternative to [Uncertain words marked in the text](https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices/uncertain-words-marked.md) in AI warnings and limits: Doubtful words are shaded in the text. Press one to choose another reading or type it.
 
 ## Tested by agents, not by people
 

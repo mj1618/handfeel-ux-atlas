@@ -3,7 +3,7 @@
 
 Answers three fixed questions beside the original; press an answer to see its place.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Project threads, orders, cases and handovers, where somebody has to act on the result.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The same order each time, so people find it blindly; Open questions cannot hide in a paragraph; Original beside it, for checking many lines quickly
 - Costs: Needs half the screen; A suggestion can be taken for a decision; Says little about mood or reasons
 - Seen in: Meeting tools (decisions and action items), Zendesk (problem, what was done, where it stands), Slack (key points and tasks of a conversation)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-summaries/summary-by-question.html (add `?state=source-open`, `?state=nothing-open`, `?state=early`, `?state=reading`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-summaries/previews/summary-by-question.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-summaries/previews/summary-by-question-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-summaries/summary-by-question.html (add `?state=source-open`, `?state=nothing-open`, `?state=early`, `?state=reading`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-summaries/previews/summary-by-question.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-summaries/previews/summary-by-question-phone.jpg)
 
 ## Anatomy
 
@@ -83,7 +83,7 @@ One pane at a time, with a switch on top: Summary or Conversation. An answer cha
 
 ## Also consider
 
-- [Action items and decisions list](https://mj1618.github.io/handfeel-ui-library/index/types/meeting-notes/action-items-and-decisions.md) in Meeting notes and action items: Two short lists: what was decided, and who does what by when. One press sends the tasks on.
-- [Meeting summary with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/meeting-notes/summary-with-transcript.md) in Meeting notes and action items: Press any line of the summary and the transcript beside it shows the words behind it.
-- [Summary card above the record](https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries/summary-card-on-top.md): Three lines stand above a long record, each with a button to the sentence it came from.
-- [Search across documents with AI](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/ask-the-whole-archive.md) in AI answers and sources: One question reads every document and shows how many say what. Press a number to read them.
+- [Action items and decisions list](https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes/action-items-and-decisions.md) in Meeting notes and action items: Two short lists: what was decided, and who does what by when. One press sends the tasks on.
+- [Meeting summary with transcript](https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes/summary-with-transcript.md) in Meeting notes and action items: Press any line of the summary and the transcript beside it shows the words behind it.
+- [Summary card above the record](https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries/summary-card-on-top.md): Three lines stand above a long record, each with a button to the sentence it came from.
+- [Search across documents with AI](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/ask-the-whole-archive.md) in AI answers and sources: One question reads every document and shows how many say what. Press a number to read them.

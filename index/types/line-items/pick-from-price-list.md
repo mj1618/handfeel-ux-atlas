@@ -3,7 +3,7 @@
 
 Products on the left, the quote on the right; press Add to put one on it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/line-items.md
 Rebuild it with the product's own components. 
 
 - Best for: Orders and quotes made mostly from your own products, by people who do not know the codes. Counters and tablets
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Choosing by recognition, with prices in view; Shows what is already on the list, so nothing is added twice; Fewest typing mistakes, good with a finger
 - Costs: Takes most of the screen; Prices, discounts and tax are one step away in a dialog; Only as good as the catalogue and its groups
 - Seen in: Odoo, Shopify, MyWorks Stockroom
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/pick-from-price-list.html (add `?state=search`, `?state=not-listed`, `?state=line-error`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/pick-from-price-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/pick-from-price-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/line-items/pick-from-price-list.html (add `?state=search`, `?state=not-listed`, `?state=line-error`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/line-items/previews/pick-from-price-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/line-items/previews/pick-from-price-list-phone.jpg)
 
 ## Anatomy
 
@@ -86,10 +86,10 @@ Two screens. The quote comes first: “Add from the product list” at the top, 
 
 ## Also consider
 
-- [Line item grid](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md): A table you type straight into; Enter starts the next line.
-- [Bulk add line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/paste-or-scan-many.md): Paste or scan many codes at once, then fix only the rows it could not match.
-- [Table lookup dialog](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/table-lookup.md) in Search and pick fields: A Browse button opens a searchable table with columns and filters.
-- Alternative to [Product picker dialog](https://mj1618.github.io/handfeel-ui-library/index/types/order-entry/product-picker.md) in Order entry by staff: A dialog to search, tick products and versions, or scan them, then add all at once.
+- [Line item grid](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/keyboard-grid.md): A table you type straight into; Enter starts the next line.
+- [Bulk add line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/paste-or-scan-many.md): Paste or scan many codes at once, then fix only the rows it could not match.
+- [Table lookup dialog](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/table-lookup.md) in Search and pick fields: A Browse button opens a searchable table with columns and filters.
+- Alternative to [Product picker dialog](https://mj1618.github.io/handfeel-ux-library/index/types/order-entry/product-picker.md) in Order entry by staff: A dialog to search, tick products and versions, or scan them, then add all at once.
 
 ## Tested by agents, not by people
 

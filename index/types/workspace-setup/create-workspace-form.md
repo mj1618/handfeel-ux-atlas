@@ -3,7 +3,7 @@
 
 Type a name; the web address fills itself in and says if it is free.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/workspace-setup.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/workspace-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The first minute after sign-up, in any product used by a team.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One field to fill in when all goes well; The address is right the first time, with free ones to press; Country sets currency and clock in one go
 - Costs: An empty space at the end: people still need a first step; Company details have to be asked later; A web address is one more thing to explain
 - Seen in: Slack, Notion, Linear, GitHub
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/workspace-setup/create-workspace-form.html (add `?state=taken`, `?state=own-address`, `?state=wrong-characters`, `?state=server-error`, `?state=created`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/workspace-setup/previews/create-workspace-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/workspace-setup/previews/create-workspace-form-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/workspace-setup/create-workspace-form.html (add `?state=taken`, `?state=own-address`, `?state=wrong-characters`, `?state=server-error`, `?state=created`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/workspace-setup/previews/create-workspace-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/workspace-setup/previews/create-workspace-form-phone.jpg)
 
 ## Anatomy
 
@@ -80,7 +80,7 @@ The same column with full-width fields. The fixed end of the address stays visib
 
 ## Also consider
 
-- [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md): Let someone create an account and start using the product quickly.
-- [Join your team or create new](https://mj1618.github.io/handfeel-ui-library/index/types/workspace-setup/join-or-create.md): See the workspaces your colleagues already have, and join one or create your own.
-- [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/questions-that-change-it.md) in First-run questions and templates: Answer three short questions; a preview of your workspace changes with every answer.
-- Alternative to [Create workspace from the switcher](https://mj1618.github.io/handfeel-ui-library/index/types/workspace-setup/create-workspace-dialog.md): Create workspace in the switcher opens a small dialog, then the new space.
+- [Sign-up and joining](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up.md): Let someone create an account and start using the product quickly.
+- [Join your team or create new](https://mj1618.github.io/handfeel-ux-library/index/types/workspace-setup/join-or-create.md): See the workspaces your colleagues already have, and join one or create your own.
+- [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/questions-that-change-it.md) in First-run questions and templates: Answer three short questions; a preview of your workspace changes with every answer.
+- Alternative to [Create workspace from the switcher](https://mj1618.github.io/handfeel-ux-library/index/types/workspace-setup/create-workspace-dialog.md): Create workspace in the switcher opens a small dialog, then the new space.

@@ -3,7 +3,7 @@
 
 Press a link in the real header to change its words, target or place. A plus adds one.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/site-settings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/site-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small sites whose owners change a link a few times a year
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: What you see is the menu itself; Shows at once when words are too long for the row; Nothing to learn
 - Costs: One link at a time; Levels below the first are hidden until opened; Has to work inside every theme
 - Seen in: WordPress navigation block, Website builders with editing on the page
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/edit-menu-in-place.html (add `?state=editing`, `?state=draft-link`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/previews/edit-menu-in-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/previews/edit-menu-in-place-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/edit-menu-in-place.html (add `?state=editing`, `?state=draft-link`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/previews/edit-menu-in-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/previews/edit-menu-in-place-phone.jpg)
 
 ## Anatomy
 
@@ -75,5 +75,5 @@ The menu stands as a list with everything under it in view. The window is a shee
 
 ## Also consider
 
-- [Drag and nest menu editor](https://mj1618.github.io/handfeel-ui-library/index/types/site-settings/drag-and-nest-menu-editor.md): Tick pages to add them. Drag links up or down, and to the right to put one under another.
-- [Inline visual editing](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/inline-editing.md) in Page builders and publishing: Press a text or picture on the finished page and change it right there. The design stays locked.
+- [Drag and nest menu editor](https://mj1618.github.io/handfeel-ux-library/index/types/site-settings/drag-and-nest-menu-editor.md): Tick pages to add them. Drag links up or down, and to the right to put one under another.
+- [Inline visual editing](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/inline-editing.md) in Page builders and publishing: Press a text or picture on the finished page and change it right there. The design stays locked.

@@ -3,7 +3,7 @@
 
 Says good morning, gives the day in three figures, then your hours and tasks.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People whose day is shaped by meetings and appointments: project leads, sales, practices, managers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The day is clear in one look: how much, until when free, what first; Free time is written out, so people see when to do the tasks; In the evening it already shows tomorrow
 - Costs: Needs a connected calendar; The greeting and the figures take 170 px before the first hour; Tasks and files come second: a late task is one line among others once it is not the first
 - Seen in: Notion (Home with upcoming events that can be joined)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/greeting-and-agenda.html (add `?state=afternoon`, `?state=evening`, `?state=quiet-day`, `?state=first-day`, `?state=calendar-down`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/greeting-and-agenda.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/greeting-and-agenda-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/app-home-pages/greeting-and-agenda.html (add `?state=afternoon`, `?state=evening`, `?state=quiet-day`, `?state=first-day`, `?state=calendar-down`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/app-home-pages/previews/greeting-and-agenda.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/app-home-pages/previews/greeting-and-agenda-phone.jpg)
 
 ## Anatomy
 
@@ -77,12 +77,12 @@ One column in the same order: greeting, three figures beside each other, Needs y
 ## The same job elsewhere
 
 - phone: The same order in one column; the figures and the next meeting fit a widget on the home screen.
-- watch: Only the next meeting and until when you are free. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ui-library/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/past-future-button-timeline/)
+- watch: Only the next meeting and until when you are free. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ux-library/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/past-future-button-timeline/)
 - voice: "Good morning. You have three meetings, the first at eleven. One thing is late." Then it offers to read the first.
 - tablet: Hours and tasks beside each other in landscape, one below the other in portrait.
 
 ## Also consider
 
-- [My work today](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/my-work-today.md): Lists your late tasks, today’s tasks and your meetings in the order of the day.
-- [Widget home](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/widget-home.md): Shows short blocks for tasks, meetings, updates and recent items that you can rearrange.
-- [Task-first dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
+- [My work today](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/my-work-today.md): Lists your late tasks, today’s tasks and your meetings in the order of the day.
+- [Widget home](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/widget-home.md): Shows short blocks for tasks, meetings, updates and recent items that you can rearrange.
+- [Task-first dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.

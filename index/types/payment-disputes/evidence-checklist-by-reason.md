@@ -3,7 +3,7 @@
 
 A list of the proof this reason needs, most important first, filled in from the order.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/payment-disputes.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/payment-disputes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Most shops: people who do not know what a bank wants to see.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Tells people what to look for, and why; What the order knows is there already; Can be stopped and continued
 - Costs: One list per reason has to be kept up to date; The bank reads pieces, not a story
 - Seen in: Stripe, Shopify
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/payment-disputes/evidence-checklist-by-reason.html (add `?state=did-not-pay`, `?state=not-as-described`, `?state=file-too-big`, `?state=ready`, `?state=check`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/payment-disputes/previews/evidence-checklist-by-reason.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/payment-disputes/previews/evidence-checklist-by-reason-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/payment-disputes/evidence-checklist-by-reason.html (add `?state=did-not-pay`, `?state=not-as-described`, `?state=file-too-big`, `?state=ready`, `?state=check`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/payment-disputes/previews/evidence-checklist-by-reason.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/payment-disputes/previews/evidence-checklist-by-reason-phone.jpg)
 
 ## Anatomy
 
@@ -77,8 +77,8 @@ One column. A bar at the bottom holds "2 of 5 ready", the date and the button. P
 
 ## Also consider
 
-- [Response letter editor](https://mj1618.github.io/handfeel-ui-library/index/types/payment-disputes/response-letter-editor.md): Write the answer on the page the bank will read, with each proof as a numbered page behind it.
-- [Accept or challenge page](https://mj1618.github.io/handfeel-ui-library/index/types/payment-disputes/accept-or-challenge.md): What the customer says beside what your order shows, then two choices with what each costs.
-- [Task list form](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
-- Alternative to [Message the customer](https://mj1618.github.io/handfeel-ui-library/index/types/payment-disputes/message-the-customer.md): A chat with the customer beside the bank deadline, ending in a letter that withdraws the dispute.
-- Alternative to [Automatic dispute responses](https://mj1618.github.io/handfeel-ui-library/index/types/payment-disputes/automatic-dispute-rules.md): Rules answer the clear disputes for you; you see what goes out next and can step in.
+- [Response letter editor](https://mj1618.github.io/handfeel-ux-library/index/types/payment-disputes/response-letter-editor.md): Write the answer on the page the bank will read, with each proof as a numbered page behind it.
+- [Accept or challenge page](https://mj1618.github.io/handfeel-ux-library/index/types/payment-disputes/accept-or-challenge.md): What the customer says beside what your order shows, then two choices with what each costs.
+- [Task list form](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
+- Alternative to [Message the customer](https://mj1618.github.io/handfeel-ux-library/index/types/payment-disputes/message-the-customer.md): A chat with the customer beside the bank deadline, ending in a letter that withdraws the dispute.
+- Alternative to [Automatic dispute responses](https://mj1618.github.io/handfeel-ux-library/index/types/payment-disputes/automatic-dispute-rules.md): Rules answer the clear disputes for you; you see what goes out next and can step in.

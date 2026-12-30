@@ -3,7 +3,7 @@
 
 Tick several options in a row. The page updates at once and the menu stays open.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/menus.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/menus.md
 Rebuild it with the product's own components. 
 
 - Best for: View options: visible columns, sorting, grouping and one or two quick filters.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Several changes without opening it again; The result is visible at once; No Apply button to forget
 - Costs: On a phone it covers half the page, and the last rows need a scroll; The page has to redraw quickly; People forget what they changed unless the button shows it
 - Seen in: Linear, as Display options
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/stays-open.html (add `?state=open`, `?state=changed`, `?state=filtered`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/stays-open.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/stays-open-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/menus/stays-open.html (add `?state=open`, `?state=changed`, `?state=filtered`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/menus/previews/stays-open.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/menus/previews/stays-open-phone.jpg)
 
 ## Anatomy
 
@@ -75,15 +75,15 @@ A sheet of half the screen from the bottom, with Done at the top. The table abov
 
 ## The same job elsewhere
 
-- phone: Half a sheet over a page that is not dimmed, with Done. See [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
+- phone: Half a sheet over a page that is not dimmed, with Done. See [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
 - tablet: The same panel, kept open beside the table if there is 280 px to spare.
 - tv: A column at the right, with the list moved over. Left and Right change a setting.
 
 ## Also consider
 
-- [Checkbox dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
-- [Filter dropdown bar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
-- [Faceted filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
+- [Checkbox dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
+- [Filter dropdown bar](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
+- [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
 
 ## Tested by agents, not by people
 

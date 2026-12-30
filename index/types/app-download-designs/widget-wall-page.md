@@ -3,7 +3,7 @@
 
 The whole page is one wall of coloured widgets; tap the ones you want and they land on the phone.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-download-designs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/app-download-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Widget, launcher, home, weather and utility apps, and products with many small, separate functions.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows how much there is without a feature list; People make their own screen before they install, and the link brings it along; Price, proof and questions fit the same grid, so the page can grow
 - Costs: Every tile needs its own good drawing; ten weak ones look like clip art; No fixed reading order, so the headline must do the explaining; Many controls: long way through with the Tab key
 - Seen in: Widgetsmith: a tilted sheet of coloured widgets fills the hero beside name and store button, Flighty: notices and flight cards float on both sides of the phone, CARROT Weather: flat colour, one phone and one large weather answer in the hero
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/app-download-designs/widget-wall-page.html (add `?state=full`, `?state=wrong-number`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/app-download-designs/previews/widget-wall-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/app-download-designs/previews/widget-wall-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/app-download-designs/widget-wall-page.html (add `?state=full`, `?state=wrong-number`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/app-download-designs/previews/widget-wall-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/app-download-designs/previews/widget-wall-page-phone.jpg)
 
 ## Anatomy
 
@@ -83,7 +83,7 @@ At 390 px two columns and nothing cut off: headline, widgets, form, then the pho
 
 ## Also consider
 
-- [Phone on a colour field](https://mj1618.github.io/handfeel-ui-library/index/types/app-download-designs/phone-in-colour-field.md): One big phone on one flat, loud colour, and the colour changes with what is on the screen.
-- [Screens that change while scrolling](https://mj1618.github.io/handfeel-ui-library/index/types/app-download-designs/screens-that-scroll.md): The phone stays in place while you scroll, and its screen changes with every part of the story.
-- [Playful landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/playful-landing-page.md) in Landing page designs: Bright flat colours, big round shapes and drawn characters that react when you press them.
-- Alternative to [Calm wellness app page](https://mj1618.github.io/handfeel-ui-library/index/types/app-download-designs/calm-wellness-app-page.md): The phone lies in raked sand among stones; pale, slow and quiet, ending in the same garden at night.
+- [Phone on a colour field](https://mj1618.github.io/handfeel-ux-library/index/types/app-download-designs/phone-in-colour-field.md): One big phone on one flat, loud colour, and the colour changes with what is on the screen.
+- [Screens that change while scrolling](https://mj1618.github.io/handfeel-ux-library/index/types/app-download-designs/screens-that-scroll.md): The phone stays in place while you scroll, and its screen changes with every part of the story.
+- [Playful landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/playful-landing-page.md) in Landing page designs: Bright flat colours, big round shapes and drawn characters that react when you press them.
+- Alternative to [Calm wellness app page](https://mj1618.github.io/handfeel-ux-library/index/types/app-download-designs/calm-wellness-app-page.md): The phone lies in raked sand among stones; pale, slow and quiet, ending in the same garden at night.

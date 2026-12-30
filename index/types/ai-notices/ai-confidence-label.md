@@ -3,7 +3,7 @@
 
 A word such as Sure, Check or Guess on each value. Press it to see why and to fix it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-notices.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Values read from documents, matches, forecasts and sorted emails.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People check two values, not all; The reason makes the check quick; Words tell what to do; numbers do not
 - Costs: Wrong “Sure” labels do more harm than none; Cut-offs must be tested with real cases; A label everywhere is noise
 - Seen in: Microsoft Document Intelligence (scores per field), Google PAIR (guide)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-notices/ai-confidence-label.html (add `?state=why-a-guess`, `?state=hard-to-read`, `?state=on-an-answer`, `?state=bill-order`, `?state=all-checked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-notices/previews/ai-confidence-label.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-notices/previews/ai-confidence-label-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/ai-confidence-label.html (add `?state=why-a-guess`, `?state=hard-to-read`, `?state=on-an-answer`, `?state=bill-order`, `?state=all-checked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/previews/ai-confidence-label.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/previews/ai-confidence-label-phone.jpg)
 
 ## Anatomy
 
@@ -78,8 +78,8 @@ Field name above the value, label at the right with a 40 px target. The reason c
 
 ## Also consider
 
-- [Uncertain words marked in the text](https://mj1618.github.io/handfeel-ui-library/index/types/ai-notices/uncertain-words-marked.md): Doubtful words are shaded in the text. Press one to choose another reading or type it.
-- [Agent result with evidence](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/done-with-proof.md) in Agents at work: The finished work beside its source, with the doubtful ones first and a list of what was left out.
-- [AI field suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/drafts-in-the-fields.md) in Writing and filling-in help: Empty fields get a suggested answer with its source; accept them one by one or all at once.
-- [Answer with citations](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
-- Alternative to [AI disclaimer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-notices/ai-disclaimer.md): A short line that says the AI can be wrong, and best of all names what to check.
+- [Uncertain words marked in the text](https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices/uncertain-words-marked.md): Doubtful words are shaded in the text. Press one to choose another reading or type it.
+- [Agent result with evidence](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work/done-with-proof.md) in Agents at work: The finished work beside its source, with the doubtful ones first and a list of what was left out.
+- [AI field suggestions](https://mj1618.github.io/handfeel-ux-library/index/types/writing-help/drafts-in-the-fields.md) in Writing and filling-in help: Empty fields get a suggested answer with its source; accept them one by one or all at once.
+- [Answer with citations](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
+- Alternative to [AI disclaimer](https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices/ai-disclaimer.md): A short line that says the AI can be wrong, and best of all names what to check.

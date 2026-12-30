@@ -3,7 +3,7 @@
 
 Type “every last friday” and see what was understood, with the next dates.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Task apps and quick-add fields where hands are on the keyboard.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Fastest for people who type; Covers rules no menu shows
 - Costs: Nobody sees what is possible; Each language needs its own reading
 - Seen in: Todoist
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/type-it-in-words.html (add `?state=empty`, `?state=two-meanings`, `?state=not-understood`, `?state=with-an-end`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/previews/type-it-in-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/previews/type-it-in-words-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/type-it-in-words.html (add `?state=empty`, `?state=two-meanings`, `?state=not-understood`, `?state=with-an-end`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/previews/type-it-in-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/previews/type-it-in-words-phone.jpg)
 
 ## Anatomy
 
@@ -73,8 +73,8 @@ Works, but typing is slower there. Keep the examples in view above the keyboard 
 
 ## Also consider
 
-- [Natural language quick add](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/type-a-sentence.md) in Event forms and repeats: Type “Lunch with Priya tomorrow 12:30” and watch it turn into an event below.
-- [Repeat menu with a custom rule](https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules/common-then-custom.md): Pick a common repeat made from the date, such as every Tuesday, or open Custom.
-- [Cron schedule editor](https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules/cron-editor.md): Type the five parts of a cron schedule and read what it does in words.
-- Alternative to [Date typed in words](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/type-it-in-words.md) in Date and time fields: Type next friday or in 3 weeks; each suggestion shows the date it means.
-- Alternative to [Scheduled task offered in the chat](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-libraries/schedule-in-chat.md) in Prompt libraries and playgrounds: Say “every Monday at 8” in a chat, or accept the offer under an answer, and turn on a card.
+- [Natural language quick add](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/type-a-sentence.md) in Event forms and repeats: Type “Lunch with Priya tomorrow 12:30” and watch it turn into an event below.
+- [Repeat menu with a custom rule](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/common-then-custom.md): Pick a common repeat made from the date, such as every Tuesday, or open Custom.
+- [Cron schedule editor](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/cron-editor.md): Type the five parts of a cron schedule and read what it does in words.
+- Alternative to [Date typed in words](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/type-it-in-words.md) in Date and time fields: Type next friday or in 3 weeks; each suggestion shows the date it means.
+- Alternative to [Scheduled task offered in the chat](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries/schedule-in-chat.md) in Prompt libraries and playgrounds: Say “every Monday at 8” in a chat, or accept the offer under an answer, and turn on a card.

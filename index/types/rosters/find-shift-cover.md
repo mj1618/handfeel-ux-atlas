@@ -3,7 +3,7 @@
 
 Somebody is off sick: pick from people ranked by rest, hours and cost, and ask them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rosters.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/rosters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sick calls and late dropouts, handled by a planner or whoever runs the shift that day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: From the call to a covered shift in one page; Checks rest, training and overtime under pressure; Several people are asked at once, the first yes ends it
 - Costs: Handles one absence, not the week; The ranking must be explained or nobody trusts it; Needs current phone numbers and messages that arrive
 - Seen in: When I Work, Workforce.com, Deputy
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/rosters/find-shift-cover.html (add `?state=asked`, `?state=covered`, `?state=nobody-free`, `?state=starts-today`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/rosters/previews/find-shift-cover.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/rosters/previews/find-shift-cover-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/rosters/find-shift-cover.html (add `?state=asked`, `?state=covered`, `?state=nobody-free`, `?state=starts-today`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/rosters/previews/find-shift-cover.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/rosters/previews/find-shift-cover-phone.jpg)
 
 ## Anatomy
 
@@ -76,14 +76,14 @@ The shifts stand side by side on top. Each person takes two lines, with the butt
 
 ## The same job elsewhere
 
-- phone: The asked person gets a message with the shift, pay, Yes and Cannot. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/)
-- watch: “Can you work today 4 to 10?” with two buttons. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/notification-centres-on-watch/)
+- phone: The asked person gets a message with the shift, pay, Yes and Cannot. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/)
+- watch: “Can you work today 4 to 10?” with two buttons. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/)
 - voice: “Who can cover Jordan tonight?” Names the first three with a reason, and calls the one you choose.
-- car: Read aloud on the way to work: who is off, who could come, call them. See [Notification centre in a car](https://mj1618.github.io/handfeel-ui-library/components/car/notification-centres-on-car/component.json): While driving: three rows that say what kind, read aloud on request. The rest waits until you park. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/notification-centres-on-car/)
+- car: Read aloud on the way to work: who is off, who could come, call them. See [Notification centre in a car](https://mj1618.github.io/handfeel-ux-library/components/car/notification-centres-on-car/component.json): While driving: three rows that say what kind, read aloud on request. The rest waits until you park. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/notification-centres-on-car/)
 
 ## Also consider
 
-- [Open shifts and swaps](https://mj1618.github.io/handfeel-ui-library/index/types/rosters/open-shifts-and-swaps.md): Staff take open shifts, or swap and give away their own, without calling the planner.
-- [Roster by role](https://mj1618.github.io/handfeel-ui-library/index/types/rosters/roster-by-role.md): Rows are the shifts you need, by role. Press an empty one to see who can work it.
-- [Suggested staff and times](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/suggested-people-and-times.md) in Team and resource planners: Choose a job and get a short ranked list: this person, at this time, for these reasons.
-- Alternative to [Manager team dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/hr-screen/manager-team-dashboard.md) in HR screens: What a team lead must settle, most urgent first and answered in place; beside it, who is in today.
+- [Open shifts and swaps](https://mj1618.github.io/handfeel-ux-library/index/types/rosters/open-shifts-and-swaps.md): Staff take open shifts, or swap and give away their own, without calling the planner.
+- [Roster by role](https://mj1618.github.io/handfeel-ux-library/index/types/rosters/roster-by-role.md): Rows are the shifts you need, by role. Press an empty one to see who can work it.
+- [Suggested staff and times](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/suggested-people-and-times.md) in Team and resource planners: Choose a job and get a short ranked list: this person, at this time, for these reasons.
+- Alternative to [Manager team dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/hr-screen/manager-team-dashboard.md) in HR screens: What a team lead must settle, most urgent first and answered in place; beside it, who is in today.

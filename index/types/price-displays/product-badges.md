@@ -3,7 +3,7 @@
 
 One word on the picture: Sale, New, Bestseller or Sold out. Never two.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/price-displays.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/price-displays.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lists and shop pages with more than about ten products
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Seen while scrolling; Saves opening things that are sold out; Easy to add to any card
 - Costs: Covers a corner of the picture; Needs rules, or everything gets one; People learn to ignore them
 - Seen in: Shopify themes, Square Online, Most shops
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/price-displays/product-badges.html (add `?state=none`, `?state=sold-out-wins`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/price-displays/previews/product-badges.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/price-displays/previews/product-badges-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/price-displays/product-badges.html (add `?state=none`, `?state=sold-out-wins`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/price-displays/previews/product-badges.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/price-displays/previews/product-badges-phone.jpg)
 
 ## Anatomy
 
@@ -73,6 +73,6 @@ Same corner and size in a list with two columns. The text stays at 14 px.
 
 ## Also consider
 
-- [Status badges and tags](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md): Show what state something is in, or which tags it has, and whether somebody must act.
-- [New or Beta label](https://mj1618.github.io/handfeel-ui-library/index/types/count-badges/new-or-beta-label.md) in Count badges, unread and new marks: A small word beside a feature: New, Beta, Updated.
-- [Stock and delivery date messages](https://mj1618.github.io/handfeel-ui-library/index/types/stock-delivery-messages.md): Tell shoppers whether they can have it, and which day it arrives.
+- [Status badges and tags](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels.md): Show what state something is in, or which tags it has, and whether somebody must act.
+- [New or Beta label](https://mj1618.github.io/handfeel-ux-library/index/types/count-badges/new-or-beta-label.md) in Count badges, unread and new marks: A small word beside a feature: New, Beta, Updated.
+- [Stock and delivery date messages](https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages.md): Tell shoppers whether they can have it, and which day it arrives.

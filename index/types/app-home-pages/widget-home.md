@@ -3,7 +3,7 @@
 
 Shows short blocks for tasks, meetings, updates and recent items that you can rearrange.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with several kinds of content and people in different roles
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A bit of everything in one look; Suits different roles without a page for each; One slow or broken source does not take the page
 - Costs: Nothing leads, so the eye has to choose every time; Few people ever change it, so the original order must be right; Turns into a long page on a phone
 - Seen in: Adobe Workfront, Notion
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/widget-home.html (add `?state=customise`, `?state=part-failed`, `?state=first-day`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/widget-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/widget-home-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/app-home-pages/widget-home.html (add `?state=customise`, `?state=part-failed`, `?state=first-day`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/app-home-pages/previews/widget-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/app-home-pages/previews/widget-home-phone.jpg)
 
 ## Anatomy
 
@@ -71,15 +71,15 @@ One column: first the wide column, then the narrow one. Dates of tasks move unde
 
 ## The same job elsewhere
 
-- phone: Widgets on the home screen of the phone itself, each with one block and sizes that show more or less. See [Breakpoint Widget Resizer](https://mj1618.github.io/handfeel-ui-library/components/phone/breakpoint-widget-resizer/component.json): Hold a home-screen widget, drag the dots on its outline, and watch it re-compose at every grid size. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/breakpoint-widget-resizer/)
+- phone: Widgets on the home screen of the phone itself, each with one block and sizes that show more or less. See [Breakpoint Widget Resizer](https://mj1618.github.io/handfeel-ux-library/components/phone/breakpoint-widget-resizer/component.json): Hold a home-screen widget, drag the dots on its outline, and watch it re-compose at every grid size. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/breakpoint-widget-resizer/)
 - tablet: The same two columns in landscape, one column in portrait.
 
 ## Also consider
 
-- [Customisable widget dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/arrange-it-yourself.md) in Dashboards: Add, move, resize and remove widgets until the dashboard suits you.
-- [My work today](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/my-work-today.md): Lists your late tasks, today’s tasks and your meetings in the order of the day.
-- [Recent and starred](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/recent-and-starred.md): Shows the last thing you had open, then what you starred, then everything recent.
-- Alternative to [Greeting with today’s agenda](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/greeting-and-agenda.md): Says good morning, gives the day in three figures, then your hours and tasks.
+- [Customisable widget dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/arrange-it-yourself.md) in Dashboards: Add, move, resize and remove widgets until the dashboard suits you.
+- [My work today](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/my-work-today.md): Lists your late tasks, today’s tasks and your meetings in the order of the day.
+- [Recent and starred](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/recent-and-starred.md): Shows the last thing you had open, then what you starred, then everything recent.
+- Alternative to [Greeting with today’s agenda](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/greeting-and-agenda.md): Says good morning, gives the day in three figures, then your hours and tasks.
 
 ## Tested by agents, not by people
 

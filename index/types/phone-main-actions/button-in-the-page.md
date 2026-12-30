@@ -3,7 +3,7 @@
 
 A normal button in the page. Scroll past it, and the same button waits at the bottom.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/phone-main-actions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/phone-main-actions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Product pages, bookings, landing pages and long records, where people read before they act.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The button stands next to what explains it; No bar while the real button is in view; Works in any web page, no app frame needed
 - Costs: Two copies to keep the same; Moves: people may look for it where it was; While it sticks it takes 70 px like a bar
 - Seen in: Shop product pages with a sticky add to cart
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-main-actions/button-in-the-page.html (add `?state=scrolled`, `?state=end`, `?state=order`, `?state=form`, `?state=empty`, `?state=no-permission`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-main-actions/previews/button-in-the-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-main-actions/previews/button-in-the-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-main-actions/button-in-the-page.html (add `?state=scrolled`, `?state=end`, `?state=order`, `?state=form`, `?state=empty`, `?state=no-permission`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-main-actions/previews/button-in-the-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-main-actions/previews/button-in-the-page-phone.jpg)
 
 ## Anatomy
 
@@ -71,10 +71,10 @@ This is the phone form. On a computer the column with the button can stick at th
 ## The same job elsewhere
 
 - tablet: The buy box or summary sticks in a column at the side.
-- desktop: The box with price and button stays in view beside the text. See [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
+- desktop: The box with price and button stays in view beside the text. See [Product pages](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
 
 ## Also consider
 
-- [Sticky bottom bar with the main button](https://mj1618.github.io/handfeel-ui-library/index/types/phone-main-actions/sticky-bottom-bar.md): A bar fixed at the bottom with one wide button, and room for the amount beside it.
-- [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
-- [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action.md): Take the next step or get in touch, without giving more than needed.
+- [Sticky bottom bar with the main button](https://mj1618.github.io/handfeel-ux-library/index/types/phone-main-actions/sticky-bottom-bar.md): A bar fixed at the bottom with one wide button, and room for the amount beside it.
+- [Product pages](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
+- [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action.md): Take the next step or get in touch, without giving more than needed.

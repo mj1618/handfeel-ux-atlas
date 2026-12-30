@@ -3,7 +3,7 @@
 
 Everyone’s sign-ins in a table. Odd ones are marked, and open with the reasons.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/security-settings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/security-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Admins who watch over accounts, or must answer an auditor or an insurer.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Finds the two that matter among hundreds; Reasons and a usual sign-in side by side make the decision quick; Same table answers audit questions
 - Costs: Good risk rules take work and tuning; Shows where people are: tell staff that it is kept, and for how long; Useless if nobody is told when something odd turns up
 - Seen in: Microsoft Entra, Google Workspace
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/security-settings/sign-in-log-with-risk.html (add `?state=need-a-look`, `?state=detail`, `?state=no-match`, `?state=nothing`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/security-settings/previews/sign-in-log-with-risk.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/security-settings/previews/sign-in-log-with-risk-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/sign-in-log-with-risk.html (add `?state=need-a-look`, `?state=detail`, `?state=no-match`, `?state=nothing`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/previews/sign-in-log-with-risk.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/previews/sign-in-log-with-risk-phone.jpg)
 
 ## Anatomy
 
@@ -81,7 +81,7 @@ Rows become cards with name, time, place and the mark. A normal sign-in shows no
 
 ## Also consider
 
-- [Searchable audit log](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/log-for-everyone.md) in Change history and audit logs: One list of everything everybody did, narrowed by name, kind of change and date.
-- [Sign-in history for one person](https://mj1618.github.io/handfeel-ui-library/index/types/security-settings/sign-in-history.md): Your own sign-ins by day. Say “This was not me” and it helps you lock them out.
-- [Logs, errors and traces](https://mj1618.github.io/handfeel-ui-library/index/types/log-explorers.md): Find out what went wrong in a system, when it began and whom it hit.
-- Alternative to [Emergency lock-down](https://mj1618.github.io/handfeel-ui-library/index/types/security-settings/emergency-lock-down.md): One red button cuts a person’s devices, links, apps and keys at once.
+- [Searchable audit log](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/log-for-everyone.md) in Change history and audit logs: One list of everything everybody did, narrowed by name, kind of change and date.
+- [Sign-in history for one person](https://mj1618.github.io/handfeel-ux-library/index/types/security-settings/sign-in-history.md): Your own sign-ins by day. Say “This was not me” and it helps you lock them out.
+- [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers.md): Find out what went wrong in a system, when it began and whom it hit.
+- Alternative to [Emergency lock-down](https://mj1618.github.io/handfeel-ux-library/index/types/security-settings/emergency-lock-down.md): One red button cuts a person’s devices, links, apps and keys at once.

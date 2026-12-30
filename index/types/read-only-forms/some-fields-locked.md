@@ -3,7 +3,7 @@
 
 Most fields are open. Each locked one has a lock and says who or what sets it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/read-only-forms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Records whose values come partly from another system, a plan, a manager or a finished step.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People do what they may without asking; Each reason leads to the place or person that can change it; Mistakes in imported values get reported
 - Costs: Rules per field have to be kept right, in the page and on the server; Many locks make the form look forbidding
 - Seen in: Notion
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/some-fields-locked.html (add `?state=locked-meanwhile`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/previews/some-fields-locked.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/previews/some-fields-locked-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/some-fields-locked.html (add `?state=locked-meanwhile`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/previews/some-fields-locked.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/previews/some-fields-locked-phone.jpg)
 
 ## Anatomy
 
@@ -73,6 +73,6 @@ One column. The reason stays under its field. The links have a 44 px target.
 
 ## Also consider
 
-- [Read-only and disabled fields](https://mj1618.github.io/handfeel-ui-library/index/types/read-only-forms/read-only-fields.md): The same form with quiet boxes: you can select and copy, but not type.
-- [Ask to edit](https://mj1618.github.io/handfeel-ui-library/index/types/read-only-forms/ask-to-edit.md): You can only view. "Ask to edit" sends a request, and the form opens once it is accepted.
-- [Roles and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md): Decide who may see and do what, and check that it is right.
+- [Read-only and disabled fields](https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms/read-only-fields.md): The same form with quiet boxes: you can select and copy, but not type.
+- [Ask to edit](https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms/ask-to-edit.md): You can only view. "Ask to edit" sends a request, and the form opens once it is accepted.
+- [Roles and permissions](https://mj1618.github.io/handfeel-ux-library/index/types/permissions.md): Decide who may see and do what, and check that it is right.

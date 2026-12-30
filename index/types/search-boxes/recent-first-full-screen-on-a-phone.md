@@ -3,7 +3,7 @@
 
 Press the field and search fills the phone screen, with your last searches ready to press.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phones, in shops and business tools, where typing is slow and people look for the same things again.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A repeated search takes two presses and no typing; The keyboard and the results never fight for room; Newcomers see popular searches instead of an empty screen
 - Costs: The page disappears, so nothing can be compared with it; Other people who hold the phone see what was searched; One more step to go back through
 - Seen in: Material Design on Android (search view), Android search dialog (recent searches)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/recent-first-full-screen-on-a-phone.html (add `?state=closed`, `?state=typing`, `?state=results`, `?state=first-time`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/recent-first-full-screen-on-a-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/recent-first-full-screen-on-a-phone-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/search-boxes/recent-first-full-screen-on-a-phone.html (add `?state=closed`, `?state=typing`, `?state=results`, `?state=first-time`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/search-boxes/previews/recent-first-full-screen-on-a-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/search-boxes/previews/recent-first-full-screen-on-a-phone-phone.jpg)
 
 ## Anatomy
 
@@ -80,15 +80,15 @@ This is the phone form. Rows are 48 px high and the small buttons 44 px. Give ea
 
 ## The same job elsewhere
 
-- phone: In an app of its own: the field stands at the bottom, above the keyboard. See [Search on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/search-boxes-on-phone/component.json): The search field sits at the bottom, above the keyboard, and one search covers customers, items and orders. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/search-boxes-on-phone/)
-- tablet: The recent searches open in a panel; the page stays in view. See [Search on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/search-boxes-on-tablet/component.json): Results narrow in the left column while the order you opened stays on the right, with the matching lines marked. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/search-boxes-on-tablet/)
-- watch: The last searches come first there too, then dictation. See [Search on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/search-boxes-on-watch/component.json): Say a name, or turn the crown through the few letters that still lead somewhere, and get the nearest five. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/search-boxes-on-watch/)
-- tv: Recent searches beside the letters, picked with the remote. See [Search on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/search-boxes-on-tv/component.json): Letters on the left, films on the right: results change with each letter, and one press finishes the word. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/search-boxes-on-tv/)
-- desktop: A panel under the field shows the last searches when it is empty. See [Search with autosuggest](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/suggests-as-you-type.md): A panel under the field suggests searches and shows top products as you type.
+- phone: In an app of its own: the field stands at the bottom, above the keyboard. See [Search on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/search-boxes-on-phone/component.json): The search field sits at the bottom, above the keyboard, and one search covers customers, items and orders. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/search-boxes-on-phone/)
+- tablet: The recent searches open in a panel; the page stays in view. See [Search on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/search-boxes-on-tablet/component.json): Results narrow in the left column while the order you opened stays on the right, with the matching lines marked. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/search-boxes-on-tablet/)
+- watch: The last searches come first there too, then dictation. See [Search on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/search-boxes-on-watch/component.json): Say a name, or turn the crown through the few letters that still lead somewhere, and get the nearest five. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/search-boxes-on-watch/)
+- tv: Recent searches beside the letters, picked with the remote. See [Search on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/search-boxes-on-tv/component.json): Letters on the left, films on the right: results change with each letter, and one press finishes the word. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/search-boxes-on-tv/)
+- desktop: A panel under the field shows the last searches when it is empty. See [Search with autosuggest](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/suggests-as-you-type.md): A panel under the field suggests searches and shows top products as you type.
 
 ## Also consider
 
-- [Search with autosuggest](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/suggests-as-you-type.md): A panel under the field suggests searches and shows top products as you type.
-- [Expanding search button](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/expanding-search.md): Only a magnifier shows; press it and a search field opens over the bar.
-- [Live list filter](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/narrows-the-list.md): The list below gets shorter with every letter you type.
-- [Quick actions sheet](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/phone-quick-actions.md) in Launchers and command menus: On a phone, one button opens a sheet with the most likely actions.
+- [Search with autosuggest](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/suggests-as-you-type.md): A panel under the field suggests searches and shows top products as you type.
+- [Expanding search button](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/expanding-search.md): Only a magnifier shows; press it and a search field opens over the bar.
+- [Live list filter](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/narrows-the-list.md): The list below gets shorter with every letter you type.
+- [Quick actions sheet](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/phone-quick-actions.md) in Launchers and command menus: On a phone, one button opens a sheet with the most likely actions.

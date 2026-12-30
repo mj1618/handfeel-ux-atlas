@@ -3,7 +3,7 @@
 
 A short list for title and pronouns, with room for own words and for none.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Team profiles, member and patient records, and letters that are addressed formally.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People are addressed the way they want; Own words fit without a list that grows for ever; Leaving it empty is a normal answer
 - Costs: One or two more questions that most people skip; A title can give away gender and marital status; Own words cannot be put into every sentence: your texts need a form without pronouns
 - Seen in: GitHub profile (fixed and custom pronouns), GOV.UK Design System (advises against a title; if needed, an optional text field)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/personal-details-fields/title-and-pronouns.html (add `?state=try-it`, `?state=own-words`, `?state=left-out`, `?state=saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/personal-details-fields/previews/title-and-pronouns.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/personal-details-fields/previews/title-and-pronouns-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/personal-details-fields/title-and-pronouns.html (add `?state=try-it`, `?state=own-words`, `?state=left-out`, `?state=saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/personal-details-fields/previews/title-and-pronouns.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/personal-details-fields/previews/title-and-pronouns-phone.jpg)
 
 ## Anatomy
 
@@ -87,6 +87,6 @@ The same in one column. The title box takes the full width and every radio row i
 
 ## Also consider
 
-- [Full name field](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields/full-name-field.md): One field takes a name of any shape. A second asks what to call you.
-- [First and last name](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields/first-and-last-name.md): Two or three fields, for a ticket, a law or payroll that needs the parts.
-- [Sensitive personal questions](https://mj1618.github.io/handfeel-ui-library/index/types/surveys/sensitive-question.md) in Surveys: Gender, background or health, each with its reason, own words and “Prefer not to say”.
+- [Full name field](https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields/full-name-field.md): One field takes a name of any shape. A second asks what to call you.
+- [First and last name](https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields/first-and-last-name.md): Two or three fields, for a ticket, a law or payroll that needs the parts.
+- [Sensitive personal questions](https://mj1618.github.io/handfeel-ux-library/index/types/surveys/sensitive-question.md) in Surveys: Gender, background or health, each with its reason, own words and “Prefer not to say”.

@@ -3,7 +3,7 @@
 
 Events sit left to right on a date scale, so gaps between them are visible.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/timelines.md
 Rebuild it with the product's own components. 
 
 - Best for: Milestones of an order, contract or project, and a year at a glance.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Long waits and busy weeks are seen at once; Past, today and planned on one line; A whole year fits on one screen
 - Costs: Milestones only: the very latest small event is not on it; Room for a few words per event; Weak on a phone; Labels collide, so crowded events become numbers; Gaps are seen, but not why they are there or who was waited for
 - Seen in: SAP UI5 Web Components, horizontal layout, vis.js Timeline
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/horizontal-timeline.html (add `?state=quarter`, `?state=year`, `?state=few`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/horizontal-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/horizontal-timeline-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/timelines/horizontal-timeline.html (add `?state=quarter`, `?state=year`, `?state=few`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/timelines/previews/horizontal-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/timelines/previews/horizontal-timeline-phone.jpg)
 
 ## Anatomy
 
@@ -73,19 +73,19 @@ Labels go away: a scale with dots of 44 px, and the card with Previous and Next 
 
 ## The same job elsewhere
 
-- phone: Usually better turned upright, with the waiting time written between events: "12 days later". See [Timeline with waiting times](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/waiting-times.md): Between events it says how long nothing happened, and who it was waiting for.
+- phone: Usually better turned upright, with the waiting time written between events: "12 days later". See [Timeline with waiting times](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/waiting-times.md): Between events it says how long nothing happened, and who it was waiting for.
 - tablet: The same, moved with a finger and zoomed with two.
 - tv: Left and right on the remote go from event to event, the chosen one large.
-- watch: One event at a time, turned through with the crown. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ui-library/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/past-future-button-timeline/)
+- watch: One event at a time, turned through with the crown. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ux-library/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/past-future-button-timeline/)
 
 ## Also consider
 
-- [Basic vertical timeline](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/vertical-timeline.md): Events run down a line, each with what happened and when.
-- [Timeline with upcoming events](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/next-above-past.md): Planned events stand above a Now line and move below it when done.
-- [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ui-library/index/types/gantt.md): Plan work over weeks and months, see what a change does, and tell people honestly where it stands.
-- [Progress and status trackers](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
-- [Company history timeline](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/company-history-timeline.md) in About pages: The years run down the page, each with a title, a short text and often a picture.
-- [Timeline with waiting times](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/waiting-times.md): Between events it says how long nothing happened, and who it was waiting for.
+- [Basic vertical timeline](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/vertical-timeline.md): Events run down a line, each with what happened and when.
+- [Timeline with upcoming events](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/next-above-past.md): Planned events stand above a Now line and move below it when done.
+- [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-library/index/types/gantt.md): Plan work over weeks and months, see what a change does, and tell people honestly where it stands.
+- [Progress and status trackers](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
+- [Company history timeline](https://mj1618.github.io/handfeel-ux-library/index/types/about-pages/company-history-timeline.md) in About pages: The years run down the page, each with a title, a short text and often a picture.
+- [Timeline with waiting times](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/waiting-times.md): Between events it says how long nothing happened, and who it was waiting for.
 
 ## Tested by agents, not by people
 

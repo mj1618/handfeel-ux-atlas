@@ -3,15 +3,15 @@
 
 Apply in steps, then follow a status page until someone approves you.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-up.md
 Rebuild it with the product's own components. 
 
 - Best for: Payments, trade accounts, schools, clinics and anything with rules about who may join
 - Avoid when: A plain account. If you would say yes to everybody, do not make them apply
 - Gains: Room for papers and hard questions; The wait is explained, so fewer people ask how it is going; One missing thing is one thing to send, not a new application
 - Costs: Days instead of seconds, and people drop out; Somebody has to keep the promised day; Many states to build and to test
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/steps-with-approval.html (add `?state=check`, `?state=photo-due`, `?state=in-review`, `?state=more-needed`, `?state=waiting-list`, `?state=approved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/steps-with-approval.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/steps-with-approval-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-up/steps-with-approval.html (add `?state=check`, `?state=photo-due`, `?state=in-review`, `?state=more-needed`, `?state=waiting-list`, `?state=approved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-up/previews/steps-with-approval.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-up/previews/steps-with-approval-phone.jpg)
 
 ## Anatomy
 
@@ -90,13 +90,13 @@ The steps become a bar with only the current name. The box on the right moves un
 
 ## Also consider
 
-- [Step-by-step sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/step-by-step.md): One question per screen: account, company, then plan, with Back and what is left.
-- [Review and submit step](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
-- [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
-- [Single-page sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/one-short-form.md): Email, password and one button. Everything else is asked later.
-- Alternative to [Account type first](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/who-are-you-first.md): Three large cards ask what you want to do, and the form and first page follow from it.
-- Alternative to [Request page with status](https://mj1618.github.io/handfeel-ui-library/index/types/form-sent-pages/request-page.md) in Form sent and thank-you pages: You land on the page of your new request, where the status and all messages will stand.
-- Alternative to [Required steps, then optional ones](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/musts-then-extras.md) in Setup checklists: Three required steps, then “You can start now”, with the optional ones kept quiet below.
+- [Step-by-step sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/step-by-step.md): One question per screen: account, company, then plan, with Back and what is left.
+- [Review and submit step](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
+- [Stepper wizard](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
+- [Single-page sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/one-short-form.md): Email, password and one button. Everything else is asked later.
+- Alternative to [Account type first](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/who-are-you-first.md): Three large cards ask what you want to do, and the form and first page follow from it.
+- Alternative to [Request page with status](https://mj1618.github.io/handfeel-ux-library/index/types/form-sent-pages/request-page.md) in Form sent and thank-you pages: You land on the page of your new request, where the status and all messages will stand.
+- Alternative to [Required steps, then optional ones](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/musts-then-extras.md) in Setup checklists: Three required steps, then “You can start now”, with the optional ones kept quiet below.
 
 ## Tested by agents, not by people
 

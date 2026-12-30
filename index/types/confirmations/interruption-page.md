@@ -3,7 +3,7 @@
 
 A full page in another colour says one thing. One button goes on, a link goes back.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/confirmations.md
 Rebuild it with the product's own components. 
 
 - Best for: Final or unlikely steps inside long applications and services, for people who come once and often on a phone.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Cannot be missed: the whole page changes; Back in the browser returns to the list, and a reload or a link works; Large type and room, also on a small phone or with zoomed text; No trapped focus, no scroll inside a window
 - Costs: The list is out of sight while you decide; Room for one point only, so details are left out; Heavy: seen often, it is pressed through unread; Two page loads for one small act
 - Seen in: GOV.UK Design System: Interruption pages, NHS design system: Interruption page, Ministry of Justice Design System: Interruption card
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/interruption-page.html (add `?state=unusual`, `?state=long-name`, `?state=working`, `?state=failed`, `?state=already-gone`, `?state=deleted`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/interruption-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/interruption-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/confirmations/interruption-page.html (add `?state=unusual`, `?state=long-name`, `?state=working`, `?state=failed`, `?state=already-gone`, `?state=deleted`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/confirmations/previews/interruption-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/confirmations/previews/interruption-page-phone.jpg)
 
 ## Anatomy
 
@@ -78,17 +78,17 @@ The same page. The panel fills the width, the heading is 24 px, the button takes
 
 ## The same job elsewhere
 
-- phone: The same page between two questions, with the swipe back of the phone. See [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- phone: The same page between two questions, with the swipe back of the phone. See [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - tv: The usual form there: a full screen with two large answers, the safe one in focus.
 - kiosk: A full screen in another colour with two large buttons; without an answer it returns to the start.
 - watch: One full screen with one sentence, the act below it and the crown to go back.
 
 ## Also consider
 
-- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md): A dialog lists what will be lost and who is affected before you confirm.
-- [Confirm only when unusual](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/ask-only-when-unusual.md): Ordinary deletions go at once. It asks only when something is unusual, and shows what.
-- [Warning you may ignore (non-blocking)](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/warn-but-allow.md) in Validation and errors: An unusual value gets a warning with two buttons: change it or keep it.
-- [Review and submit step](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
+- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/say-what-it-does.md): A dialog lists what will be lost and who is affected before you confirm.
+- [Confirm only when unusual](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/ask-only-when-unusual.md): Ordinary deletions go at once. It asks only when something is unusual, and shows what.
+- [Warning you may ignore (non-blocking)](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/warn-but-allow.md) in Validation and errors: An unusual value gets a warning with two buttons: change it or keep it.
+- [Review and submit step](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
 
 ## Tested by agents, not by people
 

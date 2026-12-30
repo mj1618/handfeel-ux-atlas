@@ -3,7 +3,7 @@
 
 A search box and one filter stand in the heading and narrow the list below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/section-headings.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/section-headings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A list of 10 to a few hundred rows inside a page: invoices, members, files.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Finding starts at the list, with no extra bar; 3 of 12 shows that something is hidden; Search and filter work together
 - Costs: Leaves little room for a button; More than two filters need a bar of their own
 - Seen in: AWS console collections
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/section-headings/heading-with-search-and-filter.html (add `?state=searched`, `?state=filtered`, `?state=no-match`, `?state=few`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/section-headings/previews/heading-with-search-and-filter.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/section-headings/previews/heading-with-search-and-filter-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-headers/section-headings/heading-with-search-and-filter.html (add `?state=searched`, `?state=filtered`, `?state=no-match`, `?state=few`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-headers/section-headings/previews/heading-with-search-and-filter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-headers/section-headings/previews/heading-with-search-and-filter-phone.jpg)
 
 ## Anatomy
 
@@ -69,13 +69,13 @@ The title has the first line, search and filter share the second. When even that
 
 ## The same job elsewhere
 
-- phone: A magnifier in the heading that opens a search box over it. See [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
+- phone: A magnifier in the heading that opens a search box over it. See [Search and results](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
 - desktop: The same, with Ctrl or Command F for the list in focus.
 - voice: Say: show unpaid invoices.
 
 ## Also consider
 
-- [Filter dropdown bar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
-- [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
-- [Page header with key figures](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-with-figures.md) in Page headers: Up to four counts under the title. Press one to filter the list to those rows.
-- Alternative to [Compact toolbar with icon buttons](https://mj1618.github.io/handfeel-ui-library/index/types/list-toolbars/icon-tools.md) in Toolbars over tables and lists: Title at the left, tools as small icons at the right; search and filters open when pressed.
+- [Filter dropdown bar](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
+- [Search and results](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
+- [Page header with key figures](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers/title-with-figures.md) in Page headers: Up to four counts under the title. Press one to filter the list to those rows.
+- Alternative to [Compact toolbar with icon buttons](https://mj1618.github.io/handfeel-ux-library/index/types/list-toolbars/icon-tools.md) in Toolbars over tables and lists: Title at the left, tools as small icons at the right; search and filters open when pressed.

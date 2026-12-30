@@ -3,7 +3,7 @@
 
 The page lists only questions, and each one links to a page with the full answer.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Answers with steps, pictures or several cases, and questions people type into a web search.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Thirty questions in three columns fit in one screen, with nothing else on the page to read past; Room for steps with pictures, different cases, related questions and "Was this helpful?"; Each answer has its own title and address: good to send, to print and to find from outside; One page is one text to keep up, with its own numbers: read, helped, did not help
 - Costs: A new page and a way back for every answer; A short answer looks lost on its page; Somebody with three questions loads seven pages; The find command of the browser sees the questions, not the answers
 - Seen in: U.S. Copyright Office
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/faq-links-to-answer-pages.html (add `?state=answer-page`, `?state=short-answer`, `?state=old-link`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/previews/faq-links-to-answer-pages.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/previews/faq-links-to-answer-pages-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/faq-pages/faq-links-to-answer-pages.html (add `?state=answer-page`, `?state=short-answer`, `?state=old-link`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/faq-pages/previews/faq-links-to-answer-pages.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/faq-pages/previews/faq-links-to-answer-pages-phone.jpg)
 
 ## Anatomy
 
@@ -79,21 +79,21 @@ The list is one column; every question is a line of 48 px with 16 px text. The a
 
 ## The same job elsewhere
 
-- phone: List, then answer with a back arrow; steps with pictures, one screen each if they are followed on the same phone. See [Step-by-step help article](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/steps-to-follow.md) in Help centres, articles and portals: Every step has a picture; the current one is marked and a bar takes you to the next.
-- tablet: The list stays at the left and the answer opens at the right: no way back needed. See [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- phone: List, then answer with a back arrow; steps with pictures, one screen each if they are followed on the same phone. See [Step-by-step help article](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/steps-to-follow.md) in Help centres, articles and portals: Every step has a picture; the current one is marked and a bar takes you to the next.
+- tablet: The list stays at the left and the answer opens at the right: no way back needed. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - kiosk: Each answer is one screen with a large back button and a code to take it along on the phone.
 - voice: Says the short answer, then offers to send the steps to the phone.
 - watch: Only the steps, one a screen, when they are followed with both hands busy.
 
 ## Also consider
 
-- [Help article with side navigation](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/help-article-with-side-navigation.md) in Help centres, articles and portals: The article stands between a list of all articles and the headings of this page.
-- [FAQ accordion](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-accordion.md): Questions are closed lines; press one and its answer opens right below.
-- [Article and blog post pages](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
-- [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
-- Alternative to [Best answer first (Q&A)](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/best-answer-first.md) in Discussion and question pages: The accepted answer comes right under the question, the others follow by votes.
-- Alternative to [Help topics grid](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/help-topics-grid.md) in Help centres, articles and portals: Eight topics as cards, each with the three articles people read most.
-- Alternative to [FAQ with all answers open](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/open-question-list.md): Every answer is open on one page, with a list of links to jump from on top.
+- [Help article with side navigation](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/help-article-with-side-navigation.md) in Help centres, articles and portals: The article stands between a list of all articles and the headings of this page.
+- [FAQ accordion](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages/faq-accordion.md): Questions are closed lines; press one and its answer opens right below.
+- [Article and blog post pages](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
+- [Documentation pages](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
+- Alternative to [Best answer first (Q&A)](https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages/best-answer-first.md) in Discussion and question pages: The accepted answer comes right under the question, the others follow by votes.
+- Alternative to [Help topics grid](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/help-topics-grid.md) in Help centres, articles and portals: Eight topics as cards, each with the three articles people read most.
+- Alternative to [FAQ with all answers open](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages/open-question-list.md): Every answer is open on one page, with a list of links to jump from on top.
 
 ## Tested by agents, not by people
 

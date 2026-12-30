@@ -3,7 +3,7 @@
 
 What fills your storage, largest first. Tick files and see how much space you win.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/file-managers.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with a storage limit that people reach: shared drives, media libraries, mail, design and video tools
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A full storage has a way out other than paying: exact copies are ticked on arrival; Every tick shows what it wins, so people can stop when it is enough; Files that are still used are marked, and never ticked by a select all
 - Costs: Needs a job that compares files, and a record of who opened what; Not opened does not mean not needed, so old files still have to be looked at; The space comes back only when the trash is emptied, which has to be explained each time
 - Seen in: Google One, Google Drive, Windows, Google Photos
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/storage-cleanup.html (add `?state=videos`, `?state=old-files`, `?state=still-used`, `?state=moved`, `?state=freed`, `?state=full`, `?state=counting`, `?state=nothing-to-clean`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/storage-cleanup.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/storage-cleanup-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/file-managers/storage-cleanup.html (add `?state=videos`, `?state=old-files`, `?state=still-used`, `?state=moved`, `?state=freed`, `?state=full`, `?state=counting`, `?state=nothing-to-clean`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/file-managers/previews/storage-cleanup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/file-managers/previews/storage-cleanup-phone.jpg)
 
 ## Anatomy
 
@@ -93,7 +93,7 @@ The same order in one column. Who opened a file and when moves below its folder,
 
 ## The same job elsewhere
 
-- phone: The same list in one column. For old photos, one at a time: swipe to the trash or keep, with the space won on top. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/)
+- phone: The same list in one column. For old photos, one at a time: swipe to the trash or keep, with the space won on top. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
 - desktop: In the storage settings of the computer: the same groups for the disk, with Show in folder on every file.
 - tv: Recordings, longest first, with the hours you win. Watched ones come first, and OK deletes.
 - terminal: Folders by size, largest first. Go in with the arrow keys, mark with d, and the last line adds up what is marked.
@@ -101,13 +101,13 @@ The same order in one column. Who opened a file and when moves below its folder,
 
 ## Also consider
 
-- [Trash with restore](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/bin-with-days.md): A list of deleted files with the days left, and Put back on every row.
-- [Limit warning in context](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/told-in-time.md) in Usage and limits: When an upload will not fit, it says so before it starts and offers ways to finish.
-- [Media clean-up list](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/media-clean-up-list.md) in Media library pages: Not all files, only what is wrong with them, and each row has its fix in it.
-- [Usage meters with reset date](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.
-- Alternative to [Segmented bar by kind](https://mj1618.github.io/handfeel-ui-library/index/types/meters-gauges/bar-in-parts.md) in Meters and gauges: One bar is split into what fills it, with free space at the end and a list below.
-- Alternative to [Storage by kind](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/storage-by-kind.md) in Storage, backups and deletion: One bar shows what fills the space. Open a kind to see its largest files first.
-- Alternative to [Suggested clean-up](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/suggested-clean-up.md) in Storage, backups and deletion: Groups that are safe to remove, already ticked. One button frees the space.
+- [Trash with restore](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/bin-with-days.md): A list of deleted files with the days left, and Put back on every row.
+- [Limit warning in context](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/told-in-time.md) in Usage and limits: When an upload will not fit, it says so before it starts and offers ways to finish.
+- [Media clean-up list](https://mj1618.github.io/handfeel-ux-library/index/types/media-library-pages/media-clean-up-list.md) in Media library pages: Not all files, only what is wrong with them, and each row has its fix in it.
+- [Usage meters with reset date](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.
+- Alternative to [Segmented bar by kind](https://mj1618.github.io/handfeel-ux-library/index/types/meters-gauges/bar-in-parts.md) in Meters and gauges: One bar is split into what fills it, with free space at the end and a list below.
+- Alternative to [Storage by kind](https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups/storage-by-kind.md) in Storage, backups and deletion: One bar shows what fills the space. Open a kind to see its largest files first.
+- Alternative to [Suggested clean-up](https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups/suggested-clean-up.md) in Storage, backups and deletion: Groups that are safe to remove, already ticked. One button frees the space.
 
 ## Tested by agents, not by people
 

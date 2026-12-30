@@ -3,7 +3,7 @@
 
 Wait on one page until the sale opens. Then you get a place and it counts down to your turn.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/queues-check-in.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Concert tickets, new products, course sign-up and vaccination dates that all want at once.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The site stays up; Nobody wins by reloading; People see early if it is worth waiting
 - Costs: Hard to believe that it is fair; A long wait for nothing if all is sold
 - Seen in: Queue-it, Ticketmaster, Cloudflare Waiting Room
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/queues-check-in/waiting-room-before-a-sale.html (add `?state=queue`, `?state=nearly`, `?state=paused`, `?state=your-turn`, `?state=sold-out`, `?state=too-late`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/queues-check-in/previews/waiting-room-before-a-sale.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/queues-check-in/previews/waiting-room-before-a-sale-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/queues-check-in/waiting-room-before-a-sale.html (add `?state=queue`, `?state=nearly`, `?state=paused`, `?state=your-turn`, `?state=sold-out`, `?state=too-late`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/queues-check-in/previews/waiting-room-before-a-sale.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/queues-check-in/previews/waiting-room-before-a-sale-phone.jpg)
 
 ## Anatomy
 
@@ -82,6 +82,6 @@ The same page. The screen may sleep: the text brings people back.
 
 ## Also consider
 
-- [My place in the queue](https://mj1618.github.io/handfeel-ui-library/index/types/queues-check-in/queue-status-page.md): A page with your place, the minutes left and when to be back. A text comes when you are next.
-- [Countdown with days, hours, minutes](https://mj1618.github.io/handfeel-ui-library/index/types/countdowns/days-hours-countdown.md) in Countdowns and time left: Large numbers count down to one moment: 6 days, 09 hours, 19 minutes, 00 seconds.
-- [Ticket checkout with a hold timer](https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details/ticket-checkout-with-timer.md) in Traveller details and places: Date, seats, names, pay. The summary shows how long your seats are kept.
+- [My place in the queue](https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in/queue-status-page.md): A page with your place, the minutes left and when to be back. A text comes when you are next.
+- [Countdown with days, hours, minutes](https://mj1618.github.io/handfeel-ux-library/index/types/countdowns/days-hours-countdown.md) in Countdowns and time left: Large numbers count down to one moment: 6 days, 09 hours, 19 minutes, 00 seconds.
+- [Ticket checkout with a hold timer](https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details/ticket-checkout-with-timer.md) in Traveller details and places: Date, seats, names, pay. The summary shows how long your seats are kept.

@@ -3,7 +3,7 @@
 
 Three columns say what comes first, without promising dates. Customers see the same page.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/gantt.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/gantt.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A product or service that changes as you learn, where people ask what is coming and in which order.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No date to break, so the plan can stay honest; Easy to change: move a card; The same cards make a page for customers
 - Costs: Does not answer "when exactly?"; Later fills up unless somebody clears it; Shows no order between teams that wait for each other
 - Seen in: ProdPad
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/gantt/rough-road-map.html (add `?state=quarter`, `?state=shared`, `?state=too-much-now`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/gantt/previews/rough-road-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/gantt/previews/rough-road-map-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/gantt/rough-road-map.html (add `?state=quarter`, `?state=shared`, `?state=too-much-now`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/gantt/previews/rough-road-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/gantt/previews/rough-road-map-phone.jpg)
 
 ## Anatomy
 
@@ -77,16 +77,16 @@ The three columns stand under each other, Now first, all cards at full width. Mo
 ## The same job elsewhere
 
 - phone: Three lists under each other, moved by menu.
-- tablet: Two or three columns side by side, dragged with a finger. See [Board on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/kanban-on-tablet/)
-- tv: The three columns on the wall for the monthly talk. See [Board on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/kanban-on-tv/)
+- tablet: Two or three columns side by side, dragged with a finger. See [Board on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/)
+- tv: The three columns on the wall for the monthly talk. See [Board on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/kanban-on-tv/)
 - kiosk: A board in the shop or lobby with Now and Next, read only.
 
 ## Also consider
 
-- [Public roadmap with shipped items](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/public-roadmap-with-shipped-items.md) in Changelog and release pages: Ideas, plans, current work and shipped items stand side by side, and people vote.
-- [Project timeline by team](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/bars-by-team.md): One lane per team, whole projects as bars. See what runs side by side and where there is a gap.
-- [Board with backlog panel](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/backlog-beside-board.md) in Kanban boards: A ranked list of later work sits beside the board. Send tasks over when ready.
-- [Grouped issue list](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/issue-list.md) in Task lists and task pages: One line per task, grouped by status, with every field changed in the row.
-- Alternative to [Project timeline with dependencies](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/project-timeline-with-dependencies.md) in Project management pages: Tasks as bars on a calendar; move one and see what else moves before you save.
-- Alternative to [Goals and OKR tracker](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/goals-and-how-they-go.md): Each goal has a few numbers with a start and a target. A line on the bar says where they should be today.
-- Alternative to [Implementation timeline case study](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/implementation-timeline-case-study.md) in Case study and customer story pages: Shows the switch week by week: what was done, by whom, and what went wrong.
+- [Public roadmap with shipped items](https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages/public-roadmap-with-shipped-items.md) in Changelog and release pages: Ideas, plans, current work and shipped items stand side by side, and people vote.
+- [Project timeline by team](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/bars-by-team.md): One lane per team, whole projects as bars. See what runs side by side and where there is a gap.
+- [Board with backlog panel](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/backlog-beside-board.md) in Kanban boards: A ranked list of later work sits beside the board. Send tasks over when ready.
+- [Grouped issue list](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/issue-list.md) in Task lists and task pages: One line per task, grouped by status, with every field changed in the row.
+- Alternative to [Project timeline with dependencies](https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen/project-timeline-with-dependencies.md) in Project management pages: Tasks as bars on a calendar; move one and see what else moves before you save.
+- Alternative to [Goals and OKR tracker](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/goals-and-how-they-go.md): Each goal has a few numbers with a start and a target. A line on the bar says where they should be today.
+- Alternative to [Implementation timeline case study](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages/implementation-timeline-case-study.md) in Case study and customer story pages: Shows the switch week by week: what was done, by whom, and what went wrong.

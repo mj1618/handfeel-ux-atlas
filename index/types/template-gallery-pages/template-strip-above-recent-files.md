@@ -3,7 +3,7 @@
 
 One row of starters above your recent projects; a press asks for a name, and it is made.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Tools people open every day to make another one of the same few things: documents, projects, designs, reports
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Two presses from the page people open anyway to a new project; The five you use again and again are right there; Opening an old project and starting a new one share a place
 - Costs: Only five in view, so new templates go unseen; Beyond the five there is only a search and groups: no filters, no collections; Takes 280 px above the list people come for most days
 - Seen in: Google Docs, Sheets and Slides
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/template-strip-above-recent-files.html (add `?state=all-templates`, `?state=first-run`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/previews/template-strip-above-recent-files.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/previews/template-strip-above-recent-files-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/template-gallery-pages/template-strip-above-recent-files.html (add `?state=all-templates`, `?state=first-run`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/template-gallery-pages/previews/template-strip-above-recent-files.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/template-gallery-pages/previews/template-strip-above-recent-files-phone.jpg)
 
 ## Anatomy
 
@@ -82,10 +82,10 @@ The strip scrolls sideways with the third tile cut off, so it is clear that ther
 
 ## Also consider
 
-- [Template grid with filters](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-grid-with-filters.md): A grid of filled-in previews, with search, filters and sorting on top.
-- [Duplicate with leftover check](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/duplicate-with-leftover-check.md): Copy your last project and get a list of what still belongs to the old customer.
-- [Recent and starred](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/recent-and-starred.md) in App home pages: Shows the last thing you had open, then what you starred, then everything recent.
-- [Simple list with search and filters](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/simple-list-with-search-and-filters.md) in List pages (index pages): A search box, one Filter button and plain rows. Nothing to set up.
+- [Template grid with filters](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/template-grid-with-filters.md): A grid of filled-in previews, with search, filters and sorting on top.
+- [Duplicate with leftover check](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/duplicate-with-leftover-check.md): Copy your last project and get a list of what still belongs to the old customer.
+- [Recent and starred](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/recent-and-starred.md) in App home pages: Shows the last thing you had open, then what you starred, then everything recent.
+- [Simple list with search and filters](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/simple-list-with-search-and-filters.md) in List pages (index pages): A search box, one Filter button and plain rows. Nothing to set up.
 
 ## Tested by agents, not by people
 

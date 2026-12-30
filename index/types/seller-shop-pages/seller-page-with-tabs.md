@@ -3,7 +3,7 @@
 
 Cover and name on top; shop, services, reviews and about in tabs below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/seller-shop-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Large marketplaces with every kind of seller, and shops with a lot of each: goods, reviews, services, story.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One frame fits a shop, a repairer and a maker; Each kind of content has a full page, its own tools and its own address; The counts in the tabs say what this seller is about; The shortest full shop page on a phone
 - Costs: What is not in the first tab needs a press, and can be missed; Goods and reviews cannot be seen together; The cover takes 200 px before anything useful; On a phone the last tab is cut off at the edge
 - Seen in: eBay stores: goods, About and Sale as tabs under a wide picture
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/seller-page-with-tabs.html (add `?state=away`, `?state=sold-out`, `?state=new`, `?state=closed`, `?state=renamed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/seller-page-with-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/seller-page-with-tabs-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/seller-shop-pages/seller-page-with-tabs.html (add `?state=away`, `?state=sold-out`, `?state=new`, `?state=closed`, `?state=renamed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/seller-shop-pages/previews/seller-page-with-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/seller-shop-pages/previews/seller-page-with-tabs-phone.jpg)
 
 ## Anatomy
 
@@ -87,16 +87,16 @@ Cover of 112 px, logo of 64 px beside the name, two equal buttons, facts in two 
 
 ## The same job elsewhere
 
-- phone: The same header in one column, with the tabs in a row that scrolls sideways. See [Horizontal tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
+- phone: The same header in one column, with the tabs in a row that scrolls sideways. See [Horizontal tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
 - tablet: The same page with three goods in a row.
 - tv: Tabs on top, moved through with left and right. The grid is under them, and Follow is in the header.
 
 ## Also consider
 
-- [Storefront with product grid](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/seller-storefront-with-product-grid.md): A slim header with the seller, then all their products with kinds beside them.
-- [Profile header with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/profile-header-with-tabs.md) in Public profile pages: Name and picture on top; projects, services, reviews and more in tabs below.
-- [Tabbed record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
-- Alternative to [Reviews-first seller page](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/reviews-first-seller-page.md): Score, star bars and newest reviews come first; products stand beside them.
+- [Storefront with product grid](https://mj1618.github.io/handfeel-ux-library/index/types/seller-shop-pages/seller-storefront-with-product-grid.md): A slim header with the seller, then all their products with kinds beside them.
+- [Profile header with tabs](https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages/profile-header-with-tabs.md) in Public profile pages: Name and picture on top; projects, services, reviews and more in tabs below.
+- [Tabbed record page](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
+- Alternative to [Reviews-first seller page](https://mj1618.github.io/handfeel-ux-library/index/types/seller-shop-pages/reviews-first-seller-page.md): Score, star bars and newest reviews come first; products stand beside them.
 
 ## Tested by agents, not by people
 

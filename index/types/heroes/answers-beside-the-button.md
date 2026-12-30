@@ -3,7 +3,7 @@
 
 Beside the offer and its button, five common questions that open their answer in place.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/heroes.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Other heroes answer the usual doubts (cost, cancelling, is it for me) far down the page, away from the button. Closest things: question sections lower on a page, and shop home pages whose suggested questions start an AI chat. Here written answers open at once beside the button, include what it is not for, and need no chat. It could fail if the questions pull people from the button, or if they have to repair a headline that explains nothing.
@@ -12,8 +12,8 @@ A new idea of this library, not seen in a product yet. Other heroes answer the u
 - Avoid when: Visitors do not yet understand what you offer, or your honest answers would put them off
 - Gains: Doubts are settled beside the button, without scrolling; Only words: cheap to build, easy to change; An honest no saves both sides time; Questions people send in show you what is missing
 - Costs: Questions compete with the main button for attention; Looks like a help page if the headline is weak; Answers go wrong quietly when terms change; On a phone the price is behind a press, unless the line above says it
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/answers-beside-the-button.html (add `?state=honest-no`, `?state=own-question`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/previews/answers-beside-the-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/previews/answers-beside-the-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/heroes/answers-beside-the-button.html (add `?state=honest-no`, `?state=own-question`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/heroes/previews/answers-beside-the-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/heroes/previews/answers-beside-the-button-phone.jpg)
 
 ## Anatomy
 
@@ -80,11 +80,11 @@ Headline, sentence and button first, then the six questions as rows of 48 px, al
 
 ## Also consider
 
-- [FAQ pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md): Help visitors find the answer to a common question without contacting support.
-- [Text-only hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/words-first.md): One very large sentence, a line under it and one button. No picture at all.
-- [Accordion](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/questions-that-open.md) in Accordions and show more: A stack of headings. Press one to open its text below it; several can be open.
-- Alternative to [CTA banner](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/closing-band.md) in Calls to action, newsletter and contact: A band at the end of the page with one sentence, one line and one button.
-- Alternative to [Objection-handling FAQ with proof](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/doubts-answered.md) in Testimonials and social proof: The five worries people have, each with a short answer and its proof in the same row.
+- [FAQ pages](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages.md): Help visitors find the answer to a common question without contacting support.
+- [Text-only hero](https://mj1618.github.io/handfeel-ux-library/index/types/heroes/words-first.md): One very large sentence, a line under it and one button. No picture at all.
+- [Accordion](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/questions-that-open.md) in Accordions and show more: A stack of headings. Press one to open its text below it; several can be open.
+- Alternative to [CTA banner](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/closing-band.md) in Calls to action, newsletter and contact: A band at the end of the page with one sentence, one line and one button.
+- Alternative to [Objection-handling FAQ with proof](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/doubts-answered.md) in Testimonials and social proof: The five worries people have, each with a short answer and its proof in the same row.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Three to six short features in equal columns: an icon, a title and one line.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: Several benefits of about the same weight, new products without good pictures, and a quick overview before longer sections
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Read in seconds, in any order; Needs no pictures and little upkeep; Works at every width
 - Costs: Looks like every other site unless the words are specific; Claims without proof; Everything seems equally important
 - Seen in: Xero (22 tiles), Stripe Invoicing (four points that link further down), Shopify (eight tiles)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/feature-grid.html (add `?state=three`, `?state=twelve`, `?state=uneven`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/feature-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/feature-grid-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/feature-sections/feature-grid.html (add `?state=three`, `?state=twelve`, `?state=uneven`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/feature-sections/previews/feature-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/feature-sections/previews/feature-grid-phone.jpg)
 
 ## Anatomy
 
@@ -78,12 +78,12 @@ One column. The icon stands left of the title and the line, 24 px between items,
 
 ## Also consider
 
-- [Bento feature grid](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/bento-feature-grid.md): Tiles of different sizes, each with a cropped picture; the biggest matters most.
-- [Grouped feature list](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/grouped-feature-list.md): Every feature by name and one line, in groups, with a search box.
-- [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
-- Alternative to [Services section with cards](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/service-cards.md) in Services sections and pages: Three to six services as cards: a picture, a name, one line and a price to start from.
-- Alternative to [Integrations section](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/integrations-section.md): A grid of the other tools it works with, each with one line, and a search for your own.
-- Alternative to [Two columns of text](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/two-column-text.md) in Text and content sections on marketing pages: The text runs in two columns side by side, like a page in a magazine.
+- [Bento feature grid](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/bento-feature-grid.md): Tiles of different sizes, each with a cropped picture; the biggest matters most.
+- [Grouped feature list](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/grouped-feature-list.md): Every feature by name and one line, in groups, with a search box.
+- [Uniform card grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
+- Alternative to [Services section with cards](https://mj1618.github.io/handfeel-ux-library/index/types/services-pages/service-cards.md) in Services sections and pages: Three to six services as cards: a picture, a name, one line and a price to start from.
+- Alternative to [Integrations section](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/integrations-section.md): A grid of the other tools it works with, each with one line, and a search for your own.
+- Alternative to [Two columns of text](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/two-column-text.md) in Text and content sections on marketing pages: The text runs in two columns side by side, like a page in a magazine.
 
 ## Tested by agents, not by people
 

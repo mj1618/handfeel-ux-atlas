@@ -3,7 +3,7 @@
 
 Full, short, twice the same, gone: which form of a name stands where.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/names-ids-in-text.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/names-ids-in-text.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product where people see each other: lists, comments, assignments, invoices
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody is called by half a name or a wrong one; Old comments stay readable when somebody leaves; Two Daniel Lees are told apart only when it matters
 - Costs: Needs a second field: what should we call you?; Every screen has to pick the right form
 - Seen in: GOV.UK asks for one full name field when nothing else is needed, because not every name fits first and last, Slack keeps messages and files of a deactivated member
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/names-ids-in-text/person-and-company-names.html (add `?state=full-name-shown`, `?state=account-deleted`, `?state=no-double`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/names-ids-in-text/previews/person-and-company-names.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/names-ids-in-text/previews/person-and-company-names-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/names-ids-in-text/person-and-company-names.html (add `?state=full-name-shown`, `?state=account-deleted`, `?state=no-double`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/names-ids-in-text/previews/person-and-company-names.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/names-ids-in-text/previews/person-and-company-names-phone.jpg)
 
 ## Anatomy
 
@@ -80,5 +80,5 @@ The table of forms does not exist in a product. A short name is tapped to see th
 
 ## Also consider
 
-- [Avatar with name and detail](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/person-line.md) in People and avatars: A picture or initials, the name beside it, and one detail under it.
-- [Profile hover card](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/card-on-hover-or-press.md) in People and avatars: Hover or press a name to see a small card with role, local time and contact buttons.
+- [Avatar with name and detail](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/person-line.md) in People and avatars: A picture or initials, the name beside it, and one detail under it.
+- [Profile hover card](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/card-on-hover-or-press.md) in People and avatars: Hover or press a name to see a small card with role, local time and contact buttons.

@@ -3,7 +3,7 @@
 
 One description and a row for every date, each with places left and its own button.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/event-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Courses, tours, shows and trainings that run again with the same content
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: All dates can be compared: day, city, places left; One page to write, share and find for the whole season; A full date costs you nothing: the next one is one row below; Moving somebody to another date is easy
 - Costs: One press more than a page with a single date; The first screen sells less: dates before reasons; Over about 20 dates it needs months, filters or a calendar; A change to one date must be shown in its row and sent to the people on it; Prices or programmes that differ by date do not fit well
 - Seen in: Humanitix (choose a date, then tickets), Nielsen Norman Group training (dates as rows, each with a button), TED (upcoming events, each with city and date)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/dates-list-for-a-repeating-event.html (add `?state=choosing`, `?state=some-full`, `?state=booked`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/dates-list-for-a-repeating-event.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/dates-list-for-a-repeating-event-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-pages/dates-list-for-a-repeating-event.html (add `?state=choosing`, `?state=some-full`, `?state=booked`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-pages/previews/dates-list-for-a-repeating-event.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-pages/previews/dates-list-for-a-repeating-event-phone.jpg)
 
 ## Anatomy
 
@@ -92,13 +92,13 @@ Each row becomes a block: calendar leaf on the left; city, hall, hours, state an
 
 ## Also consider
 
-- [Event details with ticket box](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/event-details-with-ticket-box.md): Read about the event on the left; date, price and button stay in a box on the right.
-- [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
-- [Event list by day](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/events-list-by-day.md) in Event listing pages: A row of days with counts, and under it every event of each day in order of time.
-- [Travel and availability results pages](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages.md): Choose a flight, train or room by time, price and what is included.
-- Alternative to [Upcoming events section](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/upcoming-events-section.md) in Event listing pages: The next three events as rows on your home page, with place, ticket button and a link to all.
-- Alternative to [Class timetable with Book buttons](https://mj1618.github.io/handfeel-ui-library/index/types/group-bookings/class-timetable.md) in Classes and guest lists: A week of days on top, the classes of one day below, each with places left and one button.
-- Alternative to [Timed entry tickets](https://mj1618.github.io/handfeel-ui-library/index/types/ticket-pickers/date-and-time-first.md) in Ticket type and quantity pickers: Choose the day, then an entry time with places left, then how many people.
+- [Event details with ticket box](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/event-details-with-ticket-box.md): Read about the event on the left; date, price and button stay in a box on the right.
+- [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
+- [Event list by day](https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages/events-list-by-day.md) in Event listing pages: A row of days with counts, and under it every event of each day in order of time.
+- [Travel and availability results pages](https://mj1618.github.io/handfeel-ux-library/index/types/availability-results-pages.md): Choose a flight, train or room by time, price and what is included.
+- Alternative to [Upcoming events section](https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages/upcoming-events-section.md) in Event listing pages: The next three events as rows on your home page, with place, ticket button and a link to all.
+- Alternative to [Class timetable with Book buttons](https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings/class-timetable.md) in Classes and guest lists: A week of days on top, the classes of one day below, each with places left and one button.
+- Alternative to [Timed entry tickets](https://mj1618.github.io/handfeel-ux-library/index/types/ticket-pickers/date-and-time-first.md) in Ticket type and quantity pickers: Choose the day, then an entry time with places left, then how many people.
 
 ## Tested by agents, not by people
 

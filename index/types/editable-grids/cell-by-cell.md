@@ -3,7 +3,7 @@
 
 Looks like a normal table. Click a value to change it, and it saves itself.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md
 Rebuild it with the product's own components. 
 
 - Best for: Tables that are read all day and corrected now and then: products, contacts, tasks, invoices.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing to learn and no mode to enter; The table stays as calm as a read-only one; One value, one save, one Undo; A mistake in one cell holds up nothing else
 - Costs: Each change is a click, so 200 changes are tiring; Editing must be discovered: a box on hover, always visible on touch; Every cell saves alone, so a row can be half right for a moment; A click on a value can no longer open the record: that needs its own link
 - Seen in: MUI X Data Grid, Salesforce, Airtable
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/cell-by-cell.html (add `?state=refused`, `?state=locked`, `?state=someone-else`, `?state=offline`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/cell-by-cell.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/cell-by-cell-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/editable-grids/cell-by-cell.html (add `?state=refused`, `?state=locked`, `?state=someone-else`, `?state=offline`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/editable-grids/previews/cell-by-cell.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/editable-grids/previews/cell-by-cell-phone.jpg)
 
 ## Anatomy
 
@@ -85,22 +85,22 @@ Each row becomes a block: the name, then price, stock and status as three boxes 
 
 ## The same job elsewhere
 
-- phone: Boxes with labels in each row, and the number keyboard. For more than two values a row, open the row as a form. See [Row edit mode](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/one-row-at-a-time.md): Press Edit and the whole row turns into fields, with Save and Cancel.
+- phone: Boxes with labels in each row, and the number keyboard. For more than two values a row, open the row as a form. See [Row edit mode](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/one-row-at-a-time.md): Press Edit and the whole row turns into fields, with Save and Cancel.
 - tablet: Tap a cell and a number pad slides up beside the table, with Next going down the column.
 - desktop: The same with a pointer: hover shows the box, one click opens it.
 - voice: Say the row and the value: "set the sage mug to nineteen fifty". It reads back old and new before saving.
 
 ## Also consider
 
-- [Always-open input column](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/one-column-open.md): One column is a row of open fields: type, Enter, type, Enter, down the list.
-- [Row edit mode](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/one-row-at-a-time.md): Press Edit and the whole row turns into fields, with Save and Cancel.
-- [Inline edit](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/edits-in-place.md) in Text fields: Looks like text. Click it and it becomes a box, with Save and Cancel beside it.
-- [Click-to-edit values](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/press-a-value.md) in Details and inline editing: Click a value to edit it in place. It saves by itself, with Undo in the row.
-- [Line item grid](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
-- [Edit form in side panel](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/beside-the-list.md) in Form layouts: The form opens in a panel on the right while the list stays in view.
-- Alternative to [Empty cells](https://mj1618.github.io/handfeel-ui-library/index/types/table-cells/empty-cells.md) in Table cells: A dash, "Not yet", "n/a", "No access" or an Add button says why there is no value.
-- Alternative to [Quick add row](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/quick-add-row.md): An empty row waits at the end of the table. Type, press Enter, and the next empty row is ready.
-- Alternative to [Deal table by stage](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/table-by-stage.md) in Sales pipelines: Deals as rows under each stage. Change stage, value or date in the row.
+- [Always-open input column](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/one-column-open.md): One column is a row of open fields: type, Enter, type, Enter, down the list.
+- [Row edit mode](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/one-row-at-a-time.md): Press Edit and the whole row turns into fields, with Save and Cancel.
+- [Inline edit](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/edits-in-place.md) in Text fields: Looks like text. Click it and it becomes a box, with Save and Cancel beside it.
+- [Click-to-edit values](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/press-a-value.md) in Details and inline editing: Click a value to edit it in place. It saves by itself, with Undo in the row.
+- [Line item grid](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
+- [Edit form in side panel](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/beside-the-list.md) in Form layouts: The form opens in a panel on the right while the list stays in view.
+- Alternative to [Empty cells](https://mj1618.github.io/handfeel-ux-library/index/types/table-cells/empty-cells.md) in Table cells: A dash, "Not yet", "n/a", "No access" or an Add button says why there is no value.
+- Alternative to [Quick add row](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/quick-add-row.md): An empty row waits at the end of the table. Type, press Enter, and the next empty row is ready.
+- Alternative to [Deal table by stage](https://mj1618.github.io/handfeel-ux-library/index/types/pipelines/table-by-stage.md) in Sales pipelines: Deals as rows under each stage. Change stage, value or date in the row.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Four short steps: event, tickets, questions, publish. The public page grows beside them.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/group-bookings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Ticket and booking products where people set up an event a few times a year.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody forgets a part; People see what buyers will see; What is missing is listed with a link to it
 - Costs: Slower than one page for experts; The preview needs room
 - Seen in: Ticket Fairy, Eventbrite
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/group-bookings/event-setup-steps.html (add `?state=tickets`, `?state=questions`, `?state=publish`, `?state=something-missing`, `?state=published`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/group-bookings/previews/event-setup-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/group-bookings/previews/event-setup-steps-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/event-setup-steps.html (add `?state=tickets`, `?state=questions`, `?state=publish`, `?state=something-missing`, `?state=published`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/event-setup-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/event-setup-steps-phone.jpg)
 
 ## Anatomy
 
@@ -79,7 +79,7 @@ The preview is behind "Show the page" on top. Back and Next stay at the bottom. 
 
 ## Also consider
 
-- [Copy last year’s event](https://mj1618.github.io/handfeel-ui-library/index/types/group-bookings/copy-past-event.md): Last time beside this time: choose the new date, check the prices and the old dates in the text.
-- [Full event form](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/full-event-form.md) in Event forms and repeats: One page with every field: title, time, repeat, place and notes, with the people beside it.
-- [Event details with ticket box](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/event-details-with-ticket-box.md) in Event pages: Read about the event on the left; date, price and button stay in a box on the right.
-- [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ui-library/index/types/ticket-pickers.md): Choose which tickets and how many for an event, museum or attraction.
+- [Copy last year’s event](https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings/copy-past-event.md): Last time beside this time: choose the new date, check the prices and the old dates in the text.
+- [Full event form](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/full-event-form.md) in Event forms and repeats: One page with every field: title, time, repeat, place and notes, with the people beside it.
+- [Event details with ticket box](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/event-details-with-ticket-box.md) in Event pages: Read about the event on the left; date, price and button stay in a box on the right.
+- [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-library/index/types/ticket-pickers.md): Choose which tickets and how many for an event, museum or attraction.

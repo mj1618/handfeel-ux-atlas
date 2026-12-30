@@ -3,7 +3,7 @@
 
 Each currency with its rate, a daily or fixed one, and what a $100.00 item costs in it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/company-defaults.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/company-defaults.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Invoicing, shops and quotes for customers abroad.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Daily, margin and fixed in one place, per currency; A price shows what a margin does; Old invoices are safe, and it says so
 - Costs: Needs a rate service and a plan for when it fails; No history of rates in the list; A fixed rate gets old quietly unless you warn
 - Seen in: Zoho Books: rate feed or by hand, Odoo: currency list with a rate service
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/company-defaults/currency-list.html (add `?state=editing`, `?state=rates-late`, `?state=one-currency`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/company-defaults/previews/currency-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/company-defaults/previews/currency-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/currency-list.html (add `?state=editing`, `?state=rates-late`, `?state=one-currency`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/previews/currency-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/previews/currency-list-phone.jpg)
 
 ## Anatomy
 
@@ -76,5 +76,5 @@ Each currency is a block of three lines with Change at the right. The form fills
 
 ## Also consider
 
-- [Effective-dated rates](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/from-a-date.md) in Shipping zones and tax rates: Every rate is a line in time: plan the next one now, and old orders keep theirs.
-- [Currency input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/typed-money.md) in Number, money and slider fields: Type or paste an amount any way; it is formatted as money when you leave.
+- [Effective-dated rates](https://mj1618.github.io/handfeel-ux-library/index/types/rates-zones/from-a-date.md) in Shipping zones and tax rates: Every rate is a line in time: plan the next one now, and old orders keep theirs.
+- [Currency input](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/typed-money.md) in Number, money and slider fields: Type or paste an amount any way; it is formatted as money when you leave.

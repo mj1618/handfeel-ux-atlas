@@ -3,7 +3,7 @@
 
 Tick the columns you want and group the rows; every record stays visible with subtotals.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/report-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/report-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Payroll, orders, invoices, bookings and stock: lists that get checked, printed or sent to the bookkeeper.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Works like the table people know; Every total can be checked against its rows; What is on screen is what is in the file
 - Costs: Long and wide, no picture of the result; Says little about change over time; On a phone the rows scroll sideways
 - Seen in: Gusto, Oracle NetSuite
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/column-report-builder.html (add `?state=two-groups`, `?state=only-totals`, `?state=no-groups`, `?state=field-removed`, `?state=nothing`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/previews/column-report-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/previews/column-report-builder-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-builders/column-report-builder.html (add `?state=two-groups`, `?state=only-totals`, `?state=no-groups`, `?state=field-removed`, `?state=nothing`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-builders/previews/column-report-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-builders/previews/column-report-builder-phone.jpg)
 
 ## Anatomy
 
@@ -76,17 +76,17 @@ Each group carries its main total next to its name, so it can be read without sc
 
 ## The same job elsewhere
 
-- phone: Each record becomes a card with its name, amount and two more facts, and groups become headings. See [Tables on small screens](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
+- phone: Each record becomes a card with its name, amount and two more facts, and groups become headings. See [Tables on small screens](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
 - tablet: The same table with the columns in a drawer; a finger drags the grips.
 - terminal: A command with a list of columns and a group, printed as an aligned table or CSV.
 
 ## Also consider
 
-- [Pivot table builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/pivot-table-builder.md): Drag fields into rows, columns, values and filters; the table turns as you move them.
-- [Metric and dimension report builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/choose-the-parts.md): Pick a measure, a split and filters in a side panel; the chart follows at once.
-- [Export dialog](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/take-it-out.md) in Imports and exports: Choose which rows, columns and file type, and see the first lines of the file.
-- [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
-- Alternative to [Report rebuilt from your spreadsheet](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/rebuild-from-a-spreadsheet.md): Paste the table you make by hand; its figures show which live report it is.
+- [Pivot table builder](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/pivot-table-builder.md): Drag fields into rows, columns, values and filters; the table turns as you move them.
+- [Metric and dimension report builder](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/choose-the-parts.md): Pick a measure, a split and filters in a side panel; the chart follows at once.
+- [Export dialog](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/take-it-out.md) in Imports and exports: Choose which rows, columns and file type, and see the first lines of the file.
+- [Data tables](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- Alternative to [Report rebuilt from your spreadsheet](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/rebuild-from-a-spreadsheet.md): Paste the table you make by hand; its figures show which live report it is.
 
 ## Tested by agents, not by people
 

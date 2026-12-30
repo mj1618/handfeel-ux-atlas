@@ -3,7 +3,7 @@
 
 Say when you need it. The cart shows what comes too late and what fixes it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/baskets.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Shops show an arrival day per line, or a choice of speed for the whole order at the checkout, and people compare the days in their head. Here they give the day, and the cart does the comparing and offers the cheapest set of fixes in one press. The closest found is the delivery date in ServiceNow's shopping hub: buyers set a date per line, but are not told which lines miss it or what helps. It fails if the promised days are not reliable, or if a replacement is not really the same.
@@ -12,8 +12,8 @@ A new idea of this library, not seen in a product yet. Shops show an arrival day
 - Avoid when: All products leave the same store on the same day, or arrival days are only guesses.
 - Gains: Late things are found in the cart, not at the door; One press gets all of it there in time, for a known price; Faster delivery is paid only for what needs it
 - Costs: Needs a real arrival day for every product and way of sending; Several parcels, which may cost the shop more; One more question for people who are in no hurry
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/by-arrival-day.html (add `?state=in-time`, `?state=too-soon`, `?state=no-date`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/previews/by-arrival-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/previews/by-arrival-day-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/baskets/by-arrival-day.html (add `?state=in-time`, `?state=too-soon`, `?state=no-date`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/baskets/previews/by-arrival-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/baskets/previews/by-arrival-day-phone.jpg)
 
 ## Anatomy
 
@@ -73,15 +73,15 @@ Days in two rows of two. The box and its button come before the lines, so most p
 
 ## The same job elsewhere
 
-- phone: Ask the day with the date picker of the phone, then show the answer first. See [Month Duration Dial](https://mj1618.github.io/handfeel-ui-library/components/phone/month-duration-dial/component.json): Drag a chunky knob round a ring to choose a stay of 1 to 12 months while the dates and price follow. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/month-duration-dial/)
+- phone: Ask the day with the date picker of the phone, then show the answer first. See [Month Duration Dial](https://mj1618.github.io/handfeel-ux-library/components/phone/month-duration-dial/component.json): Drag a chunky knob round a ring to choose a stay of 1 to 12 months while the dates and price follow. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/month-duration-dial/)
 - voice: "Will it all be here by Monday?" answered with yes, or with the one thing that will not and its fix.
 - watch: The answer only: "2 of 4 too late. Fix for $9.00?".
 
 ## Also consider
 
-- [Cart with issue resolution](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/sorts-out-trouble.md): What changed since last time stands on top, each with buttons that settle it.
-- [Delivery and pickup options](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/delivery-and-pickup-options.md) in Checkouts: One list of all ways to get it, each with its day and price, collecting included.
-- [Full cart page](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/page-to-check.md): All lines on one page, with delivery, discount code and total beside them.
+- [Cart with issue resolution](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/sorts-out-trouble.md): What changed since last time stands on top, each with buttons that settle it.
+- [Delivery and pickup options](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/delivery-and-pickup-options.md) in Checkouts: One list of all ways to get it, each with its day and price, collecting included.
+- [Full cart page](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/page-to-check.md): All lines on one page, with delivery, discount code and total beside them.
 
 ## Tested by agents, not by people
 

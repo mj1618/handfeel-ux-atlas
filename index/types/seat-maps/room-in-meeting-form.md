@@ -3,7 +3,7 @@
 
 While you make the meeting, it offers free rooms that fit its time and people.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/seat-maps.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Calendars and any product where meetings have guests.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing is entered twice; Room and meeting move together; Best fit first saves large rooms
 - Costs: You see three rooms, not the whole day; A new time can lose the room; The number of guests is not the number who come
 - Seen in: Outlook
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/seat-maps/room-in-meeting-form.html (add `?state=chosen`, `?state=room-taken`, `?state=no-room`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/seat-maps/previews/room-in-meeting-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/seat-maps/previews/room-in-meeting-form-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/room-in-meeting-form.html (add `?state=chosen`, `?state=room-taken`, `?state=no-room`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/previews/room-in-meeting-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/previews/room-in-meeting-form-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ One column; start and length side by side. Send and Cancel stay at the bottom.
 
 ## Also consider
 
-- [Free room list](https://mj1618.github.io/handfeel-ui-library/index/types/seat-maps/free-room-list.md): Say how many people and how long; see free rooms, nearest first, with one button each.
-- [Full event form](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/full-event-form.md) in Event forms and repeats: One page with every field: title, time, repeat, place and notes, with the people beside it.
-- [Meeting time finder](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/find-a-time-for-all.md) in Event forms and repeats: Add people and a length. It offers the best times and shows everybody’s day side by side.
+- [Free room list](https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps/free-room-list.md): Say how many people and how long; see free rooms, nearest first, with one button each.
+- [Full event form](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/full-event-form.md) in Event forms and repeats: One page with every field: title, time, repeat, place and notes, with the people beside it.
+- [Meeting time finder](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/find-a-time-for-all.md) in Event forms and repeats: Add people and a length. It offers the best times and shows everybody’s day side by side.

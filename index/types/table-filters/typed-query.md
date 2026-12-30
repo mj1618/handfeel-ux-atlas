@@ -3,7 +3,7 @@
 
 Type field:value in one line, with suggestions and errors at the exact word.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/table-filters.md
 Rebuild it with the product's own components. 
 
 - Best for: People who filter all day and share filters as text: support, engineering, logs, large archives
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The fastest way to an exact filter once it is known; Can be copied, sent, saved in a note and typed again; No limit on fields, exclusions and ranges
 - Costs: Has to be learned, and the suggestions are the only teacher; Easy to get slightly wrong; On a phone the line shows only its last two parts
 - Seen in: GitHub issues (suggests values and warns about problems), Sentry (key:value search), Expensify (search operators)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/typed-query.html (add `?state=typed`, `?state=none`, `?state=invalid`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/typed-query.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/typed-query-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/table-filters/typed-query.html (add `?state=typed`, `?state=none`, `?state=invalid`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/table-filters/previews/typed-query.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/table-filters/previews/typed-query-phone.jpg)
 
 ## Anatomy
 
@@ -80,19 +80,19 @@ The line has the full width, with the two buttons on the next line. Capitals, co
 
 ## The same job elsewhere
 
-- terminal: The same kind of line above a log, with the hits drawn over time. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/)
-- phone: Offer the chips instead. A shared link opens the same filter on both. See [Add-filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/add-a-filter.md): One Add filter button offers every field; each condition becomes a chip you can edit.
-- desktop: A launcher can accept the same words, such as status:lost, before the free text. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/)
-- Equivalent to [Condition rows with live count](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
+- terminal: The same kind of line above a log, with the hits drawn over time. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ux-library/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/log-histogram-time-hop/)
+- phone: Offer the chips instead. A shared link opens the same filter on both. See [Add-filter chips](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/add-a-filter.md): One Add filter button offers every field; each condition becomes a chip you can edit.
+- desktop: A launcher can accept the same words, such as status:lost, before the free text. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/)
+- Equivalent to [Condition rows with live count](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
 
 ## Also consider
 
-- [Add-filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/add-a-filter.md): One Add filter button offers every field; each condition becomes a chip you can edit.
-- [Natural-language filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/ask-in-words.md): Type what you want in plain words; it becomes filters you can see and correct.
-- [Logs, errors and traces](https://mj1618.github.io/handfeel-ui-library/index/types/log-explorers.md): Find out what went wrong in a system, when it began and whom it hit.
-- [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
-- Alternative to [Search with filter tokens](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/words-become-filters.md) in Search and results: Type status:unpaid and it turns into a filter chip inside the search field.
-- Alternative to [Nested AND/OR groups](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/nested-groups.md) in Rule and condition builders: Conditions sit in boxes; each box says all or any, and boxes can hold boxes.
+- [Add-filter chips](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/add-a-filter.md): One Add filter button offers every field; each condition becomes a chip you can edit.
+- [Natural-language filter](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/ask-in-words.md): Type what you want in plain words; it becomes filters you can see and correct.
+- [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers.md): Find out what went wrong in a system, when it began and whom it hit.
+- [Search and results](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
+- Alternative to [Search with filter tokens](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/words-become-filters.md) in Search and results: Type status:unpaid and it turns into a filter chip inside the search field.
+- Alternative to [Nested AND/OR groups](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/nested-groups.md) in Rule and condition builders: Conditions sit in boxes; each box says all or any, and boxes can hold boxes.
 
 ## Tested by agents, not by people
 

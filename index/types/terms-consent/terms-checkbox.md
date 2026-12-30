@@ -3,7 +3,7 @@
 
 One empty box with links to the text. If it is forgotten, the error says what is missing.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sign-up and checkout, wherever you may have to show that somebody agreed
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A clear act that can be proved; Known to everybody; Small, and fits any form
 - Costs: One more thing to forget before the button; Hardly anybody opens the text; Tempts teams to add more boxes
 - Seen in: Stripe Checkout (terms required), Clerk sign-up
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/terms-consent/terms-checkbox.html (add `?state=forgotten`, `?state=reading`, `?state=agreed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/terms-consent/previews/terms-checkbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/terms-consent/previews/terms-checkbox-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/terms-checkbox.html (add `?state=forgotten`, `?state=reading`, `?state=agreed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/previews/terms-checkbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/previews/terms-checkbox-phone.jpg)
 
 ## Anatomy
 
@@ -74,8 +74,8 @@ The box is 20 px with a target of 44 px, and the whole sentence can be pressed. 
 
 ## Also consider
 
-- [Agree by continuing](https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent/agree-by-continuing.md): No box: a line beside the button says that pressing it means you agree.
-- [Tick to agree](https://mj1618.github.io/handfeel-ui-library/index/types/signature-fields/tick-to-agree.md) in Signature fields: Read the terms, tick one box, press one button. No signature is drawn.
-- [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md): Let someone turn things on or off, or tick any number of choices.
-- Alternative to [Separate consent for each purpose](https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent/one-choice-per-purpose.md): Needed terms come first. News, calls and sharing are separate boxes you may leave empty.
-- Alternative to [Read, then accept](https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent/read-then-accept.md): The full text is on the page with its main points on top. Accept works once you reach the end.
+- [Agree by continuing](https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent/agree-by-continuing.md): No box: a line beside the button says that pressing it means you agree.
+- [Tick to agree](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/tick-to-agree.md) in Signature fields: Read the terms, tick one box, press one button. No signature is drawn.
+- [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches.md): Let someone turn things on or off, or tick any number of choices.
+- Alternative to [Separate consent for each purpose](https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent/one-choice-per-purpose.md): Needed terms come first. News, calls and sharing are separate boxes you may leave empty.
+- Alternative to [Read, then accept](https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent/read-then-accept.md): The full text is on the page with its main points on top. Accept works once you reach the end.

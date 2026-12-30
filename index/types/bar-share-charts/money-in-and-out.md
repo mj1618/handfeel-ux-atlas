@@ -3,7 +3,7 @@
 
 Two bars a month, money in and money out, with what is left written under them.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bank and accounting overviews, budgets, project accounts: anywhere two opposite flows are compared over months.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Months where more went out stand out without a calculation; Bars, line and flow use the same figures, so people can take the view they understand; A month opens into its parts, and says which part was unusual
 - Costs: Does not show the balance; Two bars a month: more than 12 months get thin; One huge payment makes the rest small; Cash is not profit, and people mix them up
 - Seen in: Quicken (Inflow, Outflow, What’s Left graph), Moxie (money in, money out and net by month), Spotlight Reporting (cash in and out), sellerboard (bars with a net line)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/money-in-and-out.html (add `?state=net-line`, `?state=up-and-down`, `?state=flow`, `?state=month-open`, `?state=no-account`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/money-in-and-out.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/money-in-and-out-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/money-in-and-out.html (add `?state=net-line`, `?state=up-and-down`, `?state=flow`, `?state=month-open`, `?state=no-account`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/previews/money-in-and-out.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/previews/money-in-and-out-phone.jpg)
 
 ## Anatomy
 
@@ -80,14 +80,14 @@ Months become rows: name, two thin bars across, net at the right. Up and down pu
 ## The same job elsewhere
 
 - phone: Rows instead of columns, newest month first when there are more than twelve.
-- watch: This month: in, out and left as three figures. See [Figures on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/)
-- desktop: Rows of weeks and kinds, to see and move single payments. See [13-week cash flow table](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/thirteen-week-table.md) in Budgets and cash forecasts: Weeks across, money in and out down the side; press a figure to see or move its payments.
+- watch: This month: in, out and left as three figures. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/)
+- desktop: Rows of weeks and kinds, to see and move single payments. See [13-week cash flow table](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/thirteen-week-table.md) in Budgets and cash forecasts: Weeks across, money in and out down the side; press a figure to see or move its payments.
 - voice: October: 158 thousand came in, 203 thousand went out.
 - paper: Side by side in one dark and one light tone, with the table under it.
 
 ## Also consider
 
-- [Waterfall chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/how-it-got-here.md): Steps up and down lead from the old total to the new one.
-- [Grouped and stacked columns](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/parts-of-several-totals.md): One column per total, split into the same few parts, stacked or side by side.
-- [Cash flow forecast](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/cash-flow-forecast.md) in Budgets and cash forecasts: The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
-- [Line charts and trends](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
+- [Waterfall chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/how-it-got-here.md): Steps up and down lead from the old total to the new one.
+- [Grouped and stacked columns](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/parts-of-several-totals.md): One column per total, split into the same few parts, stacked or side by side.
+- [Cash flow forecast](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/cash-flow-forecast.md) in Budgets and cash forecasts: The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
+- [Line charts and trends](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.

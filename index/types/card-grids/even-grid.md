@@ -3,7 +3,7 @@
 
 Cards of one size, with picture, name and facts always in the same place.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/card-grids.md
 Rebuild it with the product's own components. 
 
 - Best for: Products, projects, templates, courses and people that are chosen by sight
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Understood at once; Facts line up along each row; The whole card is one large target
 - Costs: Only 8 to 12 items on a screen; Room for two or three facts; Pictures are cropped to one shape
 - Seen in: Tremor Blocks, Cloudscape, Adobe React Spectrum
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/even-grid.html (add `?state=card-types`, `?state=long-names`, `?state=no-pictures`, `?state=one`, `?state=many`, `?state=empty`, `?state=loading`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/even-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/even-grid-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/card-grids/even-grid.html (add `?state=card-types`, `?state=long-names`, `?state=no-pictures`, `?state=one`, `?state=many`, `?state=empty`, `?state=loading`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/card-grids/previews/even-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/card-grids/previews/even-grid-phone.jpg)
 
 ## Anatomy
 
@@ -78,21 +78,21 @@ Two columns, 12 px apart, with square pictures. The stock goes under the price. 
 ## The same job elsewhere
 
 - phone: Two columns with square pictures, or one column with the picture beside the name.
-- tablet: Three columns; a card gains or loses facts as its width changes. See [Breakpoint Widget Resizer](https://mj1618.github.io/handfeel-ui-library/components/phone/breakpoint-widget-resizer/component.json): Hold a home-screen widget, drag the dots on its outline, and watch it re-compose at every grid size. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/breakpoint-widget-resizer/)
-- tv: One row of cards at a time; the card in focus fills the screen with its details. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/)
-- watch: One item per screen or a plain list; no grid. See [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
-- car: A short list with large rows, because a grid takes too long to look over. See [Driving-State List](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/)
-- Equivalent to [Clickable card](https://mj1618.github.io/handfeel-ui-library/index/types/cards/clickable-card.md) in Cards and containers: The whole card is one link; buttons and menus on it still work by themselves.
+- tablet: Three columns; a card gains or loses facts as its width changes. See [Breakpoint Widget Resizer](https://mj1618.github.io/handfeel-ux-library/components/phone/breakpoint-widget-resizer/component.json): Hold a home-screen widget, drag the dots on its outline, and watch it re-compose at every grid size. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/breakpoint-widget-resizer/)
+- tv: One row of cards at a time; the card in focus fills the screen with its details. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
+- watch: One item per screen or a plain list; no grid. See [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- car: A short list with large rows, because a grid takes too long to look over. See [Driving-State List](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/)
+- Equivalent to [Clickable card](https://mj1618.github.io/handfeel-ux-library/index/types/cards/clickable-card.md) in Cards and containers: The whole card is one link; buttons and menus on it still work by themselves.
 
 ## Also consider
 
-- [Grid and list toggle](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/grid-or-list.md): One button switches the same items between picture cards and rows.
-- [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
-- [Simple table with clickable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
-- [Product grid with filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
-- [Radio cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
-- Alternative to [Card](https://mj1618.github.io/handfeel-ui-library/index/types/cards/card.md) in Cards and containers: A box with a border and padding around a few facts that belong together.
-- Alternative to [Article card](https://mj1618.github.io/handfeel-ui-library/index/types/article-cards/article-card.md) in Article cards, lists and related articles: Picture on top, then topic, title, one line and date; the whole card is one link.
+- [Grid and list toggle](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/grid-or-list.md): One button switches the same items between picture cards and rows.
+- [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
+- [Product grid with filters](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
+- [Radio cards](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
+- Alternative to [Card](https://mj1618.github.io/handfeel-ux-library/index/types/cards/card.md) in Cards and containers: A box with a border and padding around a few facts that belong together.
+- Alternative to [Article card](https://mj1618.github.io/handfeel-ux-library/index/types/article-cards/article-card.md) in Article cards, lists and related articles: Picture on top, then topic, title, one line and date; the whole card is one link.
 
 ## Tested by agents, not by people
 

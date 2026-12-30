@@ -3,7 +3,7 @@
 
 Everything you asked support, sorted by whose turn it is, with the thing they need on top.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/help-centres.md
 Rebuild it with the product's own components. 
 
 - Best for: Matters that take days: repairs, refunds, claims, account changes, business customers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Fewer calls that only ask how it is going; What customers must send is not buried in the messages; The whole history for both sides, and nothing is told twice
 - Costs: Needs an account; Lies as soon as staff forget the status; One more place to look. Every news needs an email that links here
 - Seen in: Zendesk customer portal, Slack
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/your-own-requests.html (add `?state=needs-you`, `?state=with-us`, `?state=solved`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/your-own-requests.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/your-own-requests-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-centres/your-own-requests.html (add `?state=needs-you`, `?state=with-us`, `?state=solved`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-centres/previews/your-own-requests.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-centres/previews/your-own-requests-phone.jpg)
 
 ## Anatomy
 
@@ -78,16 +78,16 @@ Lines put the status under the subject. In a request the needed thing is on the 
 ## The same job elsewhere
 
 - phone: The same list. The notification opens the request, and the box opens the camera.
-- tablet: List and request side by side. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/mail-inbox-on-tablet/)
+- tablet: List and request side by side. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/)
 - watch: Only news: “Nadja needs a photo”, with Remind me later.
 - email: Every news as an email that can be answered directly.
 
 ## Also consider
 
-- [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md): Let a client see how their work is going, answer what is asked and find their papers.
-- [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
-- [Help with an order](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/start-from-your-order.md): Pick the order it is about, then what is wrong. The answer has your dates and amounts.
-- [Support inboxes and tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
+- [Client portal pages](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages.md): Let a client see how their work is going, answer what is asked and find their papers.
+- [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- [Help with an order](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/start-from-your-order.md): Pick the order it is about, then what is wrong. The answer has your dates and amounts.
+- [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
 
 ## Tested by agents, not by people
 

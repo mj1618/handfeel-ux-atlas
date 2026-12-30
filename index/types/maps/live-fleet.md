@@ -3,7 +3,7 @@
 
 Vans move on the map as they drive. Type an address to see who is closest in minutes.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/maps.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/maps.md
 Rebuild it with the product's own components. 
 
 - Best for: Dispatching repairs, deliveries, care visits and security rounds during the day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Ranks by driving time, so a river does not fool anyone; Old positions look old; Where, next stop and call are in one row
 - Costs: Needs a position from every van; Watching people: they must know, and it must stop after work; Movement draws the eye all day; Two times per van, now and after this stop, have to be read together
 - Seen in: MyGeotab, ServiceTitan, Fleetio
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/live-fleet.html (add `?state=closest`, `?state=one-van`, `?state=no-signal`, `?state=connection-lost`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/previews/live-fleet.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/previews/live-fleet-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/maps/live-fleet.html (add `?state=closest`, `?state=one-van`, `?state=no-signal`, `?state=connection-lost`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/maps/previews/live-fleet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/maps/previews/live-fleet-phone.jpg)
 
 ## Anatomy
 
@@ -77,19 +77,19 @@ The map stays on top at 40% of the height, the list scrolls under it. Zoom with 
 
 ## The same job elsewhere
 
-- phone: What the customer sees: one van, the minutes left, and how old the position is. See [Live delivery map](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
+- phone: What the customer sees: one van, the minutes left, and how old the position is. See [Live delivery map](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
 - tv: On the office wall: the map with names, late vans in a short list, nothing to press.
 - tablet: The same split in landscape, for a supervisor on the move.
 - car: For the driver: a new job as one card with Accept and Cannot, read out loud.
 - voice: “Who is closest to 14 Lime Avenue?” “Malik, five minutes. Shall I give him the job?”.
-- Equivalent to [Dispatch map with routes](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/map-and-rounds.md) in Team and resource planners: Each van’s visits as a numbered line on a map, with its list beside it. New work shows its extra driving.
+- Equivalent to [Dispatch map with routes](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/map-and-rounds.md) in Team and resource planners: Each van’s visits as a numbered line on a map, with its list beside it. New work shows its extra driving.
 
 ## Also consider
 
-- [Route planner with stops](https://mj1618.github.io/handfeel-ui-library/index/types/maps/stops-in-order.md): Stops are a numbered list. Move one, and the line on the map and every time follow.
-- [Split list and map](https://mj1618.github.io/handfeel-ui-library/index/types/maps/list-with-map.md): The same places as a list and as pins. Point at one and it lights up in the other.
-- [Live delivery map](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
-- Alternative to [Dispatch board with map](https://mj1618.github.io/handfeel-ui-library/index/types/logistics-screen/dispatch-board-with-map.md) in Logistics and delivery pages: All rounds and a live map, with the van that will be late on top and one answer that saves the promise.
+- [Route planner with stops](https://mj1618.github.io/handfeel-ux-library/index/types/maps/stops-in-order.md): Stops are a numbered list. Move one, and the line on the map and every time follow.
+- [Split list and map](https://mj1618.github.io/handfeel-ux-library/index/types/maps/list-with-map.md): The same places as a list and as pins. Point at one and it lights up in the other.
+- [Live delivery map](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
+- Alternative to [Dispatch board with map](https://mj1618.github.io/handfeel-ux-library/index/types/logistics-screen/dispatch-board-with-map.md) in Logistics and delivery pages: All rounds and a live map, with the van that will be late on top and one answer that saves the promise.
 
 ## Tested by agents, not by people
 

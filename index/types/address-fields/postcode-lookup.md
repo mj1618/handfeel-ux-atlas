@@ -3,7 +3,7 @@
 
 Type your postcode, press Find address, and choose your house from the list.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/address-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: The United Kingdom, the Netherlands and other places where a postcode covers a few houses
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The shortest typing of all: seven characters; People in the United Kingdom have used it for years; One search per address, so the cost is easy to foresee
 - Costs: No use to people who do not know the postcode; A block of flats makes a long list; Only fits countries with small postcodes
 - Seen in: GOV.UK services, Loqate Postcode Lookup, Ideal Postcodes
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/postcode-lookup.html (add `?state=empty`, `?state=chosen`, `?state=not-found`, `?state=manual`, `?state=unavailable`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/postcode-lookup.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/postcode-lookup-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/address-fields/postcode-lookup.html (add `?state=empty`, `?state=chosen`, `?state=not-found`, `?state=manual`, `?state=unavailable`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/address-fields/previews/postcode-lookup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/address-fields/previews/postcode-lookup-phone.jpg)
 
 ## Anatomy
 
@@ -84,11 +84,11 @@ Field and button on one line. The list is 300 px high with rows of 48 px and scr
 
 ## Also consider
 
-- [Address autocomplete](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/search-then-check.md): Start typing the street, pick a suggestion, and all the fields fill in.
-- [Address form](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/address-form.md): One field per part. The country decides which fields there are and what they are called.
-- [Native select](https://mj1618.github.io/handfeel-ui-library/index/types/selects/system-list.md) in Selects: A styled field that opens the device's own list.
-- Alternative to [Delivery and pickup options](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/delivery-and-pickup-options.md) in Checkouts: One list of all ways to get it, each with its day and price, collecting included.
-- Alternative to [Delivery area check](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/delivery-area-check.md): Type only your postcode to see if we deliver to you, when, and for how much.
+- [Address autocomplete](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/search-then-check.md): Start typing the street, pick a suggestion, and all the fields fill in.
+- [Address form](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/address-form.md): One field per part. The country decides which fields there are and what they are called.
+- [Native select](https://mj1618.github.io/handfeel-ux-library/index/types/selects/system-list.md) in Selects: A styled field that opens the device's own list.
+- Alternative to [Delivery and pickup options](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/delivery-and-pickup-options.md) in Checkouts: One list of all ways to get it, each with its day and price, collecting included.
+- Alternative to [Delivery area check](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/delivery-area-check.md): Type only your postcode to see if we deliver to you, when, and for how much.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 A ranked list of later work sits beside the board. Send tasks over when ready.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/kanban.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams with far more ideas than room, who choose what comes next every week.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Keeps To do short enough to mean something; A list is quicker to rank, search and tick than a stack of cards; Planning and progress on one screen
 - Costs: Takes 300 px from the board; Two places a task can wait: something urgent takes an extra move; On a phone it is two views, not one
 - Seen in: Jira, Trello
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/backlog-beside-board.html (add `?state=selected`, `?state=searching`, `?state=folded`, `?state=empty-backlog`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/previews/backlog-beside-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/previews/backlog-beside-board-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/kanban/backlog-beside-board.html (add `?state=selected`, `?state=searching`, `?state=folded`, `?state=empty-backlog`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/kanban/previews/backlog-beside-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/kanban/previews/backlog-beside-board-phone.jpg)
 
 ## Anatomy
 
@@ -82,20 +82,20 @@ Backlog and Board become two halves of a switch under the head, each with its co
 
 ## The same job elsewhere
 
-- phone: Give the backlog its own tab before To do. See [Mobile board, one column at a time](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/one-column-at-a-time.md): Tabs pick one column. Each card has a button that sends it to the next.
-- tablet: The list slides in over the board from the left. See [Board on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/kanban-on-tablet/)
-- desktop: The same two panes with a divider people can move. See [Resizable split panes](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/dividers-you-can-move.md) in List with detail and split views: Drag the line between two panes to make one wider; hide what you do not need.
+- phone: Give the backlog its own tab before To do. See [Mobile board, one column at a time](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/one-column-at-a-time.md): Tabs pick one column. Each card has a button that sends it to the next.
+- tablet: The list slides in over the board from the left. See [Board on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/)
+- desktop: The same two panes with a divider people can move. See [Resizable split panes](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/dividers-you-can-move.md) in List with detail and split views: Drag the line between two panes to make one wider; hide what you do not need.
 - voice: "Add to the backlog" and the sentence: capture works by voice, ranking does not.
 
 ## Also consider
 
-- [Kanban board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/columns-and-cards.md): One column per status, one card per task. Drag a card to move it on.
-- [Board with WIP limits](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/with-a-limit.md): Each column shows its limit, turns red when over it, and says what to finish first.
-- [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
-- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
-- [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
-- Alternative to [Now, next, later roadmap](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/rough-road-map.md) in Gantt charts, roadmaps and goals: Three columns say what comes first, without promising dates. Customers see the same page.
-- Alternative to [Packing queue with cut-off line](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/courier-cut-off-line.md) in Orders and dispatch: A line in the packing queue shows which orders will still make today's van.
+- [Kanban board](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/columns-and-cards.md): One column per status, one card per task. Drag a card to move it on.
+- [Board with WIP limits](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/with-a-limit.md): Each column shows its limit, turns red when over it, and says what to finish first.
+- [Task lists and task pages](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
+- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
+- [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- Alternative to [Now, next, later roadmap](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/rough-road-map.md) in Gantt charts, roadmaps and goals: Three columns say what comes first, without promising dates. Customers see the same page.
+- Alternative to [Packing queue with cut-off line](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/courier-cut-off-line.md) in Orders and dispatch: A line in the packing queue shows which orders will still make today's van.
 
 ## Tested by agents, not by people
 

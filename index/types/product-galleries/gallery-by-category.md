@@ -3,7 +3,7 @@
 
 Tabs such as Outside, Worn, Details and Customers sort a large set of pictures.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Twelve or more pictures: homes, cars, hotels, equipment, clothing with customer photos.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One certain picture is found in a set of 40; Photos from customers have a place of their own; The names tell what can be seen
 - Costs: Somebody has to sort the pictures; One more choice before looking; What is in the last tab is seen least
 - Seen in: Airbnb photo tour, Car and property sites
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/gallery-by-category.html (add `?state=worn`, `?state=customers`, `?state=no-customer-pictures`, `?state=few-pictures`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/previews/gallery-by-category.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/previews/gallery-by-category-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/gallery-by-category.html (add `?state=worn`, `?state=customers`, `?state=no-customer-pictures`, `?state=few-pictures`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/previews/gallery-by-category.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/previews/gallery-by-category-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ Tabs in one row that scrolls and fades at the side, picture edge to edge, line w
 
 ## Also consider
 
-- [Grid of pictures](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries/grid-of-pictures.md): Large pictures in two columns; scroll to see them while price and button stay beside.
-- [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages.md): Find a home, room, vehicle or thing to hire, judge it from its page, then ask for it, book it or go and see it.
-- [Image gallery with thumbnails](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/image-gallery-with-thumbnails.md) in File viewers, galleries and players: One large picture in the page with small ones below it; press a small one to swap.
+- [Grid of pictures](https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries/grid-of-pictures.md): Large pictures in two columns; scroll to see them while price and button stay beside.
+- [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages.md): Find a home, room, vehicle or thing to hire, judge it from its page, then ask for it, book it or go and see it.
+- [Image gallery with thumbnails](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/image-gallery-with-thumbnails.md) in File viewers, galleries and players: One large picture in the page with small ones below it; press a small one to swap.

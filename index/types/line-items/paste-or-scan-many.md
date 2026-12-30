@@ -3,7 +3,7 @@
 
 Paste or scan many codes at once, then fix only the rows it could not match.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/line-items.md
 Rebuild it with the product's own components. 
 
 - Best for: Reorders, stock deliveries, parts lists from a spreadsheet, and work with a barcode scanner
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Forty lines in seconds; Nothing is lost: every unreadable row is shown with its row number; A scanner needs no mouse and no screen touch
 - Costs: Useless without codes people have at hand; A price column in the list is not used; prices are edited line by line; Guessing codes needs care: never apply a guess unasked
 - Seen in: AovUp Quick Order Form for WooCommerce
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/paste-or-scan-many.html (add `?state=start`, `?state=added`, `?state=scanning`, `?state=scan-unknown`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/paste-or-scan-many.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/paste-or-scan-many-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/line-items/paste-or-scan-many.html (add `?state=start`, `?state=added`, `?state=scanning`, `?state=scan-unknown`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/line-items/previews/paste-or-scan-many.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/line-items/previews/paste-or-scan-many-phone.jpg)
 
 ## Anatomy
 
@@ -83,19 +83,19 @@ The box is short and the result stands under it. In a real product put scanning 
 ## The same job elsewhere
 
 - phone: The camera as scanner, with a buzz and the last item in view.
-- tablet: A scanner on a stand; one box always has the focus. See [Barcode and code lookup field](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/paste-or-scan-to-find.md) in Search and pick fields: Scan, paste or type a code and the record opens at once, with no list.
+- tablet: A scanner on a stand; one box always has the focus. See [Barcode and code lookup field](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/paste-or-scan-to-find.md) in Search and pick fields: Scan, paste or type a code and the record opens at once, with no list.
 - voice: Counting aloud: “twelve office chairs, next”. It repeats each one.
 - email: A forwarded parts list becomes a draft with the doubtful rows on top.
 
 ## Also consider
 
-- [Product picker](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/pick-from-price-list.md): Products on the left, the quote on the right; press Add to put one on it.
-- [Paste from spreadsheet](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/paste-it.md) in Imports and exports: Copy cells, paste them into a box, and see them as rows right below.
-- [Column mapping import](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.
-- [Barcode stocktake](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/count-with-a-scanner.md) in Stock and receiving: Scan item after item along the shelf; only at the end you see which counts differ.
-- Alternative to [Search and add to a list](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/rows-under-the-search.md) in Multi-selects and tag inputs: A search box on top; each pick becomes a row below with its own settings.
-- Alternative to [Always-open input column](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/one-column-open.md) in Editable tables: One column is a row of open fields: type, Enter, type, Enter, down the list.
-- Alternative to [Paste a list of emails](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/paste-a-messy-list.md) in Multi-selects and tag inputs: Paste names and emails in any format; each becomes a chip, and bad ones are listed.
+- [Product picker](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/pick-from-price-list.md): Products on the left, the quote on the right; press Add to put one on it.
+- [Paste from spreadsheet](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/paste-it.md) in Imports and exports: Copy cells, paste them into a box, and see them as rows right below.
+- [Column mapping import](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.
+- [Barcode stocktake](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/count-with-a-scanner.md) in Stock and receiving: Scan item after item along the shelf; only at the end you see which counts differ.
+- Alternative to [Search and add to a list](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/rows-under-the-search.md) in Multi-selects and tag inputs: A search box on top; each pick becomes a row below with its own settings.
+- Alternative to [Always-open input column](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/one-column-open.md) in Editable tables: One column is a row of open fields: type, Enter, type, Enter, down the list.
+- Alternative to [Paste a list of emails](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/paste-a-messy-list.md) in Multi-selects and tag inputs: Paste names and emails in any format; each becomes a chip, and bad ones are listed.
 
 ## Tested by agents, not by people
 

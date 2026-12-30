@@ -3,7 +3,7 @@
 
 Press a column heading to sort or filter that column, as in a spreadsheet.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/table-filters.md
 Rebuild it with the product's own components. 
 
 - Best for: Wide work tables used by people who live in spreadsheets: accounts, stock, logistics
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No filter bar at all: the table starts at the top; The filter is found where the values are; Sort and filter share one place, as in a spreadsheet
 - Costs: A column that is not shown cannot be filtered; In a wide table a set filter may be scrolled out of sight; There are no columns on a phone, so a second way in is needed
 - Seen in: Microsoft Excel, AG Grid (list of values with a small search)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/in-the-column-heads.html (add `?state=filtered`, `?state=closed`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/in-the-column-heads.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/in-the-column-heads-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/table-filters/in-the-column-heads.html (add `?state=filtered`, `?state=closed`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/table-filters/previews/in-the-column-heads.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/table-filters/previews/in-the-column-heads-phone.jpg)
 
 ## Anatomy
 
@@ -75,16 +75,16 @@ The table becomes a list without heads. A button "Sort and filter: 3 on" opens a
 
 ## The same job elsewhere
 
-- phone: No heads to press: one Sort and filter button lists the columns. See [Tables on small screens](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
+- phone: No heads to press: one Sort and filter button lists the columns. See [Tables on small screens](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
 - tablet: Works held sideways. The heads are 48 px high. Under 920 px, where some columns are hidden, the Sort and filter button appears as well.
-- terminal: One typed filter over whole lines takes the place of a filter in each column. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/)
+- terminal: One typed filter over whole lines takes the place of a filter in each column. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
 
 ## Also consider
 
-- [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
-- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
-- [Filter dropdown bar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/row-of-dropdowns.md): The usual filters sit in a row above the list; each button shows what is chosen.
-- Alternative to [Column header menu](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/from-the-column-itself.md) in Saved views and columns: Press a column heading to sort, move, pin, fit or hide it. Drag its edge to resize.
+- [Data tables](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- [Editable tables](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- [Filter dropdown bar](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/row-of-dropdowns.md): The usual filters sit in a row above the list; each button shows what is chosen.
+- Alternative to [Column header menu](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/from-the-column-itself.md) in Saved views and columns: Press a column heading to sort, move, pin, fit or hide it. Drag its edge to resize.
 
 ## Tested by agents, not by people
 

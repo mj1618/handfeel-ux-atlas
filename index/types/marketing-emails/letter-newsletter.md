@@ -3,7 +3,7 @@
 
 Plain text from one person, without logo or pictures. One link, and you can reply.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Consultants, small firms, founders and experts, whose readers want one voice and one thought.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Looks like post from a person, so it is read as one; Replies tell you what customers think; No design work, no trouble with dark mode or blocked pictures
 - Costs: Depends on one person who can write; Hard to scan: people read it, or they do not; Replies need answers
 - Seen in: Text and letter category at Really Good Emails, HubSpot tests, where plainer emails were opened more often
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/marketing-emails/letter-newsletter.html (add `?state=answering`, `?state=answered`, `?state=link-page`, `?state=unsubscribe`, `?state=dark-mode`, `?state=plain-text`, `?state=inbox`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/marketing-emails/previews/letter-newsletter.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/marketing-emails/previews/letter-newsletter-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/marketing-emails/letter-newsletter.html (add `?state=answering`, `?state=answered`, `?state=link-page`, `?state=unsubscribe`, `?state=dark-mode`, `?state=plain-text`, `?state=inbox`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/marketing-emails/previews/letter-newsletter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/marketing-emails/previews/letter-newsletter-phone.jpg)
 
 ## Anatomy
 
@@ -78,13 +78,13 @@ The same text, 17 px, with 16 px at the sides. No column gets narrower and nothi
 
 ## The same job elsewhere
 
-- phone: The same letter in the mail app. No notification of its own. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/)
-- watch: Can be read or listened to: it is only text. See [Inbox on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/)
-- home speaker: Read out as it is, because nothing is in pictures. See [Inbox on a home display](https://mj1618.github.io/handfeel-ui-library/components/home/mail-inbox-on-home/component.json): Shows only that mail is waiting. Say who you are, and it asks you one message at a time in a single sentence. [Demo](https://mj1618.github.io/handfeel-ui-library/components/home/mail-inbox-on-home/)
+- phone: The same letter in the mail app. No notification of its own. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/)
+- watch: Can be read or listened to: it is only text. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/)
+- home speaker: Read out as it is, because nothing is in pictures. See [Inbox on a home display](https://mj1618.github.io/handfeel-ux-library/components/home/mail-inbox-on-home/component.json): Shows only that mail is waiting. Say who you are, and it asks you one message at a time in a single sentence. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/mail-inbox-on-home/)
 
 ## Also consider
 
-- [Newsletter with several stories](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/newsletter-with-stories.md): One large story on top, then three short ones with a small picture and a link each.
-- [Plain email from a person](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/personal-email.md) in Transactional emails: A few sentences from a named person, with no logo or button. A reply reaches them.
-- [Blog and news front pages](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages.md): See what is new and pick something worth reading.
-- Alternative to [Win-back email](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/win-back-email.md): Shows people who stopped buying their last order, with money off and one button to repeat it.
+- [Newsletter with several stories](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/newsletter-with-stories.md): One large story on top, then three short ones with a small picture and a link each.
+- [Plain email from a person](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/personal-email.md) in Transactional emails: A few sentences from a named person, with no logo or button. A reply reaches them.
+- [Blog and news front pages](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages.md): See what is new and pick something worth reading.
+- Alternative to [Win-back email](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/win-back-email.md): Shows people who stopped buying their last order, with money off and one button to repeat it.

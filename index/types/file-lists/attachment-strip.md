@@ -3,7 +3,7 @@
 
 Small chips under a message or record; the rest waits behind +5.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-lists.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/file-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Messages, comments, tickets, tasks and order lines with a few files each
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One line, however many files; The text stays the main thing; All files of a message in one download
 - Costs: Long names are cut; No date, no person: they are those of the message; Files deep in a thread are hard to find again
 - Seen in: Gmail attachments below a message, Slack: Download all files of a message
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/lists/file-lists/attachment-strip.html (add `?state=all-shown`, `?state=blocked-file`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/file-lists/previews/attachment-strip.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/file-lists/previews/attachment-strip-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/file-lists/attachment-strip.html (add `?state=all-shown`, `?state=blocked-file`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/file-lists/previews/attachment-strip.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/file-lists/previews/attachment-strip-phone.jpg)
 
 ## Anatomy
 
@@ -65,15 +65,15 @@ Chips 44 px high, one or two per line. +5 stays, so a message is never longer th
 
 ## The same job elsewhere
 
-- phone: Chips below the bubble, photos as pictures. See [Chat on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/message-threads-on-phone/component.json): Swipe a message to the right to answer it. Hold it to react, copy or delete. Push the chat left to see the times. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/message-threads-on-phone/)
-- tablet: Chips that can be dragged into another app. See [Chat on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/message-threads-on-tablet/component.json): Open a photo from the chat, draw on it with the pen or a finger, and send it back while the chat stays beside it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/message-threads-on-tablet/)
-- watch: "3 files", open on the phone. See [Chat on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/message-threads-on-watch/component.json): Opens at the first new message. Turn the crown to read, then answer with a ready phrase, your voice or a thumbs up. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/message-threads-on-watch/)
+- phone: Chips below the bubble, photos as pictures. See [Chat on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/message-threads-on-phone/component.json): Swipe a message to the right to answer it. Hold it to react, copy or delete. Push the chat left to see the times. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/message-threads-on-phone/)
+- tablet: Chips that can be dragged into another app. See [Chat on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/message-threads-on-tablet/component.json): Open a photo from the chat, draw on it with the pen or a finger, and send it back while the chat stays beside it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/message-threads-on-tablet/)
+- watch: "3 files", open on the phone. See [Chat on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/message-threads-on-watch/component.json): Opens at the first new message. Turn the crown to read, then answer with a ready phrase, your voice or a thumbs up. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/message-threads-on-watch/)
 - voice: "With two attachments: a quote and a floor plan.".
 - terminal: Numbered below the text; save 2 fetches the second.
 
 ## Also consider
 
-- [File list](https://mj1618.github.io/handfeel-ui-library/index/types/file-lists/file-rows.md): One row per file: icon, full name, type and size, date, Download and a menu.
-- [Chat message with files and photos](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/with-attachments.md) in Message composers: Photos and files stand above the text while they upload, and show in the conversation once sent.
-- [Conversations and threads](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
-- [Inbox pages](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md): See what is new, read it, and answer or put away each message without losing your place.
+- [File list](https://mj1618.github.io/handfeel-ux-library/index/types/file-lists/file-rows.md): One row per file: icon, full name, type and size, date, Download and a menu.
+- [Chat message with files and photos](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/with-attachments.md) in Message composers: Photos and files stand above the text while they upload, and show in the conversation once sent.
+- [Conversations and threads](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
+- [Inbox pages](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox.md): See what is new, read it, and answer or put away each message without losing your place.

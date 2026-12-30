@@ -3,7 +3,7 @@
 
 One column per step from idea to live; moving a card asks who has it next, and by when.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/content-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams of 3 to 15 where writing, checking and approving are done by different people
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Every piece has one person who must act; Pieces that lie around stand out by days; Nothing becomes ready while its picture or approval is missing
 - Costs: One question at every step; Days are only words on a card, empty ones do not show; Becomes long with more than 30 pieces
 - Seen in: Contentstack
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/content-screen/editorial-workflow-board.html (add `?state=sending-to-review`, `?state=not-ready-yet`, `?state=sending-back`, `?state=waiting-for-you`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/content-screen/previews/editorial-workflow-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/content-screen/previews/editorial-workflow-board-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/content-screen/editorial-workflow-board.html (add `?state=sending-to-review`, `?state=not-ready-yet`, `?state=sending-back`, `?state=waiting-for-you`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/content-screen/previews/editorial-workflow-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/content-screen/previews/editorial-workflow-board-phone.jpg)
 
 ## Anatomy
 
@@ -78,15 +78,15 @@ The columns are tabs with counts and one is shown. The button on the card does t
 
 ## The same job elsewhere
 
-- phone: One step at a time, with a button for the next. See [Board on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/kanban-on-phone/component.json): One column fills the screen; hold a card and all four columns rise under your thumb to drop it on. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/kanban-on-phone/)
-- tablet: Three columns in view, cards dragged after a short hold. See [Board on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/kanban-on-tablet/)
-- tv: The team wall: what is stuck, with whom. See [Board on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/kanban-on-tv/)
-- watch: What waits for you, with Approve and Send back. See [Board on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/kanban-on-watch/component.json): Your own cards, one per screen: send each to the next column with one press, or say it is stuck. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/kanban-on-watch/)
+- phone: One step at a time, with a button for the next. See [Board on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/kanban-on-phone/component.json): One column fills the screen; hold a card and all four columns rise under your thumb to drop it on. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/kanban-on-phone/)
+- tablet: Three columns in view, cards dragged after a short hold. See [Board on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/)
+- tv: The team wall: what is stuck, with whom. See [Board on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/kanban-on-tv/)
+- watch: What waits for you, with Approve and Send back. See [Board on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/kanban-on-watch/component.json): Your own cards, one per screen: send each to the next column with one press, or say it is stuck. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/kanban-on-watch/)
 
 ## Also consider
 
-- [Article list with quick edit](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen/article-list-with-quick-edit.md): All articles in one table by state; change title, day or writer right in the row.
-- [Editorial content calendar](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen/editorial-content-calendar.md): Four weeks of articles on their go-live days. Empty days are marked and can be filled.
-- [Kanban board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
-- [Board with WIP limits](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/with-a-limit.md) in Kanban boards: Each column shows its limit, turns red when over it, and says what to finish first.
-- [Approval chain tracker](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/who-has-it-now.md) in Progress and status trackers: The steps are people: who said yes, whose turn it is and how long they have had it.
+- [Article list with quick edit](https://mj1618.github.io/handfeel-ux-library/index/types/content-screen/article-list-with-quick-edit.md): All articles in one table by state; change title, day or writer right in the row.
+- [Editorial content calendar](https://mj1618.github.io/handfeel-ux-library/index/types/content-screen/editorial-content-calendar.md): Four weeks of articles on their go-live days. Empty days are marked and can be filled.
+- [Kanban board](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
+- [Board with WIP limits](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/with-a-limit.md) in Kanban boards: Each column shows its limit, turns red when over it, and says what to finish first.
+- [Approval chain tracker](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/who-has-it-now.md) in Progress and status trackers: The steps are people: who said yes, whose turn it is and how long they have had it.

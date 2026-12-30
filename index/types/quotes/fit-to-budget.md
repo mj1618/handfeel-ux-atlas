@@ -3,7 +3,7 @@
 
 Type what you can spend, and see which lines change and what you give up.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/quotes.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. When a quote is too high most customers say nothing and leave. Packages only offer the sums the seller chose, and a change request costs days. Here the customer types a sum and gets a firm version for it at once, from cheaper choices the seller priced beforehand. Closest: interactive quotes with priced options per line, but without a target sum. It fails when the seller prepares no cheaper choices, or when customers type less just to see how low it goes.
@@ -12,8 +12,8 @@ A new idea of this library, not seen in a product yet. When a quote is too high 
 - Avoid when: Nothing can be left out, or the seller would rather talk about money in person.
 - Gains: "Too expensive" gets an answer at once; Every saving says what is lost; What matters can be kept
 - Costs: The seller prepares a cheaper choice per line; Shows customers where money can be saved; New to people, so the field needs a clear label
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/fit-to-budget.html (add `?state=full-quote`, `?state=kept`, `?state=too-low`, `?state=accepted`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/previews/fit-to-budget.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/previews/fit-to-budget-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/quotes/fit-to-budget.html (add `?state=full-quote`, `?state=kept`, `?state=too-low`, `?state=accepted`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/quotes/previews/fit-to-budget.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/quotes/previews/fit-to-budget-phone.jpg)
 
 ## Anatomy
 
@@ -85,10 +85,10 @@ The box comes first and is as wide as the screen. The button stands under the te
 
 ## Also consider
 
-- [Good, better, best packages](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/good-better-best.md): Three versions side by side, extras to tick, and a total that follows.
-- [Quote with change requests](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/ask-for-a-change.md): Say on each line what should differ. The next version shows only what changed.
-- Alternative to [Estimate while you answer](https://mj1618.github.io/handfeel-ui-library/index/types/enquiry-forms/estimate-while-you-answer.md) in Enquiry and quote request forms: A price range narrows with each answer. Your email comes last, only to keep it.
-- Alternative to [Reverse calculator](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/reverse-calculator.md) in Checkers and calculators: Type the result you can live with and see which inputs would get you there.
+- [Good, better, best packages](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/good-better-best.md): Three versions side by side, extras to tick, and a total that follows.
+- [Quote with change requests](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/ask-for-a-change.md): Say on each line what should differ. The next version shows only what changed.
+- Alternative to [Estimate while you answer](https://mj1618.github.io/handfeel-ux-library/index/types/enquiry-forms/estimate-while-you-answer.md) in Enquiry and quote request forms: A price range narrows with each answer. Your email comes last, only to keep it.
+- Alternative to [Reverse calculator](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators/reverse-calculator.md) in Checkers and calculators: Type the result you can live with and see which inputs would get you there.
 
 ## Tested by agents, not by people
 

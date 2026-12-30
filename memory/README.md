@@ -1,6 +1,6 @@
 # Memory
 
-What an agent working **on** handfeel-ui-library needs and cannot find in the docs, the code or git history. (Agents that only use the library start at `llms.txt`.) The goal and the rules are in [docs/BRIEF.md](../docs/BRIEF.md) and the two specs.
+What an agent working **on** handfeel-ux-library needs and cannot find in the docs, the code or git history. (Agents that only use the library start at `llms.txt`.) The goal and the rules are in [docs/BRIEF.md](../docs/BRIEF.md) and the two specs.
 
 | File | Read it for |
 |---|---|

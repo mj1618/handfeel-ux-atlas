@@ -3,7 +3,7 @@
 
 The newest signed update is the page: On track or At risk, one sentence, the reasons.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Projects that managers, clients or other teams follow without working in them.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: An honest state in ten seconds, with a name under it; Explains why a date moved, which no figure can; Earlier updates show how it went, without a meeting
 - Costs: Somebody has to write it, again and again; Worse than nothing when it is old; Rosy updates hide trouble that figures would show; On a phone your own tasks and files are under everything else: two or three presses through the tabs
 - Seen in: Linear, Asana
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/status-update-first.html (add `?state=on-track`, `?state=update-overdue`, `?state=first-update`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/status-update-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/status-update-first-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/project-home-pages/status-update-first.html (add `?state=on-track`, `?state=update-overdue`, `?state=first-update`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/project-home-pages/previews/status-update-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/project-home-pages/previews/status-update-first-phone.jpg)
 
 ## Anatomy
 
@@ -87,14 +87,14 @@ The update comes first and reads like a message. Replies and earlier updates fol
 
 ## Also consider
 
-- [Key figures overview](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/project-figures-overview.md): Four big figures: done, late, launch date, budget. Press one to see what is behind it.
-- [Project brief with key links](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/project-brief-with-key-links.md): A written page: why, key links, what counts as done, the plan. Work sits in tabs.
-- [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md): Let a client see how their work is going, answer what is asked and find their papers.
-- [Changelog and release pages](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages.md): See what changed, whether it matters to me, and what I have to do.
-- [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
-- Alternative to [Project card](https://mj1618.github.io/handfeel-ui-library/index/types/task-cards/project-card.md) in Task cards, due dates and priority: Name, state, the latest update in one sentence, progress, end date and people of one project.
-- Alternative to [Project timeline](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/project-timeline-portal.md) in Client portal pages: All steps from start to finish, with dates, photos, today, and what each step needs.
-- Alternative to [Shared onboarding plan](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/shared-between-people.md) in Setup checklists: Every task has a person and a date, and both companies see the same page.
+- [Key figures overview](https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages/project-figures-overview.md): Four big figures: done, late, launch date, budget. Press one to see what is behind it.
+- [Project brief with key links](https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages/project-brief-with-key-links.md): A written page: why, key links, what counts as done, the plan. Work sits in tabs.
+- [Client portal pages](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages.md): Let a client see how their work is going, answer what is asked and find their papers.
+- [Changelog and release pages](https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages.md): See what changed, whether it matters to me, and what I have to do.
+- [Activity and timelines](https://mj1618.github.io/handfeel-ux-library/index/types/timelines.md): Show what has happened to something, and what comes next.
+- Alternative to [Project card](https://mj1618.github.io/handfeel-ux-library/index/types/task-cards/project-card.md) in Task cards, due dates and priority: Name, state, the latest update in one sentence, progress, end date and people of one project.
+- Alternative to [Project timeline](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages/project-timeline-portal.md) in Client portal pages: All steps from start to finish, with dates, photos, today, and what each step needs.
+- Alternative to [Shared onboarding plan](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/shared-between-people.md) in Setup checklists: Every task has a person and a date, and both companies see the same page.
 
 ## Tested by agents, not by people
 

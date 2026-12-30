@@ -3,7 +3,7 @@
 
 Some rows open a second menu to the side, such as Move to or Export as.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/menus.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/menus.md
 Rebuild it with the product's own components. 
 
 - Best for: Desktop tools with ten to twenty-five actions in clear groups.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The first level stays short; Choices such as status or format sit next to their action
 - Costs: What is in a group has to be guessed or tried. On a phone, looking into three groups took six presses; Hard to aim at for some people; The most work of all menus to build well
 - Seen in: Google Drive, where Move is inside Organize, React Aria and Floating UI, as ready-made behaviour
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/submenus-you-can-reach.html (add `?state=open`, `?state=submenu`, `?state=diagonal`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/submenus-you-can-reach.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/submenus-you-can-reach-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/menus/submenus-you-can-reach.html (add `?state=open`, `?state=submenu`, `?state=diagonal`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/menus/previews/submenus-you-can-reach.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/menus/previews/submenus-you-can-reach-phone.jpg)
 
 ## Anatomy
 
@@ -74,18 +74,18 @@ The menu is a sheet from the bottom. A row with an arrow slides its rows over th
 
 ## The same job elsewhere
 
-- phone: The second level replaces the first in the same sheet, with a way back. See [Bottom action sheet](https://mj1618.github.io/handfeel-ui-library/index/types/menus/sheet-from-below.md): On a phone the actions slide up from the bottom, as large rows near the thumb.
-- tablet: In a drawing tool the groups lie around the pen instead. See [On-Canvas Tool Wheel](https://mj1618.github.io/handfeel-ui-library/components/tablet/canvas-tool-wheel/component.json): Switch brushes, flick size, opacity and smoothing, and pick colour from one ringed dial beside your drawing. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/canvas-tool-wheel/)
-- console: A ring of groups, chosen by direction with a stick. See [Slow-Time Radial Wheel](https://mj1618.github.io/handfeel-ui-library/components/console/slow-time-radial-wheel/component.json): Hold a shoulder button to slow the world, flick to one of eight slots, cycle inside it, and release to equip. [Demo](https://mj1618.github.io/handfeel-ui-library/components/console/slow-time-radial-wheel/)
-- terminal: A list in place, entered with Right and left with Left. See [Process Tree with Signal Menu](https://mj1618.github.io/handfeel-ui-library/components/terminal/process-tree-signal-menu/component.json): Watch a live process list, fold it into a family tree, tag the culprits and choose exactly how to stop them. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/process-tree-signal-menu/)
+- phone: The second level replaces the first in the same sheet, with a way back. See [Bottom action sheet](https://mj1618.github.io/handfeel-ux-library/index/types/menus/sheet-from-below.md): On a phone the actions slide up from the bottom, as large rows near the thumb.
+- tablet: In a drawing tool the groups lie around the pen instead. See [On-Canvas Tool Wheel](https://mj1618.github.io/handfeel-ux-library/components/tablet/canvas-tool-wheel/component.json): Switch brushes, flick size, opacity and smoothing, and pick colour from one ringed dial beside your drawing. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/canvas-tool-wheel/)
+- console: A ring of groups, chosen by direction with a stick. See [Slow-Time Radial Wheel](https://mj1618.github.io/handfeel-ux-library/components/console/slow-time-radial-wheel/component.json): Hold a shoulder button to slow the world, flick to one of eight slots, cycle inside it, and release to equip. [Demo](https://mj1618.github.io/handfeel-ux-library/components/console/slow-time-radial-wheel/)
+- terminal: A list in place, entered with Right and left with Left. See [Process Tree with Signal Menu](https://mj1618.github.io/handfeel-ux-library/components/terminal/process-tree-signal-menu/component.json): Watch a live process list, fold it into a family tree, tag the culprits and choose exactly how to stop them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/process-tree-signal-menu/)
 
 ## Also consider
 
-- [Dropdown menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/short-action-list.md): Press a button, and a short list of actions opens under it.
-- [Searchable menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/with-search-inside.md): A search field on top of the menu. Type a few letters, press Enter.
-- [Command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
-- Alternative to [Mega menu](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/wide-panel.md) in Navbars: Click Products and a wide panel shows every product group in columns.
-- Alternative to [Menu bar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/everything-by-name.md) in Toolbars and menu bars: A row of words such as File, Edit and View, each opening a menu of commands.
+- [Dropdown menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/short-action-list.md): Press a button, and a short list of actions opens under it.
+- [Searchable menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/with-search-inside.md): A search field on top of the menu. Type a few letters, press Enter.
+- [Command palette](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
+- Alternative to [Mega menu](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/wide-panel.md) in Navbars: Click Products and a wide panel shows every product group in columns.
+- Alternative to [Menu bar](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars/everything-by-name.md) in Toolbars and menu bars: A row of words such as File, Edit and View, each opening a menu of commands.
 
 ## Tested by agents, not by people
 

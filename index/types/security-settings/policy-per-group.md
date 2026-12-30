@@ -3,7 +3,7 @@
 
 A table of rules by group. Each follows the company until it gets its own rule.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/security-settings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/security-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies from about 30 people with contractors, finance staff and admins.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Strict where it matters, easy elsewhere; Own rules stand out, the rest stays quiet; “What counts for one person” settles arguments
 - Costs: People in two groups need a rule for conflicts; More to test and to explain; A wide table needs another form on a phone
 - Seen in: Google Workspace (override and inherit)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/security-settings/policy-per-group.html (add `?state=changed`, `?state=view-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/security-settings/previews/policy-per-group.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/security-settings/previews/policy-per-group-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/policy-per-group.html (add `?state=changed`, `?state=view-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/previews/policy-per-group.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/previews/policy-per-group-phone.jpg)
 
 ## Anatomy
 
@@ -71,12 +71,12 @@ A list for one group, chosen on top. Under each rule: “As company”, or what 
 
 ## The same job elsewhere
 
-- phone: One page per group, each rule a row that shows its value. See [Settings in a phone app](https://mj1618.github.io/handfeel-ui-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/settings-pages-on-phone/)
-- tablet: Groups at the left, the rules of one at the right. See [Settings on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/settings-pages-on-tablet/component.json): Topics with their values at the left, the page at the right, choices beside the row, hours set by dragging. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/settings-pages-on-tablet/)
+- phone: One page per group, each rule a row that shows its value. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/)
+- tablet: Groups at the left, the rules of one at the right. See [Settings on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/settings-pages-on-tablet/component.json): Topics with their values at the left, the page at the right, choices beside the row, hours set by dragging. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/settings-pages-on-tablet/)
 - terminal: Rules as a file that is reviewed and applied, with a dry run.
 
 ## Also consider
 
-- [Sign-in and security policy page](https://mj1618.github.io/handfeel-ui-library/index/types/security-settings/sign-in-policy-page.md): One page of rules, each saying how many people it touches before you change it.
-- [Permission matrix](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/grid-of-rights.md) in Roles and permissions: Permissions down, roles across. Press a cell to change it.
-- [Inherited settings with overrides](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
+- [Sign-in and security policy page](https://mj1618.github.io/handfeel-ux-library/index/types/security-settings/sign-in-policy-page.md): One page of rules, each saying how many people it touches before you change it.
+- [Permission matrix](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/grid-of-rights.md) in Roles and permissions: Permissions down, roles across. Press a cell to change it.
+- [Inherited settings with overrides](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.

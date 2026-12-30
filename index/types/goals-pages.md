@@ -5,7 +5,7 @@ Show how far goals and projects are, what they cost, and what is in danger.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 7 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: OKR, objectives and key results, goal tracking, team goals, goal tree, OKR tree, cascading goals, alignment map, percent done, project completion, task progress, project budget, cost tracking, budget burn, project health.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -34,37 +34,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Goals and key results list (OKR) (`goals-and-key-results`)
 
 Each goal lists its measured results: from, to, now, and whether it is on track. Best for: A company or team with three to seven goals for a quarter or half-year, looked at every two weeks. Avoid when: Goals cannot be measured, or people mainly ask how goals hang together: then a tree serves better.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/goals-pages/goals-and-key-results.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/goals-pages/previews/goals-and-key-results.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/goals-pages/previews/goals-and-key-results-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/goals-pages/goals-and-key-results.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages/goals-and-key-results.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/previews/goals-and-key-results.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/previews/goals-and-key-results-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/goals-and-key-results.html)
 
 ### 2. Progress bar with done, doing and to do (`progress-in-parts`)
 
 One bar split into done, in progress, blocked and to do; press a part to see its tasks. Best for: Project cards, list rows, page heads and milestones where the work is a list of tasks. Avoid when: Tasks differ widely in size, or the date is the real question.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/goals-pages/progress-in-parts.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/goals-pages/previews/progress-in-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/goals-pages/previews/progress-in-parts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/goals-pages/progress-in-parts.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages/progress-in-parts.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/previews/progress-in-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/previews/progress-in-parts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/progress-in-parts.html)
 
 ### 3. Progress against time (`progress-against-time`)
 
 A mark for today on every bar shows which projects have less work done than time gone. Best for: A lead with five to twenty projects that each have an end date and a list of tasks. Avoid when: Work without a date, or plans where most of the work comes in the last week by nature.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/goals-pages/progress-against-time.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/goals-pages/previews/progress-against-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/goals-pages/previews/progress-against-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/goals-pages/progress-against-time.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages/progress-against-time.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/previews/progress-against-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/previews/progress-against-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/progress-against-time.html)
 
 ### 4. Project budget: spent, promised and left (`project-budget-page`)
 
 One bar for spent, promised and still to come, then every phase or person as a row. Best for: Projects with a fixed amount to spend, several kinds of cost and one person who answers for it. Avoid when: You only track hours: use hours against the estimate. For a yearly budget of a department use a budget report.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/goals-pages/project-budget-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/goals-pages/previews/project-budget-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/goals-pages/previews/project-budget-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/goals-pages/project-budget-page.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages/project-budget-page.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/previews/project-budget-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/previews/project-budget-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/project-budget-page.html)
 
 ### 5. Goal tree from company to person (`goal-tree`)
 
 Goals as an indented table: open a company goal to see the teams and people below it. Best for: Companies of 30 to 500 people where each team and some people have goals that should serve a company goal. Avoid when: One team with a handful of goals: a flat list is enough.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/goals-pages/goal-tree.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/goals-pages/previews/goal-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/goals-pages/previews/goal-tree-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/goals-pages/goal-tree.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages/goal-tree.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/previews/goal-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/previews/goal-tree-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/goal-tree.html)
 
 ### 6. Progress set by hand with a reason (`progress-set-by-hand`)
 
 Drag a slider to say how far it is; when it falls or looks odd, it asks why. Best for: Research, design, sales and building work, where the person in charge knows more than the task list. Avoid when: Every step is a task that gets ticked: then count.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/goals-pages/progress-set-by-hand.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/goals-pages/previews/progress-set-by-hand.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/goals-pages/previews/progress-set-by-hand-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/goals-pages/progress-set-by-hand.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages/progress-set-by-hand.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/previews/progress-set-by-hand.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/previews/progress-set-by-hand-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/progress-set-by-hand.html)
 
 ### 7. Goal map with lines between goals (`goal-map`)
 
 Goals as boxes joined by lines, company on top; drag a loose goal onto the one it helps. Best for: Planning meetings and all-hands talks, for up to about 20 goals. Avoid when: Daily work or many goals: boxes take a lot of room and a table is faster to read.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/goals-pages/goal-map.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/goals-pages/previews/goal-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/goals-pages/previews/goal-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/goals-pages/goal-map.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages/goal-map.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/previews/goal-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/previews/goal-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/goal-map.html)
 
 ## Pitfalls
 
@@ -83,6 +83,6 @@ Goals as boxes joined by lines, company on top; drag a loose goal onto the one i
 
 ## Often used with it
 
-[Project home pages](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md), [Project management pages](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md), [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ui-library/index/types/gantt.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md), [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts.md), [Analytics report pages](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages.md), [Bar and share charts](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md)
+[Project home pages](https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards.md), [App home pages](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages.md), [Project management pages](https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen.md), [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-library/index/types/gantt.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-library/index/types/kanban.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=goals-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/goals-pages.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=goals-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages.json

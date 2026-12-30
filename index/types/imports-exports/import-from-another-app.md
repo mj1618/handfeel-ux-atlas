@@ -3,7 +3,7 @@
 
 Connect your old app and tick what should come over: customers, orders, notes.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports.md
 Rebuild it with the product's own components. 
 
 - Best for: Winning customers from a few known competitors, where records belong together.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Orders keep their customer, notes their author; Nothing to export, match or clean; Can be repeated for the changes until the day of the switch
 - Costs: Each app has to be built and kept working; Shows counts only: no single record can be checked or repaired before it comes over; People must trust you with their account
 - Seen in: Linear, Notion
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/import-from-another-app.html (add `?state=apps`, `?state=people`, `?state=moving`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/import-from-another-app.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/import-from-another-app-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/imports-exports/import-from-another-app.html (add `?state=apps`, `?state=people`, `?state=moving`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/imports-exports/previews/import-from-another-app.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/imports-exports/previews/import-from-another-app-phone.jpg)
 
 ## Anatomy
 
@@ -86,11 +86,11 @@ Everything in one column. The time span goes under its kind, and progress bars u
 
 ## Also consider
 
-- [Column mapping import](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/match-check-import.md): Each column of the file gets a dropdown for its field; then you fix the bad rows.
-- [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md): Connect other systems, see that they work, and repair them when they do not.
-- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, and get it working.
-- Alternative to [OAuth connection](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/let-them-do-it.md) in Connecting and verifying domains, banks and email: Press Continue, sign in at your bank, tick the accounts to share, and come back connected.
-- Alternative to [Set up from your website](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/from-your-website.md) in First-run questions and templates: Enter your web address; name, logo, hours and services are found for you to check.
+- [Column mapping import](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/match-check-import.md): Each column of the file gets a dropdown for its field; then you fix the bad rows.
+- [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-library/index/types/integrations.md): Connect other systems, see that they work, and repair them when they do not.
+- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, and get it working.
+- Alternative to [OAuth connection](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/let-them-do-it.md) in Connecting and verifying domains, banks and email: Press Continue, sign in at your bank, tick the accounts to share, and come back connected.
+- Alternative to [Set up from your website](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/from-your-website.md) in First-run questions and templates: Enter your web address; name, logo, hours and services are found for you to check.
 
 ## Tested by agents, not by people
 

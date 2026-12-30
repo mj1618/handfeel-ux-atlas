@@ -3,7 +3,7 @@
 
 One row for each flight. The next one starts where the last one ended.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/travel-search-forms.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/travel-search-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Business travel, round trips, and trips that fly home from another city.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The whole route can be read from top to bottom; Half of the start fields fill themselves in; Mistakes in the order of the dates show at once
 - Costs: Many fields: three for each flight; Rare, so it should not be in the way of a normal return; Long on a phone
 - Seen in: Google Flights
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/travel-search-forms/multi-city-form.html (add `?state=filled`, `?state=other-start`, `?state=wrong-order`, `?state=six-flights`, `?state=results`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/travel-search-forms/previews/multi-city-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/travel-search-forms/previews/multi-city-form-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/travel-search-forms/multi-city-form.html (add `?state=filled`, `?state=other-start`, `?state=wrong-order`, `?state=six-flights`, `?state=results`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/travel-search-forms/previews/multi-city-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/travel-search-forms/previews/multi-city-form-phone.jpg)
 
 ## Anatomy
 
@@ -76,5 +76,5 @@ Each flight is a card: number and cross on top, From and To side by side, the da
 
 ## Also consider
 
-- [Full search form with trip type](https://mj1618.github.io/handfeel-ui-library/index/types/travel-search-forms/full-form-with-trip-type.md): Tabs for flights, stays and cars. Return or one way on top, and every field in view.
-- [Trip itinerary by day](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/trip-itinerary-by-day.md) in My bookings and trips pages: One trip, day by day and hour by hour, with the ways between and the free time.
+- [Full search form with trip type](https://mj1618.github.io/handfeel-ux-library/index/types/travel-search-forms/full-form-with-trip-type.md): Tabs for flights, stays and cars. Return or one way on top, and every field in view.
+- [Trip itinerary by day](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/trip-itinerary-by-day.md) in My bookings and trips pages: One trip, day by day and hour by hour, with the ways between and the free time.

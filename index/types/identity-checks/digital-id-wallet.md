@@ -3,7 +3,7 @@
 
 Your ID app sends only the facts asked for, after you agree with face or PIN.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Countries with a digital licence or a national ID app, and age checks.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shares "over 18", not the birth date; No photo that can be blurred or stolen; About 20 seconds
 - Costs: Not everybody has one, or it is on another device; Support differs by browser and country; You see facts, not a document to keep
 - Seen in: Google Wallet
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/digital-id-wallet.html (add `?state=choose-id`, `?state=confirm`, `?state=verified`, `?state=no-digital-id`, `?state=not-shared`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/previews/digital-id-wallet.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/previews/digital-id-wallet-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/digital-id-wallet.html (add `?state=choose-id`, `?state=confirm`, `?state=verified`, `?state=no-digital-id`, `?state=not-shared`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/digital-id-wallet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/digital-id-wallet-phone.jpg)
 
 ## Anatomy
 
@@ -72,15 +72,15 @@ The chooser and the consent are sheets of the system, agreed with face or finger
 
 ## The same job elsewhere
 
-- phone: The ID is a card in the wallet of the phone. Hold it near a reader, or agree on screen. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ui-library/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/wallet-card-stack/)
-- watch: Agree to share one fact, such as over 18, at a door or till. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
-- kiosk: Hold the phone to the reader. The kiosk shows only what it asks for. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/sign-in-on-kiosk/)
-- Equivalent to [Age check by face, ID or wallet](https://mj1618.github.io/handfeel-ui-library/index/types/entry-gates/age-by-face-or-id.md) in Choices before you enter: Prove your age with a look at the camera, a photo of your ID or an ID app.
+- phone: The ID is a card in the wallet of the phone. Hold it near a reader, or agree on screen. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ux-library/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/wallet-card-stack/)
+- watch: Agree to share one fact, such as over 18, at a door or till. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
+- kiosk: Hold the phone to the reader. The kiosk shows only what it asks for. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/sign-in-on-kiosk/)
+- Equivalent to [Age check by face, ID or wallet](https://mj1618.github.io/handfeel-ux-library/index/types/entry-gates/age-by-face-or-id.md) in Choices before you enter: Prove your age with a look at the camera, a photo of your ID or an ID app.
 
 ## Also consider
 
-- [ID photo capture](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/id-photo-capture.md): Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.
-- [Social sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/providers-first.md) in Sign-in: Buttons to continue with an account you already have, with the last used one marked.
-- [Push approval with number matching](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/approve-on-your-phone.md) in Second factor and extra checks: The screen shows a number; press the same number in the app on your phone.
-- Alternative to [Selfie match with your ID](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/selfie-match.md): Look into an oval and turn your head once. It compares you with your ID photo.
-- Alternative to [Check typed details first](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/details-first-check.md): Type name, birth date and address. An ID is asked for only if records do not agree.
+- [ID photo capture](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/id-photo-capture.md): Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.
+- [Social sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/providers-first.md) in Sign-in: Buttons to continue with an account you already have, with the last used one marked.
+- [Push approval with number matching](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/approve-on-your-phone.md) in Second factor and extra checks: The screen shows a number; press the same number in the app on your phone.
+- Alternative to [Selfie match with your ID](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/selfie-match.md): Look into an oval and turn your head once. It compares you with your ID photo.
+- Alternative to [Check typed details first](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/details-first-check.md): Type name, birth date and address. An ID is asked for only if records do not agree.

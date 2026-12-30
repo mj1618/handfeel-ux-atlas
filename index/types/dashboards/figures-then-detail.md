@@ -3,7 +3,7 @@
 
 Four key figures on top, one chart under them, one table at the end.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dashboards.md
 Rebuild it with the product's own components. 
 
 - Best for: Owners and managers who look once a day and want to know if things are normal
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers "is it normal?" in one look; The same three layers for every measure, so nothing new to learn; One period and one filter for the whole page; One press on a figure shows which rows caused it
 - Costs: Says nothing about what is wrong today: tonight’s gap was not on it; Locations are compared one at a time, through a select; Four figures have to be chosen well: the fifth never gets seen
 - Seen in: Shopify, Power BI
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/figures-then-detail.html (add `?state=new-account`, `?state=part-failed`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/figures-then-detail.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/figures-then-detail-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboards/figures-then-detail.html (add `?state=new-account`, `?state=part-failed`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboards/previews/figures-then-detail.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboards/previews/figures-then-detail-phone.jpg)
 
 ## Anatomy
 
@@ -74,21 +74,21 @@ Figures in two by two. The chart labels every second day. The table keeps the na
 ## The same job elsewhere
 
 - phone: The same page with figures in two by two. As a home screen widget: one figure and its change.
-- phone: A widget that shows more of the same figures as it is made bigger. See [Breakpoint Widget Resizer](https://mj1618.github.io/handfeel-ui-library/components/phone/breakpoint-widget-resizer/component.json): Hold a home-screen widget, drag the dots on its outline, and watch it re-compose at every grid size. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/breakpoint-widget-resizer/)
+- phone: A widget that shows more of the same figures as it is made bigger. See [Breakpoint Widget Resizer](https://mj1618.github.io/handfeel-ux-library/components/phone/breakpoint-widget-resizer/component.json): Hold a home-screen widget, drag the dots on its outline, and watch it re-compose at every grid size. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/breakpoint-widget-resizer/)
 - watch: One figure on the watch face, for example 469 bookings. A press opens the four figures as a list.
-- tv: Fewer and larger figures that nobody has to press. See [Wall display dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/live-on-the-wall.md): A few very large numbers that update by themselves, for a screen on the wall.
-- email: A morning message with the same comparison in words. See [Written daily summary](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/the-day-in-sentences.md): A few sentences say how the day went. Press a phrase to see the numbers.
+- tv: Fewer and larger figures that nobody has to press. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/live-on-the-wall.md): A few very large numbers that update by themselves, for a screen on the wall.
+- email: A morning message with the same comparison in words. See [Written daily summary](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/the-day-in-sentences.md): A few sentences say how the day went. Press a phrase to see the numbers.
 
 ## Also consider
 
-- [Task-first dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/what-needs-you.md): A short list of things to do, each with its button. Figures come after.
-- [Dashboard with tabs by area](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/dashboard-with-tabs-by-area.md): One tab per area, such as Money or Teachers, under one shared period.
-- [Cross-filter dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/press-to-narrow.md): Press a bar in one chart and all the other charts show only that.
-- [Stat tiles as filters](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/press-to-filter.md) in Figures and stat tiles: Tiles above a list count its rows. Press one to show only those rows.
-- [One-page overview](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/one-page-overview.md) in Analytics report pages: Figures, one chart and four ranked lists. Press a row and the whole page follows.
-- Alternative to [Stat with comparison](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
-- Alternative to [Soft cards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboard-designs/soft-card-dashboard.md) in Dashboard designs: Pale rounded cards in soft light, with drawn objects such as towels and bags as the data.
-- Alternative to [Metric tabs over a chart](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/tiles-switch-the-chart.md) in Figures and stat tiles: Press a number and the large chart below switches to it.
+- [Task-first dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/what-needs-you.md): A short list of things to do, each with its button. Figures come after.
+- [Dashboard with tabs by area](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/dashboard-with-tabs-by-area.md): One tab per area, such as Money or Teachers, under one shared period.
+- [Cross-filter dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/press-to-narrow.md): Press a bar in one chart and all the other charts show only that.
+- [Stat tiles as filters](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/press-to-filter.md) in Figures and stat tiles: Tiles above a list count its rows. Press one to show only those rows.
+- [One-page overview](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/one-page-overview.md) in Analytics report pages: Figures, one chart and four ranked lists. Press a row and the whole page follows.
+- Alternative to [Stat with comparison](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
+- Alternative to [Soft cards](https://mj1618.github.io/handfeel-ux-library/index/types/dashboard-designs/soft-card-dashboard.md) in Dashboard designs: Pale rounded cards in soft light, with drawn objects such as towels and bags as the data.
+- Alternative to [Metric tabs over a chart](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/tiles-switch-the-chart.md) in Figures and stat tiles: Press a number and the large chart below switches to it.
 
 ## Tested by agents, not by people
 

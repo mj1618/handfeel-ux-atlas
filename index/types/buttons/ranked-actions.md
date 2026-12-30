@@ -3,7 +3,7 @@
 
 One filled button for the main action, outlined and plain ones for the rest.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/buttons.md
 Rebuild it with the product's own components. 
 
 - Best for: Every page, form, dialog and row
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The main action is found at a glance; Everybody knows it, nothing to learn; Dangerous actions stand apart
 - Costs: Somebody has to decide which action is the main one; More than four actions need a menu as well; Says nothing about waiting or errors on its own
 - Seen in: GOV.UK services, GitHub, Atlassian products
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/ranked-actions.html (add `?state=sent`, `?state=delete`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/ranked-actions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/ranked-actions-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/buttons/ranked-actions.html (add `?state=sent`, `?state=delete`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/buttons/previews/ranked-actions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/buttons/previews/ranked-actions-phone.jpg)
 
 ## Anatomy
 
@@ -80,18 +80,18 @@ In a group the primary comes first at full width, 44 px high. Quiet and secondar
 
 ## The same job elsewhere
 
-- phone: When adding is the main action, it becomes one round button in the bottom corner that can also be dragged to the right place. See [Drag-to-Place Add Button](https://mj1618.github.io/handfeel-ui-library/components/phone/drag-to-place-add-button/component.json): Tap plus to add at the end, or drag the plus itself into the list and drop it exactly where the new item belongs. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/drag-to-place-add-button/)
-- watch: Room for one action only: it grows out of the bottom edge when the list ends. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/)
+- phone: When adding is the main action, it becomes one round button in the bottom corner that can also be dragged to the right place. See [Drag-to-Place Add Button](https://mj1618.github.io/handfeel-ux-library/components/phone/drag-to-place-add-button/component.json): Tap plus to add at the end, or drag the plus itself into the list and drop it exactly where the new item belongs. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/drag-to-place-add-button/)
+- watch: Room for one action only: it grows out of the bottom edge when the list ends. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/)
 - tablet: Same corner as on a desktop, with 44 px high buttons. In portrait next to a list the quiet action moves into the three-dot menu.
 
 ## Also consider
 
-- [Split button](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/split-with-default.md): Press the button for the usual action, or the arrow for other versions of it.
-- [Dropdown menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
-- [Title with primary action](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-and-action.md) in Page headers: The page title on the left, one main button on the right, the rest in a menu.
-- Alternative to [Inline text link](https://mj1618.github.io/handfeel-ui-library/index/types/text-links/link-in-a-sentence.md) in Links: Underlined words inside a sentence that say where they lead.
-- Alternative to [Close button](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/close-button.md): A cross in the top right corner that takes something away. Escape does the same.
-- Alternative to [Button group](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/button-group.md): Related buttons in one joined strip or one row. What does not fit goes behind More.
+- [Split button](https://mj1618.github.io/handfeel-ux-library/index/types/buttons/split-with-default.md): Press the button for the usual action, or the arrow for other versions of it.
+- [Dropdown menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
+- [Title with primary action](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers/title-and-action.md) in Page headers: The page title on the left, one main button on the right, the rest in a menu.
+- Alternative to [Inline text link](https://mj1618.github.io/handfeel-ux-library/index/types/text-links/link-in-a-sentence.md) in Links: Underlined words inside a sentence that say where they lead.
+- Alternative to [Close button](https://mj1618.github.io/handfeel-ux-library/index/types/buttons/close-button.md): A cross in the top right corner that takes something away. Escape does the same.
+- Alternative to [Button group](https://mj1618.github.io/handfeel-ux-library/index/types/buttons/button-group.md): Related buttons in one joined strip or one row. What does not fit goes behind More.
 
 ## Tested by agents, not by people
 

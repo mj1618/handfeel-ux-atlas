@@ -3,7 +3,7 @@
 
 Type or paste an amount any way; it is formatted as money when you leave.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/number-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Prices, invoices, bills and payments.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Takes whatever people paste: signs, spaces, commas or points; Currency and tax are shown with the amount; Asks when an amount can be read in two ways
 - Costs: Reading pasted text needs careful rules; Mistakes are seen only after leaving; Exchange rates need a source and a date
 - Seen in: GOV.UK Design System (currency prefix, and a typed symbol is accepted)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/typed-money.html (add `?state=empty`, `?state=question`, `?state=foreign-currency`, `?state=unusual`, `?state=cannot-read`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/typed-money.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/typed-money-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/typed-money.html (add `?state=empty`, `?state=question`, `?state=foreign-currency`, `?state=unusual`, `?state=cannot-read`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/previews/typed-money.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/number-fields/previews/typed-money-phone.jpg)
 
 ## Anatomy
 
@@ -81,13 +81,13 @@ Full width, decimal keypad. The currency list opens as the list of the phone.
 
 ## Also consider
 
-- [Number input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/number-input.md): A plain box for typing a number, with a unit or prefix and a short hint.
-- [Calculator field](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/sums-in-the-field.md): Type a sum such as 12*45+20 and the field works it out.
-- [Amount or percent field](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/amount-or-percent.md): One field with a $ and % switch that always shows the other value.
-- [Auto-formatting field](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/tidies-what-you-type.md) in Text fields: Type or paste it any way you like. When you leave the box, it is written neatly.
-- Alternative to [Full numbers, lined up](https://mj1618.github.io/handfeel-ui-library/index/types/numbers-as-text/full-and-lined-up.md) in Numbers, money and changes as text: Every digit and the same decimals, right aligned, with minus, zero and no figure kept apart.
-- Alternative to [Preset amounts](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/common-amounts.md): A few ready amounts to press, and Other to type your own.
-- Alternative to [Money with currency](https://mj1618.github.io/handfeel-ui-library/index/types/numbers-as-text/amount-with-currency.md) in Numbers, money and changes as text: The amount as it was paid, and below it the value in your currency with the day of the rate.
+- [Number input](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/number-input.md): A plain box for typing a number, with a unit or prefix and a short hint.
+- [Calculator field](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/sums-in-the-field.md): Type a sum such as 12*45+20 and the field works it out.
+- [Amount or percent field](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/amount-or-percent.md): One field with a $ and % switch that always shows the other value.
+- [Auto-formatting field](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/tidies-what-you-type.md) in Text fields: Type or paste it any way you like. When you leave the box, it is written neatly.
+- Alternative to [Full numbers, lined up](https://mj1618.github.io/handfeel-ux-library/index/types/numbers-as-text/full-and-lined-up.md) in Numbers, money and changes as text: Every digit and the same decimals, right aligned, with minus, zero and no figure kept apart.
+- Alternative to [Preset amounts](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/common-amounts.md): A few ready amounts to press, and Other to type your own.
+- Alternative to [Money with currency](https://mj1618.github.io/handfeel-ux-library/index/types/numbers-as-text/amount-with-currency.md) in Numbers, money and changes as text: The amount as it was paid, and below it the value in your currency with the day of the rate.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Someone vouches for the page until a set date, and the badge shows in lists too.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/content-freshness.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-freshness.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Team knowledge, help pages for support staff, and anything an assistant answers from.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A person stands behind it, not only a clock; Seen in the list, before opening; Ends by itself, so nothing stays “verified” for ever
 - Costs: Somebody has to do it, again and again; Pages without a badge look wrong even when they are right; People verify without reading when there are too many
 - Seen in: Notion, Guru
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/content-freshness/verified-badge.html (add `?state=open`, `?state=ends-soon`, `?state=ran-out`, `?state=never-verified`, `?state=list`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/content-freshness/previews/verified-badge.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/content-freshness/previews/verified-badge-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/content-freshness/verified-badge.html (add `?state=open`, `?state=ends-soon`, `?state=ran-out`, `?state=never-verified`, `?state=list`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/content-freshness/previews/verified-badge.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/content-freshness/previews/verified-badge-phone.jpg)
 
 ## Anatomy
 
@@ -75,8 +75,8 @@ The list and the page are two screens with a way back. The panel comes up from t
 
 ## Also consider
 
-- [Verified pages with owners](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/verified-knowledge-pages.md) in Team wiki pages: A bar on each page says who checked it and when. Old pages go back to their owner.
-- [Out-of-date warning banner](https://mj1618.github.io/handfeel-ui-library/index/types/content-freshness/out-of-date-banner.md): A warning above the text says the page may be wrong, and which part.
-- [Status badges and tags](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md): Show what state something is in, or which tags it has, and whether somebody must act.
-- [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
-- Alternative to [Last updated date](https://mj1618.github.io/handfeel-ui-library/index/types/content-freshness/last-updated-date.md): A quiet line under the title says when the page was changed and last checked.
+- [Verified pages with owners](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages/verified-knowledge-pages.md) in Team wiki pages: A bar on each page says who checked it and when. Old pages go back to their owner.
+- [Out-of-date warning banner](https://mj1618.github.io/handfeel-ux-library/index/types/content-freshness/out-of-date-banner.md): A warning above the text says the page may be wrong, and which part.
+- [Status badges and tags](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels.md): Show what state something is in, or which tags it has, and whether somebody must act.
+- [Approvals](https://mj1618.github.io/handfeel-ux-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- Alternative to [Last updated date](https://mj1618.github.io/handfeel-ux-library/index/types/content-freshness/last-updated-date.md): A quiet line under the title says when the page was changed and last checked.

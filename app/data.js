@@ -1,8 +1,8 @@
 // Catalog loading, filtering, faceting, searching, ordering. No DOM in here.
 import { byUse, useful } from './util.js';
 
-export const REPO = 'https://github.com/mj1618/handfeel-ui-library';
-export const RAW = 'https://raw.githubusercontent.com/mj1618/handfeel-ui-library/main';
+export const REPO = 'https://github.com/mj1618/handfeel-ux-library';
+export const RAW = 'https://raw.githubusercontent.com/mj1618/handfeel-ux-library/main';
 
 const get = async (url) => {
   const res = await fetch(url);

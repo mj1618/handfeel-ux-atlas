@@ -3,7 +3,7 @@
 
 Group hours by client, project or person, then open a row to see what is in it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/hours-reports.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/hours-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Monthly look back, a talk with a customer, or a question such as "how much time went into Okafor?"
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Two menus replace a list of twelve reports; Bars make sizes comparable before a figure is read; Billable and not billable in the same bar; Every figure opens to the entries behind it
 - Costs: Says what happened, not whether it is good; People need to know what they want to group; Two levels at most stay readable
 - Seen in: Clockify, OpenProject
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/grouped-hours-report.html (add `?state=by-person`, `?state=entries`, `?state=november`, `?state=nothing-billable`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/previews/grouped-hours-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/previews/grouped-hours-report-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/grouped-hours-report.html (add `?state=by-person`, `?state=entries`, `?state=november`, `?state=nothing-billable`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/previews/grouped-hours-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/previews/grouped-hours-report-phone.jpg)
 
 ## Anatomy
 
@@ -73,10 +73,10 @@ Choices stand two by two. A row is a name and hours, a full-width bar, and worth
 
 - phone: This week and this month as two bars, with the clients below.
 - tablet: The table with the entries always open at the right.
-- desktop: When two levels are not enough. See [Pivot table builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/pivot-table-builder.md) in Report builders: Drag fields into rows, columns, values and filters; the table turns as you move them.
+- desktop: When two levels are not enough. See [Pivot table builder](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/pivot-table-builder.md) in Report builders: Drag fields into rows, columns, values and filters; the table turns as you move them.
 
 ## Also consider
 
-- [Billable hours by person against a target](https://mj1618.github.io/handfeel-ui-library/index/types/hours-reports/billable-share.md): Each person as a bar of working hours: billable, not billable and not logged, with a target.
-- [Pivot table builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/pivot-table-builder.md) in Report builders: Drag fields into rows, columns, values and filters; the table turns as you move them.
-- [Ranked bar chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
+- [Billable hours by person against a target](https://mj1618.github.io/handfeel-ux-library/index/types/hours-reports/billable-share.md): Each person as a bar of working hours: billable, not billable and not logged, with a target.
+- [Pivot table builder](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/pivot-table-builder.md) in Report builders: Drag fields into rows, columns, values and filters; the table turns as you move them.
+- [Ranked bar chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.

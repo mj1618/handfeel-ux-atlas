@@ -3,7 +3,7 @@
 
 Press a sentence such as “I am hiring my first person” and see only what you need, in order.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/services-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/services-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accountants, lawyers, clinics, funeral homes and councils: clients who do not know the terms
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No professional words needed to start; Says what comes first and what is not needed; The call starts with the context
 - Costs: Somebody has to write and check each answer; People who know the name need one press more; Rare situations are missing
 - Seen in: The Accountancy (by kind of business), Citizens Advice (links worded as what you want to do)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/services-pages/start-from-your-situation.html (add `?state=picked`, `?state=more-is-true`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/services-pages/previews/start-from-your-situation.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/services-pages/previews/start-from-your-situation-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/services-pages/start-from-your-situation.html (add `?state=picked`, `?state=more-is-true`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/services-pages/previews/start-from-your-situation.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/services-pages/previews/start-from-your-situation-phone.jpg)
 
 ## Anatomy
 
@@ -78,9 +78,9 @@ One sentence per row. After a press the sentences make way for the result, with 
 
 ## Also consider
 
-- [Quizzes and tests](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes.md): Answer questions, find out what I know, and get better at the rest.
-- [Eligibility checker](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/eligibility-checker.md) in Checkers and calculators: Answer one question per page, then read yes or no, why, and what to do now.
-- [Contact by topic](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
-- Alternative to [Industry page](https://mj1618.github.io/handfeel-ui-library/index/types/solution-pages/solution-page.md) in Solution pages: One trade in its own words: a normal day before and after, a firm like theirs, their price.
-- Alternative to [Problem and solution section](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/problem-then-answer.md) in Text and content sections on marketing pages: What goes wrong on the left, what happens instead on the right, row by row.
-- Alternative to [Solutions index by trade and problem](https://mj1618.github.io/handfeel-ui-library/index/types/solution-pages/solutions-index.md) in Solution pages: Pick your trade and what you want to fix; the page that fits both appears beside it.
+- [Quizzes and tests](https://mj1618.github.io/handfeel-ux-library/index/types/quizzes.md): Answer questions, find out what I know, and get better at the rest.
+- [Eligibility checker](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators/eligibility-checker.md) in Checkers and calculators: Answer one question per page, then read yes or no, why, and what to do now.
+- [Contact by topic](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
+- Alternative to [Industry page](https://mj1618.github.io/handfeel-ux-library/index/types/solution-pages/solution-page.md) in Solution pages: One trade in its own words: a normal day before and after, a firm like theirs, their price.
+- Alternative to [Problem and solution section](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/problem-then-answer.md) in Text and content sections on marketing pages: What goes wrong on the left, what happens instead on the right, row by row.
+- Alternative to [Solutions index by trade and problem](https://mj1618.github.io/handfeel-ux-library/index/types/solution-pages/solutions-index.md) in Solution pages: Pick your trade and what you want to fix; the page that fits both appears beside it.

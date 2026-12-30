@@ -3,7 +3,7 @@
 
 A title bar with an action on top, and a foot for Save, a total or the main button.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/cards.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Settings and records where each part is edited and saved by itself
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Clear what Edit and Save apply to; Total and next step stand where reading ends; A mistake in one card leaves the others alone
 - Costs: Two bars add about 110 px of height; Several cards in edit mode leave open work behind
 - Seen in: Shopify Polaris puts lesser actions in the header and the main ones in the footer, GOV.UK summary cards hold actions for the whole card
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/cards/card-with-header-and-footer.html (add `?state=editing`, `?state=not-saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/cards/previews/card-with-header-and-footer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/cards/previews/card-with-header-and-footer-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/cards/card-with-header-and-footer.html (add `?state=editing`, `?state=not-saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/cards/previews/card-with-header-and-footer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/cards/previews/card-with-header-and-footer-phone.jpg)
 
 ## Anatomy
 
@@ -80,7 +80,7 @@ The same card. Footer message goes above the buttons, and the buttons stay at th
 
 ## Also consider
 
-- [Card](https://mj1618.github.io/handfeel-ui-library/index/types/cards/card.md): A box with a border and padding around a few facts that belong together.
-- [Section edit mode](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/edit-the-group.md) in Details and inline editing: Edit turns one section into a form, with Save and Cancel for that section.
-- [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md): Save what someone changed, and show that it is saved.
-- [Settings list with current values](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
+- [Card](https://mj1618.github.io/handfeel-ux-library/index/types/cards/card.md): A box with a border and padding around a few facts that belong together.
+- [Section edit mode](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/edit-the-group.md) in Details and inline editing: Edit turns one section into a form, with Save and Cancel for that section.
+- [Saving changes](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes.md): Save what someone changed, and show that it is saved.
+- [Settings list with current values](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.

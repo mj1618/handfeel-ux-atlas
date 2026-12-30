@@ -3,7 +3,7 @@
 
 Three large cards ask what you want to do, and the form and first page follow from it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-up.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marketplaces and products with two sides: buyers and sellers, clients and freelancers, businesses and their accountants, teachers and students.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Each form asks only what that kind of person needs; The first page fits, with no empty screens for somebody else's job; Shows at once what the product is for, with its price; People who only want to pay or join never make a full account
 - Costs: One more press before the first field; People who are both, or neither, have to stop and think; Three forms and three first pages to build and test; A wrong choice needs a way back that keeps what was typed
 - Seen in: Kahoot (teacher or student, before the login details)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/who-are-you-first.html (add `?state=business`, `?state=practice`, `?state=customer`, `?state=exists`, `?state=mail-sent`, `?state=inside`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/who-are-you-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/who-are-you-first-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-up/who-are-you-first.html (add `?state=business`, `?state=practice`, `?state=customer`, `?state=exists`, `?state=mail-sent`, `?state=inside`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-up/previews/who-are-you-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-up/previews/who-are-you-first-phone.jpg)
 
 ## Anatomy
 
@@ -88,8 +88,8 @@ The cards stand below each other, icon on the left, all three and the sign-in li
 
 ## Also consider
 
-- [Single-page sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/one-short-form.md): Email, password and one button. Everything else is asked later.
-- [Step-by-step sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/step-by-step.md): One question per screen: account, company, then plan, with Back and what is left.
-- [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/questions-that-change-it.md) in First-run questions and templates: Answer three short questions; a preview of your workspace changes with every answer.
-- [Workspace dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/short-list.md) in Account and workspace switchers: Press the company name, pick another, and stay on the same page.
-- [Application with approval](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/steps-with-approval.md): Apply in steps, then follow a status page until someone approves you.
+- [Single-page sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/one-short-form.md): Email, password and one button. Everything else is asked later.
+- [Step-by-step sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/step-by-step.md): One question per screen: account, company, then plan, with Back and what is left.
+- [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/questions-that-change-it.md) in First-run questions and templates: Answer three short questions; a preview of your workspace changes with every answer.
+- [Workspace dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/switchers/short-list.md) in Account and workspace switchers: Press the company name, pick another, and stay on the same page.
+- [Application with approval](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/steps-with-approval.md): Apply in steps, then follow a status page until someone approves you.

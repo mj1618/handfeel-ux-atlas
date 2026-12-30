@@ -3,7 +3,7 @@
 
 Tags sorted into groups such as Material and Room, each with a rule: one or several per product.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shared-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Tags that describe different sides of the same thing: product facts, issue type and priority, region and department
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People choose from a short list instead of typing; Filters and reports work, because a group has one meaning; Shows at once which fields each change creates
 - Costs: Someone has to think about the groups first; A tag that fits two groups must choose one; Changing a group to one per product leaves clashes to solve; A loose tag has to go into a group before it can be renamed
 - Seen in: Linear, GitLab (scoped labels), Document360, Discourse
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/tag-groups.html (add `?state=sorting`, `?state=only-one`, `?state=to-choose`, `?state=new-group`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/previews/tag-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/previews/tag-groups-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/shared-lists/tag-groups.html (add `?state=sorting`, `?state=only-one`, `?state=to-choose`, `?state=new-group`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/shared-lists/previews/tag-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/shared-lists/previews/tag-groups-phone.jpg)
 
 ## Anatomy
 
@@ -81,14 +81,14 @@ One column: groups, loose tags, then the product. Tags are 44 px high, menus com
 
 - phone: One group per screen, its tags as rows with a tick; move through a menu.
 - tablet: Drag tags with a finger from the loose ones into a group.
-- desktop: The field on the product where the tags are chosen. See [Tag picker](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/shared-tags.md) in Multi-selects and tag inputs: Tick tags from a shared list, or type a new one; near matches are shown first.
+- desktop: The field on the product where the tags are chosen. See [Tag picker](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/shared-tags.md) in Multi-selects and tag inputs: Tick tags from a shared list, or type a new one; near matches are shown first.
 
 ## Also consider
 
-- [Category tree editor](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/category-tree-editor.md): Drag categories into one another; the menu beside it shows what customers will see.
-- [Tag table with bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/tag-table-bulk-actions.md): All tags in one table with their use. Tick several to merge or delete, press a name to rename it.
-- [Tag picker](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/shared-tags.md) in Multi-selects and tag inputs: Tick tags from a shared list, or type a new one; near matches are shown first.
-- Alternative to [Pipeline stages and statuses editor](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/stages-in-order.md): Drag the steps into order under Open, Active and Done, and give each a colour.
+- [Category tree editor](https://mj1618.github.io/handfeel-ux-library/index/types/shared-lists/category-tree-editor.md): Drag categories into one another; the menu beside it shows what customers will see.
+- [Tag table with bulk actions](https://mj1618.github.io/handfeel-ux-library/index/types/shared-lists/tag-table-bulk-actions.md): All tags in one table with their use. Tick several to merge or delete, press a name to rename it.
+- [Tag picker](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/shared-tags.md) in Multi-selects and tag inputs: Tick tags from a shared list, or type a new one; near matches are shown first.
+- Alternative to [Pipeline stages and statuses editor](https://mj1618.github.io/handfeel-ux-library/index/types/shared-lists/stages-in-order.md): Drag the steps into order under Open, Active and Done, and give each a colour.
 
 ## Tested by agents, not by people
 

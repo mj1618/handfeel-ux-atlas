@@ -3,7 +3,7 @@
 
 A sentence with the day and the time left: Due Friday 8 January, in 11 days.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/countdowns.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/countdowns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Due dates, trials, delivery cut-offs, renewals: nearly every deadline in business software
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Says what to do, by when, and what you get; Calm, and right in a list, an email or a print; Works for months as well as for minutes
 - Costs: Easy to overlook when it matters; Needs a sentence for each case: far, near, today, missed
 - Seen in: Shop plugins write Order within 3 hrs 30 mins for dispatch today, and only when that is true
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/countdowns/deadline-as-text.html (add `?state=last-minutes`, `?state=after-the-cut-off`, `?state=a-day-later`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/countdowns/previews/deadline-as-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/countdowns/previews/deadline-as-text-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/countdowns/deadline-as-text.html (add `?state=last-minutes`, `?state=after-the-cut-off`, `?state=a-day-later`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/countdowns/previews/deadline-as-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/countdowns/previews/deadline-as-text-phone.jpg)
 
 ## Anatomy
 
@@ -75,9 +75,9 @@ The same sentence. It wraps, and the icon stays with the first words.
 
 ## Also consider
 
-- [Countdown with days, hours, minutes](https://mj1618.github.io/handfeel-ui-library/index/types/countdowns/days-hours-countdown.md): Large numbers count down to one moment: 6 days, 09 hours, 19 minutes, 00 seconds.
-- [Exact date and time](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text/exact-date-time.md) in Dates and times as text: The date itself, such as 12 Nov 2026, 9:05 am, written the way the reader’s language does.
-- [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
-- Alternative to [Trial bar](https://mj1618.github.io/handfeel-ui-library/index/types/trial-status/trial-bar.md) in Trial status and trial end: A line across the top says how many days are left, with a button to choose a plan.
-- Alternative to [My place in the queue](https://mj1618.github.io/handfeel-ui-library/index/types/queues-check-in/queue-status-page.md) in Check-in and waiting: A page with your place, the minutes left and when to be back. A text comes when you are next.
-- Alternative to [Time left in a list (SLA timer)](https://mj1618.github.io/handfeel-ui-library/index/types/countdowns/time-left-in-a-list.md): Each row says how long is left or how late it is, and the most urgent one is on top.
+- [Countdown with days, hours, minutes](https://mj1618.github.io/handfeel-ux-library/index/types/countdowns/days-hours-countdown.md): Large numbers count down to one moment: 6 days, 09 hours, 19 minutes, 00 seconds.
+- [Exact date and time](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-text/exact-date-time.md) in Dates and times as text: The date itself, such as 12 Nov 2026, 9:05 am, written the way the reader’s language does.
+- [Task lists and task pages](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
+- Alternative to [Trial bar](https://mj1618.github.io/handfeel-ux-library/index/types/trial-status/trial-bar.md) in Trial status and trial end: A line across the top says how many days are left, with a button to choose a plan.
+- Alternative to [My place in the queue](https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in/queue-status-page.md) in Check-in and waiting: A page with your place, the minutes left and when to be back. A text comes when you are next.
+- Alternative to [Time left in a list (SLA timer)](https://mj1618.github.io/handfeel-ux-library/index/types/countdowns/time-left-in-a-list.md): Each row says how long is left or how late it is, and the most urgent one is on top.

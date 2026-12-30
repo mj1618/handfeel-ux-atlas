@@ -3,7 +3,7 @@
 
 One Tab stop for the whole list. Arrow keys move a tinted row or cell.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/keyboard-focus.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/keyboard-focus.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tables, inboxes, queues, spreadsheets and pickers used all day
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One Tab gets past 200 rows; Fast for people who work in lists; The place is remembered
 - Costs: Much more to build and test than plain links; New people do not know that arrows work
 - Seen in: AG Grid moves from cell to cell with the arrows and stops at the edge, The W3C grid pattern puts the whole table into one Tab stop
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/keyboard-focus/focus-on-a-row.html (add `?state=cells`, `?state=chosen`, `?state=left`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/keyboard-focus/previews/focus-on-a-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/keyboard-focus/previews/focus-on-a-row-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/keyboard-focus/focus-on-a-row.html (add `?state=cells`, `?state=chosen`, `?state=left`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/keyboard-focus/previews/focus-on-a-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/keyboard-focus/previews/focus-on-a-row-phone.jpg)
 
 ## Anatomy
 
@@ -73,16 +73,16 @@ Fingers tap the row or its checkbox. Columns that do not fit are left out, and t
 
 ## The same job elsewhere
 
-- tv: Large rows, the one in focus opens. See [List on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/stacked-lists-on-tv/)
-- terminal: The row is shown in reverse. See [List in a terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/stacked-lists-on-terminal/component.json): One line per record under pinned day headings. Move with j and k, filter with /, open details in place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/stacked-lists-on-terminal/)
-- console: D-pad moves, one button opens. See [List on a game console](https://mj1618.github.io/handfeel-ui-library/components/console/stacked-lists-on-console/component.json): Friends in groups you skip with the shoulder buttons. X does the usual thing on the row without opening it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/console/stacked-lists-on-console/)
+- tv: Large rows, the one in focus opens. See [List on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/)
+- terminal: The row is shown in reverse. See [List in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/stacked-lists-on-terminal/component.json): One line per record under pinned day headings. Move with j and k, filter with /, open details in place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/stacked-lists-on-terminal/)
+- console: D-pad moves, one button opens. See [List on a game console](https://mj1618.github.io/handfeel-ux-library/components/console/stacked-lists-on-console/component.json): Friends in groups you skip with the shoulder buttons. X does the usual thing on the row without opening it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/console/stacked-lists-on-console/)
 - desktop: The same keys as in any file list.
 
 ## Also consider
 
-- [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
-- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
-- [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
-- [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md): Let people see what they can do with something, and do it.
-- Alternative to [Focus ring](https://mj1618.github.io/handfeel-ui-library/index/types/keyboard-focus/focus-ring.md): A 2 px ring around the control you are on, only for the keyboard.
-- Alternative to [TV focus](https://mj1618.github.io/handfeel-ui-library/index/types/keyboard-focus/tv-focus.md): The tile you are on grows, lifts and gets a thick frame.
+- [Data tables](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- [Editable tables](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- [Work queues and triage](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- [Menus](https://mj1618.github.io/handfeel-ux-library/index/types/menus.md): Let people see what they can do with something, and do it.
+- Alternative to [Focus ring](https://mj1618.github.io/handfeel-ux-library/index/types/keyboard-focus/focus-ring.md): A 2 px ring around the control you are on, only for the keyboard.
+- Alternative to [TV focus](https://mj1618.github.io/handfeel-ux-library/index/types/keyboard-focus/tv-focus.md): The tile you are on grows, lifts and gets a thick frame.

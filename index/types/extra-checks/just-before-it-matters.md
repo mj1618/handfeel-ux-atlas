@@ -3,7 +3,7 @@
 
 A dialog asks you to confirm it is you, only when you do something risky.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks.md
 Rebuild it with the product's own components. 
 
 - Best for: Limits, payout accounts, exports, deleting, and changing how somebody signs in
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Long sessions without leaving the dangerous things open; The reason is obvious, because the act is in the question; One press with a passkey, and nothing to copy; Several changes in a row need one check
 - Costs: Somebody must decide, act by act, what is risky; For 10 minutes an open computer is an open door; Without a passkey it falls back to a code
 - Seen in: GitHub (sudo mode), GOV.UK (code again for riskier tasks)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/just-before-it-matters.html (add `?state=everyday`, `?state=code`, `?state=passed`, `?state=expired`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/just-before-it-matters.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/just-before-it-matters-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/extra-checks/just-before-it-matters.html (add `?state=everyday`, `?state=code`, `?state=passed`, `?state=expired`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/extra-checks/previews/just-before-it-matters.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/extra-checks/previews/just-before-it-matters-phone.jpg)
 
 ## Anatomy
 
@@ -91,12 +91,12 @@ The dialog is a sheet from below with full-width buttons, near the thumb and the
 
 ## Also consider
 
-- [Push approval with number matching](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/approve-on-your-phone.md): The screen shows a number; press the same number in the app on your phone.
-- [One-time code input](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/one-code-field.md): Type or paste the 6 digits we texted you, and you are signed in.
-- [Screen lock with PIN](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/quick-lock.md) in Password reset and session timeout: Lock a shared screen, and unlock it or switch person with four digits.
-- Alternative to [Sign-in methods and password](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/sign-in-methods.md) in Profile and account security: One list of every way into the account, and the last one cannot be removed.
-- Alternative to [Session expired dialog](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/sign-in-again-in-place.md) in Password reset and session timeout: Your session ended: sign in again in a dialog, and nothing you typed is lost.
-- Alternative to [Sign-in asked at the action (inline)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls/asked-at-the-action.md) in Sign in to continue and guest access: Everything is open. Press Save or Post, and one email field opens right under it.
+- [Push approval with number matching](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/approve-on-your-phone.md): The screen shows a number; press the same number in the app on your phone.
+- [One-time code input](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/one-code-field.md): Type or paste the 6 digits we texted you, and you are signed in.
+- [Screen lock with PIN](https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery/quick-lock.md) in Password reset and session timeout: Lock a shared screen, and unlock it or switch person with four digits.
+- Alternative to [Sign-in methods and password](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/sign-in-methods.md) in Profile and account security: One list of every way into the account, and the last one cannot be removed.
+- Alternative to [Session expired dialog](https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery/sign-in-again-in-place.md) in Password reset and session timeout: Your session ended: sign in again in a dialog, and nothing you typed is lost.
+- Alternative to [Sign-in asked at the action (inline)](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls/asked-at-the-action.md) in Sign in to continue and guest access: Everything is open. Press Save or Post, and one email field opens right under it.
 
 ## Tested by agents, not by people
 

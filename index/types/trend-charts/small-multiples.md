@@ -3,7 +3,7 @@
 
 One small chart for each thing, in a grid; pointing at one reads the same week in all.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Seven to forty things of one kind: product types, shops, regions, servers, staff.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No line hides another, and no colours to learn; The odd one out is found by looking; Grows from six to forty without changing
 - Costs: Close values cannot be compared across charts; Needs a decision between own scale and same scale; Long on a phone; A single week is hard to hit; the exact numbers are in the table
 - Seen in: Power BI
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/small-multiples.html (add `?state=week-read`, `?state=same-scale`, `?state=fell-most`, `?state=opened`, `?state=table`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/small-multiples.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/small-multiples-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/trend-charts/small-multiples.html (add `?state=week-read`, `?state=same-scale`, `?state=fell-most`, `?state=opened`, `?state=table`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/trend-charts/previews/small-multiples.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/trend-charts/previews/small-multiples-phone.jpg)
 
 ## Anatomy
 
@@ -73,19 +73,19 @@ Two across, lines 80 px high. The week being read sticks to the top while scroll
 
 - phone: Rows instead of a grid: name, a line 80 px wide and the change, sorted by the largest change.
 - tablet: Three across; a finger on one chart reads all.
-- desktop: For analysts: many small charts that filter each other. See [Linked Brush Histograms](https://mj1618.github.io/handfeel-ui-library/components/desktop/linked-brush-histograms/component.json): Drag a window across any histogram and every other chart instantly redraws for just those records. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/linked-brush-histograms/)
-- desktop: For hundreds of rows: values as thin bars in a table that opens where you point. See [Table Lens Data Grid](https://mj1618.github.io/handfeel-ui-library/components/desktop/table-lens-grid/component.json): See 240 rows at once as thin bars, and push a lens over them to read the real values in place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/table-lens-grid/)
-- tv: Six to twelve charts without tools, the ones that fell first. See [Wall display dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
+- desktop: For analysts: many small charts that filter each other. See [Linked Brush Histograms](https://mj1618.github.io/handfeel-ux-library/components/desktop/linked-brush-histograms/component.json): Drag a window across any histogram and every other chart instantly redraws for just those records. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/linked-brush-histograms/)
+- desktop: For hundreds of rows: values as thin bars in a table that opens where you point. See [Table Lens Data Grid](https://mj1618.github.io/handfeel-ux-library/components/desktop/table-lens-grid/component.json): See 240 rows at once as thin bars, and push a lens over them to read the real values in place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/table-lens-grid/)
+- tv: Six to twelve charts without tools, the ones that fell first. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 
 ## Also consider
 
-- [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/several-named-lines.md): Each line has its name and value at its end; press one to turn the others grey.
-- [Stat with sparkline](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-with-its-shape.md) in Figures and stat tiles: A number with a small line chart of how it changed. Point at it to read a day.
-- [Indexed line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/common-start.md): Every line starts at 0% and shows how much it grew since the day you pick.
-- [Stacked area chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/stacked-area.md): Coloured bands add up to the total; press a band to put it at the bottom.
-- Alternative to [Shared tooltip with crosshair](https://mj1618.github.io/handfeel-ui-library/index/types/chart-legends-tooltips/one-box-all-series.md) in Chart legends, tooltips and goal lines: A vertical line follows the pointer and one box lists every value of that month.
-- Alternative to [Interactive legend](https://mj1618.github.io/handfeel-ui-library/index/types/chart-legends-tooltips/legend-that-switches.md) in Chart legends, tooltips and goal lines: Press a name in the legend to hide or show its line, or press Only to see it alone.
-- Alternative to [Table of figures over months](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/figures-over-months.md) in Data tables: Measures down the side, months across, then the total, the change and a small line for the trend.
+- [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/several-named-lines.md): Each line has its name and value at its end; press one to turn the others grey.
+- [Stat with sparkline](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-with-its-shape.md) in Figures and stat tiles: A number with a small line chart of how it changed. Point at it to read a day.
+- [Indexed line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/common-start.md): Every line starts at 0% and shows how much it grew since the day you pick.
+- [Stacked area chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/stacked-area.md): Coloured bands add up to the total; press a band to put it at the bottom.
+- Alternative to [Shared tooltip with crosshair](https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips/one-box-all-series.md) in Chart legends, tooltips and goal lines: A vertical line follows the pointer and one box lists every value of that month.
+- Alternative to [Interactive legend](https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips/legend-that-switches.md) in Chart legends, tooltips and goal lines: Press a name in the legend to hide or show its line, or press Only to see it alone.
+- Alternative to [Table of figures over months](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/figures-over-months.md) in Data tables: Measures down the side, months across, then the total, the change and a small line for the trend.
 
 ## Tested by agents, not by people
 

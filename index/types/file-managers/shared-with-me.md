@@ -3,7 +3,7 @@
 
 What others gave you, newest first or by person, with a panel of facts about each file.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/file-managers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams and clients who send each other files that stay with their owner: suppliers, freelancers, other departments
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Files that are in none of your folders can still be found; Who gave it, why, and what you may do are told before you open it; New things stand out, and so does access that ends soon
 - Costs: It fills up, because others decide what is in it. People need a way to take things off; Nothing is filed, so without search and By person it is only a long list; Taking a file off the list is easily mistaken for deleting it
 - Seen in: Google Drive, Windows
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/shared-with-me.html (add `?state=by-person`, `?state=asking`, `?state=asked`, `?state=added`, `?state=ended`, `?state=no-match`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/shared-with-me.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/shared-with-me-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/file-managers/shared-with-me.html (add `?state=by-person`, `?state=asking`, `?state=asked`, `?state=added`, `?state=ended`, `?state=no-match`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/file-managers/previews/shared-with-me.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/file-managers/previews/shared-with-me-phone.jpg)
 
 ## Anatomy
 
@@ -89,6 +89,6 @@ One row is name, message, then who and when. A press opens the properties as a s
 
 ## Also consider
 
-- [Recent files with search](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/recent-and-search.md): One search field and the files you are likely to want now, whatever folder they are in.
-- [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
-- [Folder tree with file table](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/folders-and-table.md): Folders on the left, the files of the open folder in a table on the right.
+- [Recent files with search](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/recent-and-search.md): One search field and the files you are likely to want now, whatever folder they are in.
+- [Sharing and access](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
+- [Folder tree with file table](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/folders-and-table.md): Folders on the left, the files of the open folder in a table on the right.

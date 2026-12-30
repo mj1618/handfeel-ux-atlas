@@ -3,7 +3,7 @@
 
 Six weeks side by side; drag a bill to a later week and see if the money lasts.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Owners who decide each week which bill to pay when, with little money to spare
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows the short day weeks before it comes; The fix is made where the problem is shown; Trying things out changes no bill and no book
 - Costs: Depends on guesses about when customers pay; Needs due dates on everything; Six columns do not fit a phone
 - Seen in: QuickBooks Online, Xero
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/cash-flow-planner.html (add `?state=bills-moved`, `?state=nothing-dated`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/previews/cash-flow-planner.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/previews/cash-flow-planner-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/accounting-screen/cash-flow-planner.html (add `?state=bills-moved`, `?state=nothing-dated`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/accounting-screen/previews/cash-flow-planner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/accounting-screen/previews/cash-flow-planner-phone.jpg)
 
 ## Anatomy
 
@@ -80,18 +80,18 @@ The line stays on top, small. Under it the weeks follow each other as lists, eac
 
 ## The same job elsewhere
 
-- phone: The lowest day and a list per week. Dates are changed in a sheet. See [Cash flow overview](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/business-cash-overview.md) in Bank account overview pages: Shows the lowest day in the next six weeks, and what comes in and goes out each week.
+- phone: The lowest day and a list per week. Dates are changed in a sheet. See [Cash flow overview](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages/business-cash-overview.md) in Bank account overview pages: Shows the lowest day in the next six weeks, and what comes in and goes out each week.
 - tablet: Three weeks at a time, swiped sideways. Press and hold an entry to drag it.
 - watch: Only a warning: "Short on Fri 15 Jan if nothing changes".
-- Equivalent to [Cash flow forecast](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/cash-flow-forecast.md) in Budgets and cash forecasts: The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
-- Equivalent to [13-week cash flow table](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/thirteen-week-table.md) in Budgets and cash forecasts: Weeks across, money in and out down the side; press a figure to see or move its payments.
+- Equivalent to [Cash flow forecast](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/cash-flow-forecast.md) in Budgets and cash forecasts: The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
+- Equivalent to [13-week cash flow table](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/thirteen-week-table.md) in Budgets and cash forecasts: Weeks across, money in and out down the side; press a figure to see or move its payments.
 
 ## Also consider
 
-- [Cash flow overview](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/business-cash-overview.md) in Bank account overview pages: Shows the lowest day in the next six weeks, and what comes in and goes out each week.
-- [Batch bill payment](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/batch-bill-payment.md) in Bills, receipts and expense claims: Tick the bills to pay and see what is left in the account before you send.
-- [Business owner dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/business-owner-dashboard.md): Three money figures, what is left after this week’s bills, and who to chase.
-- Alternative to [One-page transfer form](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen/one-page-transfer-form.md) in Banking: accounts, payments and cards: All fields on one page, with the balance after and the arrival time beside them.
+- [Cash flow overview](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages/business-cash-overview.md) in Bank account overview pages: Shows the lowest day in the next six weeks, and what comes in and goes out each week.
+- [Batch bill payment](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/batch-bill-payment.md) in Bills, receipts and expense claims: Tick the bills to pay and see what is left in the account before you send.
+- [Business owner dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen/business-owner-dashboard.md): Three money figures, what is left after this week’s bills, and who to chase.
+- Alternative to [One-page transfer form](https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen/one-page-transfer-form.md) in Banking: accounts, payments and cards: All fields on one page, with the balance after and the arrival time beside them.
 
 ## Tested by agents, not by people
 

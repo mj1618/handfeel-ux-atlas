@@ -3,7 +3,7 @@
 
 One row over the bottom of the video: play, time line, sound, captions, full screen.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/media-players.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/media-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any video in a product: help, lessons, product films, recordings
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Known by everybody; Covers little of the picture; Works from about 320 px wide to full screen
 - Costs: The time line shares its row, so it is short; On a phone sound and total time have to go; No room for chapters or the title
 - Seen in: YouTube on a computer, The players built into browsers
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/video-controls-bar.html (add `?state=start`, `?state=playing`, `?state=loading`, `?state=ended`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/previews/video-controls-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/previews/video-controls-bar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/video-controls-bar.html (add `?state=start`, `?state=playing`, `?state=loading`, `?state=ended`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/previews/video-controls-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/previews/video-controls-bar-phone.jpg)
 
 ## Anatomy
 
@@ -78,14 +78,14 @@ Same row with play, time, time line, captions, speed and full screen, 44 px each
 
 ## The same job elsewhere
 
-- phone: The same row with fewer buttons, or tap controls with large buttons. See [Minimal tap controls](https://mj1618.github.io/handfeel-ui-library/index/types/media-players/tap-controls.md): Tap the video for three large buttons in the middle. Tap twice at a side to skip 10 seconds.
-- tv: A time line that opens with a press on the remote and is searched by pictures. See [Trick-Play Filmstrip](https://mj1618.github.io/handfeel-ui-library/components/tv/trick-play-filmstrip/component.json): Pause, step or speed through a film by its preview frames, then play from the new spot or back out to where you were. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/trick-play-filmstrip/)
+- phone: The same row with fewer buttons, or tap controls with large buttons. See [Minimal tap controls](https://mj1618.github.io/handfeel-ux-library/index/types/media-players/tap-controls.md): Tap the video for three large buttons in the middle. Tap twice at a side to skip 10 seconds.
+- tv: A time line that opens with a press on the remote and is searched by pictures. See [Trick-Play Filmstrip](https://mj1618.github.io/handfeel-ux-library/components/tv/trick-play-filmstrip/component.json): Pause, step or speed through a film by its preview frames, then play from the new spot or back out to where you were. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/trick-play-filmstrip/)
 - car: Only sound while driving: play, back and forward on the wheel.
 - watch: Play, skip and volume by the crown for what plays on the phone.
 
 ## Also consider
 
-- [Two-row video controls with chapters](https://mj1618.github.io/handfeel-ui-library/index/types/media-players/two-row-controls.md): The time line has its own full-width row, cut into chapters, with the buttons below it.
-- [Minimal tap controls](https://mj1618.github.io/handfeel-ui-library/index/types/media-players/tap-controls.md): Tap the video for three large buttons in the middle. Tap twice at a side to skip 10 seconds.
-- [Video with still picture and play button](https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages/still-with-play-button.md) in Videos inside a page: A chosen picture with a play button and the length; press it and it plays right there.
-- [Watch page with up next list](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-up-next-list.md) in Video and audio pages: The player and its facts on the left, a list of what to watch next on the right.
+- [Two-row video controls with chapters](https://mj1618.github.io/handfeel-ux-library/index/types/media-players/two-row-controls.md): The time line has its own full-width row, cut into chapters, with the buttons below it.
+- [Minimal tap controls](https://mj1618.github.io/handfeel-ux-library/index/types/media-players/tap-controls.md): Tap the video for three large buttons in the middle. Tap twice at a side to skip 10 seconds.
+- [Video with still picture and play button](https://mj1618.github.io/handfeel-ux-library/index/types/videos-in-pages/still-with-play-button.md) in Videos inside a page: A chosen picture with a play button and the length; press it and it plays right there.
+- [Watch page with up next list](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/player-with-up-next-list.md) in Video and audio pages: The player and its facts on the left, a list of what to watch next on the right.

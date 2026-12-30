@@ -3,7 +3,7 @@
 
 Tags that look alike are put side by side: choose the name to keep, then merge or say they differ.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shared-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Lists that many people typed into for years, after an import, or before tags become filters
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Finds doubles nobody would look for; All the sure ones go in one press; Old names lead to the new one, so doubles do not return
 - Costs: Finds spellings, not every meaning: two different words for one thing stay unseen; Nothing can be added, and only what is in a set can be renamed; A page people need a few times a year; A wrong merge is hard to see later, so it needs a long Undo
 - Seen in: OpenRefine (clusters), Discourse (synonyms, unused tags)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/merge-duplicate-tags.html (add `?state=decided`, `?state=comparing`, `?state=never-used`, `?state=merged`, `?state=all-done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/previews/merge-duplicate-tags.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/previews/merge-duplicate-tags-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/shared-lists/merge-duplicate-tags.html (add `?state=decided`, `?state=comparing`, `?state=never-used`, `?state=merged`, `?state=all-done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/shared-lists/previews/merge-duplicate-tags.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/shared-lists/previews/merge-duplicate-tags-phone.jpg)
 
 ## Anatomy
 
@@ -78,15 +78,15 @@ Each set is a block: names, result, two buttons side by side. Merge all is a wid
 
 ## The same job elsewhere
 
-- phone: One pair at a time with two large buttons, and Undo. See [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- phone: One pair at a time with two large buttons, and Undo. See [Work queues and triage](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - tablet: The same rows; the products of both tags open side by side.
 - voice: "Are cushion and cushions the same?" Yes, no or skip, one pair at a time.
 
 ## Also consider
 
-- [Tag table with bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/tag-table-bulk-actions.md): All tags in one table with their use. Tick several to merge or delete, press a name to rename it.
-- [Duplicate review list](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/duplicate-review-list.md) in Customer profiles and duplicates: All suspected duplicates in one list: merge the certain ones together, check the rest.
-- [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- [Tag table with bulk actions](https://mj1618.github.io/handfeel-ux-library/index/types/shared-lists/tag-table-bulk-actions.md): All tags in one table with their use. Tick several to merge or delete, press a name to rename it.
+- [Duplicate review list](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/duplicate-review-list.md) in Customer profiles and duplicates: All suspected duplicates in one list: merge the certain ones together, check the rest.
+- [Work queues and triage](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 
 ## Tested by agents, not by people
 

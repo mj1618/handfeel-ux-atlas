@@ -3,7 +3,7 @@
 
 Some days before, confirm your details, answer a few questions and sign. You get a code for the door.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/queues-check-in.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics, vaccinations, car hire, schools and travel, where papers are needed before the visit.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No papers and no typing at the desk; Mistakes are found days before; People can look things up at home
 - Costs: Some never open the link; It must be kept short to be finished
 - Seen in: Phreesia
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/queues-check-in/online-check-in-steps.html (add `?state=questions`, `?state=sign`, `?state=resume`, `?state=done`, `?state=too-early`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/queues-check-in/previews/online-check-in-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/queues-check-in/previews/online-check-in-steps-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/queues-check-in/online-check-in-steps.html (add `?state=questions`, `?state=sign`, `?state=resume`, `?state=done`, `?state=too-early`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/queues-check-in/previews/online-check-in-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/queues-check-in/previews/online-check-in-steps-phone.jpg)
 
 ## Anatomy
 
@@ -72,12 +72,12 @@ Steps shrink to the current one. The visit box moves under the form. The code fi
 ## The same job elsewhere
 
 - phone: The same steps from the link in the text; the code goes into the wallet.
-- kiosk: Who has not done it is asked the same questions at the stand. See [Check-in at a stand on site](https://mj1618.github.io/handfeel-ui-library/index/types/queues-check-in/check-in-kiosk.md): Large buttons at the entrance. Type your birth date and one letter, and it says where to sit.
+- kiosk: Who has not done it is asked the same questions at the stand. See [Check-in at a stand on site](https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in/check-in-kiosk.md): Large buttons at the entrance. Type your birth date and one letter, and it says where to sit.
 - tablet: Handed over at the desk with the first open step in front.
 - watch: Only the code, shown near the place and time.
 
 ## Also consider
 
-- [Hotel online check-in with door code](https://mj1618.github.io/handfeel-ui-library/index/types/queues-check-in/hotel-check-in-with-door-code.md): A short list of jobs before arrival. When all are done, the room number and door code appear.
-- [I am here button](https://mj1618.github.io/handfeel-ui-library/index/types/queues-check-in/i-am-here-button.md): One press from the car park says you have arrived. The answer tells you where to wait.
-- [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+- [Hotel online check-in with door code](https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in/hotel-check-in-with-door-code.md): A short list of jobs before arrival. When all are done, the room number and door code appear.
+- [I am here button](https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in/i-am-here-button.md): One press from the car park says you have arrived. The answer tells you where to wait.
+- [Multi-step forms](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.

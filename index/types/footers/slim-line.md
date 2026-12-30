@@ -3,7 +3,7 @@
 
 One quiet line with five or six small links, and whether everything is working.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/footers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/footers.md
 Rebuild it with the product's own components. 
 
 - Best for: Signed-in products, admin pages, sign-in pages and checkouts.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Takes one line, so the work keeps the page; Answers "is it me or is it them" on the spot; In a checkout nothing leads away from paying
 - Costs: Easy to overlook; Only five or six links fit, so calling or visiting goes through Help; The status is worse than nothing when it is not true
 - Seen in: Mastodon, GitHub Docs, GOV.UK
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/slim-line.html (add `?state=something-wrong`, `?state=checkout`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/previews/slim-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/previews/slim-line-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/footers/slim-line.html (add `?state=something-wrong`, `?state=checkout`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/footers/previews/slim-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/footers/previews/slim-line-phone.jpg)
 
 ## Anatomy
 
@@ -74,9 +74,9 @@ Two lines: status or phone number on the first, links on the second. Every link 
 
 ## Also consider
 
-- [Multi-column footer](https://mj1618.github.io/handfeel-ui-library/index/types/footers/named-columns.md): Contact details first, then three to five groups of links under plain headings.
-- [Sidebar footer](https://mj1618.github.io/handfeel-ui-library/index/types/footers/side-column.md): The footer links stand in the sidebar, in sight while the list keeps loading.
-- [Overall status with component list](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/overall-status-with-component-list.md) in Service status pages: One sentence says how things are; below it, a line for each service with its state.
+- [Multi-column footer](https://mj1618.github.io/handfeel-ux-library/index/types/footers/named-columns.md): Contact details first, then three to five groups of links under plain headings.
+- [Sidebar footer](https://mj1618.github.io/handfeel-ux-library/index/types/footers/side-column.md): The footer links stand in the sidebar, in sight while the list keeps loading.
+- [Overall status with component list](https://mj1618.github.io/handfeel-ux-library/index/types/status-pages/overall-status-with-component-list.md) in Service status pages: One sentence says how things are; below it, a line for each service with its state.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 After 5 seconds it says how long it usually takes, with Cancel and Notify me.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/loading.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/loading.md
 Rebuild it with the product's own components. 
 
 - Best for: Reports, searches, imports and other systems that take 5 seconds to 2 minutes
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People can decide to wait, stop or do something else; Slow can be told apart from broken; Cancel brings back what was there before
 - Costs: The usual time has to be measured; The server has to go on without the page, and be able to stop; More to read than a spinner; Nothing to read or cancel in the first 5 seconds
 - Seen in: IBM Carbon (advises a notification when a process may take minutes), Nielsen Norman Group (expected time and a way to interrupt after 10 seconds)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/slow-and-honest.html (add `?state=first-seconds`, `?state=very-slow`, `?state=cancelled`, `?state=failed`, `?state=loaded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/slow-and-honest.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/slow-and-honest-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/loading/slow-and-honest.html (add `?state=first-seconds`, `?state=very-slow`, `?state=cancelled`, `?state=failed`, `?state=loaded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/loading/previews/slow-and-honest.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/loading/previews/slow-and-honest-phone.jpg)
 
 ## Anatomy
 
@@ -80,19 +80,19 @@ The same order in one column, with the two buttons side by side. Cancel stays wh
 
 ## The same job elsewhere
 
-- phone: The wait moves to the small live area at the top of the screen, and a notification says when it is ready. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/)
+- phone: The wait moves to the small live area at the top of the screen, and a notification says when it is ready. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/)
 - watch: Nothing while it runs. One tap on the wrist with the result.
 - voice: After 3 seconds: "I'm still looking. It usually takes 20 seconds. Shall I tell you when I have it?".
-- email: If the page was closed, a message with a link straight to the result. See [Notify when ready](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/ready-later.md) in Progress and long jobs: You ask for a file and leave. An email tells you when it is ready to download.
+- email: If the page was closed, a message with a link straight to the result. See [Notify when ready](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/ready-later.md) in Progress and long jobs: You ask for a file and leave. An email tells you when it is ready to download.
 
 ## Also consider
 
-- [Spinner](https://mj1618.github.io/handfeel-ui-library/index/types/loading/spinner.md): A small turning circle where the content or the result will appear.
-- [Inline progress bar with count](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/count-in-place.md) in Progress and long jobs: A bar where you pressed the button, with "340 of 1,250" and the time left.
-- [Notify when ready](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/ready-later.md) in Progress and long jobs: You ask for a file and leave. An email tells you when it is ready to download.
-- Alternative to [Thinking indicator](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/thinking-indicator.md) in AI answers and sources: While you wait, one moving line says what it is doing, with Stop beside it.
-- Alternative to [Waiting for data state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/waiting-for-data.md) in Empty states: Shows that it is connected, when to expect data, and how to test it.
-- Alternative to [Blocking wait dialog](https://mj1618.github.io/handfeel-ui-library/index/types/result-messages/busy-dialog.md) in Results, celebrations and error details: A window over the screen says what is running. Nothing else can be pressed until it ends.
+- [Spinner](https://mj1618.github.io/handfeel-ux-library/index/types/loading/spinner.md): A small turning circle where the content or the result will appear.
+- [Inline progress bar with count](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/count-in-place.md) in Progress and long jobs: A bar where you pressed the button, with "340 of 1,250" and the time left.
+- [Notify when ready](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/ready-later.md) in Progress and long jobs: You ask for a file and leave. An email tells you when it is ready to download.
+- Alternative to [Thinking indicator](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/thinking-indicator.md) in AI answers and sources: While you wait, one moving line says what it is doing, with Stop beside it.
+- Alternative to [Waiting for data state](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/waiting-for-data.md) in Empty states: Shows that it is connected, when to expect data, and how to test it.
+- Alternative to [Blocking wait dialog](https://mj1618.github.io/handfeel-ux-library/index/types/result-messages/busy-dialog.md) in Results, celebrations and error details: A window over the screen says what is running. Nothing else can be pressed until it ends.
 
 ## Tested by agents, not by people
 

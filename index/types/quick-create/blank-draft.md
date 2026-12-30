@@ -3,7 +3,7 @@
 
 No form at all: an empty page opens and saves itself as you write.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/quick-create.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/quick-create.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Documents, briefs, notes, posts, designs, emails: things that grow while you make them.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing to answer before you start; Nothing to lose: every word is saved; Making and editing are the same page
 - Costs: Drafts pile up and need a place; People ask who can see it already; You are away from where you were
 - Seen in: Notion
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/quick-create/blank-draft.html (add `?state=draft-saved`, `?state=in-the-list`, `?state=offline`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/quick-create/previews/blank-draft.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/quick-create/previews/blank-draft-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/quick-create/blank-draft.html (add `?state=draft-saved`, `?state=in-the-list`, `?state=offline`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/quick-create/previews/blank-draft.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/quick-create/previews/blank-draft-phone.jpg)
 
 ## Anatomy
 
@@ -76,8 +76,8 @@ The page fills the screen, the facts stand one below the other, and the saved li
 
 ## Also consider
 
-- [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.
-- [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.
-- [New button with a menu](https://mj1618.github.io/handfeel-ui-library/index/types/quick-create/new-menu.md): One New button on every page opens a list of everything you can create.
-- Alternative to [Create project, name first](https://mj1618.github.io/handfeel-ui-library/index/types/task-project-creation/create-project-name-first.md) in Create task and create project forms: One field for the name; people, dates and tasks are added inside the new, empty project.
-- Alternative to [Offline drafts](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/work-made-offline.md) in Offline, sync and live presence: Reports written without a signal wait in a list on the device; finish and send them later.
+- [Single-column form](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.
+- [Text and block editors](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.
+- [New button with a menu](https://mj1618.github.io/handfeel-ux-library/index/types/quick-create/new-menu.md): One New button on every page opens a list of everything you can create.
+- Alternative to [Create project, name first](https://mj1618.github.io/handfeel-ux-library/index/types/task-project-creation/create-project-name-first.md) in Create task and create project forms: One field for the name; people, dates and tasks are added inside the new, empty project.
+- Alternative to [Offline drafts](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence/work-made-offline.md) in Offline, sync and live presence: Reports written without a signal wait in a list on the device; finish and send them later.

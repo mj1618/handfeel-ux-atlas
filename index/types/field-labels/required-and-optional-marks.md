@@ -3,7 +3,7 @@
 
 A star, the word “optional”, both in words, or one line for the whole form.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/field-labels.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/field-labels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every form in which at least one field may stay empty.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People skip what they may skip, without trying Save first; A mark in words needs no legend and is read out; It costs no height
 - Costs: A star has to be explained, and the explanation is often missed; Marking only one group leaves people to work out the rest; Marking every field is safest, and the busiest to look at
 - Seen in: Atlassian (star with a line that explains it), Carbon (words on the smaller group), GOV.UK Design System ("(optional)" after the label)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/field-labels/required-and-optional-marks.html (add `?state=save-pressed`, `?state=mostly-optional`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/field-labels/previews/required-and-optional-marks.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/field-labels/previews/required-and-optional-marks-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/field-labels/required-and-optional-marks.html (add `?state=save-pressed`, `?state=mostly-optional`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/field-labels/previews/required-and-optional-marks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/field-labels/previews/required-and-optional-marks-phone.jpg)
 
 ## Anatomy
 
@@ -78,6 +78,6 @@ The same marks. Only one or two fields are in view, so a line at the top is soon
 
 ## Also consider
 
-- [Question as the label](https://mj1618.github.io/handfeel-ui-library/index/types/field-labels/question-as-label.md): Each field asks a whole question in large type, with the reason under it.
-- [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
-- [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.
+- [Question as the label](https://mj1618.github.io/handfeel-ux-library/index/types/field-labels/question-as-label.md): Each field asks a whole question in large type, with the reason under it.
+- [Inline validation on blur](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
+- [Single-column form](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.

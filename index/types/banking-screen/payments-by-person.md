@@ -3,7 +3,7 @@
 
 People on the left; all payments between you as a chat, with Pay and Ask at the bottom.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Money between friends, family, flatmates and regular helpers, with small sums both ways
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Paying somebody again takes an amount and one press; Who still owes what is seen without a search; Asking for money is as easy as sending it
 - Costs: Shops, bills and salary have no place in it; No balance and no totals by month; So quick that it needs undo and a stop for doubles
 - Seen in: Monzo
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/banking-screen/payments-by-person.html (add `?state=second-payment`, `?state=waiting-for-money`, `?state=name-differs`, `?state=first-payment-held`, `?state=came-back`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/banking-screen/previews/payments-by-person.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/banking-screen/previews/payments-by-person-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/banking-screen/payments-by-person.html (add `?state=second-payment`, `?state=waiting-for-money`, `?state=name-differs`, `?state=first-payment-held`, `?state=came-back`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/banking-screen/previews/payments-by-person.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/banking-screen/previews/payments-by-person-phone.jpg)
 
 ## Anatomy
 
@@ -81,14 +81,14 @@ The list fills the screen. A person opens as a full screen with a back arrow and
 ## The same job elsewhere
 
 - phone: Its natural place: the same two screens, a scanned code to add somebody, and the notice "Priya asks for $27.00" that opens the request.
-- watch: A request comes in: amount, name, Pay or Later. See [Wrist Touch Messages](https://mj1618.github.io/handfeel-ui-library/components/watch/wrist-touch-messages/component.json): Send a tap rhythm, a sketch, a kiss, a heartbeat or a fireball from a blank watch canvas with one or two fingers. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/wrist-touch-messages/)
-- tablet: The same two sides in landscape. See [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- watch: A request comes in: amount, name, Pay or Later. See [Wrist Touch Messages](https://mj1618.github.io/handfeel-ux-library/components/watch/wrist-touch-messages/component.json): Send a tap rhythm, a sketch, a kiss, a heartbeat or a fireball from a blank watch canvas with one or two fingers. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/wrist-touch-messages/)
+- tablet: The same two sides in landscape. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - voice: "Has Daniel paid me back?" answers yes or no with amount and day.
-- Equivalent to [Send or request money](https://mj1618.github.io/handfeel-ui-library/index/types/send-money/send-or-request.md) in Sending and asking for money: Amount, person, then two buttons: Send or Request. Open requests stand beside it.
+- Equivalent to [Send or request money](https://mj1618.github.io/handfeel-ux-library/index/types/send-money/send-or-request.md) in Sending and asking for money: Amount, person, then two buttons: Send or Request. Open requests stand beside it.
 
 ## Also consider
 
-- [Send a payment, step by step](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen/send-a-payment.md): Who, how much, then a last look that names what is unusual before you pay.
-- [Three-pane account view](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen/three-pane-account-view.md): Accounts on the left, payments in the middle, the chosen payment explained on the right.
-- [Transactions by merchant](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transactions-by-merchant.md) in Transaction history pages: One line per payee: how often, usual amount, twelve small bars and what comes next.
-- [Chat bubbles](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/chat-bubbles.md) in Conversations and threads: Your messages on the right, theirs on the left, like on a phone.
+- [Send a payment, step by step](https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen/send-a-payment.md): Who, how much, then a last look that names what is unusual before you pay.
+- [Three-pane account view](https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen/three-pane-account-view.md): Accounts on the left, payments in the middle, the chosen payment explained on the right.
+- [Transactions by merchant](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages/transactions-by-merchant.md) in Transaction history pages: One line per payee: how often, usual amount, twelve small bars and what comes next.
+- [Chat bubbles](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/chat-bubbles.md) in Conversations and threads: Your messages on the right, theirs on the left, like on a phone.

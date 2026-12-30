@@ -3,7 +3,7 @@
 
 Type only your postcode to see if we deliver to you, when, and for how much.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/address-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops with their own vans, groceries, furniture, meals and home services that serve only some places
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No surprise at the last step: day and price come first; A no still leads somewhere: collect, a parcel, or a message later; The postcode is typed once and is waiting in the address form
 - Costs: It gives no address, so you still need another option at the checkout; It does not find typing slips: a swapped postcode in the same area gets the same yes; One more box on the page for people who only look around; The rules must be the same as at the checkout, to the day and the price
 - Seen in: Buunto, Farro, Wiltshire Farm Foods
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/delivery-area-check.html (add `?state=served`, `?state=some-items`, `?state=not-served`, `?state=tell-me`, `?state=unknown`, `?state=unavailable`, `?state=address`, `?state=address-changed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/delivery-area-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/delivery-area-check-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/address-fields/delivery-area-check.html (add `?state=served`, `?state=some-items`, `?state=not-served`, `?state=tell-me`, `?state=unknown`, `?state=unavailable`, `?state=address`, `?state=address-changed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/address-fields/previews/delivery-area-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/address-fields/previews/delivery-area-check-phone.jpg)
 
 ## Anatomy
 
@@ -98,10 +98,10 @@ Full width. Field and Check on one line, Cancel under them while changing. The a
 
 ## Also consider
 
-- [Postcode lookup](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/postcode-lookup.md): Type your postcode, press Find address, and choose your house from the list.
-- [Zones with rates](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/places-with-rates.md) in Shipping zones and tax rates: Countries are grouped into zones, each with its prices; places in no zone are listed last.
-- [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
-- Alternative to [Use my location](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/use-my-location.md): Press one button and the address where you are is filled in. Or see the nearest stores.
+- [Postcode lookup](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/postcode-lookup.md): Type your postcode, press Find address, and choose your house from the list.
+- [Zones with rates](https://mj1618.github.io/handfeel-ux-library/index/types/rates-zones/places-with-rates.md) in Shipping zones and tax rates: Countries are grouped into zones, each with its prices; places in no zone are listed last.
+- [Product pages](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
+- Alternative to [Use my location](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/use-my-location.md): Press one button and the address where you are is filled in. Or see the nearest stores.
 
 ## Tested by agents, not by people
 

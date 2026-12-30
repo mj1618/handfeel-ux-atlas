@@ -3,7 +3,7 @@
 
 Type a new web address, see if it is free, what follows by itself and what you must change.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/organisation-settings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/organisation-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Workspaces, shops and profiles that have their own name in the link.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People know before they press what breaks and what does not; The list of things to change stays afterwards, to tick off; The old address leads on and can be taken back
 - Costs: You have to keep old addresses for a long time; You must know which scripts and sign-ins use the address; Too much for a new workspace with one person
 - Seen in: GitHub, Slack
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/organisation-settings/change-the-address.html (add `?state=taken`, `?state=wrong`, `?state=changed`, `?state=view-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/organisation-settings/previews/change-the-address.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/organisation-settings/previews/change-the-address-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/organisation-settings/change-the-address.html (add `?state=taken`, `?state=wrong`, `?state=changed`, `?state=view-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/organisation-settings/previews/change-the-address.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/organisation-settings/previews/change-the-address-phone.jpg)
 
 ## Anatomy
 
@@ -78,7 +78,7 @@ One column. Now stands above New. After the change, the list of what you have to
 
 ## Also consider
 
-- [Web address field](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields/web-address-field.md) in Name, title, email, username and web address fields: Type or paste a link in any form. It adds https:// and shows the page it found.
-- [Username field](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields/username-field.md) in Name, title, email, username and web address fields: It suggests a username from your name, checks it and offers free ones.
-- [Automatic DNS setup](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/automatic-dns.md) in Connecting and verifying domains, banks and email: We find your domain host. You approve the changes there once, and nothing is copied.
-- [Panel with the current value and Change](https://mj1618.github.io/handfeel-ui-library/index/types/action-panels/panel-with-current-value.md) in Action panels (single settings): The setting as it is now in large text, with Change to edit it in place.
+- [Web address field](https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields/web-address-field.md) in Name, title, email, username and web address fields: Type or paste a link in any form. It adds https:// and shows the page it found.
+- [Username field](https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields/username-field.md) in Name, title, email, username and web address fields: It suggests a username from your name, checks it and offers free ones.
+- [Automatic DNS setup](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/automatic-dns.md) in Connecting and verifying domains, banks and email: We find your domain host. You approve the changes there once, and nothing is copied.
+- [Panel with the current value and Change](https://mj1618.github.io/handfeel-ux-library/index/types/action-panels/panel-with-current-value.md) in Action panels (single settings): The setting as it is now in large text, with Change to edit it in place.

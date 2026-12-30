@@ -3,7 +3,7 @@
 
 Compact, Standard or Comfortable: one press above the table changes the rows.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/display-density.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/display-density.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One or two big tables that people read and work in for hours.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The result is seen at once, beside the switch; Nothing to open or explain; Cheap: one attribute on the table
 - Costs: Takes room in the toolbar for something set once; Only the table changes, the rest of the page does not; Adds no information, only rows
 - Seen in: MUI Data Grid, Airtable (as a menu)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/display-density/density-switch.html (add `?state=compact`, `?state=comfortable`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/display-density/previews/density-switch.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/display-density/previews/density-switch-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/density-switch.html (add `?state=compact`, `?state=comfortable`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/previews/density-switch.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/previews/density-switch-phone.jpg)
 
 ## Anatomy
 
@@ -73,9 +73,9 @@ The switch fills the width under the title, without shrinking. Rows are cards: C
 
 ## Also consider
 
-- [Display menu](https://mj1618.github.io/handfeel-ui-library/index/types/display-density/display-menu.md): One Display button holds density, grouping, order and columns.
-- [Density for the whole product](https://mj1618.github.io/handfeel-ui-library/index/types/display-density/density-for-the-whole-product.md): Choose it once in the account menu, and every page, form and list follows.
-- [Dense data grid with keyboard control](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/dense-for-experts.md) in Data tables: A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy.
-- [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
-- Alternative to [Row height by lines of text](https://mj1618.github.io/handfeel-ui-library/index/types/display-density/row-height-by-lines.md): Choose how many lines each row shows: 1, 2, 4 or all of it.
-- Alternative to [Zoom control](https://mj1618.github.io/handfeel-ui-library/index/types/display-density/zoom-control.md): Minus, slider and plus under the sheet make everything in it smaller or larger.
+- [Display menu](https://mj1618.github.io/handfeel-ux-library/index/types/display-density/display-menu.md): One Display button holds density, grouping, order and columns.
+- [Density for the whole product](https://mj1618.github.io/handfeel-ux-library/index/types/display-density/density-for-the-whole-product.md): Choose it once in the account menu, and every page, form and list follows.
+- [Dense data grid with keyboard control](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/dense-for-experts.md) in Data tables: A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy.
+- [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
+- Alternative to [Row height by lines of text](https://mj1618.github.io/handfeel-ux-library/index/types/display-density/row-height-by-lines.md): Choose how many lines each row shows: 1, 2, 4 or all of it.
+- Alternative to [Zoom control](https://mj1618.github.io/handfeel-ux-library/index/types/display-density/zoom-control.md): Minus, slider and plus under the sheet make everything in it smaller or larger.

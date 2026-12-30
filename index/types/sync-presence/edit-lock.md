@@ -3,7 +3,7 @@
 
 One person edits; the others see the form as read-only and can ask or take over.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Contracts, articles, price lists, case notes: records one person should finish before the next.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No clash to sort out afterwards; Easy to understand: whose turn it is; Simple to add to an existing form
 - Costs: Others have to wait or ask; Forgotten locks need an end; Taking over can hurt the other person’s work
 - Seen in: WordPress: go back, preview or take over, SharePoint: check out and check in
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/sync-presence/edit-lock.html (add `?state=asked`, `?state=take-over`, `?state=you-are-editing`, `?state=handed-over`, `?state=you-lost-it`, `?state=left-open`, `?state=free`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/sync-presence/previews/edit-lock.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/sync-presence/previews/edit-lock-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/sync-presence/edit-lock.html (add `?state=asked`, `?state=take-over`, `?state=you-are-editing`, `?state=handed-over`, `?state=you-lost-it`, `?state=left-open`, `?state=free`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/sync-presence/previews/edit-lock.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/sync-presence/previews/edit-lock-phone.jpg)
 
 ## Anatomy
 
@@ -79,13 +79,13 @@ The line stacks: face and words, then two buttons side by side. Your unsaved tex
 ## The same job elsewhere
 
 - phone: The same line above the record. Ask to edit sends a notification that can be answered from the lock screen.
-- tablet: On a shared tablet the person at the device has the lock, and the next one signs in. See [Sign-in on a shared tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/sign-in-on-tablet/component.json): Four digits open the till as you. The PIN alone says who it is, and your half-done sale is waiting. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/sign-in-on-tablet/)
+- tablet: On a shared tablet the person at the device has the lock, and the next one signs in. See [Sign-in on a shared tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/sign-in-on-tablet/component.json): Four digits open the till as you. The PIN alone says who it is, and your half-done sale is waiting. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/sign-in-on-tablet/)
 - terminal: The editor finds the lock file, says who has it, and offers read only, edit anyway or quit.
 - email: When a lock is taken while the owner is away: a message with the unsaved text in it.
 
 ## Also consider
 
-- [Collision warning](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/colleague-is-on-it.md): “Priya is writing a reply” stands above your own reply, before you answer twice.
-- [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
-- [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
-- [Live presence avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/who-is-here-now.md) in People and avatars: Shows who has the page open right now; press an avatar to follow them.
+- [Collision warning](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence/colleague-is-on-it.md): “Priya is writing a reply” stands above your own reply, before you answer twice.
+- [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
+- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
+- [Live presence avatars](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/who-is-here-now.md) in People and avatars: Shows who has the page open right now; press an avatar to follow them.

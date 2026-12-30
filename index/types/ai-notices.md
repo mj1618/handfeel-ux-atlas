@@ -5,7 +5,7 @@ Say how far an AI answer can be trusted, why it failed and what it will not do.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 8 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: AI caveat, AI can make mistakes, AI disclosure, AI transparency notice, AI error state, model overloaded, rate limit message, fallback model, confidence score, certainty, uncertain words, token alternatives, capability notice, guardrail message, policy block, incognito chat, temporary chat.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -36,42 +36,42 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. AI disclaimer (`ai-disclaimer`)
 
 A short line that says the AI can be wrong, and best of all names what to check. Best for: Every product that shows AI text. Avoid when: You know which values are doubtful: then mark those.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-notices/ai-disclaimer.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-notices/previews/ai-disclaimer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-notices/previews/ai-disclaimer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-notices/ai-disclaimer.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices/ai-disclaimer.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/previews/ai-disclaimer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/previews/ai-disclaimer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/ai-disclaimer.html)
 
 ### 2. AI error message with retry (`ai-error-with-retry`)
 
 Says in the chat why no full answer came, keeps what is there, and offers the step that helps. Best for: Every chat, draft or summary that can fail. Avoid when: A limit is used up; then only time or another model helps.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-notices/ai-error-with-retry.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-notices/previews/ai-error-with-retry.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-notices/previews/ai-error-with-retry-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-notices/ai-error-with-retry.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices/ai-error-with-retry.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/previews/ai-error-with-retry.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/previews/ai-error-with-retry-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/ai-error-with-retry.html)
 
 ### 3. AI limit: wait or use another model (`ai-limit-or-other-model`)
 
 Says when the model is back, and offers another one now or your question sent then. Best for: Plans with a number of answers per day, and models that are often busy. Avoid when: The limit can only be lifted by paying; then see usage limits.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-notices/ai-limit-or-other-model.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-notices/previews/ai-limit-or-other-model.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-notices/previews/ai-limit-or-other-model-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-notices/ai-limit-or-other-model.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices/ai-limit-or-other-model.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/previews/ai-limit-or-other-model.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/previews/ai-limit-or-other-model-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/ai-limit-or-other-model.html)
 
 ### 4. AI confidence label (`ai-confidence-label`)
 
 A word such as Sure, Check or Guess on each value. Press it to see why and to fix it. Best for: Values read from documents, matches, forecasts and sorted emails. Avoid when: You have never measured how often “sure” is right.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-notices/ai-confidence-label.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-notices/previews/ai-confidence-label.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-notices/previews/ai-confidence-label-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-notices/ai-confidence-label.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices/ai-confidence-label.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/previews/ai-confidence-label.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/previews/ai-confidence-label-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/ai-confidence-label.html)
 
 ### 5. AI refusal message (`ai-refusal-message`)
 
 Says what it will not do and why in one sentence, then offers what works or a person. Best for: Assistants with rules about money, people, law, health or private data. Avoid when: It cannot do something for technical reasons; that is an error.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-notices/ai-refusal-message.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-notices/previews/ai-refusal-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-notices/previews/ai-refusal-message-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-notices/ai-refusal-message.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices/ai-refusal-message.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/previews/ai-refusal-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/previews/ai-refusal-message-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/ai-refusal-message.html)
 
 ### 6. What this AI can and cannot do (`what-it-can-and-cannot-do`)
 
 Two lists before the first question: what it does well, to try at once, and what it cannot do. Best for: An assistant inside a product, at its first use. Avoid when: A tool with one function; its button says it all.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-notices/what-it-can-and-cannot-do.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-notices/previews/what-it-can-and-cannot-do.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-notices/previews/what-it-can-and-cannot-do-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-notices/what-it-can-and-cannot-do.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices/what-it-can-and-cannot-do.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/previews/what-it-can-and-cannot-do.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/previews/what-it-can-and-cannot-do-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/what-it-can-and-cannot-do.html)
 
 ### 7. Private AI chat (`private-ai-chat`)
 
 Switched on before you start: the page looks different, and the chat is not saved or remembered. Best for: General assistants, shared accounts, personal questions at work. Avoid when: Records must be kept by law, or you cannot promise it for every part of the system.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-notices/private-ai-chat.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-notices/previews/private-ai-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-notices/previews/private-ai-chat-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-notices/private-ai-chat.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices/private-ai-chat.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/previews/private-ai-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/previews/private-ai-chat-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/private-ai-chat.html)
 
 ### 8. Uncertain words marked in the text (`uncertain-words-marked`)
 
 Doubtful words are shaded in the text. Press one to choose another reading or type it. Best for: Transcripts, scans turned into text, translations, notes from calls. Avoid when: The doubt is about facts, not words; then use a confidence label.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-notices/uncertain-words-marked.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-notices/previews/uncertain-words-marked.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-notices/previews/uncertain-words-marked-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-notices/uncertain-words-marked.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices/uncertain-words-marked.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/previews/uncertain-words-marked.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/previews/uncertain-words-marked-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/uncertain-words-marked.html)
 
 ## Pitfalls
 
@@ -92,6 +92,6 @@ Doubtful words are shaded in the text. Press one to choose another reading or ty
 
 ## Often used with it
 
-[AI assistant pages](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.md), [AI product pages](https://mj1618.github.io/handfeel-ui-library/index/types/ai-screen.md), [Team chat home pages](https://mj1618.github.io/handfeel-ui-library/index/types/chat-home-pages.md), [Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [Help desk pages](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen.md), [AI answers and sources](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md), [Prompt boxes](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md), [AI settings](https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [Usage and limits](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
+[AI assistant pages](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages.md), [AI product pages](https://mj1618.github.io/handfeel-ux-library/index/types/ai-screen.md), [Team chat home pages](https://mj1618.github.io/handfeel-ux-library/index/types/chat-home-pages.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen.md), [Help desk pages](https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes.md), [AI settings](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages.md), [Usage and limits](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-library/index/types/toasts.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=ai-notices. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/ai-notices.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=ai-notices. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices.json

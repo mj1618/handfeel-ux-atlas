@@ -3,7 +3,7 @@
 
 Search what others asked. If nobody has, your words become a question to the shop or to owners.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/buying-choices.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/buying-choices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with sizes, connections or rules people are unsure about
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Most people find an answer in seconds; Answers by owners are believed; Shows what the description leaves out
 - Costs: Somebody has to answer and check; Empty on a new product; Old answers go wrong
 - Seen in: Amazon, Best Buy, B&H Photo
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/buying-choices/product-questions.html (add `?state=search-found`, `?state=search-nothing`, `?state=asked`, `?state=no-questions-yet`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/buying-choices/previews/product-questions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/buying-choices/previews/product-questions-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/product-questions.html (add `?state=search-found`, `?state=search-nothing`, `?state=asked`, `?state=no-questions-yet`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/product-questions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/product-questions-phone.jpg)
 
 ## Anatomy
 
@@ -75,12 +75,12 @@ The same list in one column. Topics wrap onto two rows. The question form is in 
 
 ## The same job elsewhere
 
-- phone: The search field first, full screen when typing. See [Search on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/search-boxes-on-phone/component.json): The search field sits at the bottom, above the keyboard, and one search covers customers, items and orders. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/search-boxes-on-phone/)
+- phone: The search field first, full screen when typing. See [Search on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/search-boxes-on-phone/component.json): The search field sits at the bottom, above the keyboard, and one search covers customers, items and orders. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/search-boxes-on-phone/)
 - voice: “Does it fit under a cupboard?” The best answer is read out with who said it.
 - kiosk: A code at the shelf opens this page on the phone.
 
 ## Also consider
 
-- [Product description and details](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/description-and-details.md) in Product pages: Five short points on top, then folded parts for size, materials, box, delivery and guarantee.
-- [FAQ pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md): Help visitors find the answer to a common question without contacting support.
-- [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages.md): See whether a seller can be trusted, and what else they sell.
+- [Product description and details](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/description-and-details.md) in Product pages: Five short points on top, then folded parts for size, materials, box, delivery and guarantee.
+- [FAQ pages](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages.md): Help visitors find the answer to a common question without contacting support.
+- [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-library/index/types/seller-shop-pages.md): See whether a seller can be trusted, and what else they sell.

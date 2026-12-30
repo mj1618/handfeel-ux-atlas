@@ -3,7 +3,7 @@
 
 Ten codes to keep on paper. Each one signs you in once when your phone is gone.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every product with a second step, above all when support cannot check who is calling.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Works without phone, signal or support; Costs nothing to run; Shows how many are left, before it matters
 - Costs: Many people never save them, or not where they find them; Whoever finds the page has the second step; People must learn about it on a calm day
 - Seen in: Google (10 backup codes, download or print), GitHub (recovery code behind More options)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/recovery-codes.html (add `?state=covered`, `?state=few-left`, `?state=new-codes`, `?state=use-one`, `?state=used-before`, `?state=signed-in`, `?state=no-codes`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/recovery-codes.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/recovery-codes-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/extra-checks/recovery-codes.html (add `?state=covered`, `?state=few-left`, `?state=new-codes`, `?state=use-one`, `?state=used-before`, `?state=signed-in`, `?state=no-codes`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/extra-checks/previews/recovery-codes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/extra-checks/previews/recovery-codes-phone.jpg)
 
 ## Anatomy
 
@@ -82,10 +82,10 @@ The codes stay in two columns, 16 px, with the day under a used one. Saving on t
 ## The same job elsewhere
 
 - print: The page that comes out of the printer is the product: service, account, date, ten codes, room to cross out.
-- phone: The code is typed on the new phone during set-up. See [Sign-in on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/sign-in-on-phone/component.json): Saved accounts rise in a sheet over the app: choose one, hold your finger on the sensor, and you are in. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/sign-in-on-phone/)
+- phone: The code is typed on the new phone during set-up. See [Sign-in on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/sign-in-on-phone/component.json): Saved accounts rise in a sheet over the app: choose one, hold your finger on the sensor, and you are in. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/sign-in-on-phone/)
 
 ## Also consider
 
-- [Two-factor setup](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/set-it-up.md): Scan a QR code with your app, type one code to test it, save ten recovery codes.
-- [Alternative verification methods](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/choose-another-way.md): A list of every way to sign in, with what you need and how long each takes.
-- [Password reset and session timeout](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md): Get back in after forgetting your password or being signed out.
+- [Two-factor setup](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/set-it-up.md): Scan a QR code with your app, type one code to test it, save ten recovery codes.
+- [Alternative verification methods](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/choose-another-way.md): A list of every way to sign in, with what you need and how long each takes.
+- [Password reset and session timeout](https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery.md): Get back in after forgetting your password or being signed out.

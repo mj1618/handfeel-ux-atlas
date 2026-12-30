@@ -5,7 +5,7 @@ Know how long the free trial lasts, what comes after it, and choose without surp
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 6 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: free trial, trial bar, trial banner, trial countdown, days left, days left in the menu, free trial page, trial expired, trial ended, trial page, start free trial, extend trial, trial extension, trial reminder, trial ending soon, upgrade from trial, trial expiry.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -32,32 +32,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Trial bar (`trial-bar`)
 
 A line across the top says how many days are left, with a button to choose a plan. Best for: Any product with a time-limited trial. Build this first. Avoid when: The sidebar already shows the trial, or most people in the account cannot buy.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/trial-status/trial-bar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/trial-status/previews/trial-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/trial-status/previews/trial-bar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/trial-status/trial-bar.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/trial-status/trial-bar.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/previews/trial-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/previews/trial-bar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/trial-bar.html)
 
 ### 2. Start free trial page (`start-trial-page`)
 
 A short form beside the dates: what is free, until when, and what happens on that day. Best for: Products where people start a trial by themselves from a pricing or landing page. Avoid when: The trial starts inside an account that already exists. Then one button and the bar are enough.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/trial-status/start-trial-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/trial-status/previews/start-trial-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/trial-status/previews/start-trial-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/trial-status/start-trial-page.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/trial-status/start-trial-page.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/previews/start-trial-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/previews/start-trial-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/start-trial-page.html)
 
 ### 3. Trial status in the sidebar (`sidebar-trial-status`)
 
 A small card in the menu shows the days left; press it to compare your use with the plans. Best for: Products with a sidebar that people have open all day. Avoid when: There is no sidebar, or the trial is so short that people must not miss it.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/trial-status/sidebar-trial-status.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/trial-status/previews/sidebar-trial-status.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/trial-status/previews/sidebar-trial-status-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/trial-status/sidebar-trial-status.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/trial-status/sidebar-trial-status.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/previews/sidebar-trial-status.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/previews/sidebar-trial-status-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/sidebar-trial-status.html)
 
 ### 4. Trial ending notice (`trial-ending-notice`)
 
 Three days before the end, one notice says what is charged and when, or that nothing is. Best for: Trials that turn into a paid plan with a saved card. Also good before a trial that just ends. Avoid when: The person cannot decide and nothing changes for them.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/trial-status/trial-ending-notice.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/trial-status/previews/trial-ending-notice.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/trial-status/previews/trial-ending-notice-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/trial-status/trial-ending-notice.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/trial-status/trial-ending-notice.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/previews/trial-ending-notice.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/previews/trial-ending-notice-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/trial-ending-notice.html)
 
 ### 5. Trial ended page (`trial-ended-page`)
 
 Everything stays readable; choose a plan, move to the free one or download your data. Best for: Trials without a card, where the account outlives the trial. Avoid when: Nothing of value is stored, or a card is charged by itself at the end.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/trial-status/trial-ended-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/trial-status/previews/trial-ended-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/trial-status/previews/trial-ended-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/trial-status/trial-ended-page.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/trial-status/trial-ended-page.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/previews/trial-ended-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/previews/trial-ended-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/trial-ended-page.html)
 
 ### 6. Extend trial button (`extend-trial`)
 
 One press adds 14 days; the new end date shows before and after. Best for: Tools that need colleagues, data or a month end before anybody can judge them. Avoid when: The trial is already long, or each trial costs you real money.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/trial-status/extend-trial.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/trial-status/previews/extend-trial.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/trial-status/previews/extend-trial-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/trial-status/extend-trial.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/trial-status/extend-trial.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/previews/extend-trial.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/previews/extend-trial-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/extend-trial.html)
 
 ## Pitfalls
 
@@ -75,6 +75,6 @@ One press adds 14 days; the new end date shows before and after. Best for: Tools
 
 ## Often used with it
 
-[Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md), [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md), [Transactional emails](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md), [Usage and limits](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [Subscription changes: pause, renew, reactivate, redeem](https://mj1618.github.io/handfeel-ui-library/index/types/subscription-changes.md)
+[Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md), [Sidebars](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-library/index/types/banners.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails.md), [Usage and limits](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up.md), [Subscription changes: pause, renew, reactivate, redeem](https://mj1618.github.io/handfeel-ux-library/index/types/subscription-changes.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=trial-status. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/trial-status.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=trial-status. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/trial-status.json

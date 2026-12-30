@@ -3,7 +3,7 @@
 
 Run old customer questions, mark each answer good or poor, change, run again.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Before going live, and after every larger change of sources or rules.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A count instead of a feeling; Only changed answers need rating again; What the team wrote then stands beside each answer
 - Costs: Half an hour of reading for fifty answers; Old questions miss new products; Two people rate differently: agree on what is poor
 - Seen in: Intercom
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/batch-test.html (add `?state=running`, `?state=after-a-change`, `?state=all-good`, `?state=answer-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/previews/batch-test.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/previews/batch-test-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/batch-test.html (add `?state=running`, `?state=after-a-change`, `?state=all-good`, `?state=answer-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/previews/batch-test.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/previews/batch-test-phone.jpg)
 
 ## Anatomy
 
@@ -72,14 +72,14 @@ The list alone, then one answer on the whole screen with a way back. Good opens 
 
 ## The same job elsewhere
 
-- phone: One answer per card, rated with a swipe to either side. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/)
-- tablet: List and answer side by side, rated by touch. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/)
+- phone: One answer per card, rated with a swipe to either side. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
+- tablet: List and answer side by side, rated by touch. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/)
 
 ## Also consider
 
-- [Settings with a test chat](https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup/settings-with-test-chat.md): Settings on the left, a chat on the right that already uses them.
-- [Fix from a wrong answer](https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup/fix-from-wrong-answer.md): Open a bad answer, see which text or rule caused it, and repair that.
-- [Rule test on past records](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
-- [Batch prompt table](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/batch-prompt-table.md) in AI assistant pages: A table where the AI fills a whole column, one answer for each row.
-- Alternative to [Staged rollout](https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup/staged-rollout.md): Release to the team, then 10% of chats, then all, with a limit that stops it.
-- Alternative to [Prompt test table](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-libraries/prompt-test-table.md) in Prompt libraries and playgrounds: Rows are cases, columns are versions; every answer passes or fails, and the total is on top.
+- [Settings with a test chat](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/settings-with-test-chat.md): Settings on the left, a chat on the right that already uses them.
+- [Fix from a wrong answer](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/fix-from-wrong-answer.md): Open a bad answer, see which text or rule caused it, and repair that.
+- [Rule test on past records](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
+- [Batch prompt table](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/batch-prompt-table.md) in AI assistant pages: A table where the AI fills a whole column, one answer for each row.
+- Alternative to [Staged rollout](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/staged-rollout.md): Release to the team, then 10% of chats, then all, with a limit that stops it.
+- Alternative to [Prompt test table](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries/prompt-test-table.md) in Prompt libraries and playgrounds: Rows are cases, columns are versions; every answer passes or fails, and the total is on top.

@@ -3,7 +3,7 @@
 
 Bars lead from last year’s profit to this one; you write why each large change happened.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports.md
 Rebuild it with the product's own components. 
 
 - Best for: Month ends where an owner, board, bank or auditor asks for reasons, and outside bookkeepers who report to clients
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The few changes that matter, largest first; Reasons are kept with the figures and asked for once; Can be understood without knowing accounts
 - Costs: One more job every month; People restate the figure in place of the cause; A limit set badly gives too many or too few
 - Seen in: DualEntry, Numeric
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/financial-reports/variance-review.html (add `?state=explained-line`, `?state=month-before`, `?state=all-explained`, `?state=nothing-to-explain`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/financial-reports/previews/variance-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/financial-reports/previews/variance-review-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/financial-reports/variance-review.html (add `?state=explained-line`, `?state=month-before`, `?state=all-explained`, `?state=nothing-to-explain`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/financial-reports/previews/variance-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/financial-reports/previews/variance-review-phone.jpg)
 
 ## Anatomy
 
@@ -85,13 +85,13 @@ First the bridge, with the bar under the name. A press opens the line as a page 
 
 ## Also consider
 
-- [Comparative statement](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/comparative-statement.md): The statement with last year, last month or the plan beside it, and large changes marked.
-- [Waterfall chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/how-it-got-here.md) in Bar and share charts: Steps up and down lead from the old total to the new one.
-- [Metric tree](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-tree.md) in Analytics report pages: One figure splits into its causes, column by column, the largest first.
-- [One transaction at a time](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/one-transaction-at-a-time.md) in Bank reconciliation: One payment fills the screen: what was this? Tap an answer and the next one comes.
-- Alternative to [Budget vs actual table](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/plan-and-real.md) in Budgets and cash forecasts: Each line shows budget, spent so far and where it ends in June; the worst gaps come first.
-- Alternative to [Period close checklist](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/period-close-checklist.md): A list of checks with proof under each, and a lock on the month when all are done.
-- Alternative to [Tree opened to the biggest changes](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/opens-where-it-changed.md) in Tree and pivot tables: Compares two periods and opens the few lines that changed most. The rest is folded into "other" rows.
+- [Comparative statement](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/comparative-statement.md): The statement with last year, last month or the plan beside it, and large changes marked.
+- [Waterfall chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/how-it-got-here.md) in Bar and share charts: Steps up and down lead from the old total to the new one.
+- [Metric tree](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/metric-tree.md) in Analytics report pages: One figure splits into its causes, column by column, the largest first.
+- [One transaction at a time](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/one-transaction-at-a-time.md) in Bank reconciliation: One payment fills the screen: what was this? Tap an answer and the next one comes.
+- Alternative to [Budget vs actual table](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/plan-and-real.md) in Budgets and cash forecasts: Each line shows budget, spent so far and where it ends in June; the worst gaps come first.
+- Alternative to [Period close checklist](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/period-close-checklist.md): A list of checks with proof under each, and a lock on the month when all are done.
+- Alternative to [Tree opened to the biggest changes](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables/opens-where-it-changed.md) in Tree and pivot tables: Compares two periods and opens the few lines that changed most. The rest is folded into "other" rows.
 
 ## Tested by agents, not by people
 

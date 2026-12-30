@@ -3,7 +3,7 @@
 
 A ring shows how much of your profile is filled in, what to add next and what that brings.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Profiles and listings that others look at: tradespeople, freelancers, shops, candidates, hosts, sellers
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One number that says how far along it is; The next best thing to add is one press away; People see what each detail brings before they give it; Goes on working for years: it shows when something is missing again
 - Costs: A percentage pushes people to fill in what nobody needs; The weights are a choice you have to be able to defend; Says that something is there, not that it is good
 - Seen in: LinkedIn, GigSalad, HighLevel
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/profile-completeness.html (add `?state=adding`, `?state=listed`, `?state=complete`, `?state=on-home`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/profile-completeness.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/profile-completeness-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/setup-checklists/profile-completeness.html (add `?state=adding`, `?state=listed`, `?state=complete`, `?state=on-home`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/setup-checklists/previews/profile-completeness.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/setup-checklists/previews/profile-completeness-phone.jpg)
 
 ## Anatomy
 
@@ -85,8 +85,8 @@ The card comes first, the profile below. A part opens where it stands in the pro
 
 ## Also consider
 
-- [Checklist card on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/card-with-one-open.md): All steps in one card on the home page, with the next one open.
-- [Required steps, then optional ones](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/musts-then-extras.md): Three required steps, then “You can start now”, with the optional ones kept quiet below.
-- [Profile form with preview](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/profile-with-preview.md) in Profile and account security: Edit your photo and details, and see the card that others see change beside it.
-- [Account details with inline edit](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/account-details.md) in Profile and account security: Each detail is a row with an Edit button; the email changes only after a code.
-- [Progress bar](https://mj1618.github.io/handfeel-ui-library/index/types/step-indicators/progress-bar-steps.md) in Step indicators and steppers: A bar that fills as you go, with a percentage or the time that is left.
+- [Checklist card on the home page](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/card-with-one-open.md): All steps in one card on the home page, with the next one open.
+- [Required steps, then optional ones](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/musts-then-extras.md): Three required steps, then “You can start now”, with the optional ones kept quiet below.
+- [Profile form with preview](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/profile-with-preview.md) in Profile and account security: Edit your photo and details, and see the card that others see change beside it.
+- [Account details with inline edit](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/account-details.md) in Profile and account security: Each detail is a row with an Edit button; the email changes only after a code.
+- [Progress bar](https://mj1618.github.io/handfeel-ux-library/index/types/step-indicators/progress-bar-steps.md) in Step indicators and steppers: A bar that fills as you go, with a percentage or the time that is left.

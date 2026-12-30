@@ -3,7 +3,7 @@
 
 The top bar picks an area, the sidebar shows the pages of that area.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/app-shells.md
 Rebuild it with the product's own components. 
 
 - Best for: Large suites whose areas are used by different people: selling, stock, money
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Holds 15 to 40 pages, with only a handful in view; Each person learns one area and ignores the rest; Coming back to an area finds the page you left; Permissions map to areas
 - Costs: Two places to look for everything; People must know which area a page belongs to. Search has to say it; Loses both a bar and a column of space; Work that crosses areas costs an extra step
 - Seen in: Carbon UI shell with header and left panel, Tremor page shells
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/sections-on-top-pages-at-side.html (add `?state=stock`, `?state=money`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/sections-on-top-pages-at-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/sections-on-top-pages-at-side-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/app-shells/app-shells/sections-on-top-pages-at-side.html (add `?state=stock`, `?state=money`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/app-shells/app-shells/previews/sections-on-top-pages-at-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/app-shells/app-shells/previews/sections-on-top-pages-at-side-phone.jpg)
 
 ## Anatomy
 
@@ -73,18 +73,18 @@ The bar has Menu, the area name and search. Once the title has scrolled away the
 
 ## The same job elsewhere
 
-- phone: With many pages per area, use a list of areas first and the pages behind it. See [Menu as the home screen](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/one-list-then-in.md) in Phone navigation: The first screen is a list of all places. Each one opens full screen, with Back.
-- tablet: Areas on top, pages of the area in a second line, and no sidebar. See [Two-row navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/two-rows.md) in Navbars: Areas of the product in the top row, pages of the chosen area below it.
-- desktop: The same two levels, both at the left. See [Icon rail with second panel](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/rail-and-panel.md) in Sidebars: A narrow strip picks the area, and a second column lists its pages.
+- phone: With many pages per area, use a list of areas first and the pages behind it. See [Menu as the home screen](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/one-list-then-in.md) in Phone navigation: The first screen is a list of all places. Each one opens full screen, with Back.
+- tablet: Areas on top, pages of the area in a second line, and no sidebar. See [Two-row navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/two-rows.md) in Navbars: Areas of the product in the top row, pages of the chosen area below it.
+- desktop: The same two levels, both at the left. See [Icon rail with second panel](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/rail-and-panel.md) in Sidebars: A narrow strip picks the area, and a second column lists its pages.
 
 ## Also consider
 
-- [Sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sidebar-and-page.md): All places in a list at the left, the page at the right.
-- [Icon rail with second panel](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/rail-and-panel.md) in Sidebars: A narrow strip picks the area, and a second column lists its pages.
-- [Two-row navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/two-rows.md) in Navbars: Areas of the product in the top row, pages of the chosen area below it.
-- Alternative to [Grouped sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/grouped-list.md) in Sidebars: Every page in a few named groups, always open.
-- Alternative to [Top navigation layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/top-bar-only.md): Up to five links on top, the page in a centred column below.
-- Alternative to [Dashboard with tabs by area](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/dashboard-with-tabs-by-area.md) in Dashboards: One tab per area, such as Money or Teachers, under one shared period.
+- [Sidebar layout](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/sidebar-and-page.md): All places in a list at the left, the page at the right.
+- [Icon rail with second panel](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/rail-and-panel.md) in Sidebars: A narrow strip picks the area, and a second column lists its pages.
+- [Two-row navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/two-rows.md) in Navbars: Areas of the product in the top row, pages of the chosen area below it.
+- Alternative to [Grouped sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/grouped-list.md) in Sidebars: Every page in a few named groups, always open.
+- Alternative to [Top navigation layout](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/top-bar-only.md): Up to five links on top, the page in a centred column below.
+- Alternative to [Dashboard with tabs by area](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/dashboard-with-tabs-by-area.md) in Dashboards: One tab per area, such as Money or Teachers, under one shared period.
 
 ## Tested by agents, not by people
 

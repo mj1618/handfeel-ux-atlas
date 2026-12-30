@@ -6,7 +6,7 @@ Hand everything below the line to one sub-agent per batch. Placeholders are expl
 
 ---
 
-You are building components for the specialist part of handfeel-ui-library, a UX index. The index itself, `web/`, covers web applications. `components/` holds working pieces for other devices, single trades and new ideas, all ranked by how useful they are in normal products. Each component is a small working web demo that shows what a real product screen would do.
+You are building components for the specialist part of handfeel-ux-library, a UX index. The index itself, `web/`, covers web applications. `components/` holds working pieces for other devices, single trades and new ideas, all ranked by how useful they are in normal products. Each component is a small working web demo that shows what a real product screen would do.
 
 Repo: `{{REPO}}`. Your batch: `{{BATCH}}`, with these ids: {{IDS}}.
 

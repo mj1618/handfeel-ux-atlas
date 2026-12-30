@@ -3,7 +3,7 @@
 
 One row per message, all on the left, with name and time.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-threads.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams of about 5 to 50 in one room, where people read far more than they write.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everybody on one edge: quick to read down; Name and time on every group of messages; Long texts, files and tables have room
 - Costs: Looks like work, not like a chat; Different talks cross; only the quoted line holds them together; Your own messages do not stand out
 - Seen in: Slack (channels), Microsoft Teams (threads layout), Zulip (message feed)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/channel-message-list.html (add `?state=many-unread`, `?state=up-to-date`, `?state=loading`, `?state=empty`, `?state=offline`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/channel-message-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/channel-message-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-threads/channel-message-list.html (add `?state=many-unread`, `?state=up-to-date`, `?state=loading`, `?state=empty`, `?state=offline`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-threads/previews/channel-message-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-threads/previews/channel-message-list-phone.jpg)
 
 ## Anatomy
 
@@ -78,18 +78,18 @@ The same list. Thumbs up and Reply move into the menu behind three dots, which s
 
 - phone: The same rows with the tools behind three dots.
 - tablet: Channels at the left, rows at the right.
-- terminal: Time, name and text in columns. See [Inbox in a terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/mail-inbox-on-terminal/component.json): Limit the list with a few letters, tag what is left, and archive all of it with one key. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/mail-inbox-on-terminal/)
+- terminal: Time, name and text in columns. See [Inbox in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/mail-inbox-on-terminal/component.json): Limit the list with a few letters, tag what is left, and archive all of it with one key. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/mail-inbox-on-terminal/)
 - watch: Only messages with your name, one at a time.
 
 ## Also consider
 
-- [Thread side panel](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/thread-side-panel.md): Replies to one message open beside the channel, not in it.
-- [Channel with topics](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/topics-in-a-channel.md): Every message belongs to a named topic; read one topic at a time.
-- [Chat bubbles](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/chat-bubbles.md): Your messages on the right, theirs on the left, like on a phone.
-- [Chronological thread](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/chronological-thread.md) in Discussion and question pages: All replies in the order they came, with a bar at the side that jumps in time.
-- Alternative to [Channel sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/chat-home-pages/rooms-at-the-side.md) in Team chat home pages: Channels and people in groups at the left, the open conversation beside them.
-- Alternative to [New messages line and jump button](https://mj1618.github.io/handfeel-ui-library/index/types/message-actions/new-messages-line.md) in Message actions, replies and read receipts: A line shows where you stopped reading, and a button counts what is still below.
-- Alternative to [Date divider](https://mj1618.github.io/handfeel-ui-library/index/types/dividers/date-divider.md) in Dividers and grouping: The day stands once on a line between the rows, and stays in view as you scroll.
+- [Thread side panel](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/thread-side-panel.md): Replies to one message open beside the channel, not in it.
+- [Channel with topics](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/topics-in-a-channel.md): Every message belongs to a named topic; read one topic at a time.
+- [Chat bubbles](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/chat-bubbles.md): Your messages on the right, theirs on the left, like on a phone.
+- [Chronological thread](https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages/chronological-thread.md) in Discussion and question pages: All replies in the order they came, with a bar at the side that jumps in time.
+- Alternative to [Channel sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/chat-home-pages/rooms-at-the-side.md) in Team chat home pages: Channels and people in groups at the left, the open conversation beside them.
+- Alternative to [New messages line and jump button](https://mj1618.github.io/handfeel-ux-library/index/types/message-actions/new-messages-line.md) in Message actions, replies and read receipts: A line shows where you stopped reading, and a button counts what is still below.
+- Alternative to [Date divider](https://mj1618.github.io/handfeel-ux-library/index/types/dividers/date-divider.md) in Dividers and grouping: The day stands once on a line between the rows, and stays in view as you scroll.
 
 ## Tested by agents, not by people
 

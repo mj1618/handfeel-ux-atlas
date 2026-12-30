@@ -3,7 +3,7 @@
 
 Tabs for flights, stays and cars. Return or one way on top, and every field in view.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/travel-search-forms.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/travel-search-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Airlines, travel agents, trains, ferries and car hire: fares that need a start, an end and a class.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everything can be seen and corrected before searching; Place, dates and people carry over from flights to stays to cars; Dates can be typed, which is the fastest way for many
 - Costs: Looks like work: up to eight fields; Takes most of a phone screen; Each product needs its own form
 - Seen in: Google Flights
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/travel-search-forms/full-form-with-trip-type.html (add `?state=one-way`, `?state=several-stops`, `?state=stays`, `?state=cars`, `?state=missing`, `?state=results`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/travel-search-forms/previews/full-form-with-trip-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/travel-search-forms/previews/full-form-with-trip-type-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/travel-search-forms/full-form-with-trip-type.html (add `?state=one-way`, `?state=several-stops`, `?state=stays`, `?state=cars`, `?state=missing`, `?state=results`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/travel-search-forms/previews/full-form-with-trip-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/travel-search-forms/previews/full-form-with-trip-type-phone.jpg)
 
 ## Anatomy
 
@@ -81,11 +81,11 @@ One column. From and To stand under each other with the swap button at their rig
 ## The same job elsewhere
 
 - phone: The same form, with places and dates as full screens.
-- kiosk: At the station: popular places as tiles, today is chosen, then return or one way. See [Find a product at a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/search-boxes-on-kiosk/component.json): Type a word or pick a shelf, touch the product, and see the aisle, the shelf and the way there. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/search-boxes-on-kiosk/)
+- kiosk: At the station: popular places as tiles, today is chosen, then return or one way. See [Find a product at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/search-boxes-on-kiosk/component.json): Type a word or pick a shelf, touch the product, and see the aisle, the shelf and the way there. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/search-boxes-on-kiosk/)
 - voice: It asks only for what is missing: "When do you want to come back?".
 
 ## Also consider
 
-- [Where, when, who search bar](https://mj1618.github.io/handfeel-ui-library/index/types/travel-search-forms/where-when-who-bar.md): Three parts in one bar. Finish one and the next opens. It shrinks to one line above the results.
-- [Multi-city search form](https://mj1618.github.io/handfeel-ui-library/index/types/travel-search-forms/multi-city-form.md): One row for each flight. The next one starts where the last one ended.
-- [Results list with Best, Cheapest, Fastest](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/results-list-with-best-cheapest-fastest.md) in Travel and availability results pages: Three tiles name the best, cheapest and fastest; press one to reorder the list.
+- [Where, when, who search bar](https://mj1618.github.io/handfeel-ux-library/index/types/travel-search-forms/where-when-who-bar.md): Three parts in one bar. Finish one and the next opens. It shrinks to one line above the results.
+- [Multi-city search form](https://mj1618.github.io/handfeel-ux-library/index/types/travel-search-forms/multi-city-form.md): One row for each flight. The next one starts where the last one ended.
+- [Results list with Best, Cheapest, Fastest](https://mj1618.github.io/handfeel-ux-library/index/types/availability-results-pages/results-list-with-best-cheapest-fastest.md) in Travel and availability results pages: Three tiles name the best, cheapest and fastest; press one to reorder the list.

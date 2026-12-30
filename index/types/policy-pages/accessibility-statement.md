@@ -3,7 +3,7 @@
 
 What works, what does not yet and what to do instead, and how to tell you.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Public bodies, shops and services that must publish one by law, and every product that people with disabilities have to use for work.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Somebody who is stuck finds another way at once; Reports arrive with what is needed to repair them; Meets the legal duty in many countries
 - Costs: Has to change with every release; Shows your faults in public; Somebody must answer within the time you promise
 - Seen in: GOV.UK: what you can do, known problems, how to report, how it was tested, W3C: generator and examples for accessibility statements
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/accessibility-statement.html (add `?state=for-screen-readers`, `?state=nothing-known`, `?state=reporting`, `?state=reported`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/accessibility-statement.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/accessibility-statement-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/policy-pages/accessibility-statement.html (add `?state=for-screen-readers`, `?state=nothing-known`, `?state=reporting`, `?state=reported`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/policy-pages/previews/accessibility-statement.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/policy-pages/previews/accessibility-statement-phone.jpg)
 
 ## Anatomy
 
@@ -78,11 +78,11 @@ One column: buttons full width, then what works, then help. In each problem the 
 
 ## The same job elsewhere
 
-- phone: In an app the statement is a row at the end of the accessibility settings. See [Accessibility settings](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/accessibility-settings.md) in Settings pages: Text size, contrast, motion and captions, starting from your device, with a live example.
+- phone: In an app the statement is a row at the end of the accessibility settings. See [Accessibility settings](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/accessibility-settings.md) in Settings pages: Text size, contrast, motion and captions, starting from your device, with a live example.
 - voice: The help line says the known problems for the way somebody uses it, and takes the report.
 
 ## Also consider
 
-- [Policy hub](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/policy-hub.md): One page lists every policy with its purpose, its readers and its date.
-- [Accessibility settings](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/accessibility-settings.md) in Settings pages: Text size, contrast, motion and captions, starting from your device, with a live example.
-- [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
+- [Policy hub](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages/policy-hub.md): One page lists every policy with its purpose, its readers and its date.
+- [Accessibility settings](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/accessibility-settings.md) in Settings pages: Text size, contrast, motion and captions, starting from your device, with a live example.
+- [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.

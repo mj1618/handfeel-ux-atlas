@@ -3,7 +3,7 @@
 
 The line stops where nothing is known; press the hatched gap to see why and fetch the days.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/chart-parts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Figures that arrive from tills, sensors, imports or people, where days can fail
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Honest at a glance; The gap leads to its repair; The total says that it is too low
 - Costs: Somebody has to know which days are missing; Several short gaps cut the line into pieces
 - Seen in: Grafana, Carbon (IBM), amCharts
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/chart-parts/missing-data.html (add `?state=dashed-line-across`, `?state=could-not-get-them`, `?state=filled-in`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/chart-parts/previews/missing-data.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/chart-parts/previews/missing-data-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/missing-data.html (add `?state=dashed-line-across`, `?state=could-not-get-them`, `?state=filled-in`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/previews/missing-data.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/previews/missing-data-phone.jpg)
 
 ## Anatomy
 
@@ -73,10 +73,10 @@ Rebuild it with the product's own components. Not tested yet.
 ## The same job elsewhere
 
 - phone: The gap in the line, the reason in a sheet.
-- watch: A gap in the line, no reason. See [Trend chart on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/trend-charts-on-watch/component.json): Read ahead or behind in words above a small line, then turn the crown to go from point to point. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/trend-charts-on-watch/)
+- watch: A gap in the line, no reason. See [Trend chart on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/trend-charts-on-watch/component.json): Read ahead or behind in words above a small line, then turn the crown to go from point to point. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/trend-charts-on-watch/)
 - email: A sentence before the chart: four days are missing.
 
 ## Also consider
 
-- [Unfinished period marker](https://mj1618.github.io/handfeel-ui-library/index/types/chart-parts/unfinished-period.md): The bar of the week that is still running is hatched, with a dashed outline of its likely end.
-- [Empty, loading and failed charts](https://mj1618.github.io/handfeel-ui-library/index/types/chart-cards/nothing-to-draw.md) in Chart cards: Where the chart would be, the card says why there is none and what to do.
+- [Unfinished period marker](https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts/unfinished-period.md): The bar of the week that is still running is hatched, with a dashed outline of its likely end.
+- [Empty, loading and failed charts](https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards/nothing-to-draw.md) in Chart cards: Where the chart would be, the card says why there is none and what to do.

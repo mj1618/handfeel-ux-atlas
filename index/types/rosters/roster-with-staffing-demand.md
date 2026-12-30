@@ -3,7 +3,7 @@
 
 One day by the hour: a line of how many you need, and the shifts that fill it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rosters.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/rosters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, cafes, call centres and wards with peaks, and a sales or visitor history to learn from.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows when you are short, not only that you are; Finds hours nobody needs, and what they cost; A gap leads straight to people who could fill it
 - Costs: One day at a time; Only as good as the forecast; Hard to use on a phone beyond the chart and lists
 - Seen in: Oracle NetSuite, Quinyx
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/rosters/roster-with-staffing-demand.html (add `?state=who-could`, `?state=enough`, `?state=too-many`, `?state=no-forecast`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/rosters/previews/roster-with-staffing-demand.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/rosters/previews/roster-with-staffing-demand-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/rosters/roster-with-staffing-demand.html (add `?state=who-could`, `?state=enough`, `?state=too-many`, `?state=no-forecast`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/rosters/previews/roster-with-staffing-demand.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/rosters/previews/roster-with-staffing-demand-phone.jpg)
 
 ## Anatomy
 
@@ -84,14 +84,14 @@ The chart stays, lower, with only the number on each gap. The bars become a list
 
 ## The same job elsewhere
 
-- tablet: Bars dragged by finger under the same chart, on the shop floor. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/calendars-on-tablet/)
+- tablet: Bars dragged by finger under the same chart, on the shop floor. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/)
 - phone: The chart with a number on each gap, then gaps and shifts as lists; editing in a sheet.
-- tv: Now and the next three hours in the back office: needed, here, short. See [Dashboards on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/dashboards-on-tv/component.json): Three dashboards take turns on the wall; the remote turns back or stops one, and an alarm stays on all of them. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/dashboards-on-tv/)
-- panel: Live staffing in a control room: line of need against people signed in. See [Plant overview on a control panel](https://mj1618.github.io/handfeel-ui-library/components/panel/dashboards-on-panel/component.json): All lines on one calm screen where only trouble has colour, with the alarms beside it and one press to each line. [Demo](https://mj1618.github.io/handfeel-ui-library/components/panel/dashboards-on-panel/)
+- tv: Now and the next three hours in the back office: needed, here, short. See [Dashboards on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/dashboards-on-tv/component.json): Three dashboards take turns on the wall; the remote turns back or stops one, and an alarm stays on all of them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/dashboards-on-tv/)
+- panel: Live staffing in a control room: line of need against people signed in. See [Plant overview on a control panel](https://mj1618.github.io/handfeel-ux-library/components/panel/dashboards-on-panel/component.json): All lines on one calm screen where only trouble has colour, with the alarms beside it and one press to each line. [Demo](https://mj1618.github.io/handfeel-ux-library/components/panel/dashboards-on-panel/)
 
 ## Also consider
 
-- [Roster by role](https://mj1618.github.io/handfeel-ui-library/index/types/rosters/roster-by-role.md): Rows are the shifts you need, by role. Press an empty one to see who can work it.
-- [Weekly roster grid](https://mj1618.github.io/handfeel-ui-library/index/types/rosters/weekly-roster-grid.md): A row per person, a column per day. Type 7-3 in a field to give somebody a shift.
-- [Staff day timeline](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/people-across-the-day.md) in Team and resource planners: A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
-- [Line charts and trends](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
+- [Roster by role](https://mj1618.github.io/handfeel-ux-library/index/types/rosters/roster-by-role.md): Rows are the shifts you need, by role. Press an empty one to see who can work it.
+- [Weekly roster grid](https://mj1618.github.io/handfeel-ux-library/index/types/rosters/weekly-roster-grid.md): A row per person, a column per day. Type 7-3 in a field to give somebody a shift.
+- [Staff day timeline](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/people-across-the-day.md) in Team and resource planners: A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
+- [Line charts and trends](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.

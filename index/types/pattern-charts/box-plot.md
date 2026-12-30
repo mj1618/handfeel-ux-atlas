@@ -3,7 +3,7 @@
 
 One bar per group from low to high, the middle marked, so ranges can be compared.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pattern-charts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pattern-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Delivery times, response times and prices across three to fifteen carriers, teams or places
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows who is reliable, not only who is fast; Many groups in little space; A promise can be tested in the same picture
 - Costs: Has to be explained; Hides two peaks inside one box
 - Seen in: IBM Carbon, chart types
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/pattern-charts/box-plot.html (add `?state=carrier-open`, `?state=every-order`, `?state=too-few`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/pattern-charts/previews/box-plot.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/pattern-charts/previews/box-plot-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/box-plot.html (add `?state=carrier-open`, `?state=every-order`, `?state=too-few`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/previews/box-plot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/previews/box-plot-phone.jpg)
 
 ## Anatomy
 
@@ -71,6 +71,6 @@ Name and share stand above the bar, which takes the full width.
 
 ## Also consider
 
-- [Histogram](https://mj1618.github.io/handfeel-ui-library/index/types/pattern-charts/histogram.md): Columns count how many values fall in each range, with the middle one marked.
-- [Ranked bar chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
-- [Small multiples](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/small-multiples.md) in Line charts and trends: One small chart for each thing, in a grid; pointing at one reads the same week in all.
+- [Histogram](https://mj1618.github.io/handfeel-ux-library/index/types/pattern-charts/histogram.md): Columns count how many values fall in each range, with the middle one marked.
+- [Ranked bar chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
+- [Small multiples](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/small-multiples.md) in Line charts and trends: One small chart for each thing, in a grid; pointing at one reads the same week in all.

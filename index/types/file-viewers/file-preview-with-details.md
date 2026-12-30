@@ -3,7 +3,7 @@
 
 Opens any kind of file over the list, with the next file one arrow away and comments beside it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers.md
 Rebuild it with the product's own components. 
 
 - Best for: Products where people attach all sorts of files: projects, customer records, repairs, bookkeeping.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody has to download a file to find out what it is; Talk about a file stays with the file; One frame for every kind: name, share, download and close are always in the same place
 - Costs: Every kind of file needs its own drawing, and some will never have one; Shows less than the program the file was made with: no formulas or layers, and only the start of a long PDF; The panel takes a quarter of the width
 - Seen in: Box, Google Drive
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/file-preview-with-details.html (add `?state=photo`, `?state=no-preview`, `?state=loading`, `?state=locked`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/previews/file-preview-with-details.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/previews/file-preview-with-details-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/file-viewers/file-preview-with-details.html (add `?state=photo`, `?state=no-preview`, `?state=loading`, `?state=locked`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/file-viewers/previews/file-preview-with-details.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/file-viewers/previews/file-preview-with-details-phone.jpg)
 
 ## Anatomy
 
@@ -78,18 +78,18 @@ The file fills the screen. Name, menu and Close are on top. At the foot: arrows,
 
 - phone: The file alone, with comments as a sheet.
 - desktop: Space bar on a file shows it, Space again hides it.
-- terminal: A list with a preview of the marked file that follows the cursor. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/)
+- terminal: A list with a preview of the marked file that follows the cursor. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
 - tablet: List at the left, preview at the right in landscape.
 - tv: Only photos, films and sound; everything else is sent to the phone.
-- Equivalent to [File list](https://mj1618.github.io/handfeel-ui-library/index/types/file-lists/file-rows.md) in File and document lists: One row per file: icon, full name, type and size, date, Download and a menu.
-- Equivalent to [Download link](https://mj1618.github.io/handfeel-ui-library/index/types/text-links/download-link.md) in Links: Names the file with its type and size, so you know what you get.
+- Equivalent to [File list](https://mj1618.github.io/handfeel-ux-library/index/types/file-lists/file-rows.md) in File and document lists: One row per file: icon, full name, type and size, date, Download and a menu.
+- Equivalent to [Download link](https://mj1618.github.io/handfeel-ux-library/index/types/text-links/download-link.md) in Links: Names the file with its type and size, so you know what you get.
 
 ## Also consider
 
-- [Image lightbox](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/picture-in-full.md): Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
-- [PDF viewer with thumbnails](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/paper-with-pages.md): Pages scroll one under another; small pages, contents and search results sit at the side.
-- [Folder tree with file table](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/folders-and-table.md) in File managers: Folders on the left, the files of the open folder in a table on the right.
-- Alternative to [Shared file page with top bar](https://mj1618.github.io/handfeel-ui-library/index/types/shared-item-pages/shared-file-page.md) in Shared link and password pages: The document is on the page at once. A slim bar says who shared it and has Download.
+- [Image lightbox](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/picture-in-full.md): Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
+- [PDF viewer with thumbnails](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/paper-with-pages.md): Pages scroll one under another; small pages, contents and search results sit at the side.
+- [Folder tree with file table](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/folders-and-table.md) in File managers: Folders on the left, the files of the open folder in a table on the right.
+- Alternative to [Shared file page with top bar](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/shared-file-page.md) in Shared link and password pages: The document is on the page at once. A slim bar says who shared it and has Download.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 A saved report goes out by email every week or month, or only when a figure crosses a limit.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/report-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/report-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Managers, owners and outside bookkeepers who read the same figures and rarely sign in.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Readers need no account and no habit; Past weeks show whether a limit is sensible; A test and a preview before anybody else gets it
 - Costs: The figures are old when they are read; Unread messages go on for years; Rights must be checked for every reader
 - Seen in: Metabase, Gusto, Looker
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/sent-by-itself.html (add `?state=only-when`, `?state=never`, `?state=test`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/previews/sent-by-itself.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/previews/sent-by-itself-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-builders/sent-by-itself.html (add `?state=only-when`, `?state=never`, `?state=test`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-builders/previews/sent-by-itself.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-builders/previews/sent-by-itself-phone.jpg)
 
 ## Anatomy
 
@@ -83,12 +83,12 @@ One column: the form first, the message under it. Day buttons wrap. Past message
 
 ## Also consider
 
-- [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
-- [Scheduled export](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/scheduled-export.md) in Imports and exports: Set the days, time and people once; the file is sent by itself.
-- [Anomaly insight card](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/speaks-when-it-shifts.md) in To-do cards and insights: Silent while figures are normal. When one shifts, a card shows how much, since when and why.
-- [Sentence rule builder](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/sentence.md) in Rule and condition builders: The rule is one readable sentence; press an underlined word to change it.
-- Alternative to [Relative date range](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/moving-window.md) in Date ranges and periods: A rule, such as the last 14 days, that moves forward by itself every day.
-- Alternative to [Written daily summary](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/the-day-in-sentences.md) in Dashboards: A few sentences say how the day went. Press a phrase to see the numbers.
+- [Notification preferences](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
+- [Scheduled export](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/scheduled-export.md) in Imports and exports: Set the days, time and people once; the file is sent by itself.
+- [Anomaly insight card](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/speaks-when-it-shifts.md) in To-do cards and insights: Silent while figures are normal. When one shifts, a card shows how much, since when and why.
+- [Sentence rule builder](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/sentence.md) in Rule and condition builders: The rule is one readable sentence; press an underlined word to change it.
+- Alternative to [Relative date range](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/moving-window.md) in Date ranges and periods: A rule, such as the last 14 days, that moves forward by itself every day.
+- Alternative to [Written daily summary](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/the-day-in-sentences.md) in Dashboards: A few sentences say how the day went. Press a phrase to see the numbers.
 
 ## Tested by agents, not by people
 

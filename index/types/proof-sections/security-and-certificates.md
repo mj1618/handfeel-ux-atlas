@@ -3,7 +3,7 @@
 
 A row of certificate marks; press one to see what it covers. Four short safety answers below.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Software that holds customer, health or payment data, and buyers who have to ask an IT person or a lawyer
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Takes the question "is it safe?" off the table before it is asked; The checker finds the papers without writing to you; Saying what is not covered makes the rest believable; Answers are for everybody, marks for specialists: both in one place
 - Costs: Certificates take months and money; Dates run out in public: somebody has to watch them; Says nothing about whether the product is good; Wrong wording can be a legal problem
 - Seen in: Linear (security page: three certificates with a request link each, trust centre link), Forest Admin (three parallel groups: privacy, access, compliance), 37signals (plain answers about copies, encryption and staff access)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/security-and-certificates.html (add `?state=certificate-open`, `?state=report-form`, `?state=report-sent`, `?state=certificate-ended`, `?state=no-certificates`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/security-and-certificates.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/security-and-certificates-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/proof-sections/security-and-certificates.html (add `?state=certificate-open`, `?state=report-form`, `?state=report-sent`, `?state=certificate-ended`, `?state=no-certificates`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/proof-sections/previews/security-and-certificates.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/proof-sections/previews/security-and-certificates-phone.jpg)
 
 ## Anatomy
 
@@ -82,7 +82,7 @@ Marks two by two; details open under the row of the pressed mark. Answers in one
 
 ## Also consider
 
-- [Objection-handling FAQ with proof](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/doubts-answered.md): The five worries people have, each with a short answer and its proof in the same row.
-- [Legal and policy pages](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages.md): Read what applies to me, find one point, and see what changed.
-- [Stats strip with sources](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/figures-that-hold.md): Four large figures in a row; press "How we count" to see what each one is based on.
-- [Uptime history page](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/uptime-history-page.md) in Service status pages: Each service has a row of 90 daily bars; press a day to read what went wrong.
+- [Objection-handling FAQ with proof](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/doubts-answered.md): The five worries people have, each with a short answer and its proof in the same row.
+- [Legal and policy pages](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages.md): Read what applies to me, find one point, and see what changed.
+- [Stats strip with sources](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/figures-that-hold.md): Four large figures in a row; press "How we count" to see what each one is based on.
+- [Uptime history page](https://mj1618.github.io/handfeel-ux-library/index/types/status-pages/uptime-history-page.md) in Service status pages: Each service has a row of 90 daily bars; press a day to read what went wrong.

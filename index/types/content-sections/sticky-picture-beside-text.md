@@ -3,15 +3,15 @@
 
 The text scrolls while one picture stays beside it. Numbers link the two.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/content-sections.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Explaining one screen, product, form or plan with several parts worth naming
 - Avoid when: The picture only decorates, or each part needs a different picture
 - Gains: The picture is in view for every paragraph; Readers can start from the picture and press what they want to know; One picture to make and keep up to date
 - Costs: The picture must fit in the window with room to spare; Half of the width is gone for the text; On a phone the two cannot stay together
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/sticky-picture-beside-text.html (add `?state=third-part`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/previews/sticky-picture-beside-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/previews/sticky-picture-beside-text-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/sticky-picture-beside-text.html (add `?state=third-part`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/previews/sticky-picture-beside-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/previews/sticky-picture-beside-text-phone.jpg)
 
 ## Anatomy
 
@@ -70,7 +70,7 @@ Not sticky. Order: heading and lead, picture, parts. The numbers stay and jump t
 
 ## Also consider
 
-- [Sticky scroll features](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/sticky-scroll-features.md) in Feature sections: Texts scroll past while one picture stays in place and changes with them.
-- [Alternating feature rows](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/alternating-feature-rows.md) in Feature sections: Text and picture side by side, one feature per row, changing sides.
-- [Single column of text](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/single-column-text.md): One readable column down the middle of the page, with headings and a picture where it helps.
-- Alternative to [Image with caption and credit](https://mj1618.github.io/handfeel-ui-library/index/types/images/image-with-caption.md) in Images and captions: A line below or beside the picture explains it, and a quieter one names who made it.
+- [Sticky scroll features](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/sticky-scroll-features.md) in Feature sections: Texts scroll past while one picture stays in place and changes with them.
+- [Alternating feature rows](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/alternating-feature-rows.md) in Feature sections: Text and picture side by side, one feature per row, changing sides.
+- [Single column of text](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/single-column-text.md): One readable column down the middle of the page, with headings and a picture where it helps.
+- Alternative to [Image with caption and credit](https://mj1618.github.io/handfeel-ux-library/index/types/images/image-with-caption.md) in Images and captions: A line below or beside the picture explains it, and a quieter one names who made it.

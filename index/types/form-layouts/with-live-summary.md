@@ -3,15 +3,15 @@
 
 A summary beside the form shows price and date changing as you answer.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Orders, quotes and bookings, where people try answers until the outcome suits them
 - Avoid when: The answers have no visible result, or the result needs a slow calculation
 - Gains: Each answer shows at once what it costs and when it is ready; No separate step to check the order; People find a price that suits them by themselves
 - Costs: The rules for price and date must run in the page; Two things to look at. The summary has to stay calm; On a phone most of it is hidden in a sheet; The ready date is worked out. A deadline somebody asked for can only be reached by trying answers and the start date
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/with-live-summary.html (add `?state=partial`, `?state=empty`, `?state=too-many`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/with-live-summary.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/with-live-summary-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/with-live-summary.html (add `?state=partial`, `?state=empty`, `?state=too-many`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/previews/with-live-summary.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/previews/with-live-summary-phone.jpg)
 
 ## Anatomy
 
@@ -79,17 +79,17 @@ The summary leaves the page. A bar at the bottom shows the amount, "so far, befo
 ## The same job elsewhere
 
 - phone: A bar with the amount and the button, and a sheet with the lines.
-- phone: The thing itself is the form: press a part of the picture to change it, the price follows. See [Half-and-Half Pizza Builder](https://mj1618.github.io/handfeel-ui-library/components/phone/half-and-half-pizza-builder/component.json): Build a pizza by putting each topping on the left half, the whole or the right half, and watch it land there. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/half-and-half-pizza-builder/)
+- phone: The thing itself is the form: press a part of the picture to change it, the price follows. See [Half-and-Half Pizza Builder](https://mj1618.github.io/handfeel-ux-library/components/phone/half-and-half-pizza-builder/component.json): Build a pizza by putting each topping on the left half, the whole or the right half, and watch it land there. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/half-and-half-pizza-builder/)
 - kiosk: The picture is large and on top, choices are big tiles below, the total stays at the foot.
 
 ## Also consider
 
-- [Quote builder with margin](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/lines-and-margin.md) in Quotes and approvals by customers: Type the lines of a quote and see beside them what you earn. The customer never does.
-- [Review and submit step](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
-- [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md): All fields stand one below the other, with the button at the end.
-- Alternative to [Full-page invoice form](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/full-page-form.md) in Invoice editors: Fill in customer, dates and a wide table of lines on one page, then review and send.
-- Alternative to [Booking details form with the time held](https://mj1618.github.io/handfeel-ui-library/index/types/booking-forms/details-with-time-held.md) in Booking details forms and widgets: Name, contact and a few questions beside the chosen time, with how long it is kept for you.
-- Alternative to [Invoice form with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/form-beside-the-paper.md) in Invoice editors: Fill in a short form on the left and watch the finished invoice on the right.
+- [Quote builder with margin](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/lines-and-margin.md) in Quotes and approvals by customers: Type the lines of a quote and see beside them what you earn. The customer never does.
+- [Review and submit step](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
+- [Single-column form](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/one-column.md): All fields stand one below the other, with the button at the end.
+- Alternative to [Full-page invoice form](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/full-page-form.md) in Invoice editors: Fill in customer, dates and a wide table of lines on one page, then review and send.
+- Alternative to [Booking details form with the time held](https://mj1618.github.io/handfeel-ux-library/index/types/booking-forms/details-with-time-held.md) in Booking details forms and widgets: Name, contact and a few questions beside the chosen time, with how long it is kept for you.
+- Alternative to [Invoice form with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/form-beside-the-paper.md) in Invoice editors: Fill in a short form on the left and watch the finished invoice on the right.
 
 ## Tested by agents, not by people
 

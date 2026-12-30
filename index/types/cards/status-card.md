@@ -3,7 +3,7 @@
 
 The state is the largest text, then what it means, then the one thing to do.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/cards.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Orders, invoices, connections, applications and services that somebody looks in on now and then.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers "is it all right?" without opening anything; The button stands right under the reason for it; Trouble stands out, because only trouble has colour
 - Costs: Takes much room for one fact: about 210 px in height; Every state needs its own sentence, and somebody has to write it; Wrong when it is old: it needs a time and a state for "we do not know"
 - Seen in: VA.gov (Card - Status for claims, appointments and missing information, one action only)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/cards/status-card.html (add `?state=action-failed`, `?state=nothing-to-do`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/cards/previews/status-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/cards/previews/status-card-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/cards/status-card.html (add `?state=action-failed`, `?state=nothing-to-do`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/cards/previews/status-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/cards/previews/status-card-phone.jpg)
 
 ## Anatomy
 
@@ -80,15 +80,15 @@ One column, 16 px from the edges, the same order. The button has the full width 
 ## The same job elsewhere
 
 - phone: One column; the worst one also as a notification with the same button.
-- watch: One state for each screen: word, name, one button. See [Order tracking on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/status-trackers-on-watch/component.json): One order fills the screen: minutes left in a ring of steps. Turn the crown for the next, answer a delay with a tap. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/status-trackers-on-watch/)
-- panel: Large words, only what is wrong; without buttons. See [Cycle progress on a machine panel](https://mj1618.github.io/handfeel-ui-library/components/panel/status-trackers-on-panel/component.json): When it is ready, the door, and the curve with its plan. Turn the encoder to read any minute before you trust the load. [Demo](https://mj1618.github.io/handfeel-ui-library/components/panel/status-trackers-on-panel/)
+- watch: One state for each screen: word, name, one button. See [Order tracking on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/status-trackers-on-watch/component.json): One order fills the screen: minutes left in a ring of steps. Turn the crown for the next, answer a delay with a tap. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/status-trackers-on-watch/)
+- panel: Large words, only what is wrong; without buttons. See [Cycle progress on a machine panel](https://mj1618.github.io/handfeel-ux-library/components/panel/status-trackers-on-panel/component.json): When it is ready, the door, and the curve with its plan. Turn the encoder to read any minute before you trust the load. [Demo](https://mj1618.github.io/handfeel-ux-library/components/panel/status-trackers-on-panel/)
 - voice: "Two things need you. Invoice 2051 is 12 days late. Send a reminder?".
 
 ## Also consider
 
-- [Card](https://mj1618.github.io/handfeel-ui-library/index/types/cards/card.md): A box with a border and padding around a few facts that belong together.
-- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
-- [Stat with comparison](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
-- [Service status pages](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages.md): Find out whether the problem is on their side or mine, and when it will work again.
-- [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
-- Alternative to [Project card](https://mj1618.github.io/handfeel-ui-library/index/types/task-cards/project-card.md) in Task cards, due dates and priority: Name, state, the latest update in one sentence, progress, end date and people of one project.
+- [Card](https://mj1618.github.io/handfeel-ux-library/index/types/cards/card.md): A box with a border and padding around a few facts that belong together.
+- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
+- [Stat with comparison](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
+- [Service status pages](https://mj1618.github.io/handfeel-ux-library/index/types/status-pages.md): Find out whether the problem is on their side or mine, and when it will work again.
+- [Lists and feeds](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
+- Alternative to [Project card](https://mj1618.github.io/handfeel-ux-library/index/types/task-cards/project-card.md) in Task cards, due dates and priority: Name, state, the latest update in one sentence, progress, end date and people of one project.

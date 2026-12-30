@@ -3,7 +3,7 @@
 
 Click a colour and a preview of the real thing changes at once.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Colours, themes and layouts: brand settings, email design, product colours
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers how will it look before anything is saved; With a mouse people can try all of them without choosing; Problems such as unreadable text show up while they are easy to solve
 - Costs: The preview takes half the space; It has to be true to the result, or it does harm; A finger cannot try without choosing
 - Seen in: React Aria, Product pages with colour swatches
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/see-it-as-you-choose.html (add `?state=preview`, `?state=custom`, `?state=contrast-warning`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/see-it-as-you-choose.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/see-it-as-you-choose-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/choice-lists/see-it-as-you-choose.html (add `?state=preview`, `?state=custom`, `?state=contrast-warning`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/choice-lists/previews/see-it-as-you-choose.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/choice-lists/previews/see-it-as-you-choose-phone.jpg)
 
 ## Anatomy
 
@@ -79,18 +79,18 @@ The preview becomes a low strip that sticks to the top edge while the choices sc
 ## The same job elsewhere
 
 - phone: The preview fills the top part and stays there. The swatches are one row that scrolls sideways, close to the thumb.
-- home: The lamp is its own preview: drag on a colour wheel and the room changes. See [Lamp Stacking Colour Wheel](https://mj1618.github.io/handfeel-ui-library/components/phone/lamp-stacking-colour-wheel/component.json): Drag lamp pins around one colour wheel, drop them on each other to stack, and move the whole stack as one light. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/lamp-stacking-colour-wheel/)
+- home: The lamp is its own preview: drag on a colour wheel and the room changes. See [Lamp Stacking Colour Wheel](https://mj1618.github.io/handfeel-ux-library/components/phone/lamp-stacking-colour-wheel/component.json): Drag lamp pins around one colour wheel, drop them on each other to stack, and move the whole stack as one light. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/lamp-stacking-colour-wheel/)
 - watch: Whole faces, one to a screen. Swipe to the next one, press to keep it. The screen is the preview.
-- desktop: For people who grade pictures all day: three wheels for dark, middle and light tones. See [Tonal Range Colour Wheels](https://mj1618.github.io/handfeel-ui-library/components/desktop/tonal-range-colour-wheels/component.json): Push shadows, midtones and highlights toward any hue on three trackballs while a live scope proves what you did. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/tonal-range-colour-wheels/)
+- desktop: For people who grade pictures all day: three wheels for dark, middle and light tones. See [Tonal Range Colour Wheels](https://mj1618.github.io/handfeel-ux-library/components/desktop/tonal-range-colour-wheels/component.json): Push shadows, midtones and highlights toward any hue on three trackballs while a live scope proves what you did. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/tonal-range-colour-wheels/)
 
 ## Also consider
 
-- [Radio cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/cards-with-facts.md): Each option is a card with its price and details, side by side.
-- [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
-- [Appearance settings with previews](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/look-by-eye.md) in Profile and account security: Choose theme, text size and row height from small pictures of the product.
-- Alternative to [Profile form with preview](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/profile-with-preview.md) in Profile and account security: Edit your photo and details, and see the card that others see change beside it.
-- Alternative to [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/questions-that-change-it.md) in First-run questions and templates: Answer three short questions; a preview of your workspace changes with every answer.
-- Alternative to [Picture choice](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/picture-choice.md): Each answer is a picture with its name below. Select one, or several.
+- [Radio cards](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/cards-with-facts.md): Each option is a card with its price and details, side by side.
+- [Settings pages](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
+- [Appearance settings with previews](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/look-by-eye.md) in Profile and account security: Choose theme, text size and row height from small pictures of the product.
+- Alternative to [Profile form with preview](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/profile-with-preview.md) in Profile and account security: Edit your photo and details, and see the card that others see change beside it.
+- Alternative to [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/questions-that-change-it.md) in First-run questions and templates: Answer three short questions; a preview of your workspace changes with every answer.
+- Alternative to [Picture choice](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/picture-choice.md): Each answer is a picture with its name below. Select one, or several.
 
 ## Tested by agents, not by people
 

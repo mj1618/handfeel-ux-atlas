@@ -3,7 +3,7 @@
 
 Release to the team, then 10% of chats, then all, with a limit that stops it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Assistants that answer many customers, where a mistake is repeated hundreds of times.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A mistake reaches a few, not everybody; Old and new version are compared on the same days; It stops without anybody watching
 - Costs: Two versions run at once, which can confuse the support team; Small shares need days to say something; More work than a publish button
 - Seen in: Intercom
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/staged-rollout.html (add `?state=stopped-itself`, `?state=paused`, `?state=everybody`, `?state=went-back`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/previews/staged-rollout.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/previews/staged-rollout-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/staged-rollout.html (add `?state=stopped-itself`, `?state=paused`, `?state=everybody`, `?state=went-back`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/previews/staged-rollout.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/previews/staged-rollout-phone.jpg)
 
 ## Anatomy
 
@@ -71,13 +71,13 @@ The same line of stages. The open stage uses the full width, and its buttons sta
 
 ## The same job elsewhere
 
-- phone: The stage and the four figures, with Pause and Go back within reach of the thumb. See [Order tracking on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/status-trackers-on-phone/component.json): The arrival time stays on the lock screen; one tap opens the map, the steps and where to leave it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/status-trackers-on-phone/)
-- watch: Only the notice that it stopped, with OK. Starting again happens elsewhere. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
-- terminal: One line per stage, with a command to go on or back. See [Deploy progress in a terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/status-trackers-on-terminal/component.json): Steps with their time and usual time, how long is left, and what stays live. Leave it running and come back. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/status-trackers-on-terminal/)
+- phone: The stage and the four figures, with Pause and Go back within reach of the thumb. See [Order tracking on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/status-trackers-on-phone/component.json): The arrival time stays on the lock screen; one tap opens the map, the steps and where to leave it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/status-trackers-on-phone/)
+- watch: Only the notice that it stopped, with OK. Starting again happens elsewhere. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
+- terminal: One line per stage, with a command to go on or back. See [Deploy progress in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/status-trackers-on-terminal/component.json): Steps with their time and usual time, how long is left, and what stays live. Leave it running and come back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/status-trackers-on-terminal/)
 
 ## Also consider
 
-- [Settings with a test chat](https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup/settings-with-test-chat.md): Settings on the left, a chat on the right that already uses them.
-- [Batch test with past questions](https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup/batch-test.md): Run old customer questions, mark each answer good or poor, change, run again.
-- [Draft and publish](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
-- [Version history](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/version-history.md) in Versions and suggested changes: Pick an earlier version from a list, see what changed, and restore all or one paragraph.
+- [Settings with a test chat](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/settings-with-test-chat.md): Settings on the left, a chat on the right that already uses them.
+- [Batch test with past questions](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/batch-test.md): Run old customer questions, mark each answer good or poor, change, run again.
+- [Draft and publish](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
+- [Version history](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/version-history.md) in Versions and suggested changes: Pick an earlier version from a list, see what changed, and restore all or one paragraph.

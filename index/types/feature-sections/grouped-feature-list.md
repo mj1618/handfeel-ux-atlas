@@ -3,7 +3,7 @@
 
 Every feature by name and one line, in groups, with a search box.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: The "All features" page, buyers who check one requirement, and products with twelve to a hundred features
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers "does it do X?" in seconds; Easy to keep complete: adding a feature is adding a line; Good for search engines and for sales staff
 - Costs: Persuades nobody: how fast and what it looks like are one press further, two on a phone; Needs a person who keeps names, plans and synonyms right; Looks dry
 - Seen in: Square Invoices (42 features in seven groups), Webflow (categories with jump links), Stripe Invoicing (what is included)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/grouped-feature-list.html (add `?state=searching`, `?state=not-included`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/grouped-feature-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/grouped-feature-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/feature-sections/grouped-feature-list.html (add `?state=searching`, `?state=not-included`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/feature-sections/previews/grouped-feature-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/feature-sections/previews/grouped-feature-list-phone.jpg)
 
 ## Anatomy
 
@@ -75,18 +75,18 @@ The left list goes away and the groups fold up: name, number and an arrow, with 
 ## The same job elsewhere
 
 - phone: Folded groups with the search on top.
-- desktop: The same words as a search over help and commands. See [Command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
+- desktop: The same words as a search over help and commands. See [Command palette](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
 - voice: "Does it do direct debit?" "Yes, in the Plus plan.".
 - print: A two-column data sheet, sorted by group.
 
 ## Also consider
 
-- [Feature grid](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/feature-grid.md): Three to six short features in equal columns: an icon, a title and one line.
-- [Feature comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/everything-compared.md) in Pricing and plan pickers: Every feature on its own row, with plan names and buttons that stay on top.
-- [Help topics grid](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/help-topics-grid.md) in Help centres, articles and portals: Eight topics as cards, each with the three articles people read most.
-- Alternative to [All services by group](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/services-by-group.md) in Services sections and pages: Every service as a link with one line, under a few headings, with a search box.
-- Alternative to [Integrations section](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/integrations-section.md): A grid of the other tools it works with, each with one line, and a search for your own.
-- Alternative to [Text with headings at the side](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/text-with-side-headings.md) in Text and content sections on marketing pages: Headings stand in a column at the left, each with its text at the right.
+- [Feature grid](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/feature-grid.md): Three to six short features in equal columns: an icon, a title and one line.
+- [Feature comparison table](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/everything-compared.md) in Pricing and plan pickers: Every feature on its own row, with plan names and buttons that stay on top.
+- [Help topics grid](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/help-topics-grid.md) in Help centres, articles and portals: Eight topics as cards, each with the three articles people read most.
+- Alternative to [All services by group](https://mj1618.github.io/handfeel-ux-library/index/types/services-pages/services-by-group.md) in Services sections and pages: Every service as a link with one line, under a few headings, with a search box.
+- Alternative to [Integrations section](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/integrations-section.md): A grid of the other tools it works with, each with one line, and a search for your own.
+- Alternative to [Text with headings at the side](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/text-with-side-headings.md) in Text and content sections on marketing pages: Headings stand in a column at the left, each with its text at the right.
 
 ## Tested by agents, not by people
 

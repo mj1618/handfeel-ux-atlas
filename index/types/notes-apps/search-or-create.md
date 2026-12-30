@@ -3,7 +3,7 @@
 
 Type: notes with those words show up. If yours is not there, Enter makes it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notes-apps.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Many small facts, kept by people who work from the keyboard: support, administration, development.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Fewest keys from thought to note; You see that a note exists before you make it twice; Nothing to file and nothing to tidy
 - Costs: Enter does two things: read the marked row first; You have to remember a word of the note; Long notes find themselves for every word
 - Seen in: Notational Velocity
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/notes-apps/search-or-create.html (add `?state=title-found`, `?state=only-in-text`, `?state=nothing-found`, `?state=writing`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/notes-apps/previews/search-or-create.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/notes-apps/previews/search-or-create-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/search-or-create.html (add `?state=title-found`, `?state=only-in-text`, `?state=nothing-found`, `?state=writing`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/previews/search-or-create.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/previews/search-or-create-phone.jpg)
 
 ## Anatomy
 
@@ -75,13 +75,13 @@ Field and list fill the screen, rows have two lines. A note opens over them, wit
 
 ## The same job elsewhere
 
-- phone: The field at the top, New note as the first row. See [Search on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/search-boxes-on-phone/component.json): The search field sits at the bottom, above the keyboard, and one search covers customers, items and orders. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/search-boxes-on-phone/)
-- terminal: The same with a preview beside the list. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/)
-- desktop: As a command: type, Enter, back to work. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/)
+- phone: The field at the top, New note as the first row. See [Search on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/search-boxes-on-phone/component.json): The search field sits at the bottom, above the keyboard, and one search covers customers, items and orders. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/search-boxes-on-phone/)
+- terminal: The same with a preview beside the list. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
+- desktop: As a command: type, Enter, back to work. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/)
 
 ## Also consider
 
-- [Notes list and editor](https://mj1618.github.io/handfeel-ui-library/index/types/notes-apps/list-and-note.md): All notes in a list on the left, newest first; the one you choose opens beside it, ready to edit.
-- [Command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
-- [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
-- Alternative to [Tags sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/notes-apps/tags-sidebar.md): All tags with their number of notes on the left. Press one to see its notes, then narrow down.
+- [Notes list and editor](https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps/list-and-note.md): All notes in a list on the left, newest first; the one you choose opens beside it, ready to edit.
+- [Command palette](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
+- [Search and results](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
+- Alternative to [Tags sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps/tags-sidebar.md): All tags with their number of notes on the left. Press one to see its notes, then narrow down.

@@ -3,7 +3,7 @@
 
 The form opens in a panel on the right while the list stays in view.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Working through records: filling gaps, checking, updating
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Next record in one press, with saving included; You see where you are and what is left; The neighbours are there to compare with
 - Costs: The form is narrow; The list loses columns; Needs clear rules for unsaved changes
 - Seen in: Salesforce split view, Carbon Design System (side panel)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/beside-the-list.html (add `?state=unsaved`, `?state=asks`, `?state=next`, `?state=closed`, `?state=new`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/beside-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/beside-the-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/beside-the-list.html (add `?state=unsaved`, `?state=asks`, `?state=next`, `?state=closed`, `?state=new`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/previews/beside-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/previews/beside-the-list-phone.jpg)
 
 ## Anatomy
 
@@ -83,16 +83,16 @@ The panel covers the whole screen and the list waits behind it. The head keeps "
 ## The same job elsewhere
 
 - phone: Full-screen form with "3 of 9" and a wide Save and next at the bottom.
-- phone: When the change is one decision per record, swipe the rows instead of opening a form. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/)
-- tablet: List and form side by side when held sideways, one at a time when upright. See [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- Equivalent to [Row edit mode](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/one-row-at-a-time.md) in Editable tables: Press Edit and the whole row turns into fields, with Save and Cancel.
+- phone: When the change is one decision per record, swipe the rows instead of opening a form. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
+- tablet: List and form side by side when held sideways, one at a time when upright. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- Equivalent to [Row edit mode](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/one-row-at-a-time.md) in Editable tables: Press Edit and the whole row turns into fields, with Save and Cancel.
 
 ## Also consider
 
-- [Table with side peek](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
-- [Push side panel](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
-- [Inline cell editing](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
-- [Dense data entry](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/dense-entry.md): The whole record on one screen, filled with the keyboard only. Enter moves on.
+- [Table with side peek](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
+- [Push side panel](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
+- [Inline cell editing](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
+- [Dense data entry](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/dense-entry.md): The whole record on one screen, filled with the keyboard only. Enter moves on.
 
 ## Tested by agents, not by people
 

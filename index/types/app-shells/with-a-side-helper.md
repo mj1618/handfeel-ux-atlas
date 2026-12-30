@@ -3,7 +3,7 @@
 
 Notes, customer and history beside the page, in a panel you open and close.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/app-shells.md
 Rebuild it with the product's own components. 
 
 - Best for: Records people discuss or look things up for: orders, tickets, deals, drafts with comments or an assistant
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Page and context in view together, nothing covered; The panel stays open while you go through a list of records; The page itself can stay short; One known spot for notes, history and help in the whole product
 - Costs: Takes 340 px. Tables get tight below about 1160 px; Things in the panel are missed by people who never open it; Two areas that scroll; Needs a floating form and a phone form of its own
 - Seen in: Android supporting pane layout, Carbon UI shell right panel
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/with-a-side-helper.html (add `?state=closed`, `?state=wide`, `?state=no-notes`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/with-a-side-helper.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/with-a-side-helper-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/app-shells/app-shells/with-a-side-helper.html (add `?state=closed`, `?state=wide`, `?state=no-notes`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/app-shells/app-shells/previews/with-a-side-helper.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/app-shells/app-shells/previews/with-a-side-helper-phone.jpg)
 
 ## Anatomy
 
@@ -83,19 +83,19 @@ The button Notes sits in the top bar with its number. The panel is a sheet over 
 
 ## The same job elsewhere
 
-- phone: A sheet with resting heights that leaves the page in use. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/)
-- tablet: Beside the page in landscape, over it in portrait. See [Push side panel](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
-- foldable: The panel waits past the edge and slides in when the device is opened. See [Off-Screen App Canvas](https://mj1618.github.io/handfeel-ui-library/components/foldable/offscreen-app-canvas/component.json): Three full-size apps share a canvas wider than the screen; tap the sliver at the edge to slide it into view. [Demo](https://mj1618.github.io/handfeel-ui-library/components/foldable/offscreen-app-canvas/)
+- phone: A sheet with resting heights that leaves the page in use. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/)
+- tablet: Beside the page in landscape, over it in portrait. See [Push side panel](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
+- foldable: The panel waits past the edge and slides in when the device is opened. See [Off-Screen App Canvas](https://mj1618.github.io/handfeel-ux-library/components/foldable/offscreen-app-canvas/component.json): Three full-size apps share a canvas wider than the screen; tap the sliver at the edge to slide it into view. [Demo](https://mj1618.github.io/handfeel-ux-library/components/foldable/offscreen-app-canvas/)
 - spatial: A second, smaller window beside the main one, turned slightly to the person.
-- Equivalent to [Assistant side panel](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/assistant-side-panel.md) in AI assistant pages: A chat panel beside your app knows the open record and can change it.
+- Equivalent to [Assistant side panel](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/assistant-side-panel.md) in AI assistant pages: A chat panel beside your app knows the open record and can change it.
 
 ## Also consider
 
-- [Docked windows](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/docked-side-work.md) in List with detail and split views: Small windows at the bottom edge stay open while you go from page to page.
-- [Push side panel](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
-- [Sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sidebar-and-page.md): All places in a list at the left, the page at the right.
-- Alternative to [Main column with sidebar (2/3 and 1/3)](https://mj1618.github.io/handfeel-ui-library/index/types/page-layouts/main-with-side-column.md) in Page layouts, grids and sections: Work in the wide column, facts to look up in the narrow one beside it.
-- Alternative to [Resizable split panes](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/dividers-you-can-move.md) in List with detail and split views: Drag the line between two panes to make one wider; hide what you do not need.
+- [Docked windows](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/docked-side-work.md) in List with detail and split views: Small windows at the bottom edge stay open while you go from page to page.
+- [Push side panel](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
+- [Sidebar layout](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/sidebar-and-page.md): All places in a list at the left, the page at the right.
+- Alternative to [Main column with sidebar (2/3 and 1/3)](https://mj1618.github.io/handfeel-ux-library/index/types/page-layouts/main-with-side-column.md) in Page layouts, grids and sections: Work in the wide column, facts to look up in the narrow one beside it.
+- Alternative to [Resizable split panes](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/dividers-you-can-move.md) in List with detail and split views: Drag the line between two panes to make one wider; hide what you do not need.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Opens with the verdict in words, then shows the range the real difference lies in.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/experiments-rollouts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/experiments-rollouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Anybody who has to decide after a test and is not a statistician.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One sentence and one button to decide; A lead is not mistaken for a win; Says it when the numbers cannot be trusted
 - Costs: Hides detail that analysts look for; Somebody has to choose the main measure beforehand; People still want to peek at a running test
 - Seen in: GrowthBook, Statsig, PostHog
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/experiments-rollouts/ab-test-results.html (add `?state=too-early`, `?state=no-difference`, `?state=worse`, `?state=cannot-trust`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/experiments-rollouts/previews/ab-test-results.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/experiments-rollouts/previews/ab-test-results-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/experiments-rollouts/ab-test-results.html (add `?state=too-early`, `?state=no-difference`, `?state=worse`, `?state=cannot-trust`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/experiments-rollouts/previews/ab-test-results.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/experiments-rollouts/previews/ab-test-results-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ One column with full-width buttons. Each watched measure becomes a small block: 
 
 ## Also consider
 
-- [Bar and share charts](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.
-- [To-do cards and insights](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights.md): Tell people the few things worth doing or knowing, and let them act right there.
-- [A/B test setup](https://mj1618.github.io/handfeel-ui-library/index/types/experiments-rollouts/ab-test-setup.md): Set two versions, their shares, what decides and how long, with the test in words beside it.
+- [Bar and share charts](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.
+- [To-do cards and insights](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights.md): Tell people the few things worth doing or knowing, and let them act right there.
+- [A/B test setup](https://mj1618.github.io/handfeel-ux-library/index/types/experiments-rollouts/ab-test-setup.md): Set two versions, their shares, what decides and how long, with the test in words beside it.

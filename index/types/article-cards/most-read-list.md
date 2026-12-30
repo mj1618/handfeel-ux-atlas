@@ -3,7 +3,7 @@
 
 Ten numbered titles in the order of how many people read them, for today, week or year.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/article-cards.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/article-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: News and blogs with some hundreds of readers a day, beside or below the newest articles
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Good old articles stay in sight; Ten titles in the space of two cards; No upkeep and no pictures
 - Costs: Feeds itself: what is on the list gets read; Loud titles win over useful ones; Says nothing about what is new
 - Seen in: BBC News, ten titles with numbers
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/article-cards/most-read-list.html (add `?state=too-few-readers`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-cards/previews/most-read-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-cards/previews/most-read-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/article-cards/most-read-list.html (add `?state=too-few-readers`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-cards/previews/most-read-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-cards/previews/most-read-list-phone.jpg)
 
 ## Anatomy
 
@@ -70,6 +70,6 @@ One column with the first five, then Show all 10. The switch takes the full widt
 
 ## Also consider
 
-- [Article list](https://mj1618.github.io/handfeel-ui-library/index/types/article-cards/article-list-rows.md): One article per row: title and first lines, with a small picture at the side.
-- [Large lead article](https://mj1618.github.io/handfeel-ui-library/index/types/article-cards/large-lead-article.md): One article large, three small ones beside it; the size says which matters most.
-- [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- [Article list](https://mj1618.github.io/handfeel-ux-library/index/types/article-cards/article-list-rows.md): One article per row: title and first lines, with a small picture at the side.
+- [Large lead article](https://mj1618.github.io/handfeel-ux-library/index/types/article-cards/large-lead-article.md): One article large, three small ones beside it; the size says which matters most.
+- [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.

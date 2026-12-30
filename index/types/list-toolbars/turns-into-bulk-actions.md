@@ -3,7 +3,7 @@
 
 Tick a row and the search row becomes a dark bar with the count and the actions.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/list-toolbars.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/list-toolbars.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tables where people tick rows and do one thing to all: orders, invoices, contacts, files.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No room is taken until it is needed; Rows do not move when the bar comes and goes; It is clear that the actions mean the ticked rows
 - Costs: Search and filters are out of reach while rows are ticked; People may not expect the actions before the first tick
 - Seen in: Carbon data table (batch actions)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/list-toolbars/turns-into-bulk-actions.html (add `?state=nothing-ticked`, `?state=whole-page`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/list-toolbars/previews/turns-into-bulk-actions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/list-toolbars/previews/turns-into-bulk-actions-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/list-toolbars/turns-into-bulk-actions.html (add `?state=nothing-ticked`, `?state=whole-page`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/list-toolbars/previews/turns-into-bulk-actions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/list-toolbars/previews/turns-into-bulk-actions-phone.jpg)
 
 ## Anatomy
 
@@ -74,6 +74,6 @@ The bar takes the row nearest the list and sticks to the top while scrolling: nu
 
 ## Also consider
 
-- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
-- [Bulk action with exceptions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
-- [Contextual toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/changes-with-selection.md) in Toolbars and menu bars: The row shows only the tools for the thing you selected: text, table or picture.
+- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
+- [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
+- [Contextual toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars/changes-with-selection.md) in Toolbars and menu bars: The row shows only the tools for the thing you selected: text, table or picture.

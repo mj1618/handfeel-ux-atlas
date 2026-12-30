@@ -3,7 +3,7 @@
 
 An editor's themed picks come first, each with a reason. Categories follow.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: App shops, template shops and guides, where people want ideas and trust the publisher.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Gives a start to people who cannot name what they need; A reason in words says more than stars; New entries get seen before they have reviews; Something new every week
 - Costs: Somebody has to choose, write and check every week; Shows about 25 of 1,800 entries. Everybody else scrolls down to the categories, about two screens on a phone; Everybody left out will ask why; Old picks look neglected very soon
 - Seen in: Shopify App Store, Notion
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/curated-collections-directory.html (add `?state=collection-open`, `?state=earlier-collections`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/curated-collections-directory.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/curated-collections-directory-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/directory-pages/curated-collections-directory.html (add `?state=collection-open`, `?state=earlier-collections`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/directory-pages/previews/curated-collections-directory.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/directory-pages/previews/curated-collections-directory-phone.jpg)
 
 ## Anatomy
 
@@ -76,19 +76,19 @@ The new collection fills the first screen: picture, name, line, button, then the
 ## The same job elsewhere
 
 - phone: A Today tab: one large collection, then the others as rows.
-- tv: One row for each collection; the picture and the reason fill the screen as you move along. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/)
+- tv: One row for each collection; the picture and the reason fill the screen as you move along. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
 - email: The new collection as the Monday newsletter, with the five reasons.
 - kiosk: Three collections as large pictures, changed for the season.
 
 ## Also consider
 
-- [Category directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/category-directory.md): Shows every category with its count. Pick one to see the entries.
-- [Template gallery pages](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md): Pick a good starting point instead of an empty page.
-- [Hero banner with product rows](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/campaign-hero-with-product-shelves.md) in Shop home pages: One big offer on top, then rows of products you can add straight away.
-- [Featured post with card grid](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/featured-post-and-grid.md) in Blog and news front pages: One large post at the top, then all others as cards with pictures.
-- Alternative to [Editorial template collections](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/editorial-template-collections.md) in Template gallery pages: A magazine front: picked sets, new ones and the people who made them.
-- Alternative to [Editor’s weekend picks](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/editor-s-weekend-picks.md) in Event listing pages: Ten events chosen by a named person, each with a reason to go, new every week.
-- Alternative to [Ranked list by votes](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/ranked-list-by-votes.md): Entries are numbered by votes, for the week, the month or the year.
+- [Category directory](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/category-directory.md): Shows every category with its count. Pick one to see the entries.
+- [Template gallery pages](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages.md): Pick a good starting point instead of an empty page.
+- [Hero banner with product rows](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/campaign-hero-with-product-shelves.md) in Shop home pages: One big offer on top, then rows of products you can add straight away.
+- [Featured post with card grid](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages/featured-post-and-grid.md) in Blog and news front pages: One large post at the top, then all others as cards with pictures.
+- Alternative to [Editorial template collections](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/editorial-template-collections.md) in Template gallery pages: A magazine front: picked sets, new ones and the people who made them.
+- Alternative to [Editor’s weekend picks](https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages/editor-s-weekend-picks.md) in Event listing pages: Ten events chosen by a named person, each with a reason to go, new every week.
+- Alternative to [Ranked list by votes](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/ranked-list-by-votes.md): Entries are numbered by votes, for the week, the month or the year.
 
 ## Tested by agents, not by people
 

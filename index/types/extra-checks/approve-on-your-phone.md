@@ -3,7 +3,7 @@
 
 The screen shows a number; press the same number in the app on your phone.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks.md
 Rebuild it with the product's own components. 
 
 - Best for: People who have your app and approve often: banks, company sign-in, health records
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The phone shows amount, payee and where it was asked, so a swapped payment is seen; Two presses and nothing to copy; "This was not me" is a button, not a phone call; The number stops tired people from approving a stranger
 - Costs: You need an app, and people need it installed; Phone out of reach, flat or offline means a second path; Two screens to look at, and a clock that runs
 - Seen in: Microsoft Entra (Authenticator number matching), GitHub Mobile (numbers shown on the page)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/approve-on-your-phone.html (add `?state=number-match`, `?state=approved`, `?state=wrong-number`, `?state=timed-out`, `?state=refused`, `?state=code`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/approve-on-your-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/approve-on-your-phone-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/extra-checks/approve-on-your-phone.html (add `?state=number-match`, `?state=approved`, `?state=wrong-number`, `?state=timed-out`, `?state=refused`, `?state=code`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/extra-checks/previews/approve-on-your-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/extra-checks/previews/approve-on-your-phone-phone.jpg)
 
 ## Anatomy
 
@@ -87,15 +87,15 @@ Paying on the phone that has the app: the title is "Approve it in the Pebblecrof
 - watch: Tells that a request waits, and hands over to the phone. The number is not answered there.
 - car: Nothing while driving. The request waits, or runs out and can be sent again.
 - email: A link that shows the act first, for people without the app.
-- Equivalent to [Sign-in methods and password](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/sign-in-methods.md) in Profile and account security: One list of every way into the account, and the last one cannot be removed.
+- Equivalent to [Sign-in methods and password](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/sign-in-methods.md) in Profile and account security: One list of every way into the account, and the last one cannot be removed.
 
 ## Also consider
 
-- [One-time code input](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/one-code-field.md): Type or paste the 6 digits we texted you, and you are signed in.
-- [Step-up authentication](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/just-before-it-matters.md): A dialog asks you to confirm it is you, only when you do something risky.
-- [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
-- Alternative to [Was this you? (new sign-in check)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages/was-this-you.md) in Sign-in messages: link sent, expired, locked, failed: Shows when, where and on what device. No signs it out and helps you secure the account.
-- Alternative to [Continue on your phone (QR code)](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/continue-on-phone.md) in Identity verification (ID and selfie): Scan a code, take the photos on your phone, and the computer carries on by itself.
+- [One-time code input](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/one-code-field.md): Type or paste the 6 digits we texted you, and you are signed in.
+- [Step-up authentication](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/just-before-it-matters.md): A dialog asks you to confirm it is you, only when you do something risky.
+- [Passkey sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
+- Alternative to [Was this you? (new sign-in check)](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-messages/was-this-you.md) in Sign-in messages: link sent, expired, locked, failed: Shows when, where and on what device. No signs it out and helps you secure the account.
+- Alternative to [Continue on your phone (QR code)](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/continue-on-phone.md) in Identity verification (ID and selfie): Scan a code, take the photos on your phone, and the computer carries on by itself.
 
 ## Tested by agents, not by people
 

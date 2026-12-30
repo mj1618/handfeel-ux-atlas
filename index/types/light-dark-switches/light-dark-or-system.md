@@ -3,7 +3,7 @@
 
 Three buttons in a row: light, dark, or the same as your device.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/light-dark-switches.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/light-dark-switches.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with accounts and sites people read for long, where many already set dark on their device.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People see that it can follow the device, and can go back to that; The line below says what System means now; The same three words as on phones and computers
 - Costs: Three buttons need room; System and the look you have now look the same, so some press it and see nothing change
 - Seen in: Tailwind CSS docs, GitHub (light, dark or follow the system)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/light-dark-switches/light-dark-or-system.html (add `?state=dark`, `?state=light`, `?state=device-dark`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/light-dark-switches/previews/light-dark-or-system.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/light-dark-switches/previews/light-dark-or-system-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/light-dark-switches/light-dark-or-system.html (add `?state=dark`, `?state=light`, `?state=device-dark`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/light-dark-switches/previews/light-dark-or-system.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/light-dark-switches/previews/light-dark-or-system-phone.jpg)
 
 ## Anatomy
 
@@ -66,14 +66,14 @@ Full width, three equal parts, 44 px high. Icons and words both stay.
 ## The same job elsewhere
 
 - phone: The same three as a full-width control, or three rows in Settings.
-- tablet: A row in Settings with the choices beside it. See [Settings on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/settings-pages-on-tablet/component.json): Topics with their values at the left, the page at the right, choices beside the row, hours set by dragging. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/settings-pages-on-tablet/)
-- desktop: Three pictures of the product in the settings window. See [Appearance settings with previews](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/look-by-eye.md) in Profile and account security: Choose theme, text size and row height from small pictures of the product.
+- tablet: A row in Settings with the choices beside it. See [Settings on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/settings-pages-on-tablet/component.json): Topics with their values at the left, the page at the right, choices beside the row, hours set by dragging. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/settings-pages-on-tablet/)
+- desktop: Three pictures of the product in the settings window. See [Appearance settings with previews](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/look-by-eye.md) in Profile and account security: Choose theme, text size and row height from small pictures of the product.
 - watch: Leave it out: watch screens are always dark.
 
 ## Also consider
 
-- [Dark mode button](https://mj1618.github.io/handfeel-ui-library/index/types/light-dark-switches/one-button.md): One sun or moon button in the bar changes the whole page at once.
-- [Theme in the account menu](https://mj1618.github.io/handfeel-ui-library/index/types/light-dark-switches/item-in-the-account-menu.md): Press your picture and choose light, dark or same as device in the menu.
-- [Appearance settings with previews](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/look-by-eye.md) in Profile and account security: Choose theme, text size and row height from small pictures of the product.
-- [Single-select segmented control](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/choose-one-view.md) in Segmented controls and toggles: All choices sit in one row; click one and the view changes at once.
-- Alternative to [Dark mode schedule](https://mj1618.github.io/handfeel-ui-library/index/types/light-dark-switches/by-the-clock.md): Goes dark at sunset or at hours you set, and can be put off for tonight.
+- [Dark mode button](https://mj1618.github.io/handfeel-ux-library/index/types/light-dark-switches/one-button.md): One sun or moon button in the bar changes the whole page at once.
+- [Theme in the account menu](https://mj1618.github.io/handfeel-ux-library/index/types/light-dark-switches/item-in-the-account-menu.md): Press your picture and choose light, dark or same as device in the menu.
+- [Appearance settings with previews](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/look-by-eye.md) in Profile and account security: Choose theme, text size and row height from small pictures of the product.
+- [Single-select segmented control](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls/choose-one-view.md) in Segmented controls and toggles: All choices sit in one row; click one and the view changes at once.
+- Alternative to [Dark mode schedule](https://mj1618.github.io/handfeel-ux-library/index/types/light-dark-switches/by-the-clock.md): Goes dark at sunset or at hours you set, and can be put off for tonight.

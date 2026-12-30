@@ -3,7 +3,7 @@
 
 Named groups with how many are in them, how that changed and what uses them.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/customer-lists.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/customer-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops and services that send different emails or discounts to different customers
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Size and use can be seen before anything is changed; A broken group is noticed, not silently empty; The rules are written in words
 - Costs: Counts must be kept fresh; Needs a link to campaigns and discounts; Old groups pile up unless somebody tidies
 - Seen in: Klaviyo, Shopify, Mailchimp
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-lists/segments-with-size.html (add `?state=segment-open`, `?state=delete-in-use`, `?state=rule-broken`, `?state=counting`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-lists/previews/segments-with-size.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-lists/previews/segments-with-size-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-lists/segments-with-size.html (add `?state=segment-open`, `?state=delete-in-use`, `?state=rule-broken`, `?state=counting`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-lists/previews/segments-with-size.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-lists/previews/segments-with-size-phone.jpg)
 
 ## Anatomy
 
@@ -74,12 +74,12 @@ Cards with name, rules, size, change and what uses it. The drawer fills the scre
 ## The same job elsewhere
 
 - phone: Read only: size, change and what uses it. Rules are edited on a larger screen.
-- tablet: Segments at the left, the chosen one at the right. See [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- tablet: Segments at the left, the chosen one at the right. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - watch: Not useful. Nobody checks a segment on the wrist.
 
 ## Also consider
 
-- [Segment builder with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/customer-lists/segment-from-rules.md): Add rules such as “Spent more than $2,000” and see the number and ten people change.
-- [Saved views sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-in-the-sidebar.md) in Saved views and columns: All views are listed on the left with live counts: favourites, mine and shared.
-- [Email campaigns and sequences](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns.md): Write to many people at once, or in steps over time, without a mistake that cannot be taken back.
-- [Discounts and gift cards](https://mj1618.github.io/handfeel-ui-library/index/types/discounts.md): Set up a discount that does what you mean, and see what it costs.
+- [Segment builder with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/customer-lists/segment-from-rules.md): Add rules such as “Spent more than $2,000” and see the number and ten people change.
+- [Saved views sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/views-in-the-sidebar.md) in Saved views and columns: All views are listed on the left with live counts: favourites, mine and shared.
+- [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-library/index/types/campaigns.md): Write to many people at once, or in steps over time, without a mistake that cannot be taken back.
+- [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-library/index/types/discounts.md): Set up a discount that does what you mean, and see what it costs.

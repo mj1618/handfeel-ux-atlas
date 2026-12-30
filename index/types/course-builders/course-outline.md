@@ -3,7 +3,7 @@
 
 Sections and lessons in one list. Type to add, drag to move, publish what is ready.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/course-builders.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/course-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every course product. The page an author comes back to.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The whole course on one page; Ten lessons are named in a minute, by typing and Enter; Drafts and published lessons can be mixed safely
 - Costs: Lessons are filled somewhere else; Long courses need folding
 - Seen in: Teachable, LearnDash, Moodle
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/course-builders/course-outline.html (add `?state=selected`, `?state=folded`, `?state=empty`, `?state=as-a-learner`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/course-builders/previews/course-outline.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/course-builders/previews/course-outline-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/course-builders/course-outline.html (add `?state=selected`, `?state=folded`, `?state=empty`, `?state=as-a-learner`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/course-builders/previews/course-outline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/course-builders/previews/course-outline-phone.jpg)
 
 ## Anatomy
 
@@ -78,9 +78,9 @@ The same list. Minutes and state go under the name. The handle is 44 px high; th
 
 ## Also consider
 
-- [Outline beside the lesson editor](https://mj1618.github.io/handfeel-ui-library/index/types/course-builders/outline-with-lesson-editor.md): The outline stays at the left. The lesson you pick is edited at the right.
-- [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/drag-or-move.md) in Trees and reordering: Drag a row by its handle, or press the arrows to move it up or down.
-- [Course modules list](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/course-modules-list.md) in Course home pages: All modules in order; the current one is open and every lesson shows done, next or locked.
-- Alternative to [Drip schedule and prerequisites](https://mj1618.github.io/handfeel-ui-library/index/types/course-builders/drip-schedule.md): Each section opens at once, on a date, after some days, or after the one before it.
-- Alternative to [Bulk upload files into lessons](https://mj1618.github.io/handfeel-ui-library/index/types/course-builders/bulk-upload-lessons.md): Drop a folder. Each file becomes a draft lesson with a clean name, in the right order.
-- Alternative to [Course map by learning outcomes](https://mj1618.github.io/handfeel-ui-library/index/types/course-builders/course-map-by-outcomes.md): Start from what people should be able to do. Each needs a lesson and a check.
+- [Outline beside the lesson editor](https://mj1618.github.io/handfeel-ux-library/index/types/course-builders/outline-with-lesson-editor.md): The outline stays at the left. The lesson you pick is edited at the right.
+- [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/drag-or-move.md) in Trees and reordering: Drag a row by its handle, or press the arrows to move it up or down.
+- [Course modules list](https://mj1618.github.io/handfeel-ux-library/index/types/course-home-pages/course-modules-list.md) in Course home pages: All modules in order; the current one is open and every lesson shows done, next or locked.
+- Alternative to [Drip schedule and prerequisites](https://mj1618.github.io/handfeel-ux-library/index/types/course-builders/drip-schedule.md): Each section opens at once, on a date, after some days, or after the one before it.
+- Alternative to [Bulk upload files into lessons](https://mj1618.github.io/handfeel-ux-library/index/types/course-builders/bulk-upload-lessons.md): Drop a folder. Each file becomes a draft lesson with a clean name, in the right order.
+- Alternative to [Course map by learning outcomes](https://mj1618.github.io/handfeel-ux-library/index/types/course-builders/course-map-by-outcomes.md): Start from what people should be able to do. Each needs a lesson and a check.

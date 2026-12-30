@@ -3,7 +3,7 @@
 
 A picture tile for each category, with links to its subcategories.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Wide ranges and first visits: people who know what kind of thing they want, but not which one
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The whole range is understood in one look; One press to a narrow shelf, such as long lines, without opening a menu; Hardly any upkeep: categories change once a year
 - Costs: No reason to buy today: offers come second; No product with a price and a button before the second or third screen; Looks the same on every visit
 - Seen in: Toolstation: categories by trade lead a range of more than 25,000 things, Preline: category discovery cards are a block type of their own
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/category-tiles-first.html (add `?state=many-categories`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/previews/category-tiles-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/previews/category-tiles-first-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-home-pages/category-tiles-first.html (add `?state=many-categories`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-home-pages/previews/category-tiles-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-home-pages/previews/category-tiles-first-phone.jpg)
 
 ## Anatomy
 
@@ -85,13 +85,13 @@ Tiles become compact, two across and 92 px high, with the picture at the right e
 
 ## Also consider
 
-- [Hero banner with product rows](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/campaign-hero-with-product-shelves.md): One big offer on top, then rows of products you can add straight away.
-- [Search and product finder](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/search-and-filter-home.md): A large search box and a size finder take the place of the banner.
-- [All products grid](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/all-products-on-the-front-page.md): The whole shop as one grid with prices; pressing a category filters it.
-- [Mega menu](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/wide-panel.md) in Navbars: Click Products and a wide panel shows every product group in columns.
-- Alternative to [Category page with subcategory tiles](https://mj1618.github.io/handfeel-ui-library/index/types/shop-category-pages/subcategory-tiles.md) in Shop categories: menu and pages: A picture tile for each subcategory, View all beside the title, and a few products below.
-- Alternative to [Category directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/category-directory.md) in Directory pages: Shows every category with its count. Pick one to see the entries.
-- Alternative to [Promotion tiles](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/promotion-tiles.md) in Promotion and sale sections: Two to five offers side by side, each tile with its own words and picture.
+- [Hero banner with product rows](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/campaign-hero-with-product-shelves.md): One big offer on top, then rows of products you can add straight away.
+- [Search and product finder](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/search-and-filter-home.md): A large search box and a size finder take the place of the banner.
+- [All products grid](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/all-products-on-the-front-page.md): The whole shop as one grid with prices; pressing a category filters it.
+- [Mega menu](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/wide-panel.md) in Navbars: Click Products and a wide panel shows every product group in columns.
+- Alternative to [Category page with subcategory tiles](https://mj1618.github.io/handfeel-ux-library/index/types/shop-category-pages/subcategory-tiles.md) in Shop categories: menu and pages: A picture tile for each subcategory, View all beside the title, and a few products below.
+- Alternative to [Category directory](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/category-directory.md) in Directory pages: Shows every category with its count. Pick one to see the entries.
+- Alternative to [Promotion tiles](https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections/promotion-tiles.md) in Promotion and sale sections: Two to five offers side by side, each tile with its own words and picture.
 
 ## Tested by agents, not by people
 

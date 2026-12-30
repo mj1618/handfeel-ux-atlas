@@ -3,7 +3,7 @@
 
 Press a product tile to add it; the cart grows beside the tiles, with Pay and the total below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale.md
 Rebuild it with the product's own components. 
 
 - Best for: Cafes, bakeries, salons and small shops with up to about 150 products that staff know by sight.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One press per item; New staff find everything by looking; Choices such as size and milk are part of the line, not a window in the way
 - Costs: Somebody has to keep the tiles tidy and in a fixed place; Slow beyond a few groups; Takes a tablet or a wide screen to show tiles and cart together; Its small payment window cannot split a payment
 - Seen in: Square Point of Sale, Odoo Point of Sale
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/product-tiles-with-cart.html (add `?state=options`, `?state=empty`, `?state=on-hold`, `?state=offline`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/previews/product-tiles-with-cart.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/previews/product-tiles-with-cart-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/point-of-sale/product-tiles-with-cart.html (add `?state=options`, `?state=empty`, `?state=on-hold`, `?state=offline`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/point-of-sale/previews/product-tiles-with-cart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/point-of-sale/previews/product-tiles-with-cart-phone.jpg)
 
 ## Anatomy
 
@@ -86,11 +86,11 @@ Tiles in three columns with the search above. The cart is a bar at the bottom: n
 
 ## Also consider
 
-- [Barcode-first till](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/barcode-first-till.md): Scan items one after another; the newest shows large on top and the list fills the screen.
-- [Amount keypad](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/amount-keypad.md): Type each price on a large number pad and charge the sum; no product list needed.
-- [Table plan with open bills](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/table-plan-with-open-bills.md): Start from a plan of the room; press a table to see its bill, add to it, split it or take payment.
-- [Cart drawer](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/drawer-after-adding.md) in Shopping carts: Adding slides the whole cart in from the side, over the page you were on.
-- Alternative to [Payment screen with change](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/payment-with-change.md): Card is one button; cash has one button per likely note, each showing the change to give.
+- [Barcode-first till](https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale/barcode-first-till.md): Scan items one after another; the newest shows large on top and the list fills the screen.
+- [Amount keypad](https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale/amount-keypad.md): Type each price on a large number pad and charge the sum; no product list needed.
+- [Table plan with open bills](https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale/table-plan-with-open-bills.md): Start from a plan of the room; press a table to see its bill, add to it, split it or take payment.
+- [Cart drawer](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/drawer-after-adding.md) in Shopping carts: Adding slides the whole cart in from the side, over the page you were on.
+- Alternative to [Payment screen with change](https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale/payment-with-change.md): Card is one button; cash has one button per likely note, each showing the change to give.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Set a limit for a supplier and see which past bills it would have approved.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses.md
 Rebuild it with the product's own components. 
 
 - Best for: Bills that repeat with small changes: water, phone, software, cleaning.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Takes away yeses that were never in doubt; Shows what a limit does before it counts; Stops when something looks different
 - Costs: Helps only with bills to come, not with those waiting now; Slow price rises slip through below the limit; Somebody has to read the monthly list; Auditors may ask for a person anyway
 - Seen in: ApprovalMax, Ramp Bill Pay
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/auto-approval-rules.html (add `?state=offer`, `?state=rules`, `?state=too-few`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/auto-approval-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/auto-approval-rules-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/bills-expenses/auto-approval-rules.html (add `?state=offer`, `?state=rules`, `?state=too-few`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/bills-expenses/previews/auto-approval-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/bills-expenses/previews/auto-approval-rules-phone.jpg)
 
 ## Anatomy
 
@@ -73,18 +73,18 @@ Conditions first, then the trial with every second month named. The result of th
 ## The same job elsewhere
 
 - phone: The offer comes after the approval as a sheet with one suggested limit. Trial and list open on demand.
-- watch: Only the bills outside a rule arrive here. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
+- watch: Only the bills outside a rule arrive here. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
 - voice: Ask what was approved this month. Rules are not made by voice.
 
 ## Also consider
 
-- [Automation builders](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md): Let someone set up work that then happens by itself, and be sure it does the right thing.
-- [Rule and condition builders](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
-- [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
-- [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
-- Alternative to [Bill capture with document view](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/bill-capture-beside-document.md): The bill is on the left, the fields read from it are on the right, ready to check.
-- Alternative to [Changes since last approval](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/changes-since-last-approval.md) in Approvals: A repeat request shows only what differs from the last yes. If nothing does, it is one line.
-- Alternative to [Approval thresholds](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
+- [Automation builders](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders.md): Let someone set up work that then happens by itself, and be sure it does the right thing.
+- [Rule and condition builders](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
+- [Approvals](https://mj1618.github.io/handfeel-ux-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
+- Alternative to [Bill capture with document view](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/bill-capture-beside-document.md): The bill is on the left, the fields read from it are on the right, ready to check.
+- Alternative to [Changes since last approval](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/changes-since-last-approval.md) in Approvals: A repeat request shows only what differs from the last yes. If nothing does, it is one line.
+- Alternative to [Approval thresholds](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
 
 ## Tested by agents, not by people
 

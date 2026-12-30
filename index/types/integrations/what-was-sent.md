@@ -3,7 +3,7 @@
 
 Every message sent to another system: open it, read the answer, send it again.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/integrations.md
 Rebuild it with the product's own components. 
 
 - Best for: Developers and support staff who have to find out why something did not arrive.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows exactly what was sent and what came back; Repairs one message without waiting for the next try; Settles which side has the problem
 - Costs: Speaks in codes and fields, and shows no amounts or totals; Stores what was sent, often with personal data, so it needs an end date; Sending again can make doubles if the other side does not check
 - Seen in: Stripe, GitHub, Resend, HighLevel
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/what-was-sent.html (add `?state=sent-again`, `?state=switched-off`, `?state=all-accepted`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/what-was-sent.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/what-was-sent-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/what-was-sent.html (add `?state=sent-again`, `?state=switched-off`, `?state=all-accepted`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/previews/what-was-sent.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/previews/what-was-sent-phone.jpg)
 
 ## Anatomy
 
@@ -83,17 +83,17 @@ First the list only, with nothing marked as open. A message opens in its place w
 
 ## The same job elsewhere
 
-- terminal: A log command with filters, and one to send a message again by its ID. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/)
+- terminal: A log command with filters, and one to send a message again by its ID. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ux-library/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/log-histogram-time-hop/)
 - phone: For looking up one order on the way: search, result, Send again.
 - desktop: The same, beside the code. A local address can receive a copy of live messages.
 
 ## Also consider
 
-- [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/sync-errors-by-reason.md): Records that did not arrive, grouped by cause. Fix the cause once and send them all.
-- [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- Alternative to [Automation run history](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/run-history.md) in Automation builders: One row per person, one column per step: see who got what, who is stuck, and carry on.
-- Alternative to [Run log with filters](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/run-log.md) in Automation overviews and runs: Every run of every automation, newest first, with search, filters and equal failures folded.
-- Alternative to [Request log with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/log-explorers/request-log.md) in Logs, errors and traces: One line per request. Press one to see beside it what was sent, what came back and why.
+- [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/sync-errors-by-reason.md): Records that did not arrive, grouped by cause. Fix the cause once and send them all.
+- [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- Alternative to [Automation run history](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/run-history.md) in Automation builders: One row per person, one column per step: see who got what, who is stuck, and carry on.
+- Alternative to [Run log with filters](https://mj1618.github.io/handfeel-ux-library/index/types/automation-runs/run-log.md) in Automation overviews and runs: Every run of every automation, newest first, with search, filters and equal failures folded.
+- Alternative to [Request log with detail panel](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers/request-log.md) in Logs, errors and traces: One line per request. Press one to see beside it what was sent, what came back and why.
 
 ## Tested by agents, not by people
 

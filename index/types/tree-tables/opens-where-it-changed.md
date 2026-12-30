@@ -3,7 +3,7 @@
 
 Compares two periods and opens the few lines that changed most. The rest is folded into "other" rows.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this library, not seen in a product yet. In other tree tables people open branch after branch to find what moved. This one arrives open at the lines that moved most, at the level where the change sits, with a computed fact about each, and still adds up. Closest: Power BI explains an increase with separate charts, Zebra BI adds small rows up as "Others", Visual Studio opens the hottest branch of a call tree. It fails if people distrust the choice, skip the "other" rows, or miss two changes that cancel out.
@@ -12,8 +12,8 @@ A new idea of this library, not seen in a product yet. In other tree tables peop
 - Avoid when: There is no second period or budget to compare with, or people need to read every line.
 - Gains: Answers "why?" without opening a single row; Every figure still adds up to the total; Says what the records show: new, ended, more, or dearer
 - Costs: The rules decide what counts as large; People may take the folded rows for unimportant; Shows where it changed, not the reason behind it
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/tree-tables/opens-where-it-changed.html (add `?state=rest-open`, `?state=top-ten`, `?state=quarter`, `?state=nothing-stands-out`, `?state=bills`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/tree-tables/previews/opens-where-it-changed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/tree-tables/previews/opens-where-it-changed-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/tree-tables/opens-where-it-changed.html (add `?state=rest-open`, `?state=top-ten`, `?state=quarter`, `?state=nothing-stands-out`, `?state=bills`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/tree-tables/previews/opens-where-it-changed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/tree-tables/previews/opens-where-it-changed-phone.jpg)
 
 ## Anatomy
 
@@ -88,9 +88,9 @@ Name with its fact, and the change. The two periods and the bars are left out; t
 
 ## Also consider
 
-- [Tree table](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/rows-inside-rows.md): Rows open to show the rows inside them. Figures stay in their columns, and closed rows keep their total.
-- [Variance review (flux analysis)](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/variance-review.md) in Financial reports and ledgers: Bars lead from last year’s profit to this one; you write why each large change happened.
-- [Waterfall chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/how-it-got-here.md) in Bar and share charts: Steps up and down lead from the old total to the new one.
-- [Anomaly insight card](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/speaks-when-it-shifts.md) in To-do cards and insights: Silent while figures are normal. When one shifts, a card shows how much, since when and why.
-- [Metric tree](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-tree.md) in Analytics report pages: One figure splits into its causes, column by column, the largest first.
-- Alternative to [Decomposition tree](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/decomposition-tree.md): Press a part and it splits into the next column. You choose the field for each split.
+- [Tree table](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables/rows-inside-rows.md): Rows open to show the rows inside them. Figures stay in their columns, and closed rows keep their total.
+- [Variance review (flux analysis)](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/variance-review.md) in Financial reports and ledgers: Bars lead from last year’s profit to this one; you write why each large change happened.
+- [Waterfall chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/how-it-got-here.md) in Bar and share charts: Steps up and down lead from the old total to the new one.
+- [Anomaly insight card](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/speaks-when-it-shifts.md) in To-do cards and insights: Silent while figures are normal. When one shifts, a card shows how much, since when and why.
+- [Metric tree](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/metric-tree.md) in Analytics report pages: One figure splits into its causes, column by column, the largest first.
+- Alternative to [Decomposition tree](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables/decomposition-tree.md): Press a part and it splits into the next column. You choose the field for each split.

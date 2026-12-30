@@ -3,7 +3,7 @@
 
 Choose version, pack and quantity on the card. The basket stays open beside it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-listings.md
 Rebuild it with the product's own components. 
 
 - Best for: Groceries, refills, parts and anything people buy several of and already know.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A full basket without opening one product; The card always shows what is already in the basket; The total is in view all the time
 - Costs: Room for only three columns beside the basket; More than two choices per product do not fit on a card; People buy the wrong version if the line under the name is vague
 - Seen in: Shopify themes and product option apps
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/buy-from-the-list.html (add `?state=empty`, `?state=choosing`, `?state=full`, `?state=limit`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/buy-from-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/buy-from-the-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-listings/buy-from-the-list.html (add `?state=empty`, `?state=choosing`, `?state=full`, `?state=limit`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-listings/previews/buy-from-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-listings/previews/buy-from-the-list-phone.jpg)
 
 ## Anatomy
 
@@ -82,14 +82,14 @@ Cards become rows: picture left, name, price and button right. The choices open 
 
 ## Also consider
 
-- [Menu with sticky categories](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/menu-with-sticky-categories.md): Everything on one page in groups. A bar of group names stays on top and jumps.
-- [Quick order form](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/by-code-and-amount.md): Type a code and a quantity per line, paste a list, or load an earlier order.
-- [Product grid with filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/grid-with-filters.md): Pictures in a grid. Tick filters at the side and the grid narrows at once.
-- [Purchased items list](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/purchased-items-list.md) in Order history pages: Every product you ever bought, once, with how often, your quantity and Buy again.
-- [Cart drawer](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/drawer-after-adding.md) in Shopping carts: Adding slides the whole cart in from the side, over the page you were on.
-- Alternative to [Add button that becomes a stepper](https://mj1618.github.io/handfeel-ui-library/index/types/cart-pay-buttons/add-button-to-stepper.md) in Add to cart, buy now and pay buttons: After the first press the button turns into minus, number and plus.
-- Alternative to [Product listing with cart drawer](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/product-listing-with-cart-drawer.md) in Storefront: finding and buying: Filter a grid of products. Add one, and the basket slides in with the total.
-- Alternative to [Added-to-cart popup](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/added-popup.md) in Shopping carts: A small note under the cart button shows what was added, then goes away.
+- [Menu with sticky categories](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/menu-with-sticky-categories.md): Everything on one page in groups. A bar of group names stays on top and jumps.
+- [Quick order form](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/by-code-and-amount.md): Type a code and a quantity per line, paste a list, or load an earlier order.
+- [Product grid with filters](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/grid-with-filters.md): Pictures in a grid. Tick filters at the side and the grid narrows at once.
+- [Purchased items list](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages/purchased-items-list.md) in Order history pages: Every product you ever bought, once, with how often, your quantity and Buy again.
+- [Cart drawer](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/drawer-after-adding.md) in Shopping carts: Adding slides the whole cart in from the side, over the page you were on.
+- Alternative to [Add button that becomes a stepper](https://mj1618.github.io/handfeel-ux-library/index/types/cart-pay-buttons/add-button-to-stepper.md) in Add to cart, buy now and pay buttons: After the first press the button turns into minus, number and plus.
+- Alternative to [Product listing with cart drawer](https://mj1618.github.io/handfeel-ux-library/index/types/storefront-screen/product-listing-with-cart-drawer.md) in Storefront: finding and buying: Filter a grid of products. Add one, and the basket slides in with the total.
+- Alternative to [Added-to-cart popup](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/added-popup.md) in Shopping carts: A small note under the cart button shows what was added, then goes away.
 
 ## Tested by agents, not by people
 

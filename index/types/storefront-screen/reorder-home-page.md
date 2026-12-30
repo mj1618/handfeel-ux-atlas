@@ -3,7 +3,7 @@
 
 The shop opens with your last order filled in. Change the numbers and send it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/storefront-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Cafes, offices, clinics and households that order nearly the same things every week or month.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A usual order takes one press; What is sold out or costs more now is said before sending; Changes against last time are visible, so mistakes stand out
 - Costs: Useless without a history: needs a second form for the first order; People stop seeing new products; Must stay correct about stock, prices and delivery days
 - Seen in: Beventi wholesale portal, Wholesale shops built with WooCommerce and Barn2
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/storefront-screen/reorder-home-page.html (add `?state=changed`, `?state=sent`, `?state=first-order`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/storefront-screen/previews/reorder-home-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/storefront-screen/previews/reorder-home-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/storefront-screen/reorder-home-page.html (add `?state=changed`, `?state=sent`, `?state=first-order`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/storefront-screen/previews/reorder-home-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/storefront-screen/previews/reorder-home-page-phone.jpg)
 
 ## Anatomy
 
@@ -78,17 +78,17 @@ Rows become blocks with the stepper under the name; the amount from last time sh
 
 ## The same job elsewhere
 
-- phone: Everything bought before, once, with the usual amount and Buy again. See [Purchased items list](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/purchased-items-list.md) in Order history pages: Every product you ever bought, once, with how often, your quantity and Buy again.
+- phone: Everything bought before, once, with the usual amount and Buy again. See [Purchased items list](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages/purchased-items-list.md) in Order history pages: Every product you ever bought, once, with how often, your quantity and Buy again.
 - tablet: On the wall of the kitchen: tick what is low during the day, send it at closing time.
 - voice: "Order the usual": the changes and the day are read out, then yes or no.
 - watch: A reminder before the latest time, with the total and one button to send the usual.
 
 ## Also consider
 
-- [Personalised home with Buy again](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/personal-home-for-returning-customers.md) in Shop home pages: Signed-in customers see what is running low, their order and past buys.
-- [Purchased items list](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/purchased-items-list.md) in Order history pages: Every product you ever bought, once, with how often, your quantity and Buy again.
-- [Quick order form](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/by-code-and-amount.md) in Product lists and shop filters: Type a code and a quantity per line, paste a list, or load an earlier order.
-- [Shopping list to basket](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/shopping-list-to-basket.md): Paste a list in your own words. Each line becomes a product; correct what is wrong.
+- [Personalised home with Buy again](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/personal-home-for-returning-customers.md) in Shop home pages: Signed-in customers see what is running low, their order and past buys.
+- [Purchased items list](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages/purchased-items-list.md) in Order history pages: Every product you ever bought, once, with how often, your quantity and Buy again.
+- [Quick order form](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/by-code-and-amount.md) in Product lists and shop filters: Type a code and a quantity per line, paste a list, or load an earlier order.
+- [Shopping list to basket](https://mj1618.github.io/handfeel-ux-library/index/types/storefront-screen/shopping-list-to-basket.md): Paste a list in your own words. Each line becomes a product; correct what is wrong.
 
 ## Tested by agents, not by people
 

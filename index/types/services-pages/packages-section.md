@@ -3,7 +3,7 @@
 
 Two to four fixed bundles side by side, each with its price and all that is in it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/services-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/services-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accountants, agencies, photographers, cleaners and gyms whose clients buy the same few things together
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Three choices in place of ten; One price and no adding up; Clients take the whole job, not the cheapest part
 - Costs: Some pay for a part they do not need; Odd cases fit no package; Contents and single prices must be kept in step
 - Seen in: The Accountancy (packages with what is included)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/services-pages/packages-section.html (add `?state=as-a-table`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/services-pages/previews/packages-section.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/services-pages/previews/packages-section-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/services-pages/packages-section.html (add `?state=as-a-table`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/services-pages/previews/packages-section.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/services-pages/previews/packages-section-phone.jpg)
 
 ## Anatomy
 
@@ -72,12 +72,12 @@ One package below the other, smallest first, with the whole list in each. The ta
 
 - phone: One package below the other, then a sheet to ask.
 - tablet: At a first meeting: the table, ticked together.
-- email: The chosen package as an offer to accept. See [Good, better, best packages](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/good-better-best.md) in Quotes and approvals by customers: Three versions side by side, extras to tick, and a total that follows.
-- print: One sheet with three columns and the date it is valid from. See [Printed documents and PDFs](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents.md): Give somebody a page that is right on paper: complete, clear without the product, nothing cut off.
+- email: The chosen package as an offer to accept. See [Good, better, best packages](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/good-better-best.md) in Quotes and approvals by customers: Three versions side by side, extras to tick, and a total that follows.
+- print: One sheet with three columns and the date it is valid from. See [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents.md): Give somebody a page that is right on paper: complete, clear without the product, nothing cut off.
 
 ## Also consider
 
-- [Pricing cards](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
-- [Base plan plus add-ons](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/base-plus-add-ons.md) in Pricing and plan pickers: Tick the features you want and watch the total add up.
-- [Services with prices](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/services-with-prices.md): Each service with what is in it, what is not and its price; add some and see the total.
-- [Good, better, best packages](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/good-better-best.md) in Quotes and approvals by customers: Three versions side by side, extras to tick, and a total that follows.
+- [Pricing cards](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
+- [Base plan plus add-ons](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/base-plus-add-ons.md) in Pricing and plan pickers: Tick the features you want and watch the total add up.
+- [Services with prices](https://mj1618.github.io/handfeel-ux-library/index/types/services-pages/services-with-prices.md): Each service with what is in it, what is not and its price; add some and see the total.
+- [Good, better, best packages](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/good-better-best.md) in Quotes and approvals by customers: Three versions side by side, extras to tick, and a total that follows.

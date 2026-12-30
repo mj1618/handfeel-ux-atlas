@@ -3,7 +3,7 @@
 
 A stack of headings. Press one to open its text below it; several can be open.
 
-One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md
+One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/accordions.md
 Rebuild it with the product's own components. 
 
 - Best for: Four to ten separate topics of which each person needs one or two: common questions, product details, help.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: All topics in sight on one screen; Several answers open at once, so they can be compared; Works the same at every width
 - Costs: One press for every answer; Hidden text gets read less; The page below moves with every press
 - Seen in: GOV.UK Design System, Material UI, HyperUI
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/questions-that-open.html (add `?state=closed`, `?state=all-open`, `?state=linked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/questions-that-open.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/questions-that-open-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/accordions/questions-that-open.html (add `?state=closed`, `?state=all-open`, `?state=linked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/accordions/previews/questions-that-open.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/accordions/previews/questions-that-open-phone.jpg)
 
 ## Anatomy
 
@@ -86,23 +86,23 @@ The same stack over the full width. Rows are at least 52 px high with 16 px text
 ## The same job elsewhere
 
 - phone: The same stack, full width, with rows of 52 px.
-- tablet: The same. In a two-pane layout the headings become the list and the answer fills the second pane. See [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
-- desktop: For more than about ten topics, a list of contents beside open text works better. See [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md): Show people where they are, and take them a level up, back, or to a part of the page.
+- tablet: The same. In a two-pane layout the headings become the list and the answer fills the second pane. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- desktop: For more than about ten topics, a list of contents beside open text works better. See [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding.md): Show people where they are, and take them a level up, back, or to a part of the page.
 - watch: No opening in place: a list of headings, and each opens its own short screen.
 - tv: Headings at the left; moving the focus onto one shows its text at the right, without pressing.
 - voice: People ask the question itself. Read the first sentence of the answer, then offer the rest.
 
 ## Also consider
 
-- [Show details link](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/details-link.md): One small link in the page; press it and a short explanation opens right below.
-- [Accordion with value summary](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/heading-with-an-answer.md): Each closed row shows its current value; open it to change that value.
-- [Horizontal tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
-- [Tabs that become an accordion](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/becomes-a-list-on-phone.md) in Tabs: Tabs on a wide screen, an accordion of the same sections on a narrow one.
-- [FAQ with all answers open](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/open-question-list.md) in FAQ pages: Every answer is open on one page, with a list of links to jump from on top.
-- [FAQ accordion](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-accordion.md) in FAQ pages: Questions are closed lines; press one and its answer opens right below.
-- Alternative to [Show more text](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/show-the-rest.md): The first lines are there to read; Show more opens the rest below them.
-- Alternative to [Footer with quick answers](https://mj1618.github.io/handfeel-ui-library/index/types/footers/quick-answers.md) in Footers: Shows delivery cost, return time and phone as answers. Press one for the details.
-- Alternative to [Hero with common questions](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/answers-beside-the-button.md) in Hero sections: Beside the offer and its button, five common questions that open their answer in place.
+- [Show details link](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/details-link.md): One small link in the page; press it and a short explanation opens right below.
+- [Accordion with value summary](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/heading-with-an-answer.md): Each closed row shows its current value; open it to change that value.
+- [Horizontal tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
+- [Tabs that become an accordion](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/becomes-a-list-on-phone.md) in Tabs: Tabs on a wide screen, an accordion of the same sections on a narrow one.
+- [FAQ with all answers open](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages/open-question-list.md) in FAQ pages: Every answer is open on one page, with a list of links to jump from on top.
+- [FAQ accordion](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages/faq-accordion.md) in FAQ pages: Questions are closed lines; press one and its answer opens right below.
+- Alternative to [Show more text](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/show-the-rest.md): The first lines are there to read; Show more opens the rest below them.
+- Alternative to [Footer with quick answers](https://mj1618.github.io/handfeel-ux-library/index/types/footers/quick-answers.md) in Footers: Shows delivery cost, return time and phone as answers. Press one for the details.
+- Alternative to [Hero with common questions](https://mj1618.github.io/handfeel-ux-library/index/types/heroes/answers-beside-the-button.md) in Hero sections: Beside the offer and its button, five common questions that open their answer in place.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Type the rule in your own words and check how each phrase was understood.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with many fields, where people know what they want and not what it is called. A start for any other builder.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Quickest start, no fields to look up; Guesses are visible and can be changed with one press; Can be dictated
 - Costs: Needs a model, and can be wrong with confidence; What is possible stays unclear, and unusual wording ends up as Not used; Checking takes as long as filling in two rows
 - Seen in: Jira, Shopify, monday.com
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/describe-in-words.html (add `?state=empty`, `?state=writing`, `?state=not-understood`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/describe-in-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/describe-in-words-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/rule-builders/describe-in-words.html (add `?state=empty`, `?state=writing`, `?state=not-understood`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/rule-builders/previews/describe-in-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/rule-builders/previews/describe-in-words-phone.jpg)
 
 ## Anatomy
 
@@ -81,19 +81,19 @@ The words of the person stand above each condition instead of at the left. The b
 ## The same job elsewhere
 
 - phone: The same page with the dictation key, and the lines to check below.
-- voice: Say the rule, hear it back phrase by phrase, and cut in where it is wrong. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/)
-- terminal: The reading is printed as a plan and waits for a yes. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ui-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/plan-approval-prompt/)
+- voice: Say the rule, hear it back phrase by phrase, and cut in where it is wrong. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/)
+- terminal: The reading is printed as a plan and waits for a yes. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/)
 
 ## Also consider
 
-- [Sentence rule builder](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/sentence.md): The rule is one readable sentence; press an underlined word to change it.
-- [Condition rows with live count](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/condition-rows.md): Field, comparison and value in rows, with the number and names that match beside them.
-- [Natural-language filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/ask-in-words.md) in Filters: Type what you want in plain words; it becomes filters you can see and correct.
-- [AI command bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
-- [AI automation builder](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/describe-and-check.md) in Automation builders: Write what should happen in your own words, then answer questions about the drafted steps.
-- Alternative to [Create rule from example](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/from-example.md): Start from one record and tick which of its facts make the rule.
-- Alternative to [Form from pasted text or AI prompt](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/paste-or-describe.md) in Form and field builders: Paste your questions, or describe the form, and check the form it makes beside it.
-- Alternative to [Natural language quick add](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/type-a-sentence.md) in Event forms and repeats: Type “Lunch with Priya tomorrow 12:30” and watch it turn into an event below.
+- [Sentence rule builder](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/sentence.md): The rule is one readable sentence; press an underlined word to change it.
+- [Condition rows with live count](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/condition-rows.md): Field, comparison and value in rows, with the number and names that match beside them.
+- [Natural-language filter](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/ask-in-words.md) in Filters: Type what you want in plain words; it becomes filters you can see and correct.
+- [AI command bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
+- [AI automation builder](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/describe-and-check.md) in Automation builders: Write what should happen in your own words, then answer questions about the drafted steps.
+- Alternative to [Create rule from example](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/from-example.md): Start from one record and tick which of its facts make the rule.
+- Alternative to [Form from pasted text or AI prompt](https://mj1618.github.io/handfeel-ux-library/index/types/form-builders/paste-or-describe.md) in Form and field builders: Paste your questions, or describe the form, and check the form it makes beside it.
+- Alternative to [Natural language quick add](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/type-a-sentence.md) in Event forms and repeats: Type “Lunch with Priya tomorrow 12:30” and watch it turn into an event below.
 
 ## Tested by agents, not by people
 

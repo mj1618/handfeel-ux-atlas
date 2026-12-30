@@ -5,7 +5,7 @@ Let someone open what was sent to them, and ask only for what is really needed.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 7 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: shared file page, shared link page, public share page, password-protected page, password page, link access page, guest view, view-only page, passcode page, link expired page, file transfer page, duplicate page.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -34,37 +34,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Shared file page with top bar (`shared-file-page`)
 
 The document is on the page at once. A slim bar says who shared it and has Download. Best for: Documents, plans, reports, photos and folders that anybody with the link may read. Avoid when: It is confidential, or you must know who read it.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shared-item-pages/shared-file-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shared-item-pages/previews/shared-file-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shared-item-pages/previews/shared-file-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shared-item-pages/shared-file-page.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/shared-file-page.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/previews/shared-file-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/previews/shared-file-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/shared-file-page.html)
 
 ### 2. Expired or removed link page (`link-expired-page`)
 
 Says why the link no longer works and lets you ask the sender for a new one. Best for: Every product whose links can end, be switched off or be deleted. Avoid when: The page never existed for anybody: use the ordinary not-found page.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shared-item-pages/link-expired-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shared-item-pages/previews/link-expired-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shared-item-pages/previews/link-expired-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shared-item-pages/link-expired-page.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/link-expired-page.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/previews/link-expired-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/previews/link-expired-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/link-expired-page.html)
 
 ### 3. Password-protected page (`password-protected-page`)
 
 Says what it is and who sent it, then asks for the one password they gave you. Best for: Quotes, plans, photos and drafts for clients who have no account. Avoid when: You must know who opened it, or the password would travel in the same message as the link.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shared-item-pages/password-protected-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shared-item-pages/previews/password-protected-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shared-item-pages/previews/password-protected-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shared-item-pages/password-protected-page.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/password-protected-page.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/previews/password-protected-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/previews/password-protected-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/password-protected-page.html)
 
 ### 4. View first, sign in to comment (`view-then-sign-in-to-comment`)
 
 Read everything freely. Only posting a comment asks who you are, and your words are kept. Best for: Documents, designs and pages where guests should answer, not only read. Avoid when: Guests only read, or nobody may see it without being named.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shared-item-pages/view-then-sign-in-to-comment.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shared-item-pages/previews/view-then-sign-in-to-comment.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shared-item-pages/previews/view-then-sign-in-to-comment-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shared-item-pages/view-then-sign-in-to-comment.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/view-then-sign-in-to-comment.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/previews/view-then-sign-in-to-comment.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/previews/view-then-sign-in-to-comment-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/view-then-sign-in-to-comment.html)
 
 ### 5. Email and code before opening (`email-code-page`)
 
 Type the address that got the link, then six digits from your inbox. No account. Best for: Contracts, board papers, pay and health documents that only named people may open. Avoid when: Readers are many or unknown, or the content is not sensitive.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shared-item-pages/email-code-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shared-item-pages/previews/email-code-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shared-item-pages/previews/email-code-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shared-item-pages/email-code-page.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/email-code-page.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/previews/email-code-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/previews/email-code-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/email-code-page.html)
 
 ### 6. Download page (`download-page`)
 
 A list of files with their sizes, and one button that takes them all. Best for: Large files, many files, and kinds a browser cannot show. Avoid when: It is one document that people want to read now.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shared-item-pages/download-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shared-item-pages/previews/download-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shared-item-pages/previews/download-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shared-item-pages/download-page.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/download-page.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/previews/download-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/previews/download-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/download-page.html)
 
 ### 7. Make a copy page (`make-a-copy-page`)
 
 Read the original, then put your own copy in your account and change that. Best for: Templates, checklists, plans and examples that people adapt. Avoid when: Everybody should work in the same document.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shared-item-pages/make-a-copy-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shared-item-pages/previews/make-a-copy-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shared-item-pages/previews/make-a-copy-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shared-item-pages/make-a-copy-page.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/make-a-copy-page.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/previews/make-a-copy-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/previews/make-a-copy-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/make-a-copy-page.html)
 
 ## Pitfalls
 
@@ -81,6 +81,6 @@ Read the original, then put your own copy in your account and change that. Best 
 
 ## Often used with it
 
-[Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [File managers](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md), [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md), [Template gallery pages](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md), [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md), [Sign in to continue and guest access](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [Download pages](https://mj1618.github.io/handfeel-ui-library/index/types/download-pages.md)
+[Client portal pages](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages.md), [File managers](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages.md), [Template gallery pages](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs.md), [Sign in to continue and guest access](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks.md), [Download pages](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=shared-item-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/shared-item-pages.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=shared-item-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages.json

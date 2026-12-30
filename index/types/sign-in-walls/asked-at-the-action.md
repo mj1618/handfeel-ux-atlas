@@ -3,7 +3,7 @@
 
 Everything is open. Press Save or Post, and one email field opens right under it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Comments, reviews, questions, saved lists and votes on pages that everybody may read.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: What people wrote stays in view; One field and a code, whether they are new or not; No dialog, nothing covered
 - Costs: Every button needs room for the question; A code by email takes a minute and another window; Easy to overlook on a busy page
 - Seen in: Zalando favourites and Spotify's artist set-up, as examples of asking at the moment of the action (Interaction Design Foundation), Gilt, which let people look at every sale and asked at the purchase (Nielsen Norman Group)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-walls/asked-at-the-action.html (add `?state=code`, `?state=comment`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-walls/previews/asked-at-the-action.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-walls/previews/asked-at-the-action-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-walls/asked-at-the-action.html (add `?state=code`, `?state=comment`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-walls/previews/asked-at-the-action.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-walls/previews/asked-at-the-action-phone.jpg)
 
 ## Anatomy
 
@@ -74,13 +74,13 @@ The same box, full width. Email and Continue share a line and wrap when they do 
 
 ## The same job elsewhere
 
-- phone: In an app the box becomes a small sheet over the keyboard, with the draft still in view. See [Sign-in on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/sign-in-on-phone/component.json): Saved accounts rise in a sheet over the app: choose one, hold your finger on the sensor, and you are in. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/sign-in-on-phone/)
+- phone: In an app the box becomes a small sheet over the keyboard, with the draft still in view. See [Sign-in on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/sign-in-on-phone/component.json): Saved accounts rise in a sheet over the app: choose one, hold your finger on the sensor, and you are in. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/sign-in-on-phone/)
 - tablet: The same.
 - voice: "I can save that when you are signed in. Shall I send a link to your phone?" Then it saves by itself.
 
 ## Also consider
 
-- [Try first, sign up later](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/after-the-first-use.md) in Sign-up and joining: Use the product without an account. Enter an email to save your work.
-- [Sign-in dialog](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls/sign-in-dialog.md): A dialog over the page. Sign in, and the button you pressed does its work.
-- [Step-up authentication](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/just-before-it-matters.md) in Second factor and extra checks: A dialog asks you to confirm it is you, only when you do something risky.
-- Alternative to [View first, sign in to comment](https://mj1618.github.io/handfeel-ui-library/index/types/shared-item-pages/view-then-sign-in-to-comment.md) in Shared link and password pages: Read everything freely. Only posting a comment asks who you are, and your words are kept.
+- [Try first, sign up later](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/after-the-first-use.md) in Sign-up and joining: Use the product without an account. Enter an email to save your work.
+- [Sign-in dialog](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls/sign-in-dialog.md): A dialog over the page. Sign in, and the button you pressed does its work.
+- [Step-up authentication](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/just-before-it-matters.md) in Second factor and extra checks: A dialog asks you to confirm it is you, only when you do something risky.
+- Alternative to [View first, sign in to comment](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/view-then-sign-in-to-comment.md) in Shared link and password pages: Read everything freely. Only posting a comment asks who you are, and your words are kept.

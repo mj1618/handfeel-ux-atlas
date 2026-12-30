@@ -3,7 +3,7 @@
 
 Flights or rooms down, rates across: press the price with the conditions you want.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/availability-results-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Hotels, one airline or rail company, car classes: few things to choose, each with two to four rates
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Conditions are said once and hold for the whole column; The step up to a refund or a bag can be seen for every row, and the lowest of each column is marked; Nothing opens and closes: press a price, press Continue; The same page sells flights and rooms
 - Costs: Needs rates that mean the same in every row; Much to read for people who only want the cheapest; Long on a phone: three buttons for each row
 - Seen in: Virgin Australia (Lite, Choice, Flex and Business side by side with their rules), TravelBank (one hotel’s rooms by cancellation and payment)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/room-and-rate-table.html (add `?state=chosen`, `?state=rooms`, `?state=too-small`, `?state=price-changed`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/room-and-rate-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/room-and-rate-table-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/availability-results-pages/room-and-rate-table.html (add `?state=chosen`, `?state=rooms`, `?state=too-small`, `?state=price-changed`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/availability-results-pages/previews/room-and-rate-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/availability-results-pages/previews/room-and-rate-table-phone.jpg)
 
 ## Anatomy
 
@@ -89,16 +89,16 @@ The search folds into one row, “Sydney to Hobart, Thu 18 Feb, 2 travellers, Ch
 ## The same job elsewhere
 
 - phone: One block per room or flight with the rates as three buttons, and the choice in a bar at the bottom.
-- kiosk: At a hotel or station: choose the room or train first, then the rate on the next screen as large cards with two lines of conditions. See [Date of birth at a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/date-time-fields-on-kiosk/component.json): Asks for the day, then the month, then the year, one big pad at a time, and reads the date back. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/date-time-fields-on-kiosk/)
+- kiosk: At a hotel or station: choose the room or train first, then the rate on the next screen as large cards with two lines of conditions. See [Date of birth at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/date-time-fields-on-kiosk/component.json): Asks for the day, then the month, then the year, one big pad at a time, and reads the date back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/date-time-fields-on-kiosk/)
 - tablet: The whole table fits; reception staff turn it round to show a guest.
 
 ## Also consider
 
-- [Results list with Best, Cheapest, Fastest](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/results-list-with-best-cheapest-fastest.md): Three tiles name the best, cheapest and fastest; press one to reorder the list.
-- [Feature comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/everything-compared.md) in Pricing and plan pickers: Every feature on its own row, with plan names and buttons that stay on top.
-- [Pricing cards](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
-- [Photo gallery with booking box](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/photo-gallery-with-booking-box.md) in Property and rental listings: search and pages: Pictures on top, text below, and a box beside it with your dates and the total.
-- [Variant order table](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/variant-order-table.md) in Product pages: Every size and colour is a row. Type how many of each, then add all at once.
+- [Results list with Best, Cheapest, Fastest](https://mj1618.github.io/handfeel-ux-library/index/types/availability-results-pages/results-list-with-best-cheapest-fastest.md): Three tiles name the best, cheapest and fastest; press one to reorder the list.
+- [Feature comparison table](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/everything-compared.md) in Pricing and plan pickers: Every feature on its own row, with plan names and buttons that stay on top.
+- [Pricing cards](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
+- [Photo gallery with booking box](https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages/photo-gallery-with-booking-box.md) in Property and rental listings: search and pages: Pictures on top, text below, and a box beside it with your dates and the total.
+- [Variant order table](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/variant-order-table.md) in Product pages: Every size and colour is a row. Type how many of each, then add all at once.
 
 ## Tested by agents, not by people
 

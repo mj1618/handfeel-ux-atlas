@@ -3,7 +3,7 @@
 
 Press the dot beside a chat, mark from one message on, or clear everything, with Undo.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-actions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-actions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Inboxes, chats and notifications that people also use as their list of things to answer.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No new idea to learn; One press in the list, without opening; A wrong "all" can be taken back
 - Costs: Says nothing about when or why; Read here and unread there confuses, unless all devices agree
 - Seen in: Slack, Zulip
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/message-actions/mark-as-unread.html (add `?state=from-here`, `?state=selecting`, `?state=all-read`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-actions/previews/mark-as-unread.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-actions/previews/mark-as-unread-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-actions/mark-as-unread.html (add `?state=from-here`, `?state=selecting`, `?state=all-read`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-actions/previews/mark-as-unread.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-actions/previews/mark-as-unread-phone.jpg)
 
 ## Anatomy
 
@@ -81,7 +81,7 @@ The list fills the screen and a chat opens over it. A swipe to the right on a ro
 
 ## Also consider
 
-- [Unread rows](https://mj1618.github.io/handfeel-ui-library/index/types/count-badges/unread-row-mark.md) in Count badges, unread and new marks: Bold text and a dot mark a row until it is opened or marked as read.
-- [Inbox pages](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md): See what is new, read it, and answer or put away each message without losing your place.
-- [Remind me menu](https://mj1618.github.io/handfeel-ui-library/index/types/reminders/remind-me.md) in Reminders and appointment reminders: Press the bell on a task or message and pick later today, tomorrow or next week.
-- Alternative to [New messages line and jump button](https://mj1618.github.io/handfeel-ui-library/index/types/message-actions/new-messages-line.md): A line shows where you stopped reading, and a button counts what is still below.
+- [Unread rows](https://mj1618.github.io/handfeel-ux-library/index/types/count-badges/unread-row-mark.md) in Count badges, unread and new marks: Bold text and a dot mark a row until it is opened or marked as read.
+- [Inbox pages](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox.md): See what is new, read it, and answer or put away each message without losing your place.
+- [Remind me menu](https://mj1618.github.io/handfeel-ux-library/index/types/reminders/remind-me.md) in Reminders and appointment reminders: Press the bell on a task or message and pick later today, tomorrow or next week.
+- Alternative to [New messages line and jump button](https://mj1618.github.io/handfeel-ux-library/index/types/message-actions/new-messages-line.md): A line shows where you stopped reading, and a button counts what is still below.

@@ -3,7 +3,7 @@
 
 Set who must approve up to which amount, and try the limits on an example.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/approvals.md
 Rebuild it with the product's own components. 
 
 - Best for: Companies where purchases, bills, discounts or refunds need different people at different amounts.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Small things need no approval at all; The rules are visible instead of in somebody’s head; The example answers “who gets this?” before saving; Shows how much work a new limit saves
 - Costs: One rule only: the amount; People may split a purchase to stay under a limit; Limits get old: look at them once a year
 - Seen in: Ramp (approval matrix with amount ranges, test of a workflow), Brex (review above an amount), HubSpot (approval above a discount)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/limits-decide-who.html (add `?state=new-limit`, `?state=own-purchase`, `?state=nobody-left`, `?state=wrong-limit`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/previews/limits-decide-who.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/previews/limits-decide-who-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/approvals/limits-decide-who.html (add `?state=new-limit`, `?state=own-purchase`, `?state=nobody-left`, `?state=wrong-limit`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/approvals/previews/limits-decide-who.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/approvals/previews/limits-decide-who-phone.jpg)
 
 ## Anatomy
 
@@ -89,13 +89,13 @@ Each range is a block: amount and remove on one line, the people below, then the
 
 ## Also consider
 
-- [Decision table](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/decision-table.md) in Rule and condition builders: Every rule is a table row; the first row that fits decides what happens.
-- [Rule test on past records](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
-- [Auto-approval rules](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/auto-approval-rules.md) in Bills, receipts and expense claims: Set a limit for a supplier and see which past bills it would have approved.
-- [Roles and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md): Decide who may see and do what, and check that it is right.
-- Alternative to [Purchase request form](https://mj1618.github.io/handfeel-ui-library/index/types/purchase-requests/purchase-request-form.md) in Purchase requests and suppliers: Say what you need, why and what it costs; see the budget and who has to agree.
-- Alternative to [Open shifts and swaps](https://mj1618.github.io/handfeel-ui-library/index/types/rosters/open-shifts-and-swaps.md) in Shift rosters: Staff take open shifts, or swap and give away their own, without calling the planner.
-- Alternative to [Autonomy level per task](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/autonomy-per-task.md) in Roles and permissions: Choose per task whether the assistant acts alone, tells you, asks first or never does it.
+- [Decision table](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/decision-table.md) in Rule and condition builders: Every rule is a table row; the first row that fits decides what happens.
+- [Rule test on past records](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
+- [Auto-approval rules](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/auto-approval-rules.md) in Bills, receipts and expense claims: Set a limit for a supplier and see which past bills it would have approved.
+- [Roles and permissions](https://mj1618.github.io/handfeel-ux-library/index/types/permissions.md): Decide who may see and do what, and check that it is right.
+- Alternative to [Purchase request form](https://mj1618.github.io/handfeel-ux-library/index/types/purchase-requests/purchase-request-form.md) in Purchase requests and suppliers: Say what you need, why and what it costs; see the budget and who has to agree.
+- Alternative to [Open shifts and swaps](https://mj1618.github.io/handfeel-ux-library/index/types/rosters/open-shifts-and-swaps.md) in Shift rosters: Staff take open shifts, or swap and give away their own, without calling the planner.
+- Alternative to [Autonomy level per task](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/autonomy-per-task.md) in Roles and permissions: Choose per task whether the assistant acts alone, tells you, asks first or never does it.
 
 ## Tested by agents, not by people
 

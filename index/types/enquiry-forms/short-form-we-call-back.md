@@ -3,7 +3,7 @@
 
 Name, phone, one line and a time that suits. A named person calls you then.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/enquiry-forms.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/enquiry-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Builders, clinics, advisers and agencies whose first step is a talk
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Done in about a minute; The time is agreed, so the call is answered; Open questions are settled in one talk
 - Costs: Nothing in writing yet; Many people do not like to give a number; Somebody has to call on time, every day
 - Seen in: The three to five fields that Nielsen Norman Group advises for contact forms
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/enquiry-forms/short-form-we-call-back.html (add `?state=another-day`, `?state=invalid`, `?state=not-sent`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/enquiry-forms/previews/short-form-we-call-back.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/enquiry-forms/previews/short-form-we-call-back-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/enquiry-forms/short-form-we-call-back.html (add `?state=another-day`, `?state=invalid`, `?state=not-sent`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/enquiry-forms/previews/short-form-we-call-back.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/enquiry-forms/previews/short-form-we-call-back-phone.jpg)
 
 ## Anatomy
 
@@ -81,7 +81,7 @@ Title, form, then the person and the steps. The times stay in two columns. The p
 
 ## Also consider
 
-- [Book a call page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/book-a-call-page.md) in Contact pages: Pick a free time with a named person, and they call you.
-- [Book a call](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/talk-to-someone.md) in Calls to action, newsletter and contact: The next free times with a named person as buttons: press one, leave a number, done.
-- [Contact form with details beside](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-form-with-details-beside.md) in Contact pages: A short form on one side, with phone, email, hours and addresses beside it.
-- Alternative to [Appointment request form](https://mj1618.github.io/handfeel-ui-library/index/types/patient-forms/appointment-request.md) in Patient registration and requests: Say what is wrong and mark every part of a day that suits you. The clinic answers.
+- [Book a call page](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/book-a-call-page.md) in Contact pages: Pick a free time with a named person, and they call you.
+- [Book a call](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/talk-to-someone.md) in Calls to action, newsletter and contact: The next free times with a named person as buttons: press one, leave a number, done.
+- [Contact form with details beside](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-form-with-details-beside.md) in Contact pages: A short form on one side, with phone, email, hours and addresses beside it.
+- Alternative to [Appointment request form](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/appointment-request.md) in Patient registration and requests: Say what is wrong and mark every part of a day that suits you. The clinic answers.

@@ -3,7 +3,7 @@
 
 Every price on one ruled account sheet; write how many beside a line and it adds up your bill.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pricing-page-designs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pricing-page-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trades and services with 15 to 60 fixed prices: locksmiths, repairs, printers, clinics, laboratories.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing is hidden, which is the strongest argument in a trade people distrust; The list is also the order form, so the total is never a surprise; Easy to change: a new price is one line
 - Costs: Long on a phone, so it needs the tabs; People must find their own job among many lines; Looks old on purpose, which does not suit every product
 - Seen in: SourceHut (plain ruled tables of prices with notes under them), St. JOHN (black type, engraved emblem and no decoration beyond it), Hatch Show Print (letterpress type and ink as the whole look)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/pricing-page-designs/ledger-pricing.html (add `?state=filled`, `?state=night`, `?state=error`, `?state=booked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/pricing-page-designs/previews/ledger-pricing.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/pricing-page-designs/previews/ledger-pricing-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/pricing-page-designs/ledger-pricing.html (add `?state=filled`, `?state=night`, `?state=error`, `?state=booked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/pricing-page-designs/previews/ledger-pricing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/pricing-page-designs/previews/ledger-pricing-phone.jpg)
 
 ## Anatomy
 
@@ -91,7 +91,7 @@ Keys hang three to a row. The tabs become a strip that stays at the top. Each li
 
 ## Also consider
 
-- [One price as a poster](https://mj1618.github.io/handfeel-ui-library/index/types/pricing-page-designs/one-price-poster.md): One giant price is the picture: a “$9” drawn as a swimming pool, with a small form beside it.
-- [Dark technical pricing](https://mj1618.github.io/handfeel-ui-library/index/types/pricing-page-designs/dark-technical-pricing.md): A near-black page where sliders reshape a 3D week of columns, and their volume is your bill.
-- [Editorial landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/editorial-landing-page.md) in Landing page designs: Set like a printed magazine or annual report: huge serif headline, columns, rules, footnotes.
-- Alternative to [Partner programme page](https://mj1618.github.io/handfeel-ui-library/index/types/partner-pages/partner-programme-page.md) in Partner, sponsor and referral pages: Pick your kind of partner, see what each side gives, and which level your clients would bring.
+- [One price as a poster](https://mj1618.github.io/handfeel-ux-library/index/types/pricing-page-designs/one-price-poster.md): One giant price is the picture: a “$9” drawn as a swimming pool, with a small form beside it.
+- [Dark technical pricing](https://mj1618.github.io/handfeel-ux-library/index/types/pricing-page-designs/dark-technical-pricing.md): A near-black page where sliders reshape a 3D week of columns, and their volume is your bill.
+- [Editorial landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/editorial-landing-page.md) in Landing page designs: Set like a printed magazine or annual report: huge serif headline, columns, rules, footnotes.
+- Alternative to [Partner programme page](https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages/partner-programme-page.md) in Partner, sponsor and referral pages: Pick your kind of partner, see what each side gives, and which level your clients would bring.

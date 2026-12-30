@@ -3,7 +3,7 @@
 
 A wallet button on top fills in address and card, so there is no form.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/checkouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Phones, small baskets and first-time buyers in a hurry. Put it above any other checkout.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Two presses from basket to paid, with nothing typed; Card details never touch your page; The address comes from the wallet, so it has fewer typing mistakes
 - Costs: Only works for people whose device has a wallet set up, so a form is still needed; Little room for your own questions, extras or terms; Several branded buttons quickly crowd the top of the page
 - Seen in: Stripe Express Checkout Element, Google Pay, Shopify, WooCommerce
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/express-wallet-checkout.html (add `?state=wallet`, `?state=address-check`, `?state=refused`, `?state=no-wallet`, `?state=paid`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/express-wallet-checkout.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/express-wallet-checkout-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/checkouts/express-wallet-checkout.html (add `?state=wallet`, `?state=address-check`, `?state=refused`, `?state=no-wallet`, `?state=paid`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/checkouts/previews/express-wallet-checkout.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/checkouts/previews/express-wallet-checkout-phone.jpg)
 
 ## Anatomy
 
@@ -76,19 +76,19 @@ Its best place. The sheet comes up from the bottom with Approve under the thumb.
 
 ## The same job elsewhere
 
-- phone: The wallet itself: a stack of cards, the default in front. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ui-library/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/wallet-card-stack/)
+- phone: The wallet itself: a stack of cards, the default in front. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ux-library/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/wallet-card-stack/)
 - watch: Press the side button twice, hold it to the reader. For a web order it asks to confirm the amount.
 - desktop: A press in the browser, a fingerprint on the keyboard or the phone.
 - car: Pay for parking or charging from the dashboard while standing, with the saved card and one confirmation.
 
 ## Also consider
 
-- [One-page checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/one-page-checkout.md): Contact, address, delivery and payment on one page, with one Pay button.
-- [Returning customer checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/returning-customer-checkout.md): Address, delivery and card are filled in from last time. Check three lines and pay.
-- [Wallet buttons above a card form](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/wallet-buttons-first.md) in Payment fields: Press a wallet button and approve, or fill in the card form below it.
-- Alternative to [Continue as guest (guest checkout)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls/continue-as-guest.md) in Sign in to continue and guest access: Guest and sign-in side by side. The account is offered when the order is done.
-- Alternative to [Buy now button](https://mj1618.github.io/handfeel-ui-library/index/types/cart-pay-buttons/buy-now-button.md) in Add to cart, buy now and pay buttons: Skips the cart: one check of address, card and total, then it is paid.
-- Alternative to [Payment link page](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/amount-first-payment-link.md) in Pay an invoice online: The amount in large figures, who asks for it, and one button to pay. Details are folded.
+- [One-page checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/one-page-checkout.md): Contact, address, delivery and payment on one page, with one Pay button.
+- [Returning customer checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/returning-customer-checkout.md): Address, delivery and card are filled in from last time. Check three lines and pay.
+- [Wallet buttons above a card form](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/wallet-buttons-first.md) in Payment fields: Press a wallet button and approve, or fill in the card form below it.
+- Alternative to [Continue as guest (guest checkout)](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls/continue-as-guest.md) in Sign in to continue and guest access: Guest and sign-in side by side. The account is offered when the order is done.
+- Alternative to [Buy now button](https://mj1618.github.io/handfeel-ux-library/index/types/cart-pay-buttons/buy-now-button.md) in Add to cart, buy now and pay buttons: Skips the cart: one check of address, card and total, then it is paid.
+- Alternative to [Payment link page](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/amount-first-payment-link.md) in Pay an invoice online: The amount in large figures, who asks for it, and one button to pay. Details are folded.
 
 ## Tested by agents, not by people
 

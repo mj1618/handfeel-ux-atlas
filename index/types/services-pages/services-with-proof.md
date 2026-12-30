@@ -3,7 +3,7 @@
 
 Beside each service stands one finished job with the figure before and after.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/services-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/services-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Consultants, agencies and trades whose services sound like everybody else’s
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Claim and evidence are read together; Visitors see somebody like themselves; Short: no separate case study needed
 - Costs: Each story needs a number and the client’s approval; Gaps show when you have no job of that kind; Old results look old
 - Seen in: thoughtbot (a client review inside a service section), Most firms keep both apart, for example Clearleft
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/services-pages/services-with-proof.html (add `?state=no-match`, `?state=story-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/services-pages/previews/services-with-proof.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/services-pages/previews/services-with-proof-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/services-pages/services-with-proof.html (add `?state=no-match`, `?state=story-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/services-pages/previews/services-with-proof.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/services-pages/previews/services-with-proof-phone.jpg)
 
 ## Anatomy
 
@@ -75,7 +75,7 @@ The job stands under its service on a pale panel, so it is clear what belongs to
 
 ## Also consider
 
-- [Results-first case study](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/results-first-case-study.md) in Case study and customer story pages: Three large figures come first; charts and text below explain each one.
-- [Testimonials and social proof](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md): Let visitors check that others like them were happy, before they sign up or buy.
-- [Project matcher](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/projects-like-yours.md) in Portfolio pages: Say what you plan and the budget; the closest projects come first, with the reason.
-- Alternative to [Credentials and cases profile](https://mj1618.github.io/handfeel-ui-library/index/types/staff-profile-pages/credentials-and-cases-profile.md) in Staff profile pages: Closed cases with their results first, then training; press “Mine is similar” to ask about one.
+- [Results-first case study](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages/results-first-case-study.md) in Case study and customer story pages: Three large figures come first; charts and text below explain each one.
+- [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections.md): Let visitors check that others like them were happy, before they sign up or buy.
+- [Project matcher](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages/projects-like-yours.md) in Portfolio pages: Say what you plan and the budget; the closest projects come first, with the reason.
+- Alternative to [Credentials and cases profile](https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages/credentials-and-cases-profile.md) in Staff profile pages: Closed cases with their results first, then training; press “Mine is similar” to ask about one.

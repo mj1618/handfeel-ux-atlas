@@ -3,7 +3,7 @@
 
 The header says where you are; every product shows the day it can be there, or that it cannot.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-listings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Large or fresh goods, several store rooms, big countries: wherever the day and the cost depend on the address.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People see before they choose what reaches them in time; Asked once, true on every page and in the basket; "Not sent here" is found out on the list, not at the end of the checkout
 - Costs: Needs stock and delivery days for each area, live; Takes a place in the header for good; A wrong guess shows wrong days until somebody notices
 - Seen in: Amazon (Deliver to, in the header), WooCommerce Smart Delivery Estimates
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/deliver-to-bar.html (add `?state=no-place`, `?state=guessed`, `?state=choosing`, `?state=far-away`, `?state=not-delivered`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/deliver-to-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/deliver-to-bar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-listings/deliver-to-bar.html (add `?state=no-place`, `?state=guessed`, `?state=choosing`, `?state=far-away`, `?state=not-delivered`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-listings/previews/deliver-to-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-listings/previews/deliver-to-bar-phone.jpg)
 
 ## Anatomy
 
@@ -83,7 +83,7 @@ The place becomes a line of its own under the header, over the full width: "Deli
 
 ## Also consider
 
-- [Product grid with filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/grid-with-filters.md): Pictures in a grid. Tick filters at the side and the grid narrows at once.
-- [Delivery and returns beside the buy button](https://mj1618.github.io/handfeel-ui-library/index/types/shop-promises/promises-beside-buy-button.md) in Shop promises: delivery, returns, warranty: Under Add to cart: the arrival day for your postcode, the last return day, the warranty.
-- [Use my location](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/use-my-location.md) in Address and place fields: Press one button and the address where you are is filled in. Or see the nearest stores.
-- [Maps and locations](https://mj1618.github.io/handfeel-ui-library/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
+- [Product grid with filters](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/grid-with-filters.md): Pictures in a grid. Tick filters at the side and the grid narrows at once.
+- [Delivery and returns beside the buy button](https://mj1618.github.io/handfeel-ux-library/index/types/shop-promises/promises-beside-buy-button.md) in Shop promises: delivery, returns, warranty: Under Add to cart: the arrival day for your postcode, the last return day, the warranty.
+- [Use my location](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/use-my-location.md) in Address and place fields: Press one button and the address where you are is filled in. Or see the nearest stores.
+- [Maps and locations](https://mj1618.github.io/handfeel-ux-library/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.

@@ -3,7 +3,7 @@
 
 Pick a two-hour window for a visit or delivery, with the price of each one.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Anything that comes to the customer: repairs, home visits, deliveries, collections.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A promise that can be kept in traffic; Prices steer people to windows that suit the route; Six choices a day instead of twenty
 - Costs: Customers wait at home for hours; Needs a text on the day, or people call; Different prices need an explanation
 - Seen in: Sainsbury’s, Jobber, Housecall Pro
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/arrival-windows.html (add `?state=none`, `?state=details`, `?state=booked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/previews/arrival-windows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/previews/arrival-windows-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/slot-pickers/arrival-windows.html (add `?state=none`, `?state=details`, `?state=booked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/slot-pickers/previews/arrival-windows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/slot-pickers/previews/arrival-windows-phone.jpg)
 
 ## Anatomy
 
@@ -86,10 +86,10 @@ Seven narrow days with "from" and the price on two lines, then the windows as ro
 
 ## Also consider
 
-- [Delivery and pickup options](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/delivery-and-pickup-options.md) in Checkouts: One list of all ways to get it, each with its day and price, collecting included.
-- [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md): Pick a day in a calendar; that day’s free times appear beside it.
-- [Week availability grid](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/week-in-columns.md): Seven days side by side with all free times, so the whole week is seen at once.
-- [Live delivery map](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
+- [Delivery and pickup options](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/delivery-and-pickup-options.md) in Checkouts: One list of all ways to get it, each with its day and price, collecting included.
+- [Calendar then time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/day-then-time.md): Pick a day in a calendar; that day’s free times appear beside it.
+- [Week availability grid](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/week-in-columns.md): Seven days side by side with all free times, so the whole week is seen at once.
+- [Live delivery map](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
 
 ## Tested by agents, not by people
 

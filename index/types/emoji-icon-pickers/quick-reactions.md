@@ -3,7 +3,7 @@
 
 Five common emoji appear on the message. One press reacts, the plus opens all.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/emoji-icon-pickers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/emoji-icon-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Team chat, posts, comments, announcements
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press instead of a message; Less noise: no more ten times thanks; Everybody sees at a glance who has read it
 - Costs: Hidden until you point or hold; What a thumb means differs between teams; Easy to press by mistake
 - Seen in: Slack, Gmail, Notion
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/emoji-icon-pickers/quick-reactions.html (add `?state=reacted`, `?state=all-emoji`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/emoji-icon-pickers/previews/quick-reactions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/emoji-icon-pickers/previews/quick-reactions-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/quick-reactions.html (add `?state=reacted`, `?state=all-emoji`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/previews/quick-reactions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/previews/quick-reactions-phone.jpg)
 
 ## Anatomy
 
@@ -69,11 +69,11 @@ Press and hold the message, or tap the small smile under it: the bar opens above
 ## The same job elsewhere
 
 - phone: Double tap for the usual one, hold for the bar.
-- watch: Four large ones under the message. See [Wrist Touch Messages](https://mj1618.github.io/handfeel-ui-library/components/watch/wrist-touch-messages/component.json): Send a tap rhythm, a sketch, a kiss, a heartbeat or a fireball from a blank watch canvas with one or two fingers. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/wrist-touch-messages/)
+- watch: Four large ones under the message. See [Wrist Touch Messages](https://mj1618.github.io/handfeel-ux-library/components/watch/wrist-touch-messages/component.json): Send a tap rhythm, a sketch, a kiss, a heartbeat or a fireball from a blank watch canvas with one or two fingers. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/wrist-touch-messages/)
 - tv: Signs float up at the side during a live show.
 - car: Read out, answered with a word.
 
 ## Also consider
 
-- [Reactions and quick poll](https://mj1618.github.io/handfeel-ui-library/index/types/comments/quick-voices.md) in Comments and mentions: One press answers: a thumb under a comment, or a vote in a small poll.
-- [Emoji picker with search](https://mj1618.github.io/handfeel-ui-library/index/types/emoji-icon-pickers/emoji-picker-grid.md): A panel with search on top, often used first, and all emoji in groups below.
+- [Reactions and quick poll](https://mj1618.github.io/handfeel-ux-library/index/types/comments/quick-voices.md) in Comments and mentions: One press answers: a thumb under a comment, or a vote in a small poll.
+- [Emoji picker with search](https://mj1618.github.io/handfeel-ux-library/index/types/emoji-icon-pickers/emoji-picker-grid.md): A panel with search on top, often used first, and all emoji in groups below.

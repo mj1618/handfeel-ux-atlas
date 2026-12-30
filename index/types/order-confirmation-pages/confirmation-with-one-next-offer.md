@@ -3,7 +3,7 @@
 
 After the order facts comes one extra that you add or decline with one press.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops and events with regular customers, where one extra fits this order and the same parcel
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No sale is at risk: the order is already paid; No card, address or postage to enter again; Saying no takes one press and leaves a way back
 - Costs: One offer too many and the thanks turn into an advert; Charging a stored card needs consent, a limit and an easy way back; Orders must wait a while before packing; The receipt and the item list slip below the first screen
 - Seen in: Shopify (offer between payment and thank-you page), Shops shown by Baymard Institute (add to order, account in one press)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/confirmation-with-one-next-offer.html (add `?state=added`, `?state=declined`, `?state=add-failed`, `?state=too-late`, `?state=guest`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/confirmation-with-one-next-offer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/confirmation-with-one-next-offer-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/order-confirmation-pages/confirmation-with-one-next-offer.html (add `?state=added`, `?state=declined`, `?state=add-failed`, `?state=too-late`, `?state=guest`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-confirmation-pages/previews/confirmation-with-one-next-offer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-confirmation-pages/previews/confirmation-with-one-next-offer-phone.jpg)
 
 ## Anatomy
 
@@ -87,12 +87,12 @@ The three facts become three rows. The picture turns into a strip of 132 px abov
 
 ## Also consider
 
-- [Receipt confirmation page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/receipt-confirmation.md): The page is the receipt: number, items, tax and address on one sheet you can print.
-- [What happens next page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/what-happens-next.md): A dated list shows every step after the order, and marks the ones you have to do.
-- [Try first, sign up later](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/after-the-first-use.md) in Sign-up and joining: Use the product without an account. Enter an email to save your work.
-- [Full cart page](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/page-to-check.md) in Shopping carts: All lines on one page, with delivery, discount code and total beside them.
-- [Confirmation with order editing](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-with-order-editing.md): Each part of the order has a Change button until packing starts: size, quantity, address, day.
-- Alternative to [Basket add-ons](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/basket-add-ons.md) in Related products and add-ons: Up to three small extras under a line in the basket, each added with one press.
+- [Receipt confirmation page](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/receipt-confirmation.md): The page is the receipt: number, items, tax and address on one sheet you can print.
+- [What happens next page](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/what-happens-next.md): A dated list shows every step after the order, and marks the ones you have to do.
+- [Try first, sign up later](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/after-the-first-use.md) in Sign-up and joining: Use the product without an account. Enter an email to save your work.
+- [Full cart page](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/page-to-check.md) in Shopping carts: All lines on one page, with delivery, discount code and total beside them.
+- [Confirmation with order editing](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/confirmation-with-order-editing.md): Each part of the order has a Change button until packing starts: size, quantity, address, day.
+- Alternative to [Basket add-ons](https://mj1618.github.io/handfeel-ux-library/index/types/related-products/basket-add-ons.md) in Related products and add-ons: Up to three small extras under a line in the basket, each added with one press.
 
 ## Tested by agents, not by people
 

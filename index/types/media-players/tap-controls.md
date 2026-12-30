@@ -3,7 +3,7 @@
 
 Tap the video for three large buttons in the middle. Tap twice at a side to skip 10 seconds.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/media-players.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/media-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phones, short films, and players in a feed or a chat
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing covers the picture while it plays; Large targets near the thumb; Skipping needs no aim
 - Costs: Double tap and hold have to be known or found; Volume, speed and quality have no place; The time line is thin, so exact seeking is hard
 - Seen in: Netflix on a phone, YouTube on a phone, Feeds with short videos
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/tap-controls.html (add `?state=start`, `?state=playing`, `?state=loading`, `?state=ended`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/previews/tap-controls.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/previews/tap-controls-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/tap-controls.html (add `?state=start`, `?state=playing`, `?state=loading`, `?state=ended`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/previews/tap-controls.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/previews/tap-controls-phone.jpg)
 
 ## Anatomy
 
@@ -72,9 +72,9 @@ This is the phone form. At 390 px the three buttons are 32 px apart. In full scr
 - phone: Exactly this.
 - tv: The centre key plays and pauses, left and right skip 10 seconds.
 - spatial: Look and pinch to play, the buttons hang under the screen.
-- desktop: Use the one-row player: a mouse can aim. See [Video player with one control row](https://mj1618.github.io/handfeel-ui-library/index/types/media-players/video-controls-bar.md): One row over the bottom of the video: play, time line, sound, captions, full screen.
+- desktop: Use the one-row player: a mouse can aim. See [Video player with one control row](https://mj1618.github.io/handfeel-ux-library/index/types/media-players/video-controls-bar.md): One row over the bottom of the video: play, time line, sound, captions, full screen.
 
 ## Also consider
 
-- [Video player with one control row](https://mj1618.github.io/handfeel-ui-library/index/types/media-players/video-controls-bar.md): One row over the bottom of the video: play, time line, sound, captions, full screen.
-- [Video with still picture and play button](https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages/still-with-play-button.md) in Videos inside a page: A chosen picture with a play button and the length; press it and it plays right there.
+- [Video player with one control row](https://mj1618.github.io/handfeel-ux-library/index/types/media-players/video-controls-bar.md): One row over the bottom of the video: play, time line, sound, captions, full screen.
+- [Video with still picture and play button](https://mj1618.github.io/handfeel-ux-library/index/types/videos-in-pages/still-with-play-button.md) in Videos inside a page: A chosen picture with a play button and the length; press it and it plays right there.

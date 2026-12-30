@@ -5,7 +5,7 @@ Turn an email, card or note into filled fields, and check them.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 4 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: smart paste, paste to fill, autofill from text, fill form from email, form fill assistance, AI form fill, parse contact details, business card scanner, document capture, OCR form, extract fields from PDF, resume autofill, data extraction review.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -29,22 +29,22 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Smart paste button (`smart-paste-button`)
 
 Copy an email, press one button, and the empty fields fill in. Undo takes it back. Best for: New customers, contacts, orders and tickets that start from an email or a chat message. Avoid when: The source is a scan, or people must prove where each value came from.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/paste-to-fill/smart-paste-button.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/paste-to-fill/previews/smart-paste-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/paste-to-fill/previews/smart-paste-button-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/paste-to-fill/smart-paste-button.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/paste-to-fill/smart-paste-button.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/paste-to-fill/previews/smart-paste-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/paste-to-fill/previews/smart-paste-button-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/forms/paste-to-fill/smart-paste-button.html)
 
 ### 2. Upload a document and check it beside the form (`upload-and-check`)
 
 Drop a PDF or photo. It fills the form, and shows you only the places it could not read well. Best for: Application forms, supplier bills, business cards, delivery notes and anything on paper. Avoid when: The same facts can be copied as text: that is quicker and has no reading mistakes.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/paste-to-fill/upload-and-check.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/paste-to-fill/previews/upload-and-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/paste-to-fill/previews/upload-and-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/paste-to-fill/upload-and-check.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/paste-to-fill/upload-and-check.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/paste-to-fill/previews/upload-and-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/paste-to-fill/previews/upload-and-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/forms/paste-to-fill/upload-and-check.html)
 
 ### 3. Paste box with highlighted source (`paste-and-review`)
 
 The pasted text stays on the left; every word that was used is marked with its field. Best for: Long or messy emails, several people in one text, and records where a mistake is costly. Avoid when: The text is one short signature, or there is only room for one column on a desktop.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/paste-to-fill/paste-and-review.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/paste-to-fill/previews/paste-and-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/paste-to-fill/previews/paste-and-review-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/paste-to-fill/paste-and-review.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/paste-to-fill/paste-and-review.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/paste-to-fill/previews/paste-and-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/paste-to-fill/previews/paste-and-review-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/forms/paste-to-fill/paste-and-review.html)
 
 ### 4. Suggested values to accept (`suggestions-to-accept`)
 
 New values appear under each field. Nothing changes until you press Accept. Best for: Updating a customer, supplier or person that already exists, and forms with rules about who changed what. Avoid when: The form is empty and the text is simple: accepting eight times is slower than undoing once.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/paste-to-fill/suggestions-to-accept.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/paste-to-fill/previews/suggestions-to-accept.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/paste-to-fill/previews/suggestions-to-accept-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/paste-to-fill/suggestions-to-accept.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/paste-to-fill/suggestions-to-accept.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/paste-to-fill/previews/suggestions-to-accept.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/paste-to-fill/previews/suggestions-to-accept-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/forms/paste-to-fill/suggestions-to-accept.html)
 
 ## Pitfalls
 
@@ -59,6 +59,6 @@ New values appear under each field. Nothing changes until you press Accept. Best
 
 ## Often used with it
 
-[Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [Address and place fields](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Imports and exports](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md), [Speaking instead of typing](https://mj1618.github.io/handfeel-ui-library/index/types/voice-input-fields.md)
+[Form layouts](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up.md), [Text fields](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation.md), [Saving changes](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports.md), [File uploads](https://mj1618.github.io/handfeel-ux-library/index/types/uploads.md), [Speaking instead of typing](https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=paste-to-fill. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/paste-to-fill.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=paste-to-fill. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/paste-to-fill.json

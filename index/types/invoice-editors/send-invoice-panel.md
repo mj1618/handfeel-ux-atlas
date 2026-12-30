@@ -3,7 +3,7 @@
 
 The finished invoice stays in view while a panel beside it asks who gets it, what to say and when.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The step after any invoice editor, for quotes, statements and reminders too, when people want to see what goes out.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The last look and the sending are one step, so wrong amounts are seen in time; Attachment, copy and time are visible, not hidden in settings; After sending, the same place says what became of it
 - Costs: One more step for people who send twenty a day; Takes a third of the width, so the invoice gets smaller; Send later needs a server that sends at that hour and tells you when it fails
 - Seen in: QuickBooks Online, Patriot Software, Xero
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/send-invoice-panel.html (add `?state=no-address`, `?state=email`, `?state=send-later`, `?state=planned`, `?state=sent`, `?state=not-delivered`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/send-invoice-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/send-invoice-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/invoice-editors/send-invoice-panel.html (add `?state=no-address`, `?state=email`, `?state=send-later`, `?state=planned`, `?state=sent`, `?state=not-delivered`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/invoice-editors/previews/send-invoice-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/invoice-editors/previews/send-invoice-panel-phone.jpg)
 
 ## Anatomy
 
@@ -88,12 +88,12 @@ The panel is the whole page. On top stand amount, customer and due date with “
 - phone: The share sheet of the phone with the PDF, for people who send from their own mail or chat.
 - tablet: The same panel over the right third of the invoice.
 - voice: “Send Bellbird the invoice tomorrow at eight” reads back amount and address before it plans it.
-- watch: Amount and customer with Send and Later, for a finished draft. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
+- watch: Amount and customer with Send and Later, for a finished draft. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
 
 ## Also consider
 
-- [Invoice form with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/form-beside-the-paper.md): Fill in a short form on the left and watch the finished invoice on the right.
-- [Batch invoicing](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/many-in-one-go.md): Bill all customers together: look at the few odd ones first, then send the rest.
-- [Message composers](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md): Let someone write a message to the right person and send it without regret.
-- [Receipt email](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/receipt-email.md) in Transactional emails: The whole receipt is in the email: items, total, tax and address. No click needed.
-- [Reminder check before sending](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/reminder-check-before-sending.md) in Payments in and reminders: Today's reminders in one list. Those to people who seem to have paid are held back, with the proof.
+- [Invoice form with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/form-beside-the-paper.md): Fill in a short form on the left and watch the finished invoice on the right.
+- [Batch invoicing](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/many-in-one-go.md): Bill all customers together: look at the few odd ones first, then send the rest.
+- [Message composers](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers.md): Let someone write a message to the right person and send it without regret.
+- [Receipt email](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/receipt-email.md) in Transactional emails: The whole receipt is in the email: items, total, tax and address. No click needed.
+- [Reminder check before sending](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/reminder-check-before-sending.md) in Payments in and reminders: Today's reminders in one list. Those to people who seem to have paid are held back, with the proof.

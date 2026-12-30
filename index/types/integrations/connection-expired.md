@@ -3,7 +3,7 @@
 
 A notice where the data is missing: sign in again, the set-up stays, and what waited is sent.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/integrations.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every product with connections that end by themselves: accounting, banks, mail, calendars, shops.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People meet it where they work, not on a settings page they never open; Shows that nothing is lost and nothing has to be set up again; Reaches the one person who can repair it
 - Costs: A notice on a working page takes room every day until it is repaired; Needs a reason in plain words for every kind of ending
 - Seen in: Zapier, Plaid, Power Automate
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/connection-expired.html (add `?state=another-company`, `?state=not-allowed`, `?state=expires-soon`, `?state=reconnected`, `?state=email`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/connection-expired.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/connection-expired-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/connection-expired.html (add `?state=another-company`, `?state=not-allowed`, `?state=expires-soon`, `?state=reconnected`, `?state=email`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/previews/connection-expired.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/previews/connection-expired-phone.jpg)
 
 ## Anatomy
 
@@ -82,8 +82,8 @@ The notice stands above the list, its two buttons side by side. The dialog comes
 
 ## Also consider
 
-- [Connection status list](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/health-of-connections.md): One row per connection: working or not, what waits, and the button that repairs it.
-- [Settings of one connection](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/connection-settings.md): One page per connection: what is synced, which way, how often, and how the last run went.
-- [Failed payment recovery](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/payment-failed.md) in Billing, payment methods and cancelling: Says what failed and until when all works, with a box beside it to pay right there.
-- [Offline banner](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/offline-banner.md) in Offline, sync and live presence: A line at the top says you are offline, what still works, and when it tries again.
-- Alternative to [Calendar sync and feed address](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts/subscribe-to-a-calendar.md) in Calendar toolbar, mini calendar and events: Connect another calendar so it blocks your time, or copy a private address that shows this one elsewhere.
+- [Connection status list](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/health-of-connections.md): One row per connection: working or not, what waits, and the button that repairs it.
+- [Settings of one connection](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/connection-settings.md): One page per connection: what is synced, which way, how often, and how the last run went.
+- [Failed payment recovery](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/payment-failed.md) in Billing, payment methods and cancelling: Says what failed and until when all works, with a box beside it to pay right there.
+- [Offline banner](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence/offline-banner.md) in Offline, sync and live presence: A line at the top says you are offline, what still works, and when it tries again.
+- Alternative to [Calendar sync and feed address](https://mj1618.github.io/handfeel-ux-library/index/types/calendar-parts/subscribe-to-a-calendar.md) in Calendar toolbar, mini calendar and events: Connect another calendar so it blocks your time, or copy a private address that shows this one elsewhere.

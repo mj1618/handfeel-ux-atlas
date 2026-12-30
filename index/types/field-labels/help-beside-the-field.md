@@ -3,7 +3,7 @@
 
 A note at the side explains the field you are in, with a reason or a live example.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/field-labels.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/field-labels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Forms filled in once with much at stake: opening an account, taking payments, an application or a grant.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A reason and an example without a press; The fields stay close together; An example can show your own text as others will see it
 - Costs: Needs about 820 px; People with their eyes on the field may miss a note at the side; On a phone most of the notes have no place; Somebody has to write a note for each field
 - Seen in: Tax and application software (a help panel that follows the question), Shop and payment set-up pages
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/field-labels/help-beside-the-field.html (add `?state=first-field`, `?state=with-errors`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/field-labels/previews/help-beside-the-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/field-labels/previews/help-beside-the-field-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/field-labels/help-beside-the-field.html (add `?state=first-field`, `?state=with-errors`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/field-labels/previews/help-beside-the-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/field-labels/previews/help-beside-the-field-phone.jpg)
 
 ## Anatomy
 
@@ -73,8 +73,8 @@ Under 820 px the note of the field that needs it stands open under that field. T
 
 ## Also consider
 
-- [Help behind a question mark](https://mj1618.github.io/handfeel-ui-library/index/types/field-labels/help-behind-a-button.md): Press ? or “Where do customers see this?” and a short explanation opens.
-- [Form with section descriptions](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/explained-sections.md) in Form layouts: Each group has a short explanation on the left and its fields on the right.
-- [Label and hint above](https://mj1618.github.io/handfeel-ui-library/index/types/field-labels/label-and-hint-above.md): Label, one line of help, then the field. Both stay visible while you type.
-- Alternative to [Help for this page](https://mj1618.github.io/handfeel-ui-library/index/types/help-blocks/help-for-this-page.md) in Need help blocks and help menus: A panel opens beside the page with the questions people have there, then a person.
-- Alternative to [Form that says why it asks](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/why-we-ask.md) in Form layouts: A line under a field says why you ask. More shows who sees it and how long it is kept.
+- [Help behind a question mark](https://mj1618.github.io/handfeel-ux-library/index/types/field-labels/help-behind-a-button.md): Press ? or “Where do customers see this?” and a short explanation opens.
+- [Form with section descriptions](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/explained-sections.md) in Form layouts: Each group has a short explanation on the left and its fields on the right.
+- [Label and hint above](https://mj1618.github.io/handfeel-ux-library/index/types/field-labels/label-and-hint-above.md): Label, one line of help, then the field. Both stay visible while you type.
+- Alternative to [Help for this page](https://mj1618.github.io/handfeel-ux-library/index/types/help-blocks/help-for-this-page.md) in Need help blocks and help menus: A panel opens beside the page with the questions people have there, then a person.
+- Alternative to [Form that says why it asks](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/why-we-ask.md) in Form layouts: A line under a field says why you ask. More shows who sees it and how long it is kept.

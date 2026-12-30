@@ -3,7 +3,7 @@
 
 Shows the start and end of a long ID, all of it on a press, and copies the whole thing.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/names-ids-in-text.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/names-ids-in-text.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Payment IDs, transaction hashes, wallet addresses, commit IDs, and account numbers in groups
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A 60-character ID fits a table column; People compare two ends instead of a wall of characters; Copying never brings the dots along
 - Costs: Two IDs can look alike when cut; Fraudsters make addresses with the same ends, so money needs the full view
 - Seen in: PatternFly has a truncate with the middle left out for strings that differ at both ends, and a small copy button inside text, GOV.UK shows a National Insurance number in groups: QQ 12 34 56 C, GitHub shows the first 7 characters of a commit
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/names-ids-in-text/short-id-with-copy-button.html (add `?state=shown-in-full`, `?state=copied`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/names-ids-in-text/previews/short-id-with-copy-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/names-ids-in-text/previews/short-id-with-copy-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/names-ids-in-text/short-id-with-copy-button.html (add `?state=shown-in-full`, `?state=copied`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/names-ids-in-text/previews/short-id-with-copy-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/names-ids-in-text/previews/short-id-with-copy-button-phone.jpg)
 
 ## Anatomy
 
@@ -77,5 +77,5 @@ Same short form. The ID and the copy button are 44 px high. In a list the name g
 
 ## Also consider
 
-- [Truncated text](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles/truncated-text.md) in Text styles and lists: Long text ends in dots; point at it or press Show more to see all of it.
-- [Code block with copy button](https://mj1618.github.io/handfeel-ui-library/index/types/code-blocks/copyable-code-block.md) in Code blocks and snippets: A box with code and a Copy button that takes the code only, not the $ or line numbers.
+- [Truncated text](https://mj1618.github.io/handfeel-ux-library/index/types/text-styles/truncated-text.md) in Text styles and lists: Long text ends in dots; point at it or press Show more to see all of it.
+- [Code block with copy button](https://mj1618.github.io/handfeel-ux-library/index/types/code-blocks/copyable-code-block.md) in Code blocks and snippets: A box with code and a Copy button that takes the code only, not the $ or line numbers.

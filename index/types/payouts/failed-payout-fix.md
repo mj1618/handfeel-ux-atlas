@@ -3,7 +3,7 @@
 
 Says why the bank sent the money back, where it is now, and asks only for what is wrong.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/payouts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/payouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The link in the email after a payout came back: closed account, wrong number, other name.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Calms first: the money is safe and where; One to three fields instead of the whole bank form; Ends with a new arrival day
 - Costs: Needs the reason code of the bank, in plain words; Changed bank details need protection against fraud
 - Seen in: Stripe, Shopify
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/payouts/failed-payout-fix.html (add `?state=wrong-number`, `?state=name-differs`, `?state=fields-wrong`, `?state=sent-again`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/payouts/previews/failed-payout-fix.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/payouts/previews/failed-payout-fix-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/payouts/failed-payout-fix.html (add `?state=wrong-number`, `?state=name-differs`, `?state=fields-wrong`, `?state=sent-again`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/payouts/previews/failed-payout-fix.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/payouts/previews/failed-payout-fix-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ One column. Number fields open the number keyboard and stand under each other.
 
 ## Also consider
 
-- [Payouts overview page](https://mj1618.github.io/handfeel-ui-library/index/types/payouts/payouts-overview-page.md): The payout on its way, with amount and arrival day, then what is still held and why.
-- [DNS record verification](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/copy-and-check.md) in Connecting and verifying domains, banks and email: Copy the records to your domain host, and each is checked and compared on its own.
-- [Payout history list](https://mj1618.github.io/handfeel-ui-library/index/types/payouts/payout-history-list.md): All payouts in one table with status and bank reference; search by the amount you see.
+- [Payouts overview page](https://mj1618.github.io/handfeel-ux-library/index/types/payouts/payouts-overview-page.md): The payout on its way, with amount and arrival day, then what is still held and why.
+- [DNS record verification](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/copy-and-check.md) in Connecting and verifying domains, banks and email: Copy the records to your domain host, and each is checked and compared on its own.
+- [Payout history list](https://mj1618.github.io/handfeel-ux-library/index/types/payouts/payout-history-list.md): All payouts in one table with status and bank reference; search by the amount you see.

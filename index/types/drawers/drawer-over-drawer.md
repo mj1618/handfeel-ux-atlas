@@ -3,7 +3,7 @@
 
 A second drawer opens on top. The first one waits at its edge, unchanged.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/drawers.md
 Rebuild it with the product's own components. 
 
 - Best for: Short side tasks in a form: add a missing product, fix a price, check a contact
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing typed in the first form is lost; The new record comes back already filled in; The edge of the first drawer shows where you are
 - Costs: Two saves with different reach have to be explained; Two levels of dimming and little of the page left; On a phone the first drawer is out of sight; Invites a third level; Two layers to close before the list can be used again
 - Seen in: Occam by Zuora (stacked drawers inside a drawer flow), Base UI (nested drawers)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/drawer-over-drawer.html (add `?state=one`, `?state=back`, `?state=new-product`, `?state=unsaved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/drawer-over-drawer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/drawer-over-drawer-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/drawers/drawer-over-drawer.html (add `?state=one`, `?state=back`, `?state=new-product`, `?state=unsaved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/drawers/previews/drawer-over-drawer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/drawers/previews/drawer-over-drawer-phone.jpg)
 
 ## Anatomy
 
@@ -78,9 +78,9 @@ The second drawer covers the first completely, so the back button must carry the
 
 ## Also consider
 
-- [Combobox with create option](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/create-if-missing.md) in Search and pick fields: The last row adds what you typed as a new record, after similar names.
-- [Modal drawer](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/over-the-page.md): Slides over the dimmed page. Finish or close it to go back.
-- [Push side panel](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/beside-the-page.md): Pushes the page aside. The list stays usable and the panel follows your clicks.
+- [Combobox with create option](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/create-if-missing.md) in Search and pick fields: The last row adds what you typed as a new record, after similar names.
+- [Modal drawer](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/over-the-page.md): Slides over the dimmed page. Finish or close it to go back.
+- [Push side panel](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/beside-the-page.md): Pushes the page aside. The list stays usable and the panel follows your clicks.
 
 ## Tested by agents, not by people
 

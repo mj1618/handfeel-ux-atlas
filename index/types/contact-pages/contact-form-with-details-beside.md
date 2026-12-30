@@ -3,7 +3,7 @@
 
 A short form on one side, with phone, email, hours and addresses beside it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Small and middle-sized firms where one team answers everything
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everything is on one screen and needs no explanation; Works the same with one address or three; Cheapest to keep right: hours and one inbox
 - Costs: Every message lands in one place and somebody has to sort it; The form pulls people in even when a call would be quicker; Waiting times sit in small text and are not easy to compare; A call back can only be today or tomorrow
 - Seen in: Octopus Energy (email and phone with hours on one page)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/contact-form-with-details-beside.html (add `?state=invalid`, `?state=not-sent`, `?state=sent`, `?state=closed-now`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/contact-form-with-details-beside.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/contact-form-with-details-beside-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/contact-pages/contact-form-with-details-beside.html (add `?state=invalid`, `?state=not-sent`, `?state=sent`, `?state=closed-now`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/contact-pages/previews/contact-form-with-details-beside.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/contact-pages/previews/contact-form-with-details-beside-phone.jpg)
 
 ## Anatomy
 
@@ -85,13 +85,13 @@ One column: emergency strip, Phone with a full-width call button, chat and email
 
 ## Also consider
 
-- [Contact by topic](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-by-topic.md): Pick what it is about first, then get the right team, a quick answer and a form.
-- [Contact channels grid](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-channels-grid.md): One card for each way to get in touch, with waiting time, hours and one button.
-- [Footer with feedback and next steps](https://mj1618.github.io/handfeel-ui-library/index/types/footers/end-that-helps.md) in Footers: Asks whether the page helped, offers the next page, then a person to ask.
-- [Contact form with topic routing](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/contact-that-sorts.md) in Calls to action, newsletter and contact: Pick a topic above the message: it shows a quick answer, the right field and who will reply.
-- Alternative to [Need help line](https://mj1618.github.io/handfeel-ui-library/index/types/help-blocks/help-line-at-the-end.md) in Need help blocks and help menus: One or two sentences at the end of a page with phone, hours and email.
-- Alternative to [Short form, we call back](https://mj1618.github.io/handfeel-ui-library/index/types/enquiry-forms/short-form-we-call-back.md) in Enquiry and quote request forms: Name, phone, one line and a time that suits. A named person calls you then.
-- Alternative to [Hero with a form](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/form-in-the-hero.md) in Hero sections: The promise on the left, a short form on the right. Sending it is the main action.
+- [Contact by topic](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-by-topic.md): Pick what it is about first, then get the right team, a quick answer and a form.
+- [Contact channels grid](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-channels-grid.md): One card for each way to get in touch, with waiting time, hours and one button.
+- [Footer with feedback and next steps](https://mj1618.github.io/handfeel-ux-library/index/types/footers/end-that-helps.md) in Footers: Asks whether the page helped, offers the next page, then a person to ask.
+- [Contact form with topic routing](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/contact-that-sorts.md) in Calls to action, newsletter and contact: Pick a topic above the message: it shows a quick answer, the right field and who will reply.
+- Alternative to [Need help line](https://mj1618.github.io/handfeel-ux-library/index/types/help-blocks/help-line-at-the-end.md) in Need help blocks and help menus: One or two sentences at the end of a page with phone, hours and email.
+- Alternative to [Short form, we call back](https://mj1618.github.io/handfeel-ux-library/index/types/enquiry-forms/short-form-we-call-back.md) in Enquiry and quote request forms: Name, phone, one line and a time that suits. A named person calls you then.
+- Alternative to [Hero with a form](https://mj1618.github.io/handfeel-ux-library/index/types/heroes/form-in-the-hero.md) in Hero sections: The promise on the left, a short form on the right. Sending it is the main action.
 
 ## Tested by agents, not by people
 

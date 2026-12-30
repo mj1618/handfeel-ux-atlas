@@ -3,7 +3,7 @@
 
 A panel under the field suggests searches and shows top products as you type.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, help sites and other large catalogues
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Fewer spelling slips and dead ends; Often reaches the item without a results page; Teaches visitors your words
 - Costs: Needs a fast index and good suggestions; Covers the page while open, all of it on a phone; More to get right for keyboards and screen readers
 - Seen in: Shopify
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/suggests-as-you-type.html (add `?state=recent`, `?state=misspelt`, `?state=none`, `?state=slow`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/suggests-as-you-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/suggests-as-you-type-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/search-boxes/suggests-as-you-type.html (add `?state=recent`, `?state=misspelt`, `?state=none`, `?state=slow`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/search-boxes/previews/suggests-as-you-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/search-boxes/previews/suggests-as-you-type-phone.jpg)
 
 ## Anatomy
 
@@ -86,17 +86,17 @@ The panel fills the screen below the field, in one column: searches, categories,
 - phone: Full-screen search with the keyboard open and one column of suggestions.
 - tv: Suggested words in a row under the letters, results below, both changing with each letter.
 - car: Last places and frequent places as large buttons before any typing.
-- desktop: A launcher window that suggests apps, files and actions. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/)
-- Equivalent to [Simple results list](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/simple-results-list.md) in Search results pages: One list, best match first, with three small menus to narrow it.
+- desktop: A launcher window that suggests apps, files and actions. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/)
+- Equivalent to [Simple results list](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/simple-results-list.md) in Search results pages: One list, best match first, with three small menus to narrow it.
 
 ## Also consider
 
-- [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
-- [Search results page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/results-page.md): Results get their own page, with filters, sorting and a link to share.
-- [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
-- [Search-centred navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/search-in-the-middle.md) in Navbars: A wide search field fills the middle, with only a few links beside it.
-- Alternative to [Search field](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/search-field.md): A box with a magnifier: type, press Enter, get results.
-- Alternative to [404 page with suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/not-found-with-ways-on.md) in Error and no-access pages: Offers the page closest to the address you typed, then a search box.
+- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
+- [Search results page](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/results-page.md): Results get their own page, with filters, sorting and a link to share.
+- [Global search in the top bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
+- [Search-centred navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/search-in-the-middle.md) in Navbars: A wide search field fills the middle, with only a few links beside it.
+- Alternative to [Search field](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/search-field.md): A box with a magnifier: type, press Enter, get results.
+- Alternative to [404 page with suggestions](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/not-found-with-ways-on.md) in Error and no-access pages: Offers the page closest to the address you typed, then a search box.
 
 ## Tested by agents, not by people
 

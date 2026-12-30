@@ -3,7 +3,7 @@
 
 Jobs in a list at the left. Press one and all of it opens at the right.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Reading and comparing many jobs in one sitting at a desk.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Ten jobs read without going back once; Apply stays in view while the text scrolls; What was read turns lighter, so nobody reads twice; Arrow keys go through the whole list
 - Costs: Each side gets half the width: short rows, long text; Two places that scroll, which confuses some people; Falls apart into two pages on a phone; The first job is open before anybody asked for it
 - Seen in: LinkedIn, PostHog
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/job-list-with-detail-panel.html (add `?state=chosen`, `?state=applied`, `?state=closed`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/job-list-with-detail-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/job-list-with-detail-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/job-board-pages/job-list-with-detail-panel.html (add `?state=chosen`, `?state=applied`, `?state=closed`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/job-board-pages/previews/job-list-with-detail-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/job-board-pages/previews/job-list-with-detail-panel-phone.jpg)
 
 ## Anatomy
 
@@ -83,20 +83,20 @@ Two pages. The list takes the whole width, with "Email me" beside the number of 
 
 ## The same job elsewhere
 
-- phone: The list as a page, each job as a page with arrows to the next. See [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- phone: The list as a page, each job as a page with arrows to the next. See [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
 - tablet: Both sides stay in landscape, the list 340 px wide. In portrait it works as on a phone.
-- foldable: List on one half and job on the other, as with mail. Closed it is the phone version. See [Inbox on a foldable phone](https://mj1618.github.io/handfeel-ui-library/components/foldable/mail-inbox-on-foldable/component.json): Flat: list and message side by side. Half folded on a table: read on the upper half, act and type on the lower. [Demo](https://mj1618.github.io/handfeel-ui-library/components/foldable/mail-inbox-on-foldable/)
-- tv: For a job centre: the list moves with the remote, the job shows beside it, and a code sends it to a phone. See [List on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/stacked-lists-on-tv/)
+- foldable: List on one half and job on the other, as with mail. Closed it is the phone version. See [Inbox on a foldable phone](https://mj1618.github.io/handfeel-ux-library/components/foldable/mail-inbox-on-foldable/component.json): Flat: list and message side by side. Half folded on a table: read on the upper half, act and type on the lower. [Demo](https://mj1618.github.io/handfeel-ux-library/components/foldable/mail-inbox-on-foldable/)
+- tv: For a job centre: the list moves with the remote, the job shows beside it, and a code sends it to a phone. See [List on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/)
 - voice: "Next job" and "Read more": title, town, pay and hours first, the rest on request.
 
 ## Also consider
 
-- [Job search with filters](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/job-search-with-filters.md): Search by word and town, then tick pay, hours and team to shorten the list.
-- [Matched jobs feed](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/matched-jobs-feed.md): Jobs picked for you, each with what fits and what does not.
-- [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- [Results with preview pane](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-preview-pane.md) in Search results pages: The list stays at the left; the chosen result is open beside it.
-- Alternative to [Job advert page](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/job-advert.md): One job on its own page: pay, hours and place on top, the text below, Apply always in reach.
-- Alternative to [Open roles by department](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/open-roles-by-department.md): One page with every open job, in rows under the name of its team.
+- [Job search with filters](https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages/job-search-with-filters.md): Search by word and town, then tick pay, hours and team to shorten the list.
+- [Matched jobs feed](https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages/matched-jobs-feed.md): Jobs picked for you, each with what fits and what does not.
+- [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- [Results with preview pane](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/results-with-preview-pane.md) in Search results pages: The list stays at the left; the chosen result is open beside it.
+- Alternative to [Job advert page](https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages/job-advert.md): One job on its own page: pay, hours and place on top, the text below, Apply always in reach.
+- Alternative to [Open roles by department](https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages/open-roles-by-department.md): One page with every open job, in rows under the name of its team.
 
 ## Tested by agents, not by people
 

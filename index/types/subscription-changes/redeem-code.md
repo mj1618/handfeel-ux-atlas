@@ -3,7 +3,7 @@
 
 Enter a code or open its link, see what changes on your bill, then use it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/subscription-changes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/subscription-changes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Gift cards, partner offers, start-up credit and licences bought elsewhere.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing is used up by accident; Four different errors with four different answers; The bill before and after in one small table
 - Costs: One more step than Apply; Every kind of code needs its own preview; A visible field makes people search for codes
 - Seen in: GitHub: code, account, review, then apply, Google Play: shows the account before Confirm, DigitalOcean: code on the billing page, one per team
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/subscription-changes/redeem-code.html (add `?state=empty`, `?state=plan-code`, `?state=expired`, `?state=added`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/subscription-changes/previews/redeem-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/subscription-changes/previews/redeem-code-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/subscription-changes/redeem-code.html (add `?state=empty`, `?state=plan-code`, `?state=expired`, `?state=added`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/subscription-changes/previews/redeem-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/subscription-changes/previews/redeem-code-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ Field and button in one row, the result under it, its buttons full width.
 
 ## Also consider
 
-- [Promo code field](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/promo-code-field.md) in Shopping carts: A quiet link opens the field, which says what the code took off or exactly why not.
-- [Prepaid credit with auto top-up](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/prepaid-credits.md) in Usage and limits: You pay in advance, see how long the credit lasts, and let your card refill it below a set amount.
-- [Seat pool](https://mj1618.github.io/handfeel-ui-library/index/types/seats-licences/seat-pool.md) in Seats and licences: Seats bought, in use and free on top; give or take back a seat in each row below.
+- [Promo code field](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/promo-code-field.md) in Shopping carts: A quiet link opens the field, which says what the code took off or exactly why not.
+- [Prepaid credit with auto top-up](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/prepaid-credits.md) in Usage and limits: You pay in advance, see how long the credit lasts, and let your card refill it below a set amount.
+- [Seat pool](https://mj1618.github.io/handfeel-ux-library/index/types/seats-licences/seat-pool.md) in Seats and licences: Seats bought, in use and free on top; give or take back a seat in each row below.

@@ -3,7 +3,7 @@
 
 You can only view. "Ask to edit" sends a request, and the form opens once it is accepted.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/read-only-forms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams with roles, where people now and then need to change something outside their own.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No searching for the right administrator; Access can end by itself; The form opens in place, on the same page
 - Costs: Waiting; Owners get more messages; Needs requests, answers, reminders and an end date
 - Seen in: Google Drive, Google Docs
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/ask-to-edit.html (add `?state=asking`, `?state=waiting`, `?state=approved`, `?state=declined`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/previews/ask-to-edit.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/previews/ask-to-edit-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/ask-to-edit.html (add `?state=asking`, `?state=waiting`, `?state=approved`, `?state=declined`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/previews/ask-to-edit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/previews/ask-to-edit-phone.jpg)
 
 ## Anatomy
 
@@ -74,7 +74,7 @@ The bar takes the full width and the button stands under the text. Unfolded it p
 
 ## Also consider
 
-- [Suggest a change](https://mj1618.github.io/handfeel-ui-library/index/types/read-only-forms/suggest-a-change.md): Fill in the new value. It is sent as a suggestion, and the owner accepts or declines it.
-- [Roles and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md): Decide who may see and do what, and check that it is right.
-- [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
-- Alternative to [Some fields locked, with the reason](https://mj1618.github.io/handfeel-ui-library/index/types/read-only-forms/some-fields-locked.md): Most fields are open. Each locked one has a lock and says who or what sets it.
+- [Suggest a change](https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms/suggest-a-change.md): Fill in the new value. It is sent as a suggestion, and the owner accepts or declines it.
+- [Roles and permissions](https://mj1618.github.io/handfeel-ux-library/index/types/permissions.md): Decide who may see and do what, and check that it is right.
+- [Sharing and access](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
+- Alternative to [Some fields locked, with the reason](https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms/some-fields-locked.md): Most fields are open. Each locked one has a lock and says who or what sets it.

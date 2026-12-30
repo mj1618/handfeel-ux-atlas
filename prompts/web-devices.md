@@ -4,7 +4,7 @@ Hand everything below the line to one sub-agent per type.
 
 ---
 
-handfeel-ui-library has a normal web type with several options for desktop, tablet and phone browsers. You build its equivalents for the other devices: the same job, done the way that device does it best. A person who uses the product on a watch, in a car or on a TV must get a version made for it, not a shrunken web page.
+handfeel-ux-library has a normal web type with several options for desktop, tablet and phone browsers. You build its equivalents for the other devices: the same job, done the way that device does it best. A person who uses the product on a watch, in a car or on a TV must get a version made for it, not a shrunken web page.
 
 Repo: `{{REPO}}`. Type: `{{TYPE}}`. Its brief is in `research/webkit-catalogue.json` (or `{{SCRATCH}}/../../inbox-brief.json` for mail-inbox), and in `web/*/{{TYPE}}/type.json` when it exists.
 Read `docs/component-spec.md` (the format), `docs/webkit-spec.md` sections 0.1 and 4.1, `prompts/build.md` (checks and usual mistakes), `kit/devices.json`, and `components/watch/crown-value-scrubber/` as the example.

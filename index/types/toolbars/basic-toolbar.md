@@ -3,7 +3,7 @@
 
 One row of grouped tools above the content. All of them are always in sight.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/toolbars.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/toolbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Four to nine tools for a text field, a record or a list.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Every tool is one press away; Tools never move, so the hand learns them; Shows at once what can be done here
 - Costs: Holds only a few tools; Icons without words have to be learned; Takes a row even when nobody needs it
 - Seen in: IBM Carbon, as the text toolbar, Base UI, as the Toolbar part
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/basic-toolbar.html (add `?state=nothing-selected`, `?state=partly-bold`, `?state=no-results`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/previews/basic-toolbar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/previews/basic-toolbar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-headers/toolbars/basic-toolbar.html (add `?state=nothing-selected`, `?state=partly-bold`, `?state=no-results`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-headers/toolbars/previews/basic-toolbar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-headers/toolbars/previews/basic-toolbar-phone.jpg)
 
 ## Anatomy
 
@@ -91,13 +91,13 @@ Text tools share the full width in equal parts, 40 px high. Record actions put t
 
 ## Also consider
 
-- [Overflow toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/folds-into-more.md): When the row gets narrow, the least used tools move into a More menu.
-- [Basic rich text field](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/rich-text-field.md) in Text and block editors: A text box with five buttons on top: bold, italic, two lists and link.
-- [Dropdown menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
-- [Title with primary action](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-and-action.md) in Page headers: The page title on the left, one main button on the right, the rest in a menu.
-- Alternative to [Icon-only button](https://mj1618.github.io/handfeel-ui-library/index/types/icons-logos/icon-only.md) in Icons, logos and illustrations: An icon without a word; its name appears when you point at it or tab to it.
-- Alternative to [Floating selection toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/appears-at-the-selection.md): Select words or a picture and a small bar of tools appears right above.
-- Alternative to [Tool palette](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/tool-palette.md): Pick a tool from a strip at the side, then press or drag on the page to use it.
+- [Overflow toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars/folds-into-more.md): When the row gets narrow, the least used tools move into a More menu.
+- [Basic rich text field](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/rich-text-field.md) in Text and block editors: A text box with five buttons on top: bold, italic, two lists and link.
+- [Dropdown menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
+- [Title with primary action](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers/title-and-action.md) in Page headers: The page title on the left, one main button on the right, the rest in a menu.
+- Alternative to [Icon-only button](https://mj1618.github.io/handfeel-ux-library/index/types/icons-logos/icon-only.md) in Icons, logos and illustrations: An icon without a word; its name appears when you point at it or tab to it.
+- Alternative to [Floating selection toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars/appears-at-the-selection.md): Select words or a picture and a small bar of tools appears right above.
+- Alternative to [Tool palette](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars/tool-palette.md): Pick a tool from a strip at the side, then press or drag on the page to use it.
 
 ## Tested by agents, not by people
 

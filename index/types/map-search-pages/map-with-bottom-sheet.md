@@ -3,7 +3,7 @@
 
 The map fills the screen. Pull a sheet up from the bottom for the list.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Phones used out and about: what is around me, and what does it cost
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Map and list on one phone screen, in the share the person wants; Everything is in reach of one thumb; A chosen home keeps its place in view
 - Costs: Two things to drag on one screen: map and sheet; Hard to build well: one finger movement has to raise the sheet and then scroll the list; Only about two homes show at half height on a phone; On a large screen the sheet covers a corner of the map for no real gain over a split
 - Seen in: Google Maps, Airbnb app, Zillow app
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/map-with-bottom-sheet.html (add `?state=peek`, `?state=full`, `?state=pin-chosen`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/map-with-bottom-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/map-with-bottom-sheet-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/map-search-pages/map-with-bottom-sheet.html (add `?state=peek`, `?state=full`, `?state=pin-chosen`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/map-search-pages/previews/map-with-bottom-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/map-search-pages/previews/map-with-bottom-sheet-phone.jpg)
 
 ## Anatomy
 
@@ -82,19 +82,19 @@ Made for it. The zoom buttons are left out, because two fingers do it; "Show eve
 
 ## The same job elsewhere
 
-- phone: The native sheet with three stops, with a map that follows the finger. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/)
-- desktop: There is room for both in full: use the split. See [Split map and list](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/split-map-and-list.md): List on the left, map on the right. Point at a home and its pin lights up.
+- phone: The native sheet with three stops, with a map that follows the finger. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/)
+- desktop: There is room for both in full: use the split. See [Split map and list](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/split-map-and-list.md): List on the left, map on the right. Point at a home and its pin lights up.
 - tablet: The sheet becomes a card at the left edge, 380 px wide, with the same three heights.
 - car: No dragging: a fixed list of six beside the map.
-- Equivalent to [Property search with cards](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/property-cards-and-search.md) in Property and rental listings: search and pages: Suburb, type, rent and bedrooms in a bar; every home is a card with picture, price and rooms.
-- Equivalent to [Office locations page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
+- Equivalent to [Property search with cards](https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages/property-cards-and-search.md) in Property and rental listings: search and pages: Suburb, type, rent and bedrooms in a bar; every home is a card with picture, price and rooms.
+- Equivalent to [Office locations page](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
 
 ## Also consider
 
-- [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
-- [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/)
-- [List first with map toggle](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/list-first-with-map-toggle.md): A full-width list sorted by distance. One button swaps it for the map.
-- Alternative to [Split list and map](https://mj1618.github.io/handfeel-ui-library/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
+- [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
+- [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/)
+- [List first with map toggle](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/list-first-with-map-toggle.md): A full-width list sorted by distance. One button swaps it for the map.
+- Alternative to [Split list and map](https://mj1618.github.io/handfeel-ux-library/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
 
 ## Tested by agents, not by people
 

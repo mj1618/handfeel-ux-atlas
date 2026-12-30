@@ -3,7 +3,7 @@
 
 Everything you have less everything you owe, month by month, with each part below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Savers, families and owners with money, loans and things in several places, who look once a month
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The only layout where debts, invoices and other banks count; Shows which part made a month better or worse; Everything folds, so twenty accounts stay readable
 - Costs: Rests on links to other banks, which break; Things like equipment are only an estimate; Payments are two presses away, below the chart and the list of changes; The large figure is not money to spend: what is available is a small line at Money in the bank; Nothing on the page is about the coming weeks. The next bills are inside the account
 - Seen in: Monarch, MX
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/net-worth-overview.html (add `?state=bank-not-answering`, `?state=hidden`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/net-worth-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/net-worth-overview-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-overview-pages/net-worth-overview.html (add `?state=bank-not-answering`, `?state=hidden`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-overview-pages/previews/net-worth-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-overview-pages/previews/net-worth-overview-phone.jpg)
 
 ## Anatomy
 
@@ -71,16 +71,16 @@ Figure, chart with every second month named, what changed, then the two lists be
 
 ## The same job elsewhere
 
-- phone: The figure and one line; the parts as a list below. See [Line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
+- phone: The figure and one line; the parts as a list below. See [Line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
 - tablet: The same page. In portrait the changes go under the chart.
 - email: Once a month: the new figure and the three largest changes.
 - watch: Leave it out: nobody needs a yearly figure on the wrist.
 
 ## Also consider
 
-- [Accounts list page](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/accounts-list-page.md): The total, then every account with its balance, in groups. Press one for its payments.
-- [Line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
-- [One-page overview](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/one-page-overview.md) in Analytics report pages: Figures, one chart and four ranked lists. Press a row and the whole page follows.
+- [Accounts list page](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages/accounts-list-page.md): The total, then every account with its balance, in groups. Press one for its payments.
+- [Line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
+- [One-page overview](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/one-page-overview.md) in Analytics report pages: Figures, one chart and four ranked lists. Press a row and the whole page follows.
 
 ## Tested by agents, not by people
 

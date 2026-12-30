@@ -3,7 +3,7 @@
 
 Three or four numbered steps from start to result, each with its time.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: New or unusual services, marketplaces, anything people fear is a lot of work, and products where somebody else has to act too
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers "what do I have to do?" and "how long?"; A natural place for the start button; Works without pictures
 - Costs: Explains the use, not why it is better than others; Tempts people to hide steps to reach three; Useless for features without an order
 - Seen in: Airtasker (post, budget, choose), Linear (numbered stages of work)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/how-it-works-steps.html (add `?state=four`, `?state=text-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/how-it-works-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/how-it-works-steps-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/feature-sections/how-it-works-steps.html (add `?state=four`, `?state=text-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/feature-sections/previews/how-it-works-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/feature-sections/previews/how-it-works-steps-phone.jpg)
 
 ## Anatomy
 
@@ -74,9 +74,9 @@ Under 1080 px the line turns and runs down the left side with the numbers on it.
 
 ## Also consider
 
-- [Sticky scroll features](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/sticky-scroll-features.md): Texts scroll past while one picture stays in place and changes with them.
-- [Service start page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/service-start-page.md) in Landing pages: Plain text says what it does, time, cost and what you need, then one Start button.
-- [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- [Sticky scroll features](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/sticky-scroll-features.md): Texts scroll past while one picture stays in place and changes with them.
+- [Service start page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/service-start-page.md) in Landing pages: Plain text says what it does, time, cost and what you need, then one Start button.
+- [Setup checklists](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Press a time and see every rule that closes it, each with a control to change it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/working-hours.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/working-hours.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with many rules, people and rooms, and their support team.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers the most common support question by itself; All reasons at once, so nobody fixes one and finds the next; The change is made where the reason is
 - Costs: Every rule must be able to explain itself; Changing a rule here changes it for everybody, so it also needs a one-time offer; Used now and then, so it must be linked from where the question comes up
 - Seen in: Calendly, Cal.com
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/why-not-this-time.html (add `?state=fixed`, `?state=offered`, `?state=closed-day`, `?state=too-soon`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/previews/why-not-this-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/previews/why-not-this-time-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/working-hours/why-not-this-time.html (add `?state=fixed`, `?state=offered`, `?state=closed-day`, `?state=too-soon`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/working-hours/previews/why-not-this-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/working-hours/previews/why-not-this-time-phone.jpg)
 
 ## Anatomy
 
@@ -85,10 +85,10 @@ Days show weekday and date, with the arrows under them. The answer opens under t
 
 ## Also consider
 
-- [Booking rules with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/rules-with-preview.md): Change notice, gaps or limits and see at once which times patients lose or gain.
-- [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
-- [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.
-- Alternative to [Inline calendar with availability](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/days-explained.md) in Date and time fields: An always open month where each day shows seats left, Full or Closed.
+- [Booking rules with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/working-hours/rules-with-preview.md): Change notice, gaps or limits and see at once which times patients lose or gain.
+- [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
+- [Date and time fields](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.
+- Alternative to [Inline calendar with availability](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/days-explained.md) in Date and time fields: An always open month where each day shows seats left, Full or Closed.
 
 ## Tested by agents, not by people
 

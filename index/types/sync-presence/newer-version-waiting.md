@@ -3,7 +3,7 @@
 
 A small card says a new version is ready; you reload when it suits you.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Web apps that are released often and stay open in a tab for days.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody loses text to a sudden reload; Old and new versions do not run side by side for weeks; Can turn into a must when the old version would do harm
 - Costs: One more thing that asks for attention; You must really keep the text through the reload; People press Later, so you need a second way
 - Seen in: Web apps with a service worker that follow the Workbox recipe
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/sync-presence/newer-version-waiting.html (add `?state=later`, `?state=updated`, `?state=required`, `?state=did-not-load`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/sync-presence/previews/newer-version-waiting.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/sync-presence/previews/newer-version-waiting-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/sync-presence/newer-version-waiting.html (add `?state=later`, `?state=updated`, `?state=required`, `?state=did-not-load`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/sync-presence/previews/newer-version-waiting.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/sync-presence/previews/newer-version-waiting-phone.jpg)
 
 ## Anatomy
 
@@ -80,8 +80,8 @@ The card lies across the bottom with two wide buttons. The page keeps free room 
 
 ## Also consider
 
-- [Show new updates button](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/show-new-updates.md): The list stays still. “Show 7 updates” brings in what others changed, and marks it.
-- [Planned maintenance banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
-- [Changelog and release pages](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages.md): See what changed, whether it matters to me, and what I have to do.
-- Alternative to [Stale content while refreshing](https://mj1618.github.io/handfeel-ui-library/index/types/loading/keep-the-old.md) in Loading states: The old rows stay on screen, greyed out, until the new rows replace them.
-- Alternative to [Unsupported browser notice](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/unsupported-browser.md) in Error and no-access pages: Says what this browser or screen lacks, how to update, and how to go on elsewhere.
+- [Show new updates button](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence/show-new-updates.md): The list stays still. “Show 7 updates” brings in what others changed, and marks it.
+- [Planned maintenance banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
+- [Changelog and release pages](https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages.md): See what changed, whether it matters to me, and what I have to do.
+- Alternative to [Stale content while refreshing](https://mj1618.github.io/handfeel-ux-library/index/types/loading/keep-the-old.md) in Loading states: The old rows stay on screen, greyed out, until the new rows replace them.
+- Alternative to [Unsupported browser notice](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/unsupported-browser.md) in Error and no-access pages: Says what this browser or screen lacks, how to update, and how to go on elsewhere.

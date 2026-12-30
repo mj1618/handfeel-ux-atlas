@@ -5,7 +5,7 @@ See a product from all sides before buying it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 7 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: product gallery, product image gallery, image carousel, product carousel, thumbnail gallery, product photos, PDP gallery, media gallery, image slider, product media, variant images, shoppable video, product video, product clip, floating video, video carousel, shoppable reels.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -34,37 +34,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Main picture with thumbnails (`main-picture-with-thumbnails`)
 
 One large picture with small ones beside or below it; press a small one to change it. Best for: Nearly every shop, above all on a computer. Avoid when: You have one or two pictures, or people visit almost only by phone.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries/main-picture-with-thumbnails.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/previews/main-picture-with-thumbnails.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/previews/main-picture-with-thumbnails-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/main-picture-with-thumbnails.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries/main-picture-with-thumbnails.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/previews/main-picture-with-thumbnails.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/previews/main-picture-with-thumbnails-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/main-picture-with-thumbnails.html)
 
 ### 2. Swipe gallery with dots (`swipe-with-dots`)
 
 Pictures in a row to swipe through; dots and a count show where you are. Best for: Phones and apps, with three to ten pictures. Avoid when: People compare details on a computer: they cannot see what the next picture is.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries/swipe-with-dots.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/previews/swipe-with-dots.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/previews/swipe-with-dots-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/swipe-with-dots.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries/swipe-with-dots.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/previews/swipe-with-dots.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/previews/swipe-with-dots-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/swipe-with-dots.html)
 
 ### 3. Grid of pictures (`grid-of-pictures`)
 
 Large pictures in two columns; scroll to see them while price and button stay beside. Best for: Fashion, furniture and art with five or more very good pictures. Avoid when: Pictures are small, few or alike, or the text matters more than the look.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries/grid-of-pictures.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/previews/grid-of-pictures.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/previews/grid-of-pictures-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/grid-of-pictures.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries/grid-of-pictures.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/previews/grid-of-pictures.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/previews/grid-of-pictures-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/grid-of-pictures.html)
 
 ### 4. Gallery that follows the colour (`pictures-per-colour`)
 
 Choose a colour and every picture changes to it, while you stay on the same view. Best for: Clothing, furniture, paint and cases: anything sold in three to eight colours. Avoid when: Colours hardly differ, or you only have one picture per colour.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries/pictures-per-colour.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/previews/pictures-per-colour.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/previews/pictures-per-colour-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/pictures-per-colour.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries/pictures-per-colour.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/previews/pictures-per-colour.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/previews/pictures-per-colour-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/pictures-per-colour.html)
 
 ### 5. Gallery with video and 360-degree view (`pictures-and-video`)
 
 A short film and a turning view stand among the pictures, each clearly marked. Best for: Things that move, fold, light up or are seen from all sides. Avoid when: The film would only show the same as the pictures, or loads slowly for your visitors.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries/pictures-and-video.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/previews/pictures-and-video.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/previews/pictures-and-video-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/pictures-and-video.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries/pictures-and-video.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/previews/pictures-and-video.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/previews/pictures-and-video-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/pictures-and-video.html)
 
 ### 6. Shoppable product video (`product-video`)
 
 Short upright films of the product in use; choose a size and add it while you watch. Best for: Clothes, cosmetics, tools and toys: things people want to see on somebody or at work before they buy. Avoid when: You have one film, or it has to explain something step by step. Then put it among the pictures, or use a normal video with chapters.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries/product-video.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/previews/product-video.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/previews/product-video-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/product-video.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries/product-video.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/previews/product-video.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/previews/product-video-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/product-video.html)
 
 ### 7. Gallery with categories (`gallery-by-category`)
 
 Tabs such as Outside, Worn, Details and Customers sort a large set of pictures. Best for: Twelve or more pictures: homes, cars, hotels, equipment, clothing with customer photos. Avoid when: There are fewer than ten pictures: the tabs are then more work than looking.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries/gallery-by-category.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/previews/gallery-by-category.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/previews/gallery-by-category-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/gallery-by-category.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries/gallery-by-category.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/previews/gallery-by-category.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/previews/gallery-by-category-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/gallery-by-category.html)
 
 ## Pitfalls
 
@@ -82,6 +82,6 @@ Tabs such as Outside, Worn, Details and Customers sort a large set of pictures. 
 
 ## Often used with it
 
-[Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md), [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages.md), [Size, colour and option pickers](https://mj1618.github.io/handfeel-ui-library/index/types/product-option-pickers.md), [Product image zoom and size views](https://mj1618.github.io/handfeel-ui-library/index/types/product-zoom.md), [Related products and add-ons](https://mj1618.github.io/handfeel-ui-library/index/types/related-products.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md), [Videos inside a page](https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages.md)
+[Product pages](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages.md), [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages.md), [Size, colour and option pickers](https://mj1618.github.io/handfeel-ux-library/index/types/product-option-pickers.md), [Product image zoom and size views](https://mj1618.github.io/handfeel-ux-library/index/types/product-zoom.md), [Related products and add-ons](https://mj1618.github.io/handfeel-ux-library/index/types/related-products.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers.md), [Videos inside a page](https://mj1618.github.io/handfeel-ux-library/index/types/videos-in-pages.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=product-galleries. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=product-galleries. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries.json

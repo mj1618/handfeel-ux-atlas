@@ -3,7 +3,7 @@
 
 The result appears next to the button you pressed, with Undo or a fix.
 
-One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md
+One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages.md
 Rebuild it with the product's own components. 
 
 - Best for: Results of one small action: save, send, book, refund, mark as done.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Seen without searching, because the eye is already there; Several results can stand at once without a mix-up; Reason and fix on one line, so a failure costs one more press
 - Costs: Needs free room beside or below every button; No total: with several failures, people count the messages themselves; Missed when the person has already scrolled on; Gone after the page is left, so big results also need a record
 - Seen in: GitHub Primer (InlineMessage next to a button, below a field or in a table)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/at-the-control.html (add `?state=before`, `?state=failed`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/at-the-control.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/at-the-control-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/inline-messages/at-the-control.html (add `?state=before`, `?state=failed`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/inline-messages/previews/at-the-control.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/inline-messages/previews/at-the-control-phone.jpg)
 
 ## Anatomy
 
@@ -81,14 +81,14 @@ The message moves below its button, 8 px under it, and what is below moves down.
 
 ## Also consider
 
-- [Toast with undo](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/toast-with-undo.md) in Toasts and undo messages: Says what happened and gives you a few seconds to take it back.
-- [Inline confirmation](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/inline-confirmation.md) in Toasts and undo messages: No toast: the row or button you pressed says it worked, with Undo beside it.
-- [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
-- [Undo instead of confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
-- [Alert box](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/note-in-the-section.md): A box above the content with an icon, a title, one line of text and an action.
-- Alternative to [Help after an error](https://mj1618.github.io/handfeel-ui-library/index/types/help-blocks/help-after-an-error.md) in Need help blocks and help menus: When something fails twice, help appears there with a reference for the call.
-- Alternative to [Limit warning in context](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/told-in-time.md) in Usage and limits: When an upload will not fit, it says so before it starts and offers ways to finish.
-- Alternative to [Blocked permission help](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/blocked-permission-help.md) in Device permission prompts: Says it is blocked, shows the steps for this browser, and goes on by itself once allowed.
+- [Toast with undo](https://mj1618.github.io/handfeel-ux-library/index/types/toasts/toast-with-undo.md) in Toasts and undo messages: Says what happened and gives you a few seconds to take it back.
+- [Inline confirmation](https://mj1618.github.io/handfeel-ux-library/index/types/toasts/inline-confirmation.md) in Toasts and undo messages: No toast: the row or button you pressed says it worked, with Undo beside it.
+- [Inline validation on blur](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
+- [Undo instead of confirm](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
+- [Alert box](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages/note-in-the-section.md): A box above the content with an icon, a title, one line of text and an action.
+- Alternative to [Help after an error](https://mj1618.github.io/handfeel-ux-library/index/types/help-blocks/help-after-an-error.md) in Need help blocks and help menus: When something fails twice, help appears there with a reference for the call.
+- Alternative to [Limit warning in context](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/told-in-time.md) in Usage and limits: When an upload will not fit, it says so before it starts and offers ways to finish.
+- Alternative to [Blocked permission help](https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts/blocked-permission-help.md) in Device permission prompts: Says it is blocked, shows the steps for this browser, and goes on by itself once allowed.
 
 ## Tested by agents, not by people
 

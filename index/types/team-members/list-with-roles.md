@@ -3,7 +3,7 @@
 
 Everyone in one table. Change a role in the row, and see open invitations on top.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/team-members.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams of any size where each person has one role for the whole product.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One look answers who is in, as what, and who never came; A role changes in two presses once the person is found, with undo; Works for 3 people and for 600
 - Costs: One role per person, so exceptions have no place; A quick change can be a wrong change: undo and a question for owners are needed; Removing somebody ends the access, but their work stays in their name; A long pasted list is corrected one mistake at a time in a single line
 - Seen in: Vercel, Cloudflare, Notion
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/list-with-roles.html (add `?state=last-owner`, `?state=many`, `?state=just-you`, `?state=no-permission`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/list-with-roles.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/list-with-roles-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/team-members/list-with-roles.html (add `?state=last-owner`, `?state=many`, `?state=just-you`, `?state=no-permission`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/team-members/previews/list-with-roles.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/team-members/previews/list-with-roles-phone.jpg)
 
 ## Anatomy
 
@@ -84,19 +84,19 @@ Each row becomes a card: person on top with the menu at the right, below it last
 
 ## The same job elsewhere
 
-- phone: The same list as two-line rows. The role opens a sheet of choices. See [Two-line mobile rows](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/two-line-rows.md) in Tables on small screens: Each row becomes a two-line list item. Press it to see every field.
-- tablet: A list at the left and the chosen person at the right use the width better. See [Member page with access by location](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/member-page.md): Open one person, set what they may do in each location, then save.
+- phone: The same list as two-line rows. The role opens a sheet of choices. See [Two-line mobile rows](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/two-line-rows.md) in Tables on small screens: Each row becomes a two-line list item. Press it to see every field.
+- tablet: A list at the left and the chosen person at the right use the width better. See [Member page with access by location](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/member-page.md): Open one person, set what they may do in each location, then save.
 - terminal: A list command with a role filter, and one command to set a role, with a yes for owners.
 
 ## Also consider
 
-- [Member page with access by location](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/member-page.md): Open one person, set what they may do in each location, then save.
-- [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/directory-groups.md): Give each company directory group a role. People come, change and go with the group.
-- [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md) in Sharing and access: Add names, choose view, comment or edit, and see everyone who has access.
-- [Predefined roles](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/ready-roles.md) in Roles and permissions: Pick a role by reading what it can and cannot do, then give it to someone.
-- Alternative to [Pending invitations list](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/pending-invites.md): Everybody who has not accepted yet, with Send again, Copy link and Cancel in each row.
-- Alternative to [Seat pool](https://mj1618.github.io/handfeel-ui-library/index/types/seats-licences/seat-pool.md) in Seats and licences: Seats bought, in use and free on top; give or take back a seat in each row below.
-- Alternative to [Offboard a member](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/someone-is-leaving.md): Choose who takes over the work and when access ends, then remove the person.
+- [Member page with access by location](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/member-page.md): Open one person, set what they may do in each location, then save.
+- [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/directory-groups.md): Give each company directory group a role. People come, change and go with the group.
+- [Invite people with roles](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/people-and-roles.md) in Sharing and access: Add names, choose view, comment or edit, and see everyone who has access.
+- [Predefined roles](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/ready-roles.md) in Roles and permissions: Pick a role by reading what it can and cannot do, then give it to someone.
+- Alternative to [Pending invitations list](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/pending-invites.md): Everybody who has not accepted yet, with Send again, Copy link and Cancel in each row.
+- Alternative to [Seat pool](https://mj1618.github.io/handfeel-ux-library/index/types/seats-licences/seat-pool.md) in Seats and licences: Seats bought, in use and free on top; give or take back a seat in each row below.
+- Alternative to [Offboard a member](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/someone-is-leaving.md): Choose who takes over the work and when access ends, then remove the person.
 
 ## Tested by agents, not by people
 

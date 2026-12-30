@@ -3,7 +3,7 @@
 
 One button switches the same items between picture cards and rows.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/card-grids.md
 Rebuild it with the product's own components. 
 
 - Best for: Files, products, homes and projects that some people browse and others look up
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Both ways of looking are served; The list compares and sorts figures in one or two presses; Search, filter, order and place are kept
 - Costs: Two layouts to design, test and maintain; Many people never touch the toggle, so the first view matters most; One more control in the toolbar
 - Seen in: Cloudscape
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/grid-or-list.html (add `?state=grid`, `?state=filtered-list`, `?state=filtered-grid`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/grid-or-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/grid-or-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/card-grids/grid-or-list.html (add `?state=grid`, `?state=filtered-list`, `?state=filtered-grid`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/card-grids/previews/grid-or-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/card-grids/previews/grid-or-list-phone.jpg)
 
 ## Anatomy
 
@@ -72,19 +72,19 @@ Search and the toggle share the first line of the toolbar, and the toggle shows 
 
 ## The same job elsewhere
 
-- phone: Rows with a picture; the toggle shrinks to two icons. See [Two-line mobile rows](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/two-line-rows.md) in Tables on small screens: Each row becomes a two-line list item. Press it to see every field.
-- tablet: The list at the left with the item beside it often replaces the toggle. See [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- tv: No toggle: pictures only, details for the card in focus. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/)
-- desktop: File managers add a third view with columns of folders. See [Column browser](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/column-browser.md) in File managers: Each folder opens as a new column to the right, so the whole way stays in view.
+- phone: Rows with a picture; the toggle shrinks to two icons. See [Two-line mobile rows](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/two-line-rows.md) in Tables on small screens: Each row becomes a two-line list item. Press it to see every field.
+- tablet: The list at the left with the item beside it often replaces the toggle. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- tv: No toggle: pictures only, details for the card in focus. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
+- desktop: File managers add a third view with columns of folders. See [Column browser](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/column-browser.md) in File managers: Each folder opens as a new column to the right, so the whole way stays in view.
 
 ## Also consider
 
-- [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md): Cards of one size, with picture, name and facts always in the same place.
-- [Single-select segmented control](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/choose-one-view.md) in Segmented controls and toggles: All choices sit in one row; click one and the view changes at once.
-- [Simple table with clickable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
-- [Product list with specs](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/rows-with-facts.md) in Product lists and shop filters: One product per row, the same facts in columns. Tick a few to compare them.
-- Alternative to [Table, board and calendar switcher](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-board-and-calendar-switcher.md) in List pages (index pages): Show the same filtered records as a table, a board or a calendar.
-- Alternative to [File cards with a preview](https://mj1618.github.io/handfeel-ui-library/index/types/file-lists/file-cards-with-preview.md) in File and document lists: A small picture of the first page or photo, with the name below.
+- [Uniform card grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/even-grid.md): Cards of one size, with picture, name and facts always in the same place.
+- [Single-select segmented control](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls/choose-one-view.md) in Segmented controls and toggles: All choices sit in one row; click one and the view changes at once.
+- [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
+- [Product list with specs](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/rows-with-facts.md) in Product lists and shop filters: One product per row, the same facts in columns. Tick a few to compare them.
+- Alternative to [Table, board and calendar switcher](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/table-board-and-calendar-switcher.md) in List pages (index pages): Show the same filtered records as a table, a board or a calendar.
+- Alternative to [File cards with a preview](https://mj1618.github.io/handfeel-ux-library/index/types/file-lists/file-cards-with-preview.md) in File and document lists: A small picture of the first page or photo, with the name below.
 
 ## Tested by agents, not by people
 

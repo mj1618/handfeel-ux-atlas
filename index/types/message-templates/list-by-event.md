@@ -3,7 +3,7 @@
 
 All messages in the order a customer gets them, each with a switch, last sent and edited.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-templates.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-templates.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The entry page of every product that sends more than four messages by itself: bookings, invoices, orders, accounts.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows what customers get, which most owners do not know; Turning a message off takes one press and says what follows; Failed messages show where people already look
 - Costs: Says nothing about the words until you open one; Needs one of the other options to edit anything longer than a few lines; A long list when every message has three channels
 - Seen in: Fresha automations: messages by event, with edit, disable and reset, Auth0 email templates: “Sent when” and “Contains” for each, Stripe customer emails, turned on one by one
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/message-templates/list-by-event.html (add `?state=message-open`, `?state=editing`, `?state=not-delivered`, `?state=nothing-sent-yet`, `?state=nothing-found`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/message-templates/previews/list-by-event.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/message-templates/previews/list-by-event-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/message-templates/list-by-event.html (add `?state=message-open`, `?state=editing`, `?state=not-delivered`, `?state=nothing-sent-yet`, `?state=nothing-found`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/message-templates/previews/list-by-event.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/message-templates/previews/list-by-event-phone.jpg)
 
 ## Anatomy
 
@@ -78,6 +78,6 @@ Each row becomes two parts: name, event and last sent on the left, the switch on
 
 ## Also consider
 
-- [Notification switch list](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/switch-list.md) in Notification preferences: One switch for each kind of notification, and all go to the same places.
-- [Drip sequence builder](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns/steps-over-days.md) in Email campaigns and sequences: Emails on a line of days, with the wait before each, who is waiting, and what ends it.
-- [Payment reminder schedule](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/payment-reminder-schedule.md) in Payments in and reminders: Reminders stand on a line around the due date. Press one to change its day and words.
+- [Notification switch list](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/switch-list.md) in Notification preferences: One switch for each kind of notification, and all go to the same places.
+- [Drip sequence builder](https://mj1618.github.io/handfeel-ux-library/index/types/campaigns/steps-over-days.md) in Email campaigns and sequences: Emails on a line of days, with the wait before each, who is waiting, and what ends it.
+- [Payment reminder schedule](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/payment-reminder-schedule.md) in Payments in and reminders: Reminders stand on a line around the due date. Press one to change its day and words.

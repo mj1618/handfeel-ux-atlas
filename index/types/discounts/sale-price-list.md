@@ -3,7 +3,7 @@
 
 A table of products with old price, sale price and what you keep on each.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/discounts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/discounts.md
 Rebuild it with the product's own components. 
 
 - Best for: Seasonal sales and clearances where the lower price shows in the shop itself.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shoppers see the price at once and type nothing; One percentage for all, and a price of your own where it does not fit; What is left on each product stands beside its price
 - Costs: Somebody has to choose the products; Everybody gets it, and codes may still come off on top. The list does not show that; Slow above about a hundred products without filters
 - Seen in: PromoOS, WooCommerce
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/sale-price-list.html (add `?state=empty`, `?state=on-now`, `?state=ended`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/previews/sale-price-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/previews/sale-price-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/discounts/sale-price-list.html (add `?state=empty`, `?state=on-now`, `?state=ended`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/discounts/previews/sale-price-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/discounts/previews/sale-price-list-phone.jpg)
 
 ## Anatomy
 
@@ -75,17 +75,17 @@ Each product is a card: name, percent and sale price side by side, then what you
 ## The same job elsewhere
 
 - phone: One card per product with two fields.
-- tablet: Walk along the shelves: tap a product, type the sale price on the pad, go on to the next. See [Counting with a number pad on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/number-fields-on-tablet/component.json): Tap a line, type what arrived on the pad beside it, and Next takes you to the next one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/number-fields-on-tablet/)
+- tablet: Walk along the shelves: tap a product, type the sale price on the pad, go on to the next. See [Counting with a number pad on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/number-fields-on-tablet/component.json): Tap a line, type what arrived on the pad beside it, and Next takes you to the next one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/number-fields-on-tablet/)
 - kiosk: A price tag printer at the counter prints the new labels for the first morning.
 
 ## Also consider
 
-- [Discount form with summary](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/discount-form.md): Fill in the rule on the left; one sentence on the right says what shoppers get.
-- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
-- [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
-- [Product and variant editors](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md): Add a product, with its pictures, price and versions, and keep it right.
-- Alternative to [Sale products with old and new prices](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/deal-product-row.md) in Promotion and sale sections: A row of reduced products, each with old price, new price and an Add button.
-- Alternative to [Discount check on past orders](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/past-order-check.md): Move a slider and see what the discount would have cost on your own past orders.
+- [Discount form with summary](https://mj1618.github.io/handfeel-ux-library/index/types/discounts/discount-form.md): Fill in the rule on the left; one sentence on the right says what shoppers get.
+- [Editable tables](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- [Bulk actions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
+- [Product and variant editors](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors.md): Add a product, with its pictures, price and versions, and keep it right.
+- Alternative to [Sale products with old and new prices](https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections/deal-product-row.md) in Promotion and sale sections: A row of reduced products, each with old price, new price and an Add button.
+- Alternative to [Discount check on past orders](https://mj1618.github.io/handfeel-ux-library/index/types/discounts/past-order-check.md): Move a slider and see what the discount would have cost on your own past orders.
 
 ## Tested by agents, not by people
 

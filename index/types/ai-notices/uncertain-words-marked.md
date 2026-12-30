@@ -3,7 +3,7 @@
 
 Doubtful words are shaded in the text. Press one to choose another reading or type it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-notices.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Transcripts, scans turned into text, translations, notes from calls.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows exactly where to look; Two presses per word, no reading of the whole; Text can be used while some doubts remain
 - Costs: Shaded text is harder to read; Needs odds for each word, which not every model gives; A wrong word it is sure about stays unmarked
 - Seen in: Kokonut UI (component), Microsoft Document Intelligence (scores per word)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-notices/uncertain-words-marked.html (add `?state=word-open`, `?state=one-left`, `?state=all-checked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-notices/previews/uncertain-words-marked.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-notices/previews/uncertain-words-marked-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/uncertain-words-marked.html (add `?state=word-open`, `?state=one-left`, `?state=all-checked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/previews/uncertain-words-marked.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-notices/previews/uncertain-words-marked-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ More space between the lines so that words can be pressed. The readings come up 
 
 ## Also consider
 
-- [AI confidence label](https://mj1618.github.io/handfeel-ui-library/index/types/ai-notices/ai-confidence-label.md): A word such as Sure, Check or Guess on each value. Press it to see why and to fix it.
-- [Underlined corrections](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/underlined-corrections.md) in Writing and filling-in help: Mistakes are underlined as you write; press one to see the fix and change or ignore it.
-- [Voice input](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/talk-to-it.md) in Prompt boxes: Press Speak, see your words appear, fix the doubtful one, then send.
+- [AI confidence label](https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices/ai-confidence-label.md): A word such as Sure, Check or Guess on each value. Press it to see why and to fix it.
+- [Underlined corrections](https://mj1618.github.io/handfeel-ux-library/index/types/writing-help/underlined-corrections.md) in Writing and filling-in help: Mistakes are underlined as you write; press one to see the fix and change or ignore it.
+- [Voice input](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/talk-to-it.md) in Prompt boxes: Press Speak, see your words appear, fix the doubtful one, then send.

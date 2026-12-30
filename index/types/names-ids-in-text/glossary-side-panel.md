@@ -3,7 +3,7 @@
 
 A list of every hard word stays open beside the text; press a word and it jumps to it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/names-ids-in-text.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/names-ids-in-text.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Contracts, reports, courses and rules with ten or more special words
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Meanings stay in view while you read on; People can search a word that is not marked; Shows where in the text a word is used
 - Costs: Takes a third of the width; The eye has to travel to the side and back
 - Seen in: The US election commission’s site uses a glossary panel with a filter; its code is open and is called glossary-panel
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/names-ids-in-text/glossary-side-panel.html (add `?state=closed`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/names-ids-in-text/previews/glossary-side-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/names-ids-in-text/previews/glossary-side-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/names-ids-in-text/glossary-side-panel.html (add `?state=closed`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/names-ids-in-text/previews/glossary-side-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/names-ids-in-text/previews/glossary-side-panel-phone.jpg)
 
 ## Anatomy
 
@@ -71,6 +71,6 @@ The panel is a sheet over the lower 46% of the screen. The text above it stays r
 
 ## Also consider
 
-- [Glossary tooltip](https://mj1618.github.io/handfeel-ui-library/index/types/names-ids-in-text/glossary-tooltip.md): A dotted underline marks the word; point at it or press it and a small card explains it.
-- [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
-- [Article with sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/article-with-sticky-contents.md) in Article and blog post pages: A list of the headings stays beside the text and marks the part you are reading.
+- [Glossary tooltip](https://mj1618.github.io/handfeel-ux-library/index/types/names-ids-in-text/glossary-tooltip.md): A dotted underline marks the word; point at it or press it and a small card explains it.
+- [Documentation pages](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
+- [Article with sticky table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/article-with-sticky-contents.md) in Article and blog post pages: A list of the headings stays beside the text and marks the part you are reading.

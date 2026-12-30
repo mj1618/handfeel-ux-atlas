@@ -3,7 +3,7 @@
 
 The list stays at the left; the chosen result is open beside it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Messages, documents, tickets and candidates, where the title does not tell enough
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No going in and out: Down shows the next result; The words are found inside the text, with next and previous; The list never loses its place
 - Costs: The list is narrow, so fewer facts per row and room for two short menus; On a phone it falls back to a plain list and gains nothing; Each kind needs a preview, and some files have none
 - Seen in: iManage Insight+, Canon document management
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/results-with-preview-pane.html (add `?state=order`, `?state=no-preview`, `?state=no-match`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/results-with-preview-pane.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/results-with-preview-pane-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/search-results-pages/results-with-preview-pane.html (add `?state=order`, `?state=no-preview`, `?state=no-match`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/search-results-pages/previews/results-with-preview-pane.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/search-results-pages/previews/results-with-preview-pane-phone.jpg)
 
 ## Anatomy
 
@@ -70,18 +70,18 @@ Only the list. A row opens the full page with Back to results, "2 of 178", and p
 
 ## The same job elsewhere
 
-- phone: Full pages with previous and next in place of the pane. See [Previous and next record](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/previous-and-next-record.md) in Pagination and loading more: From an open record, go straight to the next one, with "14 of 48" beside it.
-- terminal: List at the left, preview at the right, narrowed while typing. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/)
-- tablet: Both panes sideways, one at a time upright. See [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- phone: Full pages with previous and next in place of the pane. See [Previous and next record](https://mj1618.github.io/handfeel-ux-library/index/types/pagination/previous-and-next-record.md) in Pagination and loading more: From an open record, go straight to the next one, with "14 of 48" beside it.
+- terminal: List at the left, preview at the right, narrowed while typing. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
+- tablet: Both panes sideways, one at a time upright. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 
 ## Also consider
 
-- [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- [Table with side peek](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
-- [Simple results list](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/simple-results-list.md): One list, best match first, with three small menus to narrow it.
-- Alternative to [Template preview and use](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-preview-and-use.md) in Template gallery pages: Names at the left, a large live preview at the right that takes your name and dates.
-- Alternative to [Matching passages inside each document](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/matching-passages-inside-documents.md): Each document lists the places where your words stand. Press one to open it there.
-- Alternative to [Job list with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/job-list-with-detail-panel.md) in Job board and careers pages: Jobs in a list at the left. Press one and all of it opens at the right.
+- [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- [Table with side peek](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
+- [Simple results list](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/simple-results-list.md): One list, best match first, with three small menus to narrow it.
+- Alternative to [Template preview and use](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/template-preview-and-use.md) in Template gallery pages: Names at the left, a large live preview at the right that takes your name and dates.
+- Alternative to [Matching passages inside each document](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/matching-passages-inside-documents.md): Each document lists the places where your words stand. Press one to open it there.
+- Alternative to [Job list with detail panel](https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages/job-list-with-detail-panel.md) in Job board and careers pages: Jobs in a list at the left. Press one and all of it opens at the right.
 
 ## Tested by agents, not by people
 

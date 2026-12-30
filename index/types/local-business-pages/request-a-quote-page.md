@@ -3,7 +3,7 @@
 
 Two questions and a photo. It says the usual cost and by when you get a price.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Builders, plumbers, movers, tailors, event and colour work: jobs priced one by one
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Enquiries that can be answered without calling back; A usual range filters out people with another budget; Photos save a visit
 - Costs: No price and no booking today; Somebody has to answer in time, every day; More to fill in than on any other of these pages; People who need something with a fixed price see the wrong range first
 - Seen in: ServiceM8 online enquiry (job description, address, photos), Salon colour consultation forms on Jotform (photos of hair now and wanted, reply in two working days)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/request-a-quote-page.html (add `?state=photos-added`, `?state=invalid`, `?state=sent`, `?state=outside-area`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/previews/request-a-quote-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/previews/request-a-quote-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/local-business-pages/request-a-quote-page.html (add `?state=photos-added`, `?state=invalid`, `?state=sent`, `?state=outside-area`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/local-business-pages/previews/request-a-quote-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/local-business-pages/previews/request-a-quote-page-phone.jpg)
 
 ## Anatomy
 
@@ -81,18 +81,18 @@ One column. The range stands directly under the cards, what happens next follows
 ## The same job elsewhere
 
 - phone: The camera opens from the photo field, and the answer comes as a text with Accept.
-- email: The answer: one price, what is included, two or three times as links. See [Quote with e-signature](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/read-and-sign.md) in Quotes and approvals by customers: One page with the work and the price, and a box beside it to type or draw a signature.
+- email: The answer: one price, what is included, two or three times as links. See [Quote with e-signature](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/read-and-sign.md) in Quotes and approvals by customers: One page with the work and the price, and a box beside it to type or draw a signature.
 - tablet: For the person who answers: photos large at the left, price and times at the right.
 
 ## Also consider
 
-- [Contact form with details beside](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-form-with-details-beside.md) in Contact pages: A short form on one side, with phone, email, hours and addresses beside it.
-- [Lead capture page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
-- [Good, better, best packages](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/good-better-best.md) in Quotes and approvals by customers: Three versions side by side, extras to tick, and a total that follows.
-- [Service and price list page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/service-and-price-list-page.md): Every service with its time and price. Add one or more, see the total, then pick a time.
-- Alternative to [Single service page](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/single-service-page.md) in Services sections and pages: One service in full: cost, what is in it, steps, who does it, with the enquiry beside it.
-- Alternative to [Hero with a form](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/form-in-the-hero.md) in Hero sections: The promise on the left, a short form on the right. Sending it is the main action.
-- Alternative to [Quote request form on one page](https://mj1618.github.io/handfeel-ui-library/index/types/enquiry-forms/quote-request-form.md) in Enquiry and quote request forms: All details on one page, and beside it what you get back for them: questions, a range or a price.
+- [Contact form with details beside](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-form-with-details-beside.md) in Contact pages: A short form on one side, with phone, email, hours and addresses beside it.
+- [Lead capture page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
+- [Good, better, best packages](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/good-better-best.md) in Quotes and approvals by customers: Three versions side by side, extras to tick, and a total that follows.
+- [Service and price list page](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/service-and-price-list-page.md): Every service with its time and price. Add one or more, see the total, then pick a time.
+- Alternative to [Single service page](https://mj1618.github.io/handfeel-ux-library/index/types/services-pages/single-service-page.md) in Services sections and pages: One service in full: cost, what is in it, steps, who does it, with the enquiry beside it.
+- Alternative to [Hero with a form](https://mj1618.github.io/handfeel-ux-library/index/types/heroes/form-in-the-hero.md) in Hero sections: The promise on the left, a short form on the right. Sending it is the main action.
+- Alternative to [Quote request form on one page](https://mj1618.github.io/handfeel-ux-library/index/types/enquiry-forms/quote-request-form.md) in Enquiry and quote request forms: All details on one page, and beside it what you get back for them: questions, a range or a price.
 
 ## Tested by agents, not by people
 

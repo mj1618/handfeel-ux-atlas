@@ -3,7 +3,7 @@
 
 The phone lies in raked sand among stones; pale, slow and quiet, ending in the same garden at night.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-download-designs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/app-download-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps for rest, sleep, breathing, reading, journals, therapy and anything that promises less noise.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The page already feels like the app before a word is read; One picture language carries hero, features, dividers and footer; Few words, so each one is read
 - Costs: Needs an artist or careful generated drawing; stock photos of stones ruin it; Few features and little proof on the first screen; Large empty areas make a long page on a phone
 - Seen in: Portal: one landscape, wide letter spacing and a small serif headline on a dark ground, Endel: near-black page, one short sentence and one outlined button above the devices, Headspace: soft colour field, two-line headline and one button, then the choice of a mood
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/app-download-designs/calm-wellness-app-page.html (add `?state=wrong-number`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/app-download-designs/previews/calm-wellness-app-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/app-download-designs/previews/calm-wellness-app-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/app-download-designs/calm-wellness-app-page.html (add `?state=wrong-number`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/app-download-designs/previews/calm-wellness-app-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/app-download-designs/previews/calm-wellness-app-page-phone.jpg)
 
 ## Anatomy
 
@@ -83,6 +83,6 @@ At 390 px words and button come first, the phone fills the width under them, sto
 
 ## Also consider
 
-- [Phone on a colour field](https://mj1618.github.io/handfeel-ui-library/index/types/app-download-designs/phone-in-colour-field.md): One big phone on one flat, loud colour, and the colour changes with what is on the screen.
-- [Wall of widgets page](https://mj1618.github.io/handfeel-ui-library/index/types/app-download-designs/widget-wall-page.md): The whole page is one wall of coloured widgets; tap the ones you want and they land on the phone.
-- [Full-picture landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/full-picture-landing-page.md) in Landing page designs: One large scene fills the first screen, text sits on it, and a picture leads every section.
+- [Phone on a colour field](https://mj1618.github.io/handfeel-ux-library/index/types/app-download-designs/phone-in-colour-field.md): One big phone on one flat, loud colour, and the colour changes with what is on the screen.
+- [Wall of widgets page](https://mj1618.github.io/handfeel-ux-library/index/types/app-download-designs/widget-wall-page.md): The whole page is one wall of coloured widgets; tap the ones you want and they land on the phone.
+- [Full-picture landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/full-picture-landing-page.md) in Landing page designs: One large scene fills the first screen, text sits on it, and a picture leads every section.

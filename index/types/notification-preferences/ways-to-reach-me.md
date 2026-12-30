@@ -3,7 +3,7 @@
 
 Each way to reach you as a row: whether it works, a test button, and how to repair it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products whose news must arrive: on-call alerts, payments, bookings, security, deliveries.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A test shows that it arrives, before it matters; A blocked phone or browser is seen here, with the steps to lift it; A new channel can be set up at the moment somebody chooses it
 - Costs: Says where, but not which news: it needs one of the others beside it; Text messages and calls cost money per message; Every channel needs its own help text
 - Seen in: PagerDuty, Grafana
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/ways-to-reach-me.html (add `?state=did-it-arrive`, `?state=did-not-arrive`, `?state=enter-code`, `?state=asked-when-needed`, `?state=only-email`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/ways-to-reach-me.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/ways-to-reach-me-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/notification-preferences/ways-to-reach-me.html (add `?state=did-it-arrive`, `?state=did-not-arrive`, `?state=enter-code`, `?state=asked-when-needed`, `?state=only-email`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/notification-preferences/previews/ways-to-reach-me.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/notification-preferences/previews/ways-to-reach-me-phone.jpg)
 
 ## Anatomy
 
@@ -74,13 +74,13 @@ Test and menu stand under the text of each row. The lists are full width under t
 
 ## The same job elsewhere
 
-- phone: The same rows. The app itself knows whether notifications are allowed and opens the right page of the phone’s settings. See [Settings in a phone app](https://mj1618.github.io/handfeel-ui-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/settings-pages-on-phone/)
+- phone: The same rows. The app itself knows whether notifications are allowed and opens the right page of the phone’s settings. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/)
 - watch: Only the test itself: it arrives with “Yes, I got it”, which ticks the row on the screen.
 - voice: A test call reads one sentence and asks to press 1, which confirms the number.
 
 ## Also consider
 
-- [Notify by email only if not seen](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/email-if-not-seen.md): News shows in the app first, then on the phone, then by email, only while you have not seen it.
-- [Notification matrix](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/grid-of-kinds.md): A table: kinds of notifications down, channels across, a box where they meet.
-- [Verify a phone number](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/verify-a-phone-number.md) in Connecting and verifying domains, banks and email: We text, call or message a 6-digit code to your number, and you type it here.
-- [Several phones and emails](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields/several-phones-and-emails.md) in Name, title, email, username and web address fields: A list of numbers and addresses, each with a kind, one marked as main.
+- [Notify by email only if not seen](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/email-if-not-seen.md): News shows in the app first, then on the phone, then by email, only while you have not seen it.
+- [Notification matrix](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/grid-of-kinds.md): A table: kinds of notifications down, channels across, a box where they meet.
+- [Verify a phone number](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/verify-a-phone-number.md) in Connecting and verifying domains, banks and email: We text, call or message a 6-digit code to your number, and you type it here.
+- [Several phones and emails](https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields/several-phones-and-emails.md) in Name, title, email, username and web address fields: A list of numbers and addresses, each with a kind, one marked as main.

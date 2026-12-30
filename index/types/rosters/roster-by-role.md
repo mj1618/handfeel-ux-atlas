@@ -3,7 +3,7 @@
 
 Rows are the shifts you need, by role. Press an empty one to see who can work it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rosters.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/rosters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Places where certain posts must be filled every day: kitchens, wards, counters, sites, events.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: An empty post cannot be overlooked; For each post the right people come first, with the reason against the others; Stays short however many people there are
 - Costs: One person’s week is spread over many rows; The posts must be set up first; Odd start times add rows
 - Seen in: Planday, Connecteam
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/rosters/roster-by-role.html (add `?state=nobody-yet`, `?state=nobody-free`, `?state=all-filled`, `?state=add-a-shift`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/rosters/previews/roster-by-role.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/rosters/previews/roster-by-role-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/rosters/roster-by-role.html (add `?state=nobody-yet`, `?state=nobody-free`, `?state=all-filled`, `?state=add-a-shift`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/rosters/previews/roster-by-role.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/rosters/previews/roster-by-role-phone.jpg)
 
 ## Anatomy
 
@@ -77,13 +77,13 @@ Day buttons, then the shifts of that day grouped by role, one row each with time
 
 ## The same job elsewhere
 
-- phone: Posts of one day as a list, people for the post in a sheet. See [List and detail on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/list-and-detail-on-phone/)
-- tablet: Table left, people right, both reachable with the thumbs. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/)
-- tv: Today’s posts on the wall with who stands where; an open one is the only thing with colour. See [Board on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/kanban-on-tv/)
+- phone: Posts of one day as a list, people for the post in a sheet. See [List and detail on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/)
+- tablet: Table left, people right, both reachable with the thumbs. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/)
+- tv: Today’s posts on the wall with who stands where; an open one is the only thing with colour. See [Board on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/kanban-on-tv/)
 
 ## Also consider
 
-- [Weekly roster grid](https://mj1618.github.io/handfeel-ui-library/index/types/rosters/weekly-roster-grid.md): A row per person, a column per day. Type 7-3 in a field to give somebody a shift.
-- [Roster with staffing demand](https://mj1618.github.io/handfeel-ui-library/index/types/rosters/roster-with-staffing-demand.md): One day by the hour: a line of how many you need, and the shifts that fill it.
-- [Find cover for a shift](https://mj1618.github.io/handfeel-ui-library/index/types/rosters/find-shift-cover.md): Somebody is off sick: pick from people ranked by rest, hours and cost, and ask them.
-- [Staff columns day view](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/staff-columns-day.md) in Team and resource planners: The appointment book: a column per person, hours down the side. Press a free time to book it.
+- [Weekly roster grid](https://mj1618.github.io/handfeel-ux-library/index/types/rosters/weekly-roster-grid.md): A row per person, a column per day. Type 7-3 in a field to give somebody a shift.
+- [Roster with staffing demand](https://mj1618.github.io/handfeel-ux-library/index/types/rosters/roster-with-staffing-demand.md): One day by the hour: a line of how many you need, and the shifts that fill it.
+- [Find cover for a shift](https://mj1618.github.io/handfeel-ux-library/index/types/rosters/find-shift-cover.md): Somebody is off sick: pick from people ranked by rest, hours and cost, and ask them.
+- [Staff columns day view](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/staff-columns-day.md) in Team and resource planners: The appointment book: a column per person, hours down the side. Press a free time to book it.

@@ -3,7 +3,7 @@
 
 A bar comes up with the first change: 3 unsaved changes, Discard, Save.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes.md
 Rebuild it with the product's own components. 
 
 - Best for: Settings pages and records with 5 to 50 fields that belong together: products, customers, shipping rules, company details.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing goes out half done; Everybody understands Save; Shows exactly what will change before it does; One change can be taken back without losing the others
 - Costs: Work is lost if the tab dies before Save; Needs a question on leaving; The bar takes a strip of the screen on a phone
 - Seen in: Shopify admin: save bar with Save and Discard, AWS console forms: asks before unsaved changes are lost, GitHub settings: one Save per form
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/bar-when-changed.html (add `?state=clean`, `?state=list-open`, `?state=saving`, `?state=refused`, `?state=failed`, `?state=leaving`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/bar-when-changed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/bar-when-changed-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/saving-changes/bar-when-changed.html (add `?state=clean`, `?state=list-open`, `?state=saving`, `?state=refused`, `?state=failed`, `?state=leaving`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/saving-changes/previews/bar-when-changed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/saving-changes/previews/bar-when-changed-phone.jpg)
 
 ## Anatomy
 
@@ -96,13 +96,13 @@ The same bar at the bottom, 64 px high, above the keyboard when it is open. It s
 
 ## Also consider
 
-- [Edit one section at a time](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/section-by-section.md): The page shows plain text. Edit opens one section as a form, with its own Save.
-- [Autosave with a status line](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/saves-itself.md): No Save button. A line beside the title says Saving, Saved or Not saved.
-- [Toggle switch](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/switch-saves-itself.md) in Checkboxes and switches: Slide it on or off; it saves by itself, so there is no Save button.
-- [Undo instead of confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
-- Alternative to [Save and Cancel buttons](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/save-button.md): Save and Cancel stand under the form. The result appears right beside them.
-- Alternative to [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
-- Alternative to [Two-column edit page](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/two-column-edit-page.md) in Form layouts: Main fields in a wide column, status, dates and owner in a narrow one beside it.
+- [Edit one section at a time](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/section-by-section.md): The page shows plain text. Edit opens one section as a form, with its own Save.
+- [Autosave with a status line](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/saves-itself.md): No Save button. A line beside the title says Saving, Saved or Not saved.
+- [Toggle switch](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/switch-saves-itself.md) in Checkboxes and switches: Slide it on or off; it saves by itself, so there is no Save button.
+- [Undo instead of confirm](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
+- Alternative to [Save and Cancel buttons](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/save-button.md): Save and Cancel stand under the form. The result appears right beside them.
+- Alternative to [Settings with side menu](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
+- Alternative to [Two-column edit page](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/two-column-edit-page.md) in Form layouts: Main fields in a wide column, status, dates and owner in a narrow one beside it.
 
 ## Tested by agents, not by people
 

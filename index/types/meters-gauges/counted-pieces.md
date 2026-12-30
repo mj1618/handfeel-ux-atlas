@@ -3,7 +3,7 @@
 
 Seven of ten as separate pieces; each is a real thing you can press to see.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/meters-gauges.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/meters-gauges.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small numbers of real things: orders to pack, steps, seats, invoices, signatures.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Can be counted, so no percentage is needed; Shows a half done or stuck one in its place; A piece can be opened
 - Costs: Stops working after about 12 pieces; On a phone ten pieces are narrow targets; Without names it does not say which ones are done
 - Seen in: GitHub ("4 of 12 tasks completed" on a bar), Grafana (gauge cut into equal segments)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/meters-gauges/counted-pieces.html (add `?state=one-open`, `?state=all-done`, `?state=nothing-done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/meters-gauges/previews/counted-pieces.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/meters-gauges/previews/counted-pieces-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/meters-gauges/counted-pieces.html (add `?state=one-open`, `?state=all-done`, `?state=nothing-done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/meters-gauges/previews/counted-pieces.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/meters-gauges/previews/counted-pieces-phone.jpg)
 
 ## Anatomy
 
@@ -70,15 +70,15 @@ The same row with 3 px gaps and 44 px high targets. Arrow keys are replaced by p
 ## The same job elsewhere
 
 - phone: The same, with the list of things below.
-- watch: A ring cut into pieces, one for each step. See [Order tracking on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/status-trackers-on-watch/component.json): One order fills the screen: minutes left in a ring of steps. Turn the crown for the next, answer a delay with a tap. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/status-trackers-on-watch/)
+- watch: A ring cut into pieces, one for each step. See [Order tracking on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/status-trackers-on-watch/component.json): One order fills the screen: minutes left in a ring of steps. Turn the crown for the next, answer a delay with a tap. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/status-trackers-on-watch/)
 - tv: Large pieces on a packing room screen, the stuck one with its number.
 - terminal: [x][x][x][ ] 3/4.
 - paper: Boxes to tick or stamps on a card.
 
 ## Also consider
 
-- [Progress and status trackers](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
-- [Meter bar with a limit](https://mj1618.github.io/handfeel-ui-library/index/types/meters-gauges/bar-with-limit.md): A bar fills towards a limit, words say how much is left, and it changes before it is full.
-- [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
-- [Progress and long jobs](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
-- Alternative to [Level mark](https://mj1618.github.io/handfeel-ui-library/index/types/small-marks/level-mark.md) in QR codes, barcodes, date tiles, icon tiles and level marks: Bars, a battery or a shape shows low, medium or high, with a word beside it.
+- [Progress and status trackers](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
+- [Meter bar with a limit](https://mj1618.github.io/handfeel-ux-library/index/types/meters-gauges/bar-with-limit.md): A bar fills towards a limit, words say how much is left, and it changes before it is full.
+- [Setup checklists](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- [Progress and long jobs](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
+- Alternative to [Level mark](https://mj1618.github.io/handfeel-ux-library/index/types/small-marks/level-mark.md) in QR codes, barcodes, date tiles, icon tiles and level marks: Bars, a battery or a shape shows low, medium or high, with a word beside it.

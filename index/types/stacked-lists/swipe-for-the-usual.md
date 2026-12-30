@@ -3,7 +3,7 @@
 
 Swipe a row right or left to deal with it. Buttons do the same, and Undo stays in the row.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Clearing a day's list with one thumb: orders to pack, tasks, approvals, messages
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One movement or one press per row; The word and colour say what letting go will do; Undo sits in the row itself, and a count says what is left
 - Costs: Nobody finds a swipe without being shown it once; Two directions are the limit, a third action needs the row to open; On a phone the left action has no button until the row is opened
 - Seen in: Apple Mail, Spotify, Mailbox
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/swipe-for-the-usual.html (add `?state=rest`, `?state=done`, `?state=undone`, `?state=not-saved`, `?state=all-done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/swipe-for-the-usual.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/swipe-for-the-usual-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/stacked-lists/swipe-for-the-usual.html (add `?state=rest`, `?state=done`, `?state=undone`, `?state=not-saved`, `?state=all-done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/stacked-lists/previews/swipe-for-the-usual.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/stacked-lists/previews/swipe-for-the-usual-phone.jpg)
 
 ## Anatomy
 
@@ -84,21 +84,21 @@ This is the phone form. From 641 px up the round tick becomes two buttons with w
 
 ## The same job elsewhere
 
-- phone: Four actions on one row by distance and direction, for people who clear an inbox many times a day. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/)
+- phone: Four actions on one row by distance and direction, for people who clear an inbox many times a day. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
 - tablet: The same swipes on the list pane; the open record shows both buttons in full.
-- watch: One row fills the screen, two buttons under it, the crown goes to the next. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/)
-- desktop: Single keys and a next item in place of the swipe. See [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- watch: One row fills the screen, two buttons under it, the crown goes to the next. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/)
+- desktop: Single keys and a next item in place of the swipe. See [One-at-a-time review](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
 - voice: 'Adams Accounting packed.' It repeats the name and says how many are left; 'undo' takes it back.
-- Equivalent to [Tasks grouped by due date](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
-- Equivalent to [Deal list by next activity](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/list-by-next-step.md) in Sales pipelines: Deals listed by what to do next and when: overdue, today, nothing planned, later.
+- Equivalent to [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
+- Equivalent to [Deal list by next activity](https://mj1618.github.io/handfeel-ux-library/index/types/pipelines/list-by-next-step.md) in Sales pipelines: Deals listed by what to do next and when: overdue, today, nothing planned, later.
 
 ## Also consider
 
-- [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
-- [Row action with overflow menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/actions-on-the-row.md) in Menus: Each row shows its main action as a button, with the rest behind three dots.
-- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
-- [Undo instead of confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
-- Alternative to [Mobile board, one column at a time](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/one-column-at-a-time.md) in Kanban boards: Tabs pick one column. Each card has a button that sends it to the next.
+- [One-at-a-time review](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- [Row action with overflow menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/actions-on-the-row.md) in Menus: Each row shows its main action as a button, with the rest behind three dots.
+- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
+- [Undo instead of confirm](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
+- Alternative to [Mobile board, one column at a time](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/one-column-at-a-time.md) in Kanban boards: Tabs pick one column. Each card has a button that sends it to the next.
 
 ## Tested by agents, not by people
 

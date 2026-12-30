@@ -3,7 +3,7 @@
 
 A Help button in the corner opens answers for this page, and a person if they fail.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/help-centres.md
 Rebuild it with the product's own components. 
 
 - Best for: Products and shops where questions come up in the middle of something, with staff to answer.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody leaves the page, so nothing half done is lost; Suggestions fit the page without any typing; Article and chat stay open while the page behind changes; The person who answers sees the page and what was read
 - Costs: Covers a corner of the page, here the last column of a table; Needs suggestions for every page, or it feels random; Too narrow for long articles; A chat promises an answer within minutes: somebody must be there
 - Seen in: Help Scout Beacon, Intercom Messenger
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/in-the-corner.html (add `?state=closed`, `?state=article`, `?state=chat`, `?state=away`, `?state=rated`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/in-the-corner.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/in-the-corner-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-centres/in-the-corner.html (add `?state=closed`, `?state=article`, `?state=chat`, `?state=away`, `?state=rated`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-centres/previews/in-the-corner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-centres/previews/in-the-corner-phone.jpg)
 
 ## Anatomy
 
@@ -80,21 +80,21 @@ No floating button, because it covers other buttons. “Help” stands in the to
 
 ## The same job elsewhere
 
-- phone: A sheet over half the screen, so the page stays visible above it. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/)
+- phone: A sheet over half the screen, so the page stays visible above it. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/)
 - tablet: A column at the right that pushes the page aside.
-- desktop: The same corner when the chat itself is the point. See [Chat widgets and live chat](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md): Let a visitor ask for help from any page and get an answer, now or later.
+- desktop: The same corner when the chat itself is the point. See [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets.md): Let a visitor ask for help from any page and get an answer, now or later.
 - car: Left out while driving, except a button that calls.
-- voice: Speak instead of typing, and interrupt at any time. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/)
+- voice: Speak instead of typing, and interrupt at any time. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/)
 
 ## Also consider
 
-- [Search-first help centre](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/ask-first.md): One large search field on top; the best answer appears in full while you type.
-- [Chat widgets and live chat](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md): Let a visitor ask for help from any page and get an answer, now or later.
-- [Contact pages](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md): Reach the right person and know when they will answer.
-- [Help popover](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/press-for-help.md) in Tooltips and popovers: Press a small ? and a short explanation opens and stays until you close it.
-- Alternative to [Contact channels grid](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-channels-grid.md) in Contact pages: One card for each way to get in touch, with waiting time, hours and one button.
-- Alternative to [Help menu](https://mj1618.github.io/handfeel-ui-library/index/types/help-blocks/help-menu.md) in Need help blocks and help menus: A question mark in the bar opens guides, shortcuts, what is new and contact.
-- Alternative to [Help widget with search first](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/help-first-widget.md) in Chat widgets and live chat: Opens on a search and articles for this page. A person is one press below.
+- [Search-first help centre](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/ask-first.md): One large search field on top; the best answer appears in full while you type.
+- [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets.md): Let a visitor ask for help from any page and get an answer, now or later.
+- [Contact pages](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages.md): Reach the right person and know when they will answer.
+- [Help popover](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips/press-for-help.md) in Tooltips and popovers: Press a small ? and a short explanation opens and stays until you close it.
+- Alternative to [Contact channels grid](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-channels-grid.md) in Contact pages: One card for each way to get in touch, with waiting time, hours and one button.
+- Alternative to [Help menu](https://mj1618.github.io/handfeel-ux-library/index/types/help-blocks/help-menu.md) in Need help blocks and help menus: A question mark in the bar opens guides, shortcuts, what is new and contact.
+- Alternative to [Help widget with search first](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/help-first-widget.md) in Chat widgets and live chat: Opens on a search and articles for this page. A person is one press below.
 
 ## Tested by agents, not by people
 

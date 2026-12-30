@@ -3,7 +3,7 @@
 
 One line that ends in dots; press it to read everything, or let rows show 2 lines or all.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/table-cells.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/table-cells.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Notes, comments, descriptions and file names in a table that is mainly about other columns.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Rows keep one height, so the list can still be scanned; The whole text is one press away, also by touch and keyboard
 - Costs: The start of a text rarely says the most important thing; Reading several texts takes a press each, or taller rows
 - Seen in: Airtable has four row heights and expands a long text cell, Primer prefers wrapping and cuts only as a last resort
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/table-cells/long-text-cut-off.html (add `?state=two-lines`, `?state=all-lines`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-cells/previews/long-text-cut-off.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/table-cells/previews/long-text-cut-off-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/table-cells/long-text-cut-off.html (add `?state=two-lines`, `?state=all-lines`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/table-cells/previews/long-text-cut-off.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/table-cells/previews/long-text-cut-off-phone.jpg)
 
 ## Anatomy
 
@@ -69,12 +69,12 @@ Name and date on the first line, the text below over the full width, the file un
 
 ## The same job elsewhere
 
-- phone: Two lines of text under the name; press to read it all. See [Tables on small screens](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
-- watch: Leave long text out; show it when the record is open. See [List on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/)
+- phone: Two lines of text under the name; press to read it all. See [Tables on small screens](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
+- watch: Leave long text out; show it when the record is open. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
 - voice: Read the first sentence, then offer the rest.
 
 ## Also consider
 
-- [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
-- [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
-- [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
+- [Table with expandable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
+- [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.

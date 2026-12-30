@@ -3,7 +3,7 @@
 
 Opens the camera inside the field, with a frame to aim, then Retake or Use this photo.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/picture-fields.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/picture-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Damage, meters, delivered goods, receipts, identity papers and portraits for a card.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The right photo at the right moment; The frame gets people close enough; Checked at once, while it can still be repeated
 - Costs: The browser asks for permission, and a refusal is hard to undo; Webcams are poor at small print; Light, focus and direction differ on every device
 - Seen in: Fluix (camera opens from a photo field, review, next), Slack on a phone (take a photo for the profile), Bank and insurance apps (papers and damage)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/picture-fields/take-a-photo.html (add `?state=empty`, `?state=camera-open`, `?state=review`, `?state=staff-card`, `?state=camera-blocked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/picture-fields/previews/take-a-photo.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/picture-fields/previews/take-a-photo-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/picture-fields/take-a-photo.html (add `?state=empty`, `?state=camera-open`, `?state=review`, `?state=staff-card`, `?state=camera-blocked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/picture-fields/previews/take-a-photo.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/picture-fields/previews/take-a-photo-phone.jpg)
 
 ## Anatomy
 
@@ -81,10 +81,10 @@ The same steps, or the camera app of the phone. In the page, the frame may fill 
 - phone: The camera of the phone, with Retake and Use Photo.
 - tablet: The same; the round button at the right edge for the thumb.
 - kiosk: Fixed camera with an oval and a countdown.
-- desktop: Scan a code and take the photo with the phone. See [Upload from phone by QR code](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/upload-from-phone-by-qr-code.md) in File uploads: Scan a code with your phone, take a photo there, and it appears in the form on your computer.
+- desktop: Scan a code and take the photo with the phone. See [Upload from phone by QR code](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/upload-from-phone-by-qr-code.md) in File uploads: Scan a code with your phone, take a photo there, and it appears in the form on your computer.
 
 ## Also consider
 
-- [Upload from phone by QR code](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/upload-from-phone-by-qr-code.md) in File uploads: Scan a code with your phone, take a photo there, and it appears in the form on your computer.
-- [Photo list with captions](https://mj1618.github.io/handfeel-ui-library/index/types/picture-fields/photos-with-captions.md): One photo after another, each with a line of text beside it, in the order you choose.
-- [Profile picture upload](https://mj1618.github.io/handfeel-ui-library/index/types/picture-fields/profile-picture-upload.md): The round picture with Change and Remove; a chosen photo is positioned in a circle.
+- [Upload from phone by QR code](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/upload-from-phone-by-qr-code.md) in File uploads: Scan a code with your phone, take a photo there, and it appears in the form on your computer.
+- [Photo list with captions](https://mj1618.github.io/handfeel-ux-library/index/types/picture-fields/photos-with-captions.md): One photo after another, each with a line of text beside it, in the order you choose.
+- [Profile picture upload](https://mj1618.github.io/handfeel-ux-library/index/types/picture-fields/profile-picture-upload.md): The round picture with Change and Remove; a chosen photo is positioned in a circle.

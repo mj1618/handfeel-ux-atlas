@@ -3,7 +3,7 @@
 
 Try the AI on the first screen, then see examples, what it gets wrong, tests and prices.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/solution-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/solution-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A product that is mostly an AI, or an AI function sold on its own
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A result with your own words in seconds; Said limits make the rest believable; The whole site is one page to keep true
 - Costs: Every try costs money and can go wrong in public; Needs limits against misuse; Test results must be repeated with each new model
 - Seen in: Claude (box and example tasks), DeepL (translator on the page), Mistral
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/solution-pages/ai-product-website.html (add `?state=quote-ready`, `?state=not-understood`, `?state=no-tries-left`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/solution-pages/previews/ai-product-website.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/solution-pages/previews/ai-product-website-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/solution-pages/ai-product-website.html (add `?state=quote-ready`, `?state=not-understood`, `?state=no-tries-left`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/solution-pages/previews/ai-product-website.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/solution-pages/previews/ai-product-website-phone.jpg)
 
 ## Anatomy
 
@@ -76,13 +76,13 @@ Text left-aligned, box over the full width, examples below each other. Menu entr
 
 ## The same job elsewhere
 
-- phone: The box with a microphone first: notes are spoken. See [Prompt boxes](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
+- phone: The box with a microphone first: notes are spoken. See [Prompt boxes](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
 - voice: Say the note, hear the total and what to check.
 - watch: Record the note; the quote waits on the phone.
 
 ## Also consider
 
-- [Interactive hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/try-it-right-here.md) in Hero sections: A small working tool in the hero: move a slider and your own price changes at once.
-- [Interactive demo landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/interactive-demo-landing-page.md) in Landing pages: The first screen is a working tool you can use without an account.
-- [Prompt boxes](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
-- [Team chat home pages](https://mj1618.github.io/handfeel-ui-library/index/types/chat-home-pages.md): Open the chat, see what concerns you, and catch up without reading everything.
+- [Interactive hero](https://mj1618.github.io/handfeel-ux-library/index/types/heroes/try-it-right-here.md) in Hero sections: A small working tool in the hero: move a slider and your own price changes at once.
+- [Interactive demo landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/interactive-demo-landing-page.md) in Landing pages: The first screen is a working tool you can use without an account.
+- [Prompt boxes](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
+- [Team chat home pages](https://mj1618.github.io/handfeel-ux-library/index/types/chat-home-pages.md): Open the chat, see what concerns you, and catch up without reading everything.

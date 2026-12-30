@@ -3,7 +3,7 @@
 
 Countries are grouped into zones, each with its prices; places in no zone are listed last.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/rates-zones.md
 Rebuild it with the product's own components. 
 
 - Best for: Delivery prices of a shop that sends to a few regions, with one to four rates in each.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Reads like the answer to “what does delivery to Japan cost?”; Places nobody covers are visible, with the demand there; A postcode zone inside a country needs no extra concept
 - Costs: Raising all prices means opening every rate, and a change starts at once, never on a later day; Gets long above ten zones; Two zones can claim the same postcode, which needs a check
 - Seen in: Shopify, WooCommerce
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/places-with-rates.html (add `?state=editing`, `?state=overlap`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/previews/places-with-rates.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/previews/places-with-rates-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/rates-zones/places-with-rates.html (add `?state=editing`, `?state=overlap`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/rates-zones/previews/places-with-rates.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/rates-zones/previews/places-with-rates-phone.jpg)
 
 ## Anatomy
 
@@ -85,18 +85,18 @@ One column: zone name and places, then its rates over the full width. The zone p
 ## The same job elsewhere
 
 - phone: The same page in one column, with the zone form filling the screen.
-- tablet: The zones stay as a list and the open zone stands beside it. See [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- tablet: The zones stay as a list and the open zone stands beside it. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - desktop: A map can be a second view for choosing regions, never the only one.
 - terminal: A text file with one zone per block, and a command that lists countries in none.
 
 ## Also consider
 
-- [Rate table by weight and zone](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/weight-by-zone-grid.md): Weights down the side, zones across the top; type prices or paste them from a spreadsheet.
-- [Automatic rates with overrides](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/automatic-with-overrides.md): Say where you are registered; the tax rates fill themselves in, and you add only exceptions.
-- [Rule and condition builders](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
-- Alternative to [Delivery area check](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/delivery-area-check.md) in Address and place fields: Type only your postcode to see if we deliver to you, when, and for how much.
-- Alternative to [Rate tester](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/try-one-case.md): Type one order and see what it costs, which rule decided, and why the others did not.
-- Alternative to [Service area editor](https://mj1618.github.io/handfeel-ui-library/index/types/maps/service-area.md) in Maps and locations: Set where you deliver by distance, by district or by drawing, and test an address.
+- [Rate table by weight and zone](https://mj1618.github.io/handfeel-ux-library/index/types/rates-zones/weight-by-zone-grid.md): Weights down the side, zones across the top; type prices or paste them from a spreadsheet.
+- [Automatic rates with overrides](https://mj1618.github.io/handfeel-ux-library/index/types/rates-zones/automatic-with-overrides.md): Say where you are registered; the tax rates fill themselves in, and you add only exceptions.
+- [Rule and condition builders](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
+- Alternative to [Delivery area check](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/delivery-area-check.md) in Address and place fields: Type only your postcode to see if we deliver to you, when, and for how much.
+- Alternative to [Rate tester](https://mj1618.github.io/handfeel-ux-library/index/types/rates-zones/try-one-case.md): Type one order and see what it costs, which rule decided, and why the others did not.
+- Alternative to [Service area editor](https://mj1618.github.io/handfeel-ux-library/index/types/maps/service-area.md) in Maps and locations: Set where you deliver by distance, by district or by drawing, and test an address.
 
 ## Tested by agents, not by people
 

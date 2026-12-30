@@ -3,7 +3,7 @@
 
 Press the customer most like you; one large quote and one figure change below.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: Products for three to six different trades or roles, with one strong customer in each
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Visitors find somebody like them in one press; A long quote has room, and the section stays small; Logos and quotes in one place
 - Costs: Whatever is not on the first tab is mostly missed; Every tab needs a customer who is equally good; No comparing: one voice at a time
 - Seen in: Tailark (logo buttons under one quote), Ceros (tabbed quotes)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/testimonial-tabs.html (add `?state=another-customer`, `?state=long-quote`, `?state=two-customers`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/testimonial-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/testimonial-tabs-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/proof-sections/testimonial-tabs.html (add `?state=another-customer`, `?state=long-quote`, `?state=two-customers`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/proof-sections/previews/testimonial-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/proof-sections/previews/testimonial-tabs-phone.jpg)
 
 ## Anatomy
 
@@ -74,12 +74,12 @@ The tabs become boxes in two columns, all in sight, the chosen one with a thick 
 
 ## Also consider
 
-- [Testimonial wall with topic filter](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/many-voices.md): Many short quotes in columns; press a topic to read only those, problems included.
-- [Customer logo strip](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/customer-logo-strip.md): A row of customer logos under one sentence; press a logo to see who they are.
-- [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md): Switch between sections of the same page or record.
-- [Feature tabs with screenshot](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/feature-tabs-with-screenshot.md) in Feature sections: Press a feature on the left and the large picture on the right changes.
-- [Audience split hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/which-one-are-you.md) in Hero sections: Asks what brings you here; your choice changes the headline, facts and button.
-- Alternative to [Featured customer story](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/one-story.md): One customer: the result, their quote, and what it looked like before and after.
+- [Testimonial wall with topic filter](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/many-voices.md): Many short quotes in columns; press a topic to read only those, problems included.
+- [Customer logo strip](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/customer-logo-strip.md): A row of customer logos under one sentence; press a logo to see who they are.
+- [Tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs.md): Switch between sections of the same page or record.
+- [Feature tabs with screenshot](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/feature-tabs-with-screenshot.md) in Feature sections: Press a feature on the left and the large picture on the right changes.
+- [Audience split hero](https://mj1618.github.io/handfeel-ux-library/index/types/heroes/which-one-are-you.md) in Hero sections: Asks what brings you here; your choice changes the headline, facts and button.
+- Alternative to [Featured customer story](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/one-story.md): One customer: the result, their quote, and what it looked like before and after.
 
 ## Tested by agents, not by people
 

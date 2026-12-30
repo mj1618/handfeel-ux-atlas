@@ -3,7 +3,7 @@
 
 An online purchase opens one full screen: amount, shop, Approve, or I am not buying this.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/company-cards.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/company-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banks and card apps that must confirm online payments, above all large or unusual ones
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One question, nothing beside it, so people read the amount; Room for a warning when something is unusual; A no leads straight to freezing the card
 - Costs: Interrupts whatever the person was doing; People who shop on the same phone leave the shop page; A passcode adds four presses
 - Seen in: Monzo
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/company-cards/approve-payment-full-screen.html (add `?state=unusual`, `?state=passcode`, `?state=approved`, `?state=not-me`, `?state=card-frozen`, `?state=too-late`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/company-cards/previews/approve-payment-full-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/company-cards/previews/approve-payment-full-screen-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/approve-payment-full-screen.html (add `?state=unusual`, `?state=passcode`, `?state=approved`, `?state=not-me`, `?state=card-frozen`, `?state=too-late`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/previews/approve-payment-full-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/previews/approve-payment-full-screen-phone.jpg)
 
 ## Anatomy
 
@@ -76,13 +76,13 @@ This is the phone form: the screen fills the phone, both buttons are 52 px high 
 ## The same job elsewhere
 
 - phone: The same screen, opened from the notice or by opening the app.
-- watch: Amount, shop, Approve with a double press of the side button. A warning sends you to the phone. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
+- watch: Amount, shop, Approve with a double press of the side button. A warning sends you to the phone. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
 - tv: The TV shows "Approve on your phone" with the same amount, never the button itself.
 - voice: Not by voice. The assistant says that a payment waits on the phone.
 
 ## Also consider
 
-- [Approve a payment: notification](https://mj1618.github.io/handfeel-ui-library/index/types/company-cards/approve-payment-notification.md): A notification with amount and shop, answered right there: Approve or Not me.
-- [Step-up authentication](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/just-before-it-matters.md) in Second factor and extra checks: A dialog asks you to confirm it is you, only when you do something risky.
-- [Confirm only when unusual](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/ask-only-when-unusual.md) in Confirmations and undo: Ordinary deletions go at once. It asks only when something is unusual, and shows what.
-- [Send a payment, step by step](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen/send-a-payment.md) in Banking: accounts, payments and cards: Who, how much, then a last look that names what is unusual before you pay.
+- [Approve a payment: notification](https://mj1618.github.io/handfeel-ux-library/index/types/company-cards/approve-payment-notification.md): A notification with amount and shop, answered right there: Approve or Not me.
+- [Step-up authentication](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/just-before-it-matters.md) in Second factor and extra checks: A dialog asks you to confirm it is you, only when you do something risky.
+- [Confirm only when unusual](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/ask-only-when-unusual.md) in Confirmations and undo: Ordinary deletions go at once. It asks only when something is unusual, and shows what.
+- [Send a payment, step by step](https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen/send-a-payment.md) in Banking: accounts, payments and cards: Who, how much, then a last look that names what is unusual before you pay.

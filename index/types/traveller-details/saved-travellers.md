@@ -3,7 +3,7 @@
 
 Tick who comes along. Names, birth dates and passports are already there.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Families, assistants who book for others, and rail or air accounts used several times a year.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A booking for three in three presses; No names typed wrong a second time; Old passports are noticed early
 - Costs: Private data of others is kept; Old details are easily overlooked
 - Seen in: SNCF Connect
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/traveller-details/saved-travellers.html (add `?state=chosen`, `?state=passport-too-old`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/traveller-details/previews/saved-travellers.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/traveller-details/previews/saved-travellers-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/traveller-details/saved-travellers.html (add `?state=chosen`, `?state=passport-too-old`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/traveller-details/previews/saved-travellers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/traveller-details/previews/saved-travellers-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ The price box goes below the list. The new person form comes as a sheet from the
 
 ## Also consider
 
-- [Passenger details form](https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details/passenger-details-form.md): One traveller at a time. Under the names you see how they will stand on the ticket.
-- [A link for each traveller](https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details/link-for-each-traveller.md): Everybody fills in their own passport by link. You see who is done, but not their numbers.
-- [Checkbox dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
+- [Passenger details form](https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details/passenger-details-form.md): One traveller at a time. Under the names you see how they will stand on the ticket.
+- [A link for each traveller](https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details/link-for-each-traveller.md): Everybody fills in their own passport by link. You see who is done, but not their numbers.
+- [Checkbox dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.

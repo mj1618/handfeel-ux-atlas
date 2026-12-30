@@ -3,7 +3,7 @@
 
 All fields stand one below the other, with the button at the end.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Most forms of up to about 15 fields, for new records and for changes
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One order for eyes, Tab key and screen reader; Hardly changes on a phone; New and change are the same page
 - Costs: Empty space on a wide screen; Longer page than any two-column version; Nothing explains why an answer is needed, except one line under a field; Records of different types get questions that do not fit
 - Seen in: Carbon Design System (recommended default), Baymard Institute (recommended after testing)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/one-column.html (add `?state=filled`, `?state=errors`, `?state=editing`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/one-column.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/one-column-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/one-column.html (add `?state=filled`, `?state=errors`, `?state=editing`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/previews/one-column.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/previews/one-column-phone.jpg)
 
 ## Anatomy
 
@@ -81,19 +81,19 @@ The same column at full width. Fields are 44 px high with 16 px text. Start and 
 ## The same job elsewhere
 
 - phone: The same form full screen, with the button after the last field and a back arrow instead of the breadcrumb.
-- phone: For important or public forms, one question per screen. See [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- phone: For important or public forms, one question per screen. See [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - tablet: The same 560 px column in the middle. Do not use the width for a second column.
 - voice: Asks the needed answers in the same order, reads back the whole record, then asks for one yes.
 
 ## Also consider
 
-- [Two-column edit page](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/two-column-edit-page.md): Main fields in a wide column, status, dates and owner in a narrow one beside it.
-- [Form with section descriptions](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/explained-sections.md): Each group has a short explanation on the left and its fields on the right.
-- [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
-- [Quick-create dialog](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/quick-then-more.md): A small dialog asks for two things. The full form is one press away.
-- Alternative to [Single centred column](https://mj1618.github.io/handfeel-ui-library/index/types/page-layouts/one-centred-column.md) in Page layouts, grids and sections: Everything stands in one column in the middle, in order of importance.
-- Alternative to [Required and optional marks](https://mj1618.github.io/handfeel-ui-library/index/types/field-labels/required-and-optional-marks.md) in Field labels, help text and required marks: A star, the word “optional”, both in words, or one line for the whole form.
-- Alternative to [Address form](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/address-form.md) in Address and place fields: One field per part. The country decides which fields there are and what they are called.
+- [Two-column edit page](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/two-column-edit-page.md): Main fields in a wide column, status, dates and owner in a narrow one beside it.
+- [Form with section descriptions](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/explained-sections.md): Each group has a short explanation on the left and its fields on the right.
+- [Stepper wizard](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
+- [Quick-create dialog](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/quick-then-more.md): A small dialog asks for two things. The full form is one press away.
+- Alternative to [Single centred column](https://mj1618.github.io/handfeel-ux-library/index/types/page-layouts/one-centred-column.md) in Page layouts, grids and sections: Everything stands in one column in the middle, in order of importance.
+- Alternative to [Required and optional marks](https://mj1618.github.io/handfeel-ux-library/index/types/field-labels/required-and-optional-marks.md) in Field labels, help text and required marks: A star, the word “optional”, both in words, or one line for the whole form.
+- Alternative to [Address form](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/address-form.md) in Address and place fields: One field per part. The country decides which fields there are and what they are called.
 
 ## Tested by agents, not by people
 

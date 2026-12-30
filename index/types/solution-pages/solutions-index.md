@@ -3,7 +3,7 @@
 
 Pick your trade and what you want to fix; the page that fits both appears beside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/solution-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/solution-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Six or more solution pages, or many trades that share the same problems
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Two presses to the right page; Shows how many trades and problems you know; The full list below serves people who search by word
 - Costs: One more step before the page; Trade times problem needs text for every pair; Tempts you to list pages nobody needs
 - Seen in: Asana (team, industry, use), Stripe (stage, use, industry), Xero (industries A to Z)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/solution-pages/solutions-index.html (add `?state=cleaning-repeat`, `?state=search`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/solution-pages/previews/solutions-index.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/solution-pages/previews/solutions-index-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/solution-pages/solutions-index.html (add `?state=cleaning-repeat`, `?state=search`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/solution-pages/previews/solutions-index.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/solution-pages/previews/solutions-index-phone.jpg)
 
 ## Anatomy
 
@@ -68,11 +68,11 @@ Trade, problem, result, then the lists, all below each other. Pills are 44 px hi
 
 - phone: The same questions one after the other.
 - kiosk: At a trade fair: two questions, then a page to take along by QR code.
-- desktop: The same two groups in a wide menu. See [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md): See where you are and get to the main pages, search and your account.
+- desktop: The same two groups in a wide menu. See [Navbars](https://mj1618.github.io/handfeel-ux-library/index/types/navbars.md): See where you are and get to the main pages, search and your account.
 
 ## Also consider
 
-- [Audience split home page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/audience-split-home-page.md) in Landing pages: Visitors pick their group first, and each group gets its own page and button.
-- [Start from your situation](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/start-from-your-situation.md) in Services sections and pages: Press a sentence such as “I am hiring my first person” and see only what you need, in order.
-- [Section landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/section-landing-pages.md): Open an area and find the right page in it, or do the usual thing at once.
-- [Audience split hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/which-one-are-you.md) in Hero sections: Asks what brings you here; your choice changes the headline, facts and button.
+- [Audience split home page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/audience-split-home-page.md) in Landing pages: Visitors pick their group first, and each group gets its own page and button.
+- [Start from your situation](https://mj1618.github.io/handfeel-ux-library/index/types/services-pages/start-from-your-situation.md) in Services sections and pages: Press a sentence such as “I am hiring my first person” and see only what you need, in order.
+- [Section landing pages](https://mj1618.github.io/handfeel-ux-library/index/types/section-landing-pages.md): Open an area and find the right page in it, or do the usual thing at once.
+- [Audience split hero](https://mj1618.github.io/handfeel-ux-library/index/types/heroes/which-one-are-you.md) in Hero sections: Asks what brings you here; your choice changes the headline, facts and button.

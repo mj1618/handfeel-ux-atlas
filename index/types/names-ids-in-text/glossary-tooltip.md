@@ -3,7 +3,7 @@
 
 A dotted underline marks the word; point at it or press it and a small card explains it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/names-ids-in-text.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/names-ids-in-text.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pages with a few hard words, read by people who know most of them
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The text stays short for those who know the word; No way to lose your place; One text for the whole product, kept in the glossary
 - Costs: Many dotted lines make a page restless; The card hides a part of the page
 - Seen in: Wikipedia shows notes on pointing at them, with a choice between pointing and pressing and a short delay, GOV.UK marks abbreviations so that the full words appear on pointing
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/names-ids-in-text/glossary-tooltip.html (add `?state=closed`, `?state=abbreviation`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/names-ids-in-text/previews/glossary-tooltip.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/names-ids-in-text/previews/glossary-tooltip-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/names-ids-in-text/glossary-tooltip.html (add `?state=closed`, `?state=abbreviation`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/names-ids-in-text/previews/glossary-tooltip.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/names-ids-in-text/previews/glossary-tooltip-phone.jpg)
 
 ## Anatomy
 
@@ -76,7 +76,7 @@ A tap opens the card, a tap elsewhere closes it. The card is as wide as it needs
 
 ## Also consider
 
-- [Definition inside the sentence](https://mj1618.github.io/handfeel-ui-library/index/types/names-ids-in-text/inline-definition.md): Press the word and its meaning joins the sentence; the text moves on to make room.
-- [Glossary side panel](https://mj1618.github.io/handfeel-ui-library/index/types/names-ids-in-text/glossary-side-panel.md): A list of every hard word stays open beside the text; press a word and it jumps to it.
-- [Help popover](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/press-for-help.md) in Tooltips and popovers: Press a small ? and a short explanation opens and stays until you close it.
-- Alternative to [Dictionary lookup on any word](https://mj1618.github.io/handfeel-ui-library/index/types/names-ids-in-text/dictionary-lookup.md): Double-click any word, marked or not, and a small card shows its meaning.
+- [Definition inside the sentence](https://mj1618.github.io/handfeel-ux-library/index/types/names-ids-in-text/inline-definition.md): Press the word and its meaning joins the sentence; the text moves on to make room.
+- [Glossary side panel](https://mj1618.github.io/handfeel-ux-library/index/types/names-ids-in-text/glossary-side-panel.md): A list of every hard word stays open beside the text; press a word and it jumps to it.
+- [Help popover](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips/press-for-help.md) in Tooltips and popovers: Press a small ? and a short explanation opens and stays until you close it.
+- Alternative to [Dictionary lookup on any word](https://mj1618.github.io/handfeel-ux-library/index/types/names-ids-in-text/dictionary-lookup.md): Double-click any word, marked or not, and a small card shows its meaning.

@@ -3,7 +3,7 @@
 
 Each line has its name and value at its end; press one to turn the others grey.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to six named things in one unit: channels, shops, products, teams, plans.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No looking back and forth to a legend; Names, values and order in one place; One line can be followed without losing the others; A jump can be traced to the line it came from
 - Costs: The names take a fifth of the width; Lines that lie close together need the press to be told apart; Small series look flat next to a large one; The sum of all lines is only written, not drawn
 - Seen in: Datawrapper, Grafana
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/several-named-lines.html (add `?state=point-read`, `?state=one-in-focus`, `?state=too-many`, `?state=table`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/several-named-lines.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/several-named-lines-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/trend-charts/several-named-lines.html (add `?state=point-read`, `?state=one-in-focus`, `?state=too-many`, `?state=table`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/trend-charts/previews/several-named-lines.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/trend-charts/previews/several-named-lines-phone.jpg)
 
 ## Anatomy
 
@@ -76,22 +76,22 @@ The names stay beside the plot in a 126 px column, 46 px high each and in two li
 ## The same job elsewhere
 
 - phone: The same chart with the names in a list below it; a tap on a name brings its line out.
-- tablet: For teaching: people draw the line they expect before the real one appears. See [Draw Your Guess Chart](https://mj1618.github.io/handfeel-ui-library/components/tablet/draw-your-guess-chart/component.json): Sketch the line you think is true, then watch the real one draw itself and see where you were wrong. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/draw-your-guess-chart/)
-- desktop: For analysts: drag a stretch on one chart and all the others follow. See [Linked Brush Histograms](https://mj1618.github.io/handfeel-ui-library/components/desktop/linked-brush-histograms/component.json): Drag a window across any histogram and every other chart instantly redraws for just those records. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/linked-brush-histograms/)
+- tablet: For teaching: people draw the line they expect before the real one appears. See [Draw Your Guess Chart](https://mj1618.github.io/handfeel-ux-library/components/tablet/draw-your-guess-chart/component.json): Sketch the line you think is true, then watch the real one draw itself and see where you were wrong. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/draw-your-guess-chart/)
+- desktop: For analysts: drag a stretch on one chart and all the others follow. See [Linked Brush Histograms](https://mj1618.github.io/handfeel-ux-library/components/desktop/linked-brush-histograms/component.json): Drag a window across any histogram and every other chart instantly redraws for just those records. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/linked-brush-histograms/)
 - tv: Four lines at most, names in large type at the ends, nothing to press.
 - print: Names at the ends stay readable without colour.
 
 ## Also consider
 
-- [Small multiples](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/small-multiples.md): One small chart for each thing, in a grid; pointing at one reads the same week in all.
-- [Period comparison line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/this-and-last.md): This year as a strong line, last year in grey; pointing gives both and the difference.
-- [Stat with sparkline](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-with-its-shape.md) in Figures and stat tiles: A number with a small line chart of how it changed. Point at it to read a day.
-- [Grouped and stacked columns](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/parts-of-several-totals.md) in Bar and share charts: One column per total, split into the same few parts, stacked or side by side.
-- [Stacked area chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/stacked-area.md): Coloured bands add up to the total; press a band to put it at the bottom.
-- [Indexed line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/common-start.md): Every line starts at 0% and shows how much it grew since the day you pick.
-- Alternative to [Ranked bar chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
-- Alternative to [Direct labels on the lines](https://mj1618.github.io/handfeel-ui-library/index/types/chart-legends-tooltips/names-on-the-lines.md) in Chart legends, tooltips and goal lines: Each line has its name and latest value at its end, so there is no legend.
-- Alternative to [Metric explorer](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-explorer.md) in Analytics report pages: Pick a measure, a split and limits at the side. One large chart answers.
+- [Small multiples](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/small-multiples.md): One small chart for each thing, in a grid; pointing at one reads the same week in all.
+- [Period comparison line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/this-and-last.md): This year as a strong line, last year in grey; pointing gives both and the difference.
+- [Stat with sparkline](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-with-its-shape.md) in Figures and stat tiles: A number with a small line chart of how it changed. Point at it to read a day.
+- [Grouped and stacked columns](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/parts-of-several-totals.md) in Bar and share charts: One column per total, split into the same few parts, stacked or side by side.
+- [Stacked area chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/stacked-area.md): Coloured bands add up to the total; press a band to put it at the bottom.
+- [Indexed line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/common-start.md): Every line starts at 0% and shows how much it grew since the day you pick.
+- Alternative to [Ranked bar chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
+- Alternative to [Direct labels on the lines](https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips/names-on-the-lines.md) in Chart legends, tooltips and goal lines: Each line has its name and latest value at its end, so there is no legend.
+- Alternative to [Metric explorer](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/metric-explorer.md) in Analytics report pages: Pick a measure, a split and limits at the side. One large chart answers.
 
 ## Tested by agents, not by people
 

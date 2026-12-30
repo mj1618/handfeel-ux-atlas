@@ -3,7 +3,7 @@
 
 Every version has its number, with changes under Added, Changed, Removed and Fixed.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Software people install or build on, and support teams who must answer "since when?"
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Exact: every change has a version, a kind and an address; All breaking changes with one press; Cheap to write: the same headings every time; Copies as plain text into a ticket or a mail
 - Costs: Dry. Nobody gets excited by a list; Large and small changes have the same weight; Means little to people who do not know their version; Does not show what is new since the last visit; "You have to do something" shows tasks with a mark. A change that only needs a check afterwards is easy to miss
 - Seen in: Stripe, Visual Studio Code, Projects that follow Keep a Changelog
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/version-list-with-change-types.html (add `?state=action-needed`, `?state=withdrawn`, `?state=nothing-found`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/previews/version-list-with-change-types.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/previews/version-list-with-change-types-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/changelog-pages/version-list-with-change-types.html (add `?state=action-needed`, `?state=withdrawn`, `?state=nothing-found`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/changelog-pages/previews/version-list-with-change-types.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/changelog-pages/previews/version-list-with-change-types-phone.jpg)
 
 ## Anatomy
 
@@ -80,13 +80,13 @@ The version column becomes a menu that stays under the header and always shows t
 ## The same job elsewhere
 
 - phone: Settings, About, Version history: a plain list of versions, each opens its page.
-- terminal: A command that prints the changes between the installed version and the newest, breaking ones first. See [List in a terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/stacked-lists-on-terminal/component.json): One line per record under pinned day headings. Move with j and k, filter with /, open details in place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/stacked-lists-on-terminal/)
+- terminal: A command that prints the changes between the installed version and the newest, breaking ones first. See [List in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/stacked-lists-on-terminal/component.json): One line per record under pinned day headings. Move with j and k, filter with /, open details in place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/stacked-lists-on-terminal/)
 
 ## Also consider
 
-- [Changelog stream by date](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/dated-changelog-stream.md): Releases run down one page by date: one story with a picture, then short lines.
-- [Upgrade guide between versions](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/upgrade-guide-between-versions.md): Pick the version you have and the one you want, and get one checklist for the jump.
-- [Single-page manual](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/single-page-manual.md) in Documentation pages: The whole manual on one page, with a contents list and a search inside it.
+- [Changelog stream by date](https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages/dated-changelog-stream.md): Releases run down one page by date: one story with a picture, then short lines.
+- [Upgrade guide between versions](https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages/upgrade-guide-between-versions.md): Pick the version you have and the one you want, and get one checklist for the jump.
+- [Single-page manual](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages/single-page-manual.md) in Documentation pages: The whole manual on one page, with a contents list and a search inside it.
 
 ## Tested by agents, not by people
 

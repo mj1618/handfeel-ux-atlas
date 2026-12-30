@@ -3,7 +3,7 @@
 
 Printed objects cut out with scissors and pasted into one odd figure on torn paper.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/hero-designs.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/hero-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Culture with a point of view: museums, theatres, festivals, magazines, podcasts, bookshops, night classes.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody else has this picture; it is remembered after one look; Mixed and poor pictures become one family once they share print and scissors; New pieces can be added for every season without a new design
 - Costs: Needs a good eye: a bad collage looks like clutter; Filters and many layers cost drawing time on slow phones; The joke must fit the subject, or it is only decoration
 - Seen in: Kolaj Magazine: covers built from cut-out figures and scraps, Sites collected by Awwwards under collage: grey cut-outs on one strong paper colour
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/hero-designs/collage-hero.html (add `?state=error`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/hero-designs/previews/collage-hero.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/hero-designs/previews/collage-hero-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/hero-designs/collage-hero.html (add `?state=error`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/hero-designs/previews/collage-hero.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/hero-designs/previews/collage-hero-phone.jpg)
 
 ## Anatomy
 
@@ -80,6 +80,6 @@ Scraps first, then the sentence, then the figure on the blue sheet at full width
 
 ## Also consider
 
-- [Illustrated scene hero](https://mj1618.github.io/handfeel-ui-library/index/types/hero-designs/illustrated-scene-hero.md): A drawn world fills the screen; headline and form stand inside it, and scrolling goes further into it.
-- [Playful landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/playful-landing-page.md) in Landing page designs: Bright flat colours, big round shapes and drawn characters that react when you press them.
-- [Split colour hero](https://mj1618.github.io/handfeel-ui-library/index/types/hero-designs/split-colour-hero.md): Two flat colours meet at one line, and everything that crosses it swaps colour.
+- [Illustrated scene hero](https://mj1618.github.io/handfeel-ux-library/index/types/hero-designs/illustrated-scene-hero.md): A drawn world fills the screen; headline and form stand inside it, and scrolling goes further into it.
+- [Playful landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/playful-landing-page.md) in Landing page designs: Bright flat colours, big round shapes and drawn characters that react when you press them.
+- [Split colour hero](https://mj1618.github.io/handfeel-ux-library/index/types/hero-designs/split-colour-hero.md): Two flat colours meet at one line, and everything that crosses it swaps colour.

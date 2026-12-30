@@ -3,7 +3,7 @@
 
 Type name, birth date and address. An ID is asked for only if records do not agree.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Low and medium risk, in countries with a register or credit records you may ask.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Most people are through in half a minute; No camera, no photos to store; Shows which detail was the problem
 - Costs: Proves that the person exists, not that it is them; People who moved or are new are not found; Each question to a register costs money
 - Seen in: Airbnb
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/details-first-check.html (add `?state=checking`, `?state=confirmed`, `?state=not-confirmed`, `?state=show-id`, `?state=register-down`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/previews/details-first-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/previews/details-first-check-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/details-first-check.html (add `?state=checking`, `?state=confirmed`, `?state=not-confirmed`, `?state=show-id`, `?state=register-down`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/details-first-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/details-first-check-phone.jpg)
 
 ## Anatomy
 
@@ -72,12 +72,12 @@ One column. Number keys for the date. Buttons in full width.
 
 ## The same job elsewhere
 
-- phone: The same form, with the details filled in from the account. See [Form fields on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/text-fields-on-phone/component.json): Each field brings the keyboard it needs, Next goes on to the next one, and the field you type in stays in view. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/text-fields-on-phone/)
+- phone: The same form, with the details filled in from the account. See [Form fields on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/text-fields-on-phone/component.json): Each field brings the keyboard it needs, Next goes on to the next one, and the field you type in stays in view. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/text-fields-on-phone/)
 - voice: A caller says name, birth date and postcode. Enough for simple questions, not for payouts.
 
 ## Also consider
 
-- [ID photo capture](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/id-photo-capture.md): Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.
-- [Share from a digital ID](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/digital-id-wallet.md): Your ID app sends only the facts asked for, after you agree with face or PIN.
-- [Address autocomplete](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/search-then-check.md) in Address and place fields: Start typing the street, pick a suggestion, and all the fields fill in.
-- [Prefilled form to check](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/already-filled-in.md) in Form layouts: The form is already filled in. You only check the few doubtful answers.
+- [ID photo capture](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/id-photo-capture.md): Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.
+- [Share from a digital ID](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/digital-id-wallet.md): Your ID app sends only the facts asked for, after you agree with face or PIN.
+- [Address autocomplete](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/search-then-check.md) in Address and place fields: Start typing the street, pick a suggestion, and all the fields fill in.
+- [Prefilled form to check](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/already-filled-in.md) in Form layouts: The form is already filled in. You only check the few doubtful answers.

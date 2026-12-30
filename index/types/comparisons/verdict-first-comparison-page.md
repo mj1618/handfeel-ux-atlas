@@ -3,7 +3,7 @@
 
 Says which one is best for whom at the top; table and reasons follow.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/comparisons.md
 Rebuild it with the product's own components. 
 
 - Best for: Buying guides in a shop, help with choosing a plan or a course, internal advice on which tool to use
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: An answer in ten seconds; People find themselves in a need, not in a specification; Says who should not buy it, which builds trust; Reasons are there for those who doubt
 - Costs: You must know enough to take a stand; Has to be kept up to date; People outside your needs find nothing; A shop that recommends is suspected; Equal lines in the table cannot be hidden
 - Seen in: Which? (best buys by kind of printer, how it was tested), Reviewed (short picks first, longer reasons below)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/verdict-first-comparison-page.html (add `?state=need-chosen`, `?state=reason-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/verdict-first-comparison-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/verdict-first-comparison-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/comparisons/verdict-first-comparison-page.html (add `?state=need-chosen`, `?state=reason-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/comparisons/previews/verdict-first-comparison-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/comparisons/previews/verdict-first-comparison-page-phone.jpg)
 
 ## Anatomy
 
@@ -75,17 +75,17 @@ The needs become a list. The chosen one opens right below its own line, and the 
 
 - phone: The needs as a list, the answer opens in place.
 - voice: "For most people the Halden 140, 749 dollars. For a small room the Tarn Compact. Shall I say why?".
-- kiosk: In a shop: three large questions, then one answer and the shelf it stands on. See [Product finder quiz](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
+- kiosk: In a shop: three large questions, then one answer and the shelf it stands on. See [Product finder quiz](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
 
 ## Also consider
 
-- [Ranked roundup page](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/ranked-roundup-page.md): A numbered list with scores on top, then a short review of each.
-- [Comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/all-facts-side-by-side.md): Each thing is a column, each fact is a line; a switch hides what is the same.
-- [Product finder quiz](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
-- [Article and blog post pages](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
-- Alternative to [Pros and cons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/pros-and-cons.md): Good points in one list, bad points in the other, for one thing at a time.
-- Alternative to [Us versus them page](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/us-versus-them-page.md): Your product against one named rival, also where the rival is better.
-- Alternative to [Weighted scoring comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/weighted-scoring.md): Say how much each point matters, and the list sorts itself by score.
+- [Ranked roundup page](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/ranked-roundup-page.md): A numbered list with scores on top, then a short review of each.
+- [Comparison table](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/all-facts-side-by-side.md): Each thing is a column, each fact is a line; a switch hides what is the same.
+- [Product finder quiz](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
+- [Article and blog post pages](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
+- Alternative to [Pros and cons](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/pros-and-cons.md): Good points in one list, bad points in the other, for one thing at a time.
+- Alternative to [Us versus them page](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/us-versus-them-page.md): Your product against one named rival, also where the rival is better.
+- Alternative to [Weighted scoring comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/weighted-scoring.md): Say how much each point matters, and the list sorts itself by score.
 
 ## Tested by agents, not by people
 

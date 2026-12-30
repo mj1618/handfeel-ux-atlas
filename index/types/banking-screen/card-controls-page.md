@@ -3,7 +3,7 @@
 
 One card with a Freeze button, and switches for online, abroad, tapping and cash.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banks, prepaid and company cards: a lost card, a declined payment, a card for somebody else
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Freezing takes one press and can be taken back; Each switch shows its last use, so people know if they need it; Says what a freeze does not stop
 - Costs: Shows no payments beyond the last use; Switches turned off long ago cause surprises at the till; Needs a card system that applies changes at once
 - Seen in: CommBank, ASB Bank, Monzo
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/banking-screen/card-controls-page.html (add `?state=frozen`, `?state=declined-payment`, `?state=change-limit`, `?state=lost-card`, `?state=card-replaced`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/banking-screen/previews/card-controls-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/banking-screen/previews/card-controls-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/banking-screen/card-controls-page.html (add `?state=frozen`, `?state=declined-payment`, `?state=change-limit`, `?state=lost-card`, `?state=card-replaced`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/banking-screen/previews/card-controls-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/banking-screen/previews/card-controls-page-phone.jpg)
 
 ## Anatomy
 
@@ -76,16 +76,16 @@ One column: declined payment, card, the three buttons, switches, limits, shops, 
 
 ## The same job elsewhere
 
-- phone: Cards as a stack to leaf through. Freeze is the first button under the front one, and also in the notice of a payment. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ui-library/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/wallet-card-stack/)
-- watch: A notice of a payment with one button: Freeze card. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
+- phone: Cards as a stack to leaf through. Freeze is the first button under the front one, and also in the notice of a payment. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ux-library/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/wallet-card-stack/)
+- watch: A notice of a payment with one button: Freeze card. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
 - voice: "Freeze my card" works at once and says how to undo it. Unfreezing needs the phone.
 - email: After a declined payment: the reason and where to change it. Never a button that unlocks the card.
 
 ## Also consider
 
-- [Three-pane account view](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen/three-pane-account-view.md): Accounts on the left, payments in the middle, the chosen payment explained on the right.
-- [Payment method list](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/payment-method-list.md) in Payment fields: Choose card, wallet, bank or invoice; only the chosen one opens.
-- [Settings list with current values](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
-- [Step-up authentication](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/just-before-it-matters.md) in Second factor and extra checks: A dialog asks you to confirm it is you, only when you do something risky.
-- Alternative to [Company card list](https://mj1618.github.io/handfeel-ui-library/index/types/company-cards/company-card-list.md) in Company cards: All cards in one table with spent and limit. Pick one to freeze it or change its limit.
-- Alternative to [Card page for the holder](https://mj1618.github.io/handfeel-ui-library/index/types/company-cards/my-card.md) in Company cards: Your own card: what is left, a Freeze button, and the receipts you still owe.
+- [Three-pane account view](https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen/three-pane-account-view.md): Accounts on the left, payments in the middle, the chosen payment explained on the right.
+- [Payment method list](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/payment-method-list.md) in Payment fields: Choose card, wallet, bank or invoice; only the chosen one opens.
+- [Settings list with current values](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
+- [Step-up authentication](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/just-before-it-matters.md) in Second factor and extra checks: A dialog asks you to confirm it is you, only when you do something risky.
+- Alternative to [Company card list](https://mj1618.github.io/handfeel-ux-library/index/types/company-cards/company-card-list.md) in Company cards: All cards in one table with spent and limit. Pick one to freeze it or change its limit.
+- Alternative to [Card page for the holder](https://mj1618.github.io/handfeel-ux-library/index/types/company-cards/my-card.md) in Company cards: Your own card: what is left, a Freeze button, and the receipts you still owe.

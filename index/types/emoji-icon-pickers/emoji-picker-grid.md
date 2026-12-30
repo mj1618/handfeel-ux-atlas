@@ -3,7 +3,7 @@
 
 A panel with search on top, often used first, and all emoji in groups below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/emoji-icon-pickers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/emoji-icon-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Chat, comments, notes, posts, status lines
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Known from every phone; Good for looking around; Search works with everyday words
 - Costs: Covers part of the page; Hands leave the keyboard; Hundreds of signs to load and to name
 - Seen in: Slack, Notion, Gmail
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/emoji-icon-pickers/emoji-picker-grid.html (add `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/emoji-icon-pickers/previews/emoji-picker-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/emoji-icon-pickers/previews/emoji-picker-grid-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/emoji-picker-grid.html (add `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/previews/emoji-picker-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/previews/emoji-picker-grid-phone.jpg)
 
 ## Anatomy
 
@@ -72,12 +72,12 @@ A sheet from the bottom, 44 px cells, still eight in a row. The keyboard of the 
 - phone: The emoji keyboard of the system.
 - tablet: A small floating panel at the field.
 - desktop: The picker of the system opens with a key.
-- watch: A short list of often used ones, turned by the crown. See [Wrist Touch Messages](https://mj1618.github.io/handfeel-ui-library/components/watch/wrist-touch-messages/component.json): Send a tap rhythm, a sketch, a kiss, a heartbeat or a fireball from a blank watch canvas with one or two fingers. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/wrist-touch-messages/)
+- watch: A short list of often used ones, turned by the crown. See [Wrist Touch Messages](https://mj1618.github.io/handfeel-ux-library/components/watch/wrist-touch-messages/component.json): Send a tap rhythm, a sketch, a kiss, a heartbeat or a fireball from a blank watch canvas with one or two fingers. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/wrist-touch-messages/)
 - tv: Eight large ones in a row, no search.
 - terminal: Codes such as :tada:.
 
 ## Also consider
 
-- [Emoji autocomplete (:colon:)](https://mj1618.github.io/handfeel-ui-library/index/types/emoji-icon-pickers/emoji-autocomplete.md): Type a colon and a few letters. Pick from the list at the text cursor with Enter.
-- [Quick reaction bar](https://mj1618.github.io/handfeel-ui-library/index/types/emoji-icon-pickers/quick-reactions.md): Five common emoji appear on the message. One press reacts, the plus opens all.
-- [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
+- [Emoji autocomplete (:colon:)](https://mj1618.github.io/handfeel-ux-library/index/types/emoji-icon-pickers/emoji-autocomplete.md): Type a colon and a few letters. Pick from the list at the text cursor with Enter.
+- [Quick reaction bar](https://mj1618.github.io/handfeel-ux-library/index/types/emoji-icon-pickers/quick-reactions.md): Five common emoji appear on the message. One press reacts, the plus opens all.
+- [Search and pick fields](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.

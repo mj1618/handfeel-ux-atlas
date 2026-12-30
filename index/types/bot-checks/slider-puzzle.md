@@ -3,7 +3,7 @@
 
 Drag a slider until the puzzle piece sits in the gap of the picture.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bot-checks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The second step for a doubtful visit, mostly on phones, where one drag beats nine presses
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Fast: one movement; Hardly any words, so it works in every language; Pleasant with a thumb
 - Costs: Hard with a tremor, a poor trackpad or without sight; The gap is easy to find for a program; the path of the hand has to be judged too; Needs arrows and another way, which are often forgotten
 - Seen in: GeeTest
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/bot-checks/slider-puzzle.html (add `?state=nearly`, `?state=missed`, `?state=missed-twice`, `?state=by-sound`, `?state=by-email`, `?state=passed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/bot-checks/previews/slider-puzzle.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/bot-checks/previews/slider-puzzle-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/slider-puzzle.html (add `?state=nearly`, `?state=missed`, `?state=missed-twice`, `?state=by-sound`, `?state=by-email`, `?state=passed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/previews/slider-puzzle.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/previews/slider-puzzle-phone.jpg)
 
 ## Anatomy
 
@@ -83,6 +83,6 @@ Picture and track fill the width. The page must not scroll while the handle is d
 
 ## Also consider
 
-- [Picture CAPTCHA: pick the pictures](https://mj1618.github.io/handfeel-ui-library/index/types/bot-checks/picture-puzzle.md): Pick every picture with a bicycle out of nine, or listen to numbers instead.
-- [Tick box: I am not a robot](https://mj1618.github.io/handfeel-ui-library/index/types/bot-checks/tick-box-check.md): Press one box. It checks for a second, then shows a tick or a way on.
-- [Invisible check in the background](https://mj1618.github.io/handfeel-ui-library/index/types/bot-checks/unseen-check.md): Nothing to do: the check runs while you type, and only a doubtful visit is asked.
+- [Picture CAPTCHA: pick the pictures](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/picture-puzzle.md): Pick every picture with a bicycle out of nine, or listen to numbers instead.
+- [Tick box: I am not a robot](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/tick-box-check.md): Press one box. It checks for a second, then shows a tick or a way on.
+- [Invisible check in the background](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/unseen-check.md): Nothing to do: the check runs while you type, and only a doubtful visit is asked.

@@ -3,7 +3,7 @@
 
 A table of orders by step, with the chosen order open beside it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shop-orders-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: One or two people at a desk who pack, answer questions and solve problems in turn, 20 to 200 orders a day
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The list never goes away, so the next order is one press or one arrow key; Every problem is solved in the panel: address, stock, payment, refund, reply; Ticking several orders turns the same panel into the batch
 - Costs: Two things to look at. A new helper needs a minute; Needs about 1,100 px for table and panel together; List, panel and batch have to stay in step after every change
 - Seen in: ShipStation order grid (filters, labels for many orders), Square shipments (to do and shipped lists)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/shop-orders-screen/order-table-with-detail-panel.html (add `?state=need-you`, `?state=selected`, `?state=all-packed`, `?state=loading`, `?state=not-loaded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shop-orders-screen/previews/order-table-with-detail-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shop-orders-screen/previews/order-table-with-detail-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/shop-orders-screen/order-table-with-detail-panel.html (add `?state=need-you`, `?state=selected`, `?state=all-packed`, `?state=loading`, `?state=not-loaded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shop-orders-screen/previews/order-table-with-detail-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shop-orders-screen/previews/order-table-with-detail-panel-phone.jpg)
 
 ## Anatomy
 
@@ -88,18 +88,18 @@ The list is the page and nothing is open. Each row is a card: tick box, name and
 
 ## The same job elsewhere
 
-- phone: The list alone with one button per row, and the order as its own page. See [Order list by next action](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/by-next-step.md) in Orders and dispatch: Orders are sorted by what they need next, with one button per row for that step.
-- tablet: List and order side by side in landscape. In portrait the order slides over the list. See [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- watch: Only “Need you”, one problem per screen with its two answers. See [List on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/)
-- tv: To pack, late and time to the courier as three large figures over the packing table. See [Figures on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/stat-tiles-on-tv/)
+- phone: The list alone with one button per row, and the order as its own page. See [Order list by next action](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/by-next-step.md) in Orders and dispatch: Orders are sorted by what they need next, with one button per row for that step.
+- tablet: List and order side by side in landscape. In portrait the order slides over the list. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- watch: Only “Need you”, one problem per screen with its two answers. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
+- tv: To pack, late and time to the courier as three large figures over the packing table. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/)
 
 ## Also consider
 
-- [Order list by next action](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/by-next-step.md) in Orders and dispatch: Orders are sorted by what they need next, with one button per row for that step.
-- [Bulk shipping labels](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/bulk-labels.md) in Orders and dispatch: Buy and print all labels at once; only orders with a problem ask you something.
-- [Table with side preview](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-with-side-preview.md) in List pages (index pages): Click a row to see the record beside the table; arrow keys go to the next one.
-- [Order cards by ship-by date](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/order-cards-by-ship-by-date.md): Each order is a card with pictures, address and label button, sorted by its ship-by date.
-- Alternative to [Shop overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/shop-overview-dashboard.md): First what is stuck, then sales and stock; each line opens the orders behind it.
+- [Order list by next action](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/by-next-step.md) in Orders and dispatch: Orders are sorted by what they need next, with one button per row for that step.
+- [Bulk shipping labels](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/bulk-labels.md) in Orders and dispatch: Buy and print all labels at once; only orders with a problem ask you something.
+- [Table with side preview](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/table-with-side-preview.md) in List pages (index pages): Click a row to see the record beside the table; arrow keys go to the next one.
+- [Order cards by ship-by date](https://mj1618.github.io/handfeel-ux-library/index/types/shop-orders-screen/order-cards-by-ship-by-date.md): Each order is a card with pictures, address and label button, sorted by its ship-by date.
+- Alternative to [Shop overview dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/shop-orders-screen/shop-overview-dashboard.md): First what is stuck, then sales and stock; each line opens the orders behind it.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Every failed or late delivery as a row, sorted by how long a decision still helps, with the best answer as a button.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/logistics-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/logistics-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Customer service or a dispatcher with 5 to 100 problems a day and customers to tell
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The most urgent row that nobody has yet stands out; Most problems take one press, and the customer is told with it; One late truck is one row, not five
 - Costs: Every kind of problem needs a known deadline and a good first answer; Knows only deliveries in trouble: it cannot answer a caller whose order is fine; No map: it does not show what else the van could do; Wrong proposals teach people to stop reading them
 - Seen in: 17TRACK, Locus, ShipBob
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/logistics-screen/delivery-exception-queue.html (add `?state=other-ways`, `?state=same-cause`, `?state=cut-off-missed`, `?state=waiting`, `?state=solved-one`, `?state=nothing-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/logistics-screen/previews/delivery-exception-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/logistics-screen/previews/delivery-exception-queue-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/logistics-screen/delivery-exception-queue.html (add `?state=other-ways`, `?state=same-cause`, `?state=cut-off-missed`, `?state=waiting`, `?state=solved-one`, `?state=nothing-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/logistics-screen/previews/delivery-exception-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/logistics-screen/previews/delivery-exception-queue-phone.jpg)
 
 ## Anatomy
 
@@ -83,17 +83,17 @@ Time left stands on top of each problem, the buttons below it in full width. Oth
 
 ## The same job elsewhere
 
-- phone: One problem per row: swipe a short way for the best answer, further to give it to a colleague. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/)
-- watch: Only problems with less than half an hour left, with the best answer. See [Task list on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/task-lists-on-watch/)
-- tablet: Problems at the left, photo and choices at the right. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/)
+- phone: One problem per row: swipe a short way for the best answer, further to give it to a colleague. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
+- watch: Only problems with less than half an hour left, with the best answer. See [Task list on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/)
+- tablet: Problems at the left, photo and choices at the right. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/)
 
 ## Also consider
 
-- [Dispatch board with map](https://mj1618.github.io/handfeel-ui-library/index/types/logistics-screen/dispatch-board-with-map.md): All rounds and a live map, with the van that will be late on top and one answer that saves the promise.
-- [Shared queue with claim](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/take-the-next.md) in Work queues and triage: A team works from one list. Take one, and your name on it tells the others.
-- [Queue with reasons](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
-- [Delay notice with choices](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/it-is-late.md) in Progress and status trackers: The new date is on top, with the reason, and you choose to wait, move or cancel.
-- [Three-pane agent workspace](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/three-pane-agent-workspace.md) in Help desk pages: Queue, conversation and order side by side; an exchange or refund goes out with the reply.
+- [Dispatch board with map](https://mj1618.github.io/handfeel-ux-library/index/types/logistics-screen/dispatch-board-with-map.md): All rounds and a live map, with the van that will be late on top and one answer that saves the promise.
+- [Shared queue with claim](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/take-the-next.md) in Work queues and triage: A team works from one list. Take one, and your name on it tells the others.
+- [Queue with reasons](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
+- [Delay notice with choices](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/it-is-late.md) in Progress and status trackers: The new date is on top, with the reason, and you choose to wait, move or cancel.
+- [Three-pane agent workspace](https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen/three-pane-agent-workspace.md) in Help desk pages: Queue, conversation and order side by side; an exchange or refund goes out with the reply.
 
 ## Tested by agents, not by people
 

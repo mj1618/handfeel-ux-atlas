@@ -3,7 +3,7 @@
 
 One row per person with their city and local time; change one and the other follows.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Calls, interviews and handovers between people in different zones.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody works out the difference; Bad hours show before it is sent; Clock changes are said in advance
 - Costs: Two rows where one field would do; The offer of better hours only comes after a bad one; Needs real zone data and care with clock changes; Gets long with more than four places
 - Seen in: Google Calendar
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/time-and-place.html (add `?state=asleep`, `?state=clock-change`, `?state=same-zone`, `?state=places`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/time-and-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/time-and-place-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/time-and-place.html (add `?state=asleep`, `?state=clock-change`, `?state=same-zone`, `?state=places`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/previews/time-and-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/previews/time-and-place-phone.jpg)
 
 ## Anatomy
 
@@ -78,17 +78,17 @@ The same two rows with the time at the right edge. The day takes the full width,
 
 - phone: The same rows; from a chat, a time in a message opens them.
 - watch: One line on the face: their time, with the word Asleep when it is night there.
-- desktop: A week with everybody's free hours laid over each other, for more than two people. See [Availability Paint Heatmap](https://mj1618.github.io/handfeel-ui-library/components/desktop/availability-paint-heatmap/component.json): Drag across a week grid to paint when you are free and watch the group's overlap darken beside it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/availability-paint-heatmap/)
+- desktop: A week with everybody's free hours laid over each other, for more than two people. See [Availability Paint Heatmap](https://mj1618.github.io/handfeel-ux-library/components/desktop/availability-paint-heatmap/component.json): Drag across a week grid to paint when you are free and watch the group's overlap darken beside it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/availability-paint-heatmap/)
 - email: Both times in the text of the invitation, each with its city.
 - voice: What time is it for Ishiko at nine? Answer with time, day and whether she is up.
 
 ## Also consider
 
-- [Time picker with durations](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/times-that-make-sense.md): Start and end times, where each end time in the list shows how long it makes it.
-- [Meeting time finder](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/find-a-time-for-all.md) in Event forms and repeats: Add people and a length. It offers the best times and shows everybody’s day side by side.
-- [Week availability grid](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/week-in-columns.md) in Booking pages and time slots: Seven days side by side with all free times, so the whole week is seen at once.
-- Alternative to [Time zone picker by city](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/time-zone-picker.md) in Language and region pickers: Type a city and see the time there now, so you know it is the right one.
-- Alternative to [Time with time zone](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text/time-with-zone.md) in Dates and times as text: Your time with the city beside it, and the same moment for everybody else in theirs.
+- [Time picker with durations](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/times-that-make-sense.md): Start and end times, where each end time in the list shows how long it makes it.
+- [Meeting time finder](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/find-a-time-for-all.md) in Event forms and repeats: Add people and a length. It offers the best times and shows everybody’s day side by side.
+- [Week availability grid](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/week-in-columns.md) in Booking pages and time slots: Seven days side by side with all free times, so the whole week is seen at once.
+- Alternative to [Time zone picker by city](https://mj1618.github.io/handfeel-ux-library/index/types/language-region-pickers/time-zone-picker.md) in Language and region pickers: Type a city and see the time there now, so you know it is the right one.
+- Alternative to [Time with time zone](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-text/time-with-zone.md) in Dates and times as text: Your time with the city beside it, and the same moment for everybody else in theirs.
 
 ## Tested by agents, not by people
 

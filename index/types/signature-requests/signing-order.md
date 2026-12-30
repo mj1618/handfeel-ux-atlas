@@ -3,7 +3,7 @@
 
 List who approves, signs or gets a copy, in steps. Fields come afterwards.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/signature-requests.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Contracts with several signers, approvals, or a counter-signature
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The route is clear before anybody touches the page; People in the same step get it at the same time; Copies and approvals are handled the same way as signatures
 - Costs: One more page before sending; Moving people between steps takes a moment to learn
 - Seen in: Docusign
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/signature-requests/signing-order.html (add `?state=two-at-once`, `?state=all-at-once`, `?state=wrong-address`, `?state=nobody-yet`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/signature-requests/previews/signing-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/signature-requests/previews/signing-order-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/signing-order.html (add `?state=two-at-once`, `?state=all-at-once`, `?state=wrong-address`, `?state=nobody-yet`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/previews/signing-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/previews/signing-order-phone.jpg)
 
 ## Anatomy
 
@@ -79,6 +79,6 @@ Name, email and what they do stand below each other in each step. No dragging: E
 
 ## Also consider
 
-- [Drag and drop signature fields](https://mj1618.github.io/handfeel-ui-library/index/types/signature-requests/place-signature-fields.md): Choose a signer, then drag signature, date and text onto the page.
-- [Signature template with roles](https://mj1618.github.io/handfeel-ui-library/index/types/signature-requests/signature-template-with-roles.md): Fields belong to roles such as Customer. Each time you only fill in names and amounts.
-- Alternative to [Signature status tracker](https://mj1618.github.io/handfeel-ui-library/index/types/signature-requests/signature-status-tracker.md): One row per document: a mark for each person, who it waits for, and Remind.
+- [Drag and drop signature fields](https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests/place-signature-fields.md): Choose a signer, then drag signature, date and text onto the page.
+- [Signature template with roles](https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests/signature-template-with-roles.md): Fields belong to roles such as Customer. Each time you only fill in names and amounts.
+- Alternative to [Signature status tracker](https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests/signature-status-tracker.md): One row per document: a mark for each person, who it waits for, and Remind.

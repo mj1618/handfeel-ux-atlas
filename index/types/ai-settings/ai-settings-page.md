@@ -3,7 +3,7 @@
 
 One page: a main switch, a switch per function, the model, and what may be done with your data.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with 3 to 10 AI functions, set once by an owner or administrator.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Read in seconds: what is on, what is off; One press turns everything off and keeps the choices; Your own API key has a place without a page of its own
 - Costs: Counts for everyone, so one person’s wish cannot be met; Grows long once every function has its own details; People with no rights see it and can only read
 - Seen in: VS Code (models and own key), ChatGPT (data controls), GitHub Copilot
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-settings/ai-settings-page.html (add `?state=off`, `?state=own-key`, `?state=key-refused`, `?state=key-saved`, `?state=read-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-settings/previews/ai-settings-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-settings/previews/ai-settings-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/ai-settings-page.html (add `?state=off`, `?state=own-key`, `?state=key-refused`, `?state=key-saved`, `?state=read-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/ai-settings-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/ai-settings-page-phone.jpg)
 
 ## Anatomy
 
@@ -76,17 +76,17 @@ The same single column. Rows keep the switch on the right with a 44 px target, t
 
 ## The same job elsewhere
 
-- phone: A group in the system-like settings list; each function is a row with a switch. See [Settings in a phone app](https://mj1618.github.io/handfeel-ui-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/settings-pages-on-phone/)
-- tablet: Settings menu on the left, this page on the right. See [Settings on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/settings-pages-on-tablet/component.json): Topics with their values at the left, the page at the right, choices beside the row, hours set by dragging. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/settings-pages-on-tablet/)
-- watch: Only the main switch: AI on or off on this device. All else stays on the phone. See [Settings on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/settings-pages-on-watch/component.json): Four settings that matter on the wrist: read the value in the list, open one, turn the crown, done. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/settings-pages-on-watch/)
-- home: A main switch per speaker or display, spoken as “turn the assistant off”. See [Settings on a smart display](https://mj1618.github.io/handfeel-ui-library/components/home/settings-pages-on-home/component.json): Say it from across the room or turn the dial: one setting, one big value, and the answer in a sentence. [Demo](https://mj1618.github.io/handfeel-ui-library/components/home/settings-pages-on-home/)
-- terminal: A config command: list, set and test-key, with the same names as on the page. See [Settings in a terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/settings-pages-on-terminal/component.json): Filter all settings as you type, see which file each value comes from, and change it for here or everywhere. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/settings-pages-on-terminal/)
+- phone: A group in the system-like settings list; each function is a row with a switch. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/)
+- tablet: Settings menu on the left, this page on the right. See [Settings on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/settings-pages-on-tablet/component.json): Topics with their values at the left, the page at the right, choices beside the row, hours set by dragging. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/settings-pages-on-tablet/)
+- watch: Only the main switch: AI on or off on this device. All else stays on the phone. See [Settings on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/settings-pages-on-watch/component.json): Four settings that matter on the wrist: read the value in the list, open one, turn the crown, done. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/settings-pages-on-watch/)
+- home: A main switch per speaker or display, spoken as “turn the assistant off”. See [Settings on a smart display](https://mj1618.github.io/handfeel-ux-library/components/home/settings-pages-on-home/component.json): Say it from across the room or turn the dial: one setting, one big value, and the answer in a sentence. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/settings-pages-on-home/)
+- terminal: A config command: list, set and test-key, with the same names as on the page. See [Settings in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/settings-pages-on-terminal/component.json): Filter all settings as you type, see which file each value comes from, and change it for here or everywhere. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/settings-pages-on-terminal/)
 
 ## Also consider
 
-- [AI access by team](https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings/ai-access-by-team.md): A table of functions and teams: a company rule for all, or a switch for each team.
-- [Settings list with current values](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
-- [Inherited settings with overrides](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
-- [Model picker](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/model-picker.md) in Prompt boxes: A small menu in the box: Automatic, Fast, Balanced or Thorough, each with what it is good for.
-- [Privacy settings and data requests](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices.md): See what is kept about me, change what it is used for, and get a copy or have it deleted.
-- Alternative to [AI training consent](https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings/ai-training-consent.md): Asked once, at first use: may your chats improve the AI? Two equal answers, changeable later.
+- [AI access by team](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/ai-access-by-team.md): A table of functions and teams: a company rule for all, or a switch for each team.
+- [Settings list with current values](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
+- [Inherited settings with overrides](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
+- [Model picker](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/model-picker.md) in Prompt boxes: A small menu in the box: Automatic, Fast, Balanced or Thorough, each with what it is good for.
+- [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices.md): See what is kept about me, change what it is used for, and get a copy or have it deleted.
+- Alternative to [AI training consent](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/ai-training-consent.md): Asked once, at first use: may your chats improve the AI? Two equal answers, changeable later.

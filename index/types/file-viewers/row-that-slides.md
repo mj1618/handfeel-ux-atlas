@@ -3,7 +3,7 @@
 
 A row of cards that slides sideways; the last one is cut off to show there is more.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers.md
 Rebuild it with the product's own components. 
 
 - Best for: A side offer in little height: similar products, recent files, a few customer quotes.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Eight things in the height of one; Feels natural on a phone; Easy to skip for people who do not care
 - Costs: What is not in view is seen by few; Bad for comparing: the first card is gone when you reach the fifth; Swiping sideways can be taken for going back in the browser
 - Seen in: Netflix, Most online shops
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/row-that-slides.html (add `?state=middle`, `?state=end`, `?state=few`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/previews/row-that-slides.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/previews/row-that-slides-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/file-viewers/row-that-slides.html (add `?state=middle`, `?state=end`, `?state=few`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/file-viewers/previews/row-that-slides.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/file-viewers/previews/row-that-slides-phone.jpg)
 
 ## Anatomy
 
@@ -74,19 +74,19 @@ One card and a bit of the next, moved with the thumb. The two buttons and the co
 ## The same job elsewhere
 
 - phone: The same row, moved with the thumb.
-- tv: Move along the row with the remote and the screen becomes the card you are on. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/)
-- car: Fewer and larger cards, and none while driving. See [Driving-State List](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/)
+- tv: Move along the row with the remote and the screen becomes the card you are on. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
+- car: Fewer and larger cards, and none while driving. See [Driving-State List](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/)
 - watch: One card per screen, turned with the crown.
-- desktop: Whole windows on a strip that moves sideways. See [Scrolling Tile Strip](https://mj1618.github.io/handfeel-ui-library/components/desktop/scrolling-tile-strip/component.json): Tile windows in columns on an endless sideways strip, so opening one more never shrinks the ones you are using. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/scrolling-tile-strip/)
+- desktop: Whole windows on a strip that moves sideways. See [Scrolling Tile Strip](https://mj1618.github.io/handfeel-ux-library/components/desktop/scrolling-tile-strip/component.json): Tile windows in columns on an endless sideways strip, so opening one more never shrinks the ones you are using. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/scrolling-tile-strip/)
 
 ## Also consider
 
-- [Image gallery with thumbnails](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/image-gallery-with-thumbnails.md): One large picture in the page with small ones below it; press a small one to swap.
-- [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
-- [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md): Let shoppers get from many products to the few worth opening or buying.
-- Alternative to [Swipe gallery with dots](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries/swipe-with-dots.md) in Product picture galleries: Pictures in a row to swipe through; dots and a count show where you are.
-- Alternative to [Scrolling shelf with See all](https://mj1618.github.io/handfeel-ui-library/index/types/carousels/shelf-that-scrolls-sideways.md) in Carousels and scrolling shelves: A titled row of cards that runs off the edge; swipe along it, or press See all.
-- Alternative to [Continue watching row](https://mj1618.github.io/handfeel-ui-library/index/types/media-players/continue-watching-row.md) in Audio and video players: A row of videos you have started, each with a bar and the minutes that are left.
+- [Image gallery with thumbnails](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/image-gallery-with-thumbnails.md): One large picture in the page with small ones below it; press a small one to swap.
+- [Card grids](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
+- [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings.md): Let shoppers get from many products to the few worth opening or buying.
+- Alternative to [Swipe gallery with dots](https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries/swipe-with-dots.md) in Product picture galleries: Pictures in a row to swipe through; dots and a count show where you are.
+- Alternative to [Scrolling shelf with See all](https://mj1618.github.io/handfeel-ux-library/index/types/carousels/shelf-that-scrolls-sideways.md) in Carousels and scrolling shelves: A titled row of cards that runs off the edge; swipe along it, or press See all.
+- Alternative to [Continue watching row](https://mj1618.github.io/handfeel-ux-library/index/types/media-players/continue-watching-row.md) in Audio and video players: A row of videos you have started, each with a bar and the minutes that are left.
 
 ## Tested by agents, not by people
 

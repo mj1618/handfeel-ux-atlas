@@ -3,7 +3,7 @@
 
 Picture on top, then topic, title, one line and date; the whole card is one link.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/article-cards.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/article-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Home pages, topic pages and blog fronts with three to nine articles
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A picture is recognised on the next visit; Every article gets the same chance; Fits one, two or three columns without a redesign
 - Costs: Few titles on a screen; Somebody has to find a good picture every time; Different title lengths make uneven rows
 - Seen in: NHS cards with a picture, Most cards on BBC News, U.S. Web Design System card with media
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/article-cards/article-card.html (add `?state=loading`, `?state=pictures-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-cards/previews/article-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-cards/previews/article-card-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/article-cards/article-card.html (add `?state=loading`, `?state=pictures-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-cards/previews/article-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-cards/previews/article-card-phone.jpg)
 
 ## Anatomy
 
@@ -80,7 +80,7 @@ One column. For more than four articles use the small form: picture at the left,
 
 ## Also consider
 
-- [Clickable card](https://mj1618.github.io/handfeel-ui-library/index/types/cards/clickable-card.md) in Cards and containers: The whole card is one link; buttons and menus on it still work by themselves.
-- [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
-- [Article list](https://mj1618.github.io/handfeel-ui-library/index/types/article-cards/article-list-rows.md): One article per row: title and first lines, with a small picture at the side.
-- [Text and content sections on marketing pages](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections.md): Explain or point out one thing on a marketing page and keep it readable.
+- [Clickable card](https://mj1618.github.io/handfeel-ux-library/index/types/cards/clickable-card.md) in Cards and containers: The whole card is one link; buttons and menus on it still work by themselves.
+- [Uniform card grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
+- [Article list](https://mj1618.github.io/handfeel-ux-library/index/types/article-cards/article-list-rows.md): One article per row: title and first lines, with a small picture at the side.
+- [Text and content sections on marketing pages](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections.md): Explain or point out one thing on a marketing page and keep it readable.

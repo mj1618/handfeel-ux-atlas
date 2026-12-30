@@ -3,7 +3,7 @@
 
 Pick the assistant as the assignee of a task. It reports and asks in the task’s comments.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/agent-work.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/agent-work.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that already have tasks, tickets or cases with an assignee and comments, used by a team.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing new to learn: assign and comment; The whole team sees what was asked and answered; People and agents can take over from each other
 - Costs: Long feeds bury the result; Good for one task, not for an overview; The task must be described well enough to be done
 - Seen in: Linear (delegate an issue to an agent), Jira (agents on work items and in comments)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/agent-work/agent-as-assignee.html (add `?state=not-started`, `?state=asks`, `?state=review`, `?state=done`, `?state=taken-back`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/agent-work/previews/agent-as-assignee.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/agent-work/previews/agent-as-assignee-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/agent-work/agent-as-assignee.html (add `?state=not-started`, `?state=asks`, `?state=review`, `?state=done`, `?state=taken-back`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/agent-work/previews/agent-as-assignee.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/agent-work/previews/agent-as-assignee-phone.jpg)
 
 ## Anatomy
 
@@ -86,8 +86,8 @@ One column: title and description, the four details, then the activity. The menu
 
 ## Also consider
 
-- [Agent task list](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/all-that-is-running.md): All jobs on one page: those that need you on top, then those at work, then the finished ones.
-- [Assigned comments](https://mj1618.github.io/handfeel-ui-library/index/types/comments/comment-with-a-job.md) in Comments and mentions: Name a person and a day in a comment; it stays on their list until it is done.
-- [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
-- [Support inboxes and tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
-- [Assistant side panel](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/assistant-side-panel.md) in AI assistant pages: A chat panel beside your app knows the open record and can change it.
+- [Agent task list](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work/all-that-is-running.md): All jobs on one page: those that need you on top, then those at work, then the finished ones.
+- [Assigned comments](https://mj1618.github.io/handfeel-ux-library/index/types/comments/comment-with-a-job.md) in Comments and mentions: Name a person and a day in a comment; it stays on their list until it is done.
+- [Task lists and task pages](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
+- [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
+- [Assistant side panel](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/assistant-side-panel.md) in AI assistant pages: A chat panel beside your app knows the open record and can change it.

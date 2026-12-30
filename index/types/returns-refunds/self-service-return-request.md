@@ -3,7 +3,7 @@
 
 The customer picks items, a reason and what they want, and gets a return code at once.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds.md
 Rebuild it with the product's own components. 
 
 - Best for: Online shops with more than a few returns a week, above all for clothes, shoes and gifts.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Works at any hour, without an email to the shop; Offers an exchange before a refund; The shop knows what is coming and why
 - Costs: The rules must be clear enough for a computer; Labels, parcel points and tracking have to be connected; Easy returns can mean more returns
 - Seen in: Shopify, Loop Returns
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/self-service-return-request.html (add `?state=reason`, `?state=faulty-item`, `?state=choice`, `?state=send-back`, `?state=return-code`, `?state=tracking`, `?state=too-late`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/previews/self-service-return-request.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/previews/self-service-return-request-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/returns-refunds/self-service-return-request.html (add `?state=reason`, `?state=faulty-item`, `?state=choice`, `?state=send-back`, `?state=return-code`, `?state=tracking`, `?state=too-late`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/returns-refunds/previews/self-service-return-request.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/returns-refunds/previews/self-service-return-request-phone.jpg)
 
 ## Anatomy
 
@@ -85,13 +85,13 @@ One step per screen with Continue and Back at the bottom. The other steps shrink
 
 ## Also consider
 
-- [Help with an order](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/start-from-your-order.md) in Help centres, articles and portals: Pick the order it is about, then what is wrong. The answer has your dates and amounts.
-- [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
-- [Order history pages](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.
-- [Refund, exchange or store credit](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/refund-exchange-or-store-credit.md): Three cards side by side show what each way out gives, when, and what it costs.
-- Alternative to [Order page with item actions](https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages/order-with-item-actions.md) in Order detail pages: Every item has its own buttons: buy again, return, review, get help, track or cancel.
-- Alternative to [Instant decision](https://mj1618.github.io/handfeel-ui-library/index/types/form-sent-pages/result-at-once.md) in Form sent and thank-you pages: The answer follows in seconds: approved, declined or sent to a person, with the reason.
-- Alternative to [Refund status tracker](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/refund-status-tracker.md): Shows the amount, the card it goes to, the step it is at and the last day it should arrive.
+- [Help with an order](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/start-from-your-order.md) in Help centres, articles and portals: Pick the order it is about, then what is wrong. The answer has your dates and amounts.
+- [Stepper wizard](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
+- [Order history pages](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.
+- [Refund, exchange or store credit](https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds/refund-exchange-or-store-credit.md): Three cards side by side show what each way out gives, when, and what it costs.
+- Alternative to [Order page with item actions](https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages/order-with-item-actions.md) in Order detail pages: Every item has its own buttons: buy again, return, review, get help, track or cancel.
+- Alternative to [Instant decision](https://mj1618.github.io/handfeel-ux-library/index/types/form-sent-pages/result-at-once.md) in Form sent and thank-you pages: The answer follows in seconds: approved, declined or sent to a person, with the reason.
+- Alternative to [Refund status tracker](https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds/refund-status-tracker.md): Shows the amount, the card it goes to, the step it is at and the last day it should arrive.
 
 ## Tested by agents, not by people
 

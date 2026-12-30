@@ -3,7 +3,7 @@
 
 Drag a slider to say how far it is; when it falls or looks odd, it asks why.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/goals-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Research, design, sales and building work, where the person in charge knows more than the task list.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Holds what ticked tasks cannot know; The ticked share stands beside it, so guesses stay honest; Reasons make a history somebody new can read
 - Costs: Somebody has to do it every week; Two leads mean different things with 70%; Invites optimism in the last weeks
 - Seen in: GitLab, OpenProject, Linear
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/goals-pages/progress-set-by-hand.html (add `?state=goes-down`, `?state=missing-reason`, `?state=old`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/goals-pages/previews/progress-set-by-hand.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/goals-pages/previews/progress-set-by-hand-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/progress-set-by-hand.html (add `?state=goes-down`, `?state=missing-reason`, `?state=old`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/previews/progress-set-by-hand.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/previews/progress-set-by-hand-phone.jpg)
 
 ## Anatomy
 
@@ -69,12 +69,12 @@ One column without a frame: slider, reason, a full-width Save, then the history.
 
 ## The same job elsewhere
 
-- watch: Turn the crown to the figure, then dictate the reason. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/)
+- watch: Turn the crown to the figure, then dictate the reason. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/)
 - phone: A question on Friday afternoon: "Still 60%?", with Yes and Change.
 - voice: "The portal is at 75 percent, payments work now".
 
 ## Also consider
 
-- [Progress bar with done, doing and to do](https://mj1618.github.io/handfeel-ui-library/index/types/goals-pages/progress-in-parts.md): One bar split into done, in progress, blocked and to do; press a part to see its tasks.
-- [Hill chart](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/hill-chart.md) in Gantt charts, roadmaps and goals: Each part of a project is a dot on a hill: up while you work it out, down when it is only doing.
-- [Latest status update first](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/status-update-first.md) in Project home pages: The newest signed update is the page: On track or At risk, one sentence, the reasons.
+- [Progress bar with done, doing and to do](https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages/progress-in-parts.md): One bar split into done, in progress, blocked and to do; press a part to see its tasks.
+- [Hill chart](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/hill-chart.md) in Gantt charts, roadmaps and goals: Each part of a project is a dot on a hill: up while you work it out, down when it is only doing.
+- [Latest status update first](https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages/status-update-first.md) in Project home pages: The newest signed update is the page: On track or At risk, one sentence, the reasons.

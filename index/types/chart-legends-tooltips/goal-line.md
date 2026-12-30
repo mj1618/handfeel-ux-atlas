@@ -3,7 +3,7 @@
 
 A named line across the chart shows what reached the goal and what did not.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/chart-legends-tooltips.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sales goals, budgets, service levels, stock limits: any number that can be enough or too much
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Says whether a number is good, not only how high it is; The count below answers without pointing; Works in print
 - Costs: Works for one series; One line for all months ignores seasons; A second line soon makes it hard to read
 - Seen in: Microsoft Power BI, Grafana
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/chart-legends-tooltips/goal-line.html (add `?state=limit`, `?state=average`, `?state=out-of-reach`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/chart-legends-tooltips/previews/goal-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/chart-legends-tooltips/previews/goal-line-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/chart-legends-tooltips/goal-line.html (add `?state=limit`, `?state=average`, `?state=out-of-reach`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-legends-tooltips/previews/goal-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-legends-tooltips/previews/goal-line-phone.jpg)
 
 ## Anatomy
 
@@ -69,12 +69,12 @@ Kind and amount stand in two rows above the chart. The name of the line takes 64
 ## The same job elsewhere
 
 - watch: A ring that is full when the goal is reached.
-- phone: A figure with a bar towards the goal. See [Stat with goal progress](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
-- tv: The line with its name, and the count in large type. See [Wall display dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
+- phone: A figure with a bar towards the goal. See [Stat with goal progress](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
+- tv: The line with its name, and the count in large type. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 
 ## Also consider
 
-- [Bar chart with targets](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/against-the-plan.md) in Bar and share charts: Every bar has a mark for its own plan; what is missing or over is written out.
-- [Stat with goal progress](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
-- Alternative to [Shaded periods on a chart](https://mj1618.github.io/handfeel-ui-library/index/types/chart-parts/shaded-periods.md) in Chart axes, gaps, limits and marked periods: Named bands behind the line mark sales, outages or weekends; drag to mark one yourself.
-- Alternative to [Threshold coloured line](https://mj1618.github.io/handfeel-ui-library/index/types/chart-parts/threshold-coloured-line.md) in Chart axes, gaps, limits and marked periods: The line changes colour exactly where it goes past a limit, or below zero.
+- [Bar chart with targets](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/against-the-plan.md) in Bar and share charts: Every bar has a mark for its own plan; what is missing or over is written out.
+- [Stat with goal progress](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
+- Alternative to [Shaded periods on a chart](https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts/shaded-periods.md) in Chart axes, gaps, limits and marked periods: Named bands behind the line mark sales, outages or weekends; drag to mark one yourself.
+- Alternative to [Threshold coloured line](https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts/threshold-coloured-line.md) in Chart axes, gaps, limits and marked periods: The line changes colour exactly where it goes past a limit, or below zero.

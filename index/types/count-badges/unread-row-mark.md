@@ -3,7 +3,7 @@
 
 Bold text and a dot mark a row until it is opened or marked as read.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/count-badges.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/count-badges.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Mail, tickets, messages, notifications and documents to read
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows exactly where to go on; People can put a row back as unread, as a reminder; Works without opening anything
 - Costs: Opening by accident clears the mark; Read is not the same as done, and people mix them
 - Seen in: Gmail has keys to mark as read and as unread, Zulip draws a line beside unread messages that fades when they are read, GitHub lets you see only unread notifications and mark them as unread again
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/count-badges/unread-row-mark.html (add `?state=opened`, `?state=unread`, `?state=all-read`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/count-badges/previews/unread-row-mark.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/count-badges/previews/unread-row-mark-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/count-badges/unread-row-mark.html (add `?state=opened`, `?state=unread`, `?state=all-read`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/count-badges/previews/unread-row-mark.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/count-badges/previews/unread-row-mark-phone.jpg)
 
 ## Anatomy
 
@@ -69,16 +69,16 @@ The message opens as its own page with Back, and the focus goes back to its row.
 
 ## The same job elsewhere
 
-- phone: Same dot, with a swipe as the quick way. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/)
-- watch: One unread message per screen. See [Inbox on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/)
-- eink: Bold and a black dot, no grey. See [Inbox on an e-ink tablet](https://mj1618.github.io/handfeel-ui-library/components/eink/mail-inbox-on-eink/component.json): Mail as paper: tick to archive, write the reply by hand under the letter, and send it all when you connect. [Demo](https://mj1618.github.io/handfeel-ui-library/components/eink/mail-inbox-on-eink/)
-- car: Reads unread messages aloud, one at a time. See [Inbox in a car](https://mj1618.github.io/handfeel-ui-library/components/car/mail-inbox-on-car/component.json): Shows who wrote, never what. The car reads messages aloud, and you answer by voice with one glance or none. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/mail-inbox-on-car/)
-- tablet: List and message side by side. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/mail-inbox-on-tablet/)
+- phone: Same dot, with a swipe as the quick way. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/)
+- watch: One unread message per screen. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/)
+- eink: Bold and a black dot, no grey. See [Inbox on an e-ink tablet](https://mj1618.github.io/handfeel-ux-library/components/eink/mail-inbox-on-eink/component.json): Mail as paper: tick to archive, write the reply by hand under the letter, and send it all when you connect. [Demo](https://mj1618.github.io/handfeel-ux-library/components/eink/mail-inbox-on-eink/)
+- car: Reads unread messages aloud, one at a time. See [Inbox in a car](https://mj1618.github.io/handfeel-ux-library/components/car/mail-inbox-on-car/component.json): Shows who wrote, never what. The car reads messages aloud, and you answer by voice with one glance or none. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/mail-inbox-on-car/)
+- tablet: List and message side by side. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/)
 
 ## Also consider
 
-- [Inbox pages](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md): See what is new, read it, and answer or put away each message without losing your place.
-- [Unread divider](https://mj1618.github.io/handfeel-ui-library/index/types/dividers/unread-line.md) in Dividers and grouping: A coloured line above the first new message, and a button that takes you to it.
-- [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
-- [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md): Show people what is new, and take them to it.
-- Alternative to [Mark as read or unread](https://mj1618.github.io/handfeel-ui-library/index/types/message-actions/mark-as-unread.md) in Message actions, replies and read receipts: Press the dot beside a chat, mark from one message on, or clear everything, with Undo.
+- [Inbox pages](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox.md): See what is new, read it, and answer or put away each message without losing your place.
+- [Unread divider](https://mj1618.github.io/handfeel-ux-library/index/types/dividers/unread-line.md) in Dividers and grouping: A coloured line above the first new message, and a button that takes you to it.
+- [Lists and feeds](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
+- [Notification centres](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres.md): Show people what is new, and take them to it.
+- Alternative to [Mark as read or unread](https://mj1618.github.io/handfeel-ux-library/index/types/message-actions/mark-as-unread.md) in Message actions, replies and read receipts: Press the dot beside a chat, mark from one message on, or clear everything, with Undo.

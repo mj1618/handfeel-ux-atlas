@@ -3,7 +3,7 @@
 
 A list of what the new plan adds. Each row is set up right there.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/subscription-changes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/subscription-changes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Plans with 3 to 7 separate functions that need one setting each.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Functions get used, not only bought; No tour: open one row, ignore the rest; Reasons come from the person’s own data
 - Costs: Every function needs a one-field start; Looks like homework if it is long; Has to go away by itself
 - Seen in: Auth0, Aircall and Hunter: checklists on the start page, for new accounts
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/subscription-changes/new-features-checklist.html (add `?state=some-done`, `?state=all-done`, `?state=member`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/subscription-changes/previews/new-features-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/subscription-changes/previews/new-features-checklist-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/subscription-changes/new-features-checklist.html (add `?state=some-done`, `?state=all-done`, `?state=member`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/subscription-changes/previews/new-features-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/subscription-changes/previews/new-features-checklist-phone.jpg)
 
 ## Anatomy
 
@@ -73,6 +73,6 @@ The button goes under the text of its row, the field and its button full width.
 
 ## Also consider
 
-- [Subscription confirmed page](https://mj1618.github.io/handfeel-ui-library/index/types/subscription-changes/subscription-confirmed.md): Says the plan is on and what was paid, then offers one next step.
-- [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
-- [Billing overview](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/next-charge-on-top.md) in Billing, payment methods and cancelling: Your next payment in large type, who pays and how beside it, and all invoices below.
+- [Subscription confirmed page](https://mj1618.github.io/handfeel-ux-library/index/types/subscription-changes/subscription-confirmed.md): Says the plan is on and what was paid, then offers one next step.
+- [Setup checklists](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- [Billing overview](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/next-charge-on-top.md) in Billing, payment methods and cancelling: Your next payment in large type, who pays and how beside it, and all invoices below.

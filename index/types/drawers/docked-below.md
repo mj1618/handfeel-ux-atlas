@@ -3,7 +3,7 @@
 
 Opens under the table at full width. Drag the edge to change its height.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/drawers.md
 Rebuild it with the product's own components. 
 
 - Best for: Wide tables whose rows have lines of their own: orders, invoices, runs, bank lines, logs
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No column is lost in the list; A detail table can have eight columns of its own; Height can be shared out as the work needs it; Folds to one line without losing the choice
 - Costs: Only six or seven rows of the list stay in view; Long, narrow content looks lost in it; Eyes travel up and down between row and detail; Needs a different form on a phone; Address, status and note sit behind a second tab
 - Seen in: Cloudscape (split panel at the bottom)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/docked-below.html (add `?state=customer`, `?state=folded`, `?state=nothing-chosen`, `?state=long-order`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/docked-below.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/docked-below-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/drawers/docked-below.html (add `?state=customer`, `?state=folded`, `?state=nothing-chosen`, `?state=long-order`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/drawers/previews/docked-below.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/drawers/previews/docked-below-phone.jpg)
 
 ## Anatomy
 
@@ -76,15 +76,15 @@ Under 860 px it covers the table like a page: "Orders" with a back arrow, previo
 
 ## The same job elsewhere
 
-- phone: The order is its own page, with previous and next in the head. See [Menu as the home screen](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/one-list-then-in.md) in Phone navigation: The first screen is a list of all places. Each one opens full screen, with Back.
+- phone: The order is its own page, with previous and next in the head. See [Menu as the home screen](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/one-list-then-in.md) in Phone navigation: The first screen is a list of all places. Each one opens full screen, with Back.
 - tablet: Works in landscape with a two-thirds split; in portrait the record takes the screen.
 - desktop: A pane at the bottom of the window, as in mail apps and code editors.
 
 ## Also consider
 
-- [Push side panel](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/beside-the-page.md): Pushes the page aside. The list stays usable and the panel follows your clicks.
-- [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
-- [Resizable split panes](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/dividers-you-can-move.md) in List with detail and split views: Drag the line between two panes to make one wider; hide what you do not need.
+- [Push side panel](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/beside-the-page.md): Pushes the page aside. The list stays usable and the panel follows your clicks.
+- [Table with expandable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
+- [Resizable split panes](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/dividers-you-can-move.md) in List with detail and split views: Drag the line between two panes to make one wider; hide what you do not need.
 
 ## Tested by agents, not by people
 

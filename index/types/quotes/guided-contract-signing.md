@@ -3,7 +3,7 @@
 
 Next takes you through a contract, from one place to initial or sign to the following one.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/quotes.md
 Rebuild it with the product's own components. 
 
 - Best for: Contracts, leases, employment papers and agreements with several places to fill in.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No field is missed; The signature is made once and placed with one press; Looks like the paper people know
 - Costs: Next makes it easy to sign without reading; Somebody has to place the fields; Pages made for paper are small on a phone
 - Seen in: Docusign, Jotform Sign, PandaDoc
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/guided-contract-signing.html (add `?state=halfway`, `?state=ready`, `?state=finished`, `?state=second-signer`, `?state=declined`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/previews/guided-contract-signing.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/previews/guided-contract-signing-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/quotes/guided-contract-signing.html (add `?state=halfway`, `?state=ready`, `?state=finished`, `?state=second-signer`, `?state=declined`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/quotes/previews/guided-contract-signing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/quotes/previews/guided-contract-signing-phone.jpg)
 
 ## Anatomy
 
@@ -85,12 +85,12 @@ The text flows again at normal size and is not a shrunken page. The page list go
 
 ## Also consider
 
-- [Quote with e-signature](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/read-and-sign.md): One page with the work and the price, and a box beside it to type or draw a signature.
-- [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
-- [Plain summary beside legal text](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/plain-summary-beside-legal-text.md) in Legal and policy pages: Each section has a short everyday summary next to the exact words.
-- Alternative to [PDF viewer with thumbnails](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/paper-with-pages.md) in File viewers, galleries and players: Pages scroll one under another; small pages, contents and search results sit at the side.
-- Alternative to [Draw, type or upload tabs](https://mj1618.github.io/handfeel-ui-library/index/types/signature-fields/draw-type-or-upload.md) in Signature fields: Three tabs above one field: draw it, type your name, or add a picture.
-- Alternative to [Mark up and fill in a PDF](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/mark-up-a-pdf.md) in File viewers, galleries and players: Highlight, draw, type, stamp and measure on the page, and fill in its form fields.
+- [Quote with e-signature](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/read-and-sign.md): One page with the work and the price, and a box beside it to type or draw a signature.
+- [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- [Plain summary beside legal text](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages/plain-summary-beside-legal-text.md) in Legal and policy pages: Each section has a short everyday summary next to the exact words.
+- Alternative to [PDF viewer with thumbnails](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/paper-with-pages.md) in File viewers, galleries and players: Pages scroll one under another; small pages, contents and search results sit at the side.
+- Alternative to [Draw, type or upload tabs](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/draw-type-or-upload.md) in Signature fields: Three tabs above one field: draw it, type your name, or add a picture.
+- Alternative to [Mark up and fill in a PDF](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/mark-up-a-pdf.md) in File viewers, galleries and players: Highlight, draw, type, stamp and measure on the page, and fill in its form fields.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Point at an icon or focus it, and a small label says its name and shortcut.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips.md
 Rebuild it with the product's own components. 
 
 - Best for: Icon buttons in toolbars and tables, cut-off names, and disabled buttons that need a reason.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Takes no room on the page; Teaches the shortcut in passing; Works for any small control
 - Costs: Invisible until somebody points at it; On touch a tap acts before anybody has seen the name; Room for a few words only
 - Seen in: GitHub, on icon buttons, Adobe React Aria
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/name-of-the-icon.html (add `?state=rest`, `?state=keyboard`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/previews/name-of-the-icon.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/previews/name-of-the-icon-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/popovers-tooltips/name-of-the-icon.html (add `?state=rest`, `?state=keyboard`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/popovers-tooltips/previews/name-of-the-icon.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/popovers-tooltips/previews/name-of-the-icon-phone.jpg)
 
 ## Anatomy
 
@@ -83,13 +83,13 @@ There is no hover, and a tap acts at once. So print the name under the icon, or 
 
 ## Also consider
 
-- [Help popover](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/press-for-help.md): Press a small ? and a short explanation opens and stays until you close it.
-- [Keyboard shortcut list](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/shortcut-sheet.md): Press ? and a window lists every keyboard shortcut, with a search field on top.
-- [Disabled button with reason](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/says-why-not-ready.md) in Buttons: Greyed out, with the reason and what to do about it right below.
-- [Buttons](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md): Let someone press to do something, and see that it worked.
-- Alternative to [Icon-only button](https://mj1618.github.io/handfeel-ui-library/index/types/icons-logos/icon-only.md) in Icons, logos and illustrations: An icon without a word; its name appears when you point at it or tab to it.
-- Alternative to [Truncated text](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles/truncated-text.md) in Text styles and lists: Long text ends in dots; point at it or press Show more to see all of it.
-- Alternative to [Keyboard shortcut settings](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/keyboard-shortcuts.md) in Settings pages: Every action with its keys. Press Change, then the new keys, and see at once if they are taken.
+- [Help popover](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips/press-for-help.md): Press a small ? and a short explanation opens and stays until you close it.
+- [Keyboard shortcut list](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips/shortcut-sheet.md): Press ? and a window lists every keyboard shortcut, with a search field on top.
+- [Disabled button with reason](https://mj1618.github.io/handfeel-ux-library/index/types/buttons/says-why-not-ready.md) in Buttons: Greyed out, with the reason and what to do about it right below.
+- [Buttons](https://mj1618.github.io/handfeel-ux-library/index/types/buttons.md): Let someone press to do something, and see that it worked.
+- Alternative to [Icon-only button](https://mj1618.github.io/handfeel-ux-library/index/types/icons-logos/icon-only.md) in Icons, logos and illustrations: An icon without a word; its name appears when you point at it or tab to it.
+- Alternative to [Truncated text](https://mj1618.github.io/handfeel-ux-library/index/types/text-styles/truncated-text.md) in Text styles and lists: Long text ends in dots; point at it or press Show more to see all of it.
+- Alternative to [Keyboard shortcut settings](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/keyboard-shortcuts.md) in Settings pages: Every action with its keys. Press Change, then the new keys, and see at once if they are taken.
 
 ## Tested by agents, not by people
 

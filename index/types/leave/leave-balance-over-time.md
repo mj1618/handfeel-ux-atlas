@@ -3,7 +3,7 @@
 
 A line shows the balance day by day: earned, taken, and what ends with the leave year.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/leave.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/leave.md
 Rebuild it with the product's own components. 
 
 - Best for: Leave that is earned month by month, limits on what moves into the next year, and anybody saving up for a long trip.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers "how much will I have in August" for any day; Days that would be lost are seen three months ahead; A leave can be tried before asking for it; The table under the line explains every change
 - Costs: A chart for something many people check twice a year; Says nothing about the team; Only as right as the rules behind it: earning, limits and changed hours must all be in
 - Seen in: Workable, Trimble Viewpoint HR, Workday
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/leave-balance-over-time.html (add `?state=on-a-later-day`, `?state=leave-tried`, `?state=below-zero`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/previews/leave-balance-over-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/previews/leave-balance-over-time-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/leave/leave-balance-over-time.html (add `?state=on-a-later-day`, `?state=leave-tried`, `?state=below-zero`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/leave/previews/leave-balance-over-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/leave/previews/leave-balance-over-time-phone.jpg)
 
 ## Anatomy
 
@@ -75,16 +75,16 @@ The answer, the field, the line at full width with every third month named, then
 
 ## The same job elsewhere
 
-- phone: The line at full width, dragged with a finger. See [Trend chart on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/trend-charts-on-phone/component.json): Swipe the chart to go back a week, month or year. Rest a finger on it to read one day in the headline. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/trend-charts-on-phone/)
-- watch: One number: what you have today, and what ends when. See [Trend chart on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/trend-charts-on-watch/component.json): Read ahead or behind in words above a small line, then turn the crown to go from point to point. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/trend-charts-on-watch/)
+- phone: The line at full width, dragged with a finger. See [Trend chart on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/trend-charts-on-phone/component.json): Swipe the chart to go back a week, month or year. Rest a finger on it to read one day in the headline. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/trend-charts-on-phone/)
+- watch: One number: what you have today, and what ends when. See [Trend chart on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/trend-charts-on-watch/component.json): Read ahead or behind in words above a small line, then turn the crown to go from point to point. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/trend-charts-on-watch/)
 - email: A message ten weeks before the leave year ends: how many days go, and how many weeks are left to take them.
 - paper: The payslip: balance at the end of the month, earned and taken.
 
 ## Also consider
 
-- [Leave request with balance](https://mj1618.github.io/handfeel-ui-library/index/types/leave/leave-request-with-balance.md): A short form; beside it the days it costs, what is left, and who else is away.
-- [Line charts and trends](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
-- [Suggested leave dates](https://mj1618.github.io/handfeel-ui-library/index/types/leave/suggested-leave-dates.md): Say how long you want to be away; get dates that use the fewest leave days and fit the team.
+- [Leave request with balance](https://mj1618.github.io/handfeel-ux-library/index/types/leave/leave-request-with-balance.md): A short form; beside it the days it costs, what is left, and who else is away.
+- [Line charts and trends](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
+- [Suggested leave dates](https://mj1618.github.io/handfeel-ux-library/index/types/leave/suggested-leave-dates.md): Say how long you want to be away; get dates that use the fewest leave days and fit the team.
 
 ## Tested by agents, not by people
 

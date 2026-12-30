@@ -3,7 +3,7 @@
 
 Invite a helper, tick what they may do for you, and set the day it ends.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/connected-app-access.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/connected-app-access.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Leave, assistants, carers and family: one person’s work done by another for a while.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No shared passwords; Only the jobs that are ticked; Ends by itself after the holiday
 - Costs: Both names must be shown all over the product; Has to be set up before somebody falls ill
 - Seen in: Gmail, NHS App
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/connected-app-access/people-who-act-for-me.html (add `?state=adding`, `?state=invited`, `?state=ended`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/connected-app-access/previews/people-who-act-for-me.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/connected-app-access/previews/people-who-act-for-me-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/connected-app-access/people-who-act-for-me.html (add `?state=adding`, `?state=invited`, `?state=ended`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/connected-app-access/previews/people-who-act-for-me.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/connected-app-access/previews/people-who-act-for-me-phone.jpg)
 
 ## Anatomy
 
@@ -75,6 +75,6 @@ Rows in one column, Change and Stop share the width. The window comes up from th
 
 ## Also consider
 
-- [Switch to act for someone](https://mj1618.github.io/handfeel-ui-library/index/types/connected-app-access/switch-to-act-for-someone.md): Choose a person you act for. A bar says so until you switch back, and work is signed for both.
-- [Temporary access](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/temporary-access.md) in Roles and permissions: Give extra access until a set day or hour. It ends by itself.
-- [Leave and absence](https://mj1618.github.io/handfeel-ui-library/index/types/leave.md): Ask for time off, answer requests, and see who is away.
+- [Switch to act for someone](https://mj1618.github.io/handfeel-ux-library/index/types/connected-app-access/switch-to-act-for-someone.md): Choose a person you act for. A bar says so until you switch back, and work is signed for both.
+- [Temporary access](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/temporary-access.md) in Roles and permissions: Give extra access until a set day or hour. It ends by itself.
+- [Leave and absence](https://mj1618.github.io/handfeel-ux-library/index/types/leave.md): Ask for time off, answer requests, and see who is away.

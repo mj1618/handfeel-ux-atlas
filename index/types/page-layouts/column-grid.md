@@ -3,7 +3,7 @@
 
 Parts line up on shared column lines, three, four or six in a row.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/page-layouts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/page-layouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Overviews, dashboards, product cards and anything else with many parts seen together
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Unequal parts still line up; Width shows importance: 7 of 12 beats 3 of 12; Equal columns need no breakpoints at all; Designers and developers share the same numbers
 - Costs: Order on a phone needs thought; Rows get holes when heights differ a lot; Easy to fill just because there is room
 - Seen in: Bootstrap and Atlassian use 12 columns, IBM Carbon divides the space in 2, 4, 8 and 16, GOV.UK has thirds, quarters and halves
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/app-shells/page-layouts/column-grid.html (add `?state=equal-columns`, `?state=loading`, `?state=one-part-failed`, `?state=layout-shown`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/page-layouts/previews/column-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/page-layouts/previews/column-grid-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/app-shells/page-layouts/column-grid.html (add `?state=equal-columns`, `?state=loading`, `?state=one-part-failed`, `?state=layout-shown`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/app-shells/page-layouts/previews/column-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/app-shells/page-layouts/previews/column-grid-phone.jpg)
 
 ## Anatomy
 
@@ -68,15 +68,15 @@ One column. Short figures may stay two by two. Gap 16 px in place of 24.
 
 ## The same job elsewhere
 
-- phone: One column, figures in pairs, the to-do list first. See [Dashboard in a phone app](https://mj1618.github.io/handfeel-ui-library/components/phone/dashboards-on-phone/component.json): Swipe from all locations to one, settle the urgent things at the top, and pull a figure up to see what caused it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/dashboards-on-phone/)
-- tablet: Two or three columns; eight in the grid in place of twelve. See [Dashboard on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/dashboards-on-tablet/component.json): Touch a card and it opens beside the dashboard, which folds into one column and stays in view. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/dashboards-on-tablet/)
-- tv: Three to six large parts, no scrolling, read from three metres. See [Dashboards on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/dashboards-on-tv/component.json): Three dashboards take turns on the wall; the remote turns back or stops one, and an alarm stays on all of them. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/dashboards-on-tv/)
-- home: Two or three fixed tiles that can be read in passing. See [Home dashboard on a smart display](https://mj1618.github.io/handfeel-ui-library/components/home/dashboards-on-home/component.json): One line says if the house needs you, with the button that solves it; six tiles below show and switch the rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/home/dashboards-on-home/)
-- terminal: Boxes that share borders, sized in characters. See [Live dashboard in a terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/dashboards-on-terminal/component.json): Four numbered panes fill the terminal: what needs you, all services, a chart and the log of the one you choose. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/dashboards-on-terminal/)
+- phone: One column, figures in pairs, the to-do list first. See [Dashboard in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/dashboards-on-phone/component.json): Swipe from all locations to one, settle the urgent things at the top, and pull a figure up to see what caused it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/dashboards-on-phone/)
+- tablet: Two or three columns; eight in the grid in place of twelve. See [Dashboard on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/dashboards-on-tablet/component.json): Touch a card and it opens beside the dashboard, which folds into one column and stays in view. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/dashboards-on-tablet/)
+- tv: Three to six large parts, no scrolling, read from three metres. See [Dashboards on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/dashboards-on-tv/component.json): Three dashboards take turns on the wall; the remote turns back or stops one, and an alarm stays on all of them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/dashboards-on-tv/)
+- home: Two or three fixed tiles that can be read in passing. See [Home dashboard on a smart display](https://mj1618.github.io/handfeel-ux-library/components/home/dashboards-on-home/component.json): One line says if the house needs you, with the button that solves it; six tiles below show and switch the rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/dashboards-on-home/)
+- terminal: Boxes that share borders, sized in characters. See [Live dashboard in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/dashboards-on-terminal/component.json): Four numbered panes fill the terminal: what needs you, all services, a chart and the log of the one you choose. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/dashboards-on-terminal/)
 
 ## Also consider
 
-- [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
-- [Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md): See how things are going and where to look next.
-- [Masonry grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/masonry-columns.md) in Card grids: Uncropped pictures of any height fill columns without gaps.
-- Alternative to [Stack and row (spacing)](https://mj1618.github.io/handfeel-ui-library/index/types/page-layouts/stack-and-row.md): Parts go down or across with one even gap that the parent sets.
+- [Uniform card grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
+- [Dashboards](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards.md): See how things are going and where to look next.
+- [Masonry grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/masonry-columns.md) in Card grids: Uncropped pictures of any height fill columns without gaps.
+- Alternative to [Stack and row (spacing)](https://mj1618.github.io/handfeel-ux-library/index/types/page-layouts/stack-and-row.md): Parts go down or across with one even gap that the parent sets.

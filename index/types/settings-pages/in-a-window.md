@@ -3,7 +3,7 @@
 
 Settings open in a dialog, and the page behind shows each change at once.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Personal preferences (theme, tables, sounds, shortcuts) in tools that are open all day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: You keep your place on the page; The effect is visible while you choose; Makes clear that this is only about you
 - Costs: Little room: about four topics with six settings each; The dialog hides the middle of the page it changes; On a phone it covers everything, so the effect is seen only after closing
 - Seen in: SAP user settings dialog
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/in-a-window.html (add `?state=changed`, `?state=key-taken`, `?state=closed`, `?state=save-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/in-a-window.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/in-a-window-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/settings-pages/in-a-window.html (add `?state=changed`, `?state=key-taken`, `?state=closed`, `?state=save-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/settings-pages/previews/in-a-window.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/settings-pages/previews/in-a-window-phone.jpg)
 
 ## Anatomy
 
@@ -74,20 +74,20 @@ It fills the screen. First the topics as rows with the line “Only for you. Cha
 
 ## The same job elsewhere
 
-- phone: A full screen of its own; show a small sample of the effect inside when the choice is about looks. See [Settings list with current values](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/rows-that-show-the-value.md): Each row shows what a setting is set to now. Press it to change that one thing.
+- phone: A full screen of its own; show a small sample of the effect inside when the choice is about looks. See [Settings list with current values](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/rows-that-show-the-value.md): Each row shows what a setting is set to now. Press it to change that one thing.
 - desktop: A separate preferences window that can stay open beside the work. There Cmd or Ctrl and comma is the expected key.
 - tv: A panel at the right while the picture goes on, for subtitles, sound and picture.
 - tablet: The same dialog centred in landscape; in portrait a sheet that leaves the top of the page visible.
-- Equivalent to [Single-page account](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/single-page-account.md) in My account pages: All sections on one page. Press Change to edit a line in place.
+- Equivalent to [Single-page account](https://mj1618.github.io/handfeel-ux-library/index/types/customer-account-pages/single-page-account.md) in My account pages: All sections on one page. Press Change to edit a line in place.
 
 ## Also consider
 
-- [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md): Topics at the side, one page of fields each, and a save bar when something changed.
-- [Floating window (non-modal)](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/floats-beside-the-work.md) in Dialogs: A small window you can move and minimise while you keep using the page.
-- [Appearance settings with previews](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/look-by-eye.md) in Profile and account security: Choose theme, text size and row height from small pictures of the product.
-- [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/click-the-preview.md): See the real invoice or email, and click any part of it to change its settings.
-- Alternative to [Accessibility settings](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/accessibility-settings.md): Text size, contrast, motion and captions, starting from your device, with a live example.
-- Alternative to [Keyboard shortcut settings](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/keyboard-shortcuts.md): Every action with its keys. Press Change, then the new keys, and see at once if they are taken.
+- [Settings with side menu](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/menu-and-page.md): Topics at the side, one page of fields each, and a save bar when something changed.
+- [Floating window (non-modal)](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs/floats-beside-the-work.md) in Dialogs: A small window you can move and minimise while you keep using the page.
+- [Appearance settings with previews](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/look-by-eye.md) in Profile and account security: Choose theme, text size and row height from small pictures of the product.
+- [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/click-the-preview.md): See the real invoice or email, and click any part of it to change its settings.
+- Alternative to [Accessibility settings](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/accessibility-settings.md): Text size, contrast, motion and captions, starting from your device, with a live example.
+- Alternative to [Keyboard shortcut settings](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/keyboard-shortcuts.md): Every action with its keys. Press Change, then the new keys, and see at once if they are taken.
 
 ## Tested by agents, not by people
 

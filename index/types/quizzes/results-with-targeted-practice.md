@@ -3,7 +3,7 @@
 
 The result lists topics, weakest first. One button starts a short round on that topic.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/quizzes.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/quizzes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: After any test that can be taken again: courses, certificates, compliance, licence practice
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Says what to do next instead of only a figure; Practice is five questions, not the whole test again; New questions show whether it was understood or only remembered; Before and after stand side by side
 - Costs: Every question needs a topic, and every topic spare questions; One of four in a topic says little: do not sell it as a measurement; More to read when all people want is passed or not
 - Seen in: Microsoft certification score reports
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/quizzes/results-with-targeted-practice.html (add `?state=practice`, `?state=round-done`, `?state=all-practised`, `?state=passed`, `?state=topics-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/quizzes/previews/results-with-targeted-practice.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/quizzes/previews/results-with-targeted-practice-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/quizzes/results-with-targeted-practice.html (add `?state=practice`, `?state=round-done`, `?state=all-practised`, `?state=passed`, `?state=topics-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/quizzes/previews/results-with-targeted-practice.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/quizzes/previews/results-with-targeted-practice-phone.jpg)
 
 ## Anatomy
 
@@ -88,9 +88,9 @@ One column. In a topic row the name and its button stand side by side, the block
 
 ## Also consider
 
-- [Quiz with instant feedback](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes/instant-feedback-quiz.md): One question at a time. Press Check and see at once if you were right, and why.
-- [Flashcards](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes/flashcards.md): See a question, recall it, turn the card, say if you knew it. It returns when due.
-- [Skill path with levels](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/skill-path-with-levels.md) in Course home pages: Lessons are stops on one path. Each opens the next, and a check opens the next level.
-- [Lesson pages](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages.md): Follow one lesson, try it out, and move on once I have got it.
-- Alternative to [Result page to share](https://mj1618.github.io/handfeel-ui-library/index/types/free-tool-pages/shareable-result.md) in Free tool pages: Answer a few questions and get a big result with its own link and picture to send on.
-- Alternative to [Full test with question navigator](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes/test-with-question-navigator.md): One question, beside it a numbered map of all: answered, open, marked. Hand in once.
+- [Quiz with instant feedback](https://mj1618.github.io/handfeel-ux-library/index/types/quizzes/instant-feedback-quiz.md): One question at a time. Press Check and see at once if you were right, and why.
+- [Flashcards](https://mj1618.github.io/handfeel-ux-library/index/types/quizzes/flashcards.md): See a question, recall it, turn the card, say if you knew it. It returns when due.
+- [Skill path with levels](https://mj1618.github.io/handfeel-ux-library/index/types/course-home-pages/skill-path-with-levels.md) in Course home pages: Lessons are stops on one path. Each opens the next, and a check opens the next level.
+- [Lesson pages](https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages.md): Follow one lesson, try it out, and move on once I have got it.
+- Alternative to [Result page to share](https://mj1618.github.io/handfeel-ux-library/index/types/free-tool-pages/shareable-result.md) in Free tool pages: Answer a few questions and get a big result with its own link and picture to send on.
+- Alternative to [Full test with question navigator](https://mj1618.github.io/handfeel-ux-library/index/types/quizzes/test-with-question-navigator.md): One question, beside it a numbered map of all: answered, open, marked. Hand in once.

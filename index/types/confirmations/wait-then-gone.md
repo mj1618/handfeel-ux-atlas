@@ -3,7 +3,7 @@
 
 It is erased on a set date, and anyone can stop it until then.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/confirmations.md
 Rebuild it with the product's own components. 
 
 - Best for: Accounts, workspaces and large archives that belong to several people.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Catches the mistakes that only a colleague notices; Time to take a copy; A date gives everybody the same expectation
 - Costs: Somebody must run it: reminders, a switched-off state, an erasure that happens on time; The thing lingers in lists for weeks; Needs a separate way for requests to erase at once; Deleted one at a time, and on a phone the notices take the top third of the screen or more
 - Seen in: GitLab marks a deleted project as pending, makes it read-only and erases it after 30 days, Notion holds deleted pages for a further period before they are gone, Google Workspace can bring back a deleted user for 20 days
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/wait-then-gone.html (add `?state=several`, `?state=last-day`, `?state=cancelled`, `?state=final`, `?state=asking`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/wait-then-gone.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/wait-then-gone-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/confirmations/wait-then-gone.html (add `?state=several`, `?state=last-day`, `?state=cancelled`, `?state=final`, `?state=asking`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/confirmations/previews/wait-then-gone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/confirmations/previews/wait-then-gone-phone.jpg)
 
 ## Anatomy
 
@@ -88,12 +88,12 @@ The window is a sheet from the bottom. The notice stands first on the page, its 
 
 ## Also consider
 
-- [Undo instead of confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md): It is deleted at once, and the row offers Undo.
-- [Type to confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/type-its-name.md): The delete button stays locked until you type the name.
-- [Delete account flow](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/leaving.md) in Profile and account security: See what is deleted and what stays, confirm, then have 30 days to come back.
-- Alternative to [Danger zone panel](https://mj1618.github.io/handfeel-ui-library/index/types/action-panels/danger-zone-panel.md) in Action panels (single settings): A red-edged box at the end with transfer, archive and delete.
-- Alternative to [Auto-delete settings](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/auto-delete.md) in Privacy settings and data requests: Choose how long data is kept, and see at once how much of today’s data goes.
-- Alternative to [Default on no response](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/silence-means.md) in Approvals: The question says what happens, and when, if nobody answers in time.
+- [Undo instead of confirm](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/do-it-and-offer-undo.md): It is deleted at once, and the row offers Undo.
+- [Type to confirm](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/type-its-name.md): The delete button stays locked until you type the name.
+- [Delete account flow](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/leaving.md) in Profile and account security: See what is deleted and what stays, confirm, then have 30 days to come back.
+- Alternative to [Danger zone panel](https://mj1618.github.io/handfeel-ux-library/index/types/action-panels/danger-zone-panel.md) in Action panels (single settings): A red-edged box at the end with transfer, archive and delete.
+- Alternative to [Auto-delete settings](https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices/auto-delete.md) in Privacy settings and data requests: Choose how long data is kept, and see at once how much of today’s data goes.
+- Alternative to [Default on no response](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/silence-means.md) in Approvals: The question says what happens, and when, if nobody answers in time.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 No toast: the row or button you pressed says it worked, with Undo beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/toasts.md
 Rebuild it with the product's own components. 
 
 - Best for: Working down a list, copy buttons and small saves: anything that stays on the screen after the press.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No clock: Undo does not run out while you look at the list; Eyes and hand stay where they are, and nothing is covered; Any row can be undone with one press, in any order; An error appears on the thing that failed
 - Costs: Finished rows stay between the open ones until they are hidden; Leave the list and the quick Undo is gone; Every kind of row and button needs its own answer
 - Seen in: GitHub Primer, which advises to show the result in the page instead of a toast
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/inline-confirmation.html (add `?state=several`, `?state=not-saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/inline-confirmation.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/inline-confirmation-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/toasts/inline-confirmation.html (add `?state=several`, `?state=not-saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/toasts/previews/inline-confirmation.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/toasts/previews/inline-confirmation-phone.jpg)
 
 ## Anatomy
 
@@ -73,20 +73,20 @@ The same rows. "Paid" shrinks to the tick alone, and Undo keeps a 44 px target. 
 
 - phone: Identical, and stronger there: the thumb does not travel to the bottom of the screen.
 - tablet: Identical.
-- watch: The row itself shows the tick and stays long enough for a second tap to undo. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/)
+- watch: The row itself shows the tick and stays long enough for a second tap to undo. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/)
 - kiosk: The best form on a shared screen: the answer stays at the touched item.
 - voice: No place to answer in; the assistant repeats the thing by name.
 
 ## Also consider
 
-- [Basic toast](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/basic-toast.md): A small card slides in at the bottom, says one thing and leaves by itself.
-- [Toast with undo](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/toast-with-undo.md): Says what happened and gives you a few seconds to take it back.
-- [Stacked toasts](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/stacked-toasts.md): Several toasts pile up; open the pile to undo any one of them.
-- [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
-- [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
-- Alternative to [Message beside the button](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/at-the-control.md) in Alerts and inline messages: The result appears next to the button you pressed, with Undo or a fix.
-- Alternative to [Optimistic update](https://mj1618.github.io/handfeel-ui-library/index/types/loading/optimistic-update.md) in Loading states: Your change shows at once, with a small mark if saving takes a while.
-- Alternative to [Thank-you message in place of the form](https://mj1618.github.io/handfeel-ui-library/index/types/form-sent-pages/thanks-in-place.md) in Form sent and thank-you pages: The form turns into a short thank-you in the same spot, and the page around it stays.
+- [Basic toast](https://mj1618.github.io/handfeel-ux-library/index/types/toasts/basic-toast.md): A small card slides in at the bottom, says one thing and leaves by itself.
+- [Toast with undo](https://mj1618.github.io/handfeel-ux-library/index/types/toasts/toast-with-undo.md): Says what happened and gives you a few seconds to take it back.
+- [Stacked toasts](https://mj1618.github.io/handfeel-ux-library/index/types/toasts/stacked-toasts.md): Several toasts pile up; open the pile to undo any one of them.
+- [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
+- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
+- Alternative to [Message beside the button](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages/at-the-control.md) in Alerts and inline messages: The result appears next to the button you pressed, with Undo or a fix.
+- Alternative to [Optimistic update](https://mj1618.github.io/handfeel-ux-library/index/types/loading/optimistic-update.md) in Loading states: Your change shows at once, with a small mark if saving takes a while.
+- Alternative to [Thank-you message in place of the form](https://mj1618.github.io/handfeel-ux-library/index/types/form-sent-pages/thanks-in-place.md) in Form sent and thank-you pages: The form turns into a short thank-you in the same spot, and the page around it stays.
 
 ## Tested by agents, not by people
 

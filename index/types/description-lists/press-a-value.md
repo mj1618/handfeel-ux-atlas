@@ -3,7 +3,7 @@
 
 Click a value to edit it in place. It saves by itself, with Undo in the row.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/description-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Records with small corrections all day: contacts, tasks, tickets, deals.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One correction is a click and Enter; The rest of the record stays in view; Several corrections without a Save at the end
 - Costs: No moment to check before it saves, so Undo is a must; One row and one pencil per value: less fits; Values that depend on each other must be changed in the right order
 - Seen in: Atlassian (inline edit), PatternFly (field-specific edit), HubSpot (edit icon on each property)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/press-a-value.html (add `?state=rest`, `?state=choosing`, `?state=saved`, `?state=refused`, `?state=not-saved`, `?state=view-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/press-a-value.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/press-a-value-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/description-lists/press-a-value.html (add `?state=rest`, `?state=choosing`, `?state=saved`, `?state=refused`, `?state=not-saved`, `?state=view-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/description-lists/previews/press-a-value.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/description-lists/previews/press-a-value-phone.jpg)
 
 ## Anatomy
 
@@ -82,21 +82,21 @@ Label right above the value. The value is a button over the full width, 44 px hi
 
 ## The same job elsewhere
 
-- phone: The same. A choice from a long list can open as a bottom sheet. See [Bottom action sheet](https://mj1618.github.io/handfeel-ui-library/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
-- watch: One value per screen, set by turning the crown. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/)
+- phone: The same. A choice from a long list can open as a bottom sheet. See [Bottom action sheet](https://mj1618.github.io/handfeel-ux-library/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
+- watch: One value per screen, set by turning the crown. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/)
 - tablet: The same, with the keyboard only for text.
-- desktop: In a table each cell is the field. See [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- desktop: In a table each cell is the field. See [Editable tables](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
 - voice: "Make Daniel the owner of Northgate Dental." It repeats the change and offers to undo it.
 
 ## Also consider
 
-- [Section edit mode](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/edit-the-group.md): Edit turns one section into a form, with Save and Cancel for that section.
-- [Change link on each row](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/change-each-row.md): Each row has a Change link. It opens a small dialog for that one value.
-- [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md): Let someone type text, with help and clear errors.
-- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
-- Alternative to [Main column with details sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
-- Alternative to [Grouped description list](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/facts-in-groups.md): Labels and values in titled groups. One Edit button opens a form.
-- Alternative to [Inline cell editing](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
+- [Section edit mode](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/edit-the-group.md): Edit turns one section into a form, with Save and Cancel for that section.
+- [Change link on each row](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/change-each-row.md): Each row has a Change link. It opens a small dialog for that one value.
+- [Text fields](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields.md): Let someone type text, with help and clear errors.
+- [Editable tables](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- Alternative to [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
+- Alternative to [Grouped description list](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/facts-in-groups.md): Labels and values in titled groups. One Edit button opens a form.
+- Alternative to [Inline cell editing](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
 
 ## Tested by agents, not by people
 

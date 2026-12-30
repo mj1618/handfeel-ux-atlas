@@ -3,7 +3,7 @@
 
 Type / to put in a ready answer, with the name, order and date already filled in.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-composers.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams that get the same ten questions every day
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A checked, correct answer in three keys; Names, dates and amounts come from the order, not from memory; A value nobody knows stops the sending, so “Hi [first name]” never goes out
 - Costs: Answers sound the same; customers notice; Someone has to keep the texts up to date, and old ones do harm; Filled-in values need clean records behind them
 - Seen in: Front (slash and a name, with preview), Help Scout (saved replies with variables and fallback words), Chatbase (macros: missing values stay visible, files come along)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/ready-texts.html (add `?state=inserted`, `?state=missing-value`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/ready-texts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/ready-texts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-composers/ready-texts.html (add `?state=inserted`, `?state=missing-value`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-composers/previews/ready-texts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-composers/previews/ready-texts-phone.jpg)
 
 ## Anatomy
 
@@ -79,20 +79,20 @@ The list takes the full width under the text; the preview becomes one line under
 ## The same job elsewhere
 
 - phone: A row of three fitting replies above the keyboard, the full list behind a button.
-- watch: Ready phrases are the main way to answer. See [Inbox on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/)
-- panel: Three large keys with fixed answers. See [Inbox on a machine panel](https://mj1618.github.io/handfeel-ui-library/components/panel/mail-inbox-on-panel/component.json): Messages for this machine, each open until the operator answers with one of three large keys. [Demo](https://mj1618.github.io/handfeel-ui-library/components/panel/mail-inbox-on-panel/)
-- console: Four ready answers on the D-pad. See [Inbox on a game console](https://mj1618.github.io/handfeel-ui-library/components/console/mail-inbox-on-console/component.json): Messages over the paused game: one button opens four ready answers on the D-pad, one hold records your voice. [Demo](https://mj1618.github.io/handfeel-ui-library/components/console/mail-inbox-on-console/)
-- car: The driver speaks; ready texts are not offered while driving. See [Inbox in a car](https://mj1618.github.io/handfeel-ui-library/components/car/mail-inbox-on-car/component.json): Shows who wrote, never what. The car reads messages aloud, and you answer by voice with one glance or none. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/mail-inbox-on-car/)
+- watch: Ready phrases are the main way to answer. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/)
+- panel: Three large keys with fixed answers. See [Inbox on a machine panel](https://mj1618.github.io/handfeel-ux-library/components/panel/mail-inbox-on-panel/component.json): Messages for this machine, each open until the operator answers with one of three large keys. [Demo](https://mj1618.github.io/handfeel-ux-library/components/panel/mail-inbox-on-panel/)
+- console: Four ready answers on the D-pad. See [Inbox on a game console](https://mj1618.github.io/handfeel-ux-library/components/console/mail-inbox-on-console/component.json): Messages over the paused game: one button opens four ready answers on the D-pad, one hold records your voice. [Demo](https://mj1618.github.io/handfeel-ux-library/components/console/mail-inbox-on-console/)
+- car: The driver speaks; ready texts are not offered while driving. See [Inbox in a car](https://mj1618.github.io/handfeel-ux-library/components/car/mail-inbox-on-car/component.json): Shows who wrote, never what. The car reads messages aloud, and you answer by voice with one glance or none. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/mail-inbox-on-car/)
 
 ## Also consider
 
-- [Slash menu](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
-- [AI-drafted reply](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/draft-to-check.md): The reply is already written. You read it, say what to change, and send it.
-- [Reply and internal note composer](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/reply-or-note.md): One box, two sides: a reply the customer gets, or a tinted note only the team sees.
-- [Guided template editor](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/guided-template.md) in Text and block editors: The headings are there; each asks a question, and your answer becomes the text.
-- Alternative to [Text with merge fields](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates/text-with-merge-fields.md) in Message and email templates: Type a brace to insert First name or Day as a small tile, and say what stands there if it is empty.
-- Alternative to [Write with AI button](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/write-with-ai-button.md) in Writing and filling-in help: Press a button in an empty field, give a few words, and get a draft to use or discard.
-- Alternative to [Quick reply buttons](https://mj1618.github.io/handfeel-ui-library/index/types/message-kinds/quick-replies.md) in Special messages in a chat: Ready answers as buttons under the last message; tap one instead of typing.
+- [Slash menu](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
+- [AI-drafted reply](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/draft-to-check.md): The reply is already written. You read it, say what to change, and send it.
+- [Reply and internal note composer](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/reply-or-note.md): One box, two sides: a reply the customer gets, or a tinted note only the team sees.
+- [Guided template editor](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/guided-template.md) in Text and block editors: The headings are there; each asks a question, and your answer becomes the text.
+- Alternative to [Text with merge fields](https://mj1618.github.io/handfeel-ux-library/index/types/message-templates/text-with-merge-fields.md) in Message and email templates: Type a brace to insert First name or Day as a small tile, and say what stands there if it is empty.
+- Alternative to [Write with AI button](https://mj1618.github.io/handfeel-ux-library/index/types/writing-help/write-with-ai-button.md) in Writing and filling-in help: Press a button in an empty field, give a few words, and get a draft to use or discard.
+- Alternative to [Quick reply buttons](https://mj1618.github.io/handfeel-ux-library/index/types/message-kinds/quick-replies.md) in Special messages in a chat: Ready answers as buttons under the last message; tap one instead of typing.
 
 ## Tested by agents, not by people
 

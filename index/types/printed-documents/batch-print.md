@@ -3,7 +3,7 @@
 
 Tick orders and documents, see every page in the order it leaves the printer, then print all at once.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents.md
 Rebuild it with the product's own components. 
 
 - Best for: Packing tables, month-end invoices, school reports: more than about five documents at a time.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One print for the whole morning; Papers come out sorted, nothing to shuffle; Missing addresses and drafts are found before paper is used; After a paper jam it goes on at the right page
 - Costs: Big sets take time to make: show the count; The browser cannot tell if the paper came out, so people have to confirm; Paper goes stale when orders change after printing; One customer is hard to find among the small pages: put the name under each
 - Seen in: Shopify
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/batch-print.html (add `?state=both-sides`, `?state=after-printing`, `?state=nothing-ticked`, `?state=by-document`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/previews/batch-print.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/previews/batch-print-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/printed-documents/batch-print.html (add `?state=both-sides`, `?state=after-printing`, `?state=nothing-ticked`, `?state=by-document`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/printed-documents/previews/batch-print.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/printed-documents/previews/batch-print-phone.jpg)
 
 ## Anatomy
 
@@ -85,13 +85,13 @@ The notes come first, and the question after printing takes their place. Then th
 
 ## Also consider
 
-- [Bulk shipping labels](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/bulk-labels.md) in Orders and dispatch: Buy and print all labels at once; only orders with a problem ask you something.
-- [Batch invoicing](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/many-in-one-go.md) in Invoice editors: Bill all customers together: look at the few odd ones first, then send the rest.
-- [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
-- [Invoice PDF](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/invoice-pdf.md): Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
-- Alternative to [Pick list to tick off](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/pick-list.md): Place first, large quantities, a box to tick and room to write, in the order you walk.
-- Alternative to [Label sheet](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/label-sheet.md): Set how many of each, press the first free label on the sheet, and see where every label lands.
-- Alternative to [Print-friendly page](https://mj1618.github.io/handfeel-ui-library/index/types/article-parts/print-friendly-page.md) in Parts of an article: On paper only the text remains, with link addresses, boxes to tick and where it came from.
+- [Bulk shipping labels](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/bulk-labels.md) in Orders and dispatch: Buy and print all labels at once; only orders with a problem ask you something.
+- [Batch invoicing](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/many-in-one-go.md) in Invoice editors: Bill all customers together: look at the few odd ones first, then send the rest.
+- [Bulk actions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
+- [Invoice PDF](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/invoice-pdf.md): Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
+- Alternative to [Pick list to tick off](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/pick-list.md): Place first, large quantities, a box to tick and room to write, in the order you walk.
+- Alternative to [Label sheet](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/label-sheet.md): Set how many of each, press the first free label on the sheet, and see where every label lands.
+- Alternative to [Print-friendly page](https://mj1618.github.io/handfeel-ux-library/index/types/article-parts/print-friendly-page.md) in Parts of an article: On paper only the text remains, with link addresses, boxes to tick and where it came from.
 
 ## Tested by agents, not by people
 

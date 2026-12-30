@@ -3,7 +3,7 @@
 
 Each part of the area shows its figure and what waits there, and leads to it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/section-landing-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/section-landing-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Areas where people have to act on what comes in: money, orders, claims, stock
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows what needs doing without opening anything; "3 are late" opens exactly those three; One look a day is enough to know that all is well
 - Costs: Every figure has to be right, fast and allowed for the person who sees it; Parts without a figure sink into a list at the end; Turns into a dashboard if nobody stops it
 - Seen in: Microsoft Dynamics 365 Business Central role centers
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/section-landing-pages/hub-with-live-figures.html (add `?state=nothing-waiting`, `?state=loading`, `?state=one-failed`, `?state=limited`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/section-landing-pages/previews/hub-with-live-figures.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/section-landing-pages/previews/hub-with-live-figures-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/section-landing-pages/hub-with-live-figures.html (add `?state=nothing-waiting`, `?state=loading`, `?state=one-failed`, `?state=limited`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/section-landing-pages/previews/hub-with-live-figures.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/section-landing-pages/previews/hub-with-live-figures-phone.jpg)
 
 ## Anatomy
 
@@ -74,6 +74,6 @@ One column. Figure 24px, foot 48px high for the thumb. The order stays, so put t
 
 ## Also consider
 
-- [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
-- [My work today](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
-- [The usual tasks, then all pages](https://mj1618.github.io/handfeel-ui-library/index/types/section-landing-pages/usual-tasks-first.md): Three to five large tasks on top, then every page of the area as a plain list.
+- [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
+- [My work today](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
+- [The usual tasks, then all pages](https://mj1618.github.io/handfeel-ux-library/index/types/section-landing-pages/usual-tasks-first.md): Three to five large tasks on top, then every page of the area as a plain list.

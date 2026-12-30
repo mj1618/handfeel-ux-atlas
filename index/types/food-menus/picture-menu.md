@@ -3,7 +3,7 @@
 
 Large pictures with name and price, one course at a time; press one to see it full size.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/food-menus.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/food-menus.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Food people do not know, guests from abroad, short menus, bakeries and dessert counters.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows what arrives without needing the language; Makes people curious about dishes they would skip; Next and previous let people browse like an album
 - Costs: Only a few dishes fit on a screen; Every new dish needs a photo in the same style; Allergens are one press further away
 - Seen in: Owner restaurant websites
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/food-menus/picture-menu.html (add `?state=dish-open`, `?state=sold-out`, `?state=text-only-course`, `?state=pictures-missing`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/food-menus/previews/picture-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/food-menus/previews/picture-menu-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/picture-menu.html (add `?state=dish-open`, `?state=sold-out`, `?state=text-only-course`, `?state=pictures-missing`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/previews/picture-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/previews/picture-menu-phone.jpg)
 
 ## Anatomy
 
@@ -78,6 +78,6 @@ One picture per row over the full width. The tabs scroll sideways. The large vie
 
 ## Also consider
 
-- [Menu with a section bar](https://mj1618.github.io/handfeel-ui-library/index/types/food-menus/menu-with-section-bar.md): One long page of dishes; a bar of sections stays on top, jumps, and follows your reading.
-- [Product grid with filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
-- [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
+- [Menu with a section bar](https://mj1618.github.io/handfeel-ux-library/index/types/food-menus/menu-with-section-bar.md): One long page of dishes; a bar of sections stays on top, jumps, and follows your reading.
+- [Product grid with filters](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
+- [Card grids](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.

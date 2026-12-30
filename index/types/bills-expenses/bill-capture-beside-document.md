@@ -3,7 +3,7 @@
 
 The bill is on the left, the fields read from it are on the right, ready to check.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses.md
 Rebuild it with the product's own components. 
 
 - Best for: Bills that arrive as PDF, scan or photo, checked one after another by whoever keeps the books.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Checking replaces typing; Each value can be traced to its place on the paper; Duplicates and changed bank accounts are caught before approval
 - Costs: Needs a wide screen to be comfortable; Reading text from documents costs money and is never fully right; One bill at a time, about two presses each
 - Seen in: Dext, Ramp Bill Pay, Xero
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/bill-capture-beside-document.html (add `?state=duplicate`, `?state=bank-changed`, `?state=unreadable`, `?state=reading`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/bill-capture-beside-document.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/bill-capture-beside-document-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/bills-expenses/bill-capture-beside-document.html (add `?state=duplicate`, `?state=bank-changed`, `?state=unreadable`, `?state=reading`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/bills-expenses/previews/bill-capture-beside-document.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/bills-expenses/previews/bill-capture-beside-document-phone.jpg)
 
 ## Anatomy
 
@@ -79,19 +79,19 @@ The document is a strip of 216 px that stays under the top bar and scrolls to th
 
 ## The same job elsewhere
 
-- phone: One photo and a few facts. Bills with many lines wait for a larger screen. See [Receipt photo expense claim](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/receipt-photo-claim.md): Photograph a receipt, check what was read, and send the claim.
+- phone: One photo and a few facts. Bills with many lines wait for a larger screen. See [Receipt photo expense claim](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/receipt-photo-claim.md): Photograph a receipt, check what was read, and send the claim.
 - tablet: Same two panes in landscape. In portrait the document is the upper half and a drag bar sets the share.
 - desktop: A folder that is watched: dropped or scanned files join the same queue.
 
 ## Also consider
 
-- [Auto-approval rules](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/auto-approval-rules.md): Set a limit for a supplier and see which past bills it would have approved.
-- [Three-way match](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/three-way-match.md): Order, delivery and bill are compared; only the line that differs is open.
-- [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
-- [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
-- Alternative to [Transaction list with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transaction-list-with-detail-panel.md) in Transaction history pages: A list at the left; the chosen payment with receipt, category and note at the right.
-- Alternative to [Shared queue with claim](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/take-the-next.md) in Work queues and triage: A team works from one list. Take one, and your name on it tells the others.
-- Alternative to [Prefilled form to check](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/already-filled-in.md) in Form layouts: The form is already filled in. You only check the few doubtful answers.
+- [Auto-approval rules](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/auto-approval-rules.md): Set a limit for a supplier and see which past bills it would have approved.
+- [Three-way match](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/three-way-match.md): Order, delivery and bill are compared; only the line that differs is open.
+- [Work queues and triage](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- Alternative to [Transaction list with detail panel](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages/transaction-list-with-detail-panel.md) in Transaction history pages: A list at the left; the chosen payment with receipt, category and note at the right.
+- Alternative to [Shared queue with claim](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/take-the-next.md) in Work queues and triage: A team works from one list. Take one, and your name on it tells the others.
+- Alternative to [Prefilled form to check](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/already-filled-in.md) in Form layouts: The form is already filled in. You only check the few doubtful answers.
 
 ## Tested by agents, not by people
 

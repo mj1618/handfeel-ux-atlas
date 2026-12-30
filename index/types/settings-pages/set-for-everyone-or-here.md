@@ -3,7 +3,7 @@
 
 Each store follows the shared settings, and every row says what was changed there.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Several branches, teams or projects that share most settings and differ in a few.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Explains why one store behaves differently; A shared change says which stores it affects before it is saved; Overrides can be counted, listed and reset; A value can be locked for all stores
 - Costs: People have to understand two levels; Every row needs a line about where the value comes from; More than two levels become hard to follow
 - Seen in: Visual Studio Code (workspace values over personal ones), GitLab (a group can lock a project setting)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/set-for-everyone-or-here.html (add `?state=nothing-changed`, `?state=all-stores`, `?state=editing`, `?state=only-changed`, `?state=make-it-the-same`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/set-for-everyone-or-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/set-for-everyone-or-here-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/settings-pages/set-for-everyone-or-here.html (add `?state=nothing-changed`, `?state=all-stores`, `?state=editing`, `?state=only-changed`, `?state=make-it-the-same`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/settings-pages/previews/set-for-everyone-or-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/settings-pages/previews/set-for-everyone-or-here-phone.jpg)
 
 ## Anatomy
 
@@ -83,12 +83,12 @@ The tabs scroll sideways and show only the number of changes. Each row has three
 
 ## Also consider
 
-- [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md): Topics at the side, one page of fields each, and a save bar when something changed.
-- [Roles and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md): Decide who may see and do what, and check that it is right.
-- [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
-- Alternative to [Ask what the change applies to](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/ask-what-it-applies-to.md) in Saving changes: Save asks how far the change goes: new orders only, existing quotes too, or from a date.
-- Alternative to [Customizable sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/your-own-order.md) in Sidebars: Pin, reorder and hide items. Hidden ones move under More.
-- Alternative to [AI settings page](https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings/ai-settings-page.md) in AI settings: One page: a main switch, a switch per function, the model, and what may be done with your data.
+- [Settings with side menu](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/menu-and-page.md): Topics at the side, one page of fields each, and a save bar when something changed.
+- [Roles and permissions](https://mj1618.github.io/handfeel-ux-library/index/types/permissions.md): Decide who may see and do what, and check that it is right.
+- [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-library/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
+- Alternative to [Ask what the change applies to](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/ask-what-it-applies-to.md) in Saving changes: Save asks how far the change goes: new orders only, existing quotes too, or from a date.
+- Alternative to [Customizable sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/your-own-order.md) in Sidebars: Pin, reorder and hide items. Hidden ones move under More.
+- Alternative to [AI settings page](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/ai-settings-page.md) in AI settings: One page: a main switch, a switch per function, the model, and what may be done with your data.
 
 ## Tested by agents, not by people
 

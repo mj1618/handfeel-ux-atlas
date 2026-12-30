@@ -3,7 +3,7 @@
 
 Says why the link does not work, and one press sends a new one.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-messages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Magic links, password resets, invitations, email confirmation, shared files with an end date.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No typing: the old link says who it was for; Tells a used link from an old one, which can be a warning sign; Ends on the page the person wanted
 - Costs: Old links must be kept for months to know what they were; Five short texts instead of one
 - Seen in: GOV.UK services, which explain that a link has ended and why
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-messages/link-expired.html (add `?state=used`, `?state=replaced`, `?state=incomplete`, `?state=invitation`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-messages/previews/link-expired.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-messages/previews/link-expired-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-messages/link-expired.html (add `?state=used`, `?state=replaced`, `?state=incomplete`, `?state=invitation`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-messages/previews/link-expired.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-messages/previews/link-expired-phone.jpg)
 
 ## Anatomy
 
@@ -74,10 +74,10 @@ The same card, edge to edge with 16 px of air. Buttons fill the width and stand 
 ## The same job elsewhere
 
 - phone: The same page. When the app is installed the link opens the app, and the app shows this message.
-- email: Put the end time beside the button, so fewer people come here. See [Email with one button](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/email-with-one-button.md) in Transactional emails: One sentence says what happened, and one button does the next step.
+- email: Put the end time beside the button, so fewer people come here. See [Email with one button](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/email-with-one-button.md) in Transactional emails: One sentence says what happened, and one button does the next step.
 
 ## Also consider
 
-- [Password reset by email link](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/link-in-the-mail.md) in Password reset and session timeout: Give your email, open the link, choose a new password, and you are signed in.
-- [404 page with suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/not-found-with-ways-on.md) in Error and no-access pages: Offers the page closest to the address you typed, then a search box.
-- [Check your email](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages/check-your-email.md): Says which address got the link, sends it again, and lets you correct the address.
+- [Password reset by email link](https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery/link-in-the-mail.md) in Password reset and session timeout: Give your email, open the link, choose a new password, and you are signed in.
+- [404 page with suggestions](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/not-found-with-ways-on.md) in Error and no-access pages: Offers the page closest to the address you typed, then a search box.
+- [Check your email](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-messages/check-your-email.md): Says which address got the link, sends it again, and lets you correct the address.

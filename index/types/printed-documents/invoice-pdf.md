@@ -3,7 +3,7 @@
 
 Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents.md
 Rebuild it with the product's own components. 
 
 - Best for: Anything with lines and a sum that goes to somebody outside: invoice, quote, order confirmation, credit note, receipt.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everybody knows how to read it; Holds 3 or 300 lines without a new design; What you see is exactly what prints; Each sheet still makes sense when it is alone
 - Costs: Splitting over pages has to be built and tested; Hard to read on a phone without zooming; A sent file cannot be corrected, only replaced
 - Seen in: Shopify, QuickBooks Online, Stripe
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/invoice-pdf.html (add `?state=short`, `?state=long-names`, `?state=total-slips`, `?state=draft`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/previews/invoice-pdf.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/printed-documents/previews/invoice-pdf-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/printed-documents/invoice-pdf.html (add `?state=short`, `?state=long-names`, `?state=total-slips`, `?state=draft`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/printed-documents/previews/invoice-pdf.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/printed-documents/previews/invoice-pdf-phone.jpg)
 
 ## Anatomy
 
@@ -81,20 +81,20 @@ Pages stand under each other at the width of the screen. The print button is a b
 
 ## The same job elsewhere
 
-- phone: The amount and a button to pay first, with the PDF to download below. See [Payment link page](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/amount-first-payment-link.md) in Pay an invoice online: The amount in large figures, who asks for it, and one button to pay. Details are folded.
+- phone: The amount and a button to pay first, with the PDF to download below. See [Payment link page](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/amount-first-payment-link.md) in Pay an invoice online: The amount in large figures, who asks for it, and one button to pay. Details are folded.
 - tablet: One page at full width, with the next one under it; two side by side when it lies.
 - eink: The page fits the screen as it is: black on white, turned page by page.
 - voice: Says who it is from, the total and the due date, then offers to send the PDF.
 
 ## Also consider
 
-- [Account statement](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/account-statement.md): Opening balance, every invoice and payment, closing balance, and a slip to cut off and pay with.
-- [Invoice with payment panel](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/invoice-with-pay-panel.md) in Pay an invoice online: The whole invoice on the left, the amount and the ways to pay on the right.
-- [PDF viewer with thumbnails](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/paper-with-pages.md) in File viewers, galleries and players: Pages scroll one under another; small pages, contents and search results sit at the side.
-- [Quote with e-signature](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/read-and-sign.md) in Quotes and approvals by customers: One page with the work and the price, and a box beside it to type or draw a signature.
-- Alternative to [Print template editor](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/template-editor.md): Switch, rename and widen the parts of your invoice while it is checked on your longest and emptiest real ones.
-- Alternative to [Batch print](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/batch-print.md): Tick orders and documents, see every page in the order it leaves the printer, then print all at once.
-- Alternative to [Print-friendly page](https://mj1618.github.io/handfeel-ui-library/index/types/article-parts/print-friendly-page.md) in Parts of an article: On paper only the text remains, with link addresses, boxes to tick and where it came from.
+- [Account statement](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/account-statement.md): Opening balance, every invoice and payment, closing balance, and a slip to cut off and pay with.
+- [Invoice with payment panel](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/invoice-with-pay-panel.md) in Pay an invoice online: The whole invoice on the left, the amount and the ways to pay on the right.
+- [PDF viewer with thumbnails](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/paper-with-pages.md) in File viewers, galleries and players: Pages scroll one under another; small pages, contents and search results sit at the side.
+- [Quote with e-signature](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/read-and-sign.md) in Quotes and approvals by customers: One page with the work and the price, and a box beside it to type or draw a signature.
+- Alternative to [Print template editor](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/template-editor.md): Switch, rename and widen the parts of your invoice while it is checked on your longest and emptiest real ones.
+- Alternative to [Batch print](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/batch-print.md): Tick orders and documents, see every page in the order it leaves the printer, then print all at once.
+- Alternative to [Print-friendly page](https://mj1618.github.io/handfeel-ux-library/index/types/article-parts/print-friendly-page.md) in Parts of an article: On paper only the text remains, with link addresses, boxes to tick and where it came from.
 
 ## Tested by agents, not by people
 

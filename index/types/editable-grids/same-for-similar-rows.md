@@ -3,7 +3,7 @@
 
 Change one price and the table offers the same change for similar rows.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md
 Rebuild it with the product's own components. 
 
 - Best for: Variants, categories and repeated entries, where one change is rarely alone.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One press instead of the same edit five times; Forgotten variants come to mind; New values are shown in their rows before anything changes; Free to ignore: the first edit is saved already
 - Costs: Somebody has to decide what similar means; Offers after every edit become noise if they are rarely right; Rows far down the list change out of sight
 - Seen in: Waypoint, for spending categories, Trimble Viewpoint Estimating, for cost items
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/same-for-similar-rows.html (add `?state=different-prices`, `?state=one-supplier`, `?state=after`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/same-for-similar-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/same-for-similar-rows-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/editable-grids/same-for-similar-rows.html (add `?state=different-prices`, `?state=one-supplier`, `?state=after`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/editable-grids/previews/same-for-similar-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/editable-grids/previews/same-for-similar-rows-phone.jpg)
 
 ## Anatomy
 
@@ -88,13 +88,13 @@ Name and price only. Offered prices show in the rows, and the bar sits at the bo
 
 ## Also consider
 
-- [Inline cell editing](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/cell-by-cell.md): Looks like a normal table. Click a value to change it, and it saves itself.
-- [Fill from examples](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/show-it-how.md): Type two values by hand and the rest of the column is suggested in grey.
-- [Bulk edit form](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
-- [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
-- Alternative to [Bulk action bar with select all](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
-- Alternative to [Ask what the change applies to](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/ask-what-it-applies-to.md) in Saving changes: Save asks how far the change goes: new orders only, existing quotes too, or from a date.
-- Alternative to [Spreadsheet coding view](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/spreadsheet-coding.md) in Bank reconciliation: Bank lines as a spreadsheet: type an account once and fill it down.
+- [Inline cell editing](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/cell-by-cell.md): Looks like a normal table. Click a value to change it, and it saves itself.
+- [Fill from examples](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/show-it-how.md): Type two values by hand and the rest of the column is suggested in grey.
+- [Bulk edit form](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
+- [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
+- Alternative to [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
+- Alternative to [Ask what the change applies to](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/ask-what-it-applies-to.md) in Saving changes: Save asks how far the change goes: new orders only, existing quotes too, or from a date.
+- Alternative to [Spreadsheet coding view](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/spreadsheet-coding.md) in Bank reconciliation: Bank lines as a spreadsheet: type an account once and fill it down.
 
 ## Tested by agents, not by people
 

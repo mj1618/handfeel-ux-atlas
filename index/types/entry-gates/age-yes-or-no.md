@@ -3,7 +3,7 @@
 
 One question and two buttons: yes, I am 18 or older, or no.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/entry-gates.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/entry-gates.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Alcohol, trailers and games where the law asks for a warning and not for proof.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press; Asks for no personal data; Easy to build and to understand
 - Costs: Proves nothing: a child presses Yes; One more thing in the way of everybody
 - Seen in: Beer, wine and spirits sites, Game shops and trailers
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/entry-gates/age-yes-or-no.html (add `?state=refused`, `?state=asked-before`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/entry-gates/previews/age-yes-or-no.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/entry-gates/previews/age-yes-or-no-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/age-yes-or-no.html (add `?state=refused`, `?state=asked-before`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/previews/age-yes-or-no.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/previews/age-yes-or-no-phone.jpg)
 
 ## Anatomy
 
@@ -74,6 +74,6 @@ The same card at full width. Both buttons are under the thumb.
 
 ## Also consider
 
-- [Age check by date of birth](https://mj1618.github.io/handfeel-ui-library/index/types/entry-gates/age-by-birth-date.md): Asks when you were born, without saying which age is needed.
-- [Age check by face, ID or wallet](https://mj1618.github.io/handfeel-ui-library/index/types/entry-gates/age-by-face-or-id.md): Prove your age with a look at the camera, a photo of your ID or an ID app.
-- [Sign in to continue and guest access](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls.md): Ask people to sign in when they are in the middle of something, without losing it.
+- [Age check by date of birth](https://mj1618.github.io/handfeel-ux-library/index/types/entry-gates/age-by-birth-date.md): Asks when you were born, without saying which age is needed.
+- [Age check by face, ID or wallet](https://mj1618.github.io/handfeel-ux-library/index/types/entry-gates/age-by-face-or-id.md): Prove your age with a look at the camera, a photo of your ID or an ID app.
+- [Sign in to continue and guest access](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls.md): Ask people to sign in when they are in the middle of something, without losing it.

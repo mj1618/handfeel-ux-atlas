@@ -3,7 +3,7 @@
 
 Six key details in a strip under the title. Click one to see more or change it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/record-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Records opened for one quick fact, often while the customer is on the phone.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Most visits end without scrolling or a second press; The same fact is in the same spot on every record, so the eye learns it; A warning takes the first place and cannot be missed; Proof and change sit right under the fact
 - Costs: Choosing the six is a real decision, and everybody wants theirs in; Long values make the strip tall; It says little about how things got here
 - Seen in: Attio, Salesforce
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/summary-strip.html (add `?state=warning`, `?state=wrapped`, `?state=missing`, `?state=not-loaded`, `?state=archived`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/summary-strip.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/summary-strip-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-headers/record-pages/summary-strip.html (add `?state=warning`, `?state=wrapped`, `?state=missing`, `?state=not-loaded`, `?state=archived`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-headers/record-pages/previews/summary-strip.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-headers/record-pages/previews/summary-strip-phone.jpg)
 
 ## Anatomy
 
@@ -77,18 +77,18 @@ Two columns and three rows, all visible under the name and the two buttons, with
 - phone: The same six in two columns directly under the name, with call and the main action above them.
 - watch: One fact per screen, turned through with the crown, the warning first.
 - voice: "Is the Hartwell laptop ready?" is answered with where it stands, when it is ready and what is left to pay.
-- car: Name, one fact and a call button. Nothing opens while driving. See [Driving-State List](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/)
+- car: Name, one fact and a call button. Nothing opens while driving. See [Driving-State List](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/)
 
 ## Also consider
 
-- [Main column with details sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md): Activity in the wide column, editable details in a sidebar next to it.
-- [Record page with stage path](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/stage-on-top.md): The steps of the work across the top, with what the current step still needs.
-- [Page header with key figures](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-with-figures.md) in Page headers: Up to four counts under the title. Press one to filter the list to those rows.
-- [Stat with comparison](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
-- [Customer context panel](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/customer-context-panel.md) in Customer profiles and duplicates: A narrow panel beside the message shows who is writing and what is open.
-- Alternative to [Customer profile with highlights](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/customer-profile-with-highlights.md) in Customer profiles and duplicates: Name on top, then what is open now, then the history with details beside it.
-- Alternative to [Key figures overview](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/project-figures-overview.md) in Project home pages: Four big figures: done, late, launch date, budget. Press one to see what is behind it.
-- Alternative to [Patient banner](https://mj1618.github.io/handfeel-ui-library/index/types/patient-records/patient-banner.md) in Patient records and visit notes: A strip that stays on top with name, birth date, number and allergies.
+- [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/story-and-facts.md): Activity in the wide column, editable details in a sidebar next to it.
+- [Record page with stage path](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/stage-on-top.md): The steps of the work across the top, with what the current step still needs.
+- [Page header with key figures](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers/title-with-figures.md) in Page headers: Up to four counts under the title. Press one to filter the list to those rows.
+- [Stat with comparison](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
+- [Customer context panel](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/customer-context-panel.md) in Customer profiles and duplicates: A narrow panel beside the message shows who is writing and what is open.
+- Alternative to [Customer profile with highlights](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/customer-profile-with-highlights.md) in Customer profiles and duplicates: Name on top, then what is open now, then the history with details beside it.
+- Alternative to [Key figures overview](https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages/project-figures-overview.md) in Project home pages: Four big figures: done, late, launch date, budget. Press one to see what is behind it.
+- Alternative to [Patient banner](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/patient-banner.md) in Patient records and visit notes: A strip that stays on top with name, birth date, number and allergies.
 
 ## Tested by agents, not by people
 

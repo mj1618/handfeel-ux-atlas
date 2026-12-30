@@ -3,7 +3,7 @@
 
 Questions are closed lines; press one and its answer opens right below.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Eight to thirty questions with answers of two to five sentences, on nearly any site.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Thirty questions fit in about three screens; The answer opens where the eye already is: no new page, no way back to find; Several can stay open, so answers can be compared; Everybody knows it, and it is the same on a phone
 - Costs: One press for every answer; With closed lines people may not notice how short the answers are, and give up early; A long answer pushes the next questions off the screen; Finding a word and printing depend on extra care
 - Seen in: Zoho One, HatchBridge Incubator, IRS frequently asked questions
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/faq-accordion.html (add `?state=all-open`, `?state=linked`, `?state=six-questions`, `?state=old-link`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/previews/faq-accordion.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/previews/faq-accordion-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/faq-pages/faq-accordion.html (add `?state=all-open`, `?state=linked`, `?state=six-questions`, `?state=old-link`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/faq-pages/previews/faq-accordion.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/faq-pages/previews/faq-accordion-phone.jpg)
 
 ## Anatomy
 
@@ -82,7 +82,7 @@ The same single column with 16 px at the edges. Lines are 56 px and wrap to two 
 
 ## The same job elsewhere
 
-- phone: The same lines, inside the app under Help; the answer opens in place. See [Accordion](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/questions-that-open.md) in Accordions and show more: A stack of headings. Press one to open its text below it; several can be open.
+- phone: The same lines, inside the app under Help; the answer opens in place. See [Accordion](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/questions-that-open.md) in Accordions and show more: A stack of headings. Press one to open its text below it; several can be open.
 - tablet: The same column, at most 720 px wide, never stretched to the full width.
 - kiosk: Six to eight large lines, one open at a time because there is no scrolling, all closed again after a minute.
 - voice: Not read as a list. The question is asked in one’s own words and only the first sentence of the answer is said, then "Do you want the details?".
@@ -90,13 +90,13 @@ The same single column with 16 px at the edges. Lines are 56 px and wrap to two 
 
 ## Also consider
 
-- [FAQ with all answers open](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/open-question-list.md): Every answer is open on one page, with a list of links to jump from on top.
-- [FAQ with topic sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-with-topic-sidebar.md): A list of topics stays beside the questions; press one to jump to its group.
-- [Accordion](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/questions-that-open.md) in Accordions and show more: A stack of headings. Press one to open its text below it; several can be open.
-- [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
-- Alternative to [FAQ links to answer pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-links-to-answer-pages.md): The page lists only questions, and each one links to a page with the full answer.
-- Alternative to [Layered policy page](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/layered-policy-page.md) in Legal and policy pages: Six key points that open to more, then to the exact clauses, then the full text.
-- Alternative to [Objection-handling FAQ with proof](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/doubts-answered.md) in Testimonials and social proof: The five worries people have, each with a short answer and its proof in the same row.
+- [FAQ with all answers open](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages/open-question-list.md): Every answer is open on one page, with a list of links to jump from on top.
+- [FAQ with topic sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages/faq-with-topic-sidebar.md): A list of topics stays beside the questions; press one to jump to its group.
+- [Accordion](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/questions-that-open.md) in Accordions and show more: A stack of headings. Press one to open its text below it; several can be open.
+- [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
+- Alternative to [FAQ links to answer pages](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages/faq-links-to-answer-pages.md): The page lists only questions, and each one links to a page with the full answer.
+- Alternative to [Layered policy page](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages/layered-policy-page.md) in Legal and policy pages: Six key points that open to more, then to the exact clauses, then the full text.
+- Alternative to [Objection-handling FAQ with proof](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/doubts-answered.md) in Testimonials and social proof: The five worries people have, each with a short answer and its proof in the same row.
 
 ## Tested by agents, not by people
 

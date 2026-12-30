@@ -3,7 +3,7 @@
 
 Each parcel is a block with its own arrival day, steps, items and tracking number.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with several warehouses, back orders, furniture beside small goods, and marketplaces.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows what is in the box at the door and what is still missing; Tracking, returns and cancelling belong to a parcel, so nobody guesses; No false status for the whole order
 - Costs: Long page for many parcels; Items are not in the order they were bought; Needs parcel contents from the warehouse, not only a tracking number
 - Seen in: Large marketplaces, 17TRACK order pages
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/order-detail-pages/order-by-parcel.html (add `?state=just-placed`, `?state=late`, `?state=all-delivered`, `?state=cancelled`, `?state=no-tracking`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-detail-pages/previews/order-by-parcel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-detail-pages/previews/order-by-parcel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/order-by-parcel.html (add `?state=just-placed`, `?state=late`, `?state=all-delivered`, `?state=cancelled`, `?state=no-tracking`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/previews/order-by-parcel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/previews/order-by-parcel-phone.jpg)
 
 ## Anatomy
 
@@ -73,13 +73,13 @@ One column. Buttons stand under the steps at full width, the side column comes l
 
 ## The same job elsewhere
 
-- phone: The arrival time stands on the lock screen; a tap opens this page at the parcel. See [Order tracking on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/status-trackers-on-phone/component.json): The arrival time stays on the lock screen; one tap opens the map, the steps and where to leave it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/status-trackers-on-phone/)
-- home: A screen in the hall lists every parcel the house waits for. See [What is coming, on a smart display](https://mj1618.github.io/handfeel-ui-library/components/home/status-trackers-on-home/component.json): Everything the house waits for on one line of time. Read the next from across the room, or ask about any. [Demo](https://mj1618.github.io/handfeel-ui-library/components/home/status-trackers-on-home/)
+- phone: The arrival time stands on the lock screen; a tap opens this page at the parcel. See [Order tracking on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/status-trackers-on-phone/component.json): The arrival time stays on the lock screen; one tap opens the map, the steps and where to leave it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/status-trackers-on-phone/)
+- home: A screen in the hall lists every parcel the house waits for. See [What is coming, on a smart display](https://mj1618.github.io/handfeel-ux-library/components/home/status-trackers-on-home/component.json): Everything the house waits for on one line of time. Read the next from across the room, or ask about any. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/status-trackers-on-home/)
 - tablet: The same page in two columns; blocks two across in landscape.
 
 ## Also consider
 
-- [Multi-parcel tracker](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/parts-travel-apart.md) in Progress and status trackers: One order in several parcels: each has its own date, progress and contents.
-- [Status-first order page](https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages/status-first-order.md): The arrival day is the page title, with the steps under it. Items and sums come below.
-- [Cart grouped by seller](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/split-by-seller.md) in Shopping carts: Lines are grouped by seller; tick what to buy now, and the rest stays in the cart.
-- Alternative to [Order page with item actions](https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages/order-with-item-actions.md): Every item has its own buttons: buy again, return, review, get help, track or cancel.
+- [Multi-parcel tracker](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/parts-travel-apart.md) in Progress and status trackers: One order in several parcels: each has its own date, progress and contents.
+- [Status-first order page](https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages/status-first-order.md): The arrival day is the page title, with the steps under it. Items and sums come below.
+- [Cart grouped by seller](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/split-by-seller.md) in Shopping carts: Lines are grouped by seller; tick what to buy now, and the rest stays in the cart.
+- Alternative to [Order page with item actions](https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages/order-with-item-actions.md): Every item has its own buttons: buy again, return, review, get help, track or cancel.

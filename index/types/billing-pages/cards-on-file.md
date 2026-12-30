@@ -3,7 +3,7 @@
 
 A list of saved cards that says which one is charged next and which one is the backup.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Products that charge again and again, and customers with more than one card or a bank account.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A backup card saves many payments before anybody notices; A card that expires is seen weeks before it matters; Nothing leaves the page: adding and updating happen in the list
 - Costs: Default and backup are two ideas to explain; Bank checks and refusals need their own steps; The card fields usually sit in the payment provider’s frame, which limits the design; Switching the card does not settle an invoice that already failed. That needs its own button
 - Seen in: Stripe customer portal, Stripe retries, which follow an order of saved methods
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/cards-on-file.html (add `?state=one`, `?state=expiring`, `?state=adding`, `?state=refused`, `?state=bank-check`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/cards-on-file.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/cards-on-file-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/billing-pages/cards-on-file.html (add `?state=one`, `?state=expiring`, `?state=adding`, `?state=refused`, `?state=bank-check`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/billing-pages/previews/cards-on-file.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/billing-pages/previews/cards-on-file-phone.jpg)
 
 ## Anatomy
 
@@ -83,18 +83,18 @@ Update goes under the text of its row and "Use for payments" lives in the menu, 
 
 ## The same job elsewhere
 
-- phone: Number, date, code and postcode in one field that slides on by itself. See [Single-Line Card Field](https://mj1618.github.io/handfeel-ui-library/components/phone/single-line-card-field/component.json): Enter card number, expiry, security code and postcode in one field that slides on as each part checks out. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/single-line-card-field/)
-- phone: Cards as a stack. The one in front is the one that pays. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ui-library/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/wallet-card-stack/)
+- phone: Number, date, code and postcode in one field that slides on by itself. See [Single-Line Card Field](https://mj1618.github.io/handfeel-ux-library/components/phone/single-line-card-field/component.json): Enter card number, expiry, security code and postcode in one field that slides on as each part checks out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/single-line-card-field/)
+- phone: Cards as a stack. The one in front is the one that pays. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ux-library/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/wallet-card-stack/)
 - tablet: Same list. The form opens in the row that was pressed.
 
 ## Also consider
 
-- [Billing overview](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/next-charge-on-top.md): Your next payment in large type, who pays and how beside it, and all invoices below.
-- [Failed payment recovery](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/payment-failed.md): Says what failed and until when all works, with a box beside it to pay right there.
-- [Radio with conditional fields](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
-- [Saved cards with new card option](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/saved-card-picker.md) in Payment fields: Pick a card you used before, renew its date, or add a new one.
-- Alternative to [Share checkout with the payer](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/share-checkout-with-payer.md) in Pricing and plan pickers: Pick the plan, then send a link so the person with the company card can pay.
-- Alternative to [Prepaid credit with auto top-up](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/prepaid-credits.md) in Usage and limits: You pay in advance, see how long the credit lasts, and let your card refill it below a set amount.
+- [Billing overview](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/next-charge-on-top.md): Your next payment in large type, who pays and how beside it, and all invoices below.
+- [Failed payment recovery](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/payment-failed.md): Says what failed and until when all works, with a box beside it to pay right there.
+- [Radio with conditional fields](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
+- [Saved cards with new card option](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/saved-card-picker.md) in Payment fields: Pick a card you used before, renew its date, or add a new one.
+- Alternative to [Share checkout with the payer](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/share-checkout-with-payer.md) in Pricing and plan pickers: Pick the plan, then send a link so the person with the company card can pay.
+- Alternative to [Prepaid credit with auto top-up](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/prepaid-credits.md) in Usage and limits: You pay in advance, see how long the credit lasts, and let your card refill it below a set amount.
 
 ## Tested by agents, not by people
 

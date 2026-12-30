@@ -3,7 +3,7 @@
 
 Weeks or months of posts, one row per network; drag a post to another day.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/post-composers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/post-composers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams and agencies that plan several networks together, weeks ahead.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Gaps and pile-ups are seen at once; Moving a post is one drag; Drafts have a place before they have a day
 - Costs: Needs a wide screen; A calendar full of empty cells feels like homework; Every post needs its own day and time
 - Seen in: Buffer, Planable, Odoo Social Marketing
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/post-composers/social-media-calendar.html (add `?state=month`, `?state=failed`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/post-composers/previews/social-media-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/post-composers/previews/social-media-calendar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/post-composers/social-media-calendar.html (add `?state=month`, `?state=failed`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/post-composers/previews/social-media-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/post-composers/previews/social-media-calendar-phone.jpg)
 
 ## Anatomy
 
@@ -82,7 +82,7 @@ Week becomes a list of days with their posts and a plus per day. Month shows dot
 
 ## Also consider
 
-- [Post queue with fixed times](https://mj1618.github.io/handfeel-ui-library/index/types/post-composers/post-queue.md): Set the times once; every new post takes the next free one.
-- [Campaign calendar](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns/campaign-calendar.md) in Email campaigns and sequences: All campaigns on a month; drag to move them, and see how many emails one person gets.
-- [Month view](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/month-at-a-glance.md) in Calendars: Four to six weeks as a grid of days, with the names of events in each day.
-- Alternative to [Cross-post composer with previews](https://mj1618.github.io/handfeel-ui-library/index/types/post-composers/cross-post-composer.md): Write once for all networks, change it for one where needed, and see each result.
+- [Post queue with fixed times](https://mj1618.github.io/handfeel-ux-library/index/types/post-composers/post-queue.md): Set the times once; every new post takes the next free one.
+- [Campaign calendar](https://mj1618.github.io/handfeel-ux-library/index/types/campaigns/campaign-calendar.md) in Email campaigns and sequences: All campaigns on a month; drag to move them, and see how many emails one person gets.
+- [Month view](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/month-at-a-glance.md) in Calendars: Four to six weeks as a grid of days, with the names of events in each day.
+- Alternative to [Cross-post composer with previews](https://mj1618.github.io/handfeel-ux-library/index/types/post-composers/cross-post-composer.md): Write once for all networks, change it for one where needed, and see each result.

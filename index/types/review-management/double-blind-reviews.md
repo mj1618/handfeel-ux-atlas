@@ -3,7 +3,7 @@
 
 Both sides review each other; neither sees the other’s until both are in or time is up.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/review-management.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/review-management.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Markets where both sides choose each other: stays, rides, freelancers, second-hand.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody writes out of revenge or fear; Waiting to read it makes people write theirs; Private advice has its own field
 - Costs: A bad review comes up to two weeks late; You cannot answer facts in your review; Has to be explained every time
 - Seen in: Airbnb
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/review-management/double-blind-reviews.html (add `?state=waiting`, `?state=open`, `?state=alone`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/review-management/previews/double-blind-reviews.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/review-management/previews/double-blind-reviews-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/review-management/double-blind-reviews.html (add `?state=waiting`, `?state=open`, `?state=alone`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/review-management/previews/double-blind-reviews.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/review-management/previews/double-blind-reviews-phone.jpg)
 
 ## Anatomy
 
@@ -74,5 +74,5 @@ Your side first, his below it.
 
 ## Also consider
 
-- [Write a review](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/write-a-review.md) in Ratings and reviews: Stars, headline, text and photos in one form, with a preview of what others will see.
-- [Multi-criteria rating](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/several-qualities.md) in Ratings and reviews: A short table: rate each named quality from 1 to 5, or say you are not sure.
+- [Write a review](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/write-a-review.md) in Ratings and reviews: Stars, headline, text and photos in one form, with a preview of what others will see.
+- [Multi-criteria rating](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/several-qualities.md) in Ratings and reviews: A short table: rate each named quality from 1 to 5, or say you are not sure.

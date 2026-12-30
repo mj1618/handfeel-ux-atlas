@@ -3,7 +3,7 @@
 
 Details at the left, activity in the middle, related records at the right.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/record-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: CRM and support teams on wide screens who move between a record and its related records all day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Details, activity and related records without a press; Contacts, parts and files can be used from the activity; Every column has its fixed place, so people stop searching; Side columns can be hidden to read
 - Costs: Dense, and hard on new users; The activity column is narrow, long emails get tall; Needs another form on laptops at half width and on phones; Teams keep adding cards to the right column
 - Seen in: HubSpot
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/three-column-record-page.html (add `?state=column-hidden`, `?state=editing`, `?state=new-job`, `?state=archived`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/three-column-record-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/three-column-record-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-headers/record-pages/three-column-record-page.html (add `?state=column-hidden`, `?state=editing`, `?state=new-job`, `?state=archived`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-headers/record-pages/previews/three-column-record-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-headers/record-pages/previews/three-column-record-page-phone.jpg)
 
 ## Anatomy
 
@@ -80,19 +80,19 @@ Header, next step, then three equal tabs: Activity, Details, Related. Activity i
 
 - phone: Three tabs under the next step: Activity, Details, Related.
 - tablet: Two columns in landscape: details with related records under them, then the activity.
-- desktop: The same three columns, with a list of records in the place of the details. See [Three-pane layout](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/three-panes.md) in List with detail and split views: Folders, then the list, then the item, all side by side.
+- desktop: The same three columns, with a list of records in the place of the details. See [Three-pane layout](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/three-panes.md) in List with detail and split views: Folders, then the list, then the item, all side by side.
 - voice: Read name, status and next step, then offer details, last activity or the customer's phone number.
 
 ## Also consider
 
-- [Main column with details sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md): Activity in the wide column, editable details in a sidebar next to it.
-- [Tabbed record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/tabbed-record.md): The header stays; messages, parts, files and money each get a tab.
-- [Customer context panel](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/customer-context-panel.md) in Customer profiles and duplicates: A narrow panel beside the message shows who is writing and what is open.
-- [Three-pane layout](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/three-panes.md) in List with detail and split views: Folders, then the list, then the item, all side by side.
-- [Record page with related documents bar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/related-documents-bar.md): Quote, order, invoice and payment in one row, with the missing one marked.
-- Alternative to [Company page with contacts by role](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/company-page-with-contacts.md) in Customer profiles and duplicates: One page per company: who to contact for what, filtered by location.
-- Alternative to [Clinical visit workspace](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen/clinical-visit-workspace.md) in Health app screens: Patient facts on the left, today’s note in the middle, tests and next visits on the right.
-- Alternative to [Property list with detail](https://mj1618.github.io/handfeel-ui-library/index/types/property-screen/property-list-with-detail.md) in Property: homes, rents and repairs: Every home in one list, the ones that need something on top, and one home open beside it.
+- [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/story-and-facts.md): Activity in the wide column, editable details in a sidebar next to it.
+- [Tabbed record page](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/tabbed-record.md): The header stays; messages, parts, files and money each get a tab.
+- [Customer context panel](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/customer-context-panel.md) in Customer profiles and duplicates: A narrow panel beside the message shows who is writing and what is open.
+- [Three-pane layout](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/three-panes.md) in List with detail and split views: Folders, then the list, then the item, all side by side.
+- [Record page with related documents bar](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/related-documents-bar.md): Quote, order, invoice and payment in one row, with the missing one marked.
+- Alternative to [Company page with contacts by role](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/company-page-with-contacts.md) in Customer profiles and duplicates: One page per company: who to contact for what, filtered by location.
+- Alternative to [Clinical visit workspace](https://mj1618.github.io/handfeel-ux-library/index/types/health-screen/clinical-visit-workspace.md) in Health app screens: Patient facts on the left, today’s note in the middle, tests and next visits on the right.
+- Alternative to [Property list with detail](https://mj1618.github.io/handfeel-ux-library/index/types/property-screen/property-list-with-detail.md) in Property: homes, rents and repairs: Every home in one list, the ones that need something on top, and one home open beside it.
 
 ## Tested by agents, not by people
 

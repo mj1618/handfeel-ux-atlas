@@ -3,7 +3,7 @@
 
 One reported post with its thread, all reports, the person’s past and the rule beside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/content-moderation.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-moderation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Insults, disputes, long feuds, anything that may end in a suspension.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everything needed for a fair answer on one page; Earlier decisions keep the team consistent; You see what each side will read
 - Costs: Minutes, not seconds; Much to collect and keep; The person’s past can colour the view of this post
 - Seen in: Reddit
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/content-moderation/moderation-case-page.html (add `?state=decided`, `?state=kept`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/content-moderation/previews/moderation-case-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/content-moderation/previews/moderation-case-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/content-moderation/moderation-case-page.html (add `?state=decided`, `?state=kept`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/content-moderation/previews/moderation-case-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/content-moderation/previews/moderation-case-page-phone.jpg)
 
 ## Anatomy
 
@@ -75,7 +75,7 @@ One column in the order thread, reports, person, rule, earlier cases, note. The 
 
 ## Also consider
 
-- [Moderation queue](https://mj1618.github.io/handfeel-ui-library/index/types/content-moderation/moderation-queue.md): A list of reported posts, each with the reason, the writer’s past, Keep and Remove.
-- [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
-- [Warn, suspend or ban a user](https://mj1618.github.io/handfeel-ui-library/index/types/content-moderation/warn-suspend-ban.md): Four steps as cards: what each takes away, for how long, and the message sent.
-- Alternative to [Removal notice with appeal](https://mj1618.github.io/handfeel-ui-library/index/types/content-moderation/removal-notice-and-appeal.md): “Your post was removed”: which words, which rule, who decided, fix it or object.
+- [Moderation queue](https://mj1618.github.io/handfeel-ux-library/index/types/content-moderation/moderation-queue.md): A list of reported posts, each with the reason, the writer’s past, Keep and Remove.
+- [One-at-a-time review](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- [Warn, suspend or ban a user](https://mj1618.github.io/handfeel-ux-library/index/types/content-moderation/warn-suspend-ban.md): Four steps as cards: what each takes away, for how long, and the message sent.
+- Alternative to [Removal notice with appeal](https://mj1618.github.io/handfeel-ux-library/index/types/content-moderation/removal-notice-and-appeal.md): “Your post was removed”: which words, which rule, who decided, fix it or object.

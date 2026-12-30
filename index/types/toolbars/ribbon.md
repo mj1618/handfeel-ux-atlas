@@ -3,7 +3,7 @@
 
 Tabs such as Home and Insert, each showing large named tools in labelled groups.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/toolbars.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/toolbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Document, report and planning tools with thirty to a hundred commands, used on large screens.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Many tools in sight, with words and groups; Tools for a table or picture get their own tab; Known from office programs
 - Costs: Takes about 140 px of height; A tool on another tab costs one more press; People have to remember which tab holds what
 - Seen in: Microsoft Word, Excel, PowerPoint and Outlook
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/ribbon.html (add `?state=insert`, `?state=table-selected`, `?state=picture-selected`, `?state=tools-hidden`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/previews/ribbon.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/previews/ribbon-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-headers/toolbars/ribbon.html (add `?state=insert`, `?state=table-selected`, `?state=picture-selected`, `?state=tools-hidden`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-headers/toolbars/previews/ribbon.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-headers/toolbars/previews/ribbon-phone.jpg)
 
 ## Anatomy
 
@@ -82,10 +82,10 @@ One line at the bottom, above the keyboard. At the left a button with the name o
 
 ## Also consider
 
-- [Menu bar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/everything-by-name.md): A row of words such as File, Edit and View, each opening a menu of commands.
-- [Overflow toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/folds-into-more.md): When the row gets narrow, the least used tools move into a More menu.
-- [Contextual toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/changes-with-selection.md): The row shows only the tools for the thing you selected: text, table or picture.
-- [Document editor with toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/document-editor.md) in Text and block editors: A sheet of paper under one bar with every tool, and a list of contents at the left.
+- [Menu bar](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars/everything-by-name.md): A row of words such as File, Edit and View, each opening a menu of commands.
+- [Overflow toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars/folds-into-more.md): When the row gets narrow, the least used tools move into a More menu.
+- [Contextual toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars/changes-with-selection.md): The row shows only the tools for the thing you selected: text, table or picture.
+- [Document editor with toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/document-editor.md) in Text and block editors: A sheet of paper under one bar with every tool, and a list of contents at the left.
 
 ## Tested by agents, not by people
 

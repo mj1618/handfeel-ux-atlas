@@ -3,7 +3,7 @@
 
 A furnished room with numbers on it. Buy one thing in it, or all of them.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-listings.md
 Rebuild it with the product's own components. 
 
 - Best for: Furniture, lighting, clothes and gifts: things that sell better together.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows what goes with what; Sells sets in one press; Gives ideas to people who have none yet
 - Costs: Good pictures are expensive and age quickly; One sold-out piece spoils a look; Only a small part of the range is seen
 - Seen in: Lorenza theme for Shopify, Furniture and fashion shops
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/shop-the-look-page.html (add `?state=item-open`, `?state=part-sold-out`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/shop-the-look-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/shop-the-look-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-listings/shop-the-look-page.html (add `?state=item-open`, `?state=part-sold-out`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-listings/previews/shop-the-look-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-listings/previews/shop-the-look-page-phone.jpg)
 
 ## Anatomy
 
@@ -69,20 +69,20 @@ The picture runs from edge to edge with the sides cut off, and the dots move wit
 
 ## The same job elsewhere
 
-- phone: Picture on top, and a sheet with the list that is pulled up over it. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/)
+- phone: Picture on top, and a sheet with the list that is pulled up over it. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/)
 - tablet: The picture fills the screen, the list slides in from the right.
 - tv: Left and right move from dot to dot; the product opens at the side.
 - spatial: The things stand in your own room at their real size.
 
 ## Also consider
 
-- [Product grid with filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/grid-with-filters.md): Pictures in a grid. Tick filters at the side and the grid narrows at once.
-- [Bento grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/planned-mosaic.md) in Card grids: A few tiles of different sizes; the biggest one matters most.
-- [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
-- [Hero banner with product rows](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/campaign-hero-with-product-shelves.md) in Shop home pages: One big offer on top, then rows of products you can add straight away.
-- Alternative to [Recommendation row](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/recommendation-row.md) in Related products and add-ons: A row of product cards under the page, with a heading that says why they are there.
-- Alternative to [Frequently bought together](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/frequently-bought-together.md) in Related products and add-ons: This product plus two or three others with tick boxes, one total and one button.
-- Alternative to [Shoppable product video](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries/product-video.md) in Product picture galleries: Short upright films of the product in use; choose a size and add it while you watch.
+- [Product grid with filters](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/grid-with-filters.md): Pictures in a grid. Tick filters at the side and the grid narrows at once.
+- [Bento grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/planned-mosaic.md) in Card grids: A few tiles of different sizes; the biggest one matters most.
+- [Product pages](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
+- [Hero banner with product rows](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/campaign-hero-with-product-shelves.md) in Shop home pages: One big offer on top, then rows of products you can add straight away.
+- Alternative to [Recommendation row](https://mj1618.github.io/handfeel-ux-library/index/types/related-products/recommendation-row.md) in Related products and add-ons: A row of product cards under the page, with a heading that says why they are there.
+- Alternative to [Frequently bought together](https://mj1618.github.io/handfeel-ux-library/index/types/related-products/frequently-bought-together.md) in Related products and add-ons: This product plus two or three others with tick boxes, one total and one button.
+- Alternative to [Shoppable product video](https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries/product-video.md) in Product picture galleries: Short upright films of the product in use; choose a size and add it while you watch.
 
 ## Tested by agents, not by people
 

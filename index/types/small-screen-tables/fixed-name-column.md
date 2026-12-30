@@ -3,7 +3,7 @@
 
 The name column stays in place while the other columns scroll sideways.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables.md
 Rebuild it with the product's own components. 
 
 - Best for: Comparing figures over rows and columns: reports, price lists, budgets, statistics
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Rows, columns, heads and totals keep their meaning; Sorting works as on a computer: press the head; Takes ten columns or forty without a new design; Little to build, and safe for screen readers
 - Costs: Only three columns are seen at a time, so a column further on takes a press or a drag first, and it is easy to pass it; The frozen column takes a third of the width, so names wrap; Scrolls both ways, which can trap the page scroll
 - Seen in: Workday Canvas Kit (fixed column), Fidelity (described by Nielsen Norman Group), Officeworks (described by Nielsen Norman Group)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/fixed-name-column.html (add `?state=scrolled`, `?state=end`, `?state=sorted`, `?state=long-names`, `?state=no-match`, `?state=loading`, `?state=failed`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/previews/fixed-name-column.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/previews/fixed-name-column-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/small-screen-tables/fixed-name-column.html (add `?state=scrolled`, `?state=end`, `?state=sorted`, `?state=long-names`, `?state=no-match`, `?state=loading`, `?state=failed`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/small-screen-tables/previews/fixed-name-column.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/small-screen-tables/previews/fixed-name-column-phone.jpg)
 
 ## Anatomy
 
@@ -87,19 +87,19 @@ This is the phone form. Turned sideways it shows more columns by itself, but it 
 
 ## The same job elsewhere
 
-- desktop: The same table with room: the first column and heads stay, and sideways scrolling starts only at many columns. See [Sortable table with sticky header](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
+- desktop: The same table with room: the first column and heads stay, and sideways scrolling starts only at many columns. See [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
 - tablet: The same form with six or seven columns visible; the arrows can go.
-- desktop: For hundreds of rows at once: thin bars, with a lens that shows the real values. See [Table Lens Data Grid](https://mj1618.github.io/handfeel-ui-library/components/desktop/table-lens-grid/component.json): See 240 rows at once as thin bars, and push a lens over them to read the real values in place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/table-lens-grid/)
+- desktop: For hundreds of rows at once: thin bars, with a lens that shows the real values. See [Table Lens Data Grid](https://mj1618.github.io/handfeel-ux-library/components/desktop/table-lens-grid/component.json): See 240 rows at once as thin bars, and push a lens over them to read the real values in place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/table-lens-grid/)
 - tv: Arrow keys of the remote move by one column, the focused row is marked, and nothing scrolls until the focus reaches the edge.
-- Equivalent to [Wide table with many columns](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/wide-table.md) in Data tables: Names stay at the left. Buttons above switch the set of columns, and a shadow shows that there is more.
-- Equivalent to [Horizontal scroll area](https://mj1618.github.io/handfeel-ui-library/index/types/scroll-areas/sideways-scroll-area.md) in Scroll areas, sticky parts and back to top: Wide content moves left and right inside its frame, the page stays still.
-- Equivalent to [Comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
+- Equivalent to [Wide table with many columns](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/wide-table.md) in Data tables: Names stay at the left. Buttons above switch the set of columns, and a shadow shows that there is more.
+- Equivalent to [Horizontal scroll area](https://mj1618.github.io/handfeel-ux-library/index/types/scroll-areas/sideways-scroll-area.md) in Scroll areas, sticky parts and back to top: Wide content moves left and right inside its frame, the page stays still.
+- Equivalent to [Comparison table](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
 
 ## Also consider
 
-- [Column picker table](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/pick-the-column.md): Shows names and one figure. A menu switches which figure.
-- [Priority columns with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/priority-columns.md): The table keeps the columns that fit. Press a row to unfold the others.
-- [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
+- [Column picker table](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/pick-the-column.md): Shows names and one figure. A menu switches which figure.
+- [Priority columns with expandable rows](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/priority-columns.md): The table keeps the columns that fit. Press a row to unfold the others.
+- [Comparisons](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
 
 ## Tested by agents, not by people
 

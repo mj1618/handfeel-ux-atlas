@@ -3,7 +3,7 @@
 
 Counts letters, parts and price while you write a text to many people.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/post-composers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/post-composers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reminders, closures and offers that must be read soon, by people who agreed to texts.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Reaches every phone, without an app; No surprise on the bill; Special letters that double the price are found
 - Costs: Every person costs money; Nothing can be taken back; Very little room, and strict rules on consent
 - Seen in: GOV.UK Notify, Odoo SMS Marketing, Twilio
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/post-composers/sms-composer.html (add `?state=special-letters`, `?state=at-night`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/post-composers/previews/sms-composer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/post-composers/previews/sms-composer-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/post-composers/sms-composer.html (add `?state=special-letters`, `?state=at-night`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/post-composers/previews/sms-composer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/post-composers/previews/sms-composer-phone.jpg)
 
 ## Anatomy
 
@@ -83,6 +83,6 @@ One column, with the phone preview after the form. The Send button stays at the 
 
 ## Also consider
 
-- [Announcement with read receipts](https://mj1618.github.io/handfeel-ui-library/index/types/post-composers/announcement-with-read-receipts.md): Only a few can write, everybody reads, and you see who has not read it yet.
-- [Campaign checklist setup](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns/who-what-when.md) in Email campaigns and sequences: One page with five parts, To, From, Subject, Email, Send time, each marked ready or missing.
-- [Newsletters and promotion emails](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails.md): Send news or an offer that can be read in the inbox and leads to one page.
+- [Announcement with read receipts](https://mj1618.github.io/handfeel-ux-library/index/types/post-composers/announcement-with-read-receipts.md): Only a few can write, everybody reads, and you see who has not read it yet.
+- [Campaign checklist setup](https://mj1618.github.io/handfeel-ux-library/index/types/campaigns/who-what-when.md) in Email campaigns and sequences: One page with five parts, To, From, Subject, Email, Send time, each marked ready or missing.
+- [Newsletters and promotion emails](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails.md): Send news or an offer that can be read in the inbox and leads to one page.

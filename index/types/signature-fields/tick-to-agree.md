@@ -3,15 +3,15 @@
 
 Read the terms, tick one box, press one button. No signature is drawn.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/signature-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Terms of service, small orders, policies, renewals and internal sign-off
 - Avoid when: Someone may dispute it later for a large amount, or the law asks for a signature
 - Gains: Two presses, on every device; Nothing to learn, nothing to draw; Gives a clean record of the version agreed to
 - Costs: People tick without reading; Feels less serious than signing; Proof rests on the account and the record
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/signature-fields/tick-to-agree.html (add `?state=new-version`, `?state=error`, `?state=agreed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/signature-fields/previews/tick-to-agree.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/signature-fields/previews/tick-to-agree-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/tick-to-agree.html (add `?state=new-version`, `?state=error`, `?state=agreed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/previews/tick-to-agree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/previews/tick-to-agree-phone.jpg)
 
 ## Anatomy
 
@@ -71,7 +71,7 @@ The terms may be 300 px high. The box and the words are one target. The button f
 
 ## Also consider
 
-- [Type your signature](https://mj1618.github.io/handfeel-ui-library/index/types/signature-fields/type-signature.md): Type your name and see it as a signature. Choose a style if you like.
-- [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md): Let someone turn things on or off, or tick any number of choices.
-- [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
-- Alternative to [Terms checkbox](https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent/terms-checkbox.md) in Terms and consent checkboxes: One empty box with links to the text. If it is forgotten, the error says what is missing.
+- [Type your signature](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/type-signature.md): Type your name and see it as a signature. Choose a style if you like.
+- [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches.md): Let someone turn things on or off, or tick any number of choices.
+- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
+- Alternative to [Terms checkbox](https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent/terms-checkbox.md) in Terms and consent checkboxes: One empty box with links to the text. If it is forgotten, the error says what is missing.

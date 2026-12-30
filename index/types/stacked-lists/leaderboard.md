@@ -3,7 +3,7 @@
 
 People in order of their score: the top five, then your own place with its neighbours.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sales teams, best-selling products, learning, fitness, games and communities: a score everybody understands, for a week, a month or a year
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Your own place is seen without looking for it, also when it is 14th; The next step is a number: how much more takes you past the next one; Periods start again, so that new people have a chance
 - Costs: Fires up the top and can discourage the rest; Ties, late sales and people who left need clear rules; Names and scores are public inside the group: it needs agreement
 - Seen in: Google Play Games, Sales tools with a team ranking, Dashboards with a top five tile
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/leaderboard.html (add `?state=all-shown`, `?state=first-place`, `?state=week`, `?state=my-team`, `?state=teams`, `?state=empty`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/leaderboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/leaderboard-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/stacked-lists/leaderboard.html (add `?state=all-shown`, `?state=first-place`, `?state=week`, `?state=my-team`, `?state=teams`, `?state=empty`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/stacked-lists/previews/leaderboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/stacked-lists/previews/leaderboard-phone.jpg)
 
 ## Anatomy
 
@@ -82,12 +82,12 @@ The same row without the bar; the score stays at the right and long names wrap. 
 
 - phone: The same list, with your row stuck to the bottom edge.
 - watch: Your place and the two around you, with the movement since yesterday.
-- tv: On the office wall: the top ten in large type, ranked again when a sale comes in. See [Wall display dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
+- tv: On the office wall: the top ten in large type, ranked again when a sale comes in. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 - voice: “You are 14th, up three places. Amara is 1,240 dollars ahead.”.
 
 ## Also consider
 
-- [Ranked bar chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
-- [Ranked list by votes](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/ranked-list-by-votes.md) in Directory pages: Entries are numbered by votes, for the week, the month or the year.
-- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
-- [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md): A name, a quiet second line and a fact at the end. Press the row to open it.
+- [Ranked bar chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
+- [Ranked list by votes](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/ranked-list-by-votes.md) in Directory pages: Entries are numbered by votes, for the week, the month or the year.
+- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
+- [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md): A name, a quiet second line and a fact at the end. Press the row to open it.

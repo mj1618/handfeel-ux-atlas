@@ -3,7 +3,7 @@
 
 All posts as plain dated rows under their year, with no pictures.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Engineering notes, essays, public notices and writers: anywhere the title does the work and there are no pictures
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Eight posts on the first screen with summaries, 15 with titles only, and more once you scroll; Any year is one press away, so a post can be found by when it was, without knowing its words; Works the same with one post and with a thousand, and needs no upkeep
 - Costs: Plain: nothing on the page says which post is the good one; Titles have to be good, because nothing helps them; A newcomer sees the newest posts and not the best; A very long page: 11,500 px with 240 posts, 19,000 on a phone. The sign-up at its end needs a link at the top
 - Seen in: Dan Luu, JavaScript Weekly archive, Smashing Magazine articles
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/dated-text-list.html (add `?state=by-year`, `?state=filtered`, `?state=one-a-year`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/previews/dated-text-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/previews/dated-text-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/blog-index-pages/dated-text-list.html (add `?state=by-year`, `?state=filtered`, `?state=one-a-year`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/blog-index-pages/previews/dated-text-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/blog-index-pages/previews/dated-text-list-phone.jpg)
 
 ## Anatomy
 
@@ -82,7 +82,7 @@ The years become a strip that stays under the site header and scrolls sideways t
 
 ## The same job elsewhere
 
-- phone: The same rows under headings, with the years as a strip on top. See [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- phone: The same rows under headings, with the years as a strip on top. See [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
 - desktop: A feed reader: the titles in a middle column, and the post opens beside them.
 - eink: Pages in place of scrolling, 12 titles to a page, the year at the top of each.
 - terminal: One line per post, date first, so that it can be searched and sorted with the usual tools.
@@ -90,13 +90,13 @@ The years become a strip that stays under the site header and scrolls sideways t
 
 ## Also consider
 
-- [Resource library with filters](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/library-with-filters.md): Search and tick boxes at the side narrow a long list of posts.
-- [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
-- [Changelog stream by date](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/dated-changelog-stream.md) in Changelog and release pages: Releases run down one page by date: one story with a picture, then short lines.
-- [Featured post with card grid](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/featured-post-and-grid.md): One large post at the top, then all others as cards with pictures.
-- Alternative to [Article list](https://mj1618.github.io/handfeel-ui-library/index/types/article-cards/article-list-rows.md) in Article cards, lists and related articles: One article per row: title and first lines, with a small picture at the side.
-- Alternative to [Newsletter archive with sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/newsletter-archive-with-sign-up.md): Read the latest issue in full beside the sign-up form, with past issues below.
-- Alternative to [Text list with image preview](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/text-list-with-image-preview.md) in Portfolio pages: A sortable list of project names; the picture beside it follows the row you are on.
+- [Resource library with filters](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages/library-with-filters.md): Search and tick boxes at the side narrow a long list of posts.
+- [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- [Changelog stream by date](https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages/dated-changelog-stream.md) in Changelog and release pages: Releases run down one page by date: one story with a picture, then short lines.
+- [Featured post with card grid](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages/featured-post-and-grid.md): One large post at the top, then all others as cards with pictures.
+- Alternative to [Article list](https://mj1618.github.io/handfeel-ux-library/index/types/article-cards/article-list-rows.md) in Article cards, lists and related articles: One article per row: title and first lines, with a small picture at the side.
+- Alternative to [Newsletter archive with sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages/newsletter-archive-with-sign-up.md): Read the latest issue in full beside the sign-up form, with past issues below.
+- Alternative to [Text list with image preview](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages/text-list-with-image-preview.md) in Portfolio pages: A sortable list of project names; the picture beside it follows the row you are on.
 
 ## Tested by agents, not by people
 

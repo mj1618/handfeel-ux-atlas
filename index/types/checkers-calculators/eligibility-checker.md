@@ -3,7 +3,7 @@
 
 Answer one question per page, then read yes or no, why, and what to do now.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators.md
 Rebuild it with the product's own components. 
 
 - Best for: Loans, grants, benefits, visas, insurance and health advice, where rules depend on who is asking.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People only see questions that are for them; An answer that rules them out ends it at once; The last page has room for reasons, cost, time and next steps
 - Costs: Seven or eight pages before any answer; The rules stay hidden until the end; Trying another value takes three presses, unless the result offers it
 - Seen in: GOV.UK, NHS 111 online
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/checkers-calculators/eligibility-checker.html (add `?state=question`, `?state=yes`, `?state=no`, `?state=talk`, `?state=stopped-early`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/checkers-calculators/previews/eligibility-checker.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/checkers-calculators/previews/eligibility-checker-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/checkers-calculators/eligibility-checker.html (add `?state=question`, `?state=yes`, `?state=no`, `?state=talk`, `?state=stopped-early`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/checkers-calculators/previews/eligibility-checker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/checkers-calculators/previews/eligibility-checker-phone.jpg)
 
 ## Anatomy
 
@@ -85,12 +85,12 @@ The best fit. Rows are at least 52 px high and Continue stays at the bottom at f
 
 ## Also consider
 
-- [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
-- [Guided troubleshooter](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/guided-troubleshooter.md) in Help centres, articles and portals: One question at a time leads to the likely cause and its cure, or to a person.
-- [Product finder quiz](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
-- [Matching questionnaire directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/matching-questionnaire-directory.md) in Directory pages: Four short questions, then three entries, each with the reasons why it fits.
-- [Service start page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/service-start-page.md) in Landing pages: Plain text says what it does, time, cost and what you need, then one Start button.
-- Alternative to [Start from your situation](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/start-from-your-situation.md) in Services sections and pages: Press a sentence such as “I am hiring my first person” and see only what you need, in order.
+- [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- [Guided troubleshooter](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/guided-troubleshooter.md) in Help centres, articles and portals: One question at a time leads to the likely cause and its cure, or to a person.
+- [Product finder quiz](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
+- [Matching questionnaire directory](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/matching-questionnaire-directory.md) in Directory pages: Four short questions, then three entries, each with the reasons why it fits.
+- [Service start page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/service-start-page.md) in Landing pages: Plain text says what it does, time, cost and what you need, then one Start button.
+- Alternative to [Start from your situation](https://mj1618.github.io/handfeel-ux-library/index/types/services-pages/start-from-your-situation.md) in Services sections and pages: Press a sentence such as “I am hiring my first person” and see only what you need, in order.
 
 ## Tested by agents, not by people
 

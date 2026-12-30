@@ -3,7 +3,7 @@
 
 A small menu in the box: Automatic, Fast, Balanced or Thorough, each with what it is good for.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: General assistants where people ask both quick and hard questions, and cost or waiting differs
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Quick questions are not slowed down by the strongest model; People can ask for more when an answer is too thin; Automatic means most people never need to open it
 - Costs: A choice most people cannot judge; Names and limits change often, and the texts with them; “Answer again” costs twice
 - Seen in: ChatGPT (models and thinking levels, chosen in the message box), VS Code chat (Auto, single models, and pinned ones), AI Elements (a searchable list of models by provider)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/model-picker.html (add `?state=answered`, `?state=answered-again`, `?state=none-left`, `?state=fixed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/model-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/model-picker-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-boxes/model-picker.html (add `?state=answered`, `?state=answered-again`, `?state=none-left`, `?state=fixed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-boxes/previews/model-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-boxes/previews/model-picker-phone.jpg)
 
 ## Anatomy
 
@@ -84,9 +84,9 @@ The menu comes up as a sheet with the same four rows. The button keeps its word 
 
 ## Also consider
 
-- [Prompt box](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/standard-prompt-box.md): A box that grows as you type, takes files, and swaps Send for Stop while it works.
-- [Permission mode switch](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/permission-mode.md) in AI approvals and permissions: A menu in the message box sets the whole chat: only suggest, ask first, or act without asking.
-- [Interrupt and redirect](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/steer-while-it-works.md): Type while it works to change what comes next, or stop it and keep what is done.
-- [AI chat answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/chat-answer.md) in AI answers and sources: Your question, then a written answer you can stop, retry, copy or ask differently.
-- Alternative to [AI settings page](https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings/ai-settings-page.md) in AI settings: One page: a main switch, a switch per function, the model, and what may be done with your data.
-- Alternative to [AI limit: wait or use another model](https://mj1618.github.io/handfeel-ui-library/index/types/ai-notices/ai-limit-or-other-model.md) in AI warnings and limits: Says when the model is back, and offers another one now or your question sent then.
+- [Prompt box](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/standard-prompt-box.md): A box that grows as you type, takes files, and swaps Send for Stop while it works.
+- [Permission mode switch](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/permission-mode.md) in AI approvals and permissions: A menu in the message box sets the whole chat: only suggest, ask first, or act without asking.
+- [Interrupt and redirect](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/steer-while-it-works.md): Type while it works to change what comes next, or stop it and keep what is done.
+- [AI chat answer](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/chat-answer.md) in AI answers and sources: Your question, then a written answer you can stop, retry, copy or ask differently.
+- Alternative to [AI settings page](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/ai-settings-page.md) in AI settings: One page: a main switch, a switch per function, the model, and what may be done with your data.
+- Alternative to [AI limit: wait or use another model](https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices/ai-limit-or-other-model.md) in AI warnings and limits: Says when the model is back, and offers another one now or your question sent then.

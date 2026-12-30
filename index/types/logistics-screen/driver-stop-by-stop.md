@@ -3,7 +3,7 @@
 
 One stop fills the screen: where to go in, what to take, then the proof. The next stop follows by itself.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/logistics-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/logistics-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Drivers and couriers with 5 to 60 stops who use a phone with one hand, often in a hurry
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing to search for: the next step is always the large button; Proof and time are recorded at the door; Keeps working without a signal
 - Costs: The whole round is one press away, not in view; Needs a camera, a signature field and a store on the phone; Good notes about entrances must come from somewhere
 - Seen in: Spoke, Upper, Onfleet
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/logistics-screen/driver-stop-by-stop.html (add `?state=stops-added`, `?state=arrived`, `?state=signature`, `?state=closed-door`, `?state=delivered`, `?state=offline`, `?state=round-finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/logistics-screen/previews/driver-stop-by-stop.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/logistics-screen/previews/driver-stop-by-stop-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/logistics-screen/driver-stop-by-stop.html (add `?state=stops-added`, `?state=arrived`, `?state=signature`, `?state=closed-door`, `?state=delivered`, `?state=offline`, `?state=round-finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/logistics-screen/previews/driver-stop-by-stop.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/logistics-screen/previews/driver-stop-by-stop-phone.jpg)
 
 ## Anatomy
 
@@ -85,16 +85,16 @@ This is the main form. The step buttons are 48 px high and stay at the bottom, t
 
 ## The same job elsewhere
 
-- car: While driving only the next stop and its entrance, read aloud. Proof only when parked. See [Driving-State List](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/)
-- watch: Next stop, pallets and Delivered without a proof. See [Task list on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/task-lists-on-watch/)
-- phone: All stops as a list, with a swipe to deliver or to put off. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/)
+- car: While driving only the next stop and its entrance, read aloud. Proof only when parked. See [Driving-State List](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/)
+- watch: Next stop, pallets and Delivered without a proof. See [Task list on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/)
+- phone: All stops as a list, with a swipe to deliver or to put off. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
 
 ## Also consider
 
-- [Route planner with stops](https://mj1618.github.io/handfeel-ui-library/index/types/maps/stops-in-order.md) in Maps and locations: Stops are a numbered list. Move one, and the line on the map and every time follow.
-- [Offline queue indicator](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/waiting-to-send.md) in Offline, sync and live presence: “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
-- [Live delivery map](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
-- [Full-screen packing mode](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/full-screen-packing-mode.md) in Shop admin order pages: One box fills the screen; press each item as it goes in, print, next box.
+- [Route planner with stops](https://mj1618.github.io/handfeel-ux-library/index/types/maps/stops-in-order.md) in Maps and locations: Stops are a numbered list. Move one, and the line on the map and every time follow.
+- [Offline queue indicator](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence/waiting-to-send.md) in Offline, sync and live presence: “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
+- [Live delivery map](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
+- [Full-screen packing mode](https://mj1618.github.io/handfeel-ux-library/index/types/shop-orders-screen/full-screen-packing-mode.md) in Shop admin order pages: One box fills the screen; press each item as it goes in, print, next box.
 
 ## Tested by agents, not by people
 

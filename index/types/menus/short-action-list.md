@@ -3,7 +3,7 @@
 
 Press a button, and a short list of actions opens under it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/menus.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/menus.md
 Rebuild it with the product's own components. 
 
 - Best for: Three to eight actions for a record, a card or a page.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everybody knows how it works; Takes the space of one button; Rows stay in the same place, so people learn them
 - Costs: Every action is two presses away; Actions are hidden until it is opened; Past about ten rows people have to scroll
 - Seen in: Apple platforms, as pull-down buttons, Atlassian products, as the dropdown menu, GitHub, as ActionMenu
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/short-action-list.html (add `?state=closed`, `?state=keyboard`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/short-action-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/short-action-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/menus/short-action-list.html (add `?state=closed`, `?state=keyboard`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/menus/previews/short-action-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/menus/previews/short-action-list-phone.jpg)
 
 ## Anatomy
 
@@ -81,19 +81,19 @@ The same menu under the button, floating over the page, with rows of 44 px. From
 
 ## The same job elsewhere
 
-- phone: The same rows in a sheet from the bottom, with the name of the object on top. See [Bottom action sheet](https://mj1618.github.io/handfeel-ui-library/index/types/menus/sheet-from-below.md): On a phone the actions slide up from the bottom, as large rows near the thumb.
+- phone: The same rows in a sheet from the bottom, with the name of the object on top. See [Bottom action sheet](https://mj1618.github.io/handfeel-ux-library/index/types/menus/sheet-from-below.md): On a phone the actions slide up from the bottom, as large rows near the thumb.
 - tablet: The same panel at the button, with rows of 44 px.
-- watch: One main action at the end of the list, two or three others on their own page. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/)
+- watch: One main action at the end of the list, two or three others on their own page. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/)
 - tv: Hold OK on a card to open a short column at the right. Back closes it.
 
 ## Also consider
 
-- [Split button](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/split-with-default.md) in Buttons: Press the button for the usual action, or the arrow for other versions of it.
-- [Row action with overflow menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/actions-on-the-row.md): Each row shows its main action as a button, with the rest behind three dots.
-- [Command palette with action panel](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/action-panel.md) in Launchers and command menus: Find a record, then press Cmd+K again to see everything you can do to it.
-- Alternative to [Primary, secondary and quiet buttons](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/ranked-actions.md) in Buttons: One filled button for the main action, outlined and plain ones for the rest.
-- Alternative to [Navbar with dropdown menus](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/dropdown-menus.md) in Navbars: A few links on top. Those with an arrow open a short menu right under them.
-- Alternative to [Account menu](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/your-menu.md) in Account and workspace switchers: Press your picture for your profile, theme, notifications and Sign out.
+- [Split button](https://mj1618.github.io/handfeel-ux-library/index/types/buttons/split-with-default.md) in Buttons: Press the button for the usual action, or the arrow for other versions of it.
+- [Row action with overflow menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/actions-on-the-row.md): Each row shows its main action as a button, with the rest behind three dots.
+- [Command palette with action panel](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/action-panel.md) in Launchers and command menus: Find a record, then press Cmd+K again to see everything you can do to it.
+- Alternative to [Primary, secondary and quiet buttons](https://mj1618.github.io/handfeel-ux-library/index/types/buttons/ranked-actions.md) in Buttons: One filled button for the main action, outlined and plain ones for the rest.
+- Alternative to [Navbar with dropdown menus](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/dropdown-menus.md) in Navbars: A few links on top. Those with an arrow open a short menu right under them.
+- Alternative to [Account menu](https://mj1618.github.io/handfeel-ux-library/index/types/switchers/your-menu.md) in Account and workspace switchers: Press your picture for your profile, theme, notifications and Sign out.
 
 ## Tested by agents, not by people
 

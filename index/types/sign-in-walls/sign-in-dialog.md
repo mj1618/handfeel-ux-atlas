@@ -3,7 +3,7 @@
 
 A dialog over the page. Sign in, and the button you pressed does its work.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, content sites and communities where most of the page is public and Save, Follow or Download need an account.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One form for every button on the site; People keep their page and their place in it; Closing it costs nothing
 - Costs: Covers what they were looking at; Has to hold sign in, join and code in a small space; Feels pushy when it opens by itself
 - Seen in: Zalando, when somebody saves a product to favourites (described by the Interaction Design Foundation)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-walls/sign-in-dialog.html (add `?state=closed`, `?state=create-account`, `?state=code`, `?state=wrong-password`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-walls/previews/sign-in-dialog.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-walls/previews/sign-in-dialog-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-walls/sign-in-dialog.html (add `?state=closed`, `?state=create-account`, `?state=code`, `?state=wrong-password`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-walls/previews/sign-in-dialog.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-walls/previews/sign-in-dialog-phone.jpg)
 
 ## Anatomy
 
@@ -77,16 +77,16 @@ The same content in a sheet from the bottom, with a handle to pull it down. The 
 
 ## The same job elsewhere
 
-- phone: Saved accounts rise in a sheet over the app, and a finger or face signs in. See [Sign-in on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/sign-in-on-phone/component.json): Saved accounts rise in a sheet over the app: choose one, hold your finger on the sensor, and you are in. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/sign-in-on-phone/)
-- tv: A code to scan beside the picture; the action goes on when the phone says yes. See [Sign-in on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/sign-in-on-tv/component.json): Scan the code from the sofa, say yes on your phone, and the TV moves on by itself. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/sign-in-on-tv/)
+- phone: Saved accounts rise in a sheet over the app, and a finger or face signs in. See [Sign-in on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/sign-in-on-phone/component.json): Saved accounts rise in a sheet over the app: choose one, hold your finger on the sensor, and you are in. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/sign-in-on-phone/)
+- tv: A code to scan beside the picture; the action goes on when the phone says yes. See [Sign-in on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/sign-in-on-tv/component.json): Scan the code from the sofa, say yes on your phone, and the TV moves on by itself. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/sign-in-on-tv/)
 - tablet: The same dialog, in the middle.
-- watch: One press with the account the phone already has. See [Sign-in on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/sign-in-on-watch/component.json): One press signs in the account the watch already knows. No typing, and a timer that works before you do. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/sign-in-on-watch/)
+- watch: One press with the account the phone already has. See [Sign-in on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/sign-in-on-watch/component.json): One press signs in the account the watch already knows. No typing, and a timer that works before you do. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/sign-in-on-watch/)
 
 ## Also consider
 
-- [Sign-in asked at the action (inline)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls/asked-at-the-action.md): Everything is open. Press Save or Post, and one email field opens right under it.
-- [Session expired dialog](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/sign-in-again-in-place.md) in Password reset and session timeout: Your session ended: sign in again in a dialog, and nothing you typed is lost.
-- [Email-first sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/email-first.md) in Sign-in: Type your email first, then get the right next step: password, SSO or sign-up.
-- Alternative to [Continue as guest (guest checkout)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls/continue-as-guest.md): Guest and sign-in side by side. The account is offered when the order is done.
-- Alternative to [View first, sign in to comment](https://mj1618.github.io/handfeel-ui-library/index/types/shared-item-pages/view-then-sign-in-to-comment.md) in Shared link and password pages: Read everything freely. Only posting a comment asks who you are, and your words are kept.
-- Alternative to [One-tap sign-in card](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/one-tap-card.md) in Sign-in: A small card on any page offers the account your browser already has. One press.
+- [Sign-in asked at the action (inline)](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls/asked-at-the-action.md): Everything is open. Press Save or Post, and one email field opens right under it.
+- [Session expired dialog](https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery/sign-in-again-in-place.md) in Password reset and session timeout: Your session ended: sign in again in a dialog, and nothing you typed is lost.
+- [Email-first sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/email-first.md) in Sign-in: Type your email first, then get the right next step: password, SSO or sign-up.
+- Alternative to [Continue as guest (guest checkout)](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls/continue-as-guest.md): Guest and sign-in side by side. The account is offered when the order is done.
+- Alternative to [View first, sign in to comment](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/view-then-sign-in-to-comment.md) in Shared link and password pages: Read everything freely. Only posting a comment asks who you are, and your words are kept.
+- Alternative to [One-tap sign-in card](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/one-tap-card.md) in Sign-in: A small card on any page offers the account your browser already has. One press.

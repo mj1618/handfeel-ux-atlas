@@ -3,7 +3,7 @@
 
 Read the original, then put your own copy in your account and change that.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shared-item-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Templates, checklists, plans and examples that people adapt
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The original stays as it was; People start from something finished; Reading needs no account
 - Costs: Copies do not follow later changes; Many versions exist, and nobody sees them all
 - Seen in: Notion, Figma
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/shared-item-pages/make-a-copy-page.html (add `?state=signed-out`, `?state=copied-before`, `?state=my-copy`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shared-item-pages/previews/make-a-copy-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shared-item-pages/previews/make-a-copy-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/make-a-copy-page.html (add `?state=signed-out`, `?state=copied-before`, `?state=my-copy`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/previews/make-a-copy-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shared-item-pages/previews/make-a-copy-page-phone.jpg)
 
 ## Anatomy
 
@@ -74,6 +74,6 @@ The filled button is in a bar at the bottom. The dialog is a sheet. In the copy,
 
 ## Also consider
 
-- [Template preview and use](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-preview-and-use.md) in Template gallery pages: Names at the left, a large live preview at the right that takes your name and dates.
-- [Duplicate with leftover check](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/duplicate-with-leftover-check.md) in Template gallery pages: Copy your last project and get a list of what still belongs to the old customer.
-- [Shared file page with top bar](https://mj1618.github.io/handfeel-ui-library/index/types/shared-item-pages/shared-file-page.md): The document is on the page at once. A slim bar says who shared it and has Download.
+- [Template preview and use](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/template-preview-and-use.md) in Template gallery pages: Names at the left, a large live preview at the right that takes your name and dates.
+- [Duplicate with leftover check](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/duplicate-with-leftover-check.md) in Template gallery pages: Copy your last project and get a list of what still belongs to the old customer.
+- [Shared file page with top bar](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/shared-file-page.md): The document is on the page at once. A slim bar says who shared it and has Download.

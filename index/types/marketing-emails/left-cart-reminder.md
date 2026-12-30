@@ -3,7 +3,7 @@
 
 Shows the things left in the cart with the total, and one button back to it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, bookings and sign-ups that were begun and not finished, when the person has given an address.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Useful to people who were interrupted: nothing to find again; Sent to few people at the right moment, so it is rarely unwelcome; The second email finds out what stops people
 - Costs: Has to know at the last second whether they bought; A discount in it teaches people to leave carts on purpose; Can feel watched. Two emails are the most people accept
 - Seen in: Klaviyo abandoned cart flow: picture, title, number and price of each thing, and a button back to the cart, Shopify guide: a first email without a discount after two to four hours
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/marketing-emails/left-cart-reminder.html (add `?state=second-email`, `?state=one-sold-out`, `?state=cart-page`, `?state=already-bought`, `?state=unsubscribe`, `?state=pictures-off`, `?state=dark-mode`, `?state=plain-text`, `?state=inbox`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/marketing-emails/previews/left-cart-reminder.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/marketing-emails/previews/left-cart-reminder-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/marketing-emails/left-cart-reminder.html (add `?state=second-email`, `?state=one-sold-out`, `?state=cart-page`, `?state=already-bought`, `?state=unsubscribe`, `?state=pictures-off`, `?state=dark-mode`, `?state=plain-text`, `?state=inbox`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/marketing-emails/previews/left-cart-reminder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/marketing-emails/previews/left-cart-reminder-phone.jpg)
 
 ## Anatomy
 
@@ -87,13 +87,13 @@ Rows keep picture, name and price in one line, with a picture of 60 px. The butt
 
 ## The same job elsewhere
 
-- phone: A notification “Your cart: 3 things, $596.70” in the app of the shop, instead of the email and never as well. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/)
-- watch: Not sent there: nobody finishes a cart on the wrist. See [Inbox on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/)
-- web page: The cart the button opens. See [Full cart page](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/page-to-check.md) in Shopping carts: All lines on one page, with delivery, discount code and total beside them.
+- phone: A notification “Your cart: 3 things, $596.70” in the app of the shop, instead of the email and never as well. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/)
+- watch: Not sent there: nobody finishes a cart on the wrist. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/)
+- web page: The cart the button opens. See [Full cart page](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/page-to-check.md) in Shopping carts: All lines on one page, with delivery, discount code and total beside them.
 
 ## Also consider
 
-- [Remind me later](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/remind-me-later.md) in Calls to action, newsletter and contact: Beside the main button, "Not today?" sends one reminder on the day you pick, then forgets you.
-- [Back in stock alert](https://mj1618.github.io/handfeel-ui-library/index/types/stock-delivery-messages/tell-me-when-back.md) in Stock and delivery date messages: Sold out turns the buy button into a request for one email about this version.
-- [Payment failed or expiry warning](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/deadline-warning-email.md) in Transactional emails: Says what stops and on which day, what keeps working, and the one way to fix it.
-- Alternative to [Win-back email](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/win-back-email.md): Shows people who stopped buying their last order, with money off and one button to repeat it.
+- [Remind me later](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/remind-me-later.md) in Calls to action, newsletter and contact: Beside the main button, "Not today?" sends one reminder on the day you pick, then forgets you.
+- [Back in stock alert](https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages/tell-me-when-back.md) in Stock and delivery date messages: Sold out turns the buy button into a request for one email about this version.
+- [Payment failed or expiry warning](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/deadline-warning-email.md) in Transactional emails: Says what stops and on which day, what keeps working, and the one way to fix it.
+- Alternative to [Win-back email](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/win-back-email.md): Shows people who stopped buying their last order, with money off and one button to repeat it.

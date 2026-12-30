@@ -3,7 +3,7 @@
 
 The film stands still in the window and moves on as far as you scroll, step by step.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/videos-in-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One proud product page that tells a story in 3 to 5 steps.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everybody sets the pace; Words and picture always match; Going back is as easy as going on
 - Costs: The page gets several screens longer; The whole film has to load before it runs smoothly; Hard to do well on weak phones
 - Seen in: Apple product pages
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/videos-in-pages/plays-as-you-scroll.html (add `?state=middle`, `?state=end`, `?state=reduced-motion`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/videos-in-pages/previews/plays-as-you-scroll.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/videos-in-pages/previews/plays-as-you-scroll-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/videos-in-pages/plays-as-you-scroll.html (add `?state=middle`, `?state=end`, `?state=reduced-motion`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/videos-in-pages/previews/plays-as-you-scroll.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/videos-in-pages/previews/plays-as-you-scroll-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ The film on top at full width, the steps below it. Only the current step shows i
 
 ## Also consider
 
-- [Silent looping video](https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages/silent-loop.md): A few seconds repeat without sound and without a press; one button pauses them.
-- [Feature sections](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md): Show visitors what a product does for them, so they can find the part they care about.
-- [Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md): Tell a visitor what this is, who it is for and what to do next.
+- [Silent looping video](https://mj1618.github.io/handfeel-ux-library/index/types/videos-in-pages/silent-loop.md): A few seconds repeat without sound and without a press; one button pauses them.
+- [Feature sections](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections.md): Show visitors what a product does for them, so they can find the part they care about.
+- [Landing pages](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages.md): Tell a visitor what this is, who it is for and what to do next.

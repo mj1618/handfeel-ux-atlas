@@ -3,7 +3,7 @@
 
 Open now or closed, a number to call, this week's hours and a map on every page.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/footers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/footers.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, practices, restaurants, workshops and offices that people call or visit.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Call or set off from any page; Holiday hours are seen before the trip; Replaces most visits to the contact page
 - Costs: Wrong hours do more harm than none; Little room for other links; Repeats what the contact page says
 - Seen in: Small business websites, as Orbit Media describes them
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/contact-and-hours.html (add `?state=closing-soon`, `?state=closed`, `?state=several-places`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/previews/contact-and-hours.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/previews/contact-and-hours-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/footers/contact-and-hours.html (add `?state=closing-soon`, `?state=closed`, `?state=several-places`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/footers/previews/contact-and-hours.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/footers/previews/contact-and-hours-phone.jpg)
 
 ## Anatomy
 
@@ -71,7 +71,7 @@ Open state first, then Call and Directions side by side, 48 px high, then Write 
 
 ## The same job elsewhere
 
-- phone: The same block on top of the first screen, because it is what people came for. See [Opening hours and address first](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/visit-information-first.md) in Small business website pages: The headline says open or closed. Address, directions and phone are right under it.
+- phone: The same block on top of the first screen, because it is what people came for. See [Opening hours and address first](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/visit-information-first.md) in Small business website pages: The headline says open or closed. Address, directions and phone are right under it.
 - watch: Open until 4 pm, Call and Directions, one on each screen.
 - car: The place as a destination, with whether it is open on arrival. Two buttons: go there, call.
 - voice: "Northline is open until 4 today because of the holiday. Shall I call?".
@@ -79,11 +79,11 @@ Open state first, then Call and Directions side by side, 48 px high, then Write 
 
 ## Also consider
 
-- [Multi-column footer](https://mj1618.github.io/handfeel-ui-library/index/types/footers/named-columns.md): Contact details first, then three to five groups of links under plain headings.
-- [Opening hours and address first](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/visit-information-first.md) in Small business website pages: The headline says open or closed. Address, directions and phone are right under it.
-- [Office locations page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
-- Alternative to [Phone, email and address links](https://mj1618.github.io/handfeel-ui-library/index/types/text-links/phone-email-and-map-links.md) in Links: Press the number to call, the email to write, or get directions. Copy is beside it.
-- Alternative to [Open now badge](https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks/open-now-badge.md) in Call bars, app badges and open-now marks: One word, open or closed, with the time it changes. Press it to see the week.
+- [Multi-column footer](https://mj1618.github.io/handfeel-ux-library/index/types/footers/named-columns.md): Contact details first, then three to five groups of links under plain headings.
+- [Opening hours and address first](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/visit-information-first.md) in Small business website pages: The headline says open or closed. Address, directions and phone are right under it.
+- [Office locations page](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
+- Alternative to [Phone, email and address links](https://mj1618.github.io/handfeel-ux-library/index/types/text-links/phone-email-and-map-links.md) in Links: Press the number to call, the email to write, or get directions. Copy is beside it.
+- Alternative to [Open now badge](https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks/open-now-badge.md) in Call bars, app badges and open-now marks: One word, open or closed, with the time it changes. Press it to see the week.
 
 ## Tested by agents, not by people
 

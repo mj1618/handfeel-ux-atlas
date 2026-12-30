@@ -3,7 +3,7 @@
 
 A chart and a table spread the sum over years; pick a year to read where you stand.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators.md
 Rebuild it with the product's own components. 
 
 - Best for: Loans, savings, pensions, depreciation and pay-back time, above all when small extra payments add up.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows when, not only how much; The effect of paying extra can be seen as a gap between two lines; Years open into months, so it matches a bank statement
 - Costs: A straight line into 2050 looks more certain than it is; Needs a chart, a table and their phone forms; Too much for people who only want the monthly figure; Starts from the loan, so people must know what they borrow
 - Seen in: HSH.com, Calculator.net, NerdWallet
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/checkers-calculators/year-by-year-projection.html (add `?state=no-extra`, `?state=where-payments-go`, `?state=one-off`, `?state=months-open`, `?state=wrong-figure`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/checkers-calculators/previews/year-by-year-projection.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/checkers-calculators/previews/year-by-year-projection-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/checkers-calculators/year-by-year-projection.html (add `?state=no-extra`, `?state=where-payments-go`, `?state=one-off`, `?state=months-open`, `?state=wrong-figure`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/checkers-calculators/previews/year-by-year-projection.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/checkers-calculators/previews/year-by-year-projection-phone.jpg)
 
 ## Anatomy
 
@@ -84,10 +84,10 @@ Fields two by two. The chart is 220 px high with fewer years on its axis, and th
 
 ## Also consider
 
-- [Forecast chart with range](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/what-may-come.md) in Line charts and trends: The line goes on past today as a dashed line inside a band that gets wider.
-- [Cash flow forecast](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/cash-flow-forecast.md) in Budgets and cash forecasts: The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
-- [Stacked area chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/stacked-area.md) in Line charts and trends: Coloured bands add up to the total; press a band to put it at the bottom.
-- [Trial timeline](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/trial-as-a-line.md) in Pricing and plan pickers: See the dates of the free days, the reminder and the first charge on one line.
+- [Forecast chart with range](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/what-may-come.md) in Line charts and trends: The line goes on past today as a dashed line inside a band that gets wider.
+- [Cash flow forecast](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/cash-flow-forecast.md) in Budgets and cash forecasts: The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
+- [Stacked area chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/stacked-area.md) in Line charts and trends: Coloured bands add up to the total; press a band to put it at the bottom.
+- [Trial timeline](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/trial-as-a-line.md) in Pricing and plan pickers: See the dates of the free days, the reminder and the first charge on one line.
 
 ## Tested by agents, not by people
 

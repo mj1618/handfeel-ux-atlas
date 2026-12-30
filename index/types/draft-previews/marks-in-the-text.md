@@ -3,7 +3,7 @@
 
 Long sentences and difficult words are marked where they stand. Press one to change it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/draft-previews.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/draft-previews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Help texts, letters, public information and anything that has to be easy to read
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows the exact place; A better wording is one press away; You learn while writing
 - Costs: Many marks make a text look bad; Rules do not know when a long sentence is right; Hard to build into a rich editor
 - Seen in: Hemingway Editor (coloured sentences), Yoast SEO (marks for each check), Grammar checkers (underlined words)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/marks-in-the-text.html (add `?state=no-marks`, `?state=only-long-sentences`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/previews/marks-in-the-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/previews/marks-in-the-text-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/marks-in-the-text.html (add `?state=no-marks`, `?state=only-long-sentences`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/previews/marks-in-the-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/previews/marks-in-the-text-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ The card stands at the bottom of the screen, with the arrows, the suggestion and
 
 ## Also consider
 
-- [Content score with a checklist](https://mj1618.github.io/handfeel-ui-library/index/types/draft-previews/content-score.md): A score from 0 to 100 beside your text, and the one thing to do next.
-- [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.
-- [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
+- [Content score with a checklist](https://mj1618.github.io/handfeel-ux-library/index/types/draft-previews/content-score.md): A score from 0 to 100 beside your text, and the one thing to do next.
+- [Text and block editors](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.
+- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.

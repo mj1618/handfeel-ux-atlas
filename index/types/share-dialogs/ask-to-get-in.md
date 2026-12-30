@@ -3,7 +3,7 @@
 
 Somebody without access asks for it. The owner lets them in or says no.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs.md
 Rebuild it with the product's own components. 
 
 - Best for: Every product where links to private things get passed around.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody has to find out whom to write to; The owner answers in one press; The right role is decided when it is needed
 - Costs: The person has to wait; Owners get interrupted; It repairs a wrong share, it does not prevent it
 - Seen in: Google Drive, Notion, Slack (notices for Google Drive requests)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/ask-to-get-in.html (add `?state=waiting`, `?state=granted`, `?state=saying-no`, `?state=refused`, `?state=several`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/ask-to-get-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/ask-to-get-in-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/share-dialogs/ask-to-get-in.html (add `?state=waiting`, `?state=granted`, `?state=saying-no`, `?state=refused`, `?state=several`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/share-dialogs/previews/ask-to-get-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/share-dialogs/previews/ask-to-get-in-phone.jpg)
 
 ## Anatomy
 
@@ -80,18 +80,18 @@ One column. The owner answers from the notification: Let in, Say no. Opening it 
 
 ## The same job elsewhere
 
-- phone: The owner gets a notification with name and reason, and answers with Let in or Say no. See [No-access page with request](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
+- phone: The owner gets a notification with name and reason, and answers with Let in or Say no. See [No-access page with request](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
 - watch: The same notification: the name, the document and two buttons. It gives the role that was asked for.
 - email: The request as a message with the reason and buttons that work without signing in again.
 
 ## Also consider
 
-- [No-access page with request](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
-- [Access check in a message](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/check-before-you-send.md): Put a link in a message and see who cannot open it, before you send it.
-- [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md): Add names, choose view, comment or edit, and see everyone who has access.
-- Alternative to [Expired or removed link page](https://mj1618.github.io/handfeel-ui-library/index/types/shared-item-pages/link-expired-page.md) in Shared link and password pages: Says why the link no longer works and lets you ask the sender for a new one.
-- Alternative to [Approve new members](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/approve-new-members.md) in Team members and invitations: People who asked to join, each with who they are, a role to give, and Accept or Decline.
-- Alternative to [Invite link and domain join](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/link-or-domain.md) in Team members and invitations: Share one link, or let anybody with your company email join, within limits you set.
+- [No-access page with request](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
+- [Access check in a message](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/check-before-you-send.md): Put a link in a message and see who cannot open it, before you send it.
+- [Invite people with roles](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/people-and-roles.md): Add names, choose view, comment or edit, and see everyone who has access.
+- Alternative to [Expired or removed link page](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/link-expired-page.md) in Shared link and password pages: Says why the link no longer works and lets you ask the sender for a new one.
+- Alternative to [Approve new members](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/approve-new-members.md) in Team members and invitations: People who asked to join, each with who they are, a role to give, and Accept or Decline.
+- Alternative to [Invite link and domain join](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/link-or-domain.md) in Team members and invitations: Share one link, or let anybody with your company email join, within limits you set.
 
 ## Tested by agents, not by people
 

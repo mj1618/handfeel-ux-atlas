@@ -3,7 +3,7 @@
 
 Each order is a card with pictures, address and label button, sorted by its ship-by date.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shop-orders-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Small shops, makers and people who sell from home, up to about 20 orders a day
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing to open: items, address, note, message and label are on the card; Pictures make the right version easy to grab; Nearly the same page on a phone, beside the parcels
 - Costs: Two to four orders fill a screen, so there is no overview; No labels for many orders at once; Long orders make very long cards
 - Seen in: Etsy orders (label and complete buttons on each order, sorted by deadline), BigCommerce orders (rows that open in place)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/shop-orders-screen/order-cards-by-ship-by-date.html (add `?state=packing`, `?state=need-you`, `?state=sent`, `?state=no-orders`, `?state=not-loaded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shop-orders-screen/previews/order-cards-by-ship-by-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shop-orders-screen/previews/order-cards-by-ship-by-date-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/shop-orders-screen/order-cards-by-ship-by-date.html (add `?state=packing`, `?state=need-you`, `?state=sent`, `?state=no-orders`, `?state=not-loaded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shop-orders-screen/previews/order-cards-by-ship-by-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/shop-orders-screen/previews/order-cards-by-ship-by-date-phone.jpg)
 
 ## Anatomy
 
@@ -84,14 +84,14 @@ One column: head, message, items, address with Copy beside it, then the print bu
 
 - phone: The same page in one column. As an app: swipe a finished card away, and open the camera for the label code.
 - tablet: Two columns per card, on the packing table.
-- watch: The next order only: its items as a list to tick. See [List on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/)
+- watch: The next order only: its items as a list to tick. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
 - voice: “What is next?” reads out name, items and shelf. “Done” goes on.
 
 ## Also consider
 
-- [Order table with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/order-table-with-detail-panel.md): A table of orders by step, with the chosen order open beside it.
-- [Order cards by date](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/order-cards-by-date.md) in Order history pages: One card per order, newest first, with pictures, arrival day and its next action.
-- [Order list by next action](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/by-next-step.md) in Orders and dispatch: Orders are sorted by what they need next, with one button per row for that step.
+- [Order table with detail panel](https://mj1618.github.io/handfeel-ux-library/index/types/shop-orders-screen/order-table-with-detail-panel.md): A table of orders by step, with the chosen order open beside it.
+- [Order cards by date](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages/order-cards-by-date.md) in Order history pages: One card per order, newest first, with pictures, arrival day and its next action.
+- [Order list by next action](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/by-next-step.md) in Orders and dispatch: Orders are sorted by what they need next, with one button per row for that step.
 
 ## Tested by agents, not by people
 

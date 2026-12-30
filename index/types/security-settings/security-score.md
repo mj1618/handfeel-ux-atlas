@@ -3,7 +3,7 @@
 
 One figure for how safe the company is, and the most useful fix with its button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/security-settings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/security-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners who are not security people and want to know what to do next.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One next step instead of twenty warnings; Progress can be seen and shown to others; A risk can be accepted openly, with a reason
 - Costs: A figure looks more exact than it is; People may chase points rather than safety; Every check needs a real button, or it only nags
 - Seen in: Microsoft Secure Score, Google Account (recommended actions)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/security-settings/security-score.html (add `?state=waiting-for-others`, `?state=risk-accepted`, `?state=all-in-order`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/security-settings/previews/security-score.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/security-settings/previews/security-score-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/security-score.html (add `?state=waiting-for-others`, `?state=risk-accepted`, `?state=all-in-order`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/previews/security-score.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/previews/security-score-phone.jpg)
 
 ## Anatomy
 
@@ -74,6 +74,6 @@ Score on top, the first fix below it, then the list. Buttons go under their text
 
 ## Also consider
 
-- [Security check-up step by step](https://mj1618.github.io/handfeel-ui-library/index/types/security-settings/security-check-up-steps.md): Four short questions about your account, one per page, with a summary at the end.
-- [Privacy checkup](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/privacy-checkup.md) in Privacy settings and data requests: One question per screen about your settings. Keep each answer or change it.
-- [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ui-library/index/types/admin-panels.md): Find, check and correct the customers and records of your product from the staff side.
+- [Security check-up step by step](https://mj1618.github.io/handfeel-ux-library/index/types/security-settings/security-check-up-steps.md): Four short questions about your account, one per page, with a summary at the end.
+- [Privacy checkup](https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices/privacy-checkup.md) in Privacy settings and data requests: One question per screen about your settings. Keep each answer or change it.
+- [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-library/index/types/admin-panels.md): Find, check and correct the customers and records of your product from the staff side.

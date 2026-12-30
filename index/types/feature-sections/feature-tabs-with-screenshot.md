@@ -3,7 +3,7 @@
 
 Press a feature on the left and the large picture on the right changes.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: Three to five parts of one product with pictures of the same shape, on a page that is already long
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A large picture for each feature in the height of one; All claims can be read without a press; People choose what they want to see
 - Costs: Most visitors never press, so the first one has to do the work; Pictures of very different shapes look bad in one frame; Two layouts to build: tabs and accordion
 - Seen in: Untitled UI (twelve sections with tabs and a mockup), Shopify (a switch between two ways to build)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/feature-tabs-with-screenshot.html (add `?state=third`, `?state=tabs-on-top`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/feature-tabs-with-screenshot.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/feature-tabs-with-screenshot-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/feature-sections/feature-tabs-with-screenshot.html (add `?state=third`, `?state=tabs-on-top`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/feature-sections/previews/feature-tabs-with-screenshot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/feature-sections/previews/feature-tabs-with-screenshot-phone.jpg)
 
 ## Anatomy
 
@@ -71,19 +71,19 @@ Under 860 px an accordion with the same buttons: title, line and an arrow, and t
 
 ## The same job elsewhere
 
-- phone: An accordion with the picture under the open line. See [Tabs that become an accordion](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/becomes-a-list-on-phone.md) in Tabs: Tabs on a wide screen, an accordion of the same sections on a narrow one.
+- phone: An accordion with the picture under the open line. See [Tabs that become an accordion](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/becomes-a-list-on-phone.md) in Tabs: Tabs on a wide screen, an accordion of the same sections on a narrow one.
 - tablet: Tabs beside the picture in landscape, above it in portrait.
 - kiosk: Large buttons down one side of the screen in the shop; goes back to the first after a minute without a touch.
 - tv: The list on the left changes the picture as the focus moves.
 
 ## Also consider
 
-- [Alternating feature rows](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/alternating-feature-rows.md): Text and picture side by side, one feature per row, changing sides.
-- [Sticky scroll features](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/sticky-scroll-features.md): Texts scroll past while one picture stays in place and changes with them.
-- [Vertical tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/down-the-side.md) in Tabs: Section names in a list on the left, with groups and a tick when complete.
-- [Tabs that become an accordion](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/becomes-a-list-on-phone.md) in Tabs: Tabs on a wide screen, an accordion of the same sections on a narrow one.
-- Alternative to [Product screenshot landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/product-screenshot-landing-page.md) in Landing pages: A large product picture fills the first screen, and each section shows another part.
-- Alternative to [Testimonial tabs](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/testimonial-tabs.md) in Testimonials and social proof: Press the customer most like you; one large quote and one figure change below.
+- [Alternating feature rows](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/alternating-feature-rows.md): Text and picture side by side, one feature per row, changing sides.
+- [Sticky scroll features](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/sticky-scroll-features.md): Texts scroll past while one picture stays in place and changes with them.
+- [Vertical tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/down-the-side.md) in Tabs: Section names in a list on the left, with groups and a tick when complete.
+- [Tabs that become an accordion](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/becomes-a-list-on-phone.md) in Tabs: Tabs on a wide screen, an accordion of the same sections on a narrow one.
+- Alternative to [Product screenshot landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/product-screenshot-landing-page.md) in Landing pages: A large product picture fills the first screen, and each section shows another part.
+- Alternative to [Testimonial tabs](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/testimonial-tabs.md) in Testimonials and social proof: Press the customer most like you; one large quote and one figure change below.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Each part of the page appears as soon as it is ready, without waiting for the rest.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/loading.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/loading.md
 Rebuild it with the product's own components. 
 
 - Best for: Dashboards, home pages and record pages fed by several sources
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The main part can be used while the rest is still loading; A failure stays in its own part, with its own Try again; One slow source does not hold up the page
 - Costs: Several arrivals pull at the eye. Keep it to about four parts; Every part needs its own outline, error and Try again; Parts can disagree for a moment
 - Seen in: IBM Carbon (progressive loading), React (staged reveal with Suspense)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/piece-by-piece.html (add `?state=first-moment`, `?state=one-failed`, `?state=loaded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/piece-by-piece.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/piece-by-piece-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/loading/piece-by-piece.html (add `?state=first-moment`, `?state=one-failed`, `?state=loaded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/loading/previews/piece-by-piece.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/loading/previews/piece-by-piece-phone.jpg)
 
 ## Anatomy
 
@@ -73,15 +73,15 @@ One column in order of importance: Orders, Sales, Low stock. Heights are kept, s
 - phone: Parts further down load when they come near the edge of the screen, with their height already kept.
 - tablet: The list is usable first, and the detail beside it fills in on its own.
 - tv: The first row of tiles fills before the ones below.
-- Equivalent to [Section error with retry](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/one-part-failed.md) in Error and no-access pages: Only the failed block shows an error and Try again; the rest still works.
+- Equivalent to [Section error with retry](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/one-part-failed.md) in Error and no-access pages: Only the failed block shows an error and Try again; the rest still works.
 
 ## Also consider
 
-- [Skeleton screen](https://mj1618.github.io/handfeel-ui-library/index/types/loading/shape-of-the-page.md): Grey bars in the shape of the content, until the content takes their place.
-- [Stale content while refreshing](https://mj1618.github.io/handfeel-ui-library/index/types/loading/keep-the-old.md): The old rows stay on screen, greyed out, until the new rows replace them.
-- [Error and no-access pages](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md): See why a page did not open, and carry on.
-- Alternative to [Image with a fixed aspect ratio](https://mj1618.github.io/handfeel-ui-library/index/types/images/image-in-a-fixed-shape.md) in Images and captions: The picture is cut to a set shape and keeps its place while it loads or fails.
-- Alternative to [Blurred until loaded](https://mj1618.github.io/handfeel-ui-library/index/types/images/blurred-until-loaded.md) in Images and captions: A tiny blurred copy stands there at once and turns into the sharp photo.
+- [Skeleton screen](https://mj1618.github.io/handfeel-ux-library/index/types/loading/shape-of-the-page.md): Grey bars in the shape of the content, until the content takes their place.
+- [Stale content while refreshing](https://mj1618.github.io/handfeel-ux-library/index/types/loading/keep-the-old.md): The old rows stay on screen, greyed out, until the new rows replace them.
+- [Error and no-access pages](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages.md): See why a page did not open, and carry on.
+- Alternative to [Image with a fixed aspect ratio](https://mj1618.github.io/handfeel-ux-library/index/types/images/image-in-a-fixed-shape.md) in Images and captions: The picture is cut to a set shape and keeps its place while it loads or fails.
+- Alternative to [Blurred until loaded](https://mj1618.github.io/handfeel-ux-library/index/types/images/blurred-until-loaded.md) in Images and captions: A tiny blurred copy stands there at once and turns into the sharp photo.
 
 ## Tested by agents, not by people
 

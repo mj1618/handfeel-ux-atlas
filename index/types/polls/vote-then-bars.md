@@ -3,7 +3,7 @@
 
 Press an answer, then see the bars. Press another answer to change your vote.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/polls.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/polls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A quick question in a chat, post, page or meeting invitation, with two to eight answers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press, no Send button; Nobody is steered: the result comes after the vote; Works for 5 people and for 50,000
 - Costs: Two similar answers take votes from each other; You do not learn why, or who
 - Seen in: Microsoft Teams, WhatsApp
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/polls/vote-then-bars.html (add `?state=few-votes`, `?state=result-later`, `?state=tie`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/polls/previews/vote-then-bars.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/polls/previews/vote-then-bars-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/vote-then-bars.html (add `?state=few-votes`, `?state=result-later`, `?state=tie`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/previews/vote-then-bars.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/polls/previews/vote-then-bars-phone.jpg)
 
 ## Anatomy
 
@@ -76,15 +76,15 @@ The same card at full width. Rows are at least 44 px high, and long answers wrap
 ## The same job elsewhere
 
 - phone: The same card in the chat; hold it for Take back my vote.
-- watch: The question with its answers as a list under the message; the result as one line. See [Chat on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/message-threads-on-watch/component.json): Opens at the first new message. Turn the crown to read, then answer with a ready phrase, your voice or a thumbs up. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/message-threads-on-watch/)
+- watch: The question with its answers as a list under the message; the result as one line. See [Chat on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/message-threads-on-watch/component.json): Opens at the first new message. Turn the crown to read, then answer with a ready phrase, your voice or a thumbs up. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/message-threads-on-watch/)
 - tv: The bars alone, with the voting on people’s phones: live-on-a-big-screen.
 - email: Each answer is a link that votes and opens the result.
 
 ## Also consider
 
-- [Open poll with names](https://mj1618.github.io/handfeel-ui-library/index/types/polls/names-beside-answers.md): Tick your answers and see everybody’s names beside theirs. Anyone can add an answer.
-- [Ranked choice poll](https://mj1618.github.io/handfeel-ui-library/index/types/polls/put-in-order.md): Press the choices in your order. If your first cannot win, your vote goes to your second.
-- [Surveys](https://mj1618.github.io/handfeel-ui-library/index/types/surveys.md): Ask people a set of questions, and get them to the end.
-- [Quizzes and tests](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes.md): Answer questions, find out what I know, and get better at the rest.
-- Alternative to [Up and down votes](https://mj1618.github.io/handfeel-ui-library/index/types/social-posts/up-and-down-votes.md) in Social posts and likes: Two arrows and one score. The score decides the order of the answers.
-- Alternative to [Live audience poll](https://mj1618.github.io/handfeel-ui-library/index/types/polls/live-on-a-big-screen.md): People enter a code on their phone and vote. The bars grow on the big screen.
+- [Open poll with names](https://mj1618.github.io/handfeel-ux-library/index/types/polls/names-beside-answers.md): Tick your answers and see everybody’s names beside theirs. Anyone can add an answer.
+- [Ranked choice poll](https://mj1618.github.io/handfeel-ux-library/index/types/polls/put-in-order.md): Press the choices in your order. If your first cannot win, your vote goes to your second.
+- [Surveys](https://mj1618.github.io/handfeel-ux-library/index/types/surveys.md): Ask people a set of questions, and get them to the end.
+- [Quizzes and tests](https://mj1618.github.io/handfeel-ux-library/index/types/quizzes.md): Answer questions, find out what I know, and get better at the rest.
+- Alternative to [Up and down votes](https://mj1618.github.io/handfeel-ux-library/index/types/social-posts/up-and-down-votes.md) in Social posts and likes: Two arrows and one score. The score decides the order of the answers.
+- Alternative to [Live audience poll](https://mj1618.github.io/handfeel-ux-library/index/types/polls/live-on-a-big-screen.md): People enter a code on their phone and vote. The bars grow on the big screen.

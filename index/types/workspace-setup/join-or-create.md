@@ -3,7 +3,7 @@
 
 See the workspaces your colleagues already have, and join one or create your own.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/workspace-setup.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/workspace-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that spread inside companies, where the tenth person signs up on their own.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No second, empty workspace by mistake; An invitation is found even when its email is lost; New people see a full space at once
 - Costs: Works only with confirmed work email; Owners have to decide who may join by themselves; Shows that a workspace exists, so owners need a way to hide it
 - Seen in: Notion (join or create workspace), Slack (invitations listed after the email is confirmed)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/workspace-setup/join-or-create.html (add `?state=joined`, `?state=asked`, `?state=same-name`, `?state=many`, `?state=nobody-yet`, `?state=private-email`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/workspace-setup/previews/join-or-create.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/workspace-setup/previews/join-or-create-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/workspace-setup/join-or-create.html (add `?state=joined`, `?state=asked`, `?state=same-name`, `?state=many`, `?state=nobody-yet`, `?state=private-email`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/workspace-setup/previews/join-or-create.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/workspace-setup/previews/join-or-create-phone.jpg)
 
 ## Anatomy
 
@@ -72,13 +72,13 @@ The button goes under the text of its row. The rest is the same.
 ## The same job elsewhere
 
 - phone: The same list, full screen, right after the code was entered.
-- email: The invitation itself, and to the owner: “Priya wants to join”, with Yes and No. See [Approve new members](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/approve-new-members.md) in Team members and invitations: People who asked to join, each with who they are, a role to give, and Accept or Decline.
+- email: The invitation itself, and to the owner: “Priya wants to join”, with Yes and No. See [Approve new members](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/approve-new-members.md) in Team members and invitations: People who asked to join, each with who they are, a role to give, and Accept or Decline.
 - tablet: The same column, centred.
-- chat: Colleagues share the join link of the workspace. See [Invite link and domain join](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/link-or-domain.md) in Team members and invitations: Share one link, or let anybody with your company email join, within limits you set.
+- chat: Colleagues share the join link of the workspace. See [Invite link and domain join](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/link-or-domain.md) in Team members and invitations: Share one link, or let anybody with your company email join, within limits you set.
 
 ## Also consider
 
-- [Workspace picker page](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/picker-page.md) in Account and workspace switchers: After sign-in, a full page asks which company to open.
-- [Invite link and domain join](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/link-or-domain.md) in Team members and invitations: Share one link, or let anybody with your company email join, within limits you set.
-- [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md): Let someone create an account and start using the product quickly.
-- Alternative to [Create workspace form](https://mj1618.github.io/handfeel-ui-library/index/types/workspace-setup/create-workspace-form.md): Type a name; the web address fills itself in and says if it is free.
+- [Workspace picker page](https://mj1618.github.io/handfeel-ux-library/index/types/switchers/picker-page.md) in Account and workspace switchers: After sign-in, a full page asks which company to open.
+- [Invite link and domain join](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/link-or-domain.md) in Team members and invitations: Share one link, or let anybody with your company email join, within limits you set.
+- [Sign-up and joining](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up.md): Let someone create an account and start using the product quickly.
+- Alternative to [Create workspace form](https://mj1618.github.io/handfeel-ux-library/index/types/workspace-setup/create-workspace-form.md): Type a name; the web address fills itself in and says if it is free.

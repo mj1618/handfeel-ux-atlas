@@ -3,7 +3,7 @@
 
 Type @ to add customers, reports or files to the question, and see how much still fits.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Exact questions over certain papers: contracts, email threads, reports
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The answer comes from what you chose, and says so; A large file can be read in part instead of being refused; Works for things on the page and files from the computer
 - Costs: Slow for small questions; People must know what they have and where the answer may be; A limit has to be explained
 - Seen in: Visual Studio Code (mentions, an add menu, drag and paste), Notion (@ for pages and people, choice of sources)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/choose-what-it-reads.html (add `?state=nothing-added`, `?state=finding`, `?state=too-much`, `?state=file-refused`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/choose-what-it-reads.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/choose-what-it-reads-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-boxes/choose-what-it-reads.html (add `?state=nothing-added`, `?state=finding`, `?state=too-much`, `?state=file-refused`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-boxes/previews/choose-what-it-reads.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-boxes/previews/choose-what-it-reads-phone.jpg)
 
 ## Anatomy
 
@@ -81,10 +81,10 @@ Each row has two lines, name over size. The list opened by @ is nearly as wide a
 
 ## Also consider
 
-- [Context-aware prompt box](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/it-knows-where-you-are.md): A chip in the box names the record you are looking at; remove it to ask about everything.
-- [Full-page drop target](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/full-page-drop-target.md) in File uploads: Drag files anywhere over the page; a frame and one line say where they will go.
-- [AI project workspace](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/ai-project-workspace.md) in AI assistant pages: One page holds the files, instructions and chats of one project.
-- [Slash menu](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
+- [Context-aware prompt box](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/it-knows-where-you-are.md): A chip in the box names the record you are looking at; remove it to ask about everything.
+- [Full-page drop target](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/full-page-drop-target.md) in File uploads: Drag files anywhere over the page; a frame and one line say where they will go.
+- [AI project workspace](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/ai-project-workspace.md) in AI assistant pages: One page holds the files, instructions and chats of one project.
+- [Slash menu](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
 
 ## Tested by agents, not by people
 

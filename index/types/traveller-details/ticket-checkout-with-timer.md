@@ -3,7 +3,7 @@
 
 Date, seats, names, pay. The summary shows how long your seats are kept.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Concerts, theatre, sport and trips where places run out while people type.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One question at a time; The seats are safe while you type; Total and fees are in view all along
 - Costs: Four pages; A clock worries slow readers
 - Seen in: SimpleTix, KYD Labs
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/traveller-details/ticket-checkout-with-timer.html (add `?state=seats`, `?state=names`, `?state=pay`, `?state=two-minutes`, `?state=time-is-up`, `?state=declined`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/traveller-details/previews/ticket-checkout-with-timer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/traveller-details/previews/ticket-checkout-with-timer-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/traveller-details/ticket-checkout-with-timer.html (add `?state=seats`, `?state=names`, `?state=pay`, `?state=two-minutes`, `?state=time-is-up`, `?state=declined`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/traveller-details/previews/ticket-checkout-with-timer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/traveller-details/previews/ticket-checkout-with-timer-phone.jpg)
 
 ## Anatomy
 
@@ -81,9 +81,9 @@ The summary with the clock stays on top while you scroll. Steps shrink to the cu
 
 ## Also consider
 
-- [Seats first, then pay on one page](https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details/seats-first-then-pay.md): The seating plan is the page. Set your highest price, press seats, then pay in one sheet.
-- [Ticket types with quantity buttons](https://mj1618.github.io/handfeel-ui-library/index/types/ticket-pickers/rows-with-counters.md) in Ticket type and quantity pickers: One row for each kind: who it is for, the price, and minus and plus. The total follows.
-- [Hold timer](https://mj1618.github.io/handfeel-ui-library/index/types/countdowns/booking-hold-timer.md) in Countdowns and time left: “We hold this time for 7:42 minutes”, with a button for more time before it ends.
-- [Multi-step checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/multi-step-checkout.md) in Checkouts: Details, delivery and payment are separate pages, with the steps shown on top.
-- Alternative to [Free ticket in one step](https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details/free-ticket-in-one-step.md): Name, email, one button, and the ticket is there. No basket, no card, no clock.
-- Alternative to [Online waiting room before a sale](https://mj1618.github.io/handfeel-ui-library/index/types/queues-check-in/waiting-room-before-a-sale.md) in Check-in and waiting: Wait on one page until the sale opens. Then you get a place and it counts down to your turn.
+- [Seats first, then pay on one page](https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details/seats-first-then-pay.md): The seating plan is the page. Set your highest price, press seats, then pay in one sheet.
+- [Ticket types with quantity buttons](https://mj1618.github.io/handfeel-ux-library/index/types/ticket-pickers/rows-with-counters.md) in Ticket type and quantity pickers: One row for each kind: who it is for, the price, and minus and plus. The total follows.
+- [Hold timer](https://mj1618.github.io/handfeel-ux-library/index/types/countdowns/booking-hold-timer.md) in Countdowns and time left: “We hold this time for 7:42 minutes”, with a button for more time before it ends.
+- [Multi-step checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/multi-step-checkout.md) in Checkouts: Details, delivery and payment are separate pages, with the steps shown on top.
+- Alternative to [Free ticket in one step](https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details/free-ticket-in-one-step.md): Name, email, one button, and the ticket is there. No basket, no card, no clock.
+- Alternative to [Online waiting room before a sale](https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in/waiting-room-before-a-sale.md) in Check-in and waiting: Wait on one page until the sale opens. Then you get a place and it counts down to your turn.

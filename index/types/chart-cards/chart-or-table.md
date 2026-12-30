@@ -3,7 +3,7 @@
 
 A switch shows the same data as a chart, as rows, or both at once.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/chart-cards.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Finance and operations, public data, and every product that must work with a screen reader
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Exact numbers without pointing; Rows can be sorted and copied; The same content for people who cannot see the chart
 - Costs: A control in every card; Both together need about 500 px of height; Long tables scroll inside the card
 - Seen in: Our World in Data, Microsoft Power BI
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/chart-cards/chart-or-table.html (add `?state=chart`, `?state=table`, `?state=largest-first`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/chart-cards/previews/chart-or-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/chart-cards/previews/chart-or-table-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/chart-cards/chart-or-table.html (add `?state=chart`, `?state=table`, `?state=largest-first`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-cards/previews/chart-or-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-cards/previews/chart-or-table-phone.jpg)
 
 ## Anatomy
 
@@ -74,8 +74,8 @@ The switch takes a full row. Both stand below each other. The change column is l
 
 ## Also consider
 
-- [Chart card with title and menu](https://mj1618.github.io/handfeel-ui-library/index/types/chart-cards/card-with-title-and-menu.md): Title and period at the top left, one menu at the top right, and the chart below.
-- [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
-- [Value labels on the bars](https://mj1618.github.io/handfeel-ui-library/index/types/chart-legends-tooltips/value-labels.md) in Chart legends, tooltips and goal lines: The number stands on each bar, so nobody has to point or read a scale.
-- Alternative to [Chart type switcher](https://mj1618.github.io/handfeel-ui-library/index/types/chart-controls/chart-type-switcher.md) in Chart controls: type, time step, breakdown and records: A row of buttons draws the same figures as a line, bars, an area, a donut or a table.
-- Alternative to [Chart summary in words](https://mj1618.github.io/handfeel-ui-library/index/types/chart-parts/chart-summary-in-words.md) in Chart axes, gaps, limits and marked periods: Two sentences say what the chart shows; press a figure to see its bars light up.
+- [Chart card with title and menu](https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards/card-with-title-and-menu.md): Title and period at the top left, one menu at the top right, and the chart below.
+- [Data tables](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- [Value labels on the bars](https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips/value-labels.md) in Chart legends, tooltips and goal lines: The number stands on each bar, so nobody has to point or read a scale.
+- Alternative to [Chart type switcher](https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls/chart-type-switcher.md) in Chart controls: type, time step, breakdown and records: A row of buttons draws the same figures as a line, bars, an area, a donut or a table.
+- Alternative to [Chart summary in words](https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts/chart-summary-in-words.md) in Chart axes, gaps, limits and marked periods: Two sentences say what the chart shows; press a figure to see its bars light up.

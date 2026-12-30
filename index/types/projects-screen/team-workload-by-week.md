@@ -3,7 +3,7 @@
 
 People down, weeks across: planned hours against the hours each person has.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Studios, agencies and departments where one person hands out work across projects
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Too much work shows weeks before somebody drops a task; Names a person who can help and has the hours; Leave, part-time and other projects are counted
 - Costs: Only as good as the hours people enter; Can feel like being watched. Show it to the whole team; Shows neither the order of the tasks nor what is stuck; Tasks cannot be finished here
 - Seen in: Asana Workload (hours or points against a weekly maximum), Float (schedule with free time and overtime), Microsoft Planner (capacity view)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/team-workload-by-week.html (add `?state=task-open`, `?state=balanced`, `?state=nobody-free`, `?state=loading`, `?state=not-loaded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/previews/team-workload-by-week.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/previews/team-workload-by-week-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/projects-screen/team-workload-by-week.html (add `?state=task-open`, `?state=balanced`, `?state=nobody-free`, `?state=loading`, `?state=not-loaded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/projects-screen/previews/team-workload-by-week.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/projects-screen/previews/team-workload-by-week-phone.jpg)
 
 ## Anatomy
 
@@ -80,19 +80,19 @@ One week at a time, chosen with tabs. A red number on a tab says how many people
 
 ## The same job elsewhere
 
-- phone: One week, people as a list, tasks moved in a sheet. See [Team and resource planners](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
-- tablet: Two weeks side by side; chips are dragged after a short hold. See [Board on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/kanban-on-tablet/)
+- phone: One week, people as a list, tasks moved in a sheet. See [Team and resource planners](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
+- tablet: Two weeks side by side; chips are dragged after a short hold. See [Board on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/)
 - tv: This week only, for the Monday meeting: one bar per person, nothing else.
 
 ## Also consider
 
-- [Workload heatmap](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/who-has-too-much.md) in Gantt charts, roadmaps and goals: People down, weeks across, hours in each square. Press a red one and give work to somebody with room.
-- [Swimlane board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/rows-by-person.md) in Kanban boards: Statuses across, people down. Drop a card in another row to give it to them.
-- [Team and resource planners](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
-- [Project timeline with dependencies](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/project-timeline-with-dependencies.md): Tasks as bars on a calendar; move one and see what else moves before you save.
-- Alternative to [Week capacity grid](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/week-capacity.md) in Team and resource planners: People by days, and each cell says how many hours are left. No start times, only what still fits.
-- Alternative to [Support manager dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/support-manager-dashboard.md) in Help desk pages: Who waits too long, what everybody writes about, and who has too much, with a button for each.
-- Alternative to [Team deal review](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/team-deal-review.md) in CRM screens: For each seller, only the deals worth talking about, why, and what you agree on.
+- [Workload heatmap](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/who-has-too-much.md) in Gantt charts, roadmaps and goals: People down, weeks across, hours in each square. Press a red one and give work to somebody with room.
+- [Swimlane board](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/rows-by-person.md) in Kanban boards: Statuses across, people down. Drop a card in another row to give it to them.
+- [Team and resource planners](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
+- [Project timeline with dependencies](https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen/project-timeline-with-dependencies.md): Tasks as bars on a calendar; move one and see what else moves before you save.
+- Alternative to [Week capacity grid](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/week-capacity.md) in Team and resource planners: People by days, and each cell says how many hours are left. No start times, only what still fits.
+- Alternative to [Support manager dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen/support-manager-dashboard.md) in Help desk pages: Who waits too long, what everybody writes about, and who has too much, with a button for each.
+- Alternative to [Team deal review](https://mj1618.github.io/handfeel-ux-library/index/types/crm-screen/team-deal-review.md) in CRM screens: For each seller, only the deals worth talking about, why, and what you agree on.
 
 ## Tested by agents, not by people
 

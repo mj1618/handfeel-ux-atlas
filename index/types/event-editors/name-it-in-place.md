@@ -3,7 +3,7 @@
 
 Click or drag in the calendar, type a title in the small box beside it, and press Enter.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-editors.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/event-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Your own or a team calendar where most entries are a title and a time.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Day and time are answered by where you press; The rest of the week stays in view; Two actions: press and type
 - Costs: Needs a calendar on the screen; Never says when other people are busy; Moving an entry tells nobody; People, place and repeats are one step away; Hitting the exact time is fiddly in a dense week
 - Seen in: Google Calendar, Outlook on the web
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/name-it-in-place.html (add `?state=saved`, `?state=overlap`, `?state=more`, `?state=details`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/previews/name-it-in-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/previews/name-it-in-place-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-editors/name-it-in-place.html (add `?state=saved`, `?state=overlap`, `?state=more`, `?state=details`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-editors/previews/name-it-in-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-editors/previews/name-it-in-place-phone.jpg)
 
 ## Anatomy
 
@@ -84,20 +84,20 @@ One day at a time, with the week as a row of days. A tap opens a sheet at the bo
 
 ## The same job elsewhere
 
-- phone: Tap a time, and a sheet comes up with the title focused. See [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
+- phone: Tap a time, and a sheet comes up with the title focused. See [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
 - tablet: Long press a free slot and pull for the length. The popover stands beside it.
-- watch: Turn the crown to a time, tap, and dictate the title. See [Date and time on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/date-time-fields-on-watch/component.json): Take a likely time with one tap, or turn the crown to set the day, hour and minute. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/date-time-fields-on-watch/)
+- watch: Turn the crown to a time, tap, and dictate the title. See [Date and time on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/date-time-fields-on-watch/component.json): Take a likely time with one tap, or turn the crown to set the day, hour and minute. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/date-time-fields-on-watch/)
 - tv: Shared wall calendars only show. Entries are added from a phone.
 
 ## Also consider
 
-- [Full event form](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/full-event-form.md): One page with every field: title, time, repeat, place and notes, with the people beside it.
-- [Natural language quick add](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/type-a-sentence.md): Type “Lunch with Priya tomorrow 12:30” and watch it turn into an event below.
-- [Week time grid](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/week-with-hours.md) in Calendars: Days side by side, hours down the side; draw a box to add an event.
-- [Quick-create dialog](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
-- [Popover form](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/tiny-form.md) in Tooltips and popovers: Press a button and one or two fields open right beside it. Save, and you carry on.
-- Alternative to [Event details popover](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts/event-details-popover.md) in Calendar toolbar, mini calendar and events: Press an event and a small card opens beside it with the facts, your answer and Edit.
-- Alternative to [Drag to create, move and stretch](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts/drag-to-create-and-move.md) in Calendar toolbar, mini calendar and events: Drag free time to create an event, drag an event to move it, drag its edge to stretch it.
+- [Full event form](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/full-event-form.md): One page with every field: title, time, repeat, place and notes, with the people beside it.
+- [Natural language quick add](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/type-a-sentence.md): Type “Lunch with Priya tomorrow 12:30” and watch it turn into an event below.
+- [Week time grid](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/week-with-hours.md) in Calendars: Days side by side, hours down the side; draw a box to add an event.
+- [Quick-create dialog](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
+- [Popover form](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips/tiny-form.md) in Tooltips and popovers: Press a button and one or two fields open right beside it. Save, and you carry on.
+- Alternative to [Event details popover](https://mj1618.github.io/handfeel-ux-library/index/types/calendar-parts/event-details-popover.md) in Calendar toolbar, mini calendar and events: Press an event and a small card opens beside it with the facts, your answer and Edit.
+- Alternative to [Drag to create, move and stretch](https://mj1618.github.io/handfeel-ux-library/index/types/calendar-parts/drag-to-create-and-move.md) in Calendar toolbar, mini calendar and events: Drag free time to create an event, drag an event to move it, drag its edge to stretch it.
 
 ## Tested by agents, not by people
 

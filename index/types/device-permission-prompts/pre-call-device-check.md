@@ -3,7 +3,7 @@
 
 A page before the call shows your picture and sound level, and names what does not work.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts.md
 Rebuild it with the product's own components. 
 
 - Best for: Video visits, lessons, interviews, sales calls, webinars: anything that starts at a fixed time with somebody waiting.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Problems turn up before anybody is waiting; People see what others will see, which takes the fear away; The place to change microphone or camera is right there
 - Costs: One more page before every call; Much to build: devices, levels, test sound; A level that moves does not prove that others hear well
 - Seen in: Google Meet, Whereby, Doxy.me
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/device-permission-prompts/pre-call-device-check.html (add `?state=first-time`, `?state=browser-asks`, `?state=nothing-heard`, `?state=no-camera`, `?state=blocked`, `?state=joined`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/device-permission-prompts/previews/pre-call-device-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/device-permission-prompts/previews/pre-call-device-check-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/device-permission-prompts/pre-call-device-check.html (add `?state=first-time`, `?state=browser-asks`, `?state=nothing-heard`, `?state=no-camera`, `?state=blocked`, `?state=joined`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/device-permission-prompts/previews/pre-call-device-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/device-permission-prompts/previews/pre-call-device-check-phone.jpg)
 
 ## Anatomy
 
@@ -77,17 +77,17 @@ Picture on top, microphone and its level right below, then the other lists, Join
 ## The same job elsewhere
 
 - phone: The same page upright, with front and back camera.
-- tv: The picture on the screen, the phone as microphone. See [Video call on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/message-threads-on-tv/component.json): Whoever talks fills the TV and your phone is the camera. Any press brings five buttons, and Back never ends the call. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/message-threads-on-tv/)
+- tv: The picture on the screen, the phone as microphone. See [Video call on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/message-threads-on-tv/component.json): Whoever talks fills the TV and your phone is the camera. Any press brings five buttons, and Back never ends the call. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/message-threads-on-tv/)
 - desktop: A small window in the app before joining, with the devices of the last call.
 
 ## Also consider
 
-- [Video call](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/video-call.md) in Conversations and threads: Check sound and picture, join, then keep the call in a small window.
-- [Blocked permission help](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/blocked-permission-help.md): Says it is blocked, shows the steps for this browser, and goes on by itself once allowed.
-- [Pre-permission prompt](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/pre-permission-prompt.md): Your own panel says what for, with Not now. Only a yes brings the browser’s question.
-- Alternative to [Join page with name and preview](https://mj1618.github.io/handfeel-ui-library/index/types/call-set-up/join-page-with-preview.md) in Joining a call: See yourself, write your name, press Join. No account needed.
-- Alternative to [Microphone and speaker picker](https://mj1618.github.io/handfeel-ui-library/index/types/call-set-up/microphone-and-speaker-picker.md) in Joining a call: Choose what you talk into and listen with, with a live meter and a test sound.
-- Alternative to [Video visit: device check and waiting room](https://mj1618.github.io/handfeel-ui-library/index/types/patient-forms/video-visit-waiting-room.md) in Patient registration and requests: Check camera and sound, wait and see how late it is, then the call opens.
+- [Video call](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/video-call.md) in Conversations and threads: Check sound and picture, join, then keep the call in a small window.
+- [Blocked permission help](https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts/blocked-permission-help.md): Says it is blocked, shows the steps for this browser, and goes on by itself once allowed.
+- [Pre-permission prompt](https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts/pre-permission-prompt.md): Your own panel says what for, with Not now. Only a yes brings the browser’s question.
+- Alternative to [Join page with name and preview](https://mj1618.github.io/handfeel-ux-library/index/types/call-set-up/join-page-with-preview.md) in Joining a call: See yourself, write your name, press Join. No account needed.
+- Alternative to [Microphone and speaker picker](https://mj1618.github.io/handfeel-ux-library/index/types/call-set-up/microphone-and-speaker-picker.md) in Joining a call: Choose what you talk into and listen with, with a live meter and a test sound.
+- Alternative to [Video visit: device check and waiting room](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/video-visit-waiting-room.md) in Patient registration and requests: Check camera and sound, wait and see how late it is, then the call opens.
 
 ## Tested by agents, not by people
 

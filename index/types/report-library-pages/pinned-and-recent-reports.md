@@ -3,7 +3,7 @@
 
 The few you use are tiles with their latest figure. The rest is behind search.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/report-library-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: People who look at the same three to ten reports every day or week
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The figure is on the tile, so often there is nothing to open; What you had open last week is one press away, without knowing its name; Stays the same size with 50 or 500 reports
 - Costs: What you have never opened is out of sight, so search has to know people's own words. "New to you" only softens that; Empty on day one, until something is pinned; Every tile runs a report when the page opens. Slow or failed ones need their own state
 - Seen in: Metabase collections (pinned items as large cards on top), Power BI home (recent items, favorites and recommendations), Shopify reports list (several reports pinned at once), Datadog notebooks list ("Jump Back In")
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/pinned-and-recent-reports.html (add `?state=nothing-pinned`, `?state=searched`, `?state=old-figures`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/pinned-and-recent-reports.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/pinned-and-recent-reports-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-library-pages/pinned-and-recent-reports.html (add `?state=nothing-pinned`, `?state=searched`, `?state=old-figures`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-library-pages/previews/pinned-and-recent-reports.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-library-pages/previews/pinned-and-recent-reports-phone.jpg)
 
 ## Anatomy
 
@@ -85,16 +85,16 @@ Tiles become rows: name and comparison at the left, the figure large at the righ
 ## The same job elsewhere
 
 - phone: The pinned rows with their figures are the start screen. The same rows make a home screen widget.
-- watch: The pinned figures, one per screen, in the order set on the web. See [Figures on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/)
-- tv: A shared set of pinned figures on the office wall. See [Figures on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/stat-tiles-on-tv/)
+- watch: The pinned figures, one per screen, in the order set on the web. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/)
+- tv: A shared set of pinned figures on the office wall. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/)
 - voice: "How were sales last week?" answers with the figure and its comparison.
 
 ## Also consider
 
-- [Recent and starred](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/recent-and-starred.md) in App home pages: Shows the last thing you had open, then what you starred, then everything recent.
-- [Reports by category](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/reports-by-category.md): Every report is a line of text under a heading such as Sales or Money.
-- [Customisable widget dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/arrange-it-yourself.md) in Dashboards: Add, move, resize and remove widgets until the dashboard suits you.
-- [Stat with comparison](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
+- [Recent and starred](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/recent-and-starred.md) in App home pages: Shows the last thing you had open, then what you starred, then everything recent.
+- [Reports by category](https://mj1618.github.io/handfeel-ux-library/index/types/report-library-pages/reports-by-category.md): Every report is a line of text under a heading such as Sales or Money.
+- [Customisable widget dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/arrange-it-yourself.md) in Dashboards: Add, move, resize and remove widgets until the dashboard suits you.
+- [Stat with comparison](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
 
 ## Tested by agents, not by people
 

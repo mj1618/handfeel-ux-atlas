@@ -5,7 +5,7 @@ Sign on the screen and know what was signed.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 7 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: signature pad, e-signature, electronic signature, digital signature, sign here, sign document, adopt and sign, signature capture, signature input, initials field, esign, clickwrap.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -34,37 +34,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Draw your signature (`draw-signature`)
 
 An empty box with a line. Sign on it with a finger, pen or mouse. Best for: Tablets at a counter, phones, deliveries, and papers where people expect to sign by hand. Avoid when: Most people sit at a desk with a mouse, or sign many times a day.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/signature-fields/draw-signature.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/signature-fields/previews/draw-signature.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/signature-fields/previews/draw-signature-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/signature-fields/draw-signature.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/draw-signature.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/previews/draw-signature.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/previews/draw-signature-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/draw-signature.html)
 
 ### 2. Draw, type or upload tabs (`draw-type-or-upload`)
 
 Three tabs above one field: draw it, type your name, or add a picture. Best for: Contracts and offers sent to people you do not know, on any device. Avoid when: One way clearly fits everybody. Three tabs make a small task look bigger.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/signature-fields/draw-type-or-upload.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/signature-fields/previews/draw-type-or-upload.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/signature-fields/previews/draw-type-or-upload-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/signature-fields/draw-type-or-upload.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/draw-type-or-upload.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/previews/draw-type-or-upload.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/previews/draw-type-or-upload-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/draw-type-or-upload.html)
 
 ### 3. Type your signature (`type-signature`)
 
 Type your name and see it as a signature. Choose a style if you like. Best for: Offers, orders, forms and staff papers signed at a computer. Avoid when: The law, the bank or the customer asks for handwriting.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/signature-fields/type-signature.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/signature-fields/previews/type-signature.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/signature-fields/previews/type-signature-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/signature-fields/type-signature.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/type-signature.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/previews/type-signature.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/previews/type-signature-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/type-signature.html)
 
 ### 4. Tick to agree (`tick-to-agree`)
 
 Read the terms, tick one box, press one button. No signature is drawn. Best for: Terms of service, small orders, policies, renewals and internal sign-off. Avoid when: Someone may dispute it later for a large amount, or the law asks for a signature.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/signature-fields/tick-to-agree.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/signature-fields/previews/tick-to-agree.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/signature-fields/previews/tick-to-agree-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/signature-fields/tick-to-agree.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/tick-to-agree.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/previews/tick-to-agree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/previews/tick-to-agree-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/tick-to-agree.html)
 
 ### 5. Saved signature (`saved-signature`)
 
 Your signature from last time is already there. One press signs. Best for: Managers, doctors, inspectors and buyers who sign every day. Avoid when: People sign once a year, or several people share one account.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/signature-fields/saved-signature.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/signature-fields/previews/saved-signature.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/signature-fields/previews/saved-signature-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/signature-fields/saved-signature.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/saved-signature.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/previews/saved-signature.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/previews/saved-signature-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/saved-signature.html)
 
 ### 6. Finish on your phone (`sign-on-phone`)
 
 Scan a code, sign with your finger on the phone, and it appears on the computer. Best for: Drawn signatures from people who read the contract on a computer. Avoid when: A typed name is enough, or people already read on a phone.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/signature-fields/sign-on-phone.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/signature-fields/previews/sign-on-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/signature-fields/previews/sign-on-phone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/signature-fields/sign-on-phone.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/sign-on-phone.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/previews/sign-on-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/previews/sign-on-phone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/sign-on-phone.html)
 
 ### 7. Upload a picture of your signature (`upload-signature`)
 
 Photograph your signature on paper. The paper disappears and only the ink stays. Best for: Signatures printed on letters, certificates and quotes, set up once. Avoid when: It is needed to agree to something now. Drawing or typing is faster.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/signature-fields/upload-signature.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/signature-fields/previews/upload-signature.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/signature-fields/previews/upload-signature-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/signature-fields/upload-signature.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/upload-signature.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/previews/upload-signature.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/previews/upload-signature-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/upload-signature.html)
 
 ## Pitfalls
 
@@ -82,6 +82,6 @@ Photograph your signature on paper. The paper disappears and only the ink stays.
 
 ## Often used with it
 
-[Quotes and approvals by customers](https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md), [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [Dialogs](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md), [Terms and consent checkboxes](https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent.md), [Send for signature](https://mj1618.github.io/handfeel-ui-library/index/types/signature-requests.md), [Patient registration and requests](https://mj1618.github.io/handfeel-ui-library/index/types/patient-forms.md), [Inspections and safety checklists](https://mj1618.github.io/handfeel-ui-library/index/types/inspections.md)
+[Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-library/index/types/quotes.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers.md), [Checkouts](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms.md), [File uploads](https://mj1618.github.io/handfeel-ux-library/index/types/uploads.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches.md), [Dialogs](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs.md), [Terms and consent checkboxes](https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent.md), [Send for signature](https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests.md), [Patient registration and requests](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms.md), [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-library/index/types/inspections.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=signature-fields. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/signature-fields.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=signature-fields. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields.json

@@ -3,7 +3,7 @@
 
 The patient on the left, your note, the record and messages on the right.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/patient-forms.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinicians who see patients by video and write during the call
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One window for call, record and note; Who waits next is in sight; What was agreed goes to the patient when it ends
 - Costs: Needs a wide screen; Typing shows: look at the camera from time to time
 - Seen in: Carepatron, Cliniko
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/patient-forms/video-visit-with-notes.html (add `?state=waiting`, `?state=poor-connection`, `?state=ended`, `?state=missing-parts`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/patient-forms/previews/video-visit-with-notes.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/patient-forms/previews/video-visit-with-notes-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-forms/video-visit-with-notes.html (add `?state=waiting`, `?state=poor-connection`, `?state=ended`, `?state=missing-parts`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-forms/previews/video-visit-with-notes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-forms/previews/video-visit-with-notes-phone.jpg)
 
 ## Anatomy
 
@@ -72,11 +72,11 @@ The call takes the top third, the note scrolls below. Call buttons show icons on
 
 - tablet: Call above, note below, or a second device for the call.
 - phone: For the call only; the note is dictated after.
-- desktop: With a live transcript in place of typing. See [Live transcript beside the call](https://mj1618.github.io/handfeel-ui-library/index/types/call-screens/live-transcript-beside-the-call.md) in Voice and video calls: A scrolling record of everything said, with names, times, search and marks.
+- desktop: With a live transcript in place of typing. See [Live transcript beside the call](https://mj1618.github.io/handfeel-ux-library/index/types/call-screens/live-transcript-beside-the-call.md) in Voice and video calls: A scrolling record of everything said, with names, times, search and marks.
 
 ## Also consider
 
-- [Video visit: device check and waiting room](https://mj1618.github.io/handfeel-ui-library/index/types/patient-forms/video-visit-waiting-room.md): Check camera and sound, wait and see how late it is, then the call opens.
-- [Clinical visit workspace](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen/clinical-visit-workspace.md) in Health app screens: Patient facts on the left, today’s note in the middle, tests and next visits on the right.
-- [Live transcript beside the call](https://mj1618.github.io/handfeel-ui-library/index/types/call-screens/live-transcript-beside-the-call.md) in Voice and video calls: A scrolling record of everything said, with names, times, search and marks.
-- [Visit note in sections (SOAP note)](https://mj1618.github.io/handfeel-ui-library/index/types/patient-records/sectioned-visit-note.md) in Patient records and visit notes: Four fixed parts: what the patient says, what you find, what you think, the plan.
+- [Video visit: device check and waiting room](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/video-visit-waiting-room.md): Check camera and sound, wait and see how late it is, then the call opens.
+- [Clinical visit workspace](https://mj1618.github.io/handfeel-ux-library/index/types/health-screen/clinical-visit-workspace.md) in Health app screens: Patient facts on the left, today’s note in the middle, tests and next visits on the right.
+- [Live transcript beside the call](https://mj1618.github.io/handfeel-ux-library/index/types/call-screens/live-transcript-beside-the-call.md) in Voice and video calls: A scrolling record of everything said, with names, times, search and marks.
+- [Visit note in sections (SOAP note)](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/sectioned-visit-note.md) in Patient records and visit notes: Four fixed parts: what the patient says, what you find, what you think, the plan.

@@ -3,7 +3,7 @@
 
 Choose for how long when you turn it on; it turns itself off again.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches.md
 Rebuild it with the product's own components. 
 
 - Best for: Out of office, paused notifications, maintenance mode, temporary access
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing is left on by mistake; Everybody can see when it ends; The end can be changed without starting again
 - Costs: Two presses instead of one; Needs a clock on the server, not in the page; The choices have to suit the time of day
 - Seen in: Slack (pause notifications)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/on-for-a-while.html (add `?state=choosing`, `?state=paused`, `?state=ended`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/on-for-a-while.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/on-for-a-while-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/checkboxes-switches/on-for-a-while.html (add `?state=choosing`, `?state=paused`, `?state=ended`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/checkboxes-switches/previews/on-for-a-while.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/checkboxes-switches/previews/on-for-a-while-phone.jpg)
 
 ## Anatomy
 
@@ -73,19 +73,19 @@ The choices come up as a sheet from the bottom edge, with rows of at least 44 px
 
 ## The same job elsewhere
 
-- phone: While it runs, the time left stays at the top of the screen, and holding it offers the end or more time. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/)
-- watch: Turn the crown to set how long, in steps that grow, then press to start. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/)
-- home: Say the end with it: pause notifications until Monday. If no end was given, it asks for one. See [Voice Attention Ring](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/component.json): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/)
+- phone: While it runs, the time left stays at the top of the screen, and holding it offers the end or more time. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/)
+- watch: Turn the crown to set how long, in steps that grow, then press to start. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/)
+- home: Say the end with it: pause notifications until Monday. If no end was given, it asks for one. See [Voice Attention Ring](https://mj1618.github.io/handfeel-ux-library/components/home/voice-attention-ring/component.json): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/voice-attention-ring/)
 - email: A message a day before a long one ends, with buttons to let it end or to add a week.
 
 ## Also consider
 
-- [Toggle switch](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/switch-saves-itself.md): Slide it on or off; it saves by itself, so there is no Save button.
-- [Switch that reveals settings](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/switch-opens-its-settings.md): Turn it on and its settings open underneath; turn it off and they fold away.
-- [Do not disturb schedule](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/quiet-times.md) in Notification preferences: Set the days and hours notifications may arrive; the rest waits.
-- [Planned maintenance banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
-- Alternative to [Snooze until date or reply](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/later-with-a-date.md) in Work queues and triage: Put a row away until a day you choose. It comes back sooner if the person writes.
-- Alternative to [Temporary access](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/temporary-access.md) in Roles and permissions: Give extra access until a set day or hour. It ends by itself.
+- [Toggle switch](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/switch-saves-itself.md): Slide it on or off; it saves by itself, so there is no Save button.
+- [Switch that reveals settings](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/switch-opens-its-settings.md): Turn it on and its settings open underneath; turn it off and they fold away.
+- [Do not disturb schedule](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/quiet-times.md) in Notification preferences: Set the days and hours notifications may arrive; the rest waits.
+- [Planned maintenance banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
+- Alternative to [Snooze until date or reply](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/later-with-a-date.md) in Work queues and triage: Put a row away until a day you choose. It comes back sooner if the person writes.
+- Alternative to [Temporary access](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/temporary-access.md) in Roles and permissions: Give extra access until a set day or hour. It ends by itself.
 
 ## Tested by agents, not by people
 

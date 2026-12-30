@@ -3,7 +3,7 @@
 
 Enter your mobile number, then approve the payment in your own bank app.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Countries where banks support it (PayTo, pay by bank and similar), larger sums, and people who do not trust card forms.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No card or account number to type or leak; The bank checks the person, so few disputes; The terms can be seen and stopped in the bank app
 - Costs: People leave your page and may not come back; Needs a screen for waiting, declined and expired; Not every bank or account takes part; A wrong but real mobile number is not caught: the request goes to somebody else
 - Seen in: PayTo through Stripe, Pay by Bank through Stripe
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/approve-in-bank-app.html (add `?state=waiting`, `?state=declined`, `?state=expired`, `?state=not-linked`, `?state=approved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/previews/approve-in-bank-app.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/previews/approve-in-bank-app-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/payment-fields/approve-in-bank-app.html (add `?state=waiting`, `?state=declined`, `?state=expired`, `?state=not-linked`, `?state=approved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/payment-fields/previews/approve-in-bank-app.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/payment-fields/previews/approve-in-bank-app-phone.jpg)
 
 ## Anatomy
 
@@ -78,17 +78,17 @@ The bank app is on the same device, so the waiting screen starts with "Open my b
 
 ## The same job elsewhere
 
-- phone: The request in the bank app, confirmed with a deliberate slide or a finger. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/confirmations-on-phone/)
-- watch: The request as one full-screen question. Larger sums are sent on to the phone. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
+- phone: The request in the bank app, confirmed with a deliberate slide or a finger. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/confirmations-on-phone/)
+- watch: The request as one full-screen question. Larger sums are sent on to the phone. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
 - tv: A code to scan on the screen, approved on the phone.
 
 ## Also consider
 
-- [Bank account and direct debit](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/bank-account-mandate.md): Enter bank details, have the name checked, then allow clearly written terms.
-- [Wallet buttons above a card form](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/wallet-buttons-first.md): Press a wallet button and approve, or fill in the card form below it.
-- [Bank transfer with details to copy](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/bank-transfer-first.md) in Pay an invoice online: Amount, account and reference, each with a Copy button, and a code for the bank app.
-- [Payment pending page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/payment-pending-page.md) in Order confirmation and thank-you pages: Says it is not paid yet, how to pay or what we wait for, and until when.
-- Alternative to [Micro-deposit verification](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/small-deposit-proof.md) in Connecting and verifying domains, banks and email: We send 1 cent with a code to your bank account, and you type the code here.
+- [Bank account and direct debit](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/bank-account-mandate.md): Enter bank details, have the name checked, then allow clearly written terms.
+- [Wallet buttons above a card form](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/wallet-buttons-first.md): Press a wallet button and approve, or fill in the card form below it.
+- [Bank transfer with details to copy](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/bank-transfer-first.md) in Pay an invoice online: Amount, account and reference, each with a Copy button, and a code for the bank app.
+- [Payment pending page](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/payment-pending-page.md) in Order confirmation and thank-you pages: Says it is not paid yet, how to pay or what we wait for, and until when.
+- Alternative to [Micro-deposit verification](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/small-deposit-proof.md) in Connecting and verifying domains, banks and email: We send 1 cent with a code to your bank account, and you type the code here.
 
 ## Tested by agents, not by people
 

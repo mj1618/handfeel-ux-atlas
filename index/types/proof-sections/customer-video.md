@@ -3,7 +3,7 @@
 
 A customer says it on film. The quote beside it, parts to jump to, and short tall clips below.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Services where people buy trust in people: health, building, coaching, dear software. One good speaker is enough
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Face, voice and workplace are hard to invent; People hear doubt and relief that a written quote loses; One day of filming gives a long film and several clips
 - Costs: Most visitors never press play: the quote must do the job alone; Filming, cutting, captions and permission take weeks; Ages visibly: old screens, people who have left; Heavy files, unless nothing loads before the press
 - Seen in: Senja (video testimonials with captions and written version, shown as walls and clips), Strong Testimonials for WordPress (video in place of a quote)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/customer-video.html (add `?state=playing`, `?state=read-instead`, `?state=tall-clips`, `?state=not-loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/customer-video.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/customer-video-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/proof-sections/customer-video.html (add `?state=playing`, `?state=read-instead`, `?state=tall-clips`, `?state=not-loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/proof-sections/previews/customer-video.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/proof-sections/previews/customer-video-phone.jpg)
 
 ## Anatomy
 
@@ -87,8 +87,8 @@ Main film square, so that captions stay below the face; quote, name and the part
 
 ## Also consider
 
-- [Video with still picture and play button](https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages/still-with-play-button.md) in Videos inside a page: A chosen picture with a play button and the length; press it and it plays right there.
-- [Video with chapters beside it](https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages/video-beside-chapters.md) in Videos inside a page: The parts of the film stand beside it with name and time; press one to start there.
-- [Featured customer story](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/one-story.md): One customer: the result, their quote, and what it looked like before and after.
-- [Customer interview page](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/customer-interview-page.md) in Case study and customer story pages: Questions and answers in the customer’s words, with a film that follows the text.
-- Alternative to [Video introduction profile](https://mj1618.github.io/handfeel-ui-library/index/types/staff-profile-pages/video-introduction-profile.md) in Staff profile pages: Hear the person for 52 seconds: four questions, captions, and the next times below.
+- [Video with still picture and play button](https://mj1618.github.io/handfeel-ux-library/index/types/videos-in-pages/still-with-play-button.md) in Videos inside a page: A chosen picture with a play button and the length; press it and it plays right there.
+- [Video with chapters beside it](https://mj1618.github.io/handfeel-ux-library/index/types/videos-in-pages/video-beside-chapters.md) in Videos inside a page: The parts of the film stand beside it with name and time; press one to start there.
+- [Featured customer story](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/one-story.md): One customer: the result, their quote, and what it looked like before and after.
+- [Customer interview page](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages/customer-interview-page.md) in Case study and customer story pages: Questions and answers in the customer’s words, with a film that follows the text.
+- Alternative to [Video introduction profile](https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages/video-introduction-profile.md) in Staff profile pages: Hear the person for 52 seconds: four questions, captions, and the next times below.

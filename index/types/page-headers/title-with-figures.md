@@ -3,7 +3,7 @@
 
 Up to four counts under the title. Press one to filter the list to those rows.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/page-headers.md
 Rebuild it with the product's own components. 
 
 - Best for: Lists where a few counts steer the day: out of stock, late, unpaid.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: You see how much needs attention before you read the list; Figure and filter are one thing; The next step is offered for exactly the rows you see
 - Costs: The highest header, most of all on a phone; Counts must be fast and must match the rows, or trust is gone; Limited to four figures
 - Seen in: Carbon for IBM Products
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/title-with-figures.html (add `?state=loading`, `?state=one-missing`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-with-figures.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-with-figures-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-headers/page-headers/title-with-figures.html (add `?state=loading`, `?state=one-missing`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-headers/page-headers/previews/title-with-figures.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-headers/page-headers/previews/title-with-figures-phone.jpg)
 
 ## Anatomy
 
@@ -71,19 +71,19 @@ Two by two instead of a row that scrolls, because a hidden figure tells nothing.
 
 ## The same job elsewhere
 
-- phone: Two by two under the large title, or only the one figure that needs something. See [Stat tiles as filters](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/press-to-filter.md) in Figures and stat tiles: Tiles above a list count its rows. Press one to show only those rows.
+- phone: Two by two under the large title, or only the one figure that needs something. See [Stat tiles as filters](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/press-to-filter.md) in Figures and stat tiles: Tiles above a list count its rows. Press one to show only those rows.
 - watch: One figure per screen, the most urgent first. Its label opens the matching list.
-- wall screen: The same four figures fill the screen, without buttons. See [Wall display dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
+- wall screen: The same four figures fill the screen, without buttons. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 - voice: Asked about the products, it says only what is above zero: six out of stock and eight low.
 
 ## Also consider
 
-- [Status headline header](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-answers.md): The heading says what needs doing now, with one button that does it.
-- [Title with primary action](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-and-action.md): The page title on the left, one main button on the right, the rest in a menu.
-- [Stat tiles as filters](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/press-to-filter.md) in Figures and stat tiles: Tiles above a list count its rows. Press one to show only those rows.
-- [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
-- Alternative to [Record page with highlights strip](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/summary-strip.md) in Record pages and their headers: Six key details in a strip under the title. Click one to see more or change it.
-- Alternative to [Section heading with search and filter](https://mj1618.github.io/handfeel-ui-library/index/types/section-headings/heading-with-search-and-filter.md) in Section and card headings: A search box and one filter stand in the heading and narrow the list below.
+- [Status headline header](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers/title-answers.md): The heading says what needs doing now, with one button that does it.
+- [Title with primary action](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers/title-and-action.md): The page title on the left, one main button on the right, the rest in a menu.
+- [Stat tiles as filters](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/press-to-filter.md) in Figures and stat tiles: Tiles above a list count its rows. Press one to show only those rows.
+- [Filters](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
+- Alternative to [Record page with highlights strip](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/summary-strip.md) in Record pages and their headers: Six key details in a strip under the title. Click one to see more or change it.
+- Alternative to [Section heading with search and filter](https://mj1618.github.io/handfeel-ux-library/index/types/section-headings/heading-with-search-and-filter.md) in Section and card headings: A search box and one filter stand in the heading and narrow the list below.
 
 ## Tested by agents, not by people
 

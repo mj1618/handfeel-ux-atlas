@@ -3,7 +3,7 @@
 
 Each step waits until you do the real thing, and what you make is yours.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-tours.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-tours.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One task that decides whether a new customer stays, in three steps or fewer.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People end with a real result; Learned by hand, so it sticks; Leaves room for their own choices
 - Costs: The most work to build and keep working; Has to cope with every detour; Only one task at a time
 - Seen in: AWS, Intercom
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/product-tours/learn-by-doing.html (add `?state=second-step`, `?state=last-step`, `?state=done`, `?state=stopped`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/product-tours/previews/learn-by-doing.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/product-tours/previews/learn-by-doing-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/product-tours/learn-by-doing.html (add `?state=second-step`, `?state=last-step`, `?state=done`, `?state=stopped`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/product-tours/previews/learn-by-doing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/product-tours/previews/learn-by-doing-phone.jpg)
 
 ## Anatomy
 
@@ -80,9 +80,9 @@ The card sits at the bottom of the screen and the current field is scrolled abov
 
 ## Also consider
 
-- [Checklist card on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/card-with-one-open.md) in Setup checklists: All steps in one card on the home page, with the next one open.
-- [Floating checklist widget](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/follows-you-around.md) in Setup checklists: A small guide in the corner of every page that leads you to each step.
-- [Tooltip tour](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/tooltip-tour.md): A small card points at one thing after another; press Next to go on.
-- [Help side panel](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/help-beside-the-work.md): Help for this page opens beside it and stays open while you follow the steps.
-- [Set up from your first entries](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/set-up-from-first-entries.md) in First-run questions and templates: Type your next few jobs, one per line; clients, services and team come from them.
-- Alternative to [Intro carousel](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/swipe-through-intro.md) in First-run questions and templates: Swipe through three pages that show what the app does, or skip them at any time.
+- [Checklist card on the home page](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/card-with-one-open.md) in Setup checklists: All steps in one card on the home page, with the next one open.
+- [Floating checklist widget](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/follows-you-around.md) in Setup checklists: A small guide in the corner of every page that leads you to each step.
+- [Tooltip tour](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/tooltip-tour.md): A small card points at one thing after another; press Next to go on.
+- [Help side panel](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/help-beside-the-work.md): Help for this page opens beside it and stays open while you follow the steps.
+- [Set up from your first entries](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/set-up-from-first-entries.md) in First-run questions and templates: Type your next few jobs, one per line; clients, services and team come from them.
+- Alternative to [Intro carousel](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/swipe-through-intro.md) in First-run questions and templates: Swipe through three pages that show what the app does, or skip them at any time.

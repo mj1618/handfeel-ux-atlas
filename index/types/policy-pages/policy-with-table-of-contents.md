@@ -3,7 +3,7 @@
 
 The full text in numbered clauses, with a contents list that stays beside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Any legal text longer than about two screens: terms, privacy, employee rules, contracts
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A known section is one press away; Find takes a word or a clause number, and counts hits for each section; Works with the text exactly as the lawyer wrote it; Prints as a complete document
 - Costs: The wording stays hard to read; First-time readers do not know which section matters; On a phone the contents are behind a button
 - Seen in: Automattic (a menu of sections), Pinterest (contents on top)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/policy-with-table-of-contents.html (add `?state=linked-clause`, `?state=finding`, `?state=print-version`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/policy-with-table-of-contents.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/policy-with-table-of-contents-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/policy-pages/policy-with-table-of-contents.html (add `?state=linked-clause`, `?state=finding`, `?state=print-version`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/policy-pages/previews/policy-with-table-of-contents.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/policy-pages/previews/policy-with-table-of-contents-phone.jpg)
 
 ## Anatomy
 
@@ -83,21 +83,21 @@ One column. The contents move into a bar at the bottom that says "Contents, 5 of
 
 ## The same job elsewhere
 
-- phone: Contents in a bar at the bottom that opens a sheet with find and all sections. See [Sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
-- tablet: Pinch the middle of the text away to see two distant clauses together. See [Squeeze-to-Compare Document](https://mj1618.github.io/handfeel-ui-library/components/tablet/squeeze-document-compare/component.json): Pinch a long document so the middle folds away and two distant passages sit side by side, then pull out quotes. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/squeeze-document-compare/)
-- eink: Saved as a document: flip by section with your place pinned. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/)
+- phone: Contents in a bar at the bottom that opens a sheet with find and all sections. See [Sticky table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
+- tablet: Pinch the middle of the text away to see two distant clauses together. See [Squeeze-to-Compare Document](https://mj1618.github.io/handfeel-ux-library/components/tablet/squeeze-document-compare/component.json): Pinch a long document so the middle folds away and two distant passages sit side by side, then pull out quotes. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/squeeze-document-compare/)
+- eink: Saved as a document: flip by section with your place pinned. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ux-library/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/eink/eink-page-flip-pin/)
 - print: Version, country and contents on the first sheet, no clause split over two sheets.
 - tv: Title and a code to scan. Nobody reads terms from a sofa; the phone opens the page.
 
 ## Also consider
 
-- [Plain summary beside legal text](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/plain-summary-beside-legal-text.md): Each section has a short everyday summary next to the exact words.
-- [Layered policy page](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/layered-policy-page.md): Six key points that open to more, then to the exact clauses, then the full text.
-- [Single-page manual](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/single-page-manual.md) in Documentation pages: The whole manual on one page, with a contents list and a search inside it.
-- [Article with sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/article-with-sticky-contents.md) in Article and blog post pages: A list of the headings stays beside the text and marks the part you are reading.
-- [Sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
-- Alternative to [Policy changes page](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/policy-changes-page.md): Shows only what changed, old wording beside new, and asks you to agree.
-- Alternative to [Policy hub](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/policy-hub.md): One page lists every policy with its purpose, its readers and its date.
+- [Plain summary beside legal text](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages/plain-summary-beside-legal-text.md): Each section has a short everyday summary next to the exact words.
+- [Layered policy page](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages/layered-policy-page.md): Six key points that open to more, then to the exact clauses, then the full text.
+- [Single-page manual](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages/single-page-manual.md) in Documentation pages: The whole manual on one page, with a contents list and a search inside it.
+- [Article with sticky table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/article-with-sticky-contents.md) in Article and blog post pages: A list of the headings stays beside the text and marks the part you are reading.
+- [Sticky table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
+- Alternative to [Policy changes page](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages/policy-changes-page.md): Shows only what changed, old wording beside new, and asks you to agree.
+- Alternative to [Policy hub](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages/policy-hub.md): One page lists every policy with its purpose, its readers and its date.
 
 ## Tested by agents, not by people
 

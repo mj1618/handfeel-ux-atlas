@@ -3,7 +3,7 @@
 
 The whole shop as one grid with prices; pressing a category filters it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Small and medium ranges, up to about 100 kinds of thing, and people who like to look through everything
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing between arriving and the goods: four products with prices in the first screen, more on a large one; Switching categories never loads a new page; Almost no upkeep: new goods simply appear
 - Costs: Says little about who you are and why you cost more; Everything has the same weight, so nothing is recommended; Gets tiring after two or three rounds of Show more; No subcategories: 26 leads have to be looked through one by one
 - Seen in: WooCommerce: the Shop page with all products can be set as the front page, Shopify: every shop has an all-products page, and owners of small shops ask to use it as the home page
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/all-products-on-the-front-page.html (add `?state=few-products`, `?state=nothing`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/previews/all-products-on-the-front-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/previews/all-products-on-the-front-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-home-pages/all-products-on-the-front-page.html (add `?state=few-products`, `?state=nothing`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-home-pages/previews/all-products-on-the-front-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-home-pages/previews/all-products-on-the-front-page-phone.jpg)
 
 ## Anatomy
 
@@ -90,11 +90,11 @@ Two cards across. The filter row stays under the header and scrolls sideways, cu
 
 ## Also consider
 
-- [Shop by category tiles](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/category-tiles-first.md): A picture tile for each category, with links to its subcategories.
-- [Hero banner with product rows](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/campaign-hero-with-product-shelves.md): One big offer on top, then rows of products you can add straight away.
-- [Single-product home page](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/few-products-brand-story.md): One product you can buy at the top, then the reasons to buy it below.
-- [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md): Let shoppers get from many products to the few worth opening or buying.
-- Alternative to [Storefront with product grid](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/seller-storefront-with-product-grid.md) in Seller pages in a marketplace: A slim header with the seller, then all their products with kinds beside them.
+- [Shop by category tiles](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/category-tiles-first.md): A picture tile for each category, with links to its subcategories.
+- [Hero banner with product rows](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/campaign-hero-with-product-shelves.md): One big offer on top, then rows of products you can add straight away.
+- [Single-product home page](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/few-products-brand-story.md): One product you can buy at the top, then the reasons to buy it below.
+- [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings.md): Let shoppers get from many products to the few worth opening or buying.
+- Alternative to [Storefront with product grid](https://mj1618.github.io/handfeel-ux-library/index/types/seller-shop-pages/seller-storefront-with-product-grid.md) in Seller pages in a marketplace: A slim header with the seller, then all their products with kinds beside them.
 
 ## Tested by agents, not by people
 

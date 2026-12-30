@@ -3,7 +3,7 @@
 
 Everything stays readable; choose a plan, move to the free one or download your data.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trial-status.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/trial-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trials without a card, where the account outlives the trial.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People see that nothing is lost; Three honest ways on, also without paying; Those who come back later find their work
 - Costs: Read-only has to work on every page; Storing unpaid accounts costs something; A free plan needs clear limits
 - Seen in: Condens, Pipedrive keeps closed trials for 60 days
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/trial-status/trial-ended-page.html (add `?state=downloaded`, `?state=on-free`, `?state=plan-chosen`, `?state=member`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/trial-status/previews/trial-ended-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/trial-status/previews/trial-ended-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/trial-ended-page.html (add `?state=downloaded`, `?state=on-free`, `?state=plan-chosen`, `?state=member`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/previews/trial-ended-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/previews/trial-ended-page-phone.jpg)
 
 ## Anatomy
 
@@ -72,8 +72,8 @@ The three ways stand under each other, the paid one first. The records follow be
 
 ## Also consider
 
-- [Pricing cards](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
-- [Locked feature with upgrade](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/locked-but-visible.md) in Usage and limits: A paid feature stays in its place and shows part of your own data, with a trial or a request.
-- [Cancel subscription flow](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/leave-without-a-fight.md) in Billing, payment methods and cancelling: One page with the end date, what changes, a pause as the other choice, and the button.
-- Alternative to [Reactivate a subscription](https://mj1618.github.io/handfeel-ui-library/index/types/subscription-changes/reactivate-subscription.md) in Subscription changes: pause, renew, reactivate, redeem: Shows what is still there from last time, then what it costs to start again.
-- Alternative to [Extend trial button](https://mj1618.github.io/handfeel-ui-library/index/types/trial-status/extend-trial.md): One press adds 14 days; the new end date shows before and after.
+- [Pricing cards](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
+- [Locked feature with upgrade](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/locked-but-visible.md) in Usage and limits: A paid feature stays in its place and shows part of your own data, with a trial or a request.
+- [Cancel subscription flow](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/leave-without-a-fight.md) in Billing, payment methods and cancelling: One page with the end date, what changes, a pause as the other choice, and the button.
+- Alternative to [Reactivate a subscription](https://mj1618.github.io/handfeel-ux-library/index/types/subscription-changes/reactivate-subscription.md) in Subscription changes: pause, renew, reactivate, redeem: Shows what is still there from last time, then what it costs to start again.
+- Alternative to [Extend trial button](https://mj1618.github.io/handfeel-ux-library/index/types/trial-status/extend-trial.md): One press adds 14 days; the new end date shows before and after.

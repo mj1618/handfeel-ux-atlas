@@ -3,7 +3,7 @@
 
 Hear the person for 52 seconds: four questions, captions, and the next times below.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/staff-profile-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Therapists, coaches, tutors, family lawyers, carers: people you must get on with
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: You know the voice before the first call; Four questions, so nobody has to watch it all; The whole text is there for people who cannot listen
 - Costs: A film for each person, and again when facts change; Favours people who are good on camera; Heavy to load
 - Seen in: Preply, italki
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/staff-profile-pages/video-introduction-profile.html (add `?state=second-question`, `?state=ended`, `?state=no-video`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/staff-profile-pages/previews/video-introduction-profile.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/staff-profile-pages/previews/video-introduction-profile-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/staff-profile-pages/video-introduction-profile.html (add `?state=second-question`, `?state=ended`, `?state=no-video`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/staff-profile-pages/previews/video-introduction-profile.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/staff-profile-pages/previews/video-introduction-profile-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ The film goes from edge to edge, then controls, times in two columns, then the q
 
 ## Also consider
 
-- [Video with chapters beside it](https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages/video-beside-chapters.md) in Videos inside a page: The parts of the film stand beside it with name and time; press one to start there.
-- [Video testimonial](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/customer-video.md) in Testimonials and social proof: A customer says it on film. The quote beside it, parts to jump to, and short tall clips below.
-- [Profile with next free times](https://mj1618.github.io/handfeel-ui-library/index/types/staff-profile-pages/profile-with-free-times.md): Who she is on the left, her next free times on the right; book without leaving the page.
+- [Video with chapters beside it](https://mj1618.github.io/handfeel-ux-library/index/types/videos-in-pages/video-beside-chapters.md) in Videos inside a page: The parts of the film stand beside it with name and time; press one to start there.
+- [Video testimonial](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/customer-video.md) in Testimonials and social proof: A customer says it on film. The quote beside it, parts to jump to, and short tall clips below.
+- [Profile with next free times](https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages/profile-with-free-times.md): Who she is on the left, her next free times on the right; book without leaving the page.

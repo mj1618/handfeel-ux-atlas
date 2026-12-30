@@ -3,7 +3,7 @@
 
 All pages of the site in their order, each marked live, draft or hidden. Drag one to move it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/page-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/page-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sites of about 5 to 100 pages where people decide which pages exist, where they stand in the menu and what is online.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Order, menu and publish state of the whole site in one view; Forgotten drafts and hidden pages are in sight; The menu above shows at once what visitors get
 - Costs: Moving sideways to change the level has to be learned; Moves show on the live site at once, so Undo has to be close; Long above about 100 pages, even with branches closed
 - Seen in: TYPO3: page tree with dragging, a menu on right-click and a filter, Uplisting: drag to the right for a sub-page, three levels, draft pages, Warwick SiteBuilder: reorder sub-pages, with hidden pages shown on request, HighLevel: pages drawer with search and drag to reorder
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/page-tree.html (add `?state=moving`, `?state=filtered`, `?state=parent-offline`, `?state=naming`, `?state=move-to`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/previews/page-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/previews/page-tree-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/page-builders/page-tree.html (add `?state=moving`, `?state=filtered`, `?state=parent-offline`, `?state=naming`, `?state=move-to`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/page-builders/previews/page-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/page-builders/previews/page-tree-phone.jpg)
 
 ## Anatomy
 
@@ -94,10 +94,10 @@ Rows have the name with state and hidden on a second line; address, eye and date
 
 ## Also consider
 
-- [Nested drag-and-drop list](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/nested-drag.md) in Trees and reordering: Drag up or down to change the order, and right to put a row inside the one above.
-- [Wiki page with page tree](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/wiki-page-with-page-tree.md) in Team wiki pages: All pages in a folding tree at the left, the open page beside it.
-- [Move-to dialog](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/pick-a-new-place.md) in Trees and reordering: Choose the new folder in a dialog, with recent ones first and the full path shown.
-- [Section-based page builder](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/section-builder.md): Build a page from ready sections: a list at the left, the page in the middle, settings at the right.
-- Alternative to [Drag and nest menu editor](https://mj1618.github.io/handfeel-ui-library/index/types/site-settings/drag-and-nest-menu-editor.md) in Website settings and menus: Tick pages to add them. Drag links up or down, and to the right to put one under another.
-- Alternative to [Pages list with addresses](https://mj1618.github.io/handfeel-ui-library/index/types/site-settings/pages-list.md) in Website settings and menus: All pages with address and state. A panel changes the address and keeps old links working.
-- Alternative to [Layers panel](https://mj1618.github.io/handfeel-ui-library/index/types/canvas-editors/layers-panel.md) in Canvas, whiteboard and drawing editors: Everything on the canvas as a list, top one first: hide, lock, name, group and reorder.
+- [Nested drag-and-drop list](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/nested-drag.md) in Trees and reordering: Drag up or down to change the order, and right to put a row inside the one above.
+- [Wiki page with page tree](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages/wiki-page-with-page-tree.md) in Team wiki pages: All pages in a folding tree at the left, the open page beside it.
+- [Move-to dialog](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/pick-a-new-place.md) in Trees and reordering: Choose the new folder in a dialog, with recent ones first and the full path shown.
+- [Section-based page builder](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/section-builder.md): Build a page from ready sections: a list at the left, the page in the middle, settings at the right.
+- Alternative to [Drag and nest menu editor](https://mj1618.github.io/handfeel-ux-library/index/types/site-settings/drag-and-nest-menu-editor.md) in Website settings and menus: Tick pages to add them. Drag links up or down, and to the right to put one under another.
+- Alternative to [Pages list with addresses](https://mj1618.github.io/handfeel-ux-library/index/types/site-settings/pages-list.md) in Website settings and menus: All pages with address and state. A panel changes the address and keeps old links working.
+- Alternative to [Layers panel](https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors/layers-panel.md) in Canvas, whiteboard and drawing editors: Everything on the canvas as a list, top one first: hide, lock, name, group and reorder.

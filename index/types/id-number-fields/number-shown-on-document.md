@@ -3,7 +3,7 @@
 
 A drawing of the card marks the number that the field asks for.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/id-number-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/id-number-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Licences, passports, health cards and meters that carry two or three similar numbers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The wrong number is hardly ever typed; What you type shows up in the picture, so both can be compared; Works in any language
 - Costs: One drawing per document and per version, kept up to date; Takes space, above all on a phone; Of no use to people who cannot see it: the words must say it too
 - Seen in: Meter reading and product registration forms, Card forms (where the security code is), NHS and GOV.UK say it in words
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/id-number-fields/number-shown-on-document.html (add `?state=back-of-card`, `?state=wrong-number`, `?state=passport`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/id-number-fields/previews/number-shown-on-document.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/id-number-fields/previews/number-shown-on-document-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/id-number-fields/number-shown-on-document.html (add `?state=back-of-card`, `?state=wrong-number`, `?state=passport`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/id-number-fields/previews/number-shown-on-document.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/id-number-fields/previews/number-shown-on-document-phone.jpg)
 
 ## Anatomy
 
@@ -75,7 +75,7 @@ The drawing stands on top, 300 px wide, and stays there while you scroll. With t
 
 ## Also consider
 
-- [National ID number field](https://mj1618.github.io/handfeel-ui-library/index/types/id-number-fields/national-id-field.md): One box that groups the number as printed and says when a digit is wrong.
-- [Fill from a photo](https://mj1618.github.io/handfeel-ui-library/index/types/id-number-fields/fill-from-photo.md): Take a photo of the paper, then check each number beside its cut-out.
-- [Field labels, help text and required marks](https://mj1618.github.io/handfeel-ui-library/index/types/field-labels.md): Tell people what a field wants and whether it can stay empty.
-- [ID photo capture](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/id-photo-capture.md) in Identity verification (ID and selfie): Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.
+- [National ID number field](https://mj1618.github.io/handfeel-ux-library/index/types/id-number-fields/national-id-field.md): One box that groups the number as printed and says when a digit is wrong.
+- [Fill from a photo](https://mj1618.github.io/handfeel-ux-library/index/types/id-number-fields/fill-from-photo.md): Take a photo of the paper, then check each number beside its cut-out.
+- [Field labels, help text and required marks](https://mj1618.github.io/handfeel-ux-library/index/types/field-labels.md): Tell people what a field wants and whether it can stay empty.
+- [ID photo capture](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/id-photo-capture.md) in Identity verification (ID and selfie): Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.

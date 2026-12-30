@@ -3,7 +3,7 @@
 
 Suburb, type, rent and bedrooms in a bar; every home is a card with picture, price and rooms.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The page before the listing on any site for homes, rooms, holiday stays, offices or vehicles, with twenty to many thousands of them
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everybody knows it: four fields and pictures; Price, rooms and size can be compared from card to card; The number of homes changes with every field, so nobody searches blind; When nothing fits, it says which one change helps
 - Costs: Says little about where a home is; Large pictures: three or six homes at a time at a desk, one on a phone; Good pictures decide who gets looked at
 - Seen in: Rightmove, Homely
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/property-cards-and-search.html (add `?state=filtered`, `?state=more-filters`, `?state=no-match`, `?state=emails-on`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/previews/property-cards-and-search.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/previews/property-cards-and-search-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/listing-detail-pages/property-cards-and-search.html (add `?state=filtered`, `?state=more-filters`, `?state=no-match`, `?state=emails-on`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/listing-detail-pages/previews/property-cards-and-search.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/listing-detail-pages/previews/property-cards-and-search-phone.jpg)
 
 ## Anatomy
 
@@ -78,7 +78,7 @@ The bar becomes one line that says what is chosen. It opens a sheet with the sam
 
 ## The same job elsewhere
 
-- phone: Map with the cards in a sheet, when people search on the way. See [Map with bottom sheet](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/map-with-bottom-sheet.md) in Map and list search pages: The map fills the screen. Pull a sheet up from the bottom for the list.
+- phone: Map with the cards in a sheet, when people search on the way. See [Map with bottom sheet](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/map-with-bottom-sheet.md) in Map and list search pages: The map fills the screen. Pull a sheet up from the bottom for the list.
 - tablet: Two columns of cards, the search bar on two lines.
 - tv: One row of large cards, left and right to choose, details below, “Send to phone” to ask.
 - email: New homes for a kept search: picture, price, rooms and suburb, three at most.
@@ -86,7 +86,7 @@ The bar becomes one line that says what is chosen. It opens a sheet with the sam
 
 ## Also consider
 
-- [Split map and list](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
-- [List first with map toggle](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/list-first-with-map-toggle.md) in Map and list search pages: A full-width list sorted by distance. One button swaps it for the map.
-- [Photo gallery with booking box](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/photo-gallery-with-booking-box.md): Pictures on top, text below, and a box beside it with your dates and the total.
-- [Search results pages](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md): Find the right thing among everything a search brought back.
+- [Split map and list](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
+- [List first with map toggle](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/list-first-with-map-toggle.md) in Map and list search pages: A full-width list sorted by distance. One button swaps it for the map.
+- [Photo gallery with booking box](https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages/photo-gallery-with-booking-box.md): Pictures on top, text below, and a box beside it with your dates and the total.
+- [Search results pages](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages.md): Find the right thing among everything a search brought back.

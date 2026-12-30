@@ -3,7 +3,7 @@
 
 One sentence says who can open it. Choose a wider or narrower audience below.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs.md
 Rebuild it with the product's own components. 
 
 - Best for: Products where a page is private, open to the company or open to anyone, and people must not get it wrong.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers who can see this in one line; Three choices instead of a list of names; Shows what changes before it changes
 - Costs: No say over single people: combine it with a list; One more press to confirm; Needs a list of people for the first choice
 - Seen in: Google Drive (General access), Figma (Audience), Notion (General access)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/audience-first.html (add `?state=company`, `?state=anyone`, `?state=changing`, `?state=closing`, `?state=not-allowed`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/audience-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/audience-first-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/share-dialogs/audience-first.html (add `?state=company`, `?state=anyone`, `?state=changing`, `?state=closing`, `?state=not-allowed`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/share-dialogs/previews/audience-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/share-dialogs/previews/audience-first-phone.jpg)
 
 ## Anatomy
 
@@ -84,12 +84,12 @@ A sheet from the bottom. The sentence stays on top, the role takes a line of its
 
 ## Also consider
 
-- [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md): Add names, choose view, comment or edit, and see everyone who has access.
-- [Publish to the web](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/publish-to-web.md): Make a public page from a private document, with a preview of what everybody will see.
-- [Invite link and domain join](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/link-or-domain.md) in Team members and invitations: Share one link, or let anybody with your company email join, within limits you set.
-- Alternative to [Share menu](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/share-menu.md): Copy the link, send it by email or text, show a QR code, or get the code to embed it.
-- Alternative to [Named collections](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/named-collections.md) in Saved items and wish list pages: Saved things sit in lists you name, each shown as a card with four pictures.
-- Alternative to [Share link with expiry and password](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/link-with-limits.md): One link with an end date and a password. See how often it was opened, or turn it off.
+- [Invite people with roles](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/people-and-roles.md): Add names, choose view, comment or edit, and see everyone who has access.
+- [Publish to the web](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/publish-to-web.md): Make a public page from a private document, with a preview of what everybody will see.
+- [Invite link and domain join](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/link-or-domain.md) in Team members and invitations: Share one link, or let anybody with your company email join, within limits you set.
+- Alternative to [Share menu](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/share-menu.md): Copy the link, send it by email or text, show a QR code, or get the code to embed it.
+- Alternative to [Named collections](https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages/named-collections.md) in Saved items and wish list pages: Saved things sit in lists you name, each shown as a card with four pictures.
+- Alternative to [Share link with expiry and password](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/link-with-limits.md): One link with an end date and a password. See how often it was opened, or turn it off.
 
 ## Tested by agents, not by people
 

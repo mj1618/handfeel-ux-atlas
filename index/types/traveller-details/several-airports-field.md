@@ -3,7 +3,7 @@
 
 Tick all airports within a distance. Each shows how far it is and what it usually saves.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who hunt for a good price and live between several airports.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Finds cheaper flights in one search; Time and price of the way are weighed together
 - Costs: More to read than a single field; Results have to say clearly which airport it is
 - Seen in: Google Flights
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/traveller-details/several-airports-field.html (add `?state=far`, `?state=limit`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/traveller-details/previews/several-airports-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/traveller-details/previews/several-airports-field-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/traveller-details/several-airports-field.html (add `?state=far`, `?state=limit`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/traveller-details/previews/several-airports-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/traveller-details/previews/several-airports-field-phone.jpg)
 
 ## Anatomy
 
@@ -75,6 +75,6 @@ The panel is a full sheet, the button stays at the bottom. The distance fills th
 
 ## Also consider
 
-- [Airport or city field](https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details/airport-or-city-field.md): Type a city, airport, station or code. Cities with several airports come as one group.
-- [Multi-select with chips](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/chips-in-the-field.md) in Multi-selects and tag inputs: Every pick becomes a removable chip inside the text field.
-- [Flexible dates search](https://mj1618.github.io/handfeel-ui-library/index/types/travel-search-forms/flexible-dates.md) in Travel search forms: Say a weekend in March or a week in May. You get the cheapest dates, not a calendar.
+- [Airport or city field](https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details/airport-or-city-field.md): Type a city, airport, station or code. Cities with several airports come as one group.
+- [Multi-select with chips](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/chips-in-the-field.md) in Multi-selects and tag inputs: Every pick becomes a removable chip inside the text field.
+- [Flexible dates search](https://mj1618.github.io/handfeel-ux-library/index/types/travel-search-forms/flexible-dates.md) in Travel search forms: Say a weekend in March or a week in May. You get the cheapest dates, not a calendar.

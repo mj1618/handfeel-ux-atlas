@@ -3,7 +3,7 @@
 
 Goals on top, cost beside sales for every channel, then what became of each email.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dashboards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small teams and owners who run ads, emails and referrals and decide each month where the money goes.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A channel that costs more than it brings is seen by its two bars; One rule for who gets the credit, in view and changeable; People without a known source are counted, so the total agrees with the member list; Emails show where people dropped out and which link they pressed
 - Costs: Needs costs from other services, which break now and then; The answer depends on the rule for credit: social ads look poor by last visit and good by first; First sales only: long-term value is not here; Opened is a guess
 - Seen in: Mailchimp (email reports with click map), Shopify (marketing performance), Google Analytics (traffic acquisition by channel), Bloomreach (email performance dashboard)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/marketing-dashboard.html (add `?state=by-campaign`, `?state=channel-open`, `?state=first-visit`, `?state=email-groups`, `?state=cost-missing`, `?state=no-campaigns`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/marketing-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/marketing-dashboard-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboards/marketing-dashboard.html (add `?state=by-campaign`, `?state=channel-open`, `?state=first-visit`, `?state=email-groups`, `?state=cost-missing`, `?state=no-campaigns`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboards/previews/marketing-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboards/previews/marketing-dashboard-phone.jpg)
 
 ## Anatomy
 
@@ -83,13 +83,13 @@ Goals two by two. A channel is three lines: name and cost each, the two bars, th
 ## The same job elsewhere
 
 - phone: Goals and channels as above; a finished email sends one notification with pressed and booked.
-- watch: New members of the goal as one ring. See [Figures on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/)
-- tv: New members and the running campaign on the office screen. See [Wall display dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/live-on-the-wall.md): A few very large numbers that update by themselves, for a screen on the wall.
-- email: A Monday message: goals, the best and the dearest channel. See [Written daily summary](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/the-day-in-sentences.md): A few sentences say how the day went. Press a phrase to see the numbers.
+- watch: New members of the goal as one ring. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/)
+- tv: New members and the running campaign on the office screen. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/live-on-the-wall.md): A few very large numbers that update by themselves, for a screen on the wall.
+- email: A Monday message: goals, the best and the dearest channel. See [Written daily summary](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/the-day-in-sentences.md): A few sentences say how the day went. Press a phrase to see the numbers.
 
 ## Also consider
 
-- [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md): Four key figures on top, one chart under them, one table at the end.
-- [One-page overview](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/one-page-overview.md) in Analytics report pages: Figures, one chart and four ranked lists. Press a row and the whole page follows.
-- [Filterable analytics overview](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen/filterable-analytics-overview.md) in Analytics screens: Four figures, one chart and four lists; press any row to narrow the whole page.
-- [Campaign calendar](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns/campaign-calendar.md) in Email campaigns and sequences: All campaigns on a month; drag to move them, and see how many emails one person gets.
+- [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/figures-then-detail.md): Four key figures on top, one chart under them, one table at the end.
+- [One-page overview](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/one-page-overview.md) in Analytics report pages: Figures, one chart and four ranked lists. Press a row and the whole page follows.
+- [Filterable analytics overview](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-screen/filterable-analytics-overview.md) in Analytics screens: Four figures, one chart and four lists; press any row to narrow the whole page.
+- [Campaign calendar](https://mj1618.github.io/handfeel-ux-library/index/types/campaigns/campaign-calendar.md) in Email campaigns and sequences: All campaigns on a month; drag to move them, and see how many emails one person gets.

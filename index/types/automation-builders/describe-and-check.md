@@ -3,7 +3,7 @@
 
 Write what should happen in your own words, then answer questions about the drafted steps.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with many kinds of steps, and people who know the result they want but not what the steps are called.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No need to know the names of steps; Changes are asked for in words too: wait 3 days instead; Vague words come back as a question, not as a silent guess
 - Costs: Needs a model, and can be wrong with confidence; What is not understood has to be said another way; It has to be read closely, which people skip
 - Seen in: Jira, Zapier, Shopify Flow
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/automation-builders/describe-and-check.html (add `?state=changed`, `?state=left-out`, `?state=empty`, `?state=drafting`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-builders/previews/describe-and-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-builders/previews/describe-and-check-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/automation-builders/describe-and-check.html (add `?state=changed`, `?state=left-out`, `?state=empty`, `?state=drafting`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/automation-builders/previews/describe-and-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/automation-builders/previews/describe-and-check-phone.jpg)
 
 ## Anatomy
 
@@ -84,18 +84,18 @@ The steps come first, with what was asked and Ask for a change below them. Answe
 ## The same job elsewhere
 
 - phone: The same page with the dictation key, steps first.
-- voice: Say it, hear the steps one by one, and cut in where one is wrong. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/)
-- terminal: The drafted steps are printed as a plan, commented on by line, then approved. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ui-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/plan-approval-prompt/)
+- voice: Say it, hear the steps one by one, and cut in where one is wrong. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/)
+- terminal: The drafted steps are printed as a plan, commented on by line, then approved. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/)
 - watch: Dictate the sentence, then check the draft on the phone.
 
 ## Also consider
 
-- [Vertical step builder](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/steps-downwards.md): Steps in one line from top to bottom; press a plus to add one, press a step to change it.
-- [Automation templates](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/ready-recipes.md): Pick a ready-made automation written as a sentence, fill in the blanks and turn it on.
-- [AI rule builder](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/describe-in-words.md) in Rule and condition builders: Type the rule in your own words and check how each phrase was understood.
-- [AI command bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
-- Alternative to [Conversational builder](https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup/conversational-builder.md) in AI assistant setup: Say what it should do. It drafts every part, and you accept or correct each one.
-- Alternative to [Rule written in plain words](https://mj1618.github.io/handfeel-ui-library/index/types/mail-rules/rule-in-plain-words.md) in Mail rules, spam and away replies: Write what should happen in one sentence, then press the messages it got wrong.
+- [Vertical step builder](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/steps-downwards.md): Steps in one line from top to bottom; press a plus to add one, press a step to change it.
+- [Automation templates](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/ready-recipes.md): Pick a ready-made automation written as a sentence, fill in the blanks and turn it on.
+- [AI rule builder](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/describe-in-words.md) in Rule and condition builders: Type the rule in your own words and check how each phrase was understood.
+- [AI command bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
+- Alternative to [Conversational builder](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/conversational-builder.md) in AI assistant setup: Say what it should do. It drafts every part, and you accept or correct each one.
+- Alternative to [Rule written in plain words](https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules/rule-in-plain-words.md) in Mail rules, spam and away replies: Write what should happen in one sentence, then press the messages it got wrong.
 
 ## Tested by agents, not by people
 

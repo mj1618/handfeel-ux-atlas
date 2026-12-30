@@ -3,7 +3,7 @@
 
 All projects as pictures of one size, each opening its own page.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Studios, builders, designers and makers whose work can be judged by sight.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Range and quality in one look; Everybody knows how it works; Copes with 6 or 30 projects; A filter helps those who look for one kind
 - Costs: Says nothing about cost or how you work until a project is opened; One weak picture lowers all of them; Cropping to one shape cuts tall and wide pictures; Looks like many other sites
 - Seen in: Pentagram (cards with name, one sentence and sector), Snøhetta (grid as one of three views)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/project-thumbnail-grid.html (add `?state=filtered`, `?state=project-open`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/project-thumbnail-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/project-thumbnail-grid-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-pages/project-thumbnail-grid.html (add `?state=filtered`, `?state=project-open`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-pages/previews/project-thumbnail-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-pages/previews/project-thumbnail-grid-phone.jpg)
 
 ## Anatomy
 
@@ -77,22 +77,22 @@ The first tile across the full width, the others in two columns. The filters are
 
 ## The same job elsewhere
 
-- phone: One large tile, then two columns; captions stay below the pictures. See [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
-- tablet: In a meeting: the grid on the left, the chosen project beside it, passed across the table. See [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/thumbnail-grid-with-details-panel.md) in Media library pages: Pictures on the left; press one and the panel on the right says all about it.
-- tv: One row of projects; the one in focus fills the background with its picture and name. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/)
+- phone: One large tile, then two columns; captions stay below the pictures. See [Uniform card grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
+- tablet: In a meeting: the grid on the left, the chosen project beside it, passed across the table. See [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ux-library/index/types/media-library-pages/thumbnail-grid-with-details-panel.md) in Media library pages: Pictures on the left; press one and the panel on the right says all about it.
+- tv: One row of projects; the one in focus fills the background with its picture and name. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
 - kiosk: In a showroom: the same tiles, larger, returning to the grid after a minute without a touch.
 - email: Three tiles with names and links in the first answer to an enquiry.
 
 ## Also consider
 
-- [Selected case studies](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/selected-case-studies.md): Three to five projects told in full on the page, each beside a large picture.
-- [Text list with image preview](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/text-list-with-image-preview.md): A sortable list of project names; the picture beside it follows the row you are on.
-- [Project matcher](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/projects-like-yours.md): Say what you plan and the budget; the closest projects come first, with the reason.
-- [Portfolio grid profile](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/portfolio-grid-profile.md) in Public profile pages: A page full of work pictures, with the person in one slim line on top.
-- [Masonry grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/masonry-columns.md) in Card grids: Uncropped pictures of any height fill columns without gaps.
-- Alternative to [Photo-led one-page site](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/photo-led-one-page-site.md) in Small business website pages: Large photos of the place and the work, with a booking bar that stays in view.
-- Alternative to [Before and after gallery](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/before-and-after-gallery.md): Each project is one picture with a handle; drag it to see the old state.
-- Alternative to [Full-screen slideshow portfolio](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/full-screen-slideshow-portfolio.md): One project fills the window; go on with arrows, keys or a swipe.
+- [Selected case studies](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages/selected-case-studies.md): Three to five projects told in full on the page, each beside a large picture.
+- [Text list with image preview](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages/text-list-with-image-preview.md): A sortable list of project names; the picture beside it follows the row you are on.
+- [Project matcher](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages/projects-like-yours.md): Say what you plan and the budget; the closest projects come first, with the reason.
+- [Portfolio grid profile](https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages/portfolio-grid-profile.md) in Public profile pages: A page full of work pictures, with the person in one slim line on top.
+- [Masonry grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/masonry-columns.md) in Card grids: Uncropped pictures of any height fill columns without gaps.
+- Alternative to [Photo-led one-page site](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/photo-led-one-page-site.md) in Small business website pages: Large photos of the place and the work, with a booking bar that stays in view.
+- Alternative to [Before and after gallery](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages/before-and-after-gallery.md): Each project is one picture with a handle; drag it to see the old state.
+- Alternative to [Full-screen slideshow portfolio](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages/full-screen-slideshow-portfolio.md): One project fills the window; go on with arrows, keys or a swipe.
 
 ## Tested by agents, not by people
 

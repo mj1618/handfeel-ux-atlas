@@ -3,7 +3,7 @@
 
 Approve first, then send in a separate step that starts slowly and can be stopped.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/campaigns.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/campaigns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Large or delicate mailings, and teams where one person writes and another is responsible.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Saying yes never sends anything; A stop in the first minute limits the harm; After a stop, only those who missed it get the corrected email
 - Costs: Two steps where one often would do; Somebody has to be there to press send; A slow start delays the last email by a minute
 - Seen in: Dotdigital, Klaviyo
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/campaigns/standby-then-go.html (add `?state=standing-by`, `?state=changed`, `?state=sending`, `?state=stopped`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/campaigns/previews/standby-then-go.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/campaigns/previews/standby-then-go-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/campaigns/standby-then-go.html (add `?state=standing-by`, `?state=changed`, `?state=sending`, `?state=stopped`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/campaigns/previews/standby-then-go.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/campaigns/previews/standby-then-go-phone.jpg)
 
 ## Anatomy
 
@@ -84,17 +84,17 @@ The question and its buttons come first, the email below. Stop sending fills the
 
 ## The same job elsewhere
 
-- watch: Approve or ask for a change after reading subject and number, and a large Stop while it sends. No first send from the wrist. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
-- phone: Opened from a message: the question on top, the email to scroll below, Approve near the thumb. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/confirmations-on-phone/)
-- panel: The same two acts for machines: choose the command, then execute within a time. See [Two-step command on a panel](https://mj1618.github.io/handfeel-ui-library/components/panel/confirmations-on-panel/component.json): Choose the machine and the command, read what will happen, then press Execute within 15 seconds. [Demo](https://mj1618.github.io/handfeel-ui-library/components/panel/confirmations-on-panel/)
-- terminal: A dry run prints the number and the list; a second command with that number sends. See [Confirm in a terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/confirmations-on-terminal/component.json): One file goes to the trash, a folder needs a y, and a live database needs its name typed. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/confirmations-on-terminal/)
+- watch: Approve or ask for a change after reading subject and number, and a large Stop while it sends. No first send from the wrist. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
+- phone: Opened from a message: the question on top, the email to scroll below, Approve near the thumb. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/confirmations-on-phone/)
+- panel: The same two acts for machines: choose the command, then execute within a time. See [Two-step command on a panel](https://mj1618.github.io/handfeel-ux-library/components/panel/confirmations-on-panel/component.json): Choose the machine and the command, read what will happen, then press Execute within 15 seconds. [Demo](https://mj1618.github.io/handfeel-ux-library/components/panel/confirmations-on-panel/)
+- terminal: A dry run prints the number and the list; a second command with that number sends. See [Confirm in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/confirmations-on-terminal/component.json): One file goes to the trash, a folder needs a y, and a live database needs its name typed. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/confirmations-on-terminal/)
 
 ## Also consider
 
-- [Approve, reject or ask](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
-- [Test run first](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/try-a-few-first.md) in Progress and long jobs: Run 10 first, look at the results, then run the other 1,240 or change something.
-- [Partial success result](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
-- [Send later and undo send](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/when-and-how.md) in Message composers: An arrow beside Send: tomorrow morning, or send and close. Undo for 10 seconds.
-- Alternative to [Campaign checklist setup](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns/who-what-when.md): One page with five parts, To, From, Subject, Email, Send time, each marked ready or missing.
-- Alternative to [Announcement with read receipts](https://mj1618.github.io/handfeel-ui-library/index/types/post-composers/announcement-with-read-receipts.md) in Post and broadcast composers: Only a few can write, everybody reads, and you see who has not read it yet.
-- Alternative to [Staged rollout](https://mj1618.github.io/handfeel-ui-library/index/types/experiments-rollouts/staged-rollout.md) in A/B tests and feature rollouts: Give a change to 5, 20, 50, then 100% of people, and take it back with one button.
+- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- [Test run first](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/try-a-few-first.md) in Progress and long jobs: Run 10 first, look at the results, then run the other 1,240 or change something.
+- [Partial success result](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
+- [Send later and undo send](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/when-and-how.md) in Message composers: An arrow beside Send: tomorrow morning, or send and close. Undo for 10 seconds.
+- Alternative to [Campaign checklist setup](https://mj1618.github.io/handfeel-ux-library/index/types/campaigns/who-what-when.md): One page with five parts, To, From, Subject, Email, Send time, each marked ready or missing.
+- Alternative to [Announcement with read receipts](https://mj1618.github.io/handfeel-ux-library/index/types/post-composers/announcement-with-read-receipts.md) in Post and broadcast composers: Only a few can write, everybody reads, and you see who has not read it yet.
+- Alternative to [Staged rollout](https://mj1618.github.io/handfeel-ux-library/index/types/experiments-rollouts/staged-rollout.md) in A/B tests and feature rollouts: Give a change to 5, 20, 50, then 100% of people, and take it back with one button.

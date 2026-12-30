@@ -3,7 +3,7 @@
 
 The video plays without sound when it is in view, with captions and the time left.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/social-posts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/social-posts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Short films of up to a minute: how something works, a visit, a greeting.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Understood without a press and without sound; One plays at a time, so the page stays calm; Pause, captions and sound in reach
 - Costs: Moves beside other content, which some people cannot bear; Uses data that nobody asked for; Captions have to be made
 - Seen in: Bluesky
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/social-posts/video-post.html (add `?state=paused`, `?state=sound-on`, `?state=not-playing`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-posts/previews/video-post.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-posts/previews/video-post-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/video-post.html (add `?state=paused`, `?state=sound-on`, `?state=not-playing`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/previews/video-post.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/previews/video-post-phone.jpg)
 
 ## Anatomy
 
@@ -82,13 +82,13 @@ The film goes to the edges of the card. All buttons in the bar have a 44 px targ
 
 ## The same job elsewhere
 
-- phone: For films only: one fills the screen, and a swipe brings the next. See [Full-screen one-at-a-time feed](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/full-screen-one-at-a-time-feed.md) in Feed pages: One post or film fills the screen; swipe up for the next.
+- phone: For films only: one fills the screen, and a swipe brings the next. See [Full-screen one-at-a-time feed](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/full-screen-one-at-a-time-feed.md) in Feed pages: One post or film fills the screen; swipe up for the next.
 - tv: Plays with sound at once, moved on with left and right.
 - car: Not shown while driving: only the name and the text are read out.
 
 ## Also consider
 
-- [Picture post](https://mj1618.github.io/handfeel-ui-library/index/types/social-posts/picture-post.md): The picture fills the width, one or up to four in a grid, with the text below.
-- [Silent looping video](https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages/silent-loop.md) in Videos inside a page: A few seconds repeat without sound and without a press; one button pauses them.
-- [Video with still picture and play button](https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages/still-with-play-button.md) in Videos inside a page: A chosen picture with a play button and the length; press it and it plays right there.
-- [Video and audio pages](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages.md): Watch or listen to a recording, find a moment in it again, and go on to the next one.
+- [Picture post](https://mj1618.github.io/handfeel-ux-library/index/types/social-posts/picture-post.md): The picture fills the width, one or up to four in a grid, with the text below.
+- [Silent looping video](https://mj1618.github.io/handfeel-ux-library/index/types/videos-in-pages/silent-loop.md) in Videos inside a page: A few seconds repeat without sound and without a press; one button pauses them.
+- [Video with still picture and play button](https://mj1618.github.io/handfeel-ux-library/index/types/videos-in-pages/still-with-play-button.md) in Videos inside a page: A chosen picture with a play button and the length; press it and it plays right there.
+- [Video and audio pages](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages.md): Watch or listen to a recording, find a moment in it again, and go on to the next one.

@@ -3,7 +3,7 @@
 
 Visits, tests, medicines and letters in one list by date. Filter by kind or search.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/health-record-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Long histories, several clinics, a new doctor, and questions such as “when was my last tetanus shot?”
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows what came after what; One place for entries from every clinic; Gaps are visible, with a way to fill them
 - Costs: Gets long: needs years, filters and search; What counts today has to be repeated: at the side, on a phone in one line on top; Values are inside the entries
 - Seen in: NHS Wales App, Elation Health, MedicalDirector Helix
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/medical-timeline.html (add `?state=letters-only`, `?state=first-visit`, `?state=child`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/medical-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/medical-timeline-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-record-pages/medical-timeline.html (add `?state=letters-only`, `?state=first-visit`, `?state=child`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-record-pages/previews/medical-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-record-pages/previews/medical-timeline-phone.jpg)
 
 ## Anatomy
 
@@ -82,15 +82,15 @@ Kinds and years become two strips that scroll sideways, with the search between 
 
 ## The same job elsewhere
 
-- phone: The same list, grouped by month, with kinds in a strip. See [Activity timeline with notes](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
+- phone: The same list, grouped by month, with kinds in a strip. See [Activity timeline with notes](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
 - tablet: Years and entries at the left, the open letter or result at the right.
 - voice: “When was my last tetanus shot?” answers with the date and the place.
 
 ## Also consider
 
-- [Health summary by topic](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/record-by-topic.md): Allergies on top, then a block each for medicines, conditions, results and more.
-- [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
-- [Project timeline](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/project-timeline-portal.md) in Client portal pages: All steps from start to finish, with dates, photos, today, and what each step needs.
+- [Health summary by topic](https://mj1618.github.io/handfeel-ux-library/index/types/health-record-pages/record-by-topic.md): Allergies on top, then a block each for medicines, conditions, results and more.
+- [Activity and timelines](https://mj1618.github.io/handfeel-ux-library/index/types/timelines.md): Show what has happened to something, and what comes next.
+- [Project timeline](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages/project-timeline-portal.md) in Client portal pages: All steps from start to finish, with dates, photos, today, and what each step needs.
 
 ## Tested by agents, not by people
 

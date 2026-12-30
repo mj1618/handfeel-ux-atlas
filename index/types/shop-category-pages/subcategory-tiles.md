@@ -3,7 +3,7 @@
 
 A picture tile for each subcategory, View all beside the title, and a few products below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shop-category-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shop-category-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Categories with four to twelve kinds that people can name: bedding, shoes, kitchen.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Understood at once, by everybody; All kinds fit on one screen; A good page to arrive at from a search engine
 - Costs: One page more before the products; No help if somebody does not know the names; Each kind needs a clear picture
 - Seen in: Ace Hardware (Outdoor Living), B&H Photo, HP laptops
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-category-pages/subcategory-tiles.html (add `?state=few`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-category-pages/previews/subcategory-tiles.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-category-pages/previews/subcategory-tiles-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/subcategory-tiles.html (add `?state=few`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/previews/subcategory-tiles.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/previews/subcategory-tiles-phone.jpg)
 
 ## Anatomy
 
@@ -75,8 +75,8 @@ Two tiles across, pictures a little lower, so that six kinds fit on the first sc
 
 ## Also consider
 
-- [Product grid with subcategory chips](https://mj1618.github.io/handfeel-ui-library/index/types/shop-category-pages/subcategory-chips.md): All products show at once; a strip of subcategories above them narrows the grid in place.
-- [Category page with a product row per subcategory](https://mj1618.github.io/handfeel-ui-library/index/types/shop-category-pages/shelves-per-subcategory.md): One row of products for each subcategory, each with See all, and a bar that jumps to a row.
-- [Shop by category tiles](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/category-tiles-first.md) in Shop home pages: A picture tile for each category, with links to its subcategories.
-- Alternative to [Category menu with side panel](https://mj1618.github.io/handfeel-ui-library/index/types/shop-category-pages/category-menu-panel.md): One button opens all departments at the left and everything in them at the right.
-- Alternative to [Category page with a buying guide](https://mj1618.github.io/handfeel-ui-library/index/types/shop-category-pages/category-with-buying-guide.md): Explains the two or three kinds in plain words, each with a button to its shelf.
+- [Product grid with subcategory chips](https://mj1618.github.io/handfeel-ux-library/index/types/shop-category-pages/subcategory-chips.md): All products show at once; a strip of subcategories above them narrows the grid in place.
+- [Category page with a product row per subcategory](https://mj1618.github.io/handfeel-ux-library/index/types/shop-category-pages/shelves-per-subcategory.md): One row of products for each subcategory, each with See all, and a bar that jumps to a row.
+- [Shop by category tiles](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/category-tiles-first.md) in Shop home pages: A picture tile for each category, with links to its subcategories.
+- Alternative to [Category menu with side panel](https://mj1618.github.io/handfeel-ux-library/index/types/shop-category-pages/category-menu-panel.md): One button opens all departments at the left and everything in them at the right.
+- Alternative to [Category page with a buying guide](https://mj1618.github.io/handfeel-ux-library/index/types/shop-category-pages/category-with-buying-guide.md): Explains the two or three kinds in plain words, each with a button to its shelf.

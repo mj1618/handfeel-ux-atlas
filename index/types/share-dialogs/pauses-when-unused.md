@@ -3,7 +3,7 @@
 
 Shows when each person last opened it. After 90 days without use, access pauses.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Lists go stale because removing people feels risky, and a fixed end date cuts off people who still need it. Here use decides, and coming back costs one press. Closest: Microsoft Entra, where an admin's review blocks guests who do not sign in, and Android, which resets permissions of unused apps. We found neither for a single document. Weak where people come once a year, do not want their last visit seen, or a stolen account wakes old access: then let the owner say yes first.
@@ -12,8 +12,8 @@ A new idea of this library, not seen in a product yet. Lists go stale because re
 - Avoid when: Access must end on a fixed day, as in a contract: use link-with-limits. Or people open it once a year and it has to work at once.
 - Gains: The list of who can open it stays true without cleaning up; A wrong guess costs that person one press, not a request; The owner sees who came back after a long time
 - Costs: The product has to know when each person last opened it; The owner sees when colleagues last looked; It does not stop somebody who should be out: remove them; People who come rarely meet a page in between; A listed project still lets its paused members in
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/pauses-when-unused.html (add `?state=nobody-paused`, `?state=came-back`, `?state=shorter-time`, `?state=never`, `?state=removed`, `?state=many`, `?state=paused-person`, `?state=wake-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/pauses-when-unused.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/pauses-when-unused-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/share-dialogs/pauses-when-unused.html (add `?state=nobody-paused`, `?state=came-back`, `?state=shorter-time`, `?state=never`, `?state=removed`, `?state=many`, `?state=paused-person`, `?state=wake-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/share-dialogs/previews/pauses-when-unused.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/share-dialogs/previews/pauses-when-unused-phone.jpg)
 
 ## Anatomy
 
@@ -99,10 +99,10 @@ A sheet from the bottom. The role moves under the field. Rows are 60 px high and
 
 ## Also consider
 
-- [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md): Add names, choose view, comment or edit, and see everyone who has access.
-- [Share link with expiry and password](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/link-with-limits.md): One link with an end date and a password. See how often it was opened, or turn it off.
-- [Access by source](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/where-access-comes-from.md): Shows how each person gets in: added, through the project, or by working here.
-- [Request access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/ask-to-get-in.md): Somebody without access asks for it. The owner lets them in or says no.
+- [Invite people with roles](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/people-and-roles.md): Add names, choose view, comment or edit, and see everyone who has access.
+- [Share link with expiry and password](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/link-with-limits.md): One link with an end date and a password. See how often it was opened, or turn it off.
+- [Access by source](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/where-access-comes-from.md): Shows how each person gets in: added, through the project, or by working here.
+- [Request access](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/ask-to-get-in.md): Somebody without access asks for it. The owner lets them in or says no.
 
 ## Tested by agents, not by people
 

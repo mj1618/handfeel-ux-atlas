@@ -3,7 +3,7 @@
 
 All notes in a list on the left, newest first; the one you choose opens beside it, ready to edit.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notes-apps.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A notes page in any product, and any collection of texts that people open again and again.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Known to everybody from phone and computer; Moving through notes is one arrow key; Works the same with ten notes and with two thousand
 - Costs: You see one note at a time; A note lives in one folder only; Long titles and first lines decide whether you recognise a note
 - Seen in: Apple Notes
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/notes-apps/list-and-note.html (add `?state=folders`, `?state=search`, `?state=nothing-found`, `?state=empty`, `?state=offline`, `?state=deleted`, `?state=many`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/notes-apps/previews/list-and-note.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/notes-apps/previews/list-and-note-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/list-and-note.html (add `?state=folders`, `?state=search`, `?state=nothing-found`, `?state=empty`, `?state=offline`, `?state=deleted`, `?state=many`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/previews/list-and-note.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/previews/list-and-note-phone.jpg)
 
 ## Anatomy
 
@@ -80,16 +80,16 @@ The list fills the screen. A row opens the note over it, with “Notes” at the
 
 ## The same job elsewhere
 
-- phone: List first, the note slides over it. See [List and detail on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/list-and-detail-on-phone/)
-- tablet: Both columns when wide, the list slides in when upright. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/)
-- watch: Pinned and newest notes to read, new ones by voice. See [List on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/)
+- phone: List first, the note slides over it. See [List and detail on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/)
+- tablet: Both columns when wide, the list slides in when upright. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/)
+- watch: Pinned and newest notes to read, new ones by voice. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
 - voice: “Take a note”, and “read my note about the alarm”.
 
 ## Also consider
 
-- [Note cards](https://mj1618.github.io/handfeel-ui-library/index/types/notes-apps/note-cards.md): Every note is a card on one wall, as high as its text. Write in the box on top.
-- [Tags sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/notes-apps/tags-sidebar.md): All tags with their number of notes on the left. Press one to see its notes, then narrow down.
-- [One field to search and create](https://mj1618.github.io/handfeel-ui-library/index/types/notes-apps/search-or-create.md): Type: notes with those words show up. If yours is not there, Enter makes it.
-- [Wiki page with page tree](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/wiki-page-with-page-tree.md) in Team wiki pages: All pages in a folding tree at the left, the open page beside it.
-- Alternative to [Quick note over any page](https://mj1618.github.io/handfeel-ui-library/index/types/notes-apps/quick-note.md): A small note opens in the corner of any page and remembers what you were looking at.
-- Alternative to [Daily notes with linked pages](https://mj1618.github.io/handfeel-ui-library/index/types/notes-apps/daily-notes-with-links.md): One page per day, today on top. Type [[ to link a name, and its page collects every mention.
+- [Note cards](https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps/note-cards.md): Every note is a card on one wall, as high as its text. Write in the box on top.
+- [Tags sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps/tags-sidebar.md): All tags with their number of notes on the left. Press one to see its notes, then narrow down.
+- [One field to search and create](https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps/search-or-create.md): Type: notes with those words show up. If yours is not there, Enter makes it.
+- [Wiki page with page tree](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages/wiki-page-with-page-tree.md) in Team wiki pages: All pages in a folding tree at the left, the open page beside it.
+- Alternative to [Quick note over any page](https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps/quick-note.md): A small note opens in the corner of any page and remembers what you were looking at.
+- Alternative to [Daily notes with linked pages](https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps/daily-notes-with-links.md): One page per day, today on top. Type [[ to link a name, and its page collects every mention.

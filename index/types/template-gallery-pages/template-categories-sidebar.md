@@ -3,7 +3,7 @@
 
 Purposes at the left; the chosen one lists its templates with a line on when to use each.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Work tools with 20 to some hundreds of templates, where people arrive with a task and need to know which template fits it
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows the whole range at a glance; The line on when to use it settles close calls; Room for suggestions with a reason
 - Costs: Fewer templates in view: four or five at a time; Categories overlap, so some templates appear twice; Somebody has to write and keep a good line for each
 - Seen in: Sprig, Notion (categories with counts), Taskade (browse by category)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/template-categories-sidebar.html (add `?state=category`, `?state=suggested`, `?state=search`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/previews/template-categories-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/previews/template-categories-sidebar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/template-gallery-pages/template-categories-sidebar.html (add `?state=category`, `?state=suggested`, `?state=search`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/template-gallery-pages/previews/template-categories-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/template-gallery-pages/previews/template-categories-sidebar-phone.jpg)
 
 ## Anatomy
 
@@ -79,15 +79,15 @@ The purposes become one row of round buttons that scrolls sideways, with the cho
 ## The same job elsewhere
 
 - phone: Purposes as a row that scrolls sideways above one list.
-- tablet: Sidebar and list side by side; upright, the sidebar becomes the row. See [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- tablet: Sidebar and list side by side; upright, the sidebar becomes the row. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - voice: Asks for the kind of work, reads three names with their lines, and starts the chosen one.
 
 ## Also consider
 
-- [Template grid with filters](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-grid-with-filters.md): A grid of filled-in previews, with search, filters and sorting on top.
-- [Template preview and use](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-preview-and-use.md): Names at the left, a large live preview at the right that takes your name and dates.
-- [Category directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/category-directory.md) in Directory pages: Shows every category with its count. Pick one to see the entries.
-- Alternative to [Choose the type, then its own form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/pick-the-kind-first.md) in Form layouts: First choose a type from a short page. The next page asks only what that type needs.
+- [Template grid with filters](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/template-grid-with-filters.md): A grid of filled-in previews, with search, filters and sorting on top.
+- [Template preview and use](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/template-preview-and-use.md): Names at the left, a large live preview at the right that takes your name and dates.
+- [Category directory](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/category-directory.md) in Directory pages: Shows every category with its count. Pick one to see the entries.
+- Alternative to [Choose the type, then its own form](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/pick-the-kind-first.md) in Form layouts: First choose a type from a short page. The next page asks only what that type needs.
 
 ## Tested by agents, not by people
 

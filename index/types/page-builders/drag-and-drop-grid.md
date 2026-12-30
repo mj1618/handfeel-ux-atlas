@@ -3,7 +3,7 @@
 
 Put every heading, text and picture anywhere on a grid, with a separate layout for phones.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/page-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/page-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Designers and keen owners who want a page that looks like no other: portfolios, events, campaign pages.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Almost any layout is possible; Parts may overlap on purpose; Dragging needs no explanation
 - Costs: Two layouts to look after, computer and phone; Easy to make a page that looks untidy; The most work to build of all the options
 - Seen in: Squarespace Fluid Engine: the grid appears while dragging, G keeps it visible, the phone has its own layout, Hostinger website builder: the phone layout follows by itself until somebody moves a part
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/drag-and-drop-grid.html (add `?state=moving`, `?state=phone-layout`, `?state=overlap`, `?state=hidden-on-phone`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/previews/drag-and-drop-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/previews/drag-and-drop-grid-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/page-builders/drag-and-drop-grid.html (add `?state=moving`, `?state=phone-layout`, `?state=overlap`, `?state=hidden-on-phone`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/page-builders/previews/drag-and-drop-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/page-builders/previews/drag-and-drop-grid-phone.jpg)
 
 ## Anatomy
 
@@ -83,15 +83,15 @@ Only the phone layout can be arranged here. Computer shows a small picture of th
 
 ## The same job elsewhere
 
-- phone: Resizing a part in whole squares with a finger. Whole pages are better ordered with Up and Down. See [Breakpoint Widget Resizer](https://mj1618.github.io/handfeel-ui-library/components/phone/breakpoint-widget-resizer/component.json): Hold a home-screen widget, drag the dots on its outline, and watch it re-compose at every grid size. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/breakpoint-widget-resizer/)
+- phone: Resizing a part in whole squares with a finger. Whole pages are better ordered with Up and Down. See [Breakpoint Widget Resizer](https://mj1618.github.io/handfeel-ux-library/components/phone/breakpoint-widget-resizer/component.json): Hold a home-screen widget, drag the dots on its outline, and watch it re-compose at every grid size. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/breakpoint-widget-resizer/)
 - tablet: The full editor. Handles of 44 px, and a second finger holds the part in its column.
 - spatial: Parts are picked up by hand and put on a page that hangs in the room, with the same grid.
 
 ## Also consider
 
-- [Section-based page builder](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/section-builder.md): Build a page from ready sections: a list at the left, the page in the middle, settings at the right.
-- [Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md): See how things are going and where to look next.
-- [Form and field builders](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders.md): Let someone make a form, or add fields to records, without help and without losing answers.
-- Alternative to [Block inserter](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/add-a-block.md): Press the plus between two parts and pick a block by its picture. It lands right there.
-- Alternative to [Drag-and-drop form builder](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/drag-and-drop-builder.md) in Form and field builders: Drag questions from the left onto the real form, and set the chosen one at the right.
-- Alternative to [Artboard with pages](https://mj1618.github.io/handfeel-ui-library/index/types/canvas-editors/artboard.md) in Canvas, whiteboard and drawing editors: A page with real edges on a larger surface: place, size, and export what is on it.
+- [Section-based page builder](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/section-builder.md): Build a page from ready sections: a list at the left, the page in the middle, settings at the right.
+- [Dashboards](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards.md): See how things are going and where to look next.
+- [Form and field builders](https://mj1618.github.io/handfeel-ux-library/index/types/form-builders.md): Let someone make a form, or add fields to records, without help and without losing answers.
+- Alternative to [Block inserter](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/add-a-block.md): Press the plus between two parts and pick a block by its picture. It lands right there.
+- Alternative to [Drag-and-drop form builder](https://mj1618.github.io/handfeel-ux-library/index/types/form-builders/drag-and-drop-builder.md) in Form and field builders: Drag questions from the left onto the real form, and set the chosen one at the right.
+- Alternative to [Artboard with pages](https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors/artboard.md) in Canvas, whiteboard and drawing editors: A page with real edges on a larger surface: place, size, and export what is on it.

@@ -3,7 +3,7 @@
 
 One tab per language. Choose Python once and every example shows Python.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/code-blocks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/code-blocks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: API and SDK docs with two to six languages, and install commands for several package tools.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People see only their own language; One choice for the whole site; A link can open the page in a language
 - Costs: Every example has to be written and tested in every language; The page changes height when the language changes; Gaps need an explanation
 - Seen in: Docusaurus, Mintlify
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/code-blocks/code-language-tabs.html (add `?state=python`, `?state=missing`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/code-blocks/previews/code-language-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/code-blocks/previews/code-language-tabs-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/code-blocks/code-language-tabs.html (add `?state=python`, `?state=missing`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/code-blocks/previews/code-language-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/code-blocks/previews/code-language-tabs-phone.jpg)
 
 ## Anatomy
 
@@ -74,7 +74,7 @@ A select with the language name replaces the tabs, so all languages are one pres
 
 ## Also consider
 
-- [Code block with copy button](https://mj1618.github.io/handfeel-ui-library/index/types/code-blocks/copyable-code-block.md): A box with code and a Copy button that takes the code only, not the $ or line numbers.
-- [Two-column API reference](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/two-column-api-reference.md) in Documentation pages: The explanation on the left, the matching request and response on the right.
-- [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md): Switch between sections of the same page or record.
-- Alternative to [Install command to copy](https://mj1618.github.io/handfeel-ui-library/index/types/download-pages/install-command.md) in Download pages: One line for your terminal with a Copy button, for each system and package tool.
+- [Code block with copy button](https://mj1618.github.io/handfeel-ux-library/index/types/code-blocks/copyable-code-block.md): A box with code and a Copy button that takes the code only, not the $ or line numbers.
+- [Two-column API reference](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages/two-column-api-reference.md) in Documentation pages: The explanation on the left, the matching request and response on the right.
+- [Tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs.md): Switch between sections of the same page or record.
+- Alternative to [Install command to copy](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages/install-command.md) in Download pages: One line for your terminal with a Copy button, for each system and package tool.

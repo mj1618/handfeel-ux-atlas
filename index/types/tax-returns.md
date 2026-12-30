@@ -5,7 +5,7 @@ See where each figure comes from, fix what is odd and lodge in time.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 5 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: tax return preparation, tax report, VAT return, GST return, BAS, activity statement, sales tax return, lodge tax, file tax return, tax filing, tax calendar.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -30,27 +30,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Return boxes with their entries (`boxes-with-entries`)
 
 The boxes of the return at the left; press one to see and fix the entries behind it. Best for: Bookkeepers and accountants who prepare a return from the books every month or quarter. Avoid when: The person does not know what the boxes mean: ask questions instead.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/tax-returns/boxes-with-entries.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/tax-returns/previews/boxes-with-entries.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/tax-returns/previews/boxes-with-entries-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/tax-returns/boxes-with-entries.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/tax-returns/boxes-with-entries.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/tax-returns/previews/boxes-with-entries.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/tax-returns/previews/boxes-with-entries-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/accounting/tax-returns/boxes-with-entries.html)
 
 ### 2. Step-by-step tax return (`step-by-step-return`)
 
 One plain question per page, with your figures under it, and the amount to pay always shown. Best for: Owners who do their own return a few times a year. Avoid when: Accountants do many returns a day: five pages each are too slow.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/tax-returns/step-by-step-return.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/tax-returns/previews/step-by-step-return.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/tax-returns/previews/step-by-step-return-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/tax-returns/step-by-step-return.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/tax-returns/step-by-step-return.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/tax-returns/previews/step-by-step-return.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/tax-returns/previews/step-by-step-return-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/accounting/tax-returns/step-by-step-return.html)
 
 ### 3. Tax returns and due dates (`returns-and-due-dates`)
 
 Every return by due date: what to do next, what is lodged, what is paid, and what to set aside. Best for: Businesses with several kinds of return, and as the first page of the tax part. Avoid when: There is one return a year: a reminder is enough.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/tax-returns/returns-and-due-dates.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/tax-returns/previews/returns-and-due-dates.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/tax-returns/previews/returns-and-due-dates-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/tax-returns/returns-and-due-dates.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/tax-returns/returns-and-due-dates.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/tax-returns/previews/returns-and-due-dates.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/tax-returns/previews/returns-and-due-dates-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/accounting/tax-returns/returns-and-due-dates.html)
 
 ### 4. Tax form look-alike (`tax-form-look-alike`)
 
 The official form on screen, filled from the books; press a figure to see what it is made of. Best for: Accountants and owners who know the form, compare it with paper or have to sign it. Avoid when: The form changes often, or people do not know it and only want to get it done.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/tax-returns/tax-form-look-alike.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/tax-returns/previews/tax-form-look-alike.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/tax-returns/previews/tax-form-look-alike-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/tax-returns/tax-form-look-alike.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/tax-returns/tax-form-look-alike.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/tax-returns/previews/tax-form-look-alike.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/tax-returns/previews/tax-form-look-alike-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/accounting/tax-returns/tax-form-look-alike.html)
 
 ### 5. Checks before lodging (`checks-before-lodging`)
 
 Only the entries that look wrong, each with proof, a fix and what it does to the tax. Best for: Books that are mostly right, and people who check many returns. Avoid when: The checks are weak: an empty list then promises more than it knows.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/tax-returns/checks-before-lodging.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/tax-returns/previews/checks-before-lodging.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/tax-returns/previews/checks-before-lodging-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/tax-returns/checks-before-lodging.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/tax-returns/checks-before-lodging.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/tax-returns/previews/checks-before-lodging.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/tax-returns/previews/checks-before-lodging-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/accounting/tax-returns/checks-before-lodging.html)
 
 ## Pitfalls
 
@@ -66,6 +66,6 @@ Only the entries that look wrong, each with proof, a fix and what it does to the
 
 ## Often used with it
 
-[Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md), [Chart of accounts](https://mj1618.github.io/handfeel-ui-library/index/types/chart-of-accounts.md), [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md)
+[Accounting screens](https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses.md), [Chart of accounts](https://mj1618.github.io/handfeel-ux-library/index/types/chart-of-accounts.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=tax-returns. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/tax-returns.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=tax-returns. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/tax-returns.json

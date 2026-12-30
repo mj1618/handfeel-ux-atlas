@@ -3,7 +3,7 @@
 
 One sun or moon button in the bar changes the whole page at once.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/light-dark-switches.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/light-dark-switches.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Websites, docs, blogs and small tools, with or without an account.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press, no menu; Known from thousands of sites; Follows the device until somebody presses it
 - Costs: Does not show that it follows the device; A sun can mean "it is light" or "make it light": the tooltip has to say it; Takes a place in the bar for something used rarely
 - Seen in: web.dev, Documentation sites and blogs
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/light-dark-switches/one-button.html (add `?state=dark`, `?state=first-load`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/light-dark-switches/previews/one-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/light-dark-switches/previews/one-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/light-dark-switches/one-button.html (add `?state=dark`, `?state=first-load`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/light-dark-switches/previews/one-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/light-dark-switches/previews/one-button-phone.jpg)
 
 ## Anatomy
 
@@ -65,14 +65,14 @@ The same button in the top bar. When the bar has only a menu button, a full-widt
 ## The same job elsewhere
 
 - phone: A row with moon and words in the site menu, 48 px high.
-- car: Dims the whole dashboard except speed with one press. See [Night Panel Cluster](https://mj1618.github.io/handfeel-ui-library/components/car/night-panel-cluster/component.json): Press one button and the dashboard goes dark except for speed. Other gauges wake only when they need you. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/night-panel-cluster/)
+- car: Dims the whole dashboard except speed with one press. See [Night Panel Cluster](https://mj1618.github.io/handfeel-ux-library/components/car/night-panel-cluster/component.json): Press one button and the dashboard goes dark except for speed. Other gauges wake only when they need you. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/night-panel-cluster/)
 - tv: A row in Settings. TVs are dark by default, so few need it.
 - kiosk: Leave it out: the screen is set by whoever runs it, or by a light sensor.
 
 ## Also consider
 
-- [Light, dark or system](https://mj1618.github.io/handfeel-ui-library/index/types/light-dark-switches/light-dark-or-system.md): Three buttons in a row: light, dark, or the same as your device.
-- [Theme in the account menu](https://mj1618.github.io/handfeel-ui-library/index/types/light-dark-switches/item-in-the-account-menu.md): Press your picture and choose light, dark or same as device in the menu.
-- [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md): Let someone turn things on or off, or tick any number of choices.
-- Alternative to [Dark mode schedule](https://mj1618.github.io/handfeel-ui-library/index/types/light-dark-switches/by-the-clock.md): Goes dark at sunset or at hours you set, and can be put off for tonight.
-- Alternative to [Dark app, light page](https://mj1618.github.io/handfeel-ui-library/index/types/light-dark-switches/dark-app-light-page.md): The app goes dark but the document stays white, with a switch of its own.
+- [Light, dark or system](https://mj1618.github.io/handfeel-ux-library/index/types/light-dark-switches/light-dark-or-system.md): Three buttons in a row: light, dark, or the same as your device.
+- [Theme in the account menu](https://mj1618.github.io/handfeel-ux-library/index/types/light-dark-switches/item-in-the-account-menu.md): Press your picture and choose light, dark or same as device in the menu.
+- [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches.md): Let someone turn things on or off, or tick any number of choices.
+- Alternative to [Dark mode schedule](https://mj1618.github.io/handfeel-ux-library/index/types/light-dark-switches/by-the-clock.md): Goes dark at sunset or at hours you set, and can be put off for tonight.
+- Alternative to [Dark app, light page](https://mj1618.github.io/handfeel-ux-library/index/types/light-dark-switches/dark-app-light-page.md): The app goes dark but the document stays white, with a switch of its own.

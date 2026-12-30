@@ -3,7 +3,7 @@
 
 Type or paste a colour code, or press the square and drag to a colour.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/colour-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Brand settings, page and email editors, design tools: people who have a code, or want any colour
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Exact: the code from the brand guide goes in as it is; Any colour can be reached, also by eye; Small when closed: one line in a form
 - Costs: First-time users miss that the square and the slider work together; Easy to choose a colour on which nothing can be read, and it does not say so; Two people never pick the same blue by eye
 - Seen in: React Aria (field, area, slider and swatches on one value), GitHub (hex code with a random button for labels), Google Docs (custom colour by code or eyedropper)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/full-picker.html (add `?state=in-a-form`, `?state=pasted-value`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/previews/full-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/previews/full-picker-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/colour-pickers/full-picker.html (add `?state=in-a-form`, `?state=pasted-value`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/colour-pickers/previews/full-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/colour-pickers/previews/full-picker-phone.jpg)
 
 ## Anatomy
 
@@ -80,16 +80,16 @@ The panel is a sheet from the bottom with a higher area (200 px), a thumb of 28 
 ## The same job elsewhere
 
 - phone: The panel as a bottom sheet with its own code field.
-- home: Drag on a colour wheel and the lamp itself is the preview. See [Lamp Stacking Colour Wheel](https://mj1618.github.io/handfeel-ui-library/components/phone/lamp-stacking-colour-wheel/component.json): Drag lamp pins around one colour wheel, drop them on each other to stack, and move the whole stack as one light. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/lamp-stacking-colour-wheel/)
-- tablet: Colour picked from a dial beside the drawing. See [On-Canvas Tool Wheel](https://mj1618.github.io/handfeel-ui-library/components/tablet/canvas-tool-wheel/component.json): Switch brushes, flick size, opacity and smoothing, and pick colour from one ringed dial beside your drawing. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/canvas-tool-wheel/)
+- home: Drag on a colour wheel and the lamp itself is the preview. See [Lamp Stacking Colour Wheel](https://mj1618.github.io/handfeel-ux-library/components/phone/lamp-stacking-colour-wheel/component.json): Drag lamp pins around one colour wheel, drop them on each other to stack, and move the whole stack as one light. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/lamp-stacking-colour-wheel/)
+- tablet: Colour picked from a dial beside the drawing. See [On-Canvas Tool Wheel](https://mj1618.github.io/handfeel-ux-library/components/tablet/canvas-tool-wheel/component.json): Switch brushes, flick size, opacity and smoothing, and pick colour from one ringed dial beside your drawing. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/canvas-tool-wheel/)
 - terminal: Takes the code as an option and prints a block in that colour to confirm.
 
 ## Also consider
 
-- [Brand colour with contrast check](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/contrast-checked.md): Says where text in or on your colour is hard to read, and fixes it in one press.
-- [Colours from your logo](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/from-logo.md): Upload your logo and choose from the colours found in it.
-- [Swatch palette](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/preset-swatches.md): A small grid of ready colours. Press one and it is chosen.
-- Alternative to [Text colour menu](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/text-colour-menu.md): A toolbar button puts on the last colour. Its arrow opens brand and standard colours.
+- [Brand colour with contrast check](https://mj1618.github.io/handfeel-ux-library/index/types/colour-pickers/contrast-checked.md): Says where text in or on your colour is hard to read, and fixes it in one press.
+- [Colours from your logo](https://mj1618.github.io/handfeel-ux-library/index/types/colour-pickers/from-logo.md): Upload your logo and choose from the colours found in it.
+- [Swatch palette](https://mj1618.github.io/handfeel-ux-library/index/types/colour-pickers/preset-swatches.md): A small grid of ready colours. Press one and it is chosen.
+- Alternative to [Text colour menu](https://mj1618.github.io/handfeel-ux-library/index/types/colour-pickers/text-colour-menu.md): A toolbar button puts on the last colour. Its arrow opens brand and standard colours.
 
 ## Tested by agents, not by people
 

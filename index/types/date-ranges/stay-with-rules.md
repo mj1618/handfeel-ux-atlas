@@ -3,7 +3,7 @@
 
 Pick a first day, and the calendar marks which days you can leave, with prices.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges.md
 Rebuild it with the product's own components. 
 
 - Best for: Hotels, holiday homes, hire and other stays with prices per night, shortest stays and booked days.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Only possible stays can be chosen; A blocked day says why and offers days that work; Price and total are seen while choosing
 - Costs: Needs price and state of every night before it can be drawn; Takes the width of a page on a desktop; The rules have to be explained in a few words; To change one end, people must press its box first; a day alone starts a new stay
 - Seen in: Airbnb, WooCommerce Accommodation Bookings, DayPicker
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/stay-with-rules.html (add `?state=pick-start`, `?state=pick-end`, `?state=too-short`, `?state=sunday`, `?state=booked-in-between`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/previews/stay-with-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/previews/stay-with-rules-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/date-ranges/stay-with-rules.html (add `?state=pick-start`, `?state=pick-end`, `?state=too-short`, `?state=sunday`, `?state=booked-in-between`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-ranges/previews/stay-with-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-ranges/previews/stay-with-rules-phone.jpg)
 
 ## Anatomy
 
@@ -89,12 +89,12 @@ Check in and Check out stand on top, then one month with 44 px days, then the an
 
 ## Also consider
 
-- [Start and end date fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/start-and-end-fields.md): Two date fields side by side, typed or filled one after the other from one calendar.
-- [Inline calendar with availability](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/days-explained.md) in Date and time fields: An always open month where each day shows seats left, Full or Closed.
-- [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
-- [Travel and availability results pages](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages.md): Choose a flight, train or room by time, price and what is included.
-- Alternative to [Where, when, who search bar](https://mj1618.github.io/handfeel-ui-library/index/types/travel-search-forms/where-when-who-bar.md) in Travel search forms: Three parts in one bar. Finish one and the next opens. It shrinks to one line above the results.
-- Alternative to [Guest and passenger picker](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/guest-picker.md) in Number, money and slider fields: One field reads "2 adults, 1 child"; press it for a plus and minus per kind.
+- [Start and end date fields](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/start-and-end-fields.md): Two date fields side by side, typed or filled one after the other from one calendar.
+- [Inline calendar with availability](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/days-explained.md) in Date and time fields: An always open month where each day shows seats left, Full or Closed.
+- [Calendar then time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
+- [Travel and availability results pages](https://mj1618.github.io/handfeel-ux-library/index/types/availability-results-pages.md): Choose a flight, train or room by time, price and what is included.
+- Alternative to [Where, when, who search bar](https://mj1618.github.io/handfeel-ux-library/index/types/travel-search-forms/where-when-who-bar.md) in Travel search forms: Three parts in one bar. Finish one and the next opens. It shrinks to one line above the results.
+- Alternative to [Guest and passenger picker](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/guest-picker.md) in Number, money and slider fields: One field reads "2 adults, 1 child"; press it for a plus and minus per kind.
 
 ## Tested by agents, not by people
 

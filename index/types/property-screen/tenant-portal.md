@@ -3,7 +3,7 @@
 
 The tenant’s own page: pay the rent, report a repair, and see who comes when.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/property-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/property-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Tenants of an agency or a landlord with more than a few homes, mostly on a phone
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Fewer calls: the next visit, the amount and the lease are on one page; A report arrives with place, photo and permission to use the key; In an emergency the page says what to do before it asks anything
 - Costs: Advice per problem has to be written and kept right for each building; Online payment brings fees, refunds and failed payments; People who do not use it still ring, so both ways must end in the same list
 - Seen in: Fixflo repair reporting (tiles, problem, advice, then details), August for tenants (this month’s rent, repairs, documents), Re-Leased, Buildium and Rentvine tenant portals
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/property-screen/tenant-portal.html (add `?state=reporting`, `?state=urgent`, `?state=tracked`, `?state=rent-late`, `?state=nothing-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/property-screen/previews/tenant-portal.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/property-screen/previews/tenant-portal-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/property-screen/tenant-portal.html (add `?state=reporting`, `?state=urgent`, `?state=tracked`, `?state=rent-late`, `?state=nothing-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/property-screen/previews/tenant-portal.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/property-screen/previews/tenant-portal-phone.jpg)
 
 ## Anatomy
 
@@ -82,20 +82,20 @@ The normal case. One column: a line that rings the emergency number, rent, repai
 
 ## The same job elsewhere
 
-- phone: The same page is the phone page. A changed visit and “The plumber is on the way” are notifications. See [Order tracking on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/status-trackers-on-phone/component.json): The arrival time stays on the lock screen; one tap opens the map, the steps and where to leave it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/status-trackers-on-phone/)
-- watch: The next visit with its hour, and a button that rings. See [Order tracking on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/status-trackers-on-watch/component.json): One order fills the screen: minutes left in a ring of steps. Turn the crown for the next, answer a delay with a tap. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/status-trackers-on-watch/)
+- phone: The same page is the phone page. A changed visit and “The plumber is on the way” are notifications. See [Order tracking on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/status-trackers-on-phone/component.json): The arrival time stays on the lock screen; one tap opens the map, the steps and where to leave it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/status-trackers-on-phone/)
+- watch: The next visit with its hour, and a button that rings. See [Order tracking on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/status-trackers-on-watch/component.json): One order fills the screen: minutes left in a ring of steps. Turn the crown for the next, answer a delay with a tap. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/status-trackers-on-watch/)
 - voice: The emergency number answers with the same questions: which home, which problem, then what to do while somebody comes.
 - kiosk: In the entrance of a large building: report a fault in the lift, light or door. No sign-in, no rent.
 - email: A message when somebody is booked, one the evening before, one asking whether it is fixed.
 
 ## Also consider
 
-- [Next step first](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/next-step-first-portal.md) in Client portal pages: The most urgent request is open on the page, ready to answer. The rest waits below.
-- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
-- [Help with an order](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/start-from-your-order.md) in Help centres, articles and portals: Pick the order it is about, then what is wrong. The answer has your dates and amounts.
-- [Pay an invoice online](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md): Let a customer see what they owe, trust it, and pay it from a link.
-- [My account pages](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md): Let customers track orders, change their details and manage a subscription.
-- [Landlord portal with monthly statement](https://mj1618.github.io/handfeel-ui-library/index/types/property-screen/owner-portal.md): What a landlord gets this month, home by home, and one question that needs a yes.
+- [Next step first](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages/next-step-first-portal.md) in Client portal pages: The most urgent request is open on the page, ready to answer. The rest waits below.
+- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
+- [Help with an order](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/start-from-your-order.md) in Help centres, articles and portals: Pick the order it is about, then what is wrong. The answer has your dates and amounts.
+- [Pay an invoice online](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages.md): Let a customer see what they owe, trust it, and pay it from a link.
+- [My account pages](https://mj1618.github.io/handfeel-ux-library/index/types/customer-account-pages.md): Let customers track orders, change their details and manage a subscription.
+- [Landlord portal with monthly statement](https://mj1618.github.io/handfeel-ux-library/index/types/property-screen/owner-portal.md): What a landlord gets this month, home by home, and one question that needs a yes.
 
 ## Tested by agents, not by people
 

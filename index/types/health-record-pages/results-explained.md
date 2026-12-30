@@ -3,7 +3,7 @@
 
 Each result says what it means and what to do. The number and its range come after.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/health-record-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Patients who open a message about new results: clinics, labs, check-ups, home test kits.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers “must I do something?” in the title; Results outside the range that need nothing say so; Unread results are told apart from fine ones
 - Costs: Somebody has to write or approve a sentence for each result; Earlier values: one press for each result, and none is marked; History and medicines are at the side, on a phone at the end
 - Seen in: MyChart (doctor's comment beside range and trend), NHS App
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/results-explained.html (add `?state=all-fine`, `?state=waiting`, `?state=call-us`, `?state=child`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/results-explained.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/results-explained-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-record-pages/results-explained.html (add `?state=all-fine`, `?state=waiting`, `?state=call-us`, `?state=child`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-record-pages/previews/results-explained.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-record-pages/previews/results-explained-phone.jpg)
 
 ## Anatomy
 
@@ -83,16 +83,16 @@ One column: box, unread, fine, then next steps and the rest of the record. The s
 - phone: A message says “One result needs something from you”, without naming the test on the locked screen. It opens the box, and the tasks go into the plan.
 - email: Only that results are ready and if something is needed, with a sign-in link. Never the value.
 - voice: After a code, it reads the title and the one thing to do, and offers to be called back.
-- watch: One line after unlocking: something to do, or all fine. No numbers. See [Figures on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/)
+- watch: One line after unlocking: something to do, or all fine. No numbers. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/)
 
 ## Also consider
 
-- [Results table by date](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/results-table-by-date.md): One row per test, one column per date. Values outside the usual range say low or high.
-- [One measurement over time](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/single-value-over-time.md): A sentence and a line show where one value is heading, with what was done marked on it.
-- [Next step first](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/next-step-first-portal.md) in Client portal pages: The most urgent request is open on the page, ready to answer. The rest waits below.
-- Alternative to [Patient portal home](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen/patient-portal-home.md) in Health app screens: The patient’s start page: new result in the doctor’s words, what to do, next visit, ask a question.
-- Alternative to [Health summary by topic](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/record-by-topic.md): Allergies on top, then a block each for medicines, conditions, results and more.
-- Alternative to [Care plan with daily tasks](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/care-plan-page.md): Today's tasks to tick off, what the clinic does and when, and how close the goals are.
+- [Results table by date](https://mj1618.github.io/handfeel-ux-library/index/types/health-record-pages/results-table-by-date.md): One row per test, one column per date. Values outside the usual range say low or high.
+- [One measurement over time](https://mj1618.github.io/handfeel-ux-library/index/types/health-record-pages/single-value-over-time.md): A sentence and a line show where one value is heading, with what was done marked on it.
+- [Next step first](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages/next-step-first-portal.md) in Client portal pages: The most urgent request is open on the page, ready to answer. The rest waits below.
+- Alternative to [Patient portal home](https://mj1618.github.io/handfeel-ux-library/index/types/health-screen/patient-portal-home.md) in Health app screens: The patient’s start page: new result in the doctor’s words, what to do, next visit, ask a question.
+- Alternative to [Health summary by topic](https://mj1618.github.io/handfeel-ux-library/index/types/health-record-pages/record-by-topic.md): Allergies on top, then a block each for medicines, conditions, results and more.
+- Alternative to [Care plan with daily tasks](https://mj1618.github.io/handfeel-ux-library/index/types/health-record-pages/care-plan-page.md): Today's tasks to tick off, what the clinic does and when, and how close the goals are.
 
 ## Tested by agents, not by people
 

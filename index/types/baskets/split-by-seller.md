@@ -3,7 +3,7 @@
 
 Lines are grouped by seller; tick what to buy now, and the rest stays in the cart.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/baskets.md
 Rebuild it with the product's own components. 
 
 - Best for: Marketplaces, and any shop where parts of a cart come from different places with their own delivery.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows why there are three delivery prices; People can buy a part today and keep the rest; A smallest order holds up only its own seller
 - Costs: Ticks and numbers side by side are more to understand; Long: every seller adds a head and a foot; Things left unticked by mistake are not bought
 - Seen in: Etsy (cart divided by shop), Shopee (select products, then check out)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/split-by-seller.html (add `?state=minimum-met`, `?state=nothing-ticked`, `?state=part-bought`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/previews/split-by-seller.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/previews/split-by-seller-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/baskets/split-by-seller.html (add `?state=minimum-met`, `?state=nothing-ticked`, `?state=part-bought`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/baskets/previews/split-by-seller.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/baskets/previews/split-by-seller-phone.jpg)
 
 ## Anatomy
 
@@ -76,10 +76,10 @@ Boxes at full width, so four sellers are a long scroll. The bar at the bottom sa
 
 ## Also consider
 
-- [Full cart page](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/page-to-check.md): All lines on one page, with delivery, discount code and total beside them.
-- [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages.md): See whether a seller can be trusted, and what else they sell.
-- [Multi-step checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/multi-step-checkout.md) in Checkouts: Details, delivery and payment are separate pages, with the steps shown on top.
-- Alternative to [Order grouped by parcel](https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages/order-by-parcel.md) in Order detail pages: Each parcel is a block with its own arrival day, steps, items and tracking number.
+- [Full cart page](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/page-to-check.md): All lines on one page, with delivery, discount code and total beside them.
+- [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-library/index/types/seller-shop-pages.md): See whether a seller can be trusted, and what else they sell.
+- [Multi-step checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/multi-step-checkout.md) in Checkouts: Details, delivery and payment are separate pages, with the steps shown on top.
+- Alternative to [Order grouped by parcel](https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages/order-by-parcel.md) in Order detail pages: Each parcel is a block with its own arrival day, steps, items and tracking number.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 The main fact on top, a quieter second fact below, so half as many columns are needed.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/table-cells.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/table-cells.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lists where a second fact only explains the first: client, email, days left, share used.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Four columns do the work of eight; Fits a phone almost unchanged; Things that belong together stand together
 - Costs: Fewer rows on screen: 56 px instead of 44; A heading that sorts by either fact needs a menu; The second fact is harder to compare
 - Seen in: Shop and CRM lists that put an email or a client under the name
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/table-cells/two-facts-in-one-cell.html
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-cells/previews/two-facts-in-one-cell.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/table-cells/previews/two-facts-in-one-cell-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/table-cells/two-facts-in-one-cell.html
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/table-cells/previews/two-facts-in-one-cell.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/table-cells/previews/two-facts-in-one-cell-phone.jpg)
 
 ## Anatomy
 
@@ -66,14 +66,14 @@ Under 640 px each row has two lines of cells: project with budget at the right, 
 
 ## The same job elsewhere
 
-- phone: The same two lines, with one figure at the right. See [Tables on small screens](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
-- watch: First line only; the second when the row is opened. See [List on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/)
+- phone: The same two lines, with one figure at the right. See [Tables on small screens](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
+- watch: First line only; the second when the row is opened. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
 - voice: Read the first line; "more" reads the second.
 
 ## Also consider
 
-- [Usual cell types](https://mj1618.github.io/handfeel-ui-library/index/types/table-cells/usual-cell-types.md): One table with a name, person, status, date, yes or no, number and amount, each lined up right.
-- [Two-line mobile rows](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/two-line-rows.md) in Tables on small screens: Each row becomes a two-line list item. Press it to see every field.
-- [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
-- Alternative to [Several items and +N](https://mj1618.github.io/handfeel-ui-library/index/types/table-cells/several-things-plus-more.md): The first few people, tags or links, then a button such as +4 that opens the full list.
-- Alternative to [Money with currency](https://mj1618.github.io/handfeel-ui-library/index/types/numbers-as-text/amount-with-currency.md) in Numbers, money and changes as text: The amount as it was paid, and below it the value in your currency with the day of the rate.
+- [Usual cell types](https://mj1618.github.io/handfeel-ux-library/index/types/table-cells/usual-cell-types.md): One table with a name, person, status, date, yes or no, number and amount, each lined up right.
+- [Two-line mobile rows](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/two-line-rows.md) in Tables on small screens: Each row becomes a two-line list item. Press it to see every field.
+- [Lists and feeds](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
+- Alternative to [Several items and +N](https://mj1618.github.io/handfeel-ux-library/index/types/table-cells/several-things-plus-more.md): The first few people, tags or links, then a button such as +4 that opens the full list.
+- Alternative to [Money with currency](https://mj1618.github.io/handfeel-ux-library/index/types/numbers-as-text/amount-with-currency.md) in Numbers, money and changes as text: The amount as it was paid, and below it the value in your currency with the day of the rate.

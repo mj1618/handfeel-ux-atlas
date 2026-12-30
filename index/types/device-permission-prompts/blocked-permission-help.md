@@ -3,7 +3,7 @@
 
 Says it is blocked, shows the steps for this browser, and goes on by itself once allowed.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts.md
 Rebuild it with the product's own components. 
 
 - Best for: Any feature that cannot work without the device, when somebody has said no before: calls, scanners, recording.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People who said no by mistake get back in; The page notices, so nobody has to reload; Names the real cause: browser, computer, work or another app; Somebody who never agrees still gets in with one press
 - Costs: Steps differ per browser and change with new versions; Three steps outside your page are still a lot; A page cannot always tell which of the causes it is
 - Seen in: Whereby: "Help me fix this" link, Doxy.me: steps per browser
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/device-permission-prompts/blocked-permission-help.html (add `?state=other-browser`, `?state=one-left`, `?state=allowed-again`, `?state=blocked-by-computer`, `?state=blocked-by-work`, `?state=camera-in-use`, `?state=joined-without`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/device-permission-prompts/previews/blocked-permission-help.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/device-permission-prompts/previews/blocked-permission-help-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/device-permission-prompts/blocked-permission-help.html (add `?state=other-browser`, `?state=one-left`, `?state=allowed-again`, `?state=blocked-by-computer`, `?state=blocked-by-work`, `?state=camera-in-use`, `?state=joined-without`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/device-permission-prompts/previews/blocked-permission-help.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/device-permission-prompts/previews/blocked-permission-help-phone.jpg)
 
 ## Anatomy
 
@@ -86,9 +86,9 @@ Steps stack with the picture of the address bar in full width. The steps are tho
 
 ## Also consider
 
-- [Manual option alongside](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/manual-option-alongside.md): The way without permission stands next to the button: type it, choose a file, get an email.
-- [Message beside the button](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/at-the-control.md) in Alerts and inline messages: The result appears next to the button you pressed, with Undo or a fix.
-- [Pre-call device check](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/pre-call-device-check.md): A page before the call shows your picture and sound level, and names what does not work.
+- [Manual option alongside](https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts/manual-option-alongside.md): The way without permission stands next to the button: type it, choose a file, get an email.
+- [Message beside the button](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages/at-the-control.md) in Alerts and inline messages: The result appears next to the button you pressed, with Undo or a fix.
+- [Pre-call device check](https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts/pre-call-device-check.md): A page before the call shows your picture and sound level, and names what does not work.
 
 ## Tested by agents, not by people
 

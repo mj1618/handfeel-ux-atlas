@@ -3,7 +3,7 @@
 
 A search field that is always visible and finds every kind of record.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/launchers.md
 Rebuild it with the product's own components. 
 
 - Best for: Products built around records that are looked up by name or number, and teams with new or occasional people.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Found without being told; Names, numbers and words inside documents all work; A results page takes over when there are many
 - Costs: Takes a permanent place in the top bar; Only opens things: to act, people press a button on the page it opens, one or two presses more; People expect it to search everything, so gaps feel like faults
 - Seen in: Stripe, Linear
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/jump-box.html (add `?state=typing`, `?state=letters`, `?state=none`, `?state=results-page`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/jump-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/jump-box-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/launchers/jump-box.html (add `?state=typing`, `?state=letters`, `?state=none`, `?state=results-page`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/launchers/previews/jump-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/launchers/previews/jump-box-phone.jpg)
 
 ## Anatomy
 
@@ -79,19 +79,19 @@ The field stays in the top bar beside the menu button. Tapping it opens the sear
 ## The same job elsewhere
 
 - phone: The same field, opened over the whole screen with a back arrow.
-- terminal: Filter a list by letters, with a preview instead of a second line. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/)
+- terminal: Filter a list by letters, with a preview instead of a second line. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
 - car: Say a name; three large results, and nothing to type while moving.
 - tv: Last opened first, then voice. Letters on a remote are the last resort.
-- Equivalent to [Recent and starred](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/recent-and-starred.md) in App home pages: Shows the last thing you had open, then what you starred, then everything recent.
+- Equivalent to [Recent and starred](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/recent-and-starred.md) in App home pages: Shows the last thing you had open, then what you starred, then everything recent.
 
 ## Also consider
 
-- [Command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md): Press Cmd+K, type a few letters, and open a page or start an action.
-- [Grouped global search](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/everything-by-kind.md) in Search and results: One search over customers, orders, items and suppliers, grouped by kind.
-- [Search results page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/results-page.md) in Search and results: Results get their own page, with filters, sorting and a link to share.
-- [Search-centred navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/search-in-the-middle.md) in Navbars: A wide search field fills the middle, with only a few links beside it.
-- Alternative to [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
-- Alternative to [Simple results list](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/simple-results-list.md) in Search results pages: One list, best match first, with three small menus to narrow it.
+- [Command palette](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/command-palette.md): Press Cmd+K, type a few letters, and open a page or start an action.
+- [Grouped global search](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/everything-by-kind.md) in Search and results: One search over customers, orders, items and suppliers, grouped by kind.
+- [Search results page](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/results-page.md) in Search and results: Results get their own page, with filters, sorting and a link to share.
+- [Search-centred navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/search-in-the-middle.md) in Navbars: A wide search field fills the middle, with only a few links beside it.
+- Alternative to [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
+- Alternative to [Simple results list](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/simple-results-list.md) in Search results pages: One list, best match first, with three small menus to narrow it.
 
 ## Tested by agents, not by people
 

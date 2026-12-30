@@ -3,7 +3,7 @@
 
 A list at the left; the chosen payment with receipt, category and note at the right.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Working through many: receipts at the end of the month, card payments of a team
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Attach, Next, Attach, Next: no window opens or closes; Three small piles say what is left to do, with a count; Everything needed to decide is on one screen; A search opens its first result at once, which saves one press on every look-up
 - Costs: Two thirds of the screen show one payment; No balance and no totals over the list; On a phone it is a list and a page, so the main gain is gone
 - Seen in: Mercury (panel beside the transactions), Mail and help desk programs, for the same kind of work
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/transaction-list-with-detail-panel.html (add `?state=no-receipt`, `?state=to-check`, `?state=reported`, `?state=no-match`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/previews/transaction-list-with-detail-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/previews/transaction-list-with-detail-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/transaction-history-pages/transaction-list-with-detail-panel.html (add `?state=no-receipt`, `?state=to-check`, `?state=reported`, `?state=no-match`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/transaction-history-pages/previews/transaction-list-with-detail-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/transaction-history-pages/previews/transaction-list-with-detail-panel-phone.jpg)
 
 ## Anatomy
 
@@ -97,20 +97,20 @@ The list fills the screen; a payment replaces it, with a back arrow, "2 of 21" a
 
 ## The same job elsewhere
 
-- phone: Turn it round: ask for the photo right after the card was used, so there is no pile at the end of the month. See [Receipt photo expense claim](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/receipt-photo-claim.md) in Bills, receipts and expense claims: Photograph a receipt, check what was read, and send the claim.
-- tablet: The same two parts, the list 320 px wide; the camera adds the receipt. See [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- phone: Turn it round: ask for the photo right after the card was used, so there is no pile at the end of the month. See [Receipt photo expense claim](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/receipt-photo-claim.md) in Bills, receipts and expense claims: Photograph a receipt, check what was read, and send the claim.
+- tablet: The same two parts, the list 320 px wide; the camera adds the receipt. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - watch: A note after paying: "Corner Press Cafe, $18.50. Receipt?" with Later and No receipt.
-- Equivalent to [Transactions grouped by day](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transactions-grouped-by-day.md): Payments listed under their day, newest first, with what came in and went out that day.
+- Equivalent to [Transactions grouped by day](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages/transactions-grouped-by-day.md): Payments listed under their day, newest first, with what came in and went out that day.
 
 ## Also consider
 
-- [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- [Table with side preview](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-with-side-preview.md) in List pages (index pages): Click a row to see the record beside the table; arrow keys go to the next one.
-- [Bill capture with document view](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/bill-capture-beside-document.md) in Bills, receipts and expense claims: The bill is on the left, the fields read from it are on the right, ready to check.
-- [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
-- [Three-pane account view](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen/three-pane-account-view.md) in Banking: accounts, payments and cards: Accounts on the left, payments in the middle, the chosen payment explained on the right.
-- Alternative to [Accounts beside transactions](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/accounts-beside-transactions.md) in Bank account overview pages: Accounts stay on the left. The chosen one shows its balance and payments on the right.
-- Alternative to [Payments received](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/payments-received.md) in Payments in and reminders: A list of all payments with their status. Open one to see its history, the reason and what to do.
+- [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- [Table with side preview](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/table-with-side-preview.md) in List pages (index pages): Click a row to see the record beside the table; arrow keys go to the next one.
+- [Bill capture with document view](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/bill-capture-beside-document.md) in Bills, receipts and expense claims: The bill is on the left, the fields read from it are on the right, ready to check.
+- [One-at-a-time review](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- [Three-pane account view](https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen/three-pane-account-view.md) in Banking: accounts, payments and cards: Accounts on the left, payments in the middle, the chosen payment explained on the right.
+- Alternative to [Accounts beside transactions](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages/accounts-beside-transactions.md) in Bank account overview pages: Accounts stay on the left. The chosen one shows its balance and payments on the right.
+- Alternative to [Payments received](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/payments-received.md) in Payments in and reminders: A list of all payments with their status. Open one to see its history, the reason and what to do.
 
 ## Tested by agents, not by people
 

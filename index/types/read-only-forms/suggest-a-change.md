@@ -3,7 +3,7 @@
 
 Fill in the new value. It is sent as a suggestion, and the owner accepts or declines it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/read-only-forms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Records with one owner and many people who hear about changes first: customers, staff details, prices, help pages.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The owner accepts a ready value instead of retyping it; No extra access is given out; Old and new value stand side by side
 - Costs: The value stays old until somebody decides; Needs a review list and a rule for conflicts; People may think their change is already live
 - Seen in: Google Docs
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/suggest-a-change.html (add `?state=untouched`, `?state=waiting`, `?state=answered`, `?state=reviewer`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/previews/suggest-a-change.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/previews/suggest-a-change-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/suggest-a-change.html (add `?state=untouched`, `?state=waiting`, `?state=answered`, `?state=reviewer`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/previews/suggest-a-change.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/previews/suggest-a-change-phone.jpg)
 
 ## Anatomy
 
@@ -78,7 +78,7 @@ One column. Accept and Decline share the width under each change.
 
 ## Also consider
 
-- [Ask to edit](https://mj1618.github.io/handfeel-ui-library/index/types/read-only-forms/ask-to-edit.md): You can only view. "Ask to edit" sends a request, and the form opens once it is accepted.
-- [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
-- [Draft and publish](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
-- [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
+- [Ask to edit](https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms/ask-to-edit.md): You can only view. "Ask to edit" sends a request, and the form opens once it is accepted.
+- [Approvals](https://mj1618.github.io/handfeel-ux-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- [Draft and publish](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
+- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.

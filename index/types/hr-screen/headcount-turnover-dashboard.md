@@ -3,7 +3,7 @@
 
 How many people there are against the plan, who joined and left, and why, for all or for one team.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/hr-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/hr-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: HR and management who report each month and want to know where people leave, and when
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One sentence on top says what the figures mean; One press on a team changes the whole page; Reasons are hidden when the group is too small
 - Costs: Nothing to settle here: it explains, others act; Needs a clean history of joining, leaving and moving between teams
 - Seen in: Workforce.com, BambooHR
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/hr-screen/headcount-turnover-dashboard.html (add `?state=one-team`, `?state=too-few-to-show`, `?state=nobody-left`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/hr-screen/previews/headcount-turnover-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/hr-screen/previews/headcount-turnover-dashboard-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/hr-screen/headcount-turnover-dashboard.html (add `?state=one-team`, `?state=too-few-to-show`, `?state=nobody-left`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/hr-screen/previews/headcount-turnover-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/hr-screen/previews/headcount-turnover-dashboard-phone.jpg)
 
 ## Anatomy
 
@@ -75,13 +75,13 @@ Figures in two columns, then chart, reasons, length of stay, then a card per tea
 
 ## The same job elsewhere
 
-- phone: The five figures and the sentence. The table by team stays on the computer. See [Figures on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/stat-tiles-on-phone/component.json): Keep figures as home screen widgets, tap one for its last 7 days, hold it to change what it shows. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/stat-tiles-on-phone/)
-- tablet: For the monthly meeting: press a team, talk about it, go to the next. See [Dashboard on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/dashboards-on-tablet/component.json): Touch a card and it opens beside the dashboard, which folds into one column and stays in view. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/dashboards-on-tablet/)
+- phone: The five figures and the sentence. The table by team stays on the computer. See [Figures on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/stat-tiles-on-phone/component.json): Keep figures as home screen widgets, tap one for its last 7 days, hold it to change what it shows. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/stat-tiles-on-phone/)
+- tablet: For the monthly meeting: press a team, talk about it, go to the next. See [Dashboard on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/dashboards-on-tablet/component.json): Touch a card and it opens beside the dashboard, which folds into one column and stays in view. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/dashboards-on-tablet/)
 - email: On the 1st of the month: the sentence, five figures and a link. No names.
 
 ## Also consider
 
-- [One-page overview](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/one-page-overview.md) in Analytics report pages: Figures, one chart and four ranked lists. Press a row and the whole page follows.
-- [Filterable analytics overview](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen/filterable-analytics-overview.md) in Analytics screens: Four figures, one chart and four lists; press any row to narrow the whole page.
-- [Cross-filter dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/press-to-narrow.md) in Dashboards: Press a bar in one chart and all the other charts show only that.
-- [Cohort retention page](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen/cohort-retention-page.md) in Analytics screens: One row per sign-up week shows how many are still active; press a figure to see who.
+- [One-page overview](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/one-page-overview.md) in Analytics report pages: Figures, one chart and four ranked lists. Press a row and the whole page follows.
+- [Filterable analytics overview](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-screen/filterable-analytics-overview.md) in Analytics screens: Four figures, one chart and four lists; press any row to narrow the whole page.
+- [Cross-filter dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/press-to-narrow.md) in Dashboards: Press a bar in one chart and all the other charts show only that.
+- [Cohort retention page](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-screen/cohort-retention-page.md) in Analytics screens: One row per sign-up week shows how many are still active; press a figure to see who.

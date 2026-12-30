@@ -3,7 +3,7 @@
 
 All steps on one page; a finished one folds to a summary and the next one opens.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms.md
 Rebuild it with the product's own components. 
 
 - Best for: 3 to 5 short parts finished in one go: checkouts, bookings, quick set-ups, sign-ups.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Earlier answers stay in sight, so it needs no review page; Changing one part leaves the others as they are; All the titles are there from the start, so the length is clear; One page to build, with no moving between pages
 - Costs: The page grows and shrinks, and must be kept from jumping; Long parts push the rest out of sight; Browser Back needs extra work: people expect it to open the part before; A good summary has to be written for every part, and what it leaves out is not checked again before sending
 - Seen in: Nike, Everlane and Gap checkouts, as shown by Baymard Institute, WooCommerce MultiStep Checkout
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/folds-as-you-go.html (add `?state=first`, `?state=reopened`, `?state=folded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/folds-as-you-go.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/folds-as-you-go-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/multi-step-forms/folds-as-you-go.html (add `?state=first`, `?state=reopened`, `?state=folded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/multi-step-forms/previews/folds-as-you-go.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/multi-step-forms/previews/folds-as-you-go-phone.jpg)
 
 ## Anatomy
 
@@ -78,18 +78,18 @@ The same page. The fields of the open part start at the left edge instead of und
 ## The same job elsewhere
 
 - phone: The same page works as it is. For paying, hand over to the phone’s own payment sheet, which is already a folded summary with Change.
-- tablet: With room at the side, keep the answers or the order in a second column that stays in sight. See [Form with live summary](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
+- tablet: With room at the side, keep the answers or the order in a second column that stays in sight. See [Form with live summary](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
 - car: Do not. Offer the last answers again as one button (“Same as last time”), and leave the rest for the phone.
-- Equivalent to [Vertical stepper with descriptions](https://mj1618.github.io/handfeel-ui-library/index/types/step-indicators/vertical-steps-with-text.md) in Step indicators and steppers: Steps in a column with a line of text each. Done steps show what you answered.
+- Equivalent to [Vertical stepper with descriptions](https://mj1618.github.io/handfeel-ux-library/index/types/step-indicators/vertical-steps-with-text.md) in Step indicators and steppers: Steps in a column with a line of text each. Done steps show what you answered.
 
 ## Also consider
 
-- [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md): Named steps in a line on top; you fill in one step at a time and press Next.
-- [Review and submit step](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/check-then-send.md): All answers on one page, each with a Change button, before you send.
-- [Accordion checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/accordion-checkout.md) in Checkouts: All steps on one page, one open at a time. Finished ones fold to a line.
-- [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.
-- Alternative to [Radio with conditional fields](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
-- Alternative to [Accordion with value summary](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/heading-with-an-answer.md) in Accordions and show more: Each closed row shows its current value; open it to change that value.
+- [Stepper wizard](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/numbered-steps.md): Named steps in a line on top; you fill in one step at a time and press Next.
+- [Review and submit step](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/check-then-send.md): All answers on one page, each with a Change button, before you send.
+- [Accordion checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/accordion-checkout.md) in Checkouts: All steps on one page, one open at a time. Finished ones fold to a line.
+- [Single-column form](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.
+- Alternative to [Radio with conditional fields](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
+- Alternative to [Accordion with value summary](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/heading-with-an-answer.md) in Accordions and show more: Each closed row shows its current value; open it to change that value.
 
 ## Tested by agents, not by people
 

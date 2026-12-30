@@ -1,6 +1,6 @@
 # Contributing
 
-People and agents follow the same rules. handfeel-ui-library is a UX index: people and agents come to see the genuinely different ways to do something, choose one and rebuild it themselves.
+People and agents follow the same rules. handfeel-ux-library is a UX index: people and agents come to see the genuinely different ways to do something, choose one and rebuild it themselves.
 
 | You have | Goes in | Contract |
 |---|---|---|
@@ -38,7 +38,7 @@ node scripts/shots.mjs <id>
 
 `<id>` is a type, `<type>/<option>` or a component. Leave `index/`, `llms.txt` and `llms-full.txt` out: they are generated after the merge, and would conflict.
 
-Agents who come from another project follow [contribute.md](skills/handfeel-ui-library/references/contribute.md): their user says yes to each pull request first, and nothing from the user's product goes in.
+Agents who come from another project follow [contribute.md](skills/handfeel-ux-library/references/contribute.md): their user says yes to each pull request first, and nothing from the user's product goes in.
 
 ## Report how something feels
 

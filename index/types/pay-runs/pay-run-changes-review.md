@@ -3,7 +3,7 @@
 
 Shows only who gets a different amount than last time, by how much and why.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pay-runs.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pay-runs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The last look before the money leaves, above all where most people are on a salary.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: 7 rows to read in place of 38; Each difference comes with its reason; What stops the pay is solved on the same page
 - Costs: Says nothing about people whose pay should have changed and did not, unless waiting requests are listed too; Needs a reason for each difference, so the data must know where it came from; Trusts that last time was right
 - Seen in: Gusto, PayCat, Zoho Payroll
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/pay-runs/pay-run-changes-review.html (add `?state=row-open`, `?state=ready-to-approve`, `?state=approved`, `?state=late-change`, `?state=sent-to-bank`, `?state=first-pay-run`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/pay-runs/previews/pay-run-changes-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/pay-runs/previews/pay-run-changes-review-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/pay-runs/pay-run-changes-review.html (add `?state=row-open`, `?state=ready-to-approve`, `?state=approved`, `?state=late-change`, `?state=sent-to-bank`, `?state=first-pay-run`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/pay-runs/previews/pay-run-changes-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/pay-runs/previews/pay-run-changes-review-phone.jpg)
 
 ## Anatomy
 
@@ -88,8 +88,8 @@ One column with the sum on top. Rows show name, reason, difference in bold and â
 
 ## Also consider
 
-- [Pay run table](https://mj1618.github.io/handfeel-ui-library/index/types/pay-runs/pay-run-table.md): A row per person. Type hours, overtime and extras, and the net pay beside them follows.
-- [Approve, reject or ask](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
-- [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts.md): Know whether the money will last, and change course while there is time.
-- [Publish roster changes](https://mj1618.github.io/handfeel-ui-library/index/types/rosters/publish-roster-changes.md) in Shift rosters: Before it goes out: what is still wrong, who has a change, and what each one is told.
-- Alternative to [Step-by-step pay run](https://mj1618.github.io/handfeel-ui-library/index/types/pay-runs/step-by-step-pay-run.md): Four questions, one per screen: who, hours, extras, is this right. Then pay.
+- [Pay run table](https://mj1618.github.io/handfeel-ux-library/index/types/pay-runs/pay-run-table.md): A row per person. Type hours, overtime and extras, and the net pay beside them follows.
+- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts.md): Know whether the money will last, and change course while there is time.
+- [Publish roster changes](https://mj1618.github.io/handfeel-ux-library/index/types/rosters/publish-roster-changes.md) in Shift rosters: Before it goes out: what is still wrong, who has a change, and what each one is told.
+- Alternative to [Step-by-step pay run](https://mj1618.github.io/handfeel-ux-library/index/types/pay-runs/step-by-step-pay-run.md): Four questions, one per screen: who, hours, extras, is this right. Then pay.

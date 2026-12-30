@@ -3,7 +3,7 @@
 
 Related buttons in one joined strip or one row. What does not fit goes behind More.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/buttons.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Three to eight actions on one thing: an invoice, a selected row, a document, a picture to zoom.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One set reads as one thing; other buttons nearby stay apart; A joined strip saves the gaps: 16 px for three buttons; The same order everywhere, so the hand learns it
 - Costs: In a strip all look equally important; What is behind More is forgotten more easily and costs a press; Joined buttons leave no room for a slip between Edit and its neighbour
 - Seen in: GitHub Primer (segments of related actions), Atlassian (frequent, related actions at the top of a page), Shopify Polaris (spaced row and segmented strip), Bootstrap (joined, mixed and upright groups)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/button-group.html (add `?state=more-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/button-group.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/button-group-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/buttons/button-group.html (add `?state=more-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/buttons/previews/button-group.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/buttons/previews/button-group-phone.jpg)
 
 ## Anatomy
 
@@ -75,14 +75,14 @@ A strip of two or three short words shares the full width evenly. A longer one k
 
 ## The same job elsewhere
 
-- phone: What fits and More, with the rest in a sheet from the bottom. See [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md): Let people see what they can do with something, and do it.
+- phone: What fits and More, with the rest in a sheet from the bottom. See [Menus](https://mj1618.github.io/handfeel-ux-library/index/types/menus.md): Let people see what they can do with something, and do it.
 - tablet: A strip of 44 px at the bottom edge while something is selected.
 - watch: Two round buttons at most, the rest in a list below.
 - tv: One row under the picture; left and right move, one button has the focus.
 
 ## Also consider
 
-- [Split button](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/split-with-default.md): Press the button for the usual action, or the arrow for other versions of it.
-- [Primary, secondary and quiet buttons](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/ranked-actions.md): One filled button for the main action, outlined and plain ones for the rest.
-- [Multi-select toggle group](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/many-on-at-once.md) in Segmented controls and toggles: Each button turns on or off by itself, so several can be on together.
-- [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md): Let people see what they can do with something, and do it.
+- [Split button](https://mj1618.github.io/handfeel-ux-library/index/types/buttons/split-with-default.md): Press the button for the usual action, or the arrow for other versions of it.
+- [Primary, secondary and quiet buttons](https://mj1618.github.io/handfeel-ux-library/index/types/buttons/ranked-actions.md): One filled button for the main action, outlined and plain ones for the rest.
+- [Multi-select toggle group](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls/many-on-at-once.md) in Segmented controls and toggles: Each button turns on or off by itself, so several can be on together.
+- [Menus](https://mj1618.github.io/handfeel-ux-library/index/types/menus.md): Let people see what they can do with something, and do it.

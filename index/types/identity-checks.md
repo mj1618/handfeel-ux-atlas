@@ -5,7 +5,7 @@ Let someone prove who they are, know what happens to their data, and carry on.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 8 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: identity verification, KYC, know your customer, ID check, verify your identity, proof of identity, ID scan, document capture, liveness check, face match, ID upload, onboarding check, seller verification, age verification.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -36,42 +36,42 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. ID photo capture (`id-photo-capture`)
 
 Hold your ID in the frame. It says what is wrong, and takes the photo when it is good. Best for: Any product that must see a passport, licence or ID card, above all on a phone. Avoid when: People sit at a computer (hand over to the phone), or typed details are enough.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/id-photo-capture.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/previews/id-photo-capture.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/previews/id-photo-capture-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/id-photo-capture.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/id-photo-capture.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/id-photo-capture.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/id-photo-capture-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/id-photo-capture.html)
 
 ### 2. Continue on your phone (QR code) (`continue-on-phone`)
 
 Scan a code, take the photos on your phone, and the computer carries on by itself. Best for: Checks that start on a computer: sign-up of a business, renting, hiring. Avoid when: People are on a phone already. Then skip the code.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/continue-on-phone.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/previews/continue-on-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/previews/continue-on-phone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/continue-on-phone.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/continue-on-phone.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/continue-on-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/continue-on-phone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/continue-on-phone.html)
 
 ### 3. Selfie match with your ID (`selfie-match`)
 
 Look into an oval and turn your head once. It compares you with your ID photo. Best for: Payouts, bank accounts, rentals: where a stolen ID would do harm. Avoid when: Law or risk does not ask for it. A face is sensitive data, so do not collect it for comfort.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/selfie-match.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/previews/selfie-match.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/previews/selfie-match-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/selfie-match.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/selfie-match.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/selfie-match.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/selfie-match-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/selfie-match.html)
 
 ### 4. Verification pending (`verification-pending`)
 
 Shows since when we check, until when, what you can do now and what waits. Best for: Every check that is not finished while the person looks. Avoid when: It takes under a minute: then a progress line in place is enough.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/verification-pending.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/previews/verification-pending.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/previews/verification-pending-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/verification-pending.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/verification-pending.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/verification-pending.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/verification-pending-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/verification-pending.html)
 
 ### 5. Check typed details first (`details-first-check`)
 
 Type name, birth date and address. An ID is asked for only if records do not agree. Best for: Low and medium risk, in countries with a register or credit records you may ask. Avoid when: Law asks for a document, or many users are young, new in the country or just moved.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/details-first-check.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/previews/details-first-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/previews/details-first-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/details-first-check.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/details-first-check.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/details-first-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/details-first-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/details-first-check.html)
 
 ### 6. ID rejected, try again (`id-rejected-retry`)
 
 Shows on your own photo what was wrong, what to change, and another way. Best for: Every product that checks documents. A part of honest people is refused at first. Avoid when: You suspect fraud. Then give no detail, and let a person decide.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/id-rejected-retry.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/previews/id-rejected-retry.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/previews/id-rejected-retry-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/id-rejected-retry.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/id-rejected-retry.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/id-rejected-retry.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/id-rejected-retry-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/id-rejected-retry.html)
 
 ### 7. Share from a digital ID (`digital-id-wallet`)
 
 Your ID app sends only the facts asked for, after you agree with face or PIN. Best for: Countries with a digital licence or a national ID app, and age checks. Avoid when: As the only way. Many people have none, so keep the photo beside it.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/digital-id-wallet.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/previews/digital-id-wallet.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/previews/digital-id-wallet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/digital-id-wallet.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/digital-id-wallet.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/digital-id-wallet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/digital-id-wallet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/digital-id-wallet.html)
 
 ### 8. Manual ID review (`manual-id-review`)
 
 For your team: ID, selfie and typed details side by side, with differences marked. Best for: Teams that decide doubtful cases themselves, from a few to some hundred a day. Avoid when: A service decides everything, and appeals go there too.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/manual-id-review.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/previews/manual-id-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/previews/manual-id-review-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/manual-id-review.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/manual-id-review.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/manual-id-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/manual-id-review-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/manual-id-review.html)
 
 ## Pitfalls
 
@@ -89,6 +89,6 @@ For your team: ID, selfie and typed details side by side, with differences marke
 
 ## Often used with it
 
-[Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md), [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [Device permission prompts](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts.md), [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices.md), [Selling something](https://mj1618.github.io/handfeel-ui-library/index/types/selling-forms.md), [Choices before you enter](https://mj1618.github.io/handfeel-ui-library/index/types/entry-gates.md), [ID, tax, PIN and expiry date fields](https://mj1618.github.io/handfeel-ui-library/index/types/id-number-fields.md), [Sending and asking for money](https://mj1618.github.io/handfeel-ui-library/index/types/send-money.md)
+[Sign-up and joining](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages.md), [File uploads](https://mj1618.github.io/handfeel-ux-library/index/types/uploads.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts.md), [Approvals](https://mj1618.github.io/handfeel-ux-library/index/types/approvals.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices.md), [Selling something](https://mj1618.github.io/handfeel-ux-library/index/types/selling-forms.md), [Choices before you enter](https://mj1618.github.io/handfeel-ux-library/index/types/entry-gates.md), [ID, tax, PIN and expiry date fields](https://mj1618.github.io/handfeel-ux-library/index/types/id-number-fields.md), [Sending and asking for money](https://mj1618.github.io/handfeel-ux-library/index/types/send-money.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=identity-checks. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=identity-checks. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks.json

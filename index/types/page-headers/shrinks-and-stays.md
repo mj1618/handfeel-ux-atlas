@@ -3,7 +3,7 @@
 
 Scroll down and the header stays on top as one slim line with the main button.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/page-headers.md
 Rebuild it with the product's own components. 
 
 - Best for: Long lists and forms whose action is needed anywhere: add, save, finish a stock count.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Add, save or finish from any row without scrolling back; You always see which page you are on; Room for one live fact, such as 31 of 96 counted
 - Costs: 56 px of every screen, which counts on a phone; Can hide what the keyboard has moved to, unless you plan for it; A new row lands at the top, out of sight: the message must name it
 - Seen in: Carbon for IBM Products
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/shrinks-and-stays.html (add `?state=top`, `?state=counting`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/shrinks-and-stays.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/shrinks-and-stays-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-headers/page-headers/shrinks-and-stays.html (add `?state=top`, `?state=counting`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-headers/page-headers/previews/shrinks-and-stays.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-headers/page-headers/previews/shrinks-and-stays-phone.jpg)
 
 ## Anatomy
 
@@ -75,17 +75,17 @@ The app bar scrolls away and the slim line takes its place, still 56 px: title, 
 - phone: Native: a large title that collapses into the bar. A finishing button stands at the bottom, near the thumb, above the home indicator.
 - tablet: The same line. With a keyboard attached, Enter goes to the next field here as well.
 - watch: The title fades on scrolling and the time stays. The finishing button is the last row.
-- eink: Nothing sticks on a screen that is slow to change. The place is kept with a pin instead. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/)
-- Equivalent to [Hide-on-scroll navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/hides-going-down.md) in Navbars: The bar slides away as you scroll down and is back as soon as you scroll up.
+- eink: Nothing sticks on a screen that is slow to change. The place is kept with a pin instead. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ux-library/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/eink/eink-page-flip-pin/)
+- Equivalent to [Hide-on-scroll navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/hides-going-down.md) in Navbars: The bar slides away as you scroll down and is back as soon as you scroll up.
 
 ## Also consider
 
-- [Title with primary action](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-and-action.md): The page title on the left, one main button on the right, the rest in a menu.
-- [Unsaved changes bar](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/bar-when-changed.md) in Saving changes: A bar comes up with the first change: 3 unsaved changes, Discard, Save.
-- [Priority-plus navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/keeps-the-important.md) in Navbars: Links that do not fit move into a More menu, least used first.
-- [Shrinking sticky navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/slims-down.md) in Navbars: Shrinks to a slim title bar as you scroll down, and returns when you scroll up.
-- Alternative to [Sticky side panel, bar or heading](https://mj1618.github.io/handfeel-ui-library/index/types/scroll-areas/sticky-side-part.md) in Scroll areas, sticky parts and back to top: The summary, bar or heading stays in place while the rest scrolls past.
-- Alternative to [Patient banner](https://mj1618.github.io/handfeel-ui-library/index/types/patient-records/patient-banner.md) in Patient records and visit notes: A strip that stays on top with name, birth date, number and allergies.
+- [Title with primary action](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers/title-and-action.md): The page title on the left, one main button on the right, the rest in a menu.
+- [Unsaved changes bar](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/bar-when-changed.md) in Saving changes: A bar comes up with the first change: 3 unsaved changes, Discard, Save.
+- [Priority-plus navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/keeps-the-important.md) in Navbars: Links that do not fit move into a More menu, least used first.
+- [Shrinking sticky navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/slims-down.md) in Navbars: Shrinks to a slim title bar as you scroll down, and returns when you scroll up.
+- Alternative to [Sticky side panel, bar or heading](https://mj1618.github.io/handfeel-ux-library/index/types/scroll-areas/sticky-side-part.md) in Scroll areas, sticky parts and back to top: The summary, bar or heading stays in place while the rest scrolls past.
+- Alternative to [Patient banner](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/patient-banner.md) in Patient records and visit notes: A strip that stays on top with name, birth date, number and allergies.
 
 ## Tested by agents, not by people
 

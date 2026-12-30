@@ -3,7 +3,7 @@
 
 The real product fills the page, sharp and readable, and the form lies on it as one of its own objects.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-page-designs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-page-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products whose main screen is worth looking at and may be public: boards, maps, schedules, galleries, plans.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows what the product does before a word is read; Regular users see the state of things while they type; Signing in feels like stepping forward, because the page stays
 - Costs: Needs a public or invented set of data that is safe to show; A busy ground: the form must be the largest and calmest thing on it; More to load and draw than a plain page
 - Seen in: Pinterest: the form lies over a full wall of pins, Planable: a white card over its own calendar of posts, blurred, Todoist: the product in a phone beside the form, with one new feature
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-page-designs/product-peek-sign-in.html (add `?state=wrong`, `?state=sent`, `?state=looking`, `?state=signed-in`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-page-designs/previews/product-peek-sign-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-page-designs/previews/product-peek-sign-in-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-page-designs/product-peek-sign-in.html (add `?state=wrong`, `?state=sent`, `?state=looking`, `?state=signed-in`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-page-designs/previews/product-peek-sign-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-page-designs/previews/product-peek-sign-in-phone.jpg)
 
 ## Anatomy
 
@@ -89,7 +89,7 @@ The ship turns with its bow up and carries the form in one column; two berths of
 
 ## Also consider
 
-- [Quiet centred card](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-page-designs/quiet-centred-sign-in.md): One small sheet with the form in the middle of an almost empty, softly lit page.
-- [Split with picture](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-page-designs/split-picture-sign-in.md): Form on one half, one large picture of the business on the other, meeting at a shared edge.
-- [Email and password sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/email-and-password.md) in Sign-in: Type email and password in one form, then sign in.
-- [Dark product landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/dark-product-landing-page.md) in Landing page designs: A near-black page where the live product is the only light: fine lines, small type, one big headline.
+- [Quiet centred card](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-page-designs/quiet-centred-sign-in.md): One small sheet with the form in the middle of an almost empty, softly lit page.
+- [Split with picture](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-page-designs/split-picture-sign-in.md): Form on one half, one large picture of the business on the other, meeting at a shared edge.
+- [Email and password sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/email-and-password.md) in Sign-in: Type email and password in one form, then sign in.
+- [Dark product landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/dark-product-landing-page.md) in Landing page designs: A near-black page where the live product is the only light: fine lines, small type, one big headline.

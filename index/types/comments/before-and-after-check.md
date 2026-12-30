@@ -3,7 +3,7 @@
 
 A new version comes back: each comment shows its spot before and after. Say right or not yet.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comments.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/comments.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Elsewhere the person who did the work marks a comment as resolved, and whoever asked must believe it or compare whole versions by eye. Here the comments are the checklist: each shows its own cut-out from both versions, those where nothing changed come first, and changes nobody asked for get their own group. Closest: proofing tools that compare whole versions, apart from the comments. It fails when a comment has no place or a new layout changes everything: then use pins.
@@ -12,8 +12,8 @@ A new idea of this library, not seen in a product yet. Elsewhere the person who 
 - Avoid when: There are no versions, or the person who does the work also decides if it is right.
 - Gains: Shows a request that was forgotten, without searching for it; Shows a change nobody asked for, such as a price that jumped; The one who asked says when it is right, not the one who did it
 - Costs: Needs both versions and a place for each comment; A comment about the whole ("warmer, please") has no before and after; You can only answer the maker: no reply to a colleague, no new comment
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/before-and-after-check.html (add `?state=not-yet`, `?state=ready`, `?state=sent`, `?state=waiting`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/before-and-after-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/before-and-after-check-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/comments/before-and-after-check.html (add `?state=not-yet`, `?state=ready`, `?state=sent`, `?state=waiting`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/comments/previews/before-and-after-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/comments/previews/before-and-after-check-phone.jpg)
 
 ## Anatomy
 
@@ -84,10 +84,10 @@ One column: comment, then before and after side by side, then the two buttons, h
 
 ## Also consider
 
-- [Pinned annotations](https://mj1618.github.io/handfeel-ui-library/index/types/comments/on-the-exact-spot.md): Click a spot on a picture or page to leave a numbered pin with a comment.
-- [Suggested edits](https://mj1618.github.io/handfeel-ui-library/index/types/comments/suggested-edits.md): Change the text yourself. The owner accepts or declines each change.
-- [Assigned comments](https://mj1618.github.io/handfeel-ui-library/index/types/comments/comment-with-a-job.md): Name a person and a day in a comment; it stays on their list until it is done.
-- [Compare versions side by side](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/compare-versions.md) in Change history and audit logs: Each version is a column and each field a row, so differences show along the row.
+- [Pinned annotations](https://mj1618.github.io/handfeel-ux-library/index/types/comments/on-the-exact-spot.md): Click a spot on a picture or page to leave a numbered pin with a comment.
+- [Suggested edits](https://mj1618.github.io/handfeel-ux-library/index/types/comments/suggested-edits.md): Change the text yourself. The owner accepts or declines each change.
+- [Assigned comments](https://mj1618.github.io/handfeel-ux-library/index/types/comments/comment-with-a-job.md): Name a person and a day in a comment; it stays on their list until it is done.
+- [Compare versions side by side](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/compare-versions.md) in Change history and audit logs: Each version is a column and each field a row, so differences show along the row.
 
 ## Tested by agents, not by people
 

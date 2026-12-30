@@ -3,7 +3,7 @@
 
 A row per person, a column per day. Type 7-3 in a field to give somebody a shift.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rosters.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/rosters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A planner with 5 to 40 people whose weeks look alike and differ in details.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The whole week, all people and their hours in one view; As fast as a spreadsheet for whoever plans every week; Leave, short rest and overtime are visible while planning
 - Costs: Hides peaks inside a day; Does not fit on a phone and becomes one day at a time; Typing, copying, dragging and undo are a lot to build
 - Seen in: Planday, Connecteam, Deputy
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/rosters/weekly-roster-grid.html (add `?state=editing-a-shift`, `?state=empty-week`, `?state=published`, `?state=eighty-people`, `?state=read-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/rosters/previews/weekly-roster-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/rosters/previews/weekly-roster-grid-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/rosters/weekly-roster-grid.html (add `?state=editing-a-shift`, `?state=empty-week`, `?state=published`, `?state=eighty-people`, `?state=read-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/rosters/previews/weekly-roster-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/rosters/previews/weekly-roster-grid-phone.jpg)
 
 ## Anatomy
 
@@ -90,17 +90,17 @@ No grid. Seven day buttons, with “1 open” under a day that has open shifts. 
 
 ## The same job elsewhere
 
-- phone: One day under a week strip; press a person to edit in a sheet. See [Calendar on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/calendars-on-phone/)
-- tablet: The same grid with a finger: press a field for the editor, hold a shift to move it. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/calendars-on-tablet/)
-- tv: Today and tomorrow in the staff room, names and times only, read from across the room. See [Team calendar on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/calendars-on-tv/component.json): The wall screen of a team: today large, the week beside it. The remote opens another day, then it returns. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/calendars-on-tv/)
+- phone: One day under a week strip; press a person to edit in a sheet. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/)
+- tablet: The same grid with a finger: press a field for the editor, hold a shift to move it. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/)
+- tv: Today and tomorrow in the staff room, names and times only, read from across the room. See [Team calendar on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/calendars-on-tv/component.json): The wall screen of a team: today large, the week beside it. The remote opens another day, then it returns. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/calendars-on-tv/)
 - eink: The week by the back door: names and times, redrawn only when a new roster is published.
 
 ## Also consider
 
-- [Roster by role](https://mj1618.github.io/handfeel-ui-library/index/types/rosters/roster-by-role.md): Rows are the shifts you need, by role. Press an empty one to see who can work it.
-- [Team shifts table](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/shifts-by-person.md) in Opening hours and booking rules: People down, days across: press a cell to change a shift, for one day or every week.
-- [Week capacity grid](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/week-capacity.md) in Team and resource planners: People by days, and each cell says how many hours are left. No start times, only what still fits.
-- [Team absence calendar](https://mj1618.github.io/handfeel-ui-library/index/types/leave/team-absence-calendar.md) in Leave and absence: A row per person across four weeks, with a bar when they are away. Or a list by day.
-- Alternative to [Inspection schedule with done, due and missed](https://mj1618.github.io/handfeel-ui-library/index/types/inspections/inspection-schedule.md) in Inspections and safety checklists: Places down, weeks across: each mark says done, due or missed, and opens to act on it.
-- Alternative to [Roster with staffing demand](https://mj1618.github.io/handfeel-ui-library/index/types/rosters/roster-with-staffing-demand.md): One day by the hour: a line of how many you need, and the shifts that fill it.
-- Alternative to [Publish roster changes](https://mj1618.github.io/handfeel-ui-library/index/types/rosters/publish-roster-changes.md): Before it goes out: what is still wrong, who has a change, and what each one is told.
+- [Roster by role](https://mj1618.github.io/handfeel-ux-library/index/types/rosters/roster-by-role.md): Rows are the shifts you need, by role. Press an empty one to see who can work it.
+- [Team shifts table](https://mj1618.github.io/handfeel-ux-library/index/types/working-hours/shifts-by-person.md) in Opening hours and booking rules: People down, days across: press a cell to change a shift, for one day or every week.
+- [Week capacity grid](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/week-capacity.md) in Team and resource planners: People by days, and each cell says how many hours are left. No start times, only what still fits.
+- [Team absence calendar](https://mj1618.github.io/handfeel-ux-library/index/types/leave/team-absence-calendar.md) in Leave and absence: A row per person across four weeks, with a bar when they are away. Or a list by day.
+- Alternative to [Inspection schedule with done, due and missed](https://mj1618.github.io/handfeel-ux-library/index/types/inspections/inspection-schedule.md) in Inspections and safety checklists: Places down, weeks across: each mark says done, due or missed, and opens to act on it.
+- Alternative to [Roster with staffing demand](https://mj1618.github.io/handfeel-ux-library/index/types/rosters/roster-with-staffing-demand.md): One day by the hour: a line of how many you need, and the shifts that fill it.
+- Alternative to [Publish roster changes](https://mj1618.github.io/handfeel-ux-library/index/types/rosters/publish-roster-changes.md): Before it goes out: what is still wrong, who has a change, and what each one is told.

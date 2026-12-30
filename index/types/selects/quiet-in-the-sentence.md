@@ -3,7 +3,7 @@
 
 Looks like text; click it, pick another value, and it is saved.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/selects.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/selects.md
 Rebuild it with the product's own components. 
 
 - Best for: Status, owner or priority on a details page, and sort orders in headings
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The page reads as text, with no boxes and no edit mode; One value changed in two presses, saved, and undone in one more; Several can stand on one page without it looking like a form
 - Costs: People who do not know it may not notice that it can be changed; Each value needs its own saving, saved and refused state; No moment to look over several changes together
 - Seen in: Atlassian (inline edit)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/quiet-in-the-sentence.html (add `?state=closed`, `?state=saved`, `?state=not-saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/quiet-in-the-sentence.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/quiet-in-the-sentence-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/selects/quiet-in-the-sentence.html (add `?state=closed`, `?state=saved`, `?state=not-saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/selects/previews/quiet-in-the-sentence.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/selects/previews/quiet-in-the-sentence-phone.jpg)
 
 ## Anatomy
 
@@ -84,7 +84,7 @@ Arrow and dotted line are always shown. The value stands under its label, and th
 
 ## The same job elsewhere
 
-- phone: A row with the value at its end; pressing the row opens the list. See [Settings list with current values](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
+- phone: A row with the value at its end; pressing the row opens the list. See [Settings list with current values](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
 - tablet: As on a computer, with arrow and dotted line always visible, and the list at the value.
 - watch: The value is a button of full width under its name. Turning the crown changes it, pressing saves.
 - tv: No text to press: a row with the value at its end, and left and right step through it.
@@ -93,13 +93,13 @@ Arrow and dotted line are always shown. The value stands under its label, and th
 
 ## Also consider
 
-- [Native select](https://mj1618.github.io/handfeel-ui-library/index/types/selects/system-list.md): A styled field that opens the device's own list.
-- [Select with descriptions](https://mj1618.github.io/handfeel-ui-library/index/types/selects/rich-rows.md): Each option shows a second line, a price, or why it is unavailable.
-- [Click-to-edit values](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/press-a-value.md) in Details and inline editing: Click a value to edit it in place. It saves by itself, with Undo in the row.
-- [Inline edit](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/edits-in-place.md) in Text fields: Looks like text. Click it and it becomes a box, with Save and Cancel beside it.
-- [Autosave with a status line](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
-- [Sentence filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/a-sentence.md) in Filters: The filter is a readable sentence, and its underlined words are menus.
-- Alternative to [Button with search panel](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/button-with-search-panel.md) in Search and pick fields: A button shows the value; press it for a small panel with a search box and the list.
+- [Native select](https://mj1618.github.io/handfeel-ux-library/index/types/selects/system-list.md): A styled field that opens the device's own list.
+- [Select with descriptions](https://mj1618.github.io/handfeel-ux-library/index/types/selects/rich-rows.md): Each option shows a second line, a price, or why it is unavailable.
+- [Click-to-edit values](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/press-a-value.md) in Details and inline editing: Click a value to edit it in place. It saves by itself, with Undo in the row.
+- [Inline edit](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/edits-in-place.md) in Text fields: Looks like text. Click it and it becomes a box, with Save and Cancel beside it.
+- [Autosave with a status line](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
+- [Sentence filter](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/a-sentence.md) in Filters: The filter is a readable sentence, and its underlined words are menus.
+- Alternative to [Button with search panel](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/button-with-search-panel.md) in Search and pick fields: A button shows the value; press it for a small panel with a search box and the list.
 
 ## Tested by agents, not by people
 

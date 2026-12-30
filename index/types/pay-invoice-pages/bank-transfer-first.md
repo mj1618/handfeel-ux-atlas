@@ -3,7 +3,7 @@
 
 Amount, account and reference, each with a Copy button, and a code for the bank app.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Businesses that never pay by card, large sums where card fees hurt, and countries where transfer is the habit.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No card fee and no card limit; Copying one by one avoids typing mistakes; Says what happens until the money is there
 - Costs: The payment happens somewhere else, so the page only knows what people tell it; Takes one to two working days; A wrong or missing reference makes work
 - Seen in: Stripe bank transfers, Odoo invoices with a bank code
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/bank-transfer-first.html (add `?state=copied`, `?state=waiting`, `?state=arrived`, `?state=part-arrived`, `?state=not-arrived`, `?state=card-refused`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/previews/bank-transfer-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/previews/bank-transfer-first-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/pay-invoice-pages/bank-transfer-first.html (add `?state=copied`, `?state=waiting`, `?state=arrived`, `?state=part-arrived`, `?state=not-arrived`, `?state=card-refused`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/pay-invoice-pages/previews/bank-transfer-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/pay-invoice-pages/previews/bank-transfer-first-phone.jpg)
 
 ## Anatomy
 
@@ -88,11 +88,11 @@ The label sits above its value, with Copy at the right of each row. The code is 
 
 ## Also consider
 
-- [Invoice with payment panel](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/invoice-with-pay-panel.md): The whole invoice on the left, the amount and the ways to pay on the right.
-- [Payment pending page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/payment-pending-page.md) in Order confirmation and thank-you pages: Says it is not paid yet, how to pay or what we wait for, and until when.
-- [Copy and reveal fields](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/copy-and-reveal.md) in Details and inline editing: Each value has a Copy button. Secrets stay hidden until you press Show.
-- Alternative to [Bank account and direct debit](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/bank-account-mandate.md) in Payment fields: Enter bank details, have the name checked, then allow clearly written terms.
-- Alternative to [Approve in bank app](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/approve-in-bank-app.md) in Payment fields: Enter your mobile number, then approve the payment in your own bank app.
+- [Invoice with payment panel](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/invoice-with-pay-panel.md): The whole invoice on the left, the amount and the ways to pay on the right.
+- [Payment pending page](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/payment-pending-page.md) in Order confirmation and thank-you pages: Says it is not paid yet, how to pay or what we wait for, and until when.
+- [Copy and reveal fields](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/copy-and-reveal.md) in Details and inline editing: Each value has a Copy button. Secrets stay hidden until you press Show.
+- Alternative to [Bank account and direct debit](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/bank-account-mandate.md) in Payment fields: Enter bank details, have the name checked, then allow clearly written terms.
+- Alternative to [Approve in bank app](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/approve-in-bank-app.md) in Payment fields: Enter your mobile number, then approve the payment in your own bank app.
 
 ## Tested by agents, not by people
 

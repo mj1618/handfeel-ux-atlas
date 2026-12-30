@@ -3,7 +3,7 @@
 
 One switch in the header decides which price is large on every page.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/price-displays.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/price-displays.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops that sell to companies and to people: tools, office, hardware, wholesale
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Each buyer sees the figure they compare; The other price is always there too; One press for the whole shop
 - Costs: Two figures everywhere; Rounding has to be right in every sum; Wrongly set, prices look cheaper than they are
 - Seen in: WooCommerce, Trade shops
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/price-displays/with-or-without-tax.html (add `?state=without-tax`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/price-displays/previews/with-or-without-tax.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/price-displays/previews/with-or-without-tax-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/price-displays/with-or-without-tax.html (add `?state=without-tax`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/price-displays/previews/with-or-without-tax.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/price-displays/previews/with-or-without-tax-phone.jpg)
 
 ## Anatomy
 
@@ -70,5 +70,5 @@ The switch is in the menu or on top of the list, with the same words.
 
 ## Also consider
 
-- [Variant order table](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/variant-order-table.md) in Product pages: Every size and colour is a row. Type how many of each, then add all at once.
-- [Purchase order checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/on-account.md) in Checkouts: Companies give an order number instead of a card, and a manager approves.
+- [Variant order table](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/variant-order-table.md) in Product pages: Every size and colour is a row. Type how many of each, then add all at once.
+- [Purchase order checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/on-account.md) in Checkouts: Companies give an order number instead of a card, and a manager approves.

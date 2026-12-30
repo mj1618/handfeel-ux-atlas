@@ -3,7 +3,7 @@
 
 The weeks ahead with what falls due in each, and a table of what you owe per supplier by age.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The weekly look before paying, the month end, and owners who ask whether the money will last.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows in which week the account runs short, while it can still be changed; Late bills and the reason they wait stand beside each other; Everybody in accounting knows the table
 - Costs: It does not pay: the next step is the batch payment; The weeks are only right if every bill is entered on arrival; Money that customers will pay is not in it
 - Seen in: Microsoft Business Central, Xero, QuickBooks Online
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/owed-by-age.html (add `?state=one-supplier`, `?state=one-week`, `?state=one-age`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/owed-by-age.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/owed-by-age-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/bills-expenses/owed-by-age.html (add `?state=one-supplier`, `?state=one-week`, `?state=one-age`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/bills-expenses/previews/owed-by-age.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/bills-expenses/previews/owed-by-age-phone.jpg)
 
 ## Anatomy
 
@@ -84,8 +84,8 @@ The weeks stand below each other as five lines, with the sum and what is left at
 
 ## Also consider
 
-- [Batch bill payment](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/batch-bill-payment.md): Tick the bills to pay and see what is left in the account before you send.
-- [Aged receivables table](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/who-owes-by-age.md) in Payments in and reminders: One row per customer, one column per age of the debt. Press a figure to see its invoices.
-- [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts.md): Know whether the money will last, and change course while there is time.
-- [Reports by category](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/reports-by-category.md) in Report library pages: Every report is a line of text under a heading such as Sales or Money.
-- Alternative to [Suppliers list](https://mj1618.github.io/handfeel-ui-library/index/types/purchase-requests/suppliers-list.md) in Purchase requests and suppliers: A table of who you buy from, with spending, open orders and share on time.
+- [Batch bill payment](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/batch-bill-payment.md): Tick the bills to pay and see what is left in the account before you send.
+- [Aged receivables table](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/who-owes-by-age.md) in Payments in and reminders: One row per customer, one column per age of the debt. Press a figure to see its invoices.
+- [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts.md): Know whether the money will last, and change course while there is time.
+- [Reports by category](https://mj1618.github.io/handfeel-ux-library/index/types/report-library-pages/reports-by-category.md) in Report library pages: Every report is a line of text under a heading such as Sales or Money.
+- Alternative to [Suppliers list](https://mj1618.github.io/handfeel-ux-library/index/types/purchase-requests/suppliers-list.md) in Purchase requests and suppliers: A table of who you buy from, with spending, open orders and share on time.

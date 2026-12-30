@@ -3,7 +3,7 @@
 
 Every installer in one table with system, kind, size and checksum; pick a version above it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/download-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/download-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: IT staff, developers, open source, old computers
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing is hidden, everything can be compared; Older versions are one choice away; Checksums stand where they are needed
 - Costs: Too much for a normal visitor; Must be made from the release, never by hand
 - Seen in: Node.js, Firefox, Visual Studio Code
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/download-pages/all-files-table.html (add `?state=one-system`, `?state=old-version`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/download-pages/previews/all-files-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/download-pages/previews/all-files-table-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/all-files-table.html (add `?state=one-system`, `?state=old-version`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/previews/all-files-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/previews/all-files-table-phone.jpg)
 
 ## Anatomy
 
@@ -72,7 +72,7 @@ Each row becomes a card: system, file name, size, Download. Kind and checksum ar
 
 ## Also consider
 
-- [Download button for this device](https://mj1618.github.io/handfeel-ui-library/index/types/download-pages/this-device-button.md): One big button already names your system; other devices stand below.
-- [Install command to copy](https://mj1618.github.io/handfeel-ui-library/index/types/download-pages/install-command.md): One line for your terminal with a Copy button, for each system and package tool.
-- [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
-- Alternative to [File details, then the button](https://mj1618.github.io/handfeel-ui-library/index/types/download-pages/file-details.md): A page for one document: cover, kind, size, pages and date, with a look inside before you take it.
+- [Download button for this device](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages/this-device-button.md): One big button already names your system; other devices stand below.
+- [Install command to copy](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages/install-command.md): One line for your terminal with a Copy button, for each system and package tool.
+- [Data tables](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- Alternative to [File details, then the button](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages/file-details.md): A page for one document: cover, kind, size, pages and date, with a look inside before you take it.

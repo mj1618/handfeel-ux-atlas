@@ -3,7 +3,7 @@
 
 Drag one step up to its best month and see how many more customers that would bring.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/funnel-retention-charts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/funnel-retention-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this library, not seen in a product yet. Funnels show the largest loss, and teams then work on it, even when it has never been smaller. Here each step carries its own best month of the year as a reachable goal, and the steps are compared by customers won. Closest: funnel calculators, where you type every rate and compare with general benchmarks. It fails when people take the result for a promise, or when a best month was luck, so small months are left out and a careful figure stands beside the result.
@@ -13,8 +13,8 @@ A new idea of this library, not seen in a product yet. Funnels show the largest 
 - Gains: Puts a number of customers and money on each step; Goals come from your own past, not from other companies; Shows why the largest loss may not be the best one to fix
 - Costs: A sum, not a forecast; Assumes that later steps keep their rates; No help in how to improve the step
 - Seen in: Typed calculators on marketing sites come close, without your own history
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/funnel-retention-charts/funnel-what-if.html (add `?state=all-at-best`, `?state=beyond-best`, `?state=gets-worse`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/funnel-retention-charts/previews/funnel-what-if.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/funnel-retention-charts/previews/funnel-what-if-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/funnel-retention-charts/funnel-what-if.html (add `?state=all-at-best`, `?state=beyond-best`, `?state=gets-worse`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/funnel-retention-charts/previews/funnel-what-if.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/funnel-retention-charts/previews/funnel-what-if-phone.jpg)
 
 ## Anatomy
 
@@ -86,6 +86,6 @@ One column. A bar stays at the bottom with customers and gain, so the result is 
 
 ## Also consider
 
-- [Funnel chart](https://mj1618.github.io/handfeel-ui-library/index/types/funnel-retention-charts/funnel-chart.md): One bar per step, shorter each time, with the number lost written between them.
-- [Cash flow forecast](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/cash-flow-forecast.md) in Budgets and cash forecasts: The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
-- [Forecast by close date](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/what-will-come-in.md) in Sales pipelines: One column per month against its goal. Drag a deal to the month it will close.
+- [Funnel chart](https://mj1618.github.io/handfeel-ux-library/index/types/funnel-retention-charts/funnel-chart.md): One bar per step, shorter each time, with the number lost written between them.
+- [Cash flow forecast](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/cash-flow-forecast.md) in Budgets and cash forecasts: The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
+- [Forecast by close date](https://mj1618.github.io/handfeel-ux-library/index/types/pipelines/what-will-come-in.md) in Sales pipelines: One column per month against its goal. Drag a deal to the month it will close.

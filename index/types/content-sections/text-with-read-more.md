@@ -3,7 +3,7 @@
 
 The short version is complete on its own. One press opens the rest in place.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/content-sections.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pages for mixed visitors: most want the gist, some want every detail
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Keeps a long page short; People choose how much to read; No second page to load and come back from
 - Costs: Most people never open it; The short version must be written, not cut; Needs care so search and links reach the hidden text
 - Seen in: GOV.UK (details)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/text-with-read-more.html (add `?state=open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/previews/text-with-read-more.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/previews/text-with-read-more-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/text-with-read-more.html (add `?state=open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/previews/text-with-read-more.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/previews/text-with-read-more-phone.jpg)
 
 ## Anatomy
 
@@ -73,7 +73,7 @@ The same. The button is 44 px high.
 
 ## Also consider
 
-- [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md): Let people skim what there is and open only what they need.
-- [Single column of text](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/single-column-text.md): One readable column down the middle of the page, with headings and a picture where it helps.
-- [Text with headings at the side](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/text-with-side-headings.md): Headings stand in a column at the left, each with its text at the right.
-- Alternative to [Truncated text](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles/truncated-text.md) in Text styles and lists: Long text ends in dots; point at it or press Show more to see all of it.
+- [Accordions and show more](https://mj1618.github.io/handfeel-ux-library/index/types/accordions.md): Let people skim what there is and open only what they need.
+- [Single column of text](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/single-column-text.md): One readable column down the middle of the page, with headings and a picture where it helps.
+- [Text with headings at the side](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/text-with-side-headings.md): Headings stand in a column at the left, each with its text at the right.
+- Alternative to [Truncated text](https://mj1618.github.io/handfeel-ux-library/index/types/text-styles/truncated-text.md) in Text styles and lists: Long text ends in dots; point at it or press Show more to see all of it.

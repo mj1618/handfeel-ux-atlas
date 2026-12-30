@@ -3,7 +3,7 @@
 
 Twelve months under a year; switch to quarters or whole years, or type q1 2027.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reports, statements, budgets, tax returns and pay runs that cover a whole month, quarter or year.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Two presses, and never a wrong first or last day; One control for month, quarter and year, in the same place; Follows the year of the firm, and says which months that is
 - Costs: No use for a period such as 15 March to 14 April; Quarters and years with their own start have to be explained each time they are shown; The month field that browsers bring along does not work everywhere, so it has to be built
 - Seen in: Ant Design, MUI X, Looker
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/month-or-quarter.html (add `?state=quarters`, `?state=years`, `?state=own-year`, `?state=before-the-first`, `?state=typed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/month-or-quarter.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/month-or-quarter-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/month-or-quarter.html (add `?state=quarters`, `?state=years`, `?state=own-year`, `?state=before-the-first`, `?state=typed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/previews/month-or-quarter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/previews/month-or-quarter-phone.jpg)
 
 ## Anatomy
 
@@ -80,17 +80,17 @@ The same panel right under the field, cells 48 px high. The field comes first, s
 
 ## The same job elsewhere
 
-- phone: Under the field as here, or two wheels, month and year, where the platform has them. See [Date and time on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/date-time-fields-on-phone/component.json): Tap a date or time in the form and it opens in place: a month for the day, wheels for the time. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/date-time-fields-on-phone/)
-- watch: The crown goes month by month, and "April 2027" fills the screen. See [Date and time on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/date-time-fields-on-watch/component.json): Take a likely time with one tap, or turn the crown to set the day, hour and minute. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/date-time-fields-on-watch/)
-- tv: Left and right change the month, up and down the year. No grid. See [Date and time on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/date-time-fields-on-tv/component.json): Set the day, hour and minute as columns with the arrows of a remote; OK moves on to the next one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/date-time-fields-on-tv/)
-- terminal: Type it: --period 2027-04, 2027-Q1 or fy27. The answer repeats the days. See [Date and time in a terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/date-time-fields-on-terminal/component.json): Type a date in words after --due; the full date and a small calendar answer on every key, before Enter. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/date-time-fields-on-terminal/)
+- phone: Under the field as here, or two wheels, month and year, where the platform has them. See [Date and time on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/date-time-fields-on-phone/component.json): Tap a date or time in the form and it opens in place: a month for the day, wheels for the time. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/date-time-fields-on-phone/)
+- watch: The crown goes month by month, and "April 2027" fills the screen. See [Date and time on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/date-time-fields-on-watch/component.json): Take a likely time with one tap, or turn the crown to set the day, hour and minute. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/date-time-fields-on-watch/)
+- tv: Left and right change the month, up and down the year. No grid. See [Date and time on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/date-time-fields-on-tv/component.json): Set the day, hour and minute as columns with the arrows of a remote; OK moves on to the next one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/date-time-fields-on-tv/)
+- terminal: Type it: --period 2027-04, 2027-Q1 or fy27. The answer repeats the days. See [Date and time in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/date-time-fields-on-terminal/component.json): Type a date in words after --due; the full date and a small calendar answer on every key, before Enter. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/date-time-fields-on-terminal/)
 - voice: "Show me last quarter." The answer starts with its months: January to March.
 
 ## Also consider
 
-- [Previous and next period stepper](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/step-through-periods.md) in Date ranges and periods: The period stands between two arrows, so last week is one press away.
-- [Date range picker with presets](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/presets-then-calendar.md) in Date ranges and periods: A button opens a list of periods, such as Last 30 days, beside a two-month calendar.
-- [Date input with calendar](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/type-or-pick.md): A text field you can type a date into, with a button that opens a calendar.
-- [Day, month and year fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/three-parts.md): Three small boxes for day, month and year, with no calendar.
-- [Report builders](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders.md): Get the figures you need from your data, trust them, and use them again next month.
-- Alternative to [Approximate date field](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/as-exact-as-you-know.md): Give a year, or month and year, when the day is unknown; add About, Before or After.
+- [Previous and next period stepper](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/step-through-periods.md) in Date ranges and periods: The period stands between two arrows, so last week is one press away.
+- [Date range picker with presets](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/presets-then-calendar.md) in Date ranges and periods: A button opens a list of periods, such as Last 30 days, beside a two-month calendar.
+- [Date input with calendar](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/type-or-pick.md): A text field you can type a date into, with a button that opens a calendar.
+- [Day, month and year fields](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/three-parts.md): Three small boxes for day, month and year, with no calendar.
+- [Report builders](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders.md): Get the figures you need from your data, trust them, and use them again next month.
+- Alternative to [Approximate date field](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/as-exact-as-you-know.md): Give a year, or month and year, when the day is unknown; add About, Before or After.

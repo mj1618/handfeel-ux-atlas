@@ -3,7 +3,7 @@
 
 Tomorrow’s bookings that are not certain yet, with a call card for each person.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Places where an empty hour costs money and reminders alone are not enough
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows 7 people to deal with, not 18 bookings; What was said becomes one press, and the time is free early enough to fill; Ends: “Everybody is coming tomorrow”
 - Costs: Needs reminders that people can answer; Of use for half an hour a day, then done; Calls take time. Good texts have to come first; Knows only tomorrow: a no-show today has to be refilled in the schedule
 - Seen in: Open Dental (confirmation list and ASAP list)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/next-day-confirmation-list.html (add `?state=cancelled`, `?state=after-deadline`, `?state=all-certain`, `?state=not-loaded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/next-day-confirmation-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/next-day-confirmation-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/booking-screen/next-day-confirmation-list.html (add `?state=cancelled`, `?state=after-deadline`, `?state=all-certain`, `?state=not-loaded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/booking-screen/previews/next-day-confirmation-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/booking-screen/previews/next-day-confirmation-list-phone.jpg)
 
 ## Anatomy
 
@@ -78,17 +78,17 @@ The list fills the page and the reason stands under the name. A press opens the 
 ## The same job elsewhere
 
 - phone: The natural device for it: press the number, ring, press what they said.
-- tablet: List and call card side by side, as on the web. See [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- watch: Only the count, “2 not certain”, at four o’clock. See [List on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/)
+- tablet: List and call card side by side, as on the web. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- watch: Only the count, “2 not certain”, at four o’clock. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
 - voice: An automatic call that asks “Are you coming? Yes or no”. Its answer lands in the same list.
 
 ## Also consider
 
-- [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
-- [Queue with reasons](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
-- [Agenda list](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
-- [Resource day schedule](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/resource-day-schedule.md): One column per person or room over the day, with the waiting list beside it.
-- Alternative to [Appointment reminder text](https://mj1618.github.io/handfeel-ui-library/index/types/reminders/appointment-reminder-with-reply.md) in Reminders and appointment reminders: A text with day, time and place; answer yes, move or cancel, and the calendar follows.
+- [One-at-a-time review](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- [Queue with reasons](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
+- [Agenda list](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
+- [Resource day schedule](https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen/resource-day-schedule.md): One column per person or room over the day, with the waiting list beside it.
+- Alternative to [Appointment reminder text](https://mj1618.github.io/handfeel-ux-library/index/types/reminders/appointment-reminder-with-reply.md) in Reminders and appointment reminders: A text with day, time and place; answer yes, move or cancel, and the calendar follows.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Large counts for coming, maybe, no answer and not coming. Press one to see and write to them.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/group-bookings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dinners, openings, trainings, customer events and weddings with invited people.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The counts answer the first question and filter in one press; Reminds exactly those who have not answered; Seats include plus ones
 - Costs: A page of its own to open; Counts of answers and seats are two numbers
 - Seen in: Luma, Partiful
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/group-bookings/guest-list-with-counts.html (add `?state=no-answer`, `?state=selected`, `?state=message`, `?state=nobody-found`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/group-bookings/previews/guest-list-with-counts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/group-bookings/previews/guest-list-with-counts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/guest-list-with-counts.html (add `?state=no-answer`, `?state=selected`, `?state=message`, `?state=nobody-found`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/guest-list-with-counts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/guest-list-with-counts-phone.jpg)
 
 ## Anatomy
 
@@ -80,7 +80,7 @@ Counts scroll sideways. Each guest is a card with answer and meal. The message c
 
 ## Also consider
 
-- [Guest list by table, with plus ones](https://mj1618.github.io/handfeel-ui-library/index/types/group-bookings/guests-by-table.md): Parties without a seat on the left, tables with free seats on the right. Press one, then the other.
-- [Attendee list inside an event](https://mj1618.github.io/handfeel-ui-library/index/types/group-bookings/attendees-in-an-event.md): Names with their answers inside the event card, with your own answer, adding and reminding.
-- [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
-- [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- [Guest list by table, with plus ones](https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings/guests-by-table.md): Parties without a seat on the left, tables with free seats on the right. Press one, then the other.
+- [Attendee list inside an event](https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings/attendees-in-an-event.md): Names with their answers inside the event card, with your own answer, adding and reminding.
+- [Bulk actions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
+- [Data tables](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.

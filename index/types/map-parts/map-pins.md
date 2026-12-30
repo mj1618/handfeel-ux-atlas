@@ -3,7 +3,7 @@
 
 A pin marks each place, with a dot, number, icon, picture or name.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/map-parts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/map-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Branches, homes, stops or customers: up to about 30 places, each worth opening.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Understood by everybody; The tip shows the exact spot; One sign inside tells kind or order
 - Costs: Says little until it is pressed; Pictures and names need room; Crowded from about 30 in view
 - Seen in: Google Maps, Apple Maps
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/map-parts/map-pins.html (add `?state=number`, `?state=icon`, `?state=picture`, `?state=name-beside`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/map-parts/previews/map-pins.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/map-parts/previews/map-pins-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/map-pins.html (add `?state=number`, `?state=icon`, `?state=picture`, `?state=name-beside`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/previews/map-pins.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/previews/map-pins-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ The same pins. Each takes a press within 44 px. Use the plain or number form; pi
 
 ## Also consider
 
-- [Price pins](https://mj1618.github.io/handfeel-ui-library/index/types/map-parts/price-pins.md): Each pin is a label with its price, so people compare without opening.
-- [Marker clusters](https://mj1618.github.io/handfeel-ui-library/index/types/map-parts/marker-clusters.md): Pins close together become one circle with their number; press it to zoom in.
-- [Split list and map](https://mj1618.github.io/handfeel-ui-library/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
+- [Price pins](https://mj1618.github.io/handfeel-ux-library/index/types/map-parts/price-pins.md): Each pin is a label with its price, so people compare without opening.
+- [Marker clusters](https://mj1618.github.io/handfeel-ux-library/index/types/map-parts/marker-clusters.md): Pins close together become one circle with their number; press it to zoom in.
+- [Split list and map](https://mj1618.github.io/handfeel-ux-library/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.

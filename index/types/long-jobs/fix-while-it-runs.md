@@ -3,7 +3,7 @@
 
 Failed ones show under the bar at once. Fix one and it goes back into the queue.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Import and bulk tools report failures at the end, and some block retrying until then. Here the minutes of waiting are used for fixing, so there is no second round. The closest things found are a mailing library that can take failed emails back into a running queue, but has no screen, and upload lists with a retry per file. It fails if new rows push the one being edited, if the job is too short, or if nobody is watching: then it must turn into the partial success result.
@@ -12,8 +12,8 @@ A new idea of this library, not seen in a product yet. Import and bulk tools rep
 - Avoid when: It is over in seconds, nobody watches, or one fault would spoil all the others.
 - Gains: Waiting time is used for fixing; The job ends complete, without a second round; A fault that repeats is seen early
 - Costs: Two things to watch at once; The queue must take items back while it runs; No gain for people who leave the page
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/fix-while-it-runs.html (add `?state=nothing-yet`, `?state=waiting-for-you`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/previews/fix-while-it-runs.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/previews/fix-while-it-runs-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/long-jobs/fix-while-it-runs.html (add `?state=nothing-yet`, `?state=waiting-for-you`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/long-jobs/previews/fix-while-it-runs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/long-jobs/previews/fix-while-it-runs-phone.jpg)
 
 ## Anatomy
 
@@ -84,11 +84,11 @@ The bar stays at the top while the list scrolls. Each row has the name with Skip
 
 ## Also consider
 
-- [Partial success result](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/partly-done.md): The result counts what worked, then lists what failed, by cause, to fix and resend.
-- [Inline progress bar with count](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/count-in-place.md): A bar where you pressed the button, with "340 of 1,250" and the time left.
-- [Background upload queue](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/background-upload-queue.md) in File uploads: Uploads run in a small corner panel while you keep working on other pages.
-- [Alert on the row](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/on-the-thing-itself.md) in Alerts and inline messages: Each row with a problem shows its own warning and fix. A line on top counts them.
-- Alternative to [Progress on each table row](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/state-on-each-row.md): Each row in the list says waiting, sending, sent or failed, and sent ones can be used at once.
+- [Partial success result](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/partly-done.md): The result counts what worked, then lists what failed, by cause, to fix and resend.
+- [Inline progress bar with count](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/count-in-place.md): A bar where you pressed the button, with "340 of 1,250" and the time left.
+- [Background upload queue](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/background-upload-queue.md) in File uploads: Uploads run in a small corner panel while you keep working on other pages.
+- [Alert on the row](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages/on-the-thing-itself.md) in Alerts and inline messages: Each row with a problem shows its own warning and fix. A line on top counts them.
+- Alternative to [Progress on each table row](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/state-on-each-row.md): Each row in the list says waiting, sending, sent or failed, and sent ones can be used at once.
 
 ## Tested by agents, not by people
 

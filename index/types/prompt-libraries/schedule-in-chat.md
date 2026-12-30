@@ -3,7 +3,7 @@
 
 Say “every Monday at 8” in a chat, or accept the offer under an answer, and turn on a card.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/prompt-libraries.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Assistants for everybody, where people find out by asking that they want this regularly.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No form and no page to find; The answer they liked is what they will get; Change, pause and result stay in one chat
 - Costs: The AI can misread the time, so the card must show it; Tasks hide in old chats without a list; Offers under every answer annoy
 - Seen in: ChatGPT, Gemini
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/schedule-in-chat.html (add `?state=plan-card`, `?state=results`, `?state=unclear`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/previews/schedule-in-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/previews/schedule-in-chat-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/schedule-in-chat.html (add `?state=plan-card`, `?state=results`, `?state=unclear`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/schedule-in-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/schedule-in-chat-phone.jpg)
 
 ## Anatomy
 
@@ -81,7 +81,7 @@ The same. The card fills the width and its rows are high enough for a thumb.
 
 ## Also consider
 
-- [Scheduled AI tasks](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-libraries/scheduled-ai-tasks.md): A list of what the AI does by itself, with the next run, the last result and a switch.
-- [Repeat typed in words](https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules/type-it-in-words.md) in Repeat and weekday pickers: Type “every last friday” and see what was understood, with the next dates.
-- [Repeat rule as a sentence](https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules/rule-as-a-sentence.md) in Repeat and weekday pickers: Read the rule as one sentence and change any part of it.
-- [Follow-up suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/follow-up-suggestions.md) in AI answers and sources: Under the answer stand up to three next questions. Press one to ask it, or change it first.
+- [Scheduled AI tasks](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries/scheduled-ai-tasks.md): A list of what the AI does by itself, with the next run, the last result and a switch.
+- [Repeat typed in words](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/type-it-in-words.md) in Repeat and weekday pickers: Type “every last friday” and see what was understood, with the next dates.
+- [Repeat rule as a sentence](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/rule-as-a-sentence.md) in Repeat and weekday pickers: Read the rule as one sentence and change any part of it.
+- [Follow-up suggestions](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/follow-up-suggestions.md) in AI answers and sources: Under the answer stand up to three next questions. Press one to ask it, or change it first.

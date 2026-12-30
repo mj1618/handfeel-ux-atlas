@@ -3,7 +3,7 @@
 
 Four weeks of articles on their go-live days. Empty days are marked and can be filled.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/content-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that promise something new on fixed days: blogs, newsletters, magazines, social channels
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A day without an article is visible weeks ahead; A finished article without a date is offered for it first; Moving an article is one drag
 - Costs: Two or three things a day are the limit for four weeks in view; Only useful if the days are kept true; Says little about articles without a date
 - Seen in: StoryChief, contentbird
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/content-screen/editorial-content-calendar.html (add `?state=filling-friday`, `?state=article-open`, `?state=one-writer`, `?state=all-filled`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/content-screen/previews/editorial-content-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/content-screen/previews/editorial-content-calendar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/content-screen/editorial-content-calendar.html (add `?state=filling-friday`, `?state=article-open`, `?state=one-writer`, `?state=all-filled`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/content-screen/previews/editorial-content-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/content-screen/previews/editorial-content-calendar-phone.jpg)
 
 ## Anatomy
 
@@ -79,15 +79,15 @@ A list of days by week: "This week", "Next week". Only days with an article or a
 
 ## The same job elsewhere
 
-- phone: Days as a list, with the date changed in a sheet. See [Calendar on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/calendars-on-phone/)
-- tablet: Two weeks at once, cards dragged with a finger after a short hold. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/calendars-on-tablet/)
-- tv: The wall screen of the team: today, this week and what is late. See [Team calendar on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/calendars-on-tv/component.json): The wall screen of a team: today large, the week beside it. The remote opens another day, then it returns. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/calendars-on-tv/)
-- watch: What goes live next, and whether it is ready. See [Calendar on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/calendars-on-watch/component.json): Opens at your next event, with the free time around it. The crown goes event by event, today and on. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/calendars-on-watch/)
+- phone: Days as a list, with the date changed in a sheet. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/)
+- tablet: Two weeks at once, cards dragged with a finger after a short hold. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/)
+- tv: The wall screen of the team: today, this week and what is late. See [Team calendar on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/calendars-on-tv/component.json): The wall screen of a team: today large, the week beside it. The remote opens another day, then it returns. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/calendars-on-tv/)
+- watch: What goes live next, and whether it is ready. See [Calendar on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/calendars-on-watch/component.json): Opens at your next event, with the free time around it. The crown goes event by event, today and on. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/calendars-on-watch/)
 
 ## Also consider
 
-- [Editorial workflow board](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen/editorial-workflow-board.md): One column per step from idea to live; moving a card asks who has it next, and by when.
-- [Article list with quick edit](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen/article-list-with-quick-edit.md): All articles in one table by state; change title, day or writer right in the row.
-- [Month view](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/month-at-a-glance.md) in Calendars: Four to six weeks as a grid of days, with the names of events in each day.
-- [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
-- [Calendar of missing entries](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/which-days-are-missing.md) in Calendars: A month that marks the days nobody filled in; save one and the next opens.
+- [Editorial workflow board](https://mj1618.github.io/handfeel-ux-library/index/types/content-screen/editorial-workflow-board.md): One column per step from idea to live; moving a card asks who has it next, and by when.
+- [Article list with quick edit](https://mj1618.github.io/handfeel-ux-library/index/types/content-screen/article-list-with-quick-edit.md): All articles in one table by state; change title, day or writer right in the row.
+- [Month view](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/month-at-a-glance.md) in Calendars: Four to six weeks as a grid of days, with the names of events in each day.
+- [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
+- [Calendar of missing entries](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/which-days-are-missing.md) in Calendars: A month that marks the days nobody filled in; save one and the next opens.

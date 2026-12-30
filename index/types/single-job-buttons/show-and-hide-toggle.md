@@ -3,7 +3,7 @@
 
 An eye on the row keeps the thing but takes it out of view.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/single-job-buttons.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/single-job-buttons.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Parts of an invoice, layers, dashboard figures, table columns, website sections
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing is lost, one press brings it back; The list of all parts stays complete; The icon is known
 - Costs: Hidden things are forgotten; Is it hidden for me or for everybody? You have to say
 - Seen in: Figma: eye on the layer, greyed when hidden, Drawing, map and page editors
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/single-job-buttons/show-and-hide-toggle.html (add `?state=nothing-hidden`, `?state=most-hidden`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/single-job-buttons/previews/show-and-hide-toggle.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/single-job-buttons/previews/show-and-hide-toggle-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/single-job-buttons/show-and-hide-toggle.html (add `?state=nothing-hidden`, `?state=most-hidden`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/single-job-buttons/previews/show-and-hide-toggle.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/single-job-buttons/previews/show-and-hide-toggle-phone.jpg)
 
 ## Anatomy
 
@@ -71,7 +71,7 @@ Same rows, 48 px. The eye is always visible: there is no hover. Put the result u
 
 ## Also consider
 
-- [Column chooser panel](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/pick-and-order-columns.md) in Saved views and columns: A panel beside the table lists every column: tick, drag into order, pin to the left.
-- [Archive button](https://mj1618.github.io/handfeel-ui-library/index/types/single-job-buttons/archive-button.md): One press takes a thing out of the list; it is kept and can come back.
-- [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md): Let someone turn things on or off, or tick any number of choices.
-- [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md): Let someone type text, with help and clear errors.
+- [Column chooser panel](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/pick-and-order-columns.md) in Saved views and columns: A panel beside the table lists every column: tick, drag into order, pin to the left.
+- [Archive button](https://mj1618.github.io/handfeel-ux-library/index/types/single-job-buttons/archive-button.md): One press takes a thing out of the list; it is kept and can come back.
+- [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches.md): Let someone turn things on or off, or tick any number of choices.
+- [Text fields](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields.md): Let someone type text, with help and clear errors.

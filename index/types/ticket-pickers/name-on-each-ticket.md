@@ -3,7 +3,7 @@
 
 Each ticket is a line for a name. Fill it in now, later, or send a link.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ticket-pickers.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ticket-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Conferences, courses, sports and events where names are checked or people arrive apart.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everybody gets their own ticket on their own phone; A whole team can be pasted in at once; Nothing has to be known before paying
 - Costs: More to look at than two counters; Contact details of others have to be handled with care; Tickets without a name need a reminder later
 - Seen in: Luma
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/ticket-pickers/name-on-each-ticket.html (add `?state=all-named`, `?state=wrong-address`, `?state=twelve-tickets`, `?state=held`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/ticket-pickers/previews/name-on-each-ticket.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/ticket-pickers/previews/name-on-each-ticket-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/ticket-pickers/name-on-each-ticket.html (add `?state=all-named`, `?state=wrong-address`, `?state=twelve-tickets`, `?state=held`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/ticket-pickers/previews/name-on-each-ticket.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/ticket-pickers/previews/name-on-each-ticket-phone.jpg)
 
 ## Anatomy
 
@@ -79,8 +79,8 @@ Each ticket is a block: kind and cross, then name and contact over the full widt
 
 ## Also consider
 
-- [Booking for someone else](https://mj1618.github.io/handfeel-ui-library/index/types/booking-forms/for-somebody-else.md) in Booking details forms and widgets: Who comes and who books are asked apart, and you choose who gets the reminder.
-- [Ticket wallet](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/ticket-wallet.md) in My bookings and trips pages: Each booking is a ticket with a large code, one per person, ready to scan.
-- [Ticket types with quantity buttons](https://mj1618.github.io/handfeel-ui-library/index/types/ticket-pickers/rows-with-counters.md): One row for each kind: who it is for, the price, and minus and plus. The total follows.
-- Alternative to [Seat for each traveller](https://mj1618.github.io/handfeel-ui-library/index/types/seat-maps/seat-for-each-traveller.md) in Seat, desk and room finders: Go through the travellers one by one and give each a seat, for every flight.
-- Alternative to [A link for each traveller](https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details/link-for-each-traveller.md) in Traveller details and places: Everybody fills in their own passport by link. You see who is done, but not their numbers.
+- [Booking for someone else](https://mj1618.github.io/handfeel-ux-library/index/types/booking-forms/for-somebody-else.md) in Booking details forms and widgets: Who comes and who books are asked apart, and you choose who gets the reminder.
+- [Ticket wallet](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/ticket-wallet.md) in My bookings and trips pages: Each booking is a ticket with a large code, one per person, ready to scan.
+- [Ticket types with quantity buttons](https://mj1618.github.io/handfeel-ux-library/index/types/ticket-pickers/rows-with-counters.md): One row for each kind: who it is for, the price, and minus and plus. The total follows.
+- Alternative to [Seat for each traveller](https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps/seat-for-each-traveller.md) in Seat, desk and room finders: Go through the travellers one by one and give each a seat, for every flight.
+- Alternative to [A link for each traveller](https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details/link-for-each-traveller.md) in Traveller details and places: Everybody fills in their own passport by link. You see who is done, but not their numbers.

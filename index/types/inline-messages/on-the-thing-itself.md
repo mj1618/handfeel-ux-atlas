@@ -3,7 +3,7 @@
 
 Each row with a problem shows its own warning and fix. A line on top counts them.
 
-One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md
+One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages.md
 Rebuild it with the product's own components. 
 
 - Best for: Working lists where a few items need something: orders, invoices, stock, shipments, tasks.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The warning sits next to the facts needed to judge it; Rows keep their place, so the list can still be scanned as usual; The count falls with every fix, so it is clear when you are done
 - Costs: Rows with a warning are taller, so the list is less even; Needs the count on top once the list is longer than the screen; A search or filter can hide a problem, and the count has to say so
 - Seen in: Visual Studio Code (marks on the text, a problem count, a key to the next one)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/on-the-thing-itself.html (add `?state=going`, `?state=one`, `?state=hidden`, `?state=cleared`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/on-the-thing-itself.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/on-the-thing-itself-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/inline-messages/on-the-thing-itself.html (add `?state=going`, `?state=one`, `?state=hidden`, `?state=cleared`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/inline-messages/previews/on-the-thing-itself.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/inline-messages/previews/on-the-thing-itself-phone.jpg)
 
 ## Anatomy
 
@@ -76,17 +76,17 @@ The count stays at the top of the screen with the text, the position and one 'Ne
 
 - phone: The same list with the fix under the text, and one Next button that stays at the top.
 - tablet: In two panes the strips are in the list, and the opened order repeats its own at the top.
-- desktop: When nobody knows yet which rows are wrong: check a sample one by one until the rest can be trusted. See [Spot-Check Until Sure](https://mj1618.github.io/handfeel-ui-library/components/desktop/spot-check-until-sure/component.json): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/spot-check-until-sure/)
+- desktop: When nobody knows yet which rows are wrong: check a sample one by one until the rest can be trusted. See [Spot-Check Until Sure](https://mj1618.github.io/handfeel-ux-library/components/desktop/spot-check-until-sure/component.json): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/spot-check-until-sure/)
 - print: The warning becomes a line under the item in the packing list, with a box to tick.
 
 ## Also consider
 
-- [Alert box](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/note-in-the-section.md): A box above the content with an icon, a title, one line of text and an action.
-- [Expandable alert](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/opens-to-the-list.md): One line says how many failed. Open it to see each one with its reason and fix.
-- [Error summary with links](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/list-that-jumps.md) in Validation and errors: After Save, a list at the top names every problem and links to its field.
-- [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
-- Alternative to [Contextual suggestion on a record](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/on-the-record.md) in To-do cards and insights: The suggestion sits on the customer’s own page, next to the facts it is based on.
-- Alternative to [Fix problems while it runs](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/fix-while-it-runs.md) in Progress and long jobs: Failed ones show under the bar at once. Fix one and it goes back into the queue.
+- [Alert box](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages/note-in-the-section.md): A box above the content with an icon, a title, one line of text and an action.
+- [Expandable alert](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages/opens-to-the-list.md): One line says how many failed. Open it to see each one with its reason and fix.
+- [Error summary with links](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/list-that-jumps.md) in Validation and errors: After Save, a list at the top names every problem and links to its field.
+- [One-at-a-time review](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- Alternative to [Contextual suggestion on a record](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/on-the-record.md) in To-do cards and insights: The suggestion sits on the customer’s own page, next to the facts it is based on.
+- Alternative to [Fix problems while it runs](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/fix-while-it-runs.md) in Progress and long jobs: Failed ones show under the bar at once. Fix one and it goes back into the queue.
 
 ## Tested by agents, not by people
 

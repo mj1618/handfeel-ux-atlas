@@ -3,7 +3,7 @@
 
 Groups that are safe to remove, already ticked. One button frees the space.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who want space, not a job: shared drives, media libraries, mail.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Fifteen gigabytes in one press; Says for each group what stays; Can run by itself every month
 - Costs: Finding exact copies and unused files takes work in the background; One wrong suggestion and nobody trusts it again; Says little about where the space goes
 - Seen in: macOS, Windows
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/suggested-clean-up.html (add `?state=cleaned`, `?state=nothing-to-remove`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/previews/suggested-clean-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/previews/suggested-clean-up-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/suggested-clean-up.html (add `?state=cleaned`, `?state=nothing-to-remove`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/previews/suggested-clean-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/previews/suggested-clean-up-phone.jpg)
 
 ## Anatomy
 
@@ -75,6 +75,6 @@ The button fills the width at the top. Look goes under its text.
 
 ## Also consider
 
-- [Storage cleanup](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/storage-cleanup.md) in File managers: What fills your storage, largest first. Tick files and see how much space you win.
-- [Storage by kind](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/storage-by-kind.md): One bar shows what fills the space. Open a kind to see its largest files first.
-- [Auto-delete settings](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/auto-delete.md) in Privacy settings and data requests: Choose how long data is kept, and see at once how much of today’s data goes.
+- [Storage cleanup](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/storage-cleanup.md) in File managers: What fills your storage, largest first. Tick files and see how much space you win.
+- [Storage by kind](https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups/storage-by-kind.md): One bar shows what fills the space. Open a kind to see its largest files first.
+- [Auto-delete settings](https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices/auto-delete.md) in Privacy settings and data requests: Choose how long data is kept, and see at once how much of today’s data goes.

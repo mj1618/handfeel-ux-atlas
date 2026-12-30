@@ -3,7 +3,7 @@
 
 Each goal has a few numbers with a start and a target. A line on the bar says where they should be today.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/gantt.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/gantt.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A company or team that sets a few goals for a quarter or half-year and looks at them every two weeks.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Ahead or behind is seen without counting; A check-in is a number, one choice and a line; The next step stands beside the number
 - Costs: Needs a person per number who reports it; A straight line is a rough idea of the pace; People may avoid red when it is held against them
 - Seen in: Viva Goals
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/gantt/goals-and-how-they-go.html (add `?state=at-risk`, `?state=update`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/gantt/previews/goals-and-how-they-go.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/gantt/previews/goals-and-how-they-go-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/gantt/goals-and-how-they-go.html (add `?state=at-risk`, `?state=update`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/gantt/previews/goals-and-how-they-go.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/gantt/previews/goals-and-how-they-go-phone.jpg)
 
 ## Anatomy
 
@@ -77,15 +77,15 @@ Each result becomes a block: name and number, then the bar at full width, then s
 
 ## The same job elsewhere
 
-- phone: The numbers as tiles, with the check-in as one screen of three questions. See [Figures on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/stat-tiles-on-phone/component.json): Keep figures as home screen widgets, tap one for its last 7 days, hold it to change what it shows. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/stat-tiles-on-phone/)
-- tv: The goals on the wall: name, bar with the line, state. See [Dashboards on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/dashboards-on-tv/component.json): Three dashboards take turns on the wall; the remote turns back or stops one, and an alarm stays on all of them. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/dashboards-on-tv/)
-- tablet: The page as it is, with the check-in at the side. See [Dashboard on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/dashboards-on-tablet/component.json): Touch a card and it opens beside the dashboard, which folds into one column and stays in view. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/dashboards-on-tablet/)
+- phone: The numbers as tiles, with the check-in as one screen of three questions. See [Figures on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/stat-tiles-on-phone/component.json): Keep figures as home screen widgets, tap one for its last 7 days, hold it to change what it shows. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/stat-tiles-on-phone/)
+- tv: The goals on the wall: name, bar with the line, state. See [Dashboards on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/dashboards-on-tv/component.json): Three dashboards take turns on the wall; the remote turns back or stops one, and an alarm stays on all of them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/dashboards-on-tv/)
+- tablet: The page as it is, with the check-in at the side. See [Dashboard on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/dashboards-on-tablet/component.json): Touch a card and it opens beside the dashboard, which folds into one column and stays in view. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/dashboards-on-tablet/)
 - email: The reminder asks for the number; its link opens the check-in on that result.
 
 ## Also consider
 
-- [Stat with goal progress](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
-- [Goals scorecard](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
-- [Client status report](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/client-status-report.md) in Project management pages: One page behind a link: how it goes, what the client must do, and what comes next.
-- [Now, next, later roadmap](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/rough-road-map.md): Three columns say what comes first, without promising dates. Customers see the same page.
-- Alternative to [Goals and key results list (OKR)](https://mj1618.github.io/handfeel-ui-library/index/types/goals-pages/goals-and-key-results.md) in Goals and project progress: Each goal lists its measured results: from, to, now, and whether it is on track.
+- [Stat with goal progress](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
+- [Goals scorecard](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
+- [Client status report](https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen/client-status-report.md) in Project management pages: One page behind a link: how it goes, what the client must do, and what comes next.
+- [Now, next, later roadmap](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/rough-road-map.md): Three columns say what comes first, without promising dates. Customers see the same page.
+- Alternative to [Goals and key results list (OKR)](https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages/goals-and-key-results.md) in Goals and project progress: Each goal lists its measured results: from, to, now, and whether it is on track.

@@ -3,7 +3,7 @@
 
 The work lies loose on a cutting mat, seen from above; pick a piece up, or press it to read about it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-designs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who make things you can hold: packaging, print, illustration, product, jewellery, stationery, toys.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows a personality and a craft in the first second; Seven jobs are visible at once without a grid; Moving things is fun, so people stay, and nothing important depends on it
 - Costs: Every piece must be cut out, lit from the same side and shown from straight above; The arrangement has to be composed by hand for wide and for narrow screens; Poor for scanning: names show on touch only, so it needs the tidy view; Adding a job means arranging the desk again
 - Seen in: Desk template: projects, notes and a phone lie on a wooden desk seen from above, Jotter template: project cards and notes scattered on a canvas you can drag, Platanito Gráfico: drawn stickers in a box at the top that visitors drag about
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-designs/desk-scatter-portfolio.html (add `?state=tidy`, `?state=job`, `?state=errors`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-designs/previews/desk-scatter-portfolio.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-designs/previews/desk-scatter-portfolio-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-designs/desk-scatter-portfolio.html (add `?state=tidy`, `?state=job`, `?state=errors`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-designs/previews/desk-scatter-portfolio.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-designs/previews/desk-scatter-portfolio-phone.jpg)
 
 ## Anatomy
 
@@ -87,7 +87,7 @@ The desk becomes a tall loose stack in two uneven columns, names always showing.
 
 ## Also consider
 
-- [Gallery wall portfolio](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-designs/gallery-wall-portfolio.md): Paintings hang at true scale in rooms with floors, visitors and wall labels.
-- [Typographic index portfolio](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-designs/index-list-portfolio.md): The work is a list of large titles; pointing at one shows it and colours the page.
-- [Playful landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/playful-landing-page.md) in Landing page designs: Bright flat colours, big round shapes and drawn characters that react when you press them.
-- Alternative to [Raw brutalist portfolio](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-designs/brutalist-portfolio.md): Giant default type, ruled tables and raw blocks, with drawings to scale as the page edges.
+- [Gallery wall portfolio](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-designs/gallery-wall-portfolio.md): Paintings hang at true scale in rooms with floors, visitors and wall labels.
+- [Typographic index portfolio](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-designs/index-list-portfolio.md): The work is a list of large titles; pointing at one shows it and colours the page.
+- [Playful landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/playful-landing-page.md) in Landing page designs: Bright flat colours, big round shapes and drawn characters that react when you press them.
+- Alternative to [Raw brutalist portfolio](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-designs/brutalist-portfolio.md): Giant default type, ruled tables and raw blocks, with drawings to scale as the page edges.

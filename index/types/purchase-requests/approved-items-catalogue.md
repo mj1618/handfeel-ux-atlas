@@ -3,7 +3,7 @@
 
 Pick from items with agreed prices; under a monthly limit it is ordered at once.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/purchase-requests.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/purchase-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Desk equipment, supplies and work clothes that many people order again and again.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No price to look up, no supplier to choose; Small orders need nobody; Everybody gets the same equipment
 - Costs: Somebody keeps the list up to date; Feels like a shop, so people may take more
 - Seen in: Dynamics 365 Supply Chain Management
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/purchase-requests/approved-items-catalogue.html (add `?state=needs-approval`, `?state=nothing-found`, `?state=empty`, `?state=ordered`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/purchase-requests/previews/approved-items-catalogue.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/purchase-requests/previews/approved-items-catalogue-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/purchase-requests/approved-items-catalogue.html (add `?state=needs-approval`, `?state=nothing-found`, `?state=empty`, `?state=ordered`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/purchase-requests/previews/approved-items-catalogue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/purchase-requests/previews/approved-items-catalogue-phone.jpg)
 
 ## Anatomy
 
@@ -78,6 +78,6 @@ Items are rows with a small picture. Your list follows below them, and the total
 
 ## Also consider
 
-- [Purchase request form](https://mj1618.github.io/handfeel-ui-library/index/types/purchase-requests/purchase-request-form.md): Say what you need, why and what it costs; see the budget and who has to agree.
-- [Quick add from the list](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/buy-from-the-list.md) in Product lists and shop filters: Choose version, pack and quantity on the card. The basket stays open beside it.
-- [Order sheet](https://mj1618.github.io/handfeel-ui-library/index/types/order-entry/order-sheet.md) in Order entry by staff: All products in one list with an amount box beside each; fill in what you need.
+- [Purchase request form](https://mj1618.github.io/handfeel-ux-library/index/types/purchase-requests/purchase-request-form.md): Say what you need, why and what it costs; see the budget and who has to agree.
+- [Quick add from the list](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/buy-from-the-list.md) in Product lists and shop filters: Choose version, pack and quantity on the card. The basket stays open beside it.
+- [Order sheet](https://mj1618.github.io/handfeel-ux-library/index/types/order-entry/order-sheet.md) in Order entry by staff: All products in one list with an amount box beside each; fill in what you need.

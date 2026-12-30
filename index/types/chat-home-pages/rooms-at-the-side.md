@@ -3,7 +3,7 @@
 
 Channels and people in groups at the left, the open conversation beside them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/chat-home-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chat-home-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams of 5 to 500 who work in the same channels all day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everything has a fixed place; Bold and numbers show news without moving anything; Known from most team chat products
 - Costs: With 60 channels it becomes a long list to tidy; Names only: you must open a channel to see what was said
 - Seen in: Slack, Mattermost
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/chat-home-pages/rooms-at-the-side.html (add `?state=all-read`, `?state=many`, `?state=empty`, `?state=offline`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/chat-home-pages/previews/rooms-at-the-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/chat-home-pages/previews/rooms-at-the-side-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/chat-home-pages/rooms-at-the-side.html (add `?state=all-read`, `?state=many`, `?state=empty`, `?state=offline`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/chat-home-pages/previews/rooms-at-the-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/chat-home-pages/previews/rooms-at-the-side-phone.jpg)
 
 ## Anatomy
 
@@ -76,15 +76,15 @@ The list fills the screen with rows of 44 px. A press opens the conversation ove
 
 ## The same job elsewhere
 
-- phone: The list first, then the conversation over it. See [Chat on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/message-threads-on-phone/component.json): Swipe a message to the right to answer it. Hold it to react, copy or delete. Push the chat left to see the times. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/message-threads-on-phone/)
-- tablet: List and conversation side by side, the list slides away in portrait. See [Chat on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/message-threads-on-tablet/component.json): Open a photo from the chat, draw on it with the pen or a finger, and send it back while the chat stays beside it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/message-threads-on-tablet/)
+- phone: The list first, then the conversation over it. See [Chat on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/message-threads-on-phone/component.json): Swipe a message to the right to answer it. Hold it to react, copy or delete. Push the chat left to see the times. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/message-threads-on-phone/)
+- tablet: List and conversation side by side, the list slides away in portrait. See [Chat on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/message-threads-on-tablet/component.json): Open a photo from the chat, draw on it with the pen or a finger, and send it back while the chat stays beside it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/message-threads-on-tablet/)
 - desktop: The same in a window, with the number of messages to you on the app icon.
-- watch: Only direct messages and mentions, with short answers. See [Chat on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/message-threads-on-watch/component.json): Opens at the first new message. Turn the crown to read, then answer with a ready phrase, your voice or a thumbs up. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/message-threads-on-watch/)
+- watch: Only direct messages and mentions, with short answers. See [Chat on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/message-threads-on-watch/component.json): Opens at the first new message. Turn the crown to read, then answer with a ready phrase, your voice or a thumbs up. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/message-threads-on-watch/)
 - terminal: Names in a column at the left, Alt + number to jump.
 
 ## Also consider
 
-- [One chat list, latest first](https://mj1618.github.io/handfeel-ui-library/index/types/chat-home-pages/one-chat-list.md): Channels and people mixed in one list, newest on top, with the last line of each.
-- [Workspace rail](https://mj1618.github.io/handfeel-ui-library/index/types/chat-home-pages/workspace-rail.md): A thin column of companies or teams at the far left, each with its own channels.
-- [Channel message list](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/channel-message-list.md) in Conversations and threads: One row per message, all on the left, with name and time.
-- [Community spaces with chat](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/community-spaces-with-chat.md) in Forum and community home pages: A list of rooms at the left; each opens as a running chat, with threads and kept answers.
+- [One chat list, latest first](https://mj1618.github.io/handfeel-ux-library/index/types/chat-home-pages/one-chat-list.md): Channels and people mixed in one list, newest on top, with the last line of each.
+- [Workspace rail](https://mj1618.github.io/handfeel-ux-library/index/types/chat-home-pages/workspace-rail.md): A thin column of companies or teams at the far left, each with its own channels.
+- [Channel message list](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/channel-message-list.md) in Conversations and threads: One row per message, all on the left, with name and time.
+- [Community spaces with chat](https://mj1618.github.io/handfeel-ux-library/index/types/forum-home-pages/community-spaces-with-chat.md) in Forum and community home pages: A list of rooms at the left; each opens as a running chat, with threads and kept answers.

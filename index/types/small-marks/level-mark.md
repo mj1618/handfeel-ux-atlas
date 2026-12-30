@@ -3,7 +3,7 @@
 
 Bars, a battery or a shape shows low, medium or high, with a word beside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/small-marks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/small-marks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Signal, charge, stock, difficulty, risk, priority, skill
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Read in a quarter of a second; Fits in a table cell; Works without colour
 - Costs: Hides the number; The limits have to be explained somewhere
 - Seen in: Siemens: connection strength in tables, lists and cards, Phones: bars and battery, Trail apps: easy, moderate, hard
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/small-marks/level-mark.html (add `?state=low`, `?state=full`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/small-marks/previews/level-mark.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/small-marks/previews/level-mark-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/small-marks/level-mark.html (add `?state=low`, `?state=full`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/small-marks/previews/level-mark.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/small-marks/previews/level-mark-phone.jpg)
 
 ## Anatomy
 
@@ -70,7 +70,7 @@ Same. In a table that becomes cards, the marks go under and beside the name, alw
 
 ## Also consider
 
-- [Counted segments](https://mj1618.github.io/handfeel-ui-library/index/types/meters-gauges/counted-pieces.md) in Meters and gauges: Seven of ten as separate pieces; each is a real thing you can press to see.
-- [Meter bar with a limit](https://mj1618.github.io/handfeel-ui-library/index/types/meters-gauges/bar-with-limit.md) in Meters and gauges: A bar fills towards a limit, words say how much is left, and it changes before it is full.
-- [Priority mark](https://mj1618.github.io/handfeel-ui-library/index/types/task-cards/priority-mark.md) in Task cards, due dates and priority: Bars, a flag, a word or a code that shows the level, and stays clear without colour.
-- [Status badges and tags](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md): Show what state something is in, or which tags it has, and whether somebody must act.
+- [Counted segments](https://mj1618.github.io/handfeel-ux-library/index/types/meters-gauges/counted-pieces.md) in Meters and gauges: Seven of ten as separate pieces; each is a real thing you can press to see.
+- [Meter bar with a limit](https://mj1618.github.io/handfeel-ux-library/index/types/meters-gauges/bar-with-limit.md) in Meters and gauges: A bar fills towards a limit, words say how much is left, and it changes before it is full.
+- [Priority mark](https://mj1618.github.io/handfeel-ux-library/index/types/task-cards/priority-mark.md) in Task cards, due dates and priority: Bars, a flag, a word or a code that shows the level, and stays clear without colour.
+- [Status badges and tags](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels.md): Show what state something is in, or which tags it has, and whether somebody must act.

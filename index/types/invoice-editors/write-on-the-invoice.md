@@ -3,7 +3,7 @@
 
 Click any part of the finished invoice and type there. There is no separate form.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: People who make short invoices rarely and think in terms of the document, such as sole traders and studios.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing to translate from form to document; Everything is on the screen once; Undo and redo for every step
 - Costs: Settings that are not printed have no natural place; Harder to build and to make accessible; On a phone lines still need a sheet
 - Seen in: FreshBooks, Plutio
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/write-on-the-invoice.html (add `?state=adding`, `?state=tax`, `?state=preview`, `?state=empty`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/write-on-the-invoice.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/write-on-the-invoice-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/invoice-editors/write-on-the-invoice.html (add `?state=adding`, `?state=tax`, `?state=preview`, `?state=empty`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/invoice-editors/previews/write-on-the-invoice.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/invoice-editors/previews/write-on-the-invoice-phone.jpg)
 
 ## Anatomy
 
@@ -77,16 +77,16 @@ The page takes the full width. Dates and customer open beside their place as bef
 
 ## The same job elsewhere
 
-- phone: The same page, with lines opening in a sheet. See [Expandable line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/line-opens-in-full.md) in Repeating rows and line items: Each line is one short row; press it to open all its fields.
+- phone: The same page, with lines opening in a sheet. See [Expandable line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/line-opens-in-full.md) in Repeating rows and line items: Each line is one short row; press it to open all its fields.
 - tablet: Fits very well: the page fills an upright screen, and a pen can write in the fields.
 - desktop: The same as a document window, with undo in the menu.
 
 ## Also consider
 
-- [Invoice form with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/form-beside-the-paper.md): Fill in a short form on the left and watch the finished invoice on the right.
-- [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md): Price a job for a customer, and let them ask, choose, accept and sign.
-- [Full-page invoice form](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/full-page-form.md): Fill in customer, dates and a wide table of lines on one page, then review and send.
-- Alternative to [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/click-the-preview.md) in Settings pages: See the real invoice or email, and click any part of it to change its settings.
+- [Invoice form with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/form-beside-the-paper.md): Fill in a short form on the left and watch the finished invoice on the right.
+- [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-library/index/types/quotes.md): Price a job for a customer, and let them ask, choose, accept and sign.
+- [Full-page invoice form](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/full-page-form.md): Fill in customer, dates and a wide table of lines on one page, then review and send.
+- Alternative to [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/click-the-preview.md) in Settings pages: See the real invoice or email, and click any part of it to change its settings.
 
 ## Tested by agents, not by people
 

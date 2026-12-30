@@ -3,7 +3,7 @@
 
 Four questions, one per screen: who, hours, extras, is this right. Then pay.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pay-runs.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pay-runs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small companies where the owner or office manager runs payroll next to other work.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing to know in advance: each screen asks one thing; Can be left and picked up at the same step; Joiners, leavers and extras are asked for, so they are not forgotten
 - Costs: Slow for people who know what they want to change; A figure in an earlier step means going back; The whole picture comes only at the end
 - Seen in: Gusto
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/pay-runs/step-by-step-pay-run.html (add `?state=hours`, `?state=extras`, `?state=check`, `?state=done`, `?state=finish-later`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/pay-runs/previews/step-by-step-pay-run.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/pay-runs/previews/step-by-step-pay-run-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/pay-runs/step-by-step-pay-run.html (add `?state=hours`, `?state=extras`, `?state=check`, `?state=done`, `?state=finish-later`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/pay-runs/previews/step-by-step-pay-run.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/pay-runs/previews/step-by-step-pay-run-phone.jpg)
 
 ## Anatomy
 
@@ -82,6 +82,6 @@ One step per screen. The steps go under the period, the side column is left out,
 
 ## Also consider
 
-- [Pay run table](https://mj1618.github.io/handfeel-ui-library/index/types/pay-runs/pay-run-table.md): A row per person. Type hours, overtime and extras, and the net pay beside them follows.
-- [Pay run changes review](https://mj1618.github.io/handfeel-ui-library/index/types/pay-runs/pay-run-changes-review.md): Shows only who gets a different amount than last time, by how much and why.
-- [Batch bill payment](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/batch-bill-payment.md) in Bills, receipts and expense claims: Tick the bills to pay and see what is left in the account before you send.
+- [Pay run table](https://mj1618.github.io/handfeel-ux-library/index/types/pay-runs/pay-run-table.md): A row per person. Type hours, overtime and extras, and the net pay beside them follows.
+- [Pay run changes review](https://mj1618.github.io/handfeel-ux-library/index/types/pay-runs/pay-run-changes-review.md): Shows only who gets a different amount than last time, by how much and why.
+- [Batch bill payment](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/batch-bill-payment.md) in Bills, receipts and expense claims: Tick the bills to pay and see what is left in the account before you send.

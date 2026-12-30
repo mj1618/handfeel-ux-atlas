@@ -3,7 +3,7 @@
 
 Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/writing-help.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/writing-help.md
 Rebuild it with the product's own components. 
 
 - Best for: Text people wrote themselves and want to improve in places: emails, descriptions, articles.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Only the selected words can change; Old and new are compared before anything happens; Works in any text field
 - Costs: Nobody finds it without a visible button; Does not notice a wrong year or price; The panel covers the lines below
 - Seen in: Google Docs, Notion, macOS Writing Tools
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/change-what-you-marked.html (add `?state=compare`, `?state=taken`, `?state=failed`, `?state=nothing-selected`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/previews/change-what-you-marked.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/previews/change-what-you-marked-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/writing-help/change-what-you-marked.html (add `?state=compare`, `?state=taken`, `?state=failed`, `?state=nothing-selected`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/writing-help/previews/change-what-you-marked.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/writing-help/previews/change-what-you-marked-phone.jpg)
 
 ## Anatomy
 
@@ -84,18 +84,18 @@ The panel stands at the bottom edge, clear of the phone's own copy and paste men
 ## The same job elsewhere
 
 - phone: The panel at the bottom edge, opened by selecting words or from the bar above the keyboard.
-- desktop: For a whole document: a slider for how simple the language is, with steps back. See [Reading Level Slider](https://mj1618.github.io/handfeel-ui-library/components/desktop/reading-level-slider/component.json): Drag a vertical slider to rewrite a whole document from kindergarten to graduate school, then step back. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/reading-level-slider/)
+- desktop: For a whole document: a slider for how simple the language is, with steps back. See [Reading Level Slider](https://mj1618.github.io/handfeel-ux-library/components/desktop/reading-level-slider/component.json): Drag a vertical slider to rewrite a whole document from kindergarten to graduate school, then step back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/reading-level-slider/)
 - voice: Say make the last sentence shorter, hear it, and say keep or go back.
 
 ## Also consider
 
-- [Underlined corrections](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/underlined-corrections.md): Mistakes are underlined as you write; press one to see the fix and change or ignore it.
-- [Write with AI button](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/write-with-ai-button.md): Press a button in an empty field, give a few words, and get a draft to use or discard.
-- [Floating toolbar on selection](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/selection-toolbar.md) in Text and block editors: A clean page with no toolbar. Select words and a small one appears above them.
-- [Chat beside a document canvas](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/chat-with-document-canvas.md) in AI assistant pages: The text it writes opens beside the chat, and you can edit it there yourself.
-- [Track changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/track-changes.md) in Versions and suggested changes: Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
-- Alternative to [Ask about selected text](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/ask-about-selected-text.md) in AI answers and sources: Select words in an answer and ask about them beside it. The main chat stays as it is.
-- Alternative to [Summarize selected text](https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries/summary-of-a-selection.md) in AI summaries: Mark a passage, press Summarize, and the short version stands beside it.
+- [Underlined corrections](https://mj1618.github.io/handfeel-ux-library/index/types/writing-help/underlined-corrections.md): Mistakes are underlined as you write; press one to see the fix and change or ignore it.
+- [Write with AI button](https://mj1618.github.io/handfeel-ux-library/index/types/writing-help/write-with-ai-button.md): Press a button in an empty field, give a few words, and get a draft to use or discard.
+- [Floating toolbar on selection](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/selection-toolbar.md) in Text and block editors: A clean page with no toolbar. Select words and a small one appears above them.
+- [Chat beside a document canvas](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/chat-with-document-canvas.md) in AI assistant pages: The text it writes opens beside the chat, and you can edit it there yourself.
+- [Track changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/track-changes.md) in Versions and suggested changes: Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
+- Alternative to [Ask about selected text](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/ask-about-selected-text.md) in AI answers and sources: Select words in an answer and ask about them beside it. The main chat stays as it is.
+- Alternative to [Summarize selected text](https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries/summary-of-a-selection.md) in AI summaries: Mark a passage, press Summarize, and the short version stands beside it.
 
 ## Tested by agents, not by people
 

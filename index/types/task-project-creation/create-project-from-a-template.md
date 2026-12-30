@@ -3,7 +3,7 @@
 
 Pick a template, give one date, and every task gets its day and person before you create it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-project-creation.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/task-project-creation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Agencies, events, onboarding, month end: projects that run the same way each time.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A full plan in half a minute; You see all dates before you create it; Says at once when the end date cannot be met
 - Costs: Somebody has to look after the templates; Working days and holidays have to be right; People trust the dates more than they should
 - Seen in: Asana, Linear, GitHub Projects
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/task-project-creation/create-project-from-a-template.html (add `?state=too-late`, `?state=created`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/task-project-creation/previews/create-project-from-a-template.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/task-project-creation/previews/create-project-from-a-template-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/task-project-creation/create-project-from-a-template.html (add `?state=too-late`, `?state=created`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/task-project-creation/previews/create-project-from-a-template.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/task-project-creation/previews/create-project-from-a-template-phone.jpg)
 
 ## Anatomy
 
@@ -76,7 +76,7 @@ One column: templates, name, date, roles, plan. The person is only a face. Creat
 
 ## Also consider
 
-- [Template gallery pages](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md): Pick a good starting point instead of an empty page.
-- [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ui-library/index/types/gantt.md): Plan work over weeks and months, see what a change does, and tell people honestly where it stands.
-- [Create project in steps](https://mj1618.github.io/handfeel-ui-library/index/types/task-project-creation/create-project-in-steps.md): Four short steps: name, people, dates, first tasks. The finished project builds up beside them.
-- [Checklist grid](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/checklist-grid.md) in Task lists and task pages: Customers down the side, the same steps across the top. Tick where they meet.
+- [Template gallery pages](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages.md): Pick a good starting point instead of an empty page.
+- [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-library/index/types/gantt.md): Plan work over weeks and months, see what a change does, and tell people honestly where it stands.
+- [Create project in steps](https://mj1618.github.io/handfeel-ux-library/index/types/task-project-creation/create-project-in-steps.md): Four short steps: name, people, dates, first tasks. The finished project builds up beside them.
+- [Checklist grid](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/checklist-grid.md) in Task lists and task pages: Customers down the side, the same steps across the top. Tick where they meet.

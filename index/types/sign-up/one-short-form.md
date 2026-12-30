@@ -3,15 +3,15 @@
 
 Email, password and one button. Everything else is asked later.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-up.md
 Rebuild it with the product's own components. 
 
 - Best for: Most products that anybody may join
 - Avoid when: Somebody has to approve the account, or the person was invited and you know most of the answers
 - Gains: Shortest way in for a stranger; Works with password managers and providers; Nothing to learn
 - Costs: Asks before it has given anything; The email is not proven yet, so a typo has to be caught later; Everybody starts alone, also when their team is here. A line of advice is all it can offer; A reload keeps the email, but the password has to be typed again
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/one-short-form.html (add `?state=weak-password`, `?state=exists`, `?state=no-email`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/one-short-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/one-short-form-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-up/one-short-form.html (add `?state=weak-password`, `?state=exists`, `?state=no-email`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-up/previews/one-short-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-up/previews/one-short-form-phone.jpg)
 
 ## Anatomy
 
@@ -90,19 +90,19 @@ The picture is left out. One column, controls 44 px high, field text 16 px so th
 - phone: In an app: the platform's account button or a passkey first, the form behind "Use an email".
 - tv: No typing. Show a short address, a code and a square code to scan, and finish on the phone.
 - kiosk: Take only a phone number or an email on large keys, and send the rest as a link.
-- email: The confirmation has one button, and says what happens if you did not ask for it. See [Magic link sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/link-by-email.md) in Sign-in: No password: we email a link and a code that sign you in.
+- email: The confirmation has one button, and says what happens if you did not ask for it. See [Magic link sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/link-by-email.md) in Sign-in: No password: we email a link and a code that sign you in.
 
 ## Also consider
 
-- [Step-by-step sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/step-by-step.md): One question per screen: account, company, then plan, with Back and what is left.
-- [Email-only sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/email-only.md): Type your email, open the link we send, and you are in. No password.
-- [Try first, sign up later](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/after-the-first-use.md): Use the product without an account. Enter an email to save your work.
-- [Email-first sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/email-first.md) in Sign-in: Type your email first, then get the right next step: password, SSO or sign-up.
-- [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
-- [Application with approval](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/steps-with-approval.md): Apply in steps, then follow a status page until someone approves you.
-- Alternative to [Email and password sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/email-and-password.md) in Sign-in: Type email and password in one form, then sign in.
-- Alternative to [Social sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/providers-first.md) in Sign-in: Buttons to continue with an account you already have, with the last used one marked.
-- Alternative to [Lead capture page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
+- [Step-by-step sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/step-by-step.md): One question per screen: account, company, then plan, with Back and what is left.
+- [Email-only sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/email-only.md): Type your email, open the link we send, and you are in. No password.
+- [Try first, sign up later](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/after-the-first-use.md): Use the product without an account. Enter an email to save your work.
+- [Email-first sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/email-first.md) in Sign-in: Type your email first, then get the right next step: password, SSO or sign-up.
+- [Passkey sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
+- [Application with approval](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/steps-with-approval.md): Apply in steps, then follow a status page until someone approves you.
+- Alternative to [Email and password sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/email-and-password.md) in Sign-in: Type email and password in one form, then sign in.
+- Alternative to [Social sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/providers-first.md) in Sign-in: Buttons to continue with an account you already have, with the last used one marked.
+- Alternative to [Lead capture page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
 
 ## Tested by agents, not by people
 

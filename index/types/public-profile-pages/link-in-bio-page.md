@@ -3,7 +3,7 @@
 
 One narrow column: picture, one line and a short list of large links.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: One address to give to a phone audience: in a social profile, on a poster or behind a code to scan.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Understood in a second, works with one thumb; Ready in minutes, and good with a single link; The owner sees which links are pressed and moves them; No account needed to read, to see prices, to follow or to write
 - Costs: Nothing to stay for: it is a signpost; Every kind of content costs one more press; Follow takes an email address, so it is one step longer than on the other layouts; Empty sides on a wide screen
 - Seen in: Linktree
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/link-in-bio-page.html (add `?state=own`, `?state=new`, `?state=left`, `?state=company`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/link-in-bio-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/link-in-bio-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/public-profile-pages/link-in-bio-page.html (add `?state=own`, `?state=new`, `?state=left`, `?state=company`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/public-profile-pages/previews/link-in-bio-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/public-profile-pages/previews/link-in-bio-page-phone.jpg)
 
 ## Anatomy
 
@@ -88,11 +88,11 @@ This is a phone page. The column fills the width with 16 px at the sides. The fi
 
 ## Also consider
 
-- [Profile header with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/profile-header-with-tabs.md): Name and picture on top; projects, services, reviews and more in tabs below.
-- [Portfolio grid profile](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/portfolio-grid-profile.md): A page full of work pictures, with the person in one slim line on top.
-- [Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md): Tell a visitor what this is, who it is for and what to do next.
-- [Contact pages](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md): Reach the right person and know when they will answer.
-- Alternative to [Digital business card with save button](https://mj1618.github.io/handfeel-ui-library/index/types/staff-profile-pages/digital-business-card.md) in Staff profile pages: Name, role and ways to reach; one press downloads the contact for your phone.
+- [Profile header with tabs](https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages/profile-header-with-tabs.md): Name and picture on top; projects, services, reviews and more in tabs below.
+- [Portfolio grid profile](https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages/portfolio-grid-profile.md): A page full of work pictures, with the person in one slim line on top.
+- [Landing pages](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages.md): Tell a visitor what this is, who it is for and what to do next.
+- [Contact pages](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages.md): Reach the right person and know when they will answer.
+- Alternative to [Digital business card with save button](https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages/digital-business-card.md) in Staff profile pages: Name, role and ways to reach; one press downloads the contact for your phone.
 
 ## Tested by agents, not by people
 

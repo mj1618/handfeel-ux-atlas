@@ -3,7 +3,7 @@
 
 Check sound and picture, join, then keep the call in a small window.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-threads.md
 Rebuild it with the product's own components. 
 
 - Best for: Appointments, lessons, interviews and support, where people have to see or show something.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A matter with several questions is settled in one go; People can show a plan, a screen or a broken part; The small window lets you change the order while you talk
 - Costs: Everybody has to be there at the same time; Captions show only the line of the moment; nothing to look up afterwards unless somebody writes it down; Devices and permissions fail in many ways
 - Seen in: Google Meet (check before joining, small window)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/video-call.html (add `?state=before`, `?state=microphone-blocked`, `?state=muted`, `?state=shared-screen`, `?state=small-window`, `?state=left`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/video-call.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/video-call-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-threads/video-call.html (add `?state=before`, `?state=microphone-blocked`, `?state=muted`, `?state=shared-screen`, `?state=small-window`, `?state=left`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-threads/previews/video-call.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-threads/previews/video-call-phone.jpg)
 
 ## Anatomy
 
@@ -76,18 +76,18 @@ Two by two pictures. Share and Captions move behind More. A shared page fills th
 
 ## The same job elsewhere
 
-- watch: Answer or reject by turning the edge; talk with sound only. See [Bezel Twist to Answer](https://mj1618.github.io/handfeel-ui-library/components/watch/bezel-twist-call-answer/component.json): Twist the edge clockwise to answer a call or anticlockwise to reject it, without aiming at a button. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/bezel-twist-call-answer/)
-- phone: Sound only, with mute and hold as two clear states. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/)
+- watch: Answer or reject by turning the edge; talk with sound only. See [Bezel Twist to Answer](https://mj1618.github.io/handfeel-ux-library/components/watch/bezel-twist-call-answer/component.json): Twist the edge clockwise to answer a call or anticlockwise to reject it, without aiming at a button. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/bezel-twist-call-answer/)
+- phone: Sound only, with mute and hold as two clear states. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/)
 - tv: Pictures on the big screen, a phone as the microphone.
 - car: Sound only; the picture stays off while driving.
 
 ## Also consider
 
-- [Chat bubbles](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/chat-bubbles.md): Your messages on the right, theirs on the left, like on a phone.
-- [Public booking page](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/public-booking-page.md) in Appointment booking pages: Four questions on one page; each folds to one line when it is answered.
-- Alternative to [Video call with control bar](https://mj1618.github.io/handfeel-ui-library/index/types/call-screens/video-call-with-control-bar.md) in Voice and video calls: Faces above, and one row of labelled buttons at the foot that never moves.
-- Alternative to [Pre-call device check](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/pre-call-device-check.md) in Device permission prompts: A page before the call shows your picture and sound level, and names what does not work.
-- Alternative to [Join page with name and preview](https://mj1618.github.io/handfeel-ui-library/index/types/call-set-up/join-page-with-preview.md) in Joining a call: See yourself, write your name, press Join. No account needed.
+- [Chat bubbles](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/chat-bubbles.md): Your messages on the right, theirs on the left, like on a phone.
+- [Public booking page](https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen/public-booking-page.md) in Appointment booking pages: Four questions on one page; each folds to one line when it is answered.
+- Alternative to [Video call with control bar](https://mj1618.github.io/handfeel-ux-library/index/types/call-screens/video-call-with-control-bar.md) in Voice and video calls: Faces above, and one row of labelled buttons at the foot that never moves.
+- Alternative to [Pre-call device check](https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts/pre-call-device-check.md) in Device permission prompts: A page before the call shows your picture and sound level, and names what does not work.
+- Alternative to [Join page with name and preview](https://mj1618.github.io/handfeel-ux-library/index/types/call-set-up/join-page-with-preview.md) in Joining a call: See yourself, write your name, press Join. No account needed.
 
 ## Tested by agents, not by people
 

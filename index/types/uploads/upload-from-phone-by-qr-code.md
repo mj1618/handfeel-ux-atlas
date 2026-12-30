@@ -3,7 +3,7 @@
 
 Scan a code with your phone, take a photo there, and it appears in the form on your computer.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/uploads.md
 Rebuild it with the product's own components. 
 
 - Best for: Forms filled in on a computer that need photos from a phone: receipts, ID, product photos, damage.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No mailing photos to yourself: they land in the open form; The half-filled form stays as it is, and you can go on typing; No app and no sign-in on the phone
 - Costs: Two devices, and the phone has to be online; More steps than a file button when the file is already here; Some people distrust codes, so the short link and the file button must stay; A second page and a live connection to build and protect
 - Seen in: Photobox, Stirling PDF, 1Kosmos, Persona, Anton
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/upload-from-phone-by-qr-code.html (add `?state=closed`, `?state=connected`, `?state=phone-lost`, `?state=expired`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/upload-from-phone-by-qr-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/upload-from-phone-by-qr-code-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/uploads/upload-from-phone-by-qr-code.html (add `?state=closed`, `?state=connected`, `?state=phone-lost`, `?state=expired`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/uploads/previews/upload-from-phone-by-qr-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/uploads/previews/upload-from-phone-by-qr-code-phone.jpg)
 
 ## Anatomy
 
@@ -98,17 +98,17 @@ Nobody can scan the phone they hold. If the form itself is open on a phone, "Tak
 - desktop: The same panel in the app window. Some systems offer the phone’s camera in their own menu.
 - kiosk: The code on the screen is the only way in: people have their files on the phone, and nothing stays behind.
 - tv: A larger code and short link. The photo shows up on the big screen.
-- Equivalent to [Take a photo with the camera](https://mj1618.github.io/handfeel-ui-library/index/types/picture-fields/take-a-photo.md) in Profile picture and photo fields: Opens the camera inside the field, with a frame to aim, then Retake or Use this photo.
-- Equivalent to [Manual option alongside](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/manual-option-alongside.md) in Device permission prompts: The way without permission stands next to the button: type it, choose a file, get an email.
+- Equivalent to [Take a photo with the camera](https://mj1618.github.io/handfeel-ux-library/index/types/picture-fields/take-a-photo.md) in Profile picture and photo fields: Opens the camera inside the field, with a frame to aim, then Retake or Use this photo.
+- Equivalent to [Manual option alongside](https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts/manual-option-alongside.md) in Device permission prompts: The way without permission stands next to the button: type it, choose a file, get an email.
 
 ## Also consider
 
-- [File upload button](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/file-upload-button.md): Press "Choose file"; the file and its actions take the button's place.
-- [Dropzone with file list](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
-- [Document checklist](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/document-checklist.md): A list of the documents you need, each with its own upload button and status.
-- [Receipt photo expense claim](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/receipt-photo-claim.md) in Bills, receipts and expense claims: Photograph a receipt, check what was read, and send the claim.
-- [QR code sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/scan-with-your-phone.md) in Sign-in: Scan a code with a phone that is already signed in, and confirm there.
-- Alternative to [Profile picture upload](https://mj1618.github.io/handfeel-ui-library/index/types/picture-fields/profile-picture-upload.md) in Profile picture and photo fields: The round picture with Change and Remove; a chosen photo is positioned in a circle.
+- [File upload button](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/file-upload-button.md): Press "Choose file"; the file and its actions take the button's place.
+- [Dropzone with file list](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
+- [Document checklist](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/document-checklist.md): A list of the documents you need, each with its own upload button and status.
+- [Receipt photo expense claim](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/receipt-photo-claim.md) in Bills, receipts and expense claims: Photograph a receipt, check what was read, and send the claim.
+- [QR code sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/scan-with-your-phone.md) in Sign-in: Scan a code with a phone that is already signed in, and confirm there.
+- Alternative to [Profile picture upload](https://mj1618.github.io/handfeel-ux-library/index/types/picture-fields/profile-picture-upload.md) in Profile picture and photo fields: The round picture with Change and Remove; a chosen photo is positioned in a circle.
 
 ## Tested by agents, not by people
 

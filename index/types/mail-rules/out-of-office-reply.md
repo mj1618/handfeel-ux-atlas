@@ -3,7 +3,7 @@
 
 Choose the days, a stand-in and the text, and see the mail that people will get.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/mail-rules.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product where people get mail or messages and sometimes are away.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Starts and ends by itself; Another text for colleagues than for the world; Return date and stand-in stay right when the dates change
 - Costs: Two texts are more to write: offer one for everybody; Tells strangers that you are away: allow contacts only; Forwarding can show private mail to the stand-in
 - Seen in: Gmail, Outlook
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-rules/out-of-office-reply.html (add `?state=on`, `?state=one-reply`, `?state=stand-in-away`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-rules/previews/out-of-office-reply.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-rules/previews/out-of-office-reply-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/out-of-office-reply.html (add `?state=on`, `?state=one-reply`, `?state=stand-in-away`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/out-of-office-reply.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/out-of-office-reply-phone.jpg)
 
 ## Anatomy
 
@@ -87,5 +87,5 @@ One column, with the preview after the form. The bar stands on top.
 
 ## Also consider
 
-- [Saved replies](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.
-- [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
+- [Saved replies](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.
+- [Notification preferences](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.

@@ -3,7 +3,7 @@
 
 A line below or beside the picture explains it, and a quieter one names who made it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/images.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/images.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Articles, help pages, reports, case studies and property pages
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Tells what the eye cannot see: who, where, when; Gives the maker their credit; Text on plain ground, always readable
 - Costs: Somebody has to write it; Adds height to every picture
 - Seen in: WordPress takes caption and alt text from the media library, Sanity stores caption and credit with each picture
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/images/image-with-caption.html (add `?state=long-caption`, `?state=one-caption-for-several`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/images/previews/image-with-caption.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/images/previews/image-with-caption-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/images/image-with-caption.html (add `?state=long-caption`, `?state=one-caption-for-several`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/images/previews/image-with-caption.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/images/previews/image-with-caption-phone.jpg)
 
 ## Anatomy
 
@@ -72,7 +72,7 @@ Always below the picture, full width. Three pictures of a group stay in one row 
 
 ## Also consider
 
-- [Text over an image](https://mj1618.github.io/handfeel-ui-library/index/types/images/text-over-image.md): A few words stand on the photo, with a dark fade or a box behind them.
-- [Full-width visual story (scrollytelling)](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/full-width-visual-story.md) in Article and blog post pages: One large picture stays and changes while short texts scroll over it.
-- [Image lightbox](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/picture-in-full.md) in File viewers, galleries and players: Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
-- [Text with a sticky picture](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/sticky-picture-beside-text.md) in Text and content sections on marketing pages: The text scrolls while one picture stays beside it. Numbers link the two.
+- [Text over an image](https://mj1618.github.io/handfeel-ux-library/index/types/images/text-over-image.md): A few words stand on the photo, with a dark fade or a box behind them.
+- [Full-width visual story (scrollytelling)](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/full-width-visual-story.md) in Article and blog post pages: One large picture stays and changes while short texts scroll over it.
+- [Image lightbox](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/picture-in-full.md) in File viewers, galleries and players: Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
+- [Text with a sticky picture](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/sticky-picture-beside-text.md) in Text and content sections on marketing pages: The text scrolls while one picture stays beside it. Numbers link the two.

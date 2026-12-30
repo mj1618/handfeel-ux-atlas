@@ -3,7 +3,7 @@
 
 Accounts sit under the report line they count in; move one and the totals change at once.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/chart-of-accounts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-of-accounts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accountants who set up reports, and firms that bring the books of many clients into one layout
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows what an account does, not only what it is called; Accounts that count nowhere stand on top with what that costs; Effect of each move in money and percent
 - Costs: A long page; People can change a report by dragging, so it needs undo and a permission; Totals must be worked out while people move things
 - Seen in: Fathom
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/chart-of-accounts/accounts-grouped-by-report.html (add `?state=all-placed`, `?state=moved`, `?state=lines-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/chart-of-accounts/previews/accounts-grouped-by-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/chart-of-accounts/previews/accounts-grouped-by-report-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/chart-of-accounts/accounts-grouped-by-report.html (add `?state=all-placed`, `?state=moved`, `?state=lines-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/chart-of-accounts/previews/accounts-grouped-by-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/chart-of-accounts/previews/accounts-grouped-by-report-phone.jpg)
 
 ## Anatomy
 
@@ -71,5 +71,5 @@ A switch shows one report at a time, lines closed. No dragging: Move opens a she
 
 ## Also consider
 
-- [Expandable financial statement](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/expandable-financial-statement.md) in Financial reports and ledgers: A profit and loss where every line opens in place, down to its entries and the document.
-- [Chart of accounts tree](https://mj1618.github.io/handfeel-ui-library/index/types/chart-of-accounts/account-tree-with-balances.md): Numbered groups open to show their accounts; a closed group shows the total inside.
+- [Expandable financial statement](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/expandable-financial-statement.md) in Financial reports and ledgers: A profit and loss where every line opens in place, down to its entries and the document.
+- [Chart of accounts tree](https://mj1618.github.io/handfeel-ux-library/index/types/chart-of-accounts/account-tree-with-balances.md): Numbered groups open to show their accounts; a closed group shows the total inside.

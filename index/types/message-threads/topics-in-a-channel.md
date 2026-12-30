@@ -3,7 +3,7 @@
 
 Every message belongs to a named topic; read one topic at a time.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-threads.md
 Rebuild it with the product's own components. 
 
 - Best for: Rooms where messages are about orders, cases or jobs, and people come back after hours or days.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A matter that ran for five days reads like one talk; Skip a whole topic, or mark it as done; Names make it easy to find again
 - Costs: Every new matter needs a name first; Messages land in the wrong topic and have to be moved; New to most people
 - Seen in: Zulip (topics)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/topics-in-a-channel.html (add `?state=all-messages`, `?state=done-topic`, `?state=new-topic`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/topics-in-a-channel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/topics-in-a-channel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-threads/topics-in-a-channel.html (add `?state=all-messages`, `?state=done-topic`, `?state=new-topic`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-threads/previews/topics-in-a-channel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-threads/previews/topics-in-a-channel-phone.jpg)
 
 ## Anatomy
 
@@ -81,12 +81,12 @@ The list of topics is the first screen, a topic the second, with Back. Next goes
 
 ## Also consider
 
-- [Thread side panel](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/thread-side-panel.md): Replies to one message open beside the channel, not in it.
-- [Channel message list](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/channel-message-list.md): One row per message, all on the left, with name and time.
-- [Split view](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/split-view-discussion.md) in Discussion and question pages: All answers in a list on the left; the one you pick is open on the right.
-- [Latest discussions list](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/latest-discussions-list.md) in Forum and community home pages: All topics in one table, the last answered on top, with a line at your last visit.
-- Alternative to [Quoted reply](https://mj1618.github.io/handfeel-ui-library/index/types/message-actions/quoted-reply.md) in Message actions, replies and read receipts: The message you answer stands above your reply. Press it to jump to the original and back.
-- Alternative to [Recent topics table](https://mj1618.github.io/handfeel-ui-library/index/types/chat-home-pages/recent-topics-table.md) in Team chat home pages: Topics from all channels in one table: who wrote, how many are unread, when.
+- [Thread side panel](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/thread-side-panel.md): Replies to one message open beside the channel, not in it.
+- [Channel message list](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/channel-message-list.md): One row per message, all on the left, with name and time.
+- [Split view](https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages/split-view-discussion.md) in Discussion and question pages: All answers in a list on the left; the one you pick is open on the right.
+- [Latest discussions list](https://mj1618.github.io/handfeel-ux-library/index/types/forum-home-pages/latest-discussions-list.md) in Forum and community home pages: All topics in one table, the last answered on top, with a line at your last visit.
+- Alternative to [Quoted reply](https://mj1618.github.io/handfeel-ux-library/index/types/message-actions/quoted-reply.md) in Message actions, replies and read receipts: The message you answer stands above your reply. Press it to jump to the original and back.
+- Alternative to [Recent topics table](https://mj1618.github.io/handfeel-ux-library/index/types/chat-home-pages/recent-topics-table.md) in Team chat home pages: Topics from all channels in one table: who wrote, how many are unread, when.
 
 ## Tested by agents, not by people
 

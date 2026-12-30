@@ -3,7 +3,7 @@
 
 A bar that stays in view says this is an old version and takes you to the current one.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/content-freshness.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-freshness.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Product documentation, price lists, terms and forms where old versions stay online.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody uses old prices because of an old link; Goes to the same part of the current version; Also covers versions that do not count yet
 - Costs: Takes a line of the screen all the time; Needs parts that keep their names between versions; People who need the old version see it all day
 - Seen in: PostgreSQL, Matplotlib, Docusaurus sites, Read the Docs
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/content-freshness/older-version-notice.html (add `?state=current`, `?state=upcoming`, `?state=section-gone`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/content-freshness/previews/older-version-notice.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/content-freshness/previews/older-version-notice-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/content-freshness/older-version-notice.html (add `?state=current`, `?state=upcoming`, `?state=section-gone`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/content-freshness/previews/older-version-notice.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/content-freshness/previews/older-version-notice-phone.jpg)
 
 ## Anatomy
 
@@ -70,7 +70,7 @@ Text and button stack in the bar, about 100 px high.
 
 ## Also consider
 
-- [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
-- [Version history](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/version-history.md) in Versions and suggested changes: Pick an earlier version from a list, see what changed, and restore all or one paragraph.
-- [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
-- [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
+- [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
+- [Version history](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/version-history.md) in Versions and suggested changes: Pick an earlier version from a list, see what changed, and restore all or one paragraph.
+- [Documentation pages](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
+- [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-library/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.

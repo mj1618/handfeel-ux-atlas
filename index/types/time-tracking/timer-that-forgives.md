@@ -3,7 +3,7 @@
 
 Press Start and Stop. If it ran too long, it asks when you really stopped.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking.md
 Rebuild it with the product's own components. 
 
 - Best for: Desk work that changes between customers during the day and is billed by time.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Measured, not remembered; One press to go back to earlier work; A forgotten timer is repaired in one press
 - Costs: People must remember to start it; Being idle at the computer is not the same as not working; Needs a trace of corrections, or nobody trusts the figures
 - Seen in: Clockify, Toggl Track, Asana
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/timer-that-forgives.html (add `?state=away`, `?state=forgotten`, `?state=corrected`, `?state=stopped`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/previews/timer-that-forgives.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/previews/timer-that-forgives-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/time-tracking/timer-that-forgives.html (add `?state=away`, `?state=forgotten`, `?state=corrected`, `?state=stopped`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/time-tracking/previews/timer-that-forgives.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/time-tracking/previews/timer-that-forgives-phone.jpg)
 
 ## Anatomy
 
@@ -83,20 +83,20 @@ What, job, then the time beside a wide button, one under the other. The three an
 
 ## The same job elsewhere
 
-- phone: The running time around the camera cutout, with Stop on a long press. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/)
-- watch: Start and stop on the wrist, and turn the crown to correct the end. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/)
-- desktop: Start a timer from the keyboard, without opening the page. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/)
+- phone: The running time around the camera cutout, with Stop on a long press. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/)
+- watch: Start and stop on the wrist, and turn the crown to correct the end. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/)
+- desktop: Start a timer from the keyboard, without opening the page. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/)
 - voice: "Stop the timer", or "I stopped at half past four".
-- Equivalent to [Duration field](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/how-long.md) in Date and time fields: Type 1h 30, 90m or 1.5 and it becomes 1 h 30 min.
-- Equivalent to [Time log by day](https://mj1618.github.io/handfeel-ui-library/index/types/hours-reports/time-log-by-day.md) in Hours reports and unbilled work: All entries under their day with a total; change text, project or time right in the row.
+- Equivalent to [Duration field](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/how-long.md) in Date and time fields: Type 1h 30, 90m or 1.5 and it becomes 1 h 30 min.
+- Equivalent to [Time log by day](https://mj1618.github.io/handfeel-ux-library/index/types/hours-reports/time-log-by-day.md) in Hours reports and unbilled work: All entries under their day with a total; change text, project or time right in the row.
 
 ## Also consider
 
-- [Calendar time entry](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/calendar-time-entry.md): Drag over the hours you worked. Your meetings are there already, one press logs them.
-- [Log time on a task](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/log-time-on-a-task.md): Type "1h 30m" on the task itself and see what is left of the estimate.
-- [Clock-in kiosk](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/clock-in-here.md): Tap your name on a shared tablet, enter a PIN, and press one large button.
-- [Time picker with durations](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/times-that-make-sense.md) in Date and time fields: Start and end times, where each end time in the list shows how long it makes it.
-- Alternative to [Weekly timesheet](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/fill-in-the-week.md): One table for the week: jobs down, days across, type the hours.
+- [Calendar time entry](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/calendar-time-entry.md): Drag over the hours you worked. Your meetings are there already, one press logs them.
+- [Log time on a task](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/log-time-on-a-task.md): Type "1h 30m" on the task itself and see what is left of the estimate.
+- [Clock-in kiosk](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/clock-in-here.md): Tap your name on a shared tablet, enter a PIN, and press one large button.
+- [Time picker with durations](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/times-that-make-sense.md) in Date and time fields: Start and end times, where each end time in the list shows how long it makes it.
+- Alternative to [Weekly timesheet](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/fill-in-the-week.md): One table for the week: jobs down, days across, type the hours.
 
 ## Tested by agents, not by people
 

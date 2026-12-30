@@ -3,7 +3,7 @@
 
 Write the steps once, with a role and a day each. Start a copy and it gets real dates and people.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/inspections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/inspections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Work that repeats for each tenant, new employee, customer or event, with several people over days or weeks.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody writes or forgets the steps again; One start sets every date and person; Better steps reach the next copy, or all of them
 - Costs: Somebody has to look after the template; Dates that are counted need rules for weekends; Changes to running copies need care
 - Seen in: Process Street
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/inspections/reusable-checklist.html (add `?state=starting`, `?state=changed`, `?state=update-running`, `?state=copy-open`, `?state=no-copies`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/inspections/previews/reusable-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/inspections/previews/reusable-checklist-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/inspections/reusable-checklist.html (add `?state=starting`, `?state=changed`, `?state=update-running`, `?state=copy-open`, `?state=no-copies`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/inspections/previews/reusable-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/inspections/previews/reusable-checklist-phone.jpg)
 
 ## Anatomy
 
@@ -85,13 +85,13 @@ Running copies come first, since people on the move look for those. A step has i
 
 ## The same job elsewhere
 
-- phone: The running copy as a list to tick; the template is only read. See [Task list on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/task-lists-on-phone/component.json): Type a task with its day and press Return for the next. Swipe right for done, left for another day. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/task-lists-on-phone/)
-- tablet: The template on the left, the copy on the right in landscape. See [Week plan on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/task-lists-on-tablet/component.json): Drag tasks from a list onto the days of the week. Each block is as wide as the time it takes. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/task-lists-on-tablet/)
+- phone: The running copy as a list to tick; the template is only read. See [Task list on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/task-lists-on-phone/component.json): Type a task with its day and press Return for the next. Swipe right for done, left for another day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/task-lists-on-phone/)
+- tablet: The template on the left, the copy on the right in landscape. See [Week plan on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/task-lists-on-tablet/component.json): Drag tasks from a list onto the days of the week. Each block is as wide as the time it takes. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/task-lists-on-tablet/)
 
 ## Also consider
 
-- [Checklist grid](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/checklist-grid.md) in Task lists and task pages: Customers down the side, the same steps across the top. Tick where they meet.
-- [Inspection schedule with done, due and missed](https://mj1618.github.io/handfeel-ui-library/index/types/inspections/inspection-schedule.md): Places down, weeks across: each mark says done, due or missed, and opens to act on it.
-- [Pass or fail checklist](https://mj1618.github.io/handfeel-ui-library/index/types/inspections/pass-fail-checklist.md): All checks on one page with Pass, Fail and N/A; a fail opens a note and a photo right there.
-- [Form and field builders](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders.md): Let someone make a form, or add fields to records, without help and without losing answers.
-- [Repeat and weekday pickers](https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules.md): Say how often something happens, when it stops, and which dates a change touches.
+- [Checklist grid](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/checklist-grid.md) in Task lists and task pages: Customers down the side, the same steps across the top. Tick where they meet.
+- [Inspection schedule with done, due and missed](https://mj1618.github.io/handfeel-ux-library/index/types/inspections/inspection-schedule.md): Places down, weeks across: each mark says done, due or missed, and opens to act on it.
+- [Pass or fail checklist](https://mj1618.github.io/handfeel-ux-library/index/types/inspections/pass-fail-checklist.md): All checks on one page with Pass, Fail and N/A; a fail opens a note and a photo right there.
+- [Form and field builders](https://mj1618.github.io/handfeel-ux-library/index/types/form-builders.md): Let someone make a form, or add fields to records, without help and without losing answers.
+- [Repeat and weekday pickers](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules.md): Say how often something happens, when it stops, and which dates a change touches.

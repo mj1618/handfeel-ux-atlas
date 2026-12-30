@@ -3,7 +3,7 @@
 
 Every design is a small picture with its name; choosing it changes the large picture.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-option-pickers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-option-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Prints, patterns, materials and two-colour designs.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows patterns and materials a dot cannot; Name and price stand below each; Pointing shows it large without choosing
 - Costs: Needs a picture of every version; Takes more room than dots; Small pictures of close designs look alike
 - Seen in: WooCommerce with photo swatches, Shoe and furniture shops
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/product-option-pickers/picture-per-version.html (add `?state=patterned`, `?state=sold-out`, `?state=size-sold-out`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-option-pickers/previews/picture-per-version.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-option-pickers/previews/picture-per-version-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-option-pickers/picture-per-version.html (add `?state=patterned`, `?state=sold-out`, `?state=size-sold-out`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-option-pickers/previews/picture-per-version.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-option-pickers/previews/picture-per-version-phone.jpg)
 
 ## Anatomy
 
@@ -74,6 +74,6 @@ Four in a row at 390 px. The large picture stays at the top while the pictures s
 
 ## Also consider
 
-- [Gallery that follows the colour](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries/pictures-per-colour.md) in Product picture galleries: Choose a colour and every picture changes to it, while you stay on the same view.
-- [Picture choice](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/picture-choice.md) in Radio groups and choice cards: Each answer is a picture with its name below. Select one, or several.
-- [Size buttons and colour swatches](https://mj1618.github.io/handfeel-ui-library/index/types/product-option-pickers/size-buttons-and-swatches.md): One button per size and one dot per colour, all in view; sold-out ones are crossed out.
+- [Gallery that follows the colour](https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries/pictures-per-colour.md) in Product picture galleries: Choose a colour and every picture changes to it, while you stay on the same view.
+- [Picture choice](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/picture-choice.md) in Radio groups and choice cards: Each answer is a picture with its name below. Select one, or several.
+- [Size buttons and colour swatches](https://mj1618.github.io/handfeel-ux-library/index/types/product-option-pickers/size-buttons-and-swatches.md): One button per size and one dot per colour, all in view; sold-out ones are crossed out.

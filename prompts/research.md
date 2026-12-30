@@ -6,7 +6,7 @@ Hand everything below the line to one sub-agent per territory. Placeholders are 
 
 ---
 
-You are researching UI patterns for the specialist part of handfeel-ui-library, a UX index. The index itself, `web/`, covers web applications. `components/` holds working pieces for other devices, single trades and new ideas, all ranked by how useful they are in normal products. Each component is a small working web demo with a record of where the pattern came from and how it feels to use.
+You are researching UI patterns for the specialist part of handfeel-ux-library, a UX index. The index itself, `web/`, covers web applications. `components/` holds working pieces for other devices, single trades and new ideas, all ranked by how useful they are in normal products. Each component is a small working web demo with a record of where the pattern came from and how it feels to use.
 
 Repo: `{{REPO}}`. Your territory: {{TERRITORY}}. Find {{COUNT}} components that already exist in real products.
 

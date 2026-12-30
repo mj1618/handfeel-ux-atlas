@@ -3,7 +3,7 @@
 
 Your tickets with their codes, or your download, are right on the page.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Classes, events, travel, visits, downloads and licence keys
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing to find in an inbox at the door; Each guest gets an own ticket that can be sent and taken back; Changes of day reach everybody, because the page is the ticket
 - Costs: The link is worth money, so sharing and copying need rules; Other things in the order, their arrival day and the receipt come last; Needs a plan for a door without a connection
 - Seen in: WooCommerce (downloads on the order received page), Tour confirmation described by Baymard Institute
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/confirmation-with-ticket.html (add `?state=on-the-day`, `?state=moved`, `?state=used`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/confirmation-with-ticket.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/confirmation-with-ticket-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/order-confirmation-pages/confirmation-with-ticket.html (add `?state=on-the-day`, `?state=moved`, `?state=used`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-confirmation-pages/previews/confirmation-with-ticket.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-confirmation-pages/previews/confirmation-with-ticket-phone.jpg)
 
 ## Anatomy
 
@@ -80,17 +80,17 @@ Tickets stack, each with the code on top at 200 px and the dashed line across. T
 
 ## The same job elsewhere
 
-- phone: A pass in the wallet of the phone, on the lock screen from an hour before. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ui-library/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/wallet-card-stack/)
+- phone: A pass in the wallet of the phone, on the lock screen from an hour before. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ux-library/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/wallet-card-stack/)
 - watch: The code full screen with the name under it, opened from a reminder.
 - car: Only the address, sent to the navigation, and the start time.
 - voice: "Your class starts at 10 at 2 Mill Yard. Shall I send you the way?".
 
 ## Also consider
 
-- [Receipt confirmation page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/receipt-confirmation.md): The page is the receipt: number, items, tax and address on one sheet you can print.
-- [What happens next page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/what-happens-next.md): A dated list shows every step after the order, and marks the ones you have to do.
-- [Ticket wallet](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/ticket-wallet.md) in My bookings and trips pages: Each booking is a ticket with a large code, one per person, ready to scan.
-- [Event details with ticket box](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/event-details-with-ticket-box.md) in Event pages: Read about the event on the left; date, price and button stay in a box on the right.
+- [Receipt confirmation page](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/receipt-confirmation.md): The page is the receipt: number, items, tax and address on one sheet you can print.
+- [What happens next page](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/what-happens-next.md): A dated list shows every step after the order, and marks the ones you have to do.
+- [Ticket wallet](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/ticket-wallet.md) in My bookings and trips pages: Each booking is a ticket with a large code, one per person, ready to scan.
+- [Event details with ticket box](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/event-details-with-ticket-box.md) in Event pages: Read about the event on the left; date, price and button stay in a box on the right.
 
 ## Tested by agents, not by people
 

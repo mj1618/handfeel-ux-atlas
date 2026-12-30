@@ -3,7 +3,7 @@
 
 Two sentences say what you do; short blocks cover team, history, figures and jobs.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/about-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/about-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Most companies: one page for customers, job seekers, journalists and suppliers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Every kind of visitor finds an answer without leaving the page; The first screen works even for people who read nothing else; Easy to keep true, because each block is short; Grows with the company: a block can become a page later
 - Costs: Nothing on it is memorable; Tempts everybody in the company to add a block; Each subject is only touched on until you open it
 - Seen in: GitLab (what we do, figures, mission, history, jobs)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/company-summary-with-sections.html (add `?state=people-open`, `?state=history-open`, `?state=first-year`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/previews/company-summary-with-sections.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/previews/company-summary-with-sections-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/about-pages/company-summary-with-sections.html (add `?state=people-open`, `?state=history-open`, `?state=first-year`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/about-pages/previews/company-summary-with-sections.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/about-pages/previews/company-summary-with-sections-phone.jpg)
 
 ## Anatomy
 
@@ -89,13 +89,13 @@ One column, the text and the button before the picture. The links stand in two c
 
 ## Also consider
 
-- [Team page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/team-page.md): Photos, names and job titles fill the page, grouped by department.
-- [Company history timeline](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/company-history-timeline.md): The years run down the page, each with a title, a short text and often a picture.
-- [Mission and impact page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/mission-and-impact-page.md): One aim on top, then yearly figures against goals, each with how it was counted.
-- [Founder letter page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/founder-letter-page.md): A signed letter in one column says why the company exists; plain facts follow.
-- [Contact channels grid](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-channels-grid.md) in Contact pages: One card for each way to get in touch, with waiting time, hours and one button.
-- [Long scrolling landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
-- Alternative to [One-page profile with sections](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/one-page-profile-with-sections.md) in Public profile pages: Everything on one long page: about, work, services and reviews under each other.
+- [Team page](https://mj1618.github.io/handfeel-ux-library/index/types/about-pages/team-page.md): Photos, names and job titles fill the page, grouped by department.
+- [Company history timeline](https://mj1618.github.io/handfeel-ux-library/index/types/about-pages/company-history-timeline.md): The years run down the page, each with a title, a short text and often a picture.
+- [Mission and impact page](https://mj1618.github.io/handfeel-ux-library/index/types/about-pages/mission-and-impact-page.md): One aim on top, then yearly figures against goals, each with how it was counted.
+- [Founder letter page](https://mj1618.github.io/handfeel-ux-library/index/types/about-pages/founder-letter-page.md): A signed letter in one column says why the company exists; plain facts follow.
+- [Contact channels grid](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-channels-grid.md) in Contact pages: One card for each way to get in touch, with waiting time, hours and one button.
+- [Long scrolling landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
+- Alternative to [One-page profile with sections](https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages/one-page-profile-with-sections.md) in Public profile pages: Everything on one long page: about, work, services and reviews under each other.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Writes itself from another field as you type there, and stops as soon as you edit it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dependent-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Web address from a title, name on invoices from the company name, short code from a project name, end date from a start date.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Most people never touch the second field; A good example is always in the box; Own text is never overwritten
 - Costs: People do not see that it stopped following unless you say so; A name corrected later leaves an old address behind
 - Seen in: Django admin (prepopulated fields), WordPress (address of a page from its title), Shop admins (web address of a product)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/dependent-fields/copies-until-changed.html (add `?state=new-product`, `?state=already-taken`, `?state=edited`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/dependent-fields/previews/copies-until-changed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/dependent-fields/previews/copies-until-changed-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/dependent-fields/copies-until-changed.html (add `?state=new-product`, `?state=already-taken`, `?state=edited`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/dependent-fields/previews/copies-until-changed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/dependent-fields/previews/copies-until-changed-phone.jpg)
 
 ## Anatomy
 
@@ -68,13 +68,13 @@ The same, one below the other. The fixed part in front may take a third of the w
 
 ## The same job elsewhere
 
-- phone: The same, with the line under the field. See [Form fields on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/text-fields-on-phone/component.json): Each field brings the keyboard it needs, Next goes on to the next one, and the field you type in stays in view. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/text-fields-on-phone/)
+- phone: The same, with the line under the field. See [Form fields on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/text-fields-on-phone/component.json): Each field brings the keyboard it needs, Next goes on to the next one, and the field you type in stays in view. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/text-fields-on-phone/)
 - desktop: File name written from the title of the document until you name it.
 - tablet: The same.
 
 ## Also consider
 
-- [Calculated field](https://mj1618.github.io/handfeel-ui-library/index/types/dependent-fields/calculated-field.md): The answer stands as text, not in a box, and changes as you type in the fields above.
-- [Autofill from a chosen record](https://mj1618.github.io/handfeel-ui-library/index/types/dependent-fields/autofill-from-record.md): Choose a customer and their email, terms and address fill in, each still open to change.
-- [Live availability check](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/checks-while-you-type.md) in Text fields: Pause typing and the field says "free" or "taken", and offers free ones.
-- Alternative to [Same as above checkbox](https://mj1618.github.io/handfeel-ui-library/index/types/dependent-fields/same-as-checkbox.md): One tick takes over a whole group of answers, such as the delivery address for billing.
+- [Calculated field](https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields/calculated-field.md): The answer stands as text, not in a box, and changes as you type in the fields above.
+- [Autofill from a chosen record](https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields/autofill-from-record.md): Choose a customer and their email, terms and address fill in, each still open to change.
+- [Live availability check](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/checks-while-you-type.md) in Text fields: Pause typing and the field says "free" or "taken", and offers free ones.
+- Alternative to [Same as above checkbox](https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields/same-as-checkbox.md): One tick takes over a whole group of answers, such as the delivery address for billing.

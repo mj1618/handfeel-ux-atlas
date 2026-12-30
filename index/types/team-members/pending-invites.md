@@ -3,7 +3,7 @@
 
 Everybody who has not accepted yet, with Send again, Copy link and Cancel in each row.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/team-members.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that invite in waves, pay per seat, or see invitations get lost in spam filters.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Undelivered and expired invitations come first, with the button that solves them; A link to paste in a chat helps when email does not arrive; Several people get a reminder in one go; Shows which open invitations hold a paid seat
 - Costs: One more page beside the members; "Link opened" needs its own tracking, and the mail server must report bounces; It is easy to send too many reminders
 - Seen in: GitHub, Slack, Vercel
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/pending-invites.html (add `?state=selected`, `?state=fix-address`, `?state=many`, `?state=empty`, `?state=no-permission`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/pending-invites.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/pending-invites-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/team-members/pending-invites.html (add `?state=selected`, `?state=fix-address`, `?state=many`, `?state=empty`, `?state=no-permission`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/team-members/previews/pending-invites.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/team-members/previews/pending-invites-phone.jpg)
 
 ## Anatomy
 
@@ -84,10 +84,10 @@ Each row becomes a card: email, inviter, role, sent, end, and the three actions 
 
 - phone: The same cards. Copy link opens the share sheet, so the link goes straight into a chat.
 - email: A weekly note to the one who invited: "3 people have not joined yet", with one button to send again.
-- Equivalent to [Setup wizard with team invites](https://mj1618.github.io/handfeel-ui-library/index/types/workspace-setup/setup-wizard-with-invites.md) in Create a workspace or company account: Name, company details, people, done. Every step after the name can be skipped.
+- Equivalent to [Setup wizard with team invites](https://mj1618.github.io/handfeel-ux-library/index/types/workspace-setup/setup-wizard-with-invites.md) in Create a workspace or company account: Name, company details, people, done. Every step after the name can be skipped.
 
 ## Also consider
 
-- [Members table with roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/list-with-roles.md): Everyone in one table. Change a role in the row, and see open invitations on top.
-- [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/invite-many.md): Paste a list of addresses, check who it found, and send all invitations at once.
-- [Invitation sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/by-invitation.md) in Sign-up and joining: Shows who invited you and to what. You only choose a password.
+- [Members table with roles](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/list-with-roles.md): Everyone in one table. Change a role in the row, and see open invitations on top.
+- [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/invite-many.md): Paste a list of addresses, check who it found, and send all invitations at once.
+- [Invitation sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/by-invitation.md) in Sign-up and joining: Shows who invited you and to what. You only choose a password.

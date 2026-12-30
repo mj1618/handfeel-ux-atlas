@@ -3,7 +3,7 @@
 
 Each day is a strip of time; missing and double hours are marked and fixed with one press.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/hours-reports.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/hours-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who are paid or billed by the hour and log with a start and an end.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Forgotten time is visible, which no list can show; Each problem comes with two or three likely answers; Check takes you from one to the next
 - Costs: Can feel like being watched. Show it to the person first; Short entries are thin and need a tip; Useless when times are not real
 - Seen in: Uku
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/timeline-with-gaps.html (add `?state=fix-a-gap`, `?state=fix-an-overlap`, `?state=nothing-to-check`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/previews/timeline-with-gaps.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/previews/timeline-with-gaps-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/timeline-with-gaps.html (add `?state=fix-a-gap`, `?state=fix-an-overlap`, `?state=nothing-to-check`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/previews/timeline-with-gaps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/previews/timeline-with-gaps-phone.jpg)
 
 ## Anatomy
 
@@ -71,9 +71,9 @@ The strip turns into a list from morning to evening: time at the left, block at 
 ## The same job elsewhere
 
 - phone: At the end of the day: "2:10 to 3:20 pm is empty. What was it?", with the answers as buttons.
-- tablet: The week as a calendar, with blocks to pull longer. See [Calendar time entry](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/calendar-time-entry.md) in Time tracking and timesheets: Drag over the hours you worked. Your meetings are there already, one press logs them.
+- tablet: The week as a calendar, with blocks to pull longer. See [Calendar time entry](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/calendar-time-entry.md) in Time tracking and timesheets: Drag over the hours you worked. Your meetings are there already, one press logs them.
 
 ## Also consider
 
-- [Time log by day](https://mj1618.github.io/handfeel-ui-library/index/types/hours-reports/time-log-by-day.md): All entries under their day with a total; change text, project or time right in the row.
-- [Calendar time entry](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/calendar-time-entry.md) in Time tracking and timesheets: Drag over the hours you worked. Your meetings are there already, one press logs them.
+- [Time log by day](https://mj1618.github.io/handfeel-ux-library/index/types/hours-reports/time-log-by-day.md): All entries under their day with a total; change text, project or time right in the row.
+- [Calendar time entry](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/calendar-time-entry.md) in Time tracking and timesheets: Drag over the hours you worked. Your meetings are there already, one press logs them.

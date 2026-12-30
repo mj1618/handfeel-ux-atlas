@@ -3,7 +3,7 @@
 
 One balance in large type, buttons to pay, and the newest payments right below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: One main account, looked at often and briefly: bank apps, wallets, card accounts, sole traders
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers "how much?" and "did it arrive?" without a press; The same column on phone and desktop; A line marks where you stopped reading last time; What is coming, waiting and done stand in the order of time
 - Costs: Other accounts are out of sight, and so is trouble in them. The total takes a press too; A long menu from about six accounts on; Wide screens stay half empty; A single balance invites people to spend what is meant for bills: what is left after them has to be worked out
 - Seen in: Monzo
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/single-account-feed.html (add `?state=overdrawn`, `?state=search`, `?state=new-account`, `?state=hidden`, `?state=loading`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/single-account-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/single-account-feed-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-overview-pages/single-account-feed.html (add `?state=overdrawn`, `?state=search`, `?state=new-account`, `?state=hidden`, `?state=loading`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-overview-pages/previews/single-account-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-overview-pages/previews/single-account-feed-phone.jpg)
 
 ## Anatomy
 
@@ -76,17 +76,17 @@ Its home. The buttons share one row, the menu comes up from the bottom, the bar 
 
 ## The same job elsewhere
 
-- phone: The same page, pulled down to search. As a widget: the amount and the last payment. See [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
-- watch: The available amount as one large figure, then the last five payments. See [Figures on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/)
-- phone: Several cards or accounts as a stack to leaf through in place of the menu. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ui-library/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/wallet-card-stack/)
+- phone: The same page, pulled down to search. As a widget: the amount and the last payment. See [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- watch: The available amount as one large figure, then the last five payments. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/)
+- phone: Several cards or accounts as a stack to leaf through in place of the menu. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ux-library/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/wallet-card-stack/)
 - voice: "Has Kestrel Dental paid?" answers yes or no with the day and the amount.
 
 ## Also consider
 
-- [Accounts beside transactions](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/accounts-beside-transactions.md): Accounts stay on the left. The chosen one shows its balance and payments on the right.
-- [Safe to spend overview](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/safe-to-spend-overview.md): One figure: what is free until payday, after the bills that are sure to come.
-- [Transactions grouped by day](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transactions-grouped-by-day.md) in Transaction history pages: Payments listed under their day, newest first, with what came in and went out that day.
-- Alternative to [Accounts list page](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/accounts-list-page.md): The total, then every account with its balance, in groups. Press one for its payments.
+- [Accounts beside transactions](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages/accounts-beside-transactions.md): Accounts stay on the left. The chosen one shows its balance and payments on the right.
+- [Safe to spend overview](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages/safe-to-spend-overview.md): One figure: what is free until payday, after the bills that are sure to come.
+- [Transactions grouped by day](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages/transactions-grouped-by-day.md) in Transaction history pages: Payments listed under their day, newest first, with what came in and went out that day.
+- Alternative to [Accounts list page](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages/accounts-list-page.md): The total, then every account with its balance, in groups. Press one for its payments.
 
 ## Tested by agents, not by people
 

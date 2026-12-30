@@ -3,7 +3,7 @@
 
 A small month with dots; choose a day and its events are listed beside it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/calendars.md
 Rebuild it with the product's own components. 
 
 - Best for: Phones, side panels and half pages, and any product where the calendar is not the main thing.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Works the same at 320 px and on a desktop; Full names, places and people for the chosen day; Quick to build and easy to use without a pointer
 - Costs: Only one day can be read at a time; Dots say that something is on, not what; No moving by dragging
 - Seen in: Apple Calendar
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/month-with-day-agenda.html (add `?state=busy-day`, `?state=empty-day`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/month-with-day-agenda.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/month-with-day-agenda-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendars/month-with-day-agenda.html (add `?state=busy-day`, `?state=empty-day`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendars/previews/month-with-day-agenda.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendars/previews/month-with-day-agenda-phone.jpg)
 
 ## Anatomy
 
@@ -79,16 +79,16 @@ The month is at the top, 46 px per week, and the list under it. Rows show the st
 - watch: The list of today first; the month is one swipe away.
 - home: A display in the kitchen or at reception: today in large type, and the next two days small.
 - desktop: A panel from the clock in the menu bar, with the same month and list.
-- Equivalent to [Month calendar of events](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/month-calendar-of-events.md) in Event listing pages: A whole month with event names in each day, and the chosen day in full beside it.
-- Equivalent to [Bookings on a calendar](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/bookings-calendar.md) in My bookings and trips pages: Five weeks as a calendar with your bookings in it. Press a day to see them beside it.
+- Equivalent to [Month calendar of events](https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages/month-calendar-of-events.md) in Event listing pages: A whole month with event names in each day, and the chosen day in full beside it.
+- Equivalent to [Bookings on a calendar](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/bookings-calendar.md) in My bookings and trips pages: Five weeks as a calendar with your bookings in it. Press a day to see them beside it.
 
 ## Also consider
 
-- [Month view](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/month-at-a-glance.md): Four to six weeks as a grid of days, with the names of events in each day.
-- [Agenda list](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/plain-agenda.md): Only days with something on them, one under the other, starting today.
-- [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
-- [Date input with calendar](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/type-or-pick.md) in Date and time fields: A text field you can type a date into, with a button that opens a calendar.
-- Alternative to [Mini calendar](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts/mini-calendar.md) in Calendar toolbar, mini calendar and events: A small month at the side: dots show busy days, and a press takes the calendar there.
+- [Month view](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/month-at-a-glance.md): Four to six weeks as a grid of days, with the names of events in each day.
+- [Agenda list](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/plain-agenda.md): Only days with something on them, one under the other, starting today.
+- [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- [Date input with calendar](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/type-or-pick.md) in Date and time fields: A text field you can type a date into, with a button that opens a calendar.
+- Alternative to [Mini calendar](https://mj1618.github.io/handfeel-ux-library/index/types/calendar-parts/mini-calendar.md) in Calendar toolbar, mini calendar and events: A small month at the side: dots show busy days, and a press takes the calendar there.
 
 ## Tested by agents, not by people
 

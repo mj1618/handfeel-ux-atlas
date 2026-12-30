@@ -3,7 +3,7 @@
 
 Beside each right you see your real projects and names that the app would get.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-authorisation.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this library, not seen in a product yet. Every consent page describes rights in the abstract. Nobody can tell that "see your projects" includes "Salary review 2027". This one shows the real rows, marks the delicate ones, and lets people leave them out on the spot. The closest thing is the photo prompt of the iPhone, which says how many photos an app would get. It can fail if the data loads slowly, if people read the preview as "already shared", or if they stop reading at the first five rows.
@@ -12,8 +12,8 @@ A new idea of this library, not seen in a product yet. Every consent page descri
 - Avoid when: The app needs little, such as a name and an email address, or the data cannot be shown within a second
 - Gains: Makes a right concrete: 13 projects, 23 people, these names; A private project is noticed before it is shared; People can leave out the delicate part and still say yes
 - Costs: More work: a quick, safe preview for each right; A longer page, with more to look at; Shows delicate names on the screen while others may be looking
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/app-authorisation/see-what-it-sees.html (add `?state=people`, `?state=comments`, `?state=private-left-out`, `?state=nothing-yet`, `?state=cannot-show`, `?state=allowed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/app-authorisation/previews/see-what-it-sees.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/app-authorisation/previews/see-what-it-sees-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/see-what-it-sees.html (add `?state=people`, `?state=comments`, `?state=private-left-out`, `?state=nothing-yet`, `?state=cannot-show`, `?state=allowed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/previews/see-what-it-sees.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/previews/see-what-it-sees-phone.jpg)
 
 ## Anatomy
 
@@ -83,6 +83,6 @@ The rights are rows that unfold. One is open at a time and its data stands direc
 
 ## Also consider
 
-- [Consent screen: one yes, rights in plain words](https://mj1618.github.io/handfeel-ui-library/index/types/app-authorisation/one-yes-with-plain-rights.md): One page says who asks, what it can and cannot do, then Allow or Cancel.
-- [Resource picker: choose the projects](https://mj1618.github.io/handfeel-ui-library/index/types/app-authorisation/choose-the-records.md): Search and tick the projects, pages or folders the app may touch; the rest stays closed.
-- [Action preview and approval](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/this-act-this-effect.md) in AI approvals and permissions: You see the finished email or change, edit it in place, then send it or not.
+- [Consent screen: one yes, rights in plain words](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/one-yes-with-plain-rights.md): One page says who asks, what it can and cannot do, then Allow or Cancel.
+- [Resource picker: choose the projects](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/choose-the-records.md): Search and tick the projects, pages or folders the app may touch; the rest stays closed.
+- [Action preview and approval](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/this-act-this-effect.md) in AI approvals and permissions: You see the finished email or change, edit it in place, then send it or not.

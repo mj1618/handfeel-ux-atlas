@@ -3,7 +3,7 @@
 
 A chart from last week's total to today's. Press a step to see its deals.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pipelines.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pipelines.md
 Rebuild it with the product's own components. 
 
 - Best for: Weekly sales meetings and managers who look after several sellers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Explains why the total went up or down; Limits a meeting to deals that moved; Finds deals that stood still
 - Costs: Needs every change recorded from day one; Not a place to work in all day; The chart takes a moment to learn
 - Seen in: Salesforce
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/what-changed.html (add `?state=one-step`, `?state=no-change`, `?state=nothing-changed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/what-changed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/what-changed-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/pipelines/what-changed.html (add `?state=one-step`, `?state=no-change`, `?state=nothing-changed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/pipelines/previews/what-changed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/pipelines/previews/what-changed-phone.jpg)
 
 ## Anatomy
 
@@ -71,17 +71,17 @@ The chart turns on its side: one line per step, name at the left, bar in the mid
 ## The same job elsewhere
 
 - phone: The steps as lines with bars, the deals below.
-- tv: Both totals and the three largest changes on the meeting-room screen. See [Figures on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/stat-tiles-on-tv/)
+- tv: Both totals and the three largest changes on the meeting-room screen. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/)
 - voice: What changed since Monday? Up 69,300: four new deals, one won, one lost.
 
 ## Also consider
 
-- [Waterfall chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/how-it-got-here.md) in Bar and share charts: Steps up and down lead from the old total to the new one.
-- [Searchable audit log](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/log-for-everyone.md) in Change history and audit logs: One list of everything everybody did, narrowed by name, kind of change and date.
-- [Anomaly insight card](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/speaks-when-it-shifts.md) in To-do cards and insights: Silent while figures are normal. When one shifts, a card shows how much, since when and why.
-- [Forecast by close date](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/what-will-come-in.md): One column per month against its goal. Drag a deal to the month it will close.
-- Alternative to [Funnel analysis page](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen/funnel-analysis-page.md) in Analytics screens: Steps from top to bottom; press a loss to see who stopped there and what they saw last.
-- Alternative to [Team deal review](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/team-deal-review.md) in CRM screens: For each seller, only the deals worth talking about, why, and what you agree on.
+- [Waterfall chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/how-it-got-here.md) in Bar and share charts: Steps up and down lead from the old total to the new one.
+- [Searchable audit log](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/log-for-everyone.md) in Change history and audit logs: One list of everything everybody did, narrowed by name, kind of change and date.
+- [Anomaly insight card](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/speaks-when-it-shifts.md) in To-do cards and insights: Silent while figures are normal. When one shifts, a card shows how much, since when and why.
+- [Forecast by close date](https://mj1618.github.io/handfeel-ux-library/index/types/pipelines/what-will-come-in.md): One column per month against its goal. Drag a deal to the month it will close.
+- Alternative to [Funnel analysis page](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-screen/funnel-analysis-page.md) in Analytics screens: Steps from top to bottom; press a loss to see who stopped there and what they saw last.
+- Alternative to [Team deal review](https://mj1618.github.io/handfeel-ux-library/index/types/crm-screen/team-deal-review.md) in CRM screens: For each seller, only the deals worth talking about, why, and what you agree on.
 
 ## Tested by agents, not by people
 

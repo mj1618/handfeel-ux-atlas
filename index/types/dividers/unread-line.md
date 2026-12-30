@@ -3,7 +3,7 @@
 
 A coloured line above the first new message, and a button that takes you to it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dividers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dividers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Conversations, comments and activity that people leave and come back to
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Reading goes on where it stopped; Says how much is new before you scroll; You can put the line back to read later
 - Costs: Needs to know what was really seen, on every device; Wrong rules make people miss messages
 - Seen in: Stream adds a separator for messages that arrived while the channel was not open, Zulip marks unread messages along the side and lets people choose when they count as read
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/dividers/unread-line.html (add `?state=many`, `?state=all-read`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/dividers/previews/unread-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/dividers/previews/unread-line-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/unread-line.html (add `?state=many`, `?state=all-read`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/previews/unread-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/previews/unread-line-phone.jpg)
 
 ## Anatomy
 
@@ -71,15 +71,15 @@ The same, over the full width. The menu button stays in every row and its menu c
 
 ## The same job elsewhere
 
-- phone: The same line; a round button with the count at the lower right. See [Chat on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/message-threads-on-phone/component.json): Swipe a message to the right to answer it. Hold it to react, copy or delete. Push the chat left to see the times. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/message-threads-on-phone/)
+- phone: The same line; a round button with the count at the lower right. See [Chat on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/message-threads-on-phone/component.json): Swipe a message to the right to answer it. Hold it to react, copy or delete. Push the chat left to see the times. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/message-threads-on-phone/)
 - watch: Opens at the first new message, with 1 of 3 at the top.
 - voice: Three new messages since 9:10. The first is from Priya.
 - car: Reads only the new ones aloud, then asks for an answer.
 
 ## Also consider
 
-- [Date divider](https://mj1618.github.io/handfeel-ui-library/index/types/dividers/date-divider.md): The day stands once on a line between the rows, and stays in view as you scroll.
-- [Channel message list](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/channel-message-list.md) in Conversations and threads: One row per message, all on the left, with name and time.
-- [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md): Show people what is new, and take them to it.
-- [Feed with new-posts button](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/stream-with-an-end.md) in Lists and feeds: New posts wait behind a button, and the end tells you that you are up to date.
-- Alternative to [Unread rows](https://mj1618.github.io/handfeel-ui-library/index/types/count-badges/unread-row-mark.md) in Count badges, unread and new marks: Bold text and a dot mark a row until it is opened or marked as read.
+- [Date divider](https://mj1618.github.io/handfeel-ux-library/index/types/dividers/date-divider.md): The day stands once on a line between the rows, and stays in view as you scroll.
+- [Channel message list](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/channel-message-list.md) in Conversations and threads: One row per message, all on the left, with name and time.
+- [Notification centres](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres.md): Show people what is new, and take them to it.
+- [Feed with new-posts button](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/stream-with-an-end.md) in Lists and feeds: New posts wait behind a button, and the end tells you that you are up to date.
+- Alternative to [Unread rows](https://mj1618.github.io/handfeel-ux-library/index/types/count-badges/unread-row-mark.md) in Count badges, unread and new marks: Bold text and a dot mark a row until it is opened or marked as read.

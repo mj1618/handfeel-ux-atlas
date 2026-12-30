@@ -3,7 +3,7 @@
 
 Groups are far apart, things in a group are close. No line at all.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dividers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dividers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Forms, settings and pages with a heading for each group
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The quietest way, nothing to look at; Makes a long form look shorter in parts; Nothing to maintain at any width
 - Costs: Takes 32 to 48 px per group; Stops working when all gaps are alike
 - Seen in: GOV.UK section breaks are only space unless you ask for a line, Atlassian builds pages from a fixed scale of space
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/dividers/space-only.html (add `?state=gaps-shown`, `?state=even-gaps`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/dividers/previews/space-only.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/dividers/previews/space-only-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/space-only.html (add `?state=gaps-shown`, `?state=even-gaps`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/previews/space-only.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/previews/space-only-phone.jpg)
 
 ## Anatomy
 
@@ -69,7 +69,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Also consider
 
-- [Line divider](https://mj1618.github.io/handfeel-ui-library/index/types/dividers/line-divider.md): A thin line between two groups, across or upright.
-- [Heading and space, no card](https://mj1618.github.io/handfeel-ui-library/index/types/cards/no-card.md) in Cards and containers: No box at all: a heading, and more space above it than below it.
-- [Form with section descriptions](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/explained-sections.md) in Form layouts: Each group has a short explanation on the left and its fields on the right.
-- Alternative to [Stack and row (spacing)](https://mj1618.github.io/handfeel-ui-library/index/types/page-layouts/stack-and-row.md) in Page layouts, grids and sections: Parts go down or across with one even gap that the parent sets.
+- [Line divider](https://mj1618.github.io/handfeel-ux-library/index/types/dividers/line-divider.md): A thin line between two groups, across or upright.
+- [Heading and space, no card](https://mj1618.github.io/handfeel-ux-library/index/types/cards/no-card.md) in Cards and containers: No box at all: a heading, and more space above it than below it.
+- [Form with section descriptions](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/explained-sections.md) in Form layouts: Each group has a short explanation on the left and its fields on the right.
+- Alternative to [Stack and row (spacing)](https://mj1618.github.io/handfeel-ux-library/index/types/page-layouts/stack-and-row.md) in Page layouts, grids and sections: Parts go down or across with one even gap that the parent sets.

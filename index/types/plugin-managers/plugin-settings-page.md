@@ -3,7 +3,7 @@
 
 One page for one plugin: on or off, its settings in sections, a live preview, and Save.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/plugin-managers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/plugin-managers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Plugins with an account, many settings, or a result that people see or print.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Room for sections, help and a preview; Changes are tried before they count; Has an address, so support can point to it
 - Costs: Leaves the list; One more page to design per plugin
 - Seen in: Google Chrome
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/plugin-managers/plugin-settings-page.html (add `?state=not-set-up`, `?state=account-refused`, `?state=off`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/plugin-managers/previews/plugin-settings-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/plugin-managers/previews/plugin-settings-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/plugin-managers/plugin-settings-page.html (add `?state=not-set-up`, `?state=account-refused`, `?state=off`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/plugin-managers/previews/plugin-settings-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/plugin-managers/previews/plugin-settings-page-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ The preview is on top of the form, as wide as the page. The save bar sticks to t
 
 ## Also consider
 
-- [Plugin list with settings panel](https://mj1618.github.io/handfeel-ui-library/index/types/plugin-managers/settings-beside-the-list.md): Plugins at the left, the settings of the chosen one at the right. Changes save by themselves.
-- [Settings of one connection](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/connection-settings.md) in Integrations, API keys and webhooks: One page per connection: what is synced, which way, how often, and how the last run went.
-- [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
+- [Plugin list with settings panel](https://mj1618.github.io/handfeel-ux-library/index/types/plugin-managers/settings-beside-the-list.md): Plugins at the left, the settings of the chosen one at the right. Changes save by themselves.
+- [Settings of one connection](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/connection-settings.md) in Integrations, API keys and webhooks: One page per connection: what is synced, which way, how often, and how the last run went.
+- [Settings with side menu](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.

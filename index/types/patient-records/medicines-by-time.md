@@ -3,7 +3,7 @@
 
 Today in order: morning, evening, bedtime. Press Taken for each.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/patient-records.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/patient-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Patients with several medicines, their carers, and nurses who hand them out
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers “what now?” without reading labels; Missed doses and days show; Keeps count for when-needed medicines
 - Costs: The same medicine stands in two places; Only as true as the presses
 - Seen in: Medication administration records
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/patient-records/medicines-by-time.html (add `?state=all-done`, `?state=missed`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/patient-records/previews/medicines-by-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/patient-records/previews/medicines-by-time-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-records/medicines-by-time.html (add `?state=all-done`, `?state=missed`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-records/previews/medicines-by-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-records/previews/medicines-by-time-phone.jpg)
 
 ## Anatomy
 
@@ -69,12 +69,12 @@ Made for it. The seven days fit the width; buttons are at the right, near the th
 ## The same job elsewhere
 
 - phone: This is the phone form, with a notification at each time.
-- watch: The next dose as one card with Taken. See [Task list on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/task-lists-on-watch/)
+- watch: The next dose as one card with Taken. See [Task list on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/)
 - tablet: A ward drug chart: patients down, times across, initials in each cell.
 - home: A spoken reminder that asks if it was taken.
 
 ## Also consider
 
-- [Medication list](https://mj1618.github.io/handfeel-ui-library/index/types/patient-records/medication-list.md): One row per medicine: dose, how to take it, why, since when and from whom.
-- [Care plan with daily tasks](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/care-plan-page.md) in Health record and test result pages: Today's tasks to tick off, what the clinic does and when, and how close the goals are.
-- [Repeat prescription request](https://mj1618.github.io/handfeel-ui-library/index/types/patient-forms/repeat-prescription.md) in Patient registration and requests: Shows how many days each medicine lasts, ticks what runs out, and orders it.
+- [Medication list](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/medication-list.md): One row per medicine: dose, how to take it, why, since when and from whom.
+- [Care plan with daily tasks](https://mj1618.github.io/handfeel-ux-library/index/types/health-record-pages/care-plan-page.md) in Health record and test result pages: Today's tasks to tick off, what the clinic does and when, and how close the goals are.
+- [Repeat prescription request](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/repeat-prescription.md) in Patient registration and requests: Shows how many days each medicine lasts, ticks what runs out, and orders it.

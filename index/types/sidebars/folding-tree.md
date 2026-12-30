@@ -3,7 +3,7 @@
 
 Sections open in place to show the pages inside them, up to three levels deep.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sidebars.md
 Rebuild it with the product's own components. 
 
 - Best for: Pages that really sit inside each other: types in categories, pages in projects, accounts in regions.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Holds hundreds of pages and still starts short; Shows where a thing belongs, not only that it exists; Several branches can be open at once, to work in two categories
 - Costs: What is folded is forgotten, unless the branch says that something waits; Long branches push everything below them away; Deep names run out of width after the third level
 - Seen in: Notion, IBM Carbon (two levels at most)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/folding-tree.html (add `?state=folded`, `?state=deep`, `?state=unread-inside`, `?state=load-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/folding-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/folding-tree-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/sidebars/folding-tree.html (add `?state=folded`, `?state=deep`, `?state=unread-inside`, `?state=load-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/sidebars/previews/folding-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/sidebars/previews/folding-tree-phone.jpg)
 
 ## Anatomy
 
@@ -76,18 +76,18 @@ The same tree in a drawer, with rows of 44 px and arrows that can be pressed on 
 
 ## The same job elsewhere
 
-- phone: One level per screen: a list, then the list inside it. See [Menu as the home screen](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/one-list-then-in.md) in Phone navigation: The first screen is a list of all places. Each one opens full screen, with Back.
-- terminal: The same folding tree drawn in characters, with the arrow keys doing all the work. See [Process Tree with Signal Menu](https://mj1618.github.io/handfeel-ui-library/components/terminal/process-tree-signal-menu/component.json): Watch a live process list, fold it into a family tree, tag the culprits and choose exactly how to stop them. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/process-tree-signal-menu/)
-- tablet: Two levels can stand side by side as columns instead of folding. See [Three-pane layout](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/three-panes.md) in List with detail and split views: Folders, then the list, then the item, all side by side.
+- phone: One level per screen: a list, then the list inside it. See [Menu as the home screen](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/one-list-then-in.md) in Phone navigation: The first screen is a list of all places. Each one opens full screen, with Back.
+- terminal: The same folding tree drawn in characters, with the arrow keys doing all the work. See [Process Tree with Signal Menu](https://mj1618.github.io/handfeel-ux-library/components/terminal/process-tree-signal-menu/component.json): Watch a live process list, fold it into a family tree, tag the culprits and choose exactly how to stop them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/process-tree-signal-menu/)
+- tablet: Two levels can stand side by side as columns instead of folding. See [Three-pane layout](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/three-panes.md) in List with detail and split views: Folders, then the list, then the item, all side by side.
 
 ## Also consider
 
-- [Drill-down sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/drill-in.md): Opening a section replaces the whole menu with its pages, with a way back on top.
-- [Icon rail with second panel](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/rail-and-panel.md): A narrow strip picks the area, and a second column lists its pages.
-- [Tree view](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/folders-that-open.md) in Trees and reordering: Folders inside folders. The arrow opens one; pressing the name chooses it.
-- Alternative to [Grouped sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/grouped-list.md): Every page in a few named groups, always open.
-- Alternative to [Navbar with dropdown menus](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/dropdown-menus.md) in Navbars: A few links on top. Those with an arrow open a short menu right under them.
-- Alternative to [Mega menu](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/wide-panel.md) in Navbars: Click Products and a wide panel shows every product group in columns.
+- [Drill-down sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/drill-in.md): Opening a section replaces the whole menu with its pages, with a way back on top.
+- [Icon rail with second panel](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/rail-and-panel.md): A narrow strip picks the area, and a second column lists its pages.
+- [Tree view](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/folders-that-open.md) in Trees and reordering: Folders inside folders. The arrow opens one; pressing the name chooses it.
+- Alternative to [Grouped sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/grouped-list.md): Every page in a few named groups, always open.
+- Alternative to [Navbar with dropdown menus](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/dropdown-menus.md) in Navbars: A few links on top. Those with an arrow open a short menu right under them.
+- Alternative to [Mega menu](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/wide-panel.md) in Navbars: Click Products and a wide panel shows every product group in columns.
 
 ## Tested by agents, not by people
 

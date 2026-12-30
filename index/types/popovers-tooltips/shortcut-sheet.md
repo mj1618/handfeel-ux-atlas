@@ -3,7 +3,7 @@
 
 Press ? and a window lists every keyboard shortcut, with a search field on top.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips.md
 Rebuild it with the product's own components. 
 
 - Best for: Tools with more than about eight shortcuts, used daily: help desks, inboxes, accounting, project tools.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everything in one place; Many people already try the ? key; Little work when the shortcuts are kept in one list
 - Costs: Covers the page, and must be closed before the shortcut works; Has to be remembered after it is closed; A key cannot ask for an amount: R records all of it; Useless if people do not know ? opens it
 - Seen in: GitHub, Gmail
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/shortcut-sheet.html (add `?state=closed`, `?state=searched`, `?state=none`, `?state=turned-off`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/previews/shortcut-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/previews/shortcut-sheet-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/popovers-tooltips/shortcut-sheet.html (add `?state=closed`, `?state=searched`, `?state=none`, `?state=turned-off`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/popovers-tooltips/previews/shortcut-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/popovers-tooltips/previews/shortcut-sheet-phone.jpg)
 
 ## Anatomy
 
@@ -87,9 +87,9 @@ Leave the button out when there is no keyboard. With a keyboard attached the lis
 
 ## Also consider
 
-- [Key tips on the controls](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/keys-shown-in-place.md): Hold Alt and every button shows its letter. Press the letter to use the button.
-- [Command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
-- [Tooltip](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/name-of-the-icon.md): Point at an icon or focus it, and a small label says its name and shortcut.
+- [Key tips on the controls](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips/keys-shown-in-place.md): Hold Alt and every button shows its letter. Press the letter to use the button.
+- [Command palette](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
+- [Tooltip](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips/name-of-the-icon.md): Point at an icon or focus it, and a small label says its name and shortcut.
 
 ## Tested by agents, not by people
 

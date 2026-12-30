@@ -3,7 +3,7 @@
 
 Every rate is a line in time: plan the next one now, and old orders keep theirs.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/rates-zones.md
 Rebuild it with the product's own components. 
 
 - Best for: Tax, delivery prices, card fees and pay rates that change on a known day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Changes are ready before the day, not at midnight; Refunds and late invoices use the right rate; A date with no rate is seen weeks ahead
 - Costs: More to understand than one field; One rate is edited at a time; The rate has to be stored on every order, or history is wrong
 - Seen in: QuickBooks Online, NetSuite
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/from-a-date.html (add `?state=planning`, `?state=past`, `?state=gap`, `?state=long-history`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/previews/from-a-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/previews/from-a-date-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/rates-zones/from-a-date.html (add `?state=planning`, `?state=past`, `?state=gap`, `?state=long-history`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/rates-zones/previews/from-a-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/rates-zones/previews/from-a-date-phone.jpg)
 
 ## Anatomy
 
@@ -78,17 +78,17 @@ The list fills the screen; a press opens the rate with “All rates” to go bac
 ## The same job elsewhere
 
 - phone: A list of rates, then one rate with its periods as rows.
-- tablet: The same two columns, list and detail. See [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- tablet: The same two columns, list and detail. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - watch: Only a reminder the day before: “Delivery becomes $13.50 tomorrow”.
 - desktop: A calendar entry on the first day, so the team knows.
 
 ## Also consider
 
-- [Automatic rates with overrides](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/automatic-with-overrides.md): Say where you are registered; the tax rates fill themselves in, and you add only exceptions.
-- [Ask what the change applies to](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/ask-what-it-applies-to.md) in Saving changes: Save asks how far the change goes: new orders only, existing quotes too, or from a date.
-- [Rate change preview on past orders](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/preview-on-past-orders.md): Type a new price and see what last month's orders would have paid, before anyone else does.
-- Alternative to [Bulk edit branches](https://mj1618.github.io/handfeel-ui-library/index/types/organisation-settings/bulk-edit-branches.md) in Organisation and branch settings: Pick a setting, tick branches, and see now and after before you apply.
-- Alternative to [Currency list with rates](https://mj1618.github.io/handfeel-ui-library/index/types/company-defaults/currency-list.md) in Numbering, currency and unit settings: Each currency with its rate, a daily or fixed one, and what a $100.00 item costs in it.
+- [Automatic rates with overrides](https://mj1618.github.io/handfeel-ux-library/index/types/rates-zones/automatic-with-overrides.md): Say where you are registered; the tax rates fill themselves in, and you add only exceptions.
+- [Ask what the change applies to](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/ask-what-it-applies-to.md) in Saving changes: Save asks how far the change goes: new orders only, existing quotes too, or from a date.
+- [Rate change preview on past orders](https://mj1618.github.io/handfeel-ux-library/index/types/rates-zones/preview-on-past-orders.md): Type a new price and see what last month's orders would have paid, before anyone else does.
+- Alternative to [Bulk edit branches](https://mj1618.github.io/handfeel-ux-library/index/types/organisation-settings/bulk-edit-branches.md) in Organisation and branch settings: Pick a setting, tick branches, and see now and after before you apply.
+- Alternative to [Currency list with rates](https://mj1618.github.io/handfeel-ux-library/index/types/company-defaults/currency-list.md) in Numbering, currency and unit settings: Each currency with its rate, a daily or fixed one, and what a $100.00 item costs in it.
 
 ## Tested by agents, not by people
 

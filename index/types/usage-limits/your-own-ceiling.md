@@ -3,7 +3,7 @@
 
 You type the most you want to spend a month, when to be told, and what stops at the limit.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits.md
 Rebuild it with the product's own components. 
 
 - Best for: Prices by use where the bill can grow without anybody pressing a button.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The worst case is known in advance; Says beforehand what stops and what does not; Alerts come in amounts that people chose themselves
 - Costs: Work can stop at a bad moment; Cost has to be known within minutes; Two choices, tell or stop, that people confuse unless both are spelled out
 - Seen in: Vercel Spend Management, GitHub budgets and alerts, Claude Console spend limits
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/your-own-ceiling.html (add `?state=none`, `?state=near`, `?state=stopped`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/previews/your-own-ceiling.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/previews/your-own-ceiling-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/usage-limits/your-own-ceiling.html (add `?state=none`, `?state=near`, `?state=stopped`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/usage-limits/previews/your-own-ceiling.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/usage-limits/previews/your-own-ceiling-phone.jpg)
 
 ## Anatomy
 
@@ -81,20 +81,20 @@ Labels go above their fields, alerts under each other, and the two lists of what
 
 ## The same job elsewhere
 
-- phone: A message at each alert with two answers: raise the limit, or leave it. See [Settings in a phone app](https://mj1618.github.io/handfeel-ui-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/settings-pages-on-phone/)
-- watch: A notification with the amount and one button, "Raise by $20". See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
-- home: A price limit for power or water on the wall display, with what is switched off first. See [Figures on a home display](https://mj1618.github.io/handfeel-ui-library/components/home/stat-tiles-on-home/component.json): See from across the kitchen what power costs now, today and this month, and if that is usual. [Demo](https://mj1618.github.io/handfeel-ui-library/components/home/stat-tiles-on-home/)
+- phone: A message at each alert with two answers: raise the limit, or leave it. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/)
+- watch: A notification with the amount and one button, "Raise by $20". See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
+- home: A price limit for power or water on the wall display, with what is switched off first. See [Figures on a home display](https://mj1618.github.io/handfeel-ux-library/components/home/stat-tiles-on-home/component.json): See from across the kitchen what power costs now, today and this month, and if that is usual. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/stat-tiles-on-home/)
 - terminal: One command with amount, scope and a flag for stopping.
 
 ## Also consider
 
-- [Prepaid credit with auto top-up](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/prepaid-credits.md): You pay in advance, see how long the credit lasts, and let your card refill it below a set amount.
-- [Usage meters with reset date](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/meters-with-a-date.md): One bar per resource: how much is left, when it resets, and whether it lasts until then.
-- [Itemised usage bill](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/bill-so-far.md) in Billing, payment methods and cancelling: The bill of the running month, item by item, with an estimate of where it will end.
-- [Pricing calculator](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/say-how-much-you-use.md) in Pricing and plan pickers: Enter your team size and see the cheapest plan and its full price.
-- Alternative to [Cost estimate before you run it](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/estimate-before-run.md): Beside the button stands what this run will cost, and it changes with every setting.
-- Alternative to [Usage dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/usage-dashboard.md) in Dashboards: How much of a service is used each day, split by service, key or person, with a table below.
-- Alternative to [Budget cards with spending limits](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/spending-limits.md) in Budgets and cash forecasts: One card per budget: who looks after it, what is left, and a button to ask for more.
+- [Prepaid credit with auto top-up](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/prepaid-credits.md): You pay in advance, see how long the credit lasts, and let your card refill it below a set amount.
+- [Usage meters with reset date](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/meters-with-a-date.md): One bar per resource: how much is left, when it resets, and whether it lasts until then.
+- [Itemised usage bill](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/bill-so-far.md) in Billing, payment methods and cancelling: The bill of the running month, item by item, with an estimate of where it will end.
+- [Pricing calculator](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/say-how-much-you-use.md) in Pricing and plan pickers: Enter your team size and see the cheapest plan and its full price.
+- Alternative to [Cost estimate before you run it](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/estimate-before-run.md): Beside the button stands what this run will cost, and it changes with every setting.
+- Alternative to [Usage dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/usage-dashboard.md) in Dashboards: How much of a service is used each day, split by service, key or person, with a table below.
+- Alternative to [Budget cards with spending limits](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/spending-limits.md) in Budgets and cash forecasts: One card per budget: who looks after it, what is left, and a button to ask for more.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Every rule is a table row; the first row that fits decides what happens.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Many rules over the same few fields: approval limits, shipping prices, commission, routing, tax.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: All rules and their order on one page; Either-or needs no boxes, only another row; Gaps and rules that are never used can be found; Fast to add the tenth similar rule
 - Costs: Order has to be understood; More than about six columns do not fit; Not needs its opposite ticked: all delivery methods but one
 - Seen in: Axelor Studio, Laserfiche, Brex, as an ordered list
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/decision-table.html (add `?state=never-used`, `?state=trying`, `?state=one-rule`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/decision-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/decision-table-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/rule-builders/decision-table.html (add `?state=never-used`, `?state=trying`, `?state=one-rule`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/rule-builders/previews/decision-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/rule-builders/previews/decision-table-phone.jpg)
 
 ## Anatomy
 
@@ -76,19 +76,19 @@ Each rule is a block: number, what happens and the count in the first line, then
 
 ## The same job elsewhere
 
-- phone: One block per rule. Good for reading and small changes, not for building the table. See [Tables on small screens](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
-- tablet: The full table with a finger, and the editor as a small sheet. See [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- phone: One block per rule. Good for reading and small changes, not for building the table. See [Tables on small screens](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
+- tablet: The full table with a finger, and the editor as a small sheet. See [Editable tables](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
 - terminal: A text file with one rule per line, checked for rules that are never used.
 
 ## Also consider
 
-- [Nested AND/OR groups](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/nested-groups.md): Conditions sit in boxes; each box says all or any, and boxes can hold boxes.
-- [Condition rows with live count](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/condition-rows.md): Field, comparison and value in rows, with the number and names that match beside them.
-- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
-- [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
-- Alternative to [Approval thresholds](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
-- Alternative to [Routing rules](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/routing-rules.md) in Support inboxes and tickets: A list of rules decides who gets each new ticket: the first one that fits wins.
-- Alternative to [Feature flag with targeting rules](https://mj1618.github.io/handfeel-ui-library/index/types/experiments-rollouts/feature-flag-rules.md) in A/B tests and feature rollouts: Switch a feature on for chosen people with rules in order, and try one person beside them.
+- [Nested AND/OR groups](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/nested-groups.md): Conditions sit in boxes; each box says all or any, and boxes can hold boxes.
+- [Condition rows with live count](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/condition-rows.md): Field, comparison and value in rows, with the number and names that match beside them.
+- [Editable tables](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- [Approvals](https://mj1618.github.io/handfeel-ux-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- Alternative to [Approval thresholds](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
+- Alternative to [Routing rules](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/routing-rules.md) in Support inboxes and tickets: A list of rules decides who gets each new ticket: the first one that fits wins.
+- Alternative to [Feature flag with targeting rules](https://mj1618.github.io/handfeel-ux-library/index/types/experiments-rollouts/feature-flag-rules.md) in A/B tests and feature rollouts: Switch a feature on for chosen people with rules in order, and try one person beside them.
 
 ## Tested by agents, not by people
 

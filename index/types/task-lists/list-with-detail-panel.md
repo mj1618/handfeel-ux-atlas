@@ -3,7 +3,7 @@
 
 The list stays on the left; the task you pick opens beside it, ready to edit.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/task-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams and people who go through many tasks a day and need the steps and comments of each.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The next task is one key away, and the list never leaves; Rows stay short: the panel holds the person, day, steps and comments; Write several tasks in a row, then fill in the details
 - Costs: The panel takes 40% of the window, so rows show few facts; One task at a time: no change to several at once; Long discussions and files are cramped: give those tasks a page as well
 - Seen in: Asana, Microsoft To Do, ClickUp (sidebar layout)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/list-with-detail-panel.html (add `?state=panel-closed`, `?state=draft`, `?state=loading`, `?state=read-only`, `?state=done`, `?state=empty`, `?state=many`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/previews/list-with-detail-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/previews/list-with-detail-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/task-lists/list-with-detail-panel.html (add `?state=panel-closed`, `?state=draft`, `?state=loading`, `?state=read-only`, `?state=done`, `?state=empty`, `?state=many`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/task-lists/previews/list-with-detail-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/task-lists/previews/list-with-detail-panel-phone.jpg)
 
 ## Anatomy
 
@@ -90,19 +90,19 @@ Under 860 px the list and the task are two screens. A row opens the task, the ar
 
 ## The same job elsewhere
 
-- phone: The task as a sheet over the list, half or full height, or as a screen of its own. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/)
-- tablet: The same two panes in landscape. In portrait the task slides over the list. See [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- phone: The task as a sheet over the list, half or full height, or as a screen of its own. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/)
+- tablet: The same two panes in landscape. In portrait the task slides over the list. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 
 ## Also consider
 
-- [Grouped issue list](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/issue-list.md): One line per task, grouped by status, with every field changed in the row.
-- [Task detail page](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/a-page-for-a-task.md): One page for one task: description, subtasks, files, comments and history.
-- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/by-when.md): My tasks under Overdue, Today, This week and Later, moved with one key.
-- [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- [Task list with a details panel](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/task-list-with-details-panel.md) in Project home pages: The project opens on its open tasks. A side panel holds purpose, status, plan and files.
-- [Team board with task panel](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/team-board-with-task-panel.md) in Project management pages: Tasks as cards in status columns; the one you press opens beside the board.
-- Alternative to [Lists and projects sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/lists-and-projects-sidebar.md): All your lists down the side with open counts: Today on top, then folders and projects with a colour.
-- Alternative to [Recurring meeting notes](https://mj1618.github.io/handfeel-ui-library/index/types/meeting-notes/recurring-meeting-notes.md) in Meeting notes and action items: One page for a meeting that repeats. What is still open from earlier dates stands on top.
+- [Grouped issue list](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/issue-list.md): One line per task, grouped by status, with every field changed in the row.
+- [Task detail page](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/a-page-for-a-task.md): One page for one task: description, subtasks, files, comments and history.
+- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/by-when.md): My tasks under Overdue, Today, This week and Later, moved with one key.
+- [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- [Task list with a details panel](https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages/task-list-with-details-panel.md) in Project home pages: The project opens on its open tasks. A side panel holds purpose, status, plan and files.
+- [Team board with task panel](https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen/team-board-with-task-panel.md) in Project management pages: Tasks as cards in status columns; the one you press opens beside the board.
+- Alternative to [Lists and projects sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/lists-and-projects-sidebar.md): All your lists down the side with open counts: Today on top, then folders and projects with a colour.
+- Alternative to [Recurring meeting notes](https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes/recurring-meeting-notes.md) in Meeting notes and action items: One page for a meeting that repeats. What is still open from earlier dates stands on top.
 
 ## Tested by agents, not by people
 

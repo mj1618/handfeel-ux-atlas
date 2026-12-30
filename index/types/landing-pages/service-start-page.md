@@ -3,7 +3,7 @@
 
 Plain text says what it does, time, cost and what you need, then one Start button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Applications, registrations, set-ups, public services and claims that people do once
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People learn what to have ready before the first question, not in the middle; Fewer calls about time, cost and who may do it; Fast, cheap, easy to translate and to read aloud; A good place to resume, and to say that it is closed
 - Costs: Persuades nobody: one sentence says what the product is, and nothing says why or who is happy with it; One more page before the first question; Goes unread if it is longer than a screen and a half
 - Seen in: GOV.UK (start pages of services), NHS services (start page pattern)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/service-start-page.html (add `?state=closed`, `?state=resume`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/service-start-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/service-start-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-pages/service-start-page.html (add `?state=closed`, `?state=resume`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-pages/previews/service-start-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-pages/previews/service-start-page-phone.jpg)
 
 ## Anatomy
 
@@ -93,14 +93,14 @@ One column. The four facts stand two by two above "What you need". The button ta
 
 ## Also consider
 
-- [Long scrolling landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/long-scrolling-landing-page.md): Scroll through one page: promise, how it works, features, proof, price, questions.
-- [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
-- [Review and submit step](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
-- [Application with approval](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/steps-with-approval.md) in Sign-up and joining: Apply in steps, then follow a status page until someone approves you.
-- [Maintenance page with return time](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/down-for-work.md) in Error and no-access pages: Says until when, what still works, and opens by itself when it is over.
-- Alternative to [Text-only hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/words-first.md) in Hero sections: One very large sentence, a line under it and one button. No picture at all.
-- Alternative to [How it works steps](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/how-it-works-steps.md) in Feature sections: Three or four numbered steps from start to result, each with its time.
-- Alternative to [Eligibility checker](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/eligibility-checker.md) in Checkers and calculators: Answer one question per page, then read yes or no, why, and what to do now.
+- [Long scrolling landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/long-scrolling-landing-page.md): Scroll through one page: promise, how it works, features, proof, price, questions.
+- [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- [Review and submit step](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
+- [Application with approval](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/steps-with-approval.md) in Sign-up and joining: Apply in steps, then follow a status page until someone approves you.
+- [Maintenance page with return time](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/down-for-work.md) in Error and no-access pages: Says until when, what still works, and opens by itself when it is over.
+- Alternative to [Text-only hero](https://mj1618.github.io/handfeel-ux-library/index/types/heroes/words-first.md) in Hero sections: One very large sentence, a line under it and one button. No picture at all.
+- Alternative to [How it works steps](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/how-it-works-steps.md) in Feature sections: Three or four numbered steps from start to result, each with its time.
+- Alternative to [Eligibility checker](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators/eligibility-checker.md) in Checkers and calculators: Answer one question per page, then read yes or no, why, and what to do now.
 
 ## Tested by agents, not by people
 

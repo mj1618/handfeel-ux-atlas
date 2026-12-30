@@ -3,7 +3,7 @@
 
 Every point earned, used or ended with its reason, and on top what ends next.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Programs where points end, are worth real money, or come from several places.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers "where did my points go?" without support; What ends next is dated, with a way to use it; Shows the sum behind each figure
 - Costs: Needs a record of which points were used; A page for the doubtful few, not for everybody
 - Seen in: Google Play Points: a history and when points end, Smile.io: recent activity in the panel
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/points-history.html (add `?state=nothing-ending`, `?state=empty`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/previews/points-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/previews/points-history-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/points-history.html (add `?state=nothing-ending`, `?state=empty`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/previews/points-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/previews/points-history-phone.jpg)
 
 ## Anatomy
 
@@ -75,6 +75,6 @@ Balance first, then what ends when. A row has two lines: what happened with the 
 
 ## Also consider
 
-- [Points balance with rewards to claim](https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals/points-balance.md): Your points on top, the next reward and how far it is, then the rewards you can take today.
-- [Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen.md): See what is there, pay somebody safely, and understand every line.
-- [Activity timeline with notes](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
+- [Points balance with rewards to claim](https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals/points-balance.md): Your points on top, the next reward and how far it is, then the rewards you can take today.
+- [Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen.md): See what is there, pay somebody safely, and understand every line.
+- [Activity timeline with notes](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.

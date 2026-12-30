@@ -3,7 +3,7 @@
 
 After a call, press how it went, write a line, and set the next step in one form.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sales, account and field teams who call or visit the same customers for months, and share them with colleagues
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A missed call is logged in two presses, with a time to try again; The next step is set while the promise is fresh; Colleagues read the outcome in the history without asking
 - Costs: Still a duty after every call: some calls will not be logged; The set of outcomes needs somebody to keep it short; Takes the top of the customer page while it is open
 - Seen in: HubSpot, Zoho CRM, Oracle Sales, Pipedrive
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/log-a-call.html (add `?state=no-answer`, `?state=visit`, `?state=saved`, `?state=save-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/previews/log-a-call.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/previews/log-a-call-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-profiles/log-a-call.html (add `?state=no-answer`, `?state=visit`, `?state=saved`, `?state=save-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-profiles/previews/log-a-call.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-profiles/previews/log-a-call-phone.jpg)
 
 ## Anatomy
 
@@ -90,9 +90,9 @@ The form goes edge to edge under the header, outcomes in two columns. Save stays
 
 ## Also consider
 
-- [Customer profile with highlights](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/customer-profile-with-highlights.md): Name on top, then what is open now, then the history with details beside it.
-- [Activity timeline with notes](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
-- [Customer details to confirm](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/details-to-confirm.md): During a call, asks you to check the three details that are old and needed soon.
-- Alternative to [Leads by score](https://mj1618.github.io/handfeel-ui-library/index/types/customer-lists/leads-by-score.md) in Customer, company and lead lists: The likeliest buyer on top with the reason, and Call, Later or Not a fit beside it.
-- Alternative to [Lead details](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/lead-details.md): One new enquiry: what they asked for, how far you are, and a button to make them a customer.
-- Alternative to [Call card in the corner](https://mj1618.github.io/handfeel-ui-library/index/types/call-screens/call-card-in-the-corner.md) in Voice and video calls: A small card or a bar on top holds the call while you go on working.
+- [Customer profile with highlights](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/customer-profile-with-highlights.md): Name on top, then what is open now, then the history with details beside it.
+- [Activity timeline with notes](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
+- [Customer details to confirm](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/details-to-confirm.md): During a call, asks you to check the three details that are old and needed soon.
+- Alternative to [Leads by score](https://mj1618.github.io/handfeel-ux-library/index/types/customer-lists/leads-by-score.md) in Customer, company and lead lists: The likeliest buyer on top with the reason, and Call, Later or Not a fit beside it.
+- Alternative to [Lead details](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/lead-details.md): One new enquiry: what they asked for, how far you are, and a button to make them a customer.
+- Alternative to [Call card in the corner](https://mj1618.github.io/handfeel-ux-library/index/types/call-screens/call-card-in-the-corner.md) in Voice and video calls: A small card or a bar on top holds the call while you go on working.

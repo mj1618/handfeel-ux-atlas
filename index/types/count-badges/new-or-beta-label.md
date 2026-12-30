@@ -3,7 +3,7 @@
 
 A small word beside a feature: New, Beta, Updated.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/count-badges.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/count-badges.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: New features in a menu, previews, settings that may still change, new products in a shop
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Explains itself, no colour to learn; Sets the right expectation before the press; Costs nothing when it is ignored
 - Costs: Forgotten labels make a product look neglected; More than two at a time are noise
 - Seen in: GOV.UK puts Alpha or Beta at the top with a line about what it means, Stripe marks features as private or public preview and says what to expect, GitLab turns beta features off until somebody opts in
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/count-badges/new-or-beta-label.html (add `?state=about`, `?state=used`, `?state=expired`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/count-badges/previews/new-or-beta-label.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/count-badges/previews/new-or-beta-label-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/count-badges/new-or-beta-label.html (add `?state=about`, `?state=used`, `?state=expired`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/count-badges/previews/new-or-beta-label.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/count-badges/previews/new-or-beta-label-phone.jpg)
 
 ## Anatomy
 
@@ -67,15 +67,15 @@ Same size. When the name is long the label goes to the next line and is never cu
 ## The same job elsewhere
 
 - phone: Same label, on the next line if needed.
-- tv: A word under the tile, large enough for the sofa. See [App layout on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/app-shells-on-tv/component.json): A strip of icons at the left opens into a menu when you press left. Back always leads one step nearer to it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/app-shells-on-tv/)
+- tv: A word under the tile, large enough for the sofa. See [App layout on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/app-shells-on-tv/component.json): A strip of icons at the left opens into a menu when you press left. Back always leads one step nearer to it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/app-shells-on-tv/)
 - print: Leave it out, except "Draft".
 
 ## Also consider
 
-- [Status badges and tags](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md): Show what state something is in, or which tags it has, and whether somebody must act.
-- [Changelog and release pages](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages.md): See what changed, whether it matters to me, and what I have to do.
-- [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
-- [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours.md): Show someone how to do something in the product, at the moment it helps them.
-- Alternative to [Product badges](https://mj1618.github.io/handfeel-ui-library/index/types/price-displays/product-badges.md) in Prices and sale badges: One word on the picture: Sale, New, Bestseller or Sold out. Never two.
-- Alternative to [Unread dot](https://mj1618.github.io/handfeel-ui-library/index/types/count-badges/unread-dot.md): A plain dot: something is new here, no number and no hurry.
-- Alternative to [Labs and beta features](https://mj1618.github.io/handfeel-ui-library/index/types/plugin-managers/beta-features.md) in Plugins, modules and beta features: Unfinished functions with a switch, what is still missing, and a button to give feedback.
+- [Status badges and tags](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels.md): Show what state something is in, or which tags it has, and whether somebody must act.
+- [Changelog and release pages](https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages.md): See what changed, whether it matters to me, and what I have to do.
+- [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
+- [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours.md): Show someone how to do something in the product, at the moment it helps them.
+- Alternative to [Product badges](https://mj1618.github.io/handfeel-ux-library/index/types/price-displays/product-badges.md) in Prices and sale badges: One word on the picture: Sale, New, Bestseller or Sold out. Never two.
+- Alternative to [Unread dot](https://mj1618.github.io/handfeel-ux-library/index/types/count-badges/unread-dot.md): A plain dot: something is new here, no number and no hurry.
+- Alternative to [Labs and beta features](https://mj1618.github.io/handfeel-ux-library/index/types/plugin-managers/beta-features.md) in Plugins, modules and beta features: Unfinished functions with a switch, what is still missing, and a button to give feedback.

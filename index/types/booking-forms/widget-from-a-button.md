@@ -3,7 +3,7 @@
 
 A button, floating or in the text, opens the booking over the page you are reading.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/booking-forms.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/booking-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Websites with several services and pages, where people decide while they read.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Can be reached from every page and every scroll position; A button next to a service opens with that service chosen; The page stays readable beside it on a wide screen
 - Costs: People must notice and trust the button; Covers part of the page, on a phone all of it; Closing by mistake must not lose anything
 - Seen in: Calendly
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/booking-forms/widget-from-a-button.html (add `?state=closed`, `?state=details`, `?state=closed-half-way`, `?state=booked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/booking-forms/previews/widget-from-a-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/booking-forms/previews/widget-from-a-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-forms/widget-from-a-button.html (add `?state=closed`, `?state=details`, `?state=closed-half-way`, `?state=booked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-forms/previews/widget-from-a-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-forms/previews/widget-from-a-button-phone.jpg)
 
 ## Anatomy
 
@@ -77,7 +77,7 @@ The panel fills the screen like a page of its own, with the cross at the top rig
 
 ## Also consider
 
-- [Inline booking widget](https://mj1618.github.io/handfeel-ui-library/index/types/booking-forms/widget-in-the-page.md): The whole booking sits inside a page of the firm’s own website, and never changes its height.
-- [Chat widgets and live chat](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md): Let a visitor ask for help from any page and get an answer, now or later.
-- [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action.md): Take the next step or get in touch, without giving more than needed.
-- [Floating window (non-modal)](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/floats-beside-the-work.md) in Dialogs: A small window you can move and minimise while you keep using the page.
+- [Inline booking widget](https://mj1618.github.io/handfeel-ux-library/index/types/booking-forms/widget-in-the-page.md): The whole booking sits inside a page of the firm’s own website, and never changes its height.
+- [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets.md): Let a visitor ask for help from any page and get an answer, now or later.
+- [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action.md): Take the next step or get in touch, without giving more than needed.
+- [Floating window (non-modal)](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs/floats-beside-the-work.md) in Dialogs: A small window you can move and minimise while you keep using the page.

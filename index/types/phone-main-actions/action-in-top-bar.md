@@ -3,7 +3,7 @@
 
 The action stands at the top right, beside the title, and stays there while you scroll.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/phone-main-actions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/phone-main-actions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Save and Done in forms and editors, and adding things that are not added every day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Covers nothing and takes no extra height; Never hidden by the keyboard; Same place as on a computer
 - Costs: Out of reach of the thumb on large phones; Little room: a long title and a button with words compete; Easy to overlook when it is only an icon
 - Seen in: iOS apps: Done, Save and the plus at the top right, Apple’s guidelines for toolbars
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-main-actions/action-in-top-bar.html (add `?state=order`, `?state=end`, `?state=form`, `?state=empty`, `?state=no-permission`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-main-actions/previews/action-in-top-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-main-actions/previews/action-in-top-bar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-main-actions/action-in-top-bar.html (add `?state=order`, `?state=end`, `?state=form`, `?state=empty`, `?state=no-permission`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-main-actions/previews/action-in-top-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-main-actions/previews/action-in-top-bar-phone.jpg)
 
 ## Anatomy
 
@@ -68,12 +68,12 @@ This is the phone form. When reach matters, repeat the action at the end of the 
 ## The same job elsewhere
 
 - tablet: The same.
-- desktop: The same place, with room for a second and third button. See [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md): Show which page this is, what matters on it, and what you can do here.
+- desktop: The same place, with room for a second and third button. See [Page headers](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers.md): Show which page this is, what matters on it, and what you can do here.
 - watch: A plus or a tick at the top right.
-- Equivalent to [Split New button that follows the page](https://mj1618.github.io/handfeel-ui-library/index/types/quick-create/split-new-button.md) in New button and create menu: The button creates what the page lists; its arrow offers everything else.
+- Equivalent to [Split New button that follows the page](https://mj1618.github.io/handfeel-ux-library/index/types/quick-create/split-new-button.md) in New button and create menu: The button creates what the page lists; its arrow offers everything else.
 
 ## Also consider
 
-- [Sticky bottom bar with the main button](https://mj1618.github.io/handfeel-ui-library/index/types/phone-main-actions/sticky-bottom-bar.md): A bar fixed at the bottom with one wide button, and room for the amount beside it.
-- [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md): Show which page this is, what matters on it, and what you can do here.
-- [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md): Save what someone changed, and show that it is saved.
+- [Sticky bottom bar with the main button](https://mj1618.github.io/handfeel-ux-library/index/types/phone-main-actions/sticky-bottom-bar.md): A bar fixed at the bottom with one wide button, and room for the amount beside it.
+- [Page headers](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers.md): Show which page this is, what matters on it, and what you can do here.
+- [Saving changes](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes.md): Save what someone changed, and show that it is saved.

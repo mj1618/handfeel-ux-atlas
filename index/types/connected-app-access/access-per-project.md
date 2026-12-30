@@ -3,7 +3,7 @@
 
 Choose where an add-on may work: on press, in chosen projects, or everywhere.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/connected-app-access.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/connected-app-access.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Add-ons that work inside projects, shops, sites or folders, some of them private.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Private things stay closed; New projects are safe by default; One sentence says how far it reaches
 - Costs: A long list to go through; People forget that they closed something
 - Seen in: Google Chrome
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/connected-app-access/access-per-project.html (add `?state=on-press`, `?state=everywhere`, `?state=many`, `?state=no-projects`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/connected-app-access/previews/access-per-project.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/connected-app-access/previews/access-per-project-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/connected-app-access/access-per-project.html (add `?state=on-press`, `?state=everywhere`, `?state=many`, `?state=no-projects`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/connected-app-access/previews/access-per-project.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/connected-app-access/previews/access-per-project-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ The name of a project stands above its four buttons, which fill the width.
 
 ## Also consider
 
-- [Resource picker: choose the projects](https://mj1618.github.io/handfeel-ui-library/index/types/app-authorisation/choose-the-records.md) in Allow an app to use your account (OAuth consent): Search and tick the projects, pages or folders the app may touch; the rest stays closed.
-- [Access level per area](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/access-levels-by-area.md) in Roles and permissions: Set None, View, Edit or Full for each area of the product.
-- [Permission asked at first use](https://mj1618.github.io/handfeel-ui-library/index/types/connected-app-access/ask-at-first-use.md): The add-on asks at the moment it needs something: only this time, always, or not.
+- [Resource picker: choose the projects](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/choose-the-records.md) in Allow an app to use your account (OAuth consent): Search and tick the projects, pages or folders the app may touch; the rest stays closed.
+- [Access level per area](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/access-levels-by-area.md) in Roles and permissions: Set None, View, Edit or Full for each area of the product.
+- [Permission asked at first use](https://mj1618.github.io/handfeel-ux-library/index/types/connected-app-access/ask-at-first-use.md): The add-on asks at the moment it needs something: only this time, always, or not.

@@ -3,7 +3,7 @@
 
 Before a page goes live: what to fix, when it goes live, and how it looks in search results.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/page-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/page-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any page, post or product that many people see, and every page that goes live at a set time. Add it to any editor.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Dead buttons and missing descriptions are caught before visitors see them; Each problem is fixed right there; One place for time, address and search text
 - Costs: One more step on the way to publishing; Too many suggestions teach people to ignore them; Each check has to be built and kept right
 - Seen in: Human Made Publication Checklist for WordPress: done, not done and for information, and some items block publishing, Webflow audit panel: missing picture descriptions, empty links, skipped headings, Ghost: publish now or schedule, in the time zone of the site
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/publish-checklist.html (add `?state=fixing`, `?state=ready`, `?state=scheduled`, `?state=live`, `?state=taken-down`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/previews/publish-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/previews/publish-checklist-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/page-builders/publish-checklist.html (add `?state=fixing`, `?state=ready`, `?state=scheduled`, `?state=live`, `?state=taken-down`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/page-builders/previews/publish-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/page-builders/previews/publish-checklist-phone.jpg)
 
 ## Anatomy
 
@@ -87,10 +87,10 @@ One column: checks, time, search result, address. The buttons of a check go unde
 
 ## Also consider
 
-- [Draft and publish](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
-- [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
-- [Publish to the web](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/publish-to-web.md) in Sharing and access: Make a public page from a private document, with a preview of what everybody will see.
-- [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md): Show people what is wrong in a form and how to fix it.
-- Alternative to [Article editor with comments](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen/article-editor-with-comments.md) in Content management pages: The text in the middle, comments and checks beside it, and Schedule at the top.
-- Alternative to [Placeholder check before publishing](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/placeholder-check.md) in Text and block editors: Mark what is still missing while you write. Publish then names every gap that is left.
-- Alternative to [Publish and share a form](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/publish-a-form.md) in Form and field builders: Link, QR code or website code, when it opens and closes, and what people see now.
+- [Draft and publish](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
+- [Setup checklists](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- [Publish to the web](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/publish-to-web.md) in Sharing and access: Make a public page from a private document, with a preview of what everybody will see.
+- [Validation and errors](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation.md): Show people what is wrong in a form and how to fix it.
+- Alternative to [Article editor with comments](https://mj1618.github.io/handfeel-ux-library/index/types/content-screen/article-editor-with-comments.md) in Content management pages: The text in the middle, comments and checks beside it, and Schedule at the top.
+- Alternative to [Placeholder check before publishing](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/placeholder-check.md) in Text and block editors: Mark what is still missing while you write. Publish then names every gap that is left.
+- Alternative to [Publish and share a form](https://mj1618.github.io/handfeel-ux-library/index/types/form-builders/publish-a-form.md) in Form and field builders: Link, QR code or website code, when it opens and closes, and what people see now.

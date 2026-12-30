@@ -3,7 +3,7 @@
 
 Your points on top, the next reward and how far it is, then the rewards you can take today.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, cafes, travel and apps where customers collect points and choose what to get.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: What you can have now comes before what you cannot; The gap is in points and in money, so it means something; Points on their way are counted in, so nobody buys too early
 - Costs: Points are a currency people have to learn; Codes, expiry and give-backs need care; Without a reward under 3 months away it only disappoints
 - Seen in: Smile.io: balance on top, rewards, ways to earn, activity, Square Loyalty: up to 15 rewards at different prices
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/points-balance.html (add `?state=new`, `?state=not-enough-yet`, `?state=all-rewards`, `?state=code-waiting`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/previews/points-balance.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/previews/points-balance-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/points-balance.html (add `?state=new`, `?state=not-enough-yet`, `?state=all-rewards`, `?state=code-waiting`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/previews/points-balance.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/previews/points-balance-phone.jpg)
 
 ## Anatomy
 
@@ -78,14 +78,14 @@ One column. The bar keeps its marks but only the next one has its number. The pr
 
 - phone: The same page in the shop's app, with the code as a full-screen barcode that turns the brightness up.
 - watch: The balance and one code to hold under the scanner.
-- kiosk: Scan the app or type a phone number, then the screen offers what the points can buy. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/sign-in-on-kiosk/)
+- kiosk: Scan the app or type a phone number, then the screen offers what the points can buy. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/sign-in-on-kiosk/)
 - email: A monthly line: balance, next reward, what ends.
 
 ## Also consider
 
-- [Pay with points at the checkout](https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals/points-at-checkout.md): On the payment page, choose how many points to use and see the total drop.
-- [Digital stamp card](https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals/stamp-card.md): Ten circles that fill up; when all are stamped, the next one is free.
-- [Points history with expiry dates](https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals/points-history.md): Every point earned, used or ended with its reason, and on top what ends next.
-- [Account cards](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/account-card-hub.md) in My account pages: One card per section shows its current value and one quick action.
-- Alternative to [Refer a friend with a status list](https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals/refer-a-friend.md): Your link to copy, a field to invite by email, and one row per friend with where it stands.
-- Alternative to [Membership tiers with a benefits table](https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals/membership-tiers.md): Your level and its last day, what is missing for the next one, and all levels side by side.
+- [Pay with points at the checkout](https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals/points-at-checkout.md): On the payment page, choose how many points to use and see the total drop.
+- [Digital stamp card](https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals/stamp-card.md): Ten circles that fill up; when all are stamped, the next one is free.
+- [Points history with expiry dates](https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals/points-history.md): Every point earned, used or ended with its reason, and on top what ends next.
+- [Account cards](https://mj1618.github.io/handfeel-ux-library/index/types/customer-account-pages/account-card-hub.md) in My account pages: One card per section shows its current value and one quick action.
+- Alternative to [Refer a friend with a status list](https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals/refer-a-friend.md): Your link to copy, a field to invite by email, and one row per friend with where it stands.
+- Alternative to [Membership tiers with a benefits table](https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals/membership-tiers.md): Your level and its last day, what is missing for the next one, and all levels side by side.

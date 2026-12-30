@@ -3,7 +3,7 @@
 
 A near-black page where sliders reshape a 3D week of columns, and their volume is your bill.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pricing-page-designs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pricing-page-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products billed by use and bought by engineers: hosting, storage, data, messaging, AI models.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows why paying by use is cheaper, not only that it is; Visitors get their own estimate in the first screen; Every rate is exact, so experts can check the sum
 - Costs: The drawing has to be calculated from the real price rule, and kept in step with it; The idea needs one sentence of explanation; Three sliders ask more of a visitor than three plan names
 - Seen in: Railway (dark page, a stepped line of use under “pay only for what your app uses”), Axiom (dark page, prices by volume in fine lines), PlanetScale (monospaced price builder with the exact cost of a cluster)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/pricing-page-designs/dark-technical-pricing.html (add `?state=error`, `?state=started`, `?state=flat-load`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/pricing-page-designs/previews/dark-technical-pricing.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/pricing-page-designs/previews/dark-technical-pricing-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/pricing-page-designs/dark-technical-pricing.html (add `?state=error`, `?state=started`, `?state=flat-load`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/pricing-page-designs/previews/dark-technical-pricing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/pricing-page-designs/previews/dark-technical-pricing-phone.jpg)
 
 ## Anatomy
 
@@ -91,7 +91,7 @@ Headline and sentence first, then the week drawn taller (rise 470 instead of 250
 
 ## Also consider
 
-- [Ledger pricing](https://mj1618.github.io/handfeel-ui-library/index/types/pricing-page-designs/ledger-pricing.md): Every price on one ruled account sheet; write how many beside a line and it adds up your bill.
-- [Dark product landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/dark-product-landing-page.md) in Landing page designs: A near-black page where the live product is the only light: fine lines, small type, one big headline.
-- [One price as a poster](https://mj1618.github.io/handfeel-ui-library/index/types/pricing-page-designs/one-price-poster.md): One giant price is the picture: a “$9” drawn as a swimming pool, with a small form beside it.
-- [Pricing calculator](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/say-how-much-you-use.md) in Pricing and plan pickers: Enter your team size and see the cheapest plan and its full price.
+- [Ledger pricing](https://mj1618.github.io/handfeel-ux-library/index/types/pricing-page-designs/ledger-pricing.md): Every price on one ruled account sheet; write how many beside a line and it adds up your bill.
+- [Dark product landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/dark-product-landing-page.md) in Landing page designs: A near-black page where the live product is the only light: fine lines, small type, one big headline.
+- [One price as a poster](https://mj1618.github.io/handfeel-ux-library/index/types/pricing-page-designs/one-price-poster.md): One giant price is the picture: a “$9” drawn as a swimming pool, with a small form beside it.
+- [Pricing calculator](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/say-how-much-you-use.md) in Pricing and plan pickers: Enter your team size and see the cheapest plan and its full price.

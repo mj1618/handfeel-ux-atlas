@@ -3,7 +3,7 @@
 
 A small set of matching icons with a colour, shown at once in the real list.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/emoji-icon-pickers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/emoji-icon-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Projects, categories, folders, teams, habits, accounts
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Lists can be read by shape and colour; All icons fit together; What you see is the real row
 - Costs: About 60 icons will not cover everything; People spend time on it; Two similar choices confuse more than none
 - Seen in: Notion, Linear
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/emoji-icon-pickers/icon-and-colour-picker.html (add `?state=searching`, `?state=no-match`, `?state=no-icon`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/emoji-icon-pickers/previews/icon-and-colour-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/emoji-icon-pickers/previews/icon-and-colour-picker-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/icon-and-colour-picker.html (add `?state=searching`, `?state=no-match`, `?state=no-icon`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/previews/icon-and-colour-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/previews/icon-and-colour-picker-phone.jpg)
 
 ## Anatomy
 
@@ -76,5 +76,5 @@ The panel stands in the page under the field, the list follows below. Cells are 
 
 ## Also consider
 
-- [Icon suggested from the name](https://mj1618.github.io/handfeel-ui-library/index/types/emoji-icon-pickers/icon-suggested-from-name.md): Type a name and a fitting icon is already chosen, with two others one press away.
-- [Swatch palette](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/preset-swatches.md) in Colour pickers: A small grid of ready colours. Press one and it is chosen.
+- [Icon suggested from the name](https://mj1618.github.io/handfeel-ux-library/index/types/emoji-icon-pickers/icon-suggested-from-name.md): Type a name and a fitting icon is already chosen, with two others one press away.
+- [Swatch palette](https://mj1618.github.io/handfeel-ux-library/index/types/colour-pickers/preset-swatches.md) in Colour pickers: A small grid of ready colours. Press one and it is chosen.

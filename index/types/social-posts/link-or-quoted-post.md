@@ -3,7 +3,7 @@
 
 A page, or another person's post, stands as a card inside the post.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/social-posts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/social-posts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sharing articles and documents, and answering a post in front of your own readers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: You know what is behind the link before you press; A quote keeps the original with your words; The site name shows where you will land
 - Costs: Three things in one card: words, card, actions; The page or the quoted post can change or go away; Quotes can be used to mock
 - Seen in: Mastodon, Bluesky
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/social-posts/link-or-quoted-post.html (add `?state=link-loading`, `?state=quoting`, `?state=original`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-posts/previews/link-or-quoted-post.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-posts/previews/link-or-quoted-post-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/link-or-quoted-post.html (add `?state=link-loading`, `?state=quoting`, `?state=original`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/previews/link-or-quoted-post.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/previews/link-or-quoted-post-phone.jpg)
 
 ## Anatomy
 
@@ -84,6 +84,6 @@ The card is as wide as the text. The Repost menu comes up from the bottom, and t
 
 ## Also consider
 
-- [Text post](https://mj1618.github.io/handfeel-ui-library/index/types/social-posts/text-post.md): Person, time and text, cut after six lines, with like, comment and share below.
-- [Shared link and password pages](https://mj1618.github.io/handfeel-ui-library/index/types/shared-item-pages.md): Let someone open what was sent to them, and ask only for what is really needed.
-- [Quoted reply](https://mj1618.github.io/handfeel-ui-library/index/types/message-actions/quoted-reply.md) in Message actions, replies and read receipts: The message you answer stands above your reply. Press it to jump to the original and back.
+- [Text post](https://mj1618.github.io/handfeel-ux-library/index/types/social-posts/text-post.md): Person, time and text, cut after six lines, with like, comment and share below.
+- [Shared link and password pages](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages.md): Let someone open what was sent to them, and ask only for what is really needed.
+- [Quoted reply](https://mj1618.github.io/handfeel-ux-library/index/types/message-actions/quoted-reply.md) in Message actions, replies and read receipts: The message you answer stands above your reply. Press it to jump to the original and back.

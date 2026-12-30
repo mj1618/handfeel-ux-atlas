@@ -3,7 +3,7 @@
 
 Messages are cards in columns: New, To answer, Waiting, Done.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox.md
 Rebuild it with the product's own components. 
 
 - Best for: Few messages that each take days, such as quotes, applications or press requests.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows whose move it is; Shows who has not answered you, and for how long; Two people can share it without asking
 - Costs: Each column shows only five or six cards; Automatic mail does not fit; Goes stale unless replies move the cards by themselves; On a phone you see one column, so an urgent card can be behind another tab; No way to tick several cards
 - Seen in: Drag (board over a mailbox)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/board-by-stage.html (add `?state=answer-arrives`, `?state=empty`, `?state=loading`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/board-by-stage.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/board-by-stage-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-inbox/board-by-stage.html (add `?state=answer-arrives`, `?state=empty`, `?state=loading`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-inbox/previews/board-by-stage.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-inbox/previews/board-by-stage-phone.jpg)
 
 ## Anatomy
 
@@ -76,15 +76,15 @@ One column at a time, chosen with tabs that show the count. No dragging: the men
 
 ## The same job elsewhere
 
-- desktop: A board with limits for each column. See [WIP-Limit Kanban with Split Columns](https://mj1618.github.io/handfeel-ui-library/components/desktop/wip-limit-kanban/component.json): Pull cards across a board whose columns have soft limits and separate Doing from Done, so bottlenecks show themselves. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/wip-limit-kanban/)
+- desktop: A board with limits for each column. See [WIP-Limit Kanban with Split Columns](https://mj1618.github.io/handfeel-ux-library/components/desktop/wip-limit-kanban/component.json): Pull cards across a board whose columns have soft limits and separate Doing from Done, so bottlenecks show themselves. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/wip-limit-kanban/)
 - phone: One column at a time with tabs.
 - tablet: Two columns side by side, drag with a long press.
 
 ## Also consider
 
-- [Conversation inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/chat-style.md): People on the left, one running chat with each person on the right.
-- [Three-pane inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/three-pane.md): Folders, message list and the open message sit side by side.
-- [Table with grouped rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
+- [Conversation inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/chat-style.md): People on the left, one running chat with each person on the right.
+- [Three-pane inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/three-pane.md): Folders, message list and the open message sit side by side.
+- [Table with grouped rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
 
 ## Tested by agents, not by people
 

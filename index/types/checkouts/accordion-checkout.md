@@ -3,7 +3,7 @@
 
 All steps on one page, one open at a time. Finished ones fold to a line.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/checkouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Three to five short parts, often on a phone, when you want steps without new pages.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: What is done and what is left are on one screen; The folded lines are a review of the order; Changing one answer keeps the place
 - Costs: The page moves under the person after each step; Back in the browser leaves the checkout unless you build it in; Browser autofill cannot reach fields that are not there yet
 - Seen in: Retail sites in Baymard’s tests, such as Nike and Gap
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/accordion-checkout.html (add `?state=start`, `?state=payment`, `?state=changed`, `?state=refused`, `?state=paid`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/accordion-checkout.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/accordion-checkout-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/checkouts/accordion-checkout.html (add `?state=start`, `?state=payment`, `?state=changed`, `?state=refused`, `?state=paid`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/checkouts/previews/accordion-checkout.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/checkouts/previews/accordion-checkout-phone.jpg)
 
 ## Anatomy
 
@@ -76,16 +76,16 @@ Works well: the open part fills the screen, done parts take two or three lines e
 
 ## The same job elsewhere
 
-- phone: The same folding, with the open part right under the bar. See [Accordion form](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/folds-as-you-go.md) in Multi-step forms: All steps on one page; a finished one folds to a summary and the next one opens.
+- phone: The same folding, with the open part right under the bar. See [Accordion form](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/folds-as-you-go.md) in Multi-step forms: All steps on one page; a finished one folds to a summary and the next one opens.
 - tablet: The same, with the summary at the side when held wide.
 - desktop: In an app window all parts fit open: use one page instead.
 
 ## Also consider
 
-- [Multi-step checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/multi-step-checkout.md): Details, delivery and payment are separate pages, with the steps shown on top.
-- [One-page checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/one-page-checkout.md): Contact, address, delivery and payment on one page, with one Pay button.
-- [Accordion form](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/folds-as-you-go.md) in Multi-step forms: All steps on one page; a finished one folds to a summary and the next one opens.
-- [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md): Let people skim what there is and open only what they need.
+- [Multi-step checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/multi-step-checkout.md): Details, delivery and payment are separate pages, with the steps shown on top.
+- [One-page checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/one-page-checkout.md): Contact, address, delivery and payment on one page, with one Pay button.
+- [Accordion form](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/folds-as-you-go.md) in Multi-step forms: All steps on one page; a finished one folds to a summary and the next one opens.
+- [Accordions and show more](https://mj1618.github.io/handfeel-ux-library/index/types/accordions.md): Let people skim what there is and open only what they need.
 
 ## Tested by agents, not by people
 

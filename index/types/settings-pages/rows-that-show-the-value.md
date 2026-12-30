@@ -3,7 +3,7 @@
 
 Each row shows what a setting is set to now. Press it to change that one thing.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Phones, tools for people who are not experts, and settings that are read more often than changed.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows the current values without opening anything; One question at a time, with room to explain each choice; Undo is exact, because each change stands alone; Works the same on a phone and a computer
 - Costs: Five changes are five times open, choose, Save; Neighbouring choices are not visible while one row is open; The summary of each topic has to be written and kept true
 - Seen in: GOV.UK summary list (value with a Change link)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/rows-that-show-the-value.html (add `?state=inside`, `?state=open`, `?state=changed`, `?state=save-failed`, `?state=locked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/rows-that-show-the-value.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/rows-that-show-the-value-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/settings-pages/rows-that-show-the-value.html (add `?state=inside`, `?state=open`, `?state=changed`, `?state=save-failed`, `?state=locked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/settings-pages/previews/rows-that-show-the-value.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/settings-pages/previews/rows-that-show-the-value-phone.jpg)
 
 ## Anatomy
 
@@ -76,18 +76,18 @@ Name and value on two lines, an arrow at the right, rows at least 64 px. The row
 ## The same job elsewhere
 
 - phone: This is the usual form of settings on a phone: a list of topics, rows with values, and a sheet or a screen to choose.
-- watch: One setting per screen with its value large, changed with the crown or a tap. Keep to the five that matter most. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/)
+- watch: One setting per screen with its value large, changed with the crown or a tap. Keep to the five that matter most. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/)
 - tv: Rows with values, and the choices in a panel at the right. Saved on press, Back returns to the row.
 - voice: “The return window is 30 days. What should it be?” One setting at a time, value first, confirmed by repeating it.
-- Equivalent to [Account overview with sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/account-overview-with-side-menu.md) in My account pages: A sidebar lists the sections. The overview shows the current order and subscription.
+- Equivalent to [Account overview with sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/customer-account-pages/account-overview-with-side-menu.md) in My account pages: A sidebar lists the sections. The overview shows the current order and subscription.
 
 ## Also consider
 
-- [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md): Topics at the side, one page of fields each, and a save bar when something changed.
-- [Searchable settings](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/find-the-setting.md): Type a word, see matching settings with their values, and jump to the right row.
-- [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md): Show the details of one record, and let people correct them.
-- Alternative to [Card with header and footer](https://mj1618.github.io/handfeel-ui-library/index/types/cards/card-with-header-and-footer.md) in Cards and containers: A title bar with an action on top, and a foot for Save, a total or the main button.
-- Alternative to [Organisation details page](https://mj1618.github.io/handfeel-ui-library/index/types/organisation-settings/organisation-details-page.md) in Organisation and branch settings: Company details in four groups, each with its own Save.
+- [Settings with side menu](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/menu-and-page.md): Topics at the side, one page of fields each, and a save bar when something changed.
+- [Searchable settings](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/find-the-setting.md): Type a word, see matching settings with their values, and jump to the right row.
+- [Details and inline editing](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists.md): Show the details of one record, and let people correct them.
+- Alternative to [Card with header and footer](https://mj1618.github.io/handfeel-ux-library/index/types/cards/card-with-header-and-footer.md) in Cards and containers: A title bar with an action on top, and a foot for Save, a total or the main button.
+- Alternative to [Organisation details page](https://mj1618.github.io/handfeel-ux-library/index/types/organisation-settings/organisation-details-page.md) in Organisation and branch settings: Company details in four groups, each with its own Save.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 List on the left, the chosen item on the right.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md
 Rebuild it with the product's own components. 
 
 - Best for: Reading and answering items one after another: enquiries, messages, tickets, applications
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The next item is one press away and the list never moves; Everybody knows it from mail; Works from 720 px; Becomes two plain screens on a phone
 - Costs: The list has room for only a few facts per row; The item gets two thirds of the window, with no way to give it all; An empty right side when nothing is chosen
 - Seen in: Windows (list/details), Outlook (reading pane), Salesforce (split view), Android (list-detail)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/two-panes.html (add `?state=none-chosen`, `?state=slow`, `?state=item-gone`, `?state=did-not-load`, `?state=draft`, `?state=nothing-found`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/two-panes.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/two-panes-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/app-shells/list-and-detail/two-panes.html (add `?state=none-chosen`, `?state=slow`, `?state=item-gone`, `?state=did-not-load`, `?state=draft`, `?state=nothing-found`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/app-shells/list-and-detail/previews/two-panes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/app-shells/list-and-detail/previews/two-panes-phone.jpg)
 
 ## Anatomy
 
@@ -83,23 +83,23 @@ Under 720 px the list and the item are two screens. Pressing a row opens the ite
 
 ## The same job elsewhere
 
-- phone: Two screens. Swiping back shows the list before you let go. See [Predictive Back Peek](https://mj1618.github.io/handfeel-ui-library/components/phone/predictive-back-peek/component.json): Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/predictive-back-peek/)
-- tablet: Both panes side by side in landscape, one at a time in portrait. See [Off-Screen App Canvas](https://mj1618.github.io/handfeel-ui-library/components/foldable/offscreen-app-canvas/component.json): Three full-size apps share a canvas wider than the screen; tap the sliver at the edge to slide it into view. [Demo](https://mj1618.github.io/handfeel-ui-library/components/foldable/offscreen-app-canvas/)
-- foldable: List on one half and item on the other, one screen when it is closed. See [Off-Screen App Canvas](https://mj1618.github.io/handfeel-ui-library/components/foldable/offscreen-app-canvas/component.json): Three full-size apps share a canvas wider than the screen; tap the sliver at the edge to slide it into view. [Demo](https://mj1618.github.io/handfeel-ui-library/components/foldable/offscreen-app-canvas/)
-- terminal: A list you filter by typing, with a preview of the chosen line. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/)
-- tv: Moving along a row changes the large detail above it. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/)
-- car: A short list while driving. The detail opens only when parked. See [Driving-State List](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/)
-- Equivalent to [Simple table with clickable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
-- Equivalent to [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
-- Equivalent to [Simple list with search and filters](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/simple-list-with-search-and-filters.md) in List pages (index pages): A search box, one Filter button and plain rows. Nothing to set up.
+- phone: Two screens. Swiping back shows the list before you let go. See [Predictive Back Peek](https://mj1618.github.io/handfeel-ux-library/components/phone/predictive-back-peek/component.json): Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/predictive-back-peek/)
+- tablet: Both panes side by side in landscape, one at a time in portrait. See [Off-Screen App Canvas](https://mj1618.github.io/handfeel-ux-library/components/foldable/offscreen-app-canvas/component.json): Three full-size apps share a canvas wider than the screen; tap the sliver at the edge to slide it into view. [Demo](https://mj1618.github.io/handfeel-ux-library/components/foldable/offscreen-app-canvas/)
+- foldable: List on one half and item on the other, one screen when it is closed. See [Off-Screen App Canvas](https://mj1618.github.io/handfeel-ux-library/components/foldable/offscreen-app-canvas/component.json): Three full-size apps share a canvas wider than the screen; tap the sliver at the edge to slide it into view. [Demo](https://mj1618.github.io/handfeel-ux-library/components/foldable/offscreen-app-canvas/)
+- terminal: A list you filter by typing, with a preview of the chosen line. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
+- tv: Moving along a row changes the large detail above it. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
+- car: A short list while driving. The detail opens only when parked. See [Driving-State List](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/)
+- Equivalent to [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
+- Equivalent to [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- Equivalent to [Simple list with search and filters](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/simple-list-with-search-and-filters.md) in List pages (index pages): A search box, one Filter button and plain rows. Nothing to set up.
 
 ## Also consider
 
-- [Table with side peek](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/peek-from-a-table.md): A wide table; press a row and a panel slides over its right side.
-- [Three-pane layout](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/three-panes.md): Folders, then the list, then the item, all side by side.
-- [Push side panel](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
-- [Record page with previous and next](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/through-the-list.md) in Record pages and their headers: A bar with Previous, Next and "7 of 23" walks through the list you came from.
-- [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
+- [Table with side peek](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/peek-from-a-table.md): A wide table; press a row and a panel slides over its right side.
+- [Three-pane layout](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/three-panes.md): Folders, then the list, then the item, all side by side.
+- [Push side panel](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
+- [Record page with previous and next](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/through-the-list.md) in Record pages and their headers: A bar with Previous, Next and "7 of 23" walks through the list you came from.
+- [Table with expandable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
 
 ## Tested by agents, not by people
 

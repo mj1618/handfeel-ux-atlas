@@ -3,7 +3,7 @@
 
 People listed with status and workload, best choice suggested first.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Giving a ticket or task to somebody in a team
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The usual answer is click and Enter, with no typing; Work spreads out, because full plates are visible; Nobody assigns to a person on leave by accident
 - Costs: Only as good as the live status and workload; Showing workload is sensitive: agree on it with the team; Takes more height than names alone
 - Seen in: Dynamics 365 Field Service schedule assistant
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/who-is-free.html (add `?state=unassigned`, `?state=filtered`, `?state=all-busy`, `?state=away`, `?state=team`, `?state=chosen`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/who-is-free.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/who-is-free-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/comboboxes/who-is-free.html (add `?state=unassigned`, `?state=filtered`, `?state=all-busy`, `?state=away`, `?state=team`, `?state=chosen`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/comboboxes/previews/who-is-free.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/comboboxes/previews/who-is-free-phone.jpg)
 
 ## Anatomy
 
@@ -77,13 +77,13 @@ Full screen with the same groups in one scroll, 60 px rows. The question about a
 
 ## Also consider
 
-- [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md): Type a few letters and the list narrows; Enter takes the highlighted row.
-- [Button with search panel](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/button-with-search-panel.md): A button shows the value; press it for a small panel with a search box and the list.
-- [Front desk arrivals list](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/who-is-here.md) in Team and resource planners: Today’s visits by what happens now: waiting, with somebody, expected, done. One button is the next step.
-- [Reschedule overdue items](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/spread-the-overdue.md) in Work queues and triage: Late work is laid over the coming days that have room. You see every new date first.
-- [Meeting time finder](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/find-a-time-for-all.md) in Event forms and repeats: Add people and a length. It offers the best times and shows everybody’s day side by side.
-- Alternative to [Assignee picker](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/assignee-picker.md) in People and avatars: Press the avatar to search people and give the task to somebody else.
-- Alternative to [Team picker](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/team-picker.md): Choose a whole team: yours first, with its size, and teams inside teams.
+- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/filter-as-you-type.md): Type a few letters and the list narrows; Enter takes the highlighted row.
+- [Button with search panel](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/button-with-search-panel.md): A button shows the value; press it for a small panel with a search box and the list.
+- [Front desk arrivals list](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/who-is-here.md) in Team and resource planners: Today’s visits by what happens now: waiting, with somebody, expected, done. One button is the next step.
+- [Reschedule overdue items](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/spread-the-overdue.md) in Work queues and triage: Late work is laid over the coming days that have room. You see every new date first.
+- [Meeting time finder](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/find-a-time-for-all.md) in Event forms and repeats: Add people and a length. It offers the best times and shows everybody’s day side by side.
+- Alternative to [Assignee picker](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/assignee-picker.md) in People and avatars: Press the avatar to search people and give the task to somebody else.
+- Alternative to [Team picker](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/team-picker.md): Choose a whole team: yours first, with its size, and teams inside teams.
 
 ## Tested by agents, not by people
 

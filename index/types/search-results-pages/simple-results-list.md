@@ -3,7 +3,7 @@
 
 One list, best match first, with three small menus to narrow it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Most products: a site, an app or a shop where the right result is usually among the first ten
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Known from every search engine; Nothing beside the results asks for attention; The same page on a phone
 - Costs: Depends fully on good ranking; Each menu takes one value, so 'sent or delivered' is not possible; While you read a result the list is gone, though Next goes on to the following one
 - Seen in: Google Drive, Notion
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/simple-results-list.html (add `?state=narrowed`, `?state=spelling`, `?state=no-match`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/simple-results-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/simple-results-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/search-results-pages/simple-results-list.html (add `?state=narrowed`, `?state=spelling`, `?state=no-match`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/search-results-pages/previews/simple-results-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/search-results-pages/previews/simple-results-list-phone.jpg)
 
 ## Anatomy
 
@@ -78,18 +78,18 @@ The search field gets its own row under the logo. The menus and the sort order b
 
 ## The same job elsewhere
 
-- phone: Search as a full screen: results appear under the field while typing. See [Search with autosuggest](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/suggests-as-you-type.md) in Search and results: A panel under the field suggests searches and shows top products as you type.
+- phone: Search as a full screen: results appear under the field while typing. See [Search with autosuggest](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/suggests-as-you-type.md) in Search and results: A panel under the field suggests searches and shows top products as you type.
 - tv: A row of large pictures under the on-screen keyboard, filled while letters are chosen.
 - voice: Says the number of results and reads the best three, then asks which one.
 
 ## Also consider
 
-- [Search results page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/results-page.md) in Search and results: Results get their own page, with filters, sorting and a link to share.
-- [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
-- [Results with filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-filter-sidebar.md): Filters with counts stay open beside the list; tick several to narrow it.
-- Alternative to [Results with preview pane](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-preview-pane.md): The list stays at the left; the chosen result is open beside it.
-- Alternative to [AI answer above results](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/answer-above-results.md): Ask a question: a short written answer with its sources stands above the list.
-- Alternative to [Matching passages inside each document](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/matching-passages-inside-documents.md): Each document lists the places where your words stand. Press one to open it there.
+- [Search results page](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/results-page.md) in Search and results: Results get their own page, with filters, sorting and a link to share.
+- [Global search in the top bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
+- [Results with filter sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/results-with-filter-sidebar.md): Filters with counts stay open beside the list; tick several to narrow it.
+- Alternative to [Results with preview pane](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/results-with-preview-pane.md): The list stays at the left; the chosen result is open beside it.
+- Alternative to [AI answer above results](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/answer-above-results.md): Ask a question: a short written answer with its sources stands above the list.
+- Alternative to [Matching passages inside each document](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/matching-passages-inside-documents.md): Each document lists the places where your words stand. Press one to open it there.
 
 ## Tested by agents, not by people
 

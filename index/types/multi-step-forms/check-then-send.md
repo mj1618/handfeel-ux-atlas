@@ -3,7 +3,7 @@
 
 All answers on one page, each with a Change button, before you send.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms.md
 Rebuild it with the product's own components. 
 
 - Best for: The last step of anything binding: applications, orders, payments, claims. Also a first step when you already hold last year’s answers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Mistakes are caught while they are cheap; One answer is put right in place, without going back through the steps; Shows what a change did: the old answer, and the new question it raised; Can stand alone when the answers are already known
 - Costs: One more page before the end; Only as good as the row labels: long questions need a short form; People skim it when it is long, so what is missing must be on top; It collects nothing by itself: the answers come from another form or a record
 - Seen in: GOV.UK services (Check answers), Shop checkouts with an order review, described by Baymard Institute
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/check-then-send.html (add `?state=something-missing`, `?state=changed`, `?state=editing`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/check-then-send.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/check-then-send-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/multi-step-forms/check-then-send.html (add `?state=something-missing`, `?state=changed`, `?state=editing`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/multi-step-forms/previews/check-then-send.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/multi-step-forms/previews/check-then-send-phone.jpg)
 
 ## Anatomy
 
@@ -79,20 +79,20 @@ Label above the answer, Change at the right with a 44 px target. The open row ta
 
 ## The same job elsewhere
 
-- phone: The same page in one column. For one risky number, show how it came about and ask for a deliberate last action. See [Explained Dose Calculator](https://mj1618.github.io/handfeel-ui-library/components/phone/insulin-dose-calculator/component.json): Enter carbs and glucose, see exactly why a dose is suggested, override it, then confirm, start and cancel delivery. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/insulin-dose-calculator/)
-- kiosk: A truthful review screen where every choice, and every empty one, can be opened again before it is cast. See [Ballot Contest Marker](https://mj1618.github.io/handfeel-ui-library/components/kiosk/ballot-contest-marker/component.json): Mark a multi-seat contest, hit the limit, and swap a choice without the machine ever changing your vote for you. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/ballot-contest-marker/)
+- phone: The same page in one column. For one risky number, show how it came about and ask for a deliberate last action. See [Explained Dose Calculator](https://mj1618.github.io/handfeel-ux-library/components/phone/insulin-dose-calculator/component.json): Enter carbs and glucose, see exactly why a dose is suggested, override it, then confirm, start and cancel delivery. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/insulin-dose-calculator/)
+- kiosk: A truthful review screen where every choice, and every empty one, can be opened again before it is cast. See [Ballot Contest Marker](https://mj1618.github.io/handfeel-ux-library/components/kiosk/ballot-contest-marker/component.json): Mark a multi-seat contest, hit the limit, and swap a choice without the machine ever changing your vote for you. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/ballot-contest-marker/)
 - voice: Read back only what matters (“Business plan, call on Tuesday at 10. Shall I send it?”) and take “no, change the time” as an answer.
 - watch: One line and one button: “Send application? Call Tue 10:00”. Changes happen on the phone.
 - email: A copy of the same groups and labels goes out after sending, so people can check later what they said.
 
 ## Also consider
 
-- [Accordion form](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/folds-as-you-go.md): All steps on one page; a finished one folds to a summary and the next one opens.
-- [Form with live summary](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
-- [Prefilled form to check](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/already-filled-in.md) in Form layouts: The form is already filled in. You only check the few doubtful answers.
-- Alternative to [Error summary with links](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/list-that-jumps.md) in Validation and errors: After Save, a list at the top names every problem and links to its field.
-- Alternative to [Copy of your answers](https://mj1618.github.io/handfeel-ui-library/index/types/form-sent-pages/copy-of-the-answers.md) in Form sent and thank-you pages: Shows everything you sent, line by line, with Change on each line until a set time.
-- Alternative to [Send a payment, step by step](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen/send-a-payment.md) in Banking: accounts, payments and cards: Who, how much, then a last look that names what is unusual before you pay.
+- [Accordion form](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/folds-as-you-go.md): All steps on one page; a finished one folds to a summary and the next one opens.
+- [Form with live summary](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
+- [Prefilled form to check](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/already-filled-in.md) in Form layouts: The form is already filled in. You only check the few doubtful answers.
+- Alternative to [Error summary with links](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/list-that-jumps.md) in Validation and errors: After Save, a list at the top names every problem and links to its field.
+- Alternative to [Copy of your answers](https://mj1618.github.io/handfeel-ux-library/index/types/form-sent-pages/copy-of-the-answers.md) in Form sent and thank-you pages: Shows everything you sent, line by line, with Change on each line until a set time.
+- Alternative to [Send a payment, step by step](https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen/send-a-payment.md) in Banking: accounts, payments and cards: Who, how much, then a last look that names what is unusual before you pay.
 
 ## Tested by agents, not by people
 

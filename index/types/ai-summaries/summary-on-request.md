@@ -3,7 +3,7 @@
 
 Press Summarize and it opens in a panel beside the text, short or detailed.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Mail, documents, channels and pages, where only some readers want a summary.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The page stays as it is for everybody else; Written fresh, so it is never old; Summary and original stand side by side; People choose the length and which messages
 - Costs: People have to know the button; They wait a few seconds each time; Takes 380 px beside the text
 - Seen in: Slack (Summarize for a channel or thread), Gmail (panel beside the mail), Jira (button on a conversation), Intercom (summary that becomes a note)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-summaries/summary-on-request.html (add `?state=closed`, `?state=writing`, `?state=detailed`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-summaries/previews/summary-on-request.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-summaries/previews/summary-on-request-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-summaries/summary-on-request.html (add `?state=closed`, `?state=writing`, `?state=detailed`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-summaries/previews/summary-on-request.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-summaries/previews/summary-on-request-phone.jpg)
 
 ## Anatomy
 
@@ -85,7 +85,7 @@ The panel is a sheet from the bottom, three quarters high. A source puts the she
 
 ## Also consider
 
-- [Summary card above the record](https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries/summary-card-on-top.md): Three lines stand above a long record, each with a button to the sentence it came from.
-- [Summarize selected text](https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries/summary-of-a-selection.md): Mark a passage, press Summarize, and the short version stands beside it.
-- [Properties and side panels](https://mj1618.github.io/handfeel-ui-library/index/types/side-panels.md): Change the details of what is selected while you see the result.
-- [Answer with citations](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
+- [Summary card above the record](https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries/summary-card-on-top.md): Three lines stand above a long record, each with a button to the sentence it came from.
+- [Summarize selected text](https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries/summary-of-a-selection.md): Mark a passage, press Summarize, and the short version stands beside it.
+- [Properties and side panels](https://mj1618.github.io/handfeel-ux-library/index/types/side-panels.md): Change the details of what is selected while you see the result.
+- [Answer with citations](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.

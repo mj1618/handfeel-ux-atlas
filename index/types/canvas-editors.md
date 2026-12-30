@@ -5,7 +5,7 @@ Let people place, draw and arrange things freely on a surface, alone or together
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 7 options, most useful first. Usefulness 45 of 100, which is how likely a normal product needs this. Also called: whiteboard, canvas editor, infinite canvas, artboard, design editor, drawing canvas, sketch pad, sticky notes, layers panel, layer list, smart guides, alignment guides, snapping, minimap, zoom and pan, retro board, brainstorming board, graphic editor, poster maker.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -34,37 +34,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Whiteboard (`whiteboard`)
 
 An open surface for sticky notes, boxes and arrows that several people move at once. Best for: Planning, sorting ideas and drawing how something works, in a team. Avoid when: The result has a fixed size, or the group needs to be led through a method.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/canvas-editors/whiteboard.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/canvas-editors/previews/whiteboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/canvas-editors/previews/whiteboard-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/canvas-editors/whiteboard.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors/whiteboard.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/previews/whiteboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/previews/whiteboard-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/whiteboard.html)
 
 ### 2. Artboard with pages (`artboard`)
 
 A page with real edges on a larger surface: place, size, and export what is on it. Best for: Flyers, social posts, labels, certificates and slides made in the browser. Avoid when: The content flows like a document, or the design is fixed and only words change: use a template.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/canvas-editors/artboard.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/canvas-editors/previews/artboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/canvas-editors/previews/artboard-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/canvas-editors/artboard.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors/artboard.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/previews/artboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/previews/artboard-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/artboard.html)
 
 ### 3. Smart guides (`smart-guides`)
 
 Lines appear while you drag, when edges, centres or gaps agree, and it snaps there. Best for: Any surface where people place things freely: designs, floor plans, dashboards, diagrams. Avoid when: Everything sits in a fixed grid anyway.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/canvas-editors/smart-guides.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/canvas-editors/previews/smart-guides.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/canvas-editors/previews/smart-guides-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/canvas-editors/smart-guides.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors/smart-guides.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/previews/smart-guides.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/previews/smart-guides-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/smart-guides.html)
 
 ### 4. Layers panel (`layers-panel`)
 
 Everything on the canvas as a list, top one first: hide, lock, name, group and reorder. Best for: Design, map and image editors where things overlap. Avoid when: There are fewer than about eight things and none overlap: Forward and Back are enough.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/canvas-editors/layers-panel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/canvas-editors/previews/layers-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/canvas-editors/previews/layers-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/canvas-editors/layers-panel.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors/layers-panel.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/previews/layers-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/previews/layers-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/layers-panel.html)
 
 ### 5. Drawing canvas (`drawing-canvas`)
 
 A sheet to draw on with a finger, pen or mouse: colours, thickness, eraser, undo. Best for: Sketches in reports, notes on site, school work, and showing what words cannot. Avoid when: Only a signature is needed, or marks on a picture.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/canvas-editors/drawing-canvas.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/canvas-editors/previews/drawing-canvas.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/canvas-editors/previews/drawing-canvas-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/canvas-editors/drawing-canvas.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors/drawing-canvas.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/previews/drawing-canvas.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/previews/drawing-canvas-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/drawing-canvas.html)
 
 ### 6. Infinite canvas with overview map (`infinite-canvas`)
 
 A very large surface with a small map, a list of frames and titles that stay readable. Best for: Plans, process maps and research boards that several people only read or walk through. Avoid when: Everything fits on two screens: zoom and Show everything are enough.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/canvas-editors/infinite-canvas.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/canvas-editors/previews/infinite-canvas.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/canvas-editors/previews/infinite-canvas-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/canvas-editors/infinite-canvas.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors/infinite-canvas.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/previews/infinite-canvas.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/previews/infinite-canvas-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/infinite-canvas.html)
 
 ### 7. Whiteboard with steps (`workshop-board`)
 
 A board that leads a group: write alone, sort together, vote, then decide who does what. Best for: Looking back at a project, choosing ideas and planning, with four to twelve people. Avoid when: People want to think freely, or the group works at different times without a leader.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/canvas-editors/workshop-board.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/canvas-editors/previews/workshop-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/canvas-editors/previews/workshop-board-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/canvas-editors/workshop-board.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors/workshop-board.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/previews/workshop-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/previews/workshop-board-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/workshop-board.html)
 
 ## Pitfalls
 
@@ -83,6 +83,6 @@ A board that leads a group: write alone, sort together, vote, then decide who do
 
 ## Often used with it
 
-[Automation builders](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md), [Page builders and publishing](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders.md), [Image editors](https://mj1618.github.io/handfeel-ui-library/index/types/image-editors.md), [Team wiki pages](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence.md), [Comments and mentions](https://mj1618.github.io/handfeel-ui-library/index/types/comments.md), [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md), [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md), [Colour pickers](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers.md)
+[Automation builders](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders.md), [Page builders and publishing](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders.md), [Image editors](https://mj1618.github.io/handfeel-ux-library/index/types/image-editors.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-library/index/types/comments.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs.md), [Colour pickers](https://mj1618.github.io/handfeel-ux-library/index/types/colour-pickers.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=canvas-editors. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/canvas-editors.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=canvas-editors. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors.json

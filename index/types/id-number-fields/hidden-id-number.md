@@ -3,7 +3,7 @@
 
 You see the number while you type. Afterwards only the last four digits stay.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/id-number-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/id-number-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Staff, patient and customer records with a national or bank number, seen by many eyes.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No worry about mistakes: it is readable while typed; Safe with people around and on shared screens; Records can be opened without showing the number; Who looked can be logged
 - Costs: One more press to compare it; Needs rights and a log on the server to mean anything; To change it, all of it has to be typed again
 - Seen in: Payroll and HR products, Stripe (only the last four of an ID number), Banking apps
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/id-number-fields/hidden-id-number.html (add `?state=try-it`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/id-number-fields/previews/hidden-id-number.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/id-number-fields/previews/hidden-id-number-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/id-number-fields/hidden-id-number.html (add `?state=try-it`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/id-number-fields/previews/hidden-id-number.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/id-number-fields/previews/hidden-id-number-phone.jpg)
 
 ## Anatomy
 
@@ -78,7 +78,7 @@ The same line at full width. Show and Change have 44 px targets. The number is h
 
 ## Also consider
 
-- [National ID number field](https://mj1618.github.io/handfeel-ui-library/index/types/id-number-fields/national-id-field.md): One box that groups the number as printed and says when a digit is wrong.
-- [Profile and account security](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md): Let someone keep their own details, look and sign-in right and safe.
-- [Step-up authentication](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/just-before-it-matters.md) in Second factor and extra checks: A dialog asks you to confirm it is you, only when you do something risky.
-- [Read-only and disabled forms](https://mj1618.github.io/handfeel-ui-library/index/types/read-only-forms.md): Show a form to someone who may see it but not change it, and say why.
+- [National ID number field](https://mj1618.github.io/handfeel-ux-library/index/types/id-number-fields/national-id-field.md): One box that groups the number as printed and says when a digit is wrong.
+- [Profile and account security](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security.md): Let someone keep their own details, look and sign-in right and safe.
+- [Step-up authentication](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/just-before-it-matters.md) in Second factor and extra checks: A dialog asks you to confirm it is you, only when you do something risky.
+- [Read-only and disabled forms](https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms.md): Show a form to someone who may see it but not change it, and say why.

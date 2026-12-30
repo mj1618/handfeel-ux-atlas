@@ -3,7 +3,7 @@
 
 Doors side by side by the hour, with a list of trucks that wait, are late or come next and one button for each.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/logistics-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/logistics-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: A warehouse with 3 to 15 doors and trucks that book a time
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A truck that waits gets the free door in one press; A door that runs over shows whom it holds up; A closed door is one action, not five phone calls
 - Costs: Needs somebody who presses Arrived and Finished, or a gate that does; More than about seven doors need sideways scrolling; Carriers must be told each new time
 - Seen in: CartonCloud, Conduit, IBM Sterling
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/logistics-screen/dock-door-schedule.html (add `?state=booking-open`, `?state=door-closed`, `?state=new-booking`, `?state=on-time`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/logistics-screen/previews/dock-door-schedule.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/logistics-screen/previews/dock-door-schedule-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/logistics-screen/dock-door-schedule.html (add `?state=booking-open`, `?state=door-closed`, `?state=new-booking`, `?state=on-time`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/logistics-screen/previews/dock-door-schedule.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/logistics-screen/previews/dock-door-schedule-phone.jpg)
 
 ## Anatomy
 
@@ -78,16 +78,16 @@ No grid. The same list on top, with large buttons, then all open bookings by tim
 
 ## The same job elsewhere
 
-- panel: A screen beside one door: who stands there, how many pallets are left, Finished. See [Cycle progress on a machine panel](https://mj1618.github.io/handfeel-ui-library/components/panel/status-trackers-on-panel/component.json): When it is ready, the door, and the curve with its plan. Turn the encoder to read any minute before you trust the load. [Demo](https://mj1618.github.io/handfeel-ui-library/components/panel/status-trackers-on-panel/)
-- tv: A board in the hall for drivers: number plate and door. See [Board on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/kanban-on-tv/)
-- kiosk: At the gate the driver types the plate and gets a door or a waiting place. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/sign-in-on-kiosk/)
+- panel: A screen beside one door: who stands there, how many pallets are left, Finished. See [Cycle progress on a machine panel](https://mj1618.github.io/handfeel-ux-library/components/panel/status-trackers-on-panel/component.json): When it is ready, the door, and the curve with its plan. Turn the encoder to read any minute before you trust the load. [Demo](https://mj1618.github.io/handfeel-ux-library/components/panel/status-trackers-on-panel/)
+- tv: A board in the hall for drivers: number plate and door. See [Board on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/kanban-on-tv/)
+- kiosk: At the gate the driver types the plate and gets a door or a waiting place. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/sign-in-on-kiosk/)
 
 ## Also consider
 
-- [Load planning by vehicle](https://mj1618.github.io/handfeel-ui-library/index/types/logistics-screen/load-planning-by-vehicle.md): Orders without a van at the left, every van drawn with its pallets at the right. Choose an order and see where it fits.
-- [Resource day schedule](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/resource-day-schedule.md) in Appointment booking pages: One column per person or room over the day, with the waiting list beside it.
-- [Staff columns day view](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/staff-columns-day.md) in Team and resource planners: The appointment book: a column per person, hours down the side. Press a free time to book it.
-- [Receive purchase order](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/what-arrived.md) in Stock and receiving: The order is the checklist: press All here, and type only what is missing or damaged.
+- [Load planning by vehicle](https://mj1618.github.io/handfeel-ux-library/index/types/logistics-screen/load-planning-by-vehicle.md): Orders without a van at the left, every van drawn with its pallets at the right. Choose an order and see where it fits.
+- [Resource day schedule](https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen/resource-day-schedule.md) in Appointment booking pages: One column per person or room over the day, with the waiting list beside it.
+- [Staff columns day view](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/staff-columns-day.md) in Team and resource planners: The appointment book: a column per person, hours down the side. Press a free time to book it.
+- [Receive purchase order](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/what-arrived.md) in Stock and receiving: The order is the checklist: press All here, and type only what is missing or damaged.
 
 ## Tested by agents, not by people
 

@@ -5,7 +5,7 @@ Put a list in the order that answers the question, and see which order it is in.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 6 options, most useful first. Usefulness 74 of 100, which is how likely a normal product needs this. Also called: sort by, sort menu, sort dropdown, order by, sortable table, column sorting, multi-sort, multi-column sort, sort order, ascending descending, relevance sort, best match, default sort order.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -32,32 +32,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Sort menu (`sort-menu`)
 
 One button names the order, such as Newest first, and opens a short list of others. Best for: Any list, cards or search results with 4 to 7 useful orders. Avoid when: A table with headings people can press, or more than about 8 orders (field and direction apart).
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sorting/sort-menu.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/sorting/previews/sort-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/sorting/previews/sort-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/sorting/sort-menu.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/sorting/sort-menu.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/previews/sort-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/previews/sort-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/sort-menu.html)
 
 ### 2. Sortable column headings (`click-the-column-heading`)
 
 Press a column heading to sort by it. An arrow shows column and direction; press again to reverse. Best for: Tables on a wide screen, where the fact to sort by is already a column. Avoid when: Cards and lists without headings, or a phone as the main device.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sorting/click-the-column-heading.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/sorting/previews/click-the-column-heading.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/sorting/previews/click-the-column-heading-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/sorting/click-the-column-heading.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/sorting/click-the-column-heading.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/previews/click-the-column-heading.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/previews/click-the-column-heading-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/click-the-column-heading.html)
 
 ### 3. Best match, with the reason (`best-first-with-reason`)
 
 The product puts the best first and each row says why. A plain order is one menu away. Best for: Search results, and work queues where some things cannot wait. Avoid when: People expect a strict order they can check, such as a ledger or a price list.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sorting/best-first-with-reason.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/sorting/previews/best-first-with-reason.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/sorting/previews/best-first-with-reason-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/sorting/best-first-with-reason.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/sorting/best-first-with-reason.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/previews/best-first-with-reason.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/previews/best-first-with-reason-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/best-first-with-reason.html)
 
 ### 4. Sort field with a direction button (`field-and-direction`)
 
 One menu chooses what to sort by. A button beside it turns the order round. Best for: Lists with 5 or more facts to sort by, where both directions are used. Avoid when: Only a handful of orders make sense: then one menu is simpler.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sorting/field-and-direction.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/sorting/previews/field-and-direction.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/sorting/previews/field-and-direction-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/sorting/field-and-direction.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/sorting/field-and-direction.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/previews/field-and-direction.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/previews/field-and-direction-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/field-and-direction.html)
 
 ### 5. Sort by several columns (`sort-by-several`)
 
 Rows of column and direction, dragged into order: first status, then total. Best for: Long tables with many equal values, used by people who work in them every day. Avoid when: Newcomers or short lists. One order and a filter do it faster.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sorting/sort-by-several.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/sorting/previews/sort-by-several.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/sorting/previews/sort-by-several-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/sorting/sort-by-several.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/sorting/sort-by-several.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/previews/sort-by-several.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/previews/sort-by-several-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/sort-by-several.html)
 
 ### 6. Sort tabs (`sort-tabs`)
 
 Two to four orders stand above the list as tabs or chips. One press changes the order. Best for: Feeds, communities, product lists and anything where people switch between a few orders often. Avoid when: More than 4 orders, or filters in the same place that look alike.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sorting/sort-tabs.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/sorting/previews/sort-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/sorting/previews/sort-tabs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/sorting/sort-tabs.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/sorting/sort-tabs.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/previews/sort-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/previews/sort-tabs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/sort-tabs.html)
 
 ## Pitfalls
 
@@ -76,6 +76,6 @@ Two to four orders stand above the list as tabs or chips. One press changes the 
 
 ## Often used with it
 
-[Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md), [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md), [Toolbars over tables and lists](https://mj1618.github.io/handfeel-ui-library/index/types/list-toolbars.md), [Search results pages](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md), [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Saved views and columns](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md)
+[Data tables](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md), [Card grids](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings.md), [Toolbars over tables and lists](https://mj1618.github.io/handfeel-ux-library/index/types/list-toolbars.md), [Search results pages](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md), [Filters](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters.md), [Saved views and columns](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ux-library/index/types/pagination.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=sorting. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/sorting.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=sorting. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/sorting.json

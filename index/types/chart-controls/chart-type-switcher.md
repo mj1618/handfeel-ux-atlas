@@ -3,7 +3,7 @@
 
 A row of buttons draws the same figures as a line, bars, an area, a donut or a table.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/chart-controls.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dashboards and reports where the same figures answer two to five questions
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Every form is in view and one press away; Colours, month and highlight stay when the type changes; The table is always there
 - Costs: Takes 300 px beside the title; Does not say which type is best
 - Seen in: Metabase, PostHog, Mixpanel
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/chart-controls/chart-type-switcher.html (add `?state=bars`, `?state=donut`, `?state=table`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/chart-controls/previews/chart-type-switcher.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/chart-controls/previews/chart-type-switcher-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/chart-type-switcher.html (add `?state=bars`, `?state=donut`, `?state=table`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/chart-type-switcher.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/chart-type-switcher-phone.jpg)
 
 ## Anatomy
 
@@ -72,9 +72,9 @@ The buttons fill the width with icons only. The chosen one also shows its word.
 - phone: Two types at most: chart and table.
 - tablet: The same buttons above the chart.
 - tv: No switch: the wall changes between the forms by itself.
-- terminal: A key per type: l, b, t. See [Trend chart in a terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/trend-charts-on-terminal/component.json): Draw a line chart in plain characters, move a cursor along it and zoom with single keys. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/trend-charts-on-terminal/)
+- terminal: A key per type: l, b, t. See [Trend chart in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/trend-charts-on-terminal/component.json): Draw a line chart in plain characters, move a cursor along it and zoom with single keys. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/trend-charts-on-terminal/)
 
 ## Also consider
 
-- [Chart type menu with reasons](https://mj1618.github.io/handfeel-ui-library/index/types/chart-controls/chart-type-menu.md): A menu shows every type drawn with your figures, and says why some do not fit.
-- [Chart and table switch](https://mj1618.github.io/handfeel-ui-library/index/types/chart-cards/chart-or-table.md) in Chart cards: A switch shows the same data as a chart, as rows, or both at once.
+- [Chart type menu with reasons](https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls/chart-type-menu.md): A menu shows every type drawn with your figures, and says why some do not fit.
+- [Chart and table switch](https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards/chart-or-table.md) in Chart cards: A switch shows the same data as a chart, as rows, or both at once.

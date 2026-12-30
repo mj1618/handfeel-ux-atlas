@@ -3,7 +3,7 @@
 
 One row for each kind: who it is for, the price, and minus and plus. The total follows.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ticket-pickers.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ticket-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Fairs, shows, museums, pools, talks: two to seven kinds of ticket and no entry times.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Known to everybody, and quick for mixed groups; Every price and rule is in view; Offers the family ticket when it is cheaper
 - Costs: People must find out which kind fits them; Long with more than about seven kinds; Differences between levels are hard to see
 - Seen in: Ticket Fairy, Ticket Tailor
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/ticket-pickers/rows-with-counters.html (add `?state=chosen`, `?state=family-is-cheaper`, `?state=few-left`, `?state=limit-reached`, `?state=sold-out`, `?state=held`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/ticket-pickers/previews/rows-with-counters.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/ticket-pickers/previews/rows-with-counters-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/ticket-pickers/rows-with-counters.html (add `?state=chosen`, `?state=family-is-cheaper`, `?state=few-left`, `?state=limit-reached`, `?state=sold-out`, `?state=held`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/ticket-pickers/previews/rows-with-counters.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/ticket-pickers/previews/rows-with-counters-phone.jpg)
 
 ## Anatomy
 
@@ -75,16 +75,16 @@ Name, who and price stand under each other, with the counter at the right. Total
 
 ## The same job elsewhere
 
-- phone: The same rows, with total and button at the bottom. See [Amount keypad on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/number-fields-on-phone/component.json): Type an amount on big keys under your thumb and see at once what is left to pay. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/number-fields-on-phone/)
-- kiosk: At the entrance: large plus and minus for four kinds, then card or phone to pay. See [Amount to add at a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/number-fields-on-kiosk/component.json): Touch $20 and pay, or type another amount and see what your card will hold. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/number-fields-on-kiosk/)
+- phone: The same rows, with total and button at the bottom. See [Amount keypad on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/number-fields-on-phone/component.json): Type an amount on big keys under your thumb and see at once what is left to pay. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/number-fields-on-phone/)
+- kiosk: At the entrance: large plus and minus for four kinds, then card or phone to pay. See [Amount to add at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/number-fields-on-kiosk/component.json): Touch $20 and pay, or type another amount and see what your card will hold. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/number-fields-on-kiosk/)
 - voice: "Two adults and a child": it repeats the kinds and the total.
 
 ## Also consider
 
-- [Cheapest tickets for your group](https://mj1618.github.io/handfeel-ui-library/index/types/ticket-pickers/cheapest-for-your-group.md): Say who is coming, their ages and how many days. It finds the cheapest set of tickets.
-- [Standard, Plus and VIP ticket cards](https://mj1618.github.io/handfeel-ui-library/index/types/ticket-pickers/ticket-levels-as-cards.md): Levels side by side. Each card says what it adds to the one before.
-- [Event details with ticket box](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/event-details-with-ticket-box.md) in Event pages: Read about the event on the left; date, price and button stay in a box on the right.
-- [Number stepper](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/step-or-type.md) in Number, money and slider fields: Minus and plus buttons around a number you can also type.
-- Alternative to [Add-ons with a running total](https://mj1618.github.io/handfeel-ui-library/index/types/booking-extras/add-ons-with-total.md) in Booking payment, extras and rules: A step with longer time, add-ons and things to take. The total and end time follow.
-- Alternative to [Ticket checkout with a hold timer](https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details/ticket-checkout-with-timer.md) in Traveller details and places: Date, seats, names, pay. The summary shows how long your seats are kept.
-- Alternative to [Timed entry tickets](https://mj1618.github.io/handfeel-ui-library/index/types/ticket-pickers/date-and-time-first.md): Choose the day, then an entry time with places left, then how many people.
+- [Cheapest tickets for your group](https://mj1618.github.io/handfeel-ux-library/index/types/ticket-pickers/cheapest-for-your-group.md): Say who is coming, their ages and how many days. It finds the cheapest set of tickets.
+- [Standard, Plus and VIP ticket cards](https://mj1618.github.io/handfeel-ux-library/index/types/ticket-pickers/ticket-levels-as-cards.md): Levels side by side. Each card says what it adds to the one before.
+- [Event details with ticket box](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/event-details-with-ticket-box.md) in Event pages: Read about the event on the left; date, price and button stay in a box on the right.
+- [Number stepper](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/step-or-type.md) in Number, money and slider fields: Minus and plus buttons around a number you can also type.
+- Alternative to [Add-ons with a running total](https://mj1618.github.io/handfeel-ux-library/index/types/booking-extras/add-ons-with-total.md) in Booking payment, extras and rules: A step with longer time, add-ons and things to take. The total and end time follow.
+- Alternative to [Ticket checkout with a hold timer](https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details/ticket-checkout-with-timer.md) in Traveller details and places: Date, seats, names, pay. The summary shows how long your seats are kept.
+- Alternative to [Timed entry tickets](https://mj1618.github.io/handfeel-ux-library/index/types/ticket-pickers/date-and-time-first.md): Choose the day, then an entry time with places left, then how many people.

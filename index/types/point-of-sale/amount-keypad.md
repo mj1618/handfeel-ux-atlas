@@ -3,7 +3,7 @@
 
 Type each price on a large number pad and charge the sum; no product list needed.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale.md
 Rebuild it with the product's own components. 
 
 - Best for: Market stalls, trades, repairs and one-person businesses with changing prices.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Works on the first day; Fits a phone in one hand; Any price, at any time
 - Costs: Staff must know the prices; Typing slips go straight into the sum; Reports know amounts, not products; No split payment, and four or five presses per item
 - Seen in: Square Point of Sale
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/amount-keypad.html (add `?state=empty`, `?state=how-many`, `?state=check-amount`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/previews/amount-keypad.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/previews/amount-keypad-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/point-of-sale/amount-keypad.html (add `?state=empty`, `?state=how-many`, `?state=check-amount`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/point-of-sale/previews/amount-keypad.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/point-of-sale/previews/amount-keypad-phone.jpg)
 
 ## Anatomy
 
@@ -76,16 +76,16 @@ This is its natural size. Keys fill the lower half within reach of the thumb, wi
 
 ## The same job elsewhere
 
-- phone: The same keypad, and the phone itself reads the card. See [Amount keypad on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/number-fields-on-phone/component.json): Type an amount on big keys under your thumb and see at once what is left to pay. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/number-fields-on-phone/)
-- kiosk: Large keys for a gift or donation amount, with likely amounts first. See [Amount to add at a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/number-fields-on-kiosk/component.json): Touch $20 and pay, or type another amount and see what your card will hold. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/number-fields-on-kiosk/)
+- phone: The same keypad, and the phone itself reads the card. See [Amount keypad on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/number-fields-on-phone/component.json): Type an amount on big keys under your thumb and see at once what is left to pay. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/number-fields-on-phone/)
+- kiosk: Large keys for a gift or donation amount, with likely amounts first. See [Amount to add at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/number-fields-on-kiosk/component.json): Touch $20 and pay, or type another amount and see what your card will hold. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/number-fields-on-kiosk/)
 - voice: "Two at seven dollars and one at six fifty", read back as a sum before charging.
 
 ## Also consider
 
-- [Product tiles with cart](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/product-tiles-with-cart.md): Press a product tile to add it; the cart grows beside the tiles, with Pay and the total below.
-- [Currency input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/typed-money.md) in Number, money and slider fields: Type or paste an amount any way; it is formatted as money when you leave.
-- [Calculator field](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/sums-in-the-field.md) in Number, money and slider fields: Type a sum such as 12*45+20 and the field works it out.
-- [Payment screen with change](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/payment-with-change.md): Card is one button; cash has one button per likely note, each showing the change to give.
+- [Product tiles with cart](https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale/product-tiles-with-cart.md): Press a product tile to add it; the cart grows beside the tiles, with Pay and the total below.
+- [Currency input](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/typed-money.md) in Number, money and slider fields: Type or paste an amount any way; it is formatted as money when you leave.
+- [Calculator field](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/sums-in-the-field.md) in Number, money and slider fields: Type a sum such as 12*45+20 and the field works it out.
+- [Payment screen with change](https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale/payment-with-change.md): Card is one button; cash has one button per likely note, each showing the change to give.
 
 ## Tested by agents, not by people
 

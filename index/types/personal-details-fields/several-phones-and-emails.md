@@ -3,7 +3,7 @@
 
 A list of numbers and addresses, each with a kind, one marked as main.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Contacts in a CRM, suppliers, patients, tenants, staff records and address books.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Every way to reach a person is in one place, with its kind; Messages know which address to use; The best way is a choice, not a note in a text field
 - Costs: Three controls in each row; Main and best way are two ideas that need care; Imports and other systems often take only one address
 - Seen in: HubSpot (one primary email, others beside it), Address books on phones and in mail programs (rows with a kind), Zendesk (primary identity of a person)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/personal-details-fields/several-phones-and-emails.html (add `?state=start-with-one`, `?state=many`, `?state=with-errors`, `?state=nothing-yet`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/personal-details-fields/previews/several-phones-and-emails.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/personal-details-fields/previews/several-phones-and-emails-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/personal-details-fields/several-phones-and-emails.html (add `?state=start-with-one`, `?state=many`, `?state=with-errors`, `?state=nothing-yet`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/personal-details-fields/previews/several-phones-and-emails.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/personal-details-fields/previews/several-phones-and-emails-phone.jpg)
 
 ## Anatomy
 
@@ -83,8 +83,8 @@ Each row becomes two lines: kind, main and remove above, the number at full widt
 
 ## Also consider
 
-- [Key and value editors](https://mj1618.github.io/handfeel-ui-library/index/types/key-value-editors.md): Let someone add, change and remove pairs of a name and a value.
-- [Click-to-edit values](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/press-a-value.md) in Details and inline editing: Click a value to edit it in place. It saves by itself, with Undo in the row.
-- [Repeating rows and line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md): Let someone add several lines to a quote, invoice, order or bill, with correct totals.
-- [Staff directories and org charts](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories.md): Find out who somebody is, what they do, who they report to and how to reach them.
-- Alternative to [Notification channels](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/ways-to-reach-me.md) in Notification preferences: Each way to reach you as a row: whether it works, a test button, and how to repair it.
+- [Key and value editors](https://mj1618.github.io/handfeel-ux-library/index/types/key-value-editors.md): Let someone add, change and remove pairs of a name and a value.
+- [Click-to-edit values](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/press-a-value.md) in Details and inline editing: Click a value to edit it in place. It saves by itself, with Undo in the row.
+- [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items.md): Let someone add several lines to a quote, invoice, order or bill, with correct totals.
+- [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-library/index/types/people-directories.md): Find out who somebody is, what they do, who they report to and how to reach them.
+- Alternative to [Notification channels](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/ways-to-reach-me.md) in Notification preferences: Each way to reach you as a row: whether it works, a test button, and how to repair it.

@@ -3,7 +3,7 @@
 
 After you send a job, it asks two or three short questions with answers to press.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Jobs with many results or a long run, where one missing decision changes everything: letters to many customers, reports, set-ups
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The first result is the right one, without a second long request; Answers show what each choice means: how many customers, how much money; The answers stay above the result and can be changed there
 - Costs: One or two more presses before anything starts; Asked too often, people press Just start unread; It must know what it can look up and what only you can decide
 - Seen in: Claude (one to four questions with choices), Taskade EVE (up to three questions, one marked as recommended), FlutterFlow (question card on the message field), CloudBeaver (choices when a request can be read in more than one way)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/asks-before-it-starts.html (add `?state=last-question`, `?state=which-one`, `?state=not-understood`, `?state=finished`, `?state=nothing-to-ask`, `?state=before-sending`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/asks-before-it-starts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/asks-before-it-starts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-boxes/asks-before-it-starts.html (add `?state=last-question`, `?state=which-one`, `?state=not-understood`, `?state=finished`, `?state=nothing-to-ask`, `?state=before-sending`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-boxes/previews/asks-before-it-starts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-boxes/previews/asks-before-it-starts-phone.jpg)
 
 ## Anatomy
 
@@ -97,15 +97,15 @@ Card and box become one sheet at the bottom edge, one question at a time, and yo
 - watch: One question per screen, the suggested answer first; a second press starts the job.
 - voice: Asks one thing and names two answers: “Only the ones over 14 days late, or everyone?” “Just start” works at any time.
 - car: At most one spoken question; the rest waits until the car is parked.
-- desktop: For long jobs: it starts on its guess and keeps the question open, with what a change would cost. See [Ripening Question Tray](https://mj1618.github.io/handfeel-ui-library/components/desktop/ripening-question-tray/component.json): See which of an agent's guesses has the most work resting on it, and answer that one before it gets expensive to change. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/ripening-question-tray/)
+- desktop: For long jobs: it starts on its guess and keeps the question open, with what a change would cost. See [Ripening Question Tray](https://mj1618.github.io/handfeel-ux-library/components/desktop/ripening-question-tray/component.json): See which of an agent's guesses has the most work resting on it, and answer that one before it gets expensive to change. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/ripening-question-tray/)
 
 ## Also consider
 
-- [Prompt with visible assumptions](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/shows-its-assumptions.md): While you type, it lists what it will use, marks what it assumed, and lets you change it.
-- [Interrupt and redirect](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/steer-while-it-works.md): Type while it works to change what comes next, or stop it and keep what is done.
-- [Agent plan you can edit](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/plan-first.md) in Agents at work: It shows its steps before it starts. You change, add or remove steps, then press Start.
-- [Agent assumptions log](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/it-guesses-and-notes.md) in Agents at work: A list of what it assumed instead of asking. Correct one, and all records based on it change.
-- [Auto-advance choices](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/answer-moves-on.md) in Radio groups and choice cards: Click an answer and the next question appears. No Continue button.
+- [Prompt with visible assumptions](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/shows-its-assumptions.md): While you type, it lists what it will use, marks what it assumed, and lets you change it.
+- [Interrupt and redirect](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/steer-while-it-works.md): Type while it works to change what comes next, or stop it and keep what is done.
+- [Agent plan you can edit](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work/plan-first.md) in Agents at work: It shows its steps before it starts. You change, add or remove steps, then press Start.
+- [Agent assumptions log](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work/it-guesses-and-notes.md) in Agents at work: A list of what it assumed instead of asking. Correct one, and all records based on it change.
+- [Auto-advance choices](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/answer-moves-on.md) in Radio groups and choice cards: Click an answer and the next question appears. No Continue button.
 
 ## Tested by agents, not by people
 

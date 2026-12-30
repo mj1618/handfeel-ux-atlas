@@ -3,7 +3,7 @@
 
 On the payment page, choose how many points to use and see the total drop.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Online shops where points have a fixed value in money.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Used where it matters, so points are not forgotten; The result is in dollars, on the pay button; Fewer choices than a page full of rewards
 - Costs: One more thing on the page where people should finish; Refunds, vouchers and tax have to be worked out; Feels like a plain discount, so it builds less attachment
 - Seen in: Smile.io: balance and a stepper at the checkout, Square Loyalty: rewards offered at the register
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/points-at-checkout.html (add `?state=applied`, `?state=many-points`, `?state=too-few`, `?state=covers-everything`, `?state=points-changed`, `?state=signed-out`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/previews/points-at-checkout.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/previews/points-at-checkout-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/points-at-checkout.html (add `?state=applied`, `?state=many-points`, `?state=too-few`, `?state=covers-everything`, `?state=points-changed`, `?state=signed-out`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/previews/points-at-checkout.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/previews/points-at-checkout-phone.jpg)
 
 ## Anatomy
 
@@ -75,11 +75,11 @@ Points, card and Pay in one column, the order below. Amounts in two columns. The
 ## The same job elsewhere
 
 - phone: The same row above the pay button in the app. The amount in the wallet sheet is already lower.
-- kiosk: After scanning the app the till asks: use 300 points for $15 off?. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/sign-in-on-kiosk/)
-- tablet: Staff find the customer by phone number and offer the points. See [Finding a customer at a tablet till](https://mj1618.github.io/handfeel-ui-library/components/tablet/comboboxes-on-tablet/component.json): Ask for the last three digits of a phone number, tap them on big keys, and the customer is on the sale. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/comboboxes-on-tablet/)
+- kiosk: After scanning the app the till asks: use 300 points for $15 off?. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/sign-in-on-kiosk/)
+- tablet: Staff find the customer by phone number and offer the points. See [Finding a customer at a tablet till](https://mj1618.github.io/handfeel-ux-library/components/tablet/comboboxes-on-tablet/component.json): Ask for the last three digits of a phone number, tap them on big keys, and the customer is on the sale. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/comboboxes-on-tablet/)
 
 ## Also consider
 
-- [Points balance with rewards to claim](https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals/points-balance.md): Your points on top, the next reward and how far it is, then the rewards you can take today.
-- [Gift card manager](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/gift-cards.md) in Discounts and gift cards: Find a card by its last 4 characters and see its balance and every change to it.
-- [One-page checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
+- [Points balance with rewards to claim](https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals/points-balance.md): Your points on top, the next reward and how far it is, then the rewards you can take today.
+- [Gift card manager](https://mj1618.github.io/handfeel-ux-library/index/types/discounts/gift-cards.md) in Discounts and gift cards: Find a card by its last 4 characters and see its balance and every change to it.
+- [One-page checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.

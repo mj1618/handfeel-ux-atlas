@@ -3,7 +3,7 @@
 
 Three days before the end, one notice says what is charged and when, or that nothing is.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trial-status.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/trial-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trials that turn into a paid plan with a saved card. Also good before a trial that just ends.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No surprise charge, and fewer refunds and complaints; The choice is on the spot, with its consequences; Reaches people who overlook a bar
 - Costs: Interrupts the work once; Some people leave because of it; Notice, email and billing have to agree on the date and the sum
 - Seen in: Stripe sends an event 3 days before a trial ends, Postmark recommends date and weekday in the reminder
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/trial-status/trial-ending-notice.html (add `?state=nothing-charged`, `?state=email`, `?state=moved-to-free`, `?state=member`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/trial-status/previews/trial-ending-notice.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/trial-status/previews/trial-ending-notice-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/trial-ending-notice.html (add `?state=nothing-charged`, `?state=email`, `?state=moved-to-free`, `?state=member`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/previews/trial-ending-notice.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/previews/trial-ending-notice-phone.jpg)
 
 ## Anatomy
 
@@ -73,13 +73,13 @@ A sheet from the bottom with both buttons in reach of the thumb. The four lines 
 ## The same job elsewhere
 
 - phone: A push notification with sum and date. It opens the same sheet.
-- watch: "Trial ends Thursday, $48.00", with Keep and Open on phone. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
+- watch: "Trial ends Thursday, $48.00", with Keep and Open on phone. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
 - voice: "Your trial ends on Thursday. Do you want to keep it for 48 dollars a month?".
 
 ## Also consider
 
-- [Trial bar](https://mj1618.github.io/handfeel-ui-library/index/types/trial-status/trial-bar.md): A line across the top says how many days are left, with a button to choose a plan.
-- [Transactional emails](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md): Tell one person by email what happened to their thing, and let them act or stop worrying.
-- [Planned maintenance banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
-- Alternative to [Renewal reminder](https://mj1618.github.io/handfeel-ui-library/index/types/subscription-changes/renewal-reminder.md) in Subscription changes: pause, renew, reactivate, redeem: Two weeks before the charge: the day, the sum, the card, and three ways to answer.
-- Alternative to [Extend trial button](https://mj1618.github.io/handfeel-ui-library/index/types/trial-status/extend-trial.md): One press adds 14 days; the new end date shows before and after.
+- [Trial bar](https://mj1618.github.io/handfeel-ux-library/index/types/trial-status/trial-bar.md): A line across the top says how many days are left, with a button to choose a plan.
+- [Transactional emails](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails.md): Tell one person by email what happened to their thing, and let them act or stop worrying.
+- [Planned maintenance banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
+- Alternative to [Renewal reminder](https://mj1618.github.io/handfeel-ux-library/index/types/subscription-changes/renewal-reminder.md) in Subscription changes: pause, renew, reactivate, redeem: Two weeks before the charge: the day, the sum, the card, and three ways to answer.
+- Alternative to [Extend trial button](https://mj1618.github.io/handfeel-ux-library/index/types/trial-status/extend-trial.md): One press adds 14 days; the new end date shows before and after.

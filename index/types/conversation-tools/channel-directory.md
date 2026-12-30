@@ -3,7 +3,7 @@
 
 A searchable list of rooms with purpose, people and activity, and a Join button in the row.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/conversation-tools.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/conversation-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies and communities with more than about 20 open rooms.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Rooms are found by what they are for; You can look in before joining; Suggestions with a reason help new people
 - Costs: Only as good as the purposes people write; Dead rooms must be archived
 - Seen in: Slack, Zulip
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/conversation-tools/channel-directory.html (add `?state=searching`, `?state=no-result`, `?state=looking-in`, `?state=all-joined`, `?state=asked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/conversation-tools/previews/channel-directory.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/conversation-tools/previews/channel-directory-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/conversation-tools/channel-directory.html (add `?state=searching`, `?state=no-result`, `?state=looking-in`, `?state=all-joined`, `?state=asked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/conversation-tools/previews/channel-directory.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/conversation-tools/previews/channel-directory-phone.jpg)
 
 ## Anatomy
 
@@ -71,11 +71,11 @@ Suggestions scroll sideways, the next one peeks in. Rows show the button and the
 ## The same job elsewhere
 
 - phone: The same list, suggestions first.
-- desktop: Type the name in the switcher; rooms you are not in come last. See [Command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
+- desktop: Type the name in the switcher; rooms you are not in come last. See [Command palette](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
 - voice: "Which channel is about freight?".
 - tablet: List with the look-in beside it.
 
 ## Also consider
 
-- [Message search with filters](https://mj1618.github.io/handfeel-ui-library/index/types/conversation-tools/message-search-with-filters.md): Search all conversations; from:, in: and after: narrow it, results show who said it where.
-- [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
+- [Message search with filters](https://mj1618.github.io/handfeel-ux-library/index/types/conversation-tools/message-search-with-filters.md): Search all conversations; from:, in: and after: narrow it, results show who said it where.
+- [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-library/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.

@@ -3,7 +3,7 @@
 
 All values are listed beside the results with counts; tick to narrow.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/table-filters.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, catalogues and archives where people learn what there is by looking at the choices
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The values and counts describe the whole collection before anything is pressed; One press for each value, with nothing to open or close; Holds more than six fields without strain, and dead ends can be seen before they are pressed
 - Costs: Takes 240 px from the table all the time; Fields far down are found only by scrolling; Counts for every value must be fast, or left out
 - Seen in: Shopify storefront themes (sidebar, for more than five filters, with counts and empty values switched off), Datadog (facet panel for logs)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/panel-at-the-side.html (add `?state=none`, `?state=long-lists`, `?state=none-left`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/panel-at-the-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/panel-at-the-side-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/table-filters/panel-at-the-side.html (add `?state=none`, `?state=long-lists`, `?state=none-left`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/table-filters/previews/panel-at-the-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/table-filters/previews/panel-at-the-side-phone.jpg)
 
 ## Anatomy
 
@@ -77,20 +77,20 @@ Under 860 px the panel leaves the page. A "Filters: 3 on" button opens the same 
 
 ## The same job elsewhere
 
-- phone: The panel becomes a sheet with the count on its button. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/sheet-with-a-count.md): One button opens all filters in a sheet; "Show 34 companies" applies them.
-- desktop: For analysts: every field is a chart, and dragging over one filters all the others. See [Linked Brush Histograms](https://mj1618.github.io/handfeel-ui-library/components/desktop/linked-brush-histograms/component.json): Drag a window across any histogram and every other chart instantly redraws for just those records. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/linked-brush-histograms/)
-- tv: No panel of ticks. Each category is a row of its own to move along. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/)
+- phone: The panel becomes a sheet with the count on its button. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/sheet-with-a-count.md): One button opens all filters in a sheet; "Show 34 companies" applies them.
+- desktop: For analysts: every field is a chart, and dragging over one filters all the others. See [Linked Brush Histograms](https://mj1618.github.io/handfeel-ux-library/components/desktop/linked-brush-histograms/component.json): Drag a window across any histogram and every other chart instantly redraws for just those records. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/linked-brush-histograms/)
+- tv: No panel of ticks. Each category is a row of its own to move along. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
 - print: Print the chips as one line above the table, so that the page says what was left out.
 
 ## Also consider
 
-- [Filter sheet with result count](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/sheet-with-a-count.md): One button opens all filters in a sheet; "Show 34 companies" applies them.
-- [Add-filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/add-a-filter.md): One Add filter button offers every field; each condition becomes a chip you can edit.
-- [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md): Let shoppers get from many products to the few worth opening or buying.
-- [Results with filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-filter-sidebar.md) in Search results pages: Filters with counts stay open beside the list; tick several to narrow it.
-- Alternative to [Simple list with search and filters](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/simple-list-with-search-and-filters.md) in List pages (index pages): A search box, one Filter button and plain rows. Nothing to set up.
-- Alternative to [Checkbox dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
-- Alternative to [Search results page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/results-page.md) in Search and results: Results get their own page, with filters, sorting and a link to share.
+- [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/sheet-with-a-count.md): One button opens all filters in a sheet; "Show 34 companies" applies them.
+- [Add-filter chips](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/add-a-filter.md): One Add filter button offers every field; each condition becomes a chip you can edit.
+- [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings.md): Let shoppers get from many products to the few worth opening or buying.
+- [Results with filter sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/results-with-filter-sidebar.md) in Search results pages: Filters with counts stay open beside the list; tick several to narrow it.
+- Alternative to [Simple list with search and filters](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/simple-list-with-search-and-filters.md) in List pages (index pages): A search box, one Filter button and plain rows. Nothing to set up.
+- Alternative to [Checkbox dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
+- Alternative to [Search results page](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/results-page.md) in Search and results: Results get their own page, with filters, sorting and a link to share.
 
 ## Tested by agents, not by people
 

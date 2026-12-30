@@ -3,7 +3,7 @@
 
 Comments are sorted into themes with counts; open one to read the words, move what is wrong.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-responses.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-responses.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: An open question with more than about 20 comments, asked again every few months
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Says what comes up most, with proof; Mistakes of the sorting are quickly put right; Themes can be compared next time
 - Costs: Somebody has to check the sorting; Counts look more exact than they are
 - Seen in: SurveyMonkey, thematic analysis and tags
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/form-responses/text-themes.html (add `?state=theme-open`, `?state=moved`, `?state=not-sorted`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/form-responses/previews/text-themes.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/form-responses/previews/text-themes-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/text-themes.html (add `?state=theme-open`, `?state=moved`, `?state=not-sorted`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/previews/text-themes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/previews/text-themes-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ The list of themes fills the screen. A theme opens as its own page with “All t
 
 ## Also consider
 
-- [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
-- [Summary by question](https://mj1618.github.io/handfeel-ui-library/index/types/form-responses/question-summary.md): One block per question, in the order of the form, each with a chart and who skipped it.
-- [Answer with citations](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
+- [Work queues and triage](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- [Summary by question](https://mj1618.github.io/handfeel-ux-library/index/types/form-responses/question-summary.md): One block per question, in the order of the form, each with a chart and who skipped it.
+- [Answer with citations](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.

@@ -3,7 +3,7 @@
 
 The picture is cut to a set shape and keeps its place while it loads or fails.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/images.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/images.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cards, grids, lists and article pictures that should line up
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Rows and columns line up whatever people upload; The page does not jump while pictures load; A missing picture still says what it showed
 - Costs: Cuts off the sides or the top; Needs a focus point when the main thing is not in the middle
 - Seen in: Next.js asks for width and height, or a parent to fill, Wagtail and Sanity crop around a point the editor has set
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/images/image-in-a-fixed-shape.html (add `?state=loading`, `?state=failed`, `?state=focus-point`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/images/previews/image-in-a-fixed-shape.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/images/previews/image-in-a-fixed-shape-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/images/image-in-a-fixed-shape.html (add `?state=loading`, `?state=failed`, `?state=focus-point`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/images/previews/image-in-a-fixed-shape.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/images/previews/image-in-a-fixed-shape-phone.jpg)
 
 ## Anatomy
 
@@ -79,9 +79,9 @@ Full width of the column, same ratio. Two in a row for square ones. A very tall 
 
 ## Also consider
 
-- [Whole image, never cropped](https://mj1618.github.io/handfeel-ui-library/index/types/images/whole-image.md): The picture gets smaller until all of it fits in the box. Nothing is cut off.
-- [Blurred until loaded](https://mj1618.github.io/handfeel-ui-library/index/types/images/blurred-until-loaded.md): A tiny blurred copy stands there at once and turns into the sharp photo.
-- [Masonry grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/masonry-columns.md) in Card grids: Uncropped pictures of any height fill columns without gaps.
-- [Focal point with previews](https://mj1618.github.io/handfeel-ui-library/index/types/image-editors/focal-point.md) in Image editors: Put one point on what matters. Every shape of the photo is shown beside it.
-- [Progressive loading](https://mj1618.github.io/handfeel-ui-library/index/types/loading/piece-by-piece.md) in Loading states: Each part of the page appears as soon as it is ready, without waiting for the rest.
-- Alternative to [Different crop per screen](https://mj1618.github.io/handfeel-ui-library/index/types/images/crop-per-screen.md): Wide on a computer, close-up on a phone, so the main thing stays large.
+- [Whole image, never cropped](https://mj1618.github.io/handfeel-ux-library/index/types/images/whole-image.md): The picture gets smaller until all of it fits in the box. Nothing is cut off.
+- [Blurred until loaded](https://mj1618.github.io/handfeel-ux-library/index/types/images/blurred-until-loaded.md): A tiny blurred copy stands there at once and turns into the sharp photo.
+- [Masonry grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/masonry-columns.md) in Card grids: Uncropped pictures of any height fill columns without gaps.
+- [Focal point with previews](https://mj1618.github.io/handfeel-ux-library/index/types/image-editors/focal-point.md) in Image editors: Put one point on what matters. Every shape of the photo is shown beside it.
+- [Progressive loading](https://mj1618.github.io/handfeel-ux-library/index/types/loading/piece-by-piece.md) in Loading states: Each part of the page appears as soon as it is ready, without waiting for the rest.
+- Alternative to [Different crop per screen](https://mj1618.github.io/handfeel-ux-library/index/types/images/crop-per-screen.md): Wide on a computer, close-up on a phone, so the main thing stays large.

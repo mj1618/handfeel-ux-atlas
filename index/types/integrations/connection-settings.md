@@ -3,7 +3,7 @@
 
 One page per connection: what is synced, which way, how often, and how the last run went.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/integrations.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Connections that move several kinds of records, set up by an admin and looked at when something seems wrong.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Every kind of record with its direction and last result in one table; Says what a change will overwrite or bring in before it is saved; Settings and proof that they work are on the same page
 - Costs: Direction, filter and conflicts need explaining; Every connection needs its own list of what is possible; One connection at a time: does not show that another one stopped
 - Seen in: HubSpot (direction, filter and conflict rule per sync)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/connection-settings.html (add `?state=changed`, `?state=would-replace`, `?state=record-left-out`, `?state=running`, `?state=paused`, `?state=no-permission`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/connection-settings.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/connection-settings-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/connection-settings.html (add `?state=changed`, `?state=would-replace`, `?state=record-left-out`, `?state=running`, `?state=paused`, `?state=no-permission`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/previews/connection-settings.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/previews/connection-settings-phone.jpg)
 
 ## Anatomy
 
@@ -88,11 +88,11 @@ Each kind of record is a block: name and switch, direction, which ones, each wit
 
 ## Also consider
 
-- [Connection status list](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/health-of-connections.md): One row per connection: working or not, what waits, and the button that repairs it.
-- [Field mapping](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/match-the-fields.md): Say which field goes where, and see a real record change as you choose.
-- [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/sync-errors-by-reason.md): Records that did not arrive, grouped by cause. Fix the cause once and send them all.
-- [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
-- [Unsaved changes bar](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/bar-when-changed.md) in Saving changes: A bar comes up with the first change: 3 unsaved changes, Discard, Save.
-- Alternative to [Calendar sync and feed address](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts/subscribe-to-a-calendar.md) in Calendar toolbar, mini calendar and events: Connect another calendar so it blocks your time, or copy a private address that shows this one elsewhere.
-- Alternative to [Reconnect prompt](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/connection-expired.md): A notice where the data is missing: sign in again, the set-up stays, and what waited is sent.
-- Alternative to [Plugin settings page](https://mj1618.github.io/handfeel-ui-library/index/types/plugin-managers/plugin-settings-page.md) in Plugins, modules and beta features: One page for one plugin: on or off, its settings in sections, a live preview, and Save.
+- [Connection status list](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/health-of-connections.md): One row per connection: working or not, what waits, and the button that repairs it.
+- [Field mapping](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/match-the-fields.md): Say which field goes where, and see a real record change as you choose.
+- [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/sync-errors-by-reason.md): Records that did not arrive, grouped by cause. Fix the cause once and send them all.
+- [Settings with side menu](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
+- [Unsaved changes bar](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/bar-when-changed.md) in Saving changes: A bar comes up with the first change: 3 unsaved changes, Discard, Save.
+- Alternative to [Calendar sync and feed address](https://mj1618.github.io/handfeel-ux-library/index/types/calendar-parts/subscribe-to-a-calendar.md) in Calendar toolbar, mini calendar and events: Connect another calendar so it blocks your time, or copy a private address that shows this one elsewhere.
+- Alternative to [Reconnect prompt](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/connection-expired.md): A notice where the data is missing: sign in again, the set-up stays, and what waited is sent.
+- Alternative to [Plugin settings page](https://mj1618.github.io/handfeel-ux-library/index/types/plugin-managers/plugin-settings-page.md) in Plugins, modules and beta features: One page for one plugin: on or off, its settings in sections, a live preview, and Save.

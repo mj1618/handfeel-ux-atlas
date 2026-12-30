@@ -3,7 +3,7 @@
 
 The answer is a sum you can read; press a line to see its source or change it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators.md
 Rebuild it with the product's own components. 
 
 - Best for: Pay, tax, redundancy, fees and quotes: figures somebody has to check, explain or argue with.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Every figure can be checked with a pocket calculator; Thresholds stand beside the line they affect; A change shows what it touched, with the old value
 - Costs: More to read before the first change; An input is one press further away than in a form; Each line needs a name and a reason in plain words; Remembers only the last change, so two cases are hard to compare
 - Seen in: GOV.UK (redundancy pay)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/checkers-calculators/calculation-with-working.html (add `?state=changed`, `?state=formula`, `?state=no-insurance`, `?state=wrong-figure`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/checkers-calculators/previews/calculation-with-working.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/checkers-calculators/previews/calculation-with-working-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/checkers-calculators/calculation-with-working.html (add `?state=changed`, `?state=formula`, `?state=no-insurance`, `?state=wrong-figure`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/checkers-calculators/previews/calculation-with-working.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/checkers-calculators/previews/calculation-with-working-phone.jpg)
 
 ## Anatomy
 
@@ -72,18 +72,18 @@ The same list. Explanations wrap under the name, amounts keep their column. Copy
 ## The same job elsewhere
 
 - phone: The same list, one line open at a time.
-- phone: A dose with every part of the sum and its reason, changed before it is given. See [Explained Dose Calculator](https://mj1618.github.io/handfeel-ui-library/components/phone/insulin-dose-calculator/component.json): Enter carbs and glucose, see exactly why a dose is suggested, override it, then confirm, start and cancel delivery. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/insulin-dose-calculator/)
+- phone: A dose with every part of the sum and its reason, changed before it is given. See [Explained Dose Calculator](https://mj1618.github.io/handfeel-ux-library/components/phone/insulin-dose-calculator/component.json): Enter carbs and glucose, see exactly why a dose is suggested, override it, then confirm, start and cancel delivery. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/insulin-dose-calculator/)
 - eink: The printed sum, as a sheet for the file.
 - terminal: One line per step with aligned amounts, and a flag to change one input.
 - voice: Says the result, then "why?" reads the steps one by one.
 
 ## Also consider
 
-- [Quote builder with margin](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/lines-and-margin.md) in Quotes and approvals by customers: Type the lines of a quote and see beside them what you earn. The customer never does.
-- [Expandable financial statement](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/expandable-financial-statement.md) in Financial reports and ledgers: A profit and loss where every line opens in place, down to its entries and the document.
-- [Expandable line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/line-opens-in-full.md) in Repeating rows and line items: Each line is one short row; press it to open all its fields.
-- [Calculator field](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/sums-in-the-field.md) in Number, money and slider fields: Type a sum such as 12*45+20 and the field works it out.
-- Alternative to [Calculator page with explanation](https://mj1618.github.io/handfeel-ui-library/index/types/free-tool-pages/calculator-page.md) in Free tool pages: The answer changes as you type; below it stands how it was worked out, with your numbers.
+- [Quote builder with margin](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/lines-and-margin.md) in Quotes and approvals by customers: Type the lines of a quote and see beside them what you earn. The customer never does.
+- [Expandable financial statement](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/expandable-financial-statement.md) in Financial reports and ledgers: A profit and loss where every line opens in place, down to its entries and the document.
+- [Expandable line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/line-opens-in-full.md) in Repeating rows and line items: Each line is one short row; press it to open all its fields.
+- [Calculator field](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/sums-in-the-field.md) in Number, money and slider fields: Type a sum such as 12*45+20 and the field works it out.
+- Alternative to [Calculator page with explanation](https://mj1618.github.io/handfeel-ux-library/index/types/free-tool-pages/calculator-page.md) in Free tool pages: The answer changes as you type; below it stands how it was worked out, with your numbers.
 
 ## Tested by agents, not by people
 

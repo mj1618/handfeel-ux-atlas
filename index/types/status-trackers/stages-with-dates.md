@@ -3,7 +3,7 @@
 
 Named stages in a line: done ones have a date, the next has an expected one.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers.md
 Rebuild it with the product's own components. 
 
 - Best for: Orders, repairs, applications, refunds and transfers that always pass the same three to six stages.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Understood in a second by almost everybody; Works across, down and as one line; Cheap: one date for each stage
 - Costs: Hides what happens inside a long stage; Goes wrong when stages are skipped or repeated; Says little about a delay, and offers no choice except to write to somebody
 - Seen in: Shopify order status pages, Atlassian Design System, Carbon Design System
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/stages-with-dates.html (add `?state=delivered`, `?state=cancelled`, `?state=no-news`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/previews/stages-with-dates.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/previews/stages-with-dates-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/status-trackers/stages-with-dates.html (add `?state=delivered`, `?state=cancelled`, `?state=no-news`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/status-trackers/previews/stages-with-dates.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/status-trackers/previews/stages-with-dates-phone.jpg)
 
 ## Anatomy
 
@@ -90,15 +90,15 @@ The stages run down the page, name above date, with the line at the left. This h
 
 ## Also consider
 
-- [Delay notice with choices](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/it-is-late.md): The new date is on top, with the reason, and you choose to wait, move or cancel.
-- [Multi-parcel tracker](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/parts-travel-apart.md): One order in several parcels: each has its own date, progress and contents.
-- [Basic vertical timeline](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/vertical-timeline.md) in Activity and timelines: Events run down a line, each with what happened and when.
-- [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md) in Order confirmation and thank-you pages: The thank-you page later shows packing, shipping and delivery at the same address.
-- [Record page with stage path](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/stage-on-top.md) in Record pages and their headers: The steps of the work across the top, with what the current step still needs.
-- [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
-- Alternative to [Status-first order page](https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages/status-first-order.md) in Order detail pages: The arrival day is the page title, with the steps under it. Items and sums come below.
-- Alternative to [Bulleted, numbered and tick lists](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles/bulleted-and-numbered-lists.md) in Text styles and lists: Short points with dots, numbers for steps, ticks for what is included.
-- Alternative to [What happens next page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/what-happens-next.md) in Order confirmation and thank-you pages: A dated list shows every step after the order, and marks the ones you have to do.
+- [Delay notice with choices](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/it-is-late.md): The new date is on top, with the reason, and you choose to wait, move or cancel.
+- [Multi-parcel tracker](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/parts-travel-apart.md): One order in several parcels: each has its own date, progress and contents.
+- [Basic vertical timeline](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/vertical-timeline.md) in Activity and timelines: Events run down a line, each with what happened and when.
+- [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md) in Order confirmation and thank-you pages: The thank-you page later shows packing, shipping and delivery at the same address.
+- [Record page with stage path](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/stage-on-top.md) in Record pages and their headers: The steps of the work across the top, with what the current step still needs.
+- [Stepper wizard](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
+- Alternative to [Status-first order page](https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages/status-first-order.md) in Order detail pages: The arrival day is the page title, with the steps under it. Items and sums come below.
+- Alternative to [Bulleted, numbered and tick lists](https://mj1618.github.io/handfeel-ux-library/index/types/text-styles/bulleted-and-numbered-lists.md) in Text styles and lists: Short points with dots, numbers for steps, ticks for what is included.
+- Alternative to [What happens next page](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/what-happens-next.md) in Order confirmation and thank-you pages: A dated list shows every step after the order, and marks the ones you have to do.
 
 ## Tested by agents, not by people
 

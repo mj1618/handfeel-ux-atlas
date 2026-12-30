@@ -3,7 +3,7 @@
 
 Fill three empty places with any products and pay one price for the set.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small things people combine: socks, coffee, skin care, plants, accessories.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: "Any 3 for $120" becomes something you do; Free choice, and one fixed price; Shows the saving in dollars
 - Costs: Takes a page or a large part of one; Returns of single parts need a rule; Stock has to be right for every part
 - Seen in: WooCommerce Mix and Match Products, Build-a-box shops for food and beauty
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/promotion-sections/mix-and-match-bundle.html (add `?state=two-chosen`, `?state=complete`, `?state=sold-out`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/promotion-sections/previews/mix-and-match-bundle.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/promotion-sections/previews/mix-and-match-bundle-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/promotion-sections/mix-and-match-bundle.html (add `?state=two-chosen`, `?state=complete`, `?state=sold-out`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/promotion-sections/previews/mix-and-match-bundle.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/promotion-sections/previews/mix-and-match-bundle-phone.jpg)
 
 ## Anatomy
 
@@ -76,5 +76,5 @@ Two columns of products. Places, price and button are a bar at the bottom that i
 
 ## Also consider
 
-- [Frequently bought together](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/frequently-bought-together.md) in Related products and add-ons: This product plus two or three others with tick boxes, one total and one button.
-- [Spend and save progress bar](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/spend-and-save.md): A bar shows how much more to spend for the next reward, with products that get you there.
+- [Frequently bought together](https://mj1618.github.io/handfeel-ux-library/index/types/related-products/frequently-bought-together.md) in Related products and add-ons: This product plus two or three others with tick boxes, one total and one button.
+- [Spend and save progress bar](https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections/spend-and-save.md): A bar shows how much more to spend for the next reward, with products that get you there.

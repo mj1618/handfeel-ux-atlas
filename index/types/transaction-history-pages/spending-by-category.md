@@ -3,7 +3,7 @@
 
 Categories with total and bar, largest first. Each opens to show its payments.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Owners and private people who ask where the money went this month
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers "where did it go" and "is that more than usual" without a report; A payment in the wrong group is moved right there; One press can move all payments of the same name
 - Costs: Every wrong category makes the page wrong; The order in time is gone, and so is the balance; One very large group, such as wages, makes all other bars short
 - Seen in: Monzo Trends (spending by category), Mercury (transactions grouped by category)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/spending-by-category.html (add `?state=category-open`, `?state=payment-moved`, `?state=searched`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/previews/spending-by-category.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/previews/spending-by-category-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/transaction-history-pages/spending-by-category.html (add `?state=category-open`, `?state=payment-moved`, `?state=searched`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/transaction-history-pages/previews/spending-by-category.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/transaction-history-pages/previews/spending-by-category-phone.jpg)
 
 ## Anatomy
 
@@ -109,9 +109,9 @@ The bar goes under the name, and the difference takes the place of the number of
 
 ## Also consider
 
-- [Transactions by merchant](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transactions-by-merchant.md): One line per payee: how often, usual amount, twelve small bars and what comes next.
-- [Bar and share charts](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.
-- [Expandable financial statement](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/expandable-financial-statement.md) in Financial reports and ledgers: A profit and loss where every line opens in place, down to its entries and the document.
+- [Transactions by merchant](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages/transactions-by-merchant.md): One line per payee: how often, usual amount, twelve small bars and what comes next.
+- [Bar and share charts](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.
+- [Expandable financial statement](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/expandable-financial-statement.md) in Financial reports and ledgers: A profit and loss where every line opens in place, down to its entries and the document.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Steps up and down lead from the old total to the new one.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Explaining why a total changed: profit, sales, cash, headcount, a price.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers why, not only how much; The steps add up, so nothing is left out; Each step opens to the products behind it
 - Costs: Floating bars need a moment the first time; Steps are small next to the totals, so the scale has to be cut; The order of the steps can suggest a sequence in time; A small fall can hide inside the smaller changes; Shows changes only, never how large each thing is
 - Seen in: Power BI (waterfall chart with a limit on breakdowns), ThoughtSpot (waterfall)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/how-it-got-here.html (add `?state=step-open`, `?state=from-zero`, `?state=smaller-changes`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/how-it-got-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/how-it-got-here-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/how-it-got-here.html (add `?state=step-open`, `?state=from-zero`, `?state=smaller-changes`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/previews/how-it-got-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/previews/how-it-got-here-phone.jpg)
 
 ## Anatomy
 
@@ -87,12 +87,12 @@ The picture turns: one row per step with name and amount on top and the floating
 
 ## Also consider
 
-- [Stat with breakdown](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/opens-into-its-parts.md) in Figures and stat tiles: Press a number to see the sum behind it, down to single orders.
-- [Ranked bar chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
-- [Financial reports and ledgers](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports.md): Read how the business did, check any figure, and close the month.
-- Alternative to [Drill-down chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/press-a-bar-to-go-deeper.md): Press a bar to see what is inside it, level by level, down to the single orders.
-- Alternative to [Cash flow chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/money-in-and-out.md): Two bars a month, money in and money out, with what is left written under them.
-- Alternative to [Variance review (flux analysis)](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/variance-review.md) in Financial reports and ledgers: Bars lead from last year’s profit to this one; you write why each large change happened.
+- [Stat with breakdown](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/opens-into-its-parts.md) in Figures and stat tiles: Press a number to see the sum behind it, down to single orders.
+- [Ranked bar chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
+- [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports.md): Read how the business did, check any figure, and close the month.
+- Alternative to [Drill-down chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/press-a-bar-to-go-deeper.md): Press a bar to see what is inside it, level by level, down to the single orders.
+- Alternative to [Cash flow chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/money-in-and-out.md): Two bars a month, money in and money out, with what is left written under them.
+- Alternative to [Variance review (flux analysis)](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/variance-review.md) in Financial reports and ledgers: Bars lead from last year’s profit to this one; you write why each large change happened.
 
 ## Tested by agents, not by people
 

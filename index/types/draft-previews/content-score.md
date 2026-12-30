@@ -3,7 +3,7 @@
 
 A score from 0 to 100 beside your text, and the one thing to do next.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/draft-previews.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/draft-previews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Blogs, shops and help centres where many people write and search traffic matters
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Tells beginners what a good article needs; One next step instead of ten warnings; Catches what is forgotten: description, picture text
 - Costs: People write for the number; The rules have to fit your language and subject; Says nothing about whether the text is true or good
 - Seen in: Yoast SEO (analysis beside the text), Content grading tools
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/content-score.html (add `?state=ready`, `?state=just-started`, `?state=publish-anyway`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/previews/content-score.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/previews/content-score-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/content-score.html (add `?state=ready`, `?state=just-started`, `?state=publish-anyway`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/previews/content-score.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/previews/content-score-phone.jpg)
 
 ## Anatomy
 
@@ -77,8 +77,8 @@ A bar at the bottom: the score, the next thing, See list. The list opens as a sh
 
 ## Also consider
 
-- [Marks in the text while writing](https://mj1618.github.io/handfeel-ui-library/index/types/draft-previews/marks-in-the-text.md): Long sentences and difficult words are marked where they stand. Press one to change it.
-- [Publish checklist](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/publish-checklist.md) in Page builders and publishing: Before a page goes live: what to fix, when it goes live, and how it looks in search results.
-- [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
-- [Last updated and content freshness](https://mj1618.github.io/handfeel-ui-library/index/types/content-freshness.md): Let someone see whether a page, price or guide can be trusted today.
-- Alternative to [Search and share preview](https://mj1618.github.io/handfeel-ui-library/index/types/site-settings/search-and-share-preview.md) in Website settings and menus: Title, description and picture at the left. The search result and share cards at the right.
+- [Marks in the text while writing](https://mj1618.github.io/handfeel-ux-library/index/types/draft-previews/marks-in-the-text.md): Long sentences and difficult words are marked where they stand. Press one to change it.
+- [Publish checklist](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/publish-checklist.md) in Page builders and publishing: Before a page goes live: what to fix, when it goes live, and how it looks in search results.
+- [Setup checklists](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- [Last updated and content freshness](https://mj1618.github.io/handfeel-ux-library/index/types/content-freshness.md): Let someone see whether a page, price or guide can be trusted today.
+- Alternative to [Search and share preview](https://mj1618.github.io/handfeel-ux-library/index/types/site-settings/search-and-share-preview.md) in Website settings and menus: Title, description and picture at the left. The search result and share cards at the right.

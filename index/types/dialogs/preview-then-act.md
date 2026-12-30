@@ -3,7 +3,7 @@
 
 A large window with a few steps on the left and the result on the right.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dialogs.md
 Rebuild it with the product's own components. 
 
 - Best for: Creating an invoice, export, label or template from a page.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People see the result before they send it; Good defaults: three clicks from start to finish; Room to work without leaving the page
 - Costs: Needs a fast and true preview, which is most of the work; Covers the page; On a phone the preview must be enlarged to be read; A kept draft needs a way to throw it away
 - Seen in: IBM Carbon (progress modal), Adobe Spectrum (full-screen dialog)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/preview-then-act.html (add `?state=details`, `?state=send`, `?state=done`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/preview-then-act.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/preview-then-act-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/dialogs/preview-then-act.html (add `?state=details`, `?state=send`, `?state=done`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/dialogs/previews/preview-then-act.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/dialogs/previews/preview-then-act-phone.jpg)
 
 ## Anatomy
 
@@ -85,11 +85,11 @@ Fills the screen. The preview takes the top 38 percent and the fields scroll bel
 
 ## Also consider
 
-- [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
-- [Small form dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-short-job.md): A small window with a few fields and one button that saves.
-- Alternative to [Link preview hover card](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/preview-the-link.md) in Tooltips and popovers: Rest on a link to a record and a small card shows its main facts.
-- Alternative to [Publish to the web](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/publish-to-web.md) in Sharing and access: Make a public page from a private document, with a preview of what everybody will see.
-- Alternative to [Quick view over the list](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/quick-view.md) in Product pages: A dialog over the product list shows enough to choose and buy, then closes.
+- [Stepper wizard](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
+- [Small form dialog](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs/one-short-job.md): A small window with a few fields and one button that saves.
+- Alternative to [Link preview hover card](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips/preview-the-link.md) in Tooltips and popovers: Rest on a link to a record and a small card shows its main facts.
+- Alternative to [Publish to the web](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/publish-to-web.md) in Sharing and access: Make a public page from a private document, with a preview of what everybody will see.
+- Alternative to [Quick view over the list](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/quick-view.md) in Product pages: A dialog over the product list shows enough to choose and buy, then closes.
 
 ## Tested by agents, not by people
 

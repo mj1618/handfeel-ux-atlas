@@ -3,7 +3,7 @@
 
 Press ? or “Where do customers see this?” and a short explanation opens.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/field-labels.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/field-labels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One or two fields that some people know well and others do not: tax codes, account numbers, terms.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The form stays short for people who know it; Room for a paragraph, a picture or a link; A link with words says what you will learn
 - Costs: Many never press it, so nothing important may be in it; The floating note covers the next field while it is open; The unfolded help pushes the form down; One more stop for the Tab key
 - Seen in: PatternFly (question mark beside the label), GOV.UK Design System (Details: help that unfolds), Ant Design (icon with a tip on the label)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/field-labels/help-behind-a-button.html (add `?state=closed`, `?state=note-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/field-labels/previews/help-behind-a-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/field-labels/previews/help-behind-a-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/field-labels/help-behind-a-button.html (add `?state=closed`, `?state=note-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/field-labels/previews/help-behind-a-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/field-labels/previews/help-behind-a-button-phone.jpg)
 
 ## Anatomy
 
@@ -74,7 +74,7 @@ The same. The note is as wide as the field and covers more of the form, so the u
 
 ## Also consider
 
-- [Help popover](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/press-for-help.md) in Tooltips and popovers: Press a small ? and a short explanation opens and stays until you close it.
-- [Label and hint above](https://mj1618.github.io/handfeel-ui-library/index/types/field-labels/label-and-hint-above.md): Label, one line of help, then the field. Both stay visible while you type.
-- [Guidance beside the field](https://mj1618.github.io/handfeel-ui-library/index/types/field-labels/help-beside-the-field.md): A note at the side explains the field you are in, with a reason or a live example.
-- Alternative to [Help for this page](https://mj1618.github.io/handfeel-ui-library/index/types/help-blocks/help-for-this-page.md) in Need help blocks and help menus: A panel opens beside the page with the questions people have there, then a person.
+- [Help popover](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips/press-for-help.md) in Tooltips and popovers: Press a small ? and a short explanation opens and stays until you close it.
+- [Label and hint above](https://mj1618.github.io/handfeel-ux-library/index/types/field-labels/label-and-hint-above.md): Label, one line of help, then the field. Both stay visible while you type.
+- [Guidance beside the field](https://mj1618.github.io/handfeel-ux-library/index/types/field-labels/help-beside-the-field.md): A note at the side explains the field you are in, with a reason or a live example.
+- Alternative to [Help for this page](https://mj1618.github.io/handfeel-ux-library/index/types/help-blocks/help-for-this-page.md) in Need help blocks and help menus: A panel opens beside the page with the questions people have there, then a person.

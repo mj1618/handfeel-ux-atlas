@@ -3,7 +3,7 @@
 
 Approve, decline or reply with buttons in the row.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres.md
 Rebuild it with the product's own components. 
 
 - Best for: Invitations, bookings, access requests, leave, and other questions with a short answer
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One press per answer: the leave request was approved without opening anything; What needs you is apart from what is only news; Each row says what you answered, so nobody wonders
 - Costs: Quick answers without reading: the row has to hold the fact that decides it; Every kind of question needs its own words and rules; Somebody else may have answered first, and the row has to deal with it; News comes last: on a phone it starts below more than a screen of questions
 - Seen in: SuperOffice (Accept or Decline an invitation in the panel)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/answer-on-the-spot.html (add `?state=saying-no`, `?state=answered`, `?state=too-late`, `?state=not-sent`, `?state=nobody-asks`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/answer-on-the-spot.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/answer-on-the-spot-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/notification-centres/answer-on-the-spot.html (add `?state=saying-no`, `?state=answered`, `?state=too-late`, `?state=not-sent`, `?state=nobody-asks`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/notification-centres/previews/answer-on-the-spot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/notification-centres/previews/answer-on-the-spot-phone.jpg)
 
 ## Anatomy
 
@@ -81,19 +81,19 @@ The answers are under the question, wide and 44 px high: yes and no side by side
 
 ## The same job elsewhere
 
-- phone: The same two answers under the notification on the lock screen, after unlocking. See [Peek and Drag Lock Screen](https://mj1618.github.io/handfeel-ui-library/components/phone/peek-hold-notifications/component.json): Hold a glowing icon on a sleeping screen to read the message, then drag it to reply, archive, open or dismiss. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/peek-hold-notifications/)
+- phone: The same two answers under the notification on the lock screen, after unlocking. See [Peek and Drag Lock Screen](https://mj1618.github.io/handfeel-ux-library/components/phone/peek-hold-notifications/component.json): Hold a glowing icon on a sleeping screen to read the message, then drag it to reply, archive, open or dismiss. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/peek-hold-notifications/)
 - watch: The question, Yes and No on one screen. A no sends a usual reason from a short list.
 - voice: It reads the question and the fact, takes yes or no, and says back what it will send before it sends it.
 - email: Two links that open the request with the answer chosen, and ask for one confirming press. A mail scanner must not be able to say yes.
 
 ## Also consider
 
-- [Approve, reject or ask](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
-- [Notification bell dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/list-from-the-bell.md): A list opens under the bell, new ones first. Press one to go there.
-- [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
-- Alternative to [Required action banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
-- Alternative to [Admin approval: ask an administrator](https://mj1618.github.io/handfeel-ui-library/index/types/app-authorisation/admin-must-agree.md) in Allow an app to use your account (OAuth consent): A member sends a request with a reason; an administrator allows or declines it.
-- Alternative to [Meeting notification with Join and Running late](https://mj1618.github.io/handfeel-ui-library/index/types/call-set-up/notification-with-join.md) in Joining a call: A notification two minutes before: join, or tell the others you are late.
+- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- [Notification bell dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/list-from-the-bell.md): A list opens under the bell, new ones first. Press one to go there.
+- [One-at-a-time review](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- Alternative to [Required action banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
+- Alternative to [Admin approval: ask an administrator](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/admin-must-agree.md) in Allow an app to use your account (OAuth consent): A member sends a request with a reason; an administrator allows or declines it.
+- Alternative to [Meeting notification with Join and Running late](https://mj1618.github.io/handfeel-ux-library/index/types/call-set-up/notification-with-join.md) in Joining a call: A notification two minutes before: join, or tell the others you are late.
 
 ## Tested by agents, not by people
 

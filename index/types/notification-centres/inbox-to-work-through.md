@@ -3,7 +3,7 @@
 
 A list with the open item beside it. Mark each one Done or Later.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres.md
 Rebuild it with the product's own components. 
 
 - Best for: People who get dozens a day and answer for each one: project leads, support, editors, maintainers
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Every item ends somewhere, and the list can reach zero; The whole thread is beside the list, so nothing has to be opened and closed; One key per item for people who do this every morning
 - Costs: A page people must visit and learn: Done is not the same as read; Needs room, so on a phone it becomes one item at a time; Large to build: three places, return times, undo, keys, and a detail view for every kind of item
 - Seen in: Linear (Inbox), GitHub (notification inbox with Done and Saved)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/inbox-to-work-through.html (add `?state=open-item`, `?state=later`, `?state=many`, `?state=nothing-left`, `?state=taken-down`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/inbox-to-work-through.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/inbox-to-work-through-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/notification-centres/inbox-to-work-through.html (add `?state=open-item`, `?state=later`, `?state=many`, `?state=nothing-left`, `?state=taken-down`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/notification-centres/previews/inbox-to-work-through.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/notification-centres/previews/inbox-to-work-through-phone.jpg)
 
 ## Anatomy
 
@@ -84,20 +84,20 @@ The list is one screen, with the line under each title on two lines, the item th
 
 ## The same job elsewhere
 
-- phone: In the list: a short swipe for Done, the other way for Later. Keep the two buttons on the item itself. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/)
+- phone: In the list: a short swipe for Done, the other way for Later. Keep the two buttons on the item itself. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
 - watch: One item per screen with Done and Later as the only two buttons.
 - terminal: The same two panes and the same letters: J, K, E, H, Z.
 - tablet: Both panes in landscape. In portrait the list slides over the item.
 
 ## Also consider
 
-- [Notification bell dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/list-from-the-bell.md): A list opens under the bell, new ones first. Press one to go there.
-- [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
-- [Snooze until date or reply](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/later-with-a-date.md) in Work queues and triage: Put a row away until a day you choose. It comes back sooner if the person writes.
-- [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- Alternative to [Task-first dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
-- Alternative to [Queue with reasons](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
-- Alternative to [All caught up state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/all-done.md) in Empty states: Says that everything is done, and asks for nothing.
+- [Notification bell dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/list-from-the-bell.md): A list opens under the bell, new ones first. Press one to go there.
+- [One-at-a-time review](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- [Snooze until date or reply](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/later-with-a-date.md) in Work queues and triage: Put a row away until a day you choose. It comes back sooner if the person writes.
+- [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- Alternative to [Task-first dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
+- Alternative to [Queue with reasons](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
+- Alternative to [All caught up state](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/all-done.md) in Empty states: Says that everything is done, and asks for nothing.
 
 ## Tested by agents, not by people
 

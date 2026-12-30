@@ -3,7 +3,7 @@
 
 Conditions in small text under the button, behind a star, in numbered notes or at the foot.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/names-ids-in-text.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/names-ids-in-text.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Prices, trials, offers, claims with a source, legal lines
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The main message stays short; People who want to check can; Conditions are found at the figure they belong to
 - Costs: Easily overlooked, and regulators know it; Each note is a promise somebody has to keep up to date
 - Seen in: littlefoot opens numbered notes at the line instead of jumping to the end, WordPress has a block that collects numbered notes at the end of a page, The HTML small element is meant for side comments, copyright and legal text
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/names-ids-in-text/small-print-and-footnotes.html (add `?state=note-open`, `?state=conditions-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/names-ids-in-text/previews/small-print-and-footnotes.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/names-ids-in-text/previews/small-print-and-footnotes-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/names-ids-in-text/small-print-and-footnotes.html (add `?state=note-open`, `?state=conditions-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/names-ids-in-text/previews/small-print-and-footnotes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/names-ids-in-text/previews/small-print-and-footnotes-phone.jpg)
 
 ## Anatomy
 
@@ -74,6 +74,6 @@ Same places. Numbers are 32 px wide, the note keeps 16 px to the edges. Small pr
 
 ## Also consider
 
-- [Article with margin notes (sidenotes)](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/article-with-margin-notes.md) in Article and blog post pages: Footnotes stand in the margin, next to the line they belong to.
-- [Definition inside the sentence](https://mj1618.github.io/handfeel-ui-library/index/types/names-ids-in-text/inline-definition.md): Press the word and its meaning joins the sentence; the text moves on to make room.
-- [Plain summary beside legal text](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/plain-summary-beside-legal-text.md) in Legal and policy pages: Each section has a short everyday summary next to the exact words.
+- [Article with margin notes (sidenotes)](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/article-with-margin-notes.md) in Article and blog post pages: Footnotes stand in the margin, next to the line they belong to.
+- [Definition inside the sentence](https://mj1618.github.io/handfeel-ux-library/index/types/names-ids-in-text/inline-definition.md): Press the word and its meaning joins the sentence; the text moves on to make room.
+- [Plain summary beside legal text](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages/plain-summary-beside-legal-text.md) in Legal and policy pages: Each section has a short everyday summary next to the exact words.

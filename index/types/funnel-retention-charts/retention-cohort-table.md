@@ -3,7 +3,7 @@
 
 One row per month joined; cells show how many still pay after 1, 2, 3 months.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/funnel-retention-charts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/funnel-retention-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Subscriptions, memberships, apps and shops that live from people who come back.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows if newer customers are better than older ones; Exact figures for every group and age; A press gives the people who left
 - Costs: Has to be learned once: read down, not along; Wide: scrolls sideways on a phone; The newest rows are nearly empty
 - Seen in: Google Analytics, Mixpanel, PostHog, Shopify, Stripe
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/funnel-retention-charts/retention-cohort-table.html (add `?state=cell-open`, `?state=customers`, `?state=small-groups`, `?state=first-months`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/funnel-retention-charts/previews/retention-cohort-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/funnel-retention-charts/previews/retention-cohort-table-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/funnel-retention-charts/retention-cohort-table.html (add `?state=cell-open`, `?state=customers`, `?state=small-groups`, `?state=first-months`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/funnel-retention-charts/previews/retention-cohort-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/funnel-retention-charts/previews/retention-cohort-table-phone.jpg)
 
 ## Anatomy
 
@@ -81,12 +81,12 @@ The first column stays, the months scroll sideways and the fifth is cut off at t
 - phone: The table with a fixed first column, or the retention curve, which fits without scrolling.
 - tablet: The whole table in landscape.
 - tv: Too fine for a wall. Show the retention curve instead.
-- desktop: For far larger grids: draw a box around a strange patch and see what is different there. See [Heatmap Outlier Explainer](https://mj1618.github.io/handfeel-ui-library/components/desktop/heatmap-outlier-explainer/component.json): Draw a box around a strange patch on a latency heatmap and see which fields make those requests different. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/heatmap-outlier-explainer/)
+- desktop: For far larger grids: draw a box around a strange patch and see what is different there. See [Heatmap Outlier Explainer](https://mj1618.github.io/handfeel-ux-library/components/desktop/heatmap-outlier-explainer/component.json): Draw a box around a strange patch on a latency heatmap and see which fields make those requests different. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/heatmap-outlier-explainer/)
 - voice: One comparison: of customers since July, 77 percent stay three months. Before it was 70.
 
 ## Also consider
 
-- [Retention curve](https://mj1618.github.io/handfeel-ui-library/index/types/funnel-retention-charts/retention-curve.md): Lines fall from 100% as customers leave; the 50% line shows when half are gone.
-- [Cohort retention page](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen/cohort-retention-page.md) in Analytics screens: One row per sign-up week shows how many are still active; press a figure to see who.
-- [Inactive customer alerts](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/gone-quiet.md) in To-do cards and insights: Lists regulars who are late against their own habit, with the message ready to send.
-- Alternative to [Matrix heat map](https://mj1618.github.io/handfeel-ui-library/index/types/pattern-charts/matrix-heatmap.md) in Heat maps, scatter plots and histograms: One list down, one across, a number in each cell, shaded by how strong the pair is.
+- [Retention curve](https://mj1618.github.io/handfeel-ux-library/index/types/funnel-retention-charts/retention-curve.md): Lines fall from 100% as customers leave; the 50% line shows when half are gone.
+- [Cohort retention page](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-screen/cohort-retention-page.md) in Analytics screens: One row per sign-up week shows how many are still active; press a figure to see who.
+- [Inactive customer alerts](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/gone-quiet.md) in To-do cards and insights: Lists regulars who are late against their own habit, with the message ready to send.
+- Alternative to [Matrix heat map](https://mj1618.github.io/handfeel-ux-library/index/types/pattern-charts/matrix-heatmap.md) in Heat maps, scatter plots and histograms: One list down, one across, a number in each cell, shaded by how strong the pair is.

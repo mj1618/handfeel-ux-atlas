@@ -3,7 +3,7 @@
 
 Fill in a sentence to ask a question, then save the chart with what you found.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/analytics-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Analysts and team leads who answer one question and send the answer to people who will not open a dashboard
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The question can be read as a sentence; The finding is the title, so readers get the answer first; Figures are quoted with a press, not typed
 - Costs: You have to know which split to try; One question per page; Kept figures grow old: the date has to be visible
 - Seen in: Mixpanel Insights (metric, breakdown, chart and table), Mixpanel Boards (text beside reports), Looker Explore (starter questions on a blank report)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/analytics-screen/single-report-explorer.html (add `?state=empty`, `?state=too-few`, `?state=shared`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/analytics-screen/previews/single-report-explorer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/analytics-screen/previews/single-report-explorer-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/analytics-screen/single-report-explorer.html (add `?state=empty`, `?state=too-few`, `?state=shared`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/analytics-screen/previews/single-report-explorer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/analytics-screen/previews/single-report-explorer-phone.jpg)
 
 ## Anatomy
 
@@ -84,8 +84,8 @@ The sentence wraps over three lines and stays above the answer. Lines have no na
 
 ## Also consider
 
-- [Metric explorer](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-explorer.md) in Analytics report pages: Pick a measure, a split and limits at the side. One large chart answers.
-- [Analysis notebook](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/analysis-notebook.md) in Analytics report pages: A document of text and live charts that explains one question from top to bottom.
-- [Metric and dimension report builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/choose-the-parts.md) in Report builders: Pick a measure, a split and filters in a side panel; the chart follows at once.
-- [Report templates by question](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/start-from-a-question.md) in Report builders: A gallery of ready questions, each with a picture of your own data; pick one and adjust it.
-- Alternative to [Filterable analytics overview](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen/filterable-analytics-overview.md): Four figures, one chart and four lists; press any row to narrow the whole page.
+- [Metric explorer](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/metric-explorer.md) in Analytics report pages: Pick a measure, a split and limits at the side. One large chart answers.
+- [Analysis notebook](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/analysis-notebook.md) in Analytics report pages: A document of text and live charts that explains one question from top to bottom.
+- [Metric and dimension report builder](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/choose-the-parts.md) in Report builders: Pick a measure, a split and filters in a side panel; the chart follows at once.
+- [Report templates by question](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/start-from-a-question.md) in Report builders: A gallery of ready questions, each with a picture of your own data; pick one and adjust it.
+- Alternative to [Filterable analytics overview](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-screen/filterable-analytics-overview.md): Four figures, one chart and four lists; press any row to narrow the whole page.

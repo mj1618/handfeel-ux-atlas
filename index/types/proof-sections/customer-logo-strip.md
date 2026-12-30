@@ -3,7 +3,7 @@
 
 A row of customer logos under one sentence; press a logo to see who they are.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: Right below the hero of nearly any business product, once about six customers have said yes
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Read in a second, without a press; Takes one low row, so it fits under the hero; The trade below each logo helps when the name is unknown; Easy to build and to keep up
 - Costs: Proves only that they are customers, not that they are happy; Needs written permission for each logo; Details behind a press are missed by most visitors; Unknown names say little on their own
 - Seen in: Stripe (logos link to stories), Notion (row of logos above the stories), Linear (names with their trade)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/customer-logo-strip.html (add `?state=open`, `?state=names-only`, `?state=few`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/customer-logo-strip.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/customer-logo-strip-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/proof-sections/customer-logo-strip.html (add `?state=open`, `?state=names-only`, `?state=few`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/proof-sections/previews/customer-logo-strip.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/proof-sections/previews/customer-logo-strip-phone.jpg)
 
 ## Anatomy
 
@@ -81,12 +81,12 @@ Two columns and three rows, heading at the left. The details come up from the bo
 
 ## Also consider
 
-- [Testimonial tabs](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/testimonial-tabs.md): Press the customer most like you; one large quote and one figure change below.
-- [Stats strip with sources](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/figures-that-hold.md): Four large figures in a row; press "How we count" to see what each one is based on.
-- [Customer story index with filters](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/story-index-with-filters.md) in Case study and customer story pages: Lists all stories as cards; filter by trade, size and use to find one like you.
-- Alternative to [Company logo with fallback](https://mj1618.github.io/handfeel-ui-library/index/types/icons-logos/partner-logo-with-fallback.md) in Icons, logos and illustrations: Logos of other firms in equal boxes, with two letters when there is none.
-- Alternative to [Integrations section](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/integrations-section.md) in Feature sections: A grid of the other tools it works with, each with one line, and a search for your own.
-- Alternative to [Avatar stack with count](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/faces-and-a-number.md): A few overlapping faces and one number: others already use this. Press to see who they are.
+- [Testimonial tabs](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/testimonial-tabs.md): Press the customer most like you; one large quote and one figure change below.
+- [Stats strip with sources](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/figures-that-hold.md): Four large figures in a row; press "How we count" to see what each one is based on.
+- [Customer story index with filters](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages/story-index-with-filters.md) in Case study and customer story pages: Lists all stories as cards; filter by trade, size and use to find one like you.
+- Alternative to [Company logo with fallback](https://mj1618.github.io/handfeel-ux-library/index/types/icons-logos/partner-logo-with-fallback.md) in Icons, logos and illustrations: Logos of other firms in equal boxes, with two letters when there is none.
+- Alternative to [Integrations section](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/integrations-section.md) in Feature sections: A grid of the other tools it works with, each with one line, and a search for your own.
+- Alternative to [Avatar stack with count](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/faces-and-a-number.md): A few overlapping faces and one number: others already use this. Press to see who they are.
 
 ## Tested by agents, not by people
 

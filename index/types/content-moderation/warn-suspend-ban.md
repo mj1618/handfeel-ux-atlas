@@ -3,7 +3,7 @@
 
 Four steps as cards: what each takes away, for how long, and the message sent.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/content-moderation.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-moderation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: After a removal, when the same person does it again.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Milder steps are in view before the hard one; The end date is worked out and shown; You read the message before it goes
 - Costs: One more page after each removal; Needs written rules on what follows what; A clever person opens a new account
 - Seen in: Mastodon, Discourse, Reddit
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/content-moderation/warn-suspend-ban.html (add `?state=warned`, `?state=banned`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/content-moderation/previews/warn-suspend-ban.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/content-moderation/previews/warn-suspend-ban-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/content-moderation/warn-suspend-ban.html (add `?state=warned`, `?state=banned`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/content-moderation/previews/warn-suspend-ban.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/content-moderation/previews/warn-suspend-ban-phone.jpg)
 
 ## Anatomy
 
@@ -71,11 +71,11 @@ Cards, length, then message, one below the other. Both buttons stay at the botto
 
 ## The same job elsewhere
 
-- desktop: In live chat: pull the message, further means longer. See [Drag-Distance Chat Moderation](https://mj1618.github.io/handfeel-ui-library/components/desktop/drag-severity-moderation/component.json): Grab a chat message and drag: a little deletes it, further times the person out for longer, all the way bans them. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/drag-severity-moderation/)
+- desktop: In live chat: pull the message, further means longer. See [Drag-Distance Chat Moderation](https://mj1618.github.io/handfeel-ux-library/components/desktop/drag-severity-moderation/component.json): Grab a chat message and drag: a little deletes it, further times the person out for longer, all the way bans them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/drag-severity-moderation/)
 - phone: The same page, or a sheet with the four steps.
 
 ## Also consider
 
-- [Moderation case page](https://mj1618.github.io/handfeel-ui-library/index/types/content-moderation/moderation-case-page.md): One reported post with its thread, all reports, the person’s past and the rule beside it.
-- [Roles and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md): Decide who may see and do what, and check that it is right.
-- [Team members and invitations](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md): See who has access, let people in, and take access away cleanly.
+- [Moderation case page](https://mj1618.github.io/handfeel-ux-library/index/types/content-moderation/moderation-case-page.md): One reported post with its thread, all reports, the person’s past and the rule beside it.
+- [Roles and permissions](https://mj1618.github.io/handfeel-ux-library/index/types/permissions.md): Decide who may see and do what, and check that it is right.
+- [Team members and invitations](https://mj1618.github.io/handfeel-ux-library/index/types/team-members.md): See who has access, let people in, and take access away cleanly.

@@ -3,7 +3,7 @@
 
 A strip at the top of the phone page that gets the app, or opens it if you have it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Services people come back to: bookings, banking, orders, tickets
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Offers the app and leaves the page usable; Open lands on the same booking; The browser’s own form is trusted and needs one line of code
 - Costs: Pushes the page down by 56 to 76 px; Most visitors close it; The browser’s own form cannot be changed and exists in one browser
 - Seen in: Safari Smart App Banner, GOV.UK (App Promo Banner)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/quick-contact-marks/smart-app-banner.html (add `?state=installing`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/quick-contact-marks/previews/smart-app-banner.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/quick-contact-marks/previews/smart-app-banner-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/quick-contact-marks/smart-app-banner.html (add `?state=installing`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/quick-contact-marks/previews/smart-app-banner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/quick-contact-marks/previews/smart-app-banner-phone.jpg)
 
 ## Anatomy
 
@@ -65,14 +65,14 @@ This is the phone form. In the demo three phones stand side by side on a wide sc
 
 ## The same job elsewhere
 
-- desktop: No strip. Badges and a QR code in the footer or on the app page. See [App store badges](https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks/app-store-badges.md): Two known buttons lead to the stores; on a computer a QR code brings you to your phone.
-- phone: For a link in a message: ask once before the page. See [Open in app or continue in browser](https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks/open-in-app-page.md): A link asks once: open this booking in the app, or continue here in the browser?
+- desktop: No strip. Badges and a QR code in the footer or on the app page. See [App store badges](https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks/app-store-badges.md): Two known buttons lead to the stores; on a computer a QR code brings you to your phone.
+- phone: For a link in a message: ask once before the page. See [Open in app or continue in browser](https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks/open-in-app-page.md): A link asks once: open this booking in the app, or continue here in the browser?
 - tablet: The same strip, only when the app has a tablet form.
-- Equivalent to [Download button for this device](https://mj1618.github.io/handfeel-ui-library/index/types/download-pages/this-device-button.md) in Download pages: One big button already names your system; other devices stand below.
+- Equivalent to [Download button for this device](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages/this-device-button.md) in Download pages: One big button already names your system; other devices stand below.
 
 ## Also consider
 
-- [Open in app or continue in browser](https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks/open-in-app-page.md): A link asks once: open this booking in the app, or continue here in the browser?
-- [App store badges](https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks/app-store-badges.md): Two known buttons lead to the stores; on a computer a QR code brings you to your phone.
-- [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
-- Alternative to [Install box with pictures (PWA)](https://mj1618.github.io/handfeel-ui-library/index/types/download-pages/install-box-with-pictures.md) in Download pages: The browser asks “Install?” with the app’s icon, a line of text and pictures to swipe.
+- [Open in app or continue in browser](https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks/open-in-app-page.md): A link asks once: open this booking in the app, or continue here in the browser?
+- [App store badges](https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks/app-store-badges.md): Two known buttons lead to the stores; on a computer a QR code brings you to your phone.
+- [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
+- Alternative to [Install box with pictures (PWA)](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages/install-box-with-pictures.md) in Download pages: The browser asks “Install?” with the app’s icon, a line of text and pictures to swipe.

@@ -3,7 +3,7 @@
 
 A few licences shared by many: see who has one, take a free one or wait in line.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/seats-licences.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/seats-licences.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Costly tools that each person uses for an hour now and then: design, simulation, report builders.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Far fewer licences than people; Who has one is visible, so people sort it out; Peak use shows whether one more is worth it
 - Costs: Somebody has to wait sometimes; Needs to know who is really working; Shows colleagues when others are quiet
 - Seen in: Engineering and design tools with a licence server
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/seats-licences/floating-licences.html (add `?state=one-free`, `?state=in-line`, `?state=your-turn`, `?state=using`, `?state=owner`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/seats-licences/previews/floating-licences.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/seats-licences/previews/floating-licences-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/floating-licences.html (add `?state=one-free`, `?state=in-line`, `?state=your-turn`, `?state=using`, `?state=owner`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/previews/floating-licences.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/previews/floating-licences-phone.jpg)
 
 ## Anatomy
 
@@ -75,6 +75,6 @@ The list keeps person and state on one line, with Ask below it. The turn comes a
 
 ## Also consider
 
-- [Seat pool](https://mj1618.github.io/handfeel-ui-library/index/types/seats-licences/seat-pool.md): Seats bought, in use and free on top; give or take back a seat in each row below.
-- [Seat request and approval](https://mj1618.github.io/handfeel-ui-library/index/types/seats-licences/seat-requests.md): Someone without a seat asks where they are stuck; the owner says yes with the price in view.
-- [Hold timer](https://mj1618.github.io/handfeel-ui-library/index/types/countdowns/booking-hold-timer.md) in Countdowns and time left: “We hold this time for 7:42 minutes”, with a button for more time before it ends.
+- [Seat pool](https://mj1618.github.io/handfeel-ux-library/index/types/seats-licences/seat-pool.md): Seats bought, in use and free on top; give or take back a seat in each row below.
+- [Seat request and approval](https://mj1618.github.io/handfeel-ux-library/index/types/seats-licences/seat-requests.md): Someone without a seat asks where they are stuck; the owner says yes with the price in view.
+- [Hold timer](https://mj1618.github.io/handfeel-ux-library/index/types/countdowns/booking-hold-timer.md) in Countdowns and time left: “We hold this time for 7:42 minutes”, with a button for more time before it ends.

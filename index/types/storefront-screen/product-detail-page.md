@@ -3,7 +3,7 @@
 
 One product in full: pictures and choices first, then every question answered in order.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/storefront-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Goods that need explaining, higher prices, and visitors who come straight from a search or an advert.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Price, size, arrival day and refund are answered before the button; The button and the choice stay in reach on a long page; Sold out still leads somewhere: an email or the closest product
 - Costs: Needs real writing, pictures and reviews for every product; Slow for somebody who wants five different things; A long page on a phone
 - Seen in: Preline product detail blocks, Shops in the Baymard benchmark
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/storefront-screen/product-detail-page.html (add `?state=one-size-out`, `?state=sold-out`, `?state=added`, `?state=paid`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/storefront-screen/previews/product-detail-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/storefront-screen/previews/product-detail-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/storefront-screen/product-detail-page.html (add `?state=one-size-out`, `?state=sold-out`, `?state=added`, `?state=paid`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/storefront-screen/previews/product-detail-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/storefront-screen/previews/product-detail-page-phone.jpg)
 
 ## Anatomy
 
@@ -84,16 +84,16 @@ One column: picture, sentence, choices. When the button is not in view, a bar at
 ## The same job elsewhere
 
 - phone: The same page with a bar for sum and Add at the bottom.
-- phone: A sheet over the list: price and Add when low, the full story when pulled up. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/)
-- tv: Large picture, one sentence, price and "Send to my phone". See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/)
+- phone: A sheet over the list: price and Add when low, the full story when pulled up. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/)
+- tv: Large picture, one sentence, price and "Send to my phone". See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
 - kiosk: Scan the shelf label to see taste, stock and price on the screen.
 
 ## Also consider
 
-- [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/gallery-with-sticky-buy-box.md) in Product pages: Pictures at the left. Price, choices and button stay in view at the right.
-- [Specification-first product page](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/specification-first-product-page.md) in Product pages: Measurements, a fit check and documents come first. The picture is small.
-- [Scrolling story product page](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/scrolling-story-product-page.md) in Product pages: Scroll through one reason at a time. The price and buy button stay on top.
-- [Product listing with cart drawer](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/product-listing-with-cart-drawer.md): Filter a grid of products. Add one, and the basket slides in with the total.
+- [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/gallery-with-sticky-buy-box.md) in Product pages: Pictures at the left. Price, choices and button stay in view at the right.
+- [Specification-first product page](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/specification-first-product-page.md) in Product pages: Measurements, a fit check and documents come first. The picture is small.
+- [Scrolling story product page](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/scrolling-story-product-page.md) in Product pages: Scroll through one reason at a time. The price and buy button stay on top.
+- [Product listing with cart drawer](https://mj1618.github.io/handfeel-ux-library/index/types/storefront-screen/product-listing-with-cart-drawer.md): Filter a grid of products. Add one, and the basket slides in with the total.
 
 ## Tested by agents, not by people
 

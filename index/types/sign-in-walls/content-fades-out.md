@@ -3,7 +3,7 @@
 
 Read the first part. The text fades into a box, and the rest opens there with your email.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long guides, reports and news where a sample shows the worth.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People have read something before they are asked; The rest opens in the same place, without another page; Search engines can still list the page
 - Costs: Feels like a trick when the title promised an answer; Lowers how many finish reading; The closed part must be kept out of the page and marked for search engines
 - Seen in: News publishers, whose free lead before the wall Google calls good practice
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-walls/content-fades-out.html (add `?state=code`, `?state=wrong-code`, `?state=open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-walls/previews/content-fades-out.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-walls/previews/content-fades-out-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-walls/content-fades-out.html (add `?state=code`, `?state=wrong-code`, `?state=open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-walls/previews/content-fades-out.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-walls/previews/content-fades-out-phone.jpg)
 
 ## Anatomy
 
@@ -72,10 +72,10 @@ Three faded lines instead of five, so the box shows sooner. Field and button und
 
 - phone: The same, with a shorter fade.
 - email: A newsletter ends after the first part with one link, which opens the article for that reader without signing in.
-- eink: The sample ends on its own page, and the last page asks. See [Sign-in on an e-reader](https://mj1618.github.io/handfeel-ui-library/components/eink/sign-in-on-eink/component.json): The code stays on the page while you enter it elsewhere. No countdown, no blinking, just a time. [Demo](https://mj1618.github.io/handfeel-ui-library/components/eink/sign-in-on-eink/)
+- eink: The sample ends on its own page, and the last page asks. See [Sign-in on an e-reader](https://mj1618.github.io/handfeel-ux-library/components/eink/sign-in-on-eink/component.json): The code stays on the page while you enter it elsewhere. No countdown, no blinking, just a time. [Demo](https://mj1618.github.io/handfeel-ux-library/components/eink/sign-in-on-eink/)
 
 ## Also consider
 
-- [Login wall (message in place of the content)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls/message-in-place-of-content.md): The page says what is behind it and why, with sign in and join beside it.
-- [Single-column article](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
-- [Sign-in dialog](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls/sign-in-dialog.md): A dialog over the page. Sign in, and the button you pressed does its work.
+- [Login wall (message in place of the content)](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls/message-in-place-of-content.md): The page says what is behind it and why, with sign in and join beside it.
+- [Single-column article](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
+- [Sign-in dialog](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls/sign-in-dialog.md): A dialog over the page. Sign in, and the button you pressed does its work.

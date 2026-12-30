@@ -3,7 +3,7 @@
 
 One question, beside it a numbered map of all: answered, open, marked. Hand in once.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/quizzes.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/quizzes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tests that count: certificates, licences, courses, hiring, yearly compliance, 15 questions and more
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Skip a hard question and find it again with one press; The map shows at a glance what is still open; A review page catches gaps before it is too late; Survives a lost connection and the end of time
 - Costs: Feels like an exam, even when it is not one; Many parts on the screen beside the question; On a phone the map needs an extra press; Most rules to settle: time, extra time, tries, when the result comes
 - Seen in: College Board Bluebook, Moodle, Microsoft certification exams
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/quizzes/test-with-question-navigator.html (add `?state=start`, `?state=time-low`, `?state=offline`, `?state=review`, `?state=time-up`, `?state=handed-in`, `?state=sent-later`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/quizzes/previews/test-with-question-navigator.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/quizzes/previews/test-with-question-navigator-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/quizzes/test-with-question-navigator.html (add `?state=start`, `?state=time-low`, `?state=offline`, `?state=review`, `?state=time-up`, `?state=handed-in`, `?state=sent-later`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/quizzes/previews/test-with-question-navigator.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/quizzes/previews/test-with-question-navigator-phone.jpg)
 
 ## Anatomy
 
@@ -94,8 +94,8 @@ The map is a sheet from the bottom. A bar at the bottom holds Back, â€œ9 of 20â€
 
 ## Also consider
 
-- [Quiz on one page](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes/one-page-quiz.md): All questions stand on one page like a form. Hand in once, then see each one marked.
-- [Results with targeted practice](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes/results-with-targeted-practice.md): The result lists topics, weakest first. One button starts a short round on that topic.
-- [Task list form](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
-- [Review and submit step](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
-- Alternative to [Grade by question](https://mj1618.github.io/handfeel-ui-library/index/types/education-screen/grade-by-question.md) in Education screens: One question, all answers. Those that say the same are in one group and get points together.
+- [Quiz on one page](https://mj1618.github.io/handfeel-ux-library/index/types/quizzes/one-page-quiz.md): All questions stand on one page like a form. Hand in once, then see each one marked.
+- [Results with targeted practice](https://mj1618.github.io/handfeel-ux-library/index/types/quizzes/results-with-targeted-practice.md): The result lists topics, weakest first. One button starts a short round on that topic.
+- [Task list form](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
+- [Review and submit step](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
+- Alternative to [Grade by question](https://mj1618.github.io/handfeel-ux-library/index/types/education-screen/grade-by-question.md) in Education screens: One question, all answers. Those that say the same are in one group and get points together.

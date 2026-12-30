@@ -3,7 +3,7 @@
 
 Who she is on the left, her next free times on the right; book without leaving the page.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/staff-profile-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Doctors, dentists, advisers, physiotherapists, agents: anybody who can be booked online
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A time in two presses and two fields; Answers “when?” before anything else; What she does not do is said, with the right colleague
 - Costs: Needs a calendar that is always right; Says little about quality; Looks bad when she is full, so that case needs its own form
 - Seen in: Doccure (template for clinics), Preply (times beside each tutor)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/staff-profile-pages/profile-with-free-times.html (add `?state=details`, `?state=taken`, `?state=full`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/staff-profile-pages/previews/profile-with-free-times.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/staff-profile-pages/previews/profile-with-free-times-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/staff-profile-pages/profile-with-free-times.html (add `?state=details`, `?state=taken`, `?state=full`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/staff-profile-pages/previews/profile-with-free-times.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/staff-profile-pages/previews/profile-with-free-times-phone.jpg)
 
 ## Anatomy
 
@@ -73,16 +73,16 @@ Name and facts, then the times, then the rest. When the times are out of view a 
 
 ## The same job elsewhere
 
-- phone: The person as a header, the next times as large buttons, booking as a sheet. See [Next available slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
-- tablet: At a reception desk: the person on the left, the whole week on the right. See [Week availability grid](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/week-in-columns.md) in Booking pages and time slots: Seven days side by side with all free times, so the whole week is seen at once.
+- phone: The person as a header, the next times as large buttons, booking as a sheet. See [Next available slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
+- tablet: At a reception desk: the person on the left, the whole week on the right. See [Week availability grid](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/week-in-columns.md) in Booking pages and time slots: Seven days side by side with all free times, so the whole week is seen at once.
 - voice: “The next call with Helen is today at 2:20. Shall I take it?”.
 - print: A page on the clinic wall with a code that opens the times.
 
 ## Also consider
 
-- [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
-- [Next free appointment line](https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks/next-free-appointment-line.md) in Call bars, app badges and open-now marks: Under the title stands the next free time with a button that books it.
-- [Booking calendar on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/booking-first-page.md) in Small business website pages: The next free times are on the first screen. Press one, add name and mobile, done.
-- [Reviews-first profile](https://mj1618.github.io/handfeel-ui-library/index/types/staff-profile-pages/reviews-first-profile.md): Score, how it was made and what clients wrote; filter to cases like yours, then book.
-- Alternative to [Credentials and cases profile](https://mj1618.github.io/handfeel-ui-library/index/types/staff-profile-pages/credentials-and-cases-profile.md): Closed cases with their results first, then training; press “Mine is similar” to ask about one.
-- Alternative to [Video introduction profile](https://mj1618.github.io/handfeel-ui-library/index/types/staff-profile-pages/video-introduction-profile.md): Hear the person for 52 seconds: four questions, captions, and the next times below.
+- [Calendar then time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
+- [Next free appointment line](https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks/next-free-appointment-line.md) in Call bars, app badges and open-now marks: Under the title stands the next free time with a button that books it.
+- [Booking calendar on the home page](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/booking-first-page.md) in Small business website pages: The next free times are on the first screen. Press one, add name and mobile, done.
+- [Reviews-first profile](https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages/reviews-first-profile.md): Score, how it was made and what clients wrote; filter to cases like yours, then book.
+- Alternative to [Credentials and cases profile](https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages/credentials-and-cases-profile.md): Closed cases with their results first, then training; press “Mine is similar” to ask about one.
+- Alternative to [Video introduction profile](https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages/video-introduction-profile.md): Hear the person for 52 seconds: four questions, captions, and the next times below.

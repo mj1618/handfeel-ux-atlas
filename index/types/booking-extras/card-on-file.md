@@ -3,7 +3,7 @@
 
 Pay nothing today. A bar with real dates shows what a late cancel costs, then you leave a card.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/booking-extras.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/booking-extras.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics, salons, restaurants and studios where empty places hurt and the price is only known or paid on the day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People pay nothing until they were there; What cancelling costs is known before the card is typed; The fee can be charged without chasing anybody
 - Costs: Some leave when a card is asked for at $0; You need a payment provider that can keep a card; Old cards fail months later
 - Seen in: Square, Fresha, Acuity Scheduling
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/booking-extras/card-on-file.html (add `?state=short-notice`, `?state=saved-card`, `?state=card-declined`, `?state=booked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/booking-extras/previews/card-on-file.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/booking-extras/previews/card-on-file-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-extras/card-on-file.html (add `?state=short-notice`, `?state=saved-card`, `?state=card-declined`, `?state=booked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-extras/previews/card-on-file.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-extras/previews/card-on-file-phone.jpg)
 
 ## Anatomy
 
@@ -79,7 +79,7 @@ The bar becomes three rows with a coloured edge: moment at the left, amount at t
 
 ## Also consider
 
-- [Pay in full, a deposit, or later](https://mj1618.github.io/handfeel-ui-library/index/types/booking-extras/full-deposit-or-later.md): Three rows say what you pay today and what is left for the day. Choose one and book.
-- [Cancellation and no-show policy settings](https://mj1618.github.io/handfeel-ui-library/index/types/booking-extras/cancellation-policy-editor.md): Set fee steps by time before, and a card or deposit. Beside it stands what clients will read.
-- [Reschedule or cancel with impact](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/move-or-cancel.md) in Event forms and repeats: Choose a new time or cancel, and see beside it who is affected, the fee and the message.
-- [Payment fields](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields.md): Let someone pay by card or another way, without typing errors or doubt.
+- [Pay in full, a deposit, or later](https://mj1618.github.io/handfeel-ux-library/index/types/booking-extras/full-deposit-or-later.md): Three rows say what you pay today and what is left for the day. Choose one and book.
+- [Cancellation and no-show policy settings](https://mj1618.github.io/handfeel-ux-library/index/types/booking-extras/cancellation-policy-editor.md): Set fee steps by time before, and a card or deposit. Beside it stands what clients will read.
+- [Reschedule or cancel with impact](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/move-or-cancel.md) in Event forms and repeats: Choose a new time or cancel, and see beside it who is affected, the fee and the message.
+- [Payment fields](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields.md): Let someone pay by card or another way, without typing errors or doubt.

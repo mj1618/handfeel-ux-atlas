@@ -3,7 +3,7 @@
 
 On saving, choose how far the change reaches and see the dates it changes.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Calendars, rosters, bookings and bills where single dates of a series are edited or deleted.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No surprise: every date is listed before it changes; The button carries the number; Dates moved by hand are safe
 - Costs: One more step on every save; The series has to be split in two behind the scenes
 - Seen in: Google Calendar
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/this-later-or-all.html (add `?state=later-ones`, `?state=another-day`, `?state=delete`, `?state=before-saving`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/previews/this-later-or-all.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/previews/this-later-or-all-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/this-later-or-all.html (add `?state=later-ones`, `?state=another-day`, `?state=delete`, `?state=before-saving`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/previews/this-later-or-all.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/previews/this-later-or-all-phone.jpg)
 
 ## Anatomy
 
@@ -81,6 +81,6 @@ A sheet from the bottom: the three choices first, the dates below, and the butto
 
 ## Also consider
 
-- [Reschedule or cancel with impact](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/move-or-cancel.md) in Event forms and repeats: Choose a new time or cancel, and see beside it who is affected, the fee and the message.
-- [Recurrence editor with date preview](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/repeats-as-dates.md) in Event forms and repeats: Set how often it repeats and see every real date beside it. Fix the odd one right there.
-- [Repeat menu with a custom rule](https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules/common-then-custom.md): Pick a common repeat made from the date, such as every Tuesday, or open Custom.
+- [Reschedule or cancel with impact](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/move-or-cancel.md) in Event forms and repeats: Choose a new time or cancel, and see beside it who is affected, the fee and the message.
+- [Recurrence editor with date preview](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/repeats-as-dates.md) in Event forms and repeats: Set how often it repeats and see every real date beside it. Fix the odd one right there.
+- [Repeat menu with a custom rule](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/common-then-custom.md): Pick a common repeat made from the date, such as every Tuesday, or open Custom.

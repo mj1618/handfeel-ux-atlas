@@ -3,7 +3,7 @@
 
 Move tasks from the backlog into the next two weeks until the days are full.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/task-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: A team that plans fixed periods and estimates its tasks.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Too much is visible before the start; Shows who has too much and who has room; Planning takes one screen
 - Costs: Only as good as the estimates; Useless between planning days; Dragging needs a wide screen
 - Seen in: Azure Boards, Notion, Linear
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/what-fits-in.html (add `?state=too-much`, `?state=one-person-over`, `?state=nothing-planned`, `?state=started`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/previews/what-fits-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/previews/what-fits-in-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/task-lists/what-fits-in.html (add `?state=too-much`, `?state=one-person-over`, `?state=nothing-planned`, `?state=started`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/task-lists/previews/what-fits-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/task-lists/previews/what-fits-in-phone.jpg)
 
 ## Anatomy
 
@@ -73,17 +73,17 @@ One list at a time with a switch for Backlog and Sprint. The bar stays at the bo
 
 ## The same job elsewhere
 
-- console: A case with limited space: things take their real room, and something must go out. See [Attache Grid Inventory](https://mj1618.github.io/handfeel-ui-library/components/console/attache-grid-inventory/component.json): Pack a case where every item takes real squares: lift, rotate, drop, swap, stack, and make room for one more find. [Demo](https://mj1618.github.io/handfeel-ui-library/components/console/attache-grid-inventory/)
-- desktop: A limit per column instead of per two weeks. See [WIP-Limit Kanban with Split Columns](https://mj1618.github.io/handfeel-ui-library/components/desktop/wip-limit-kanban/component.json): Pull cards across a board whose columns have soft limits and separate Doing from Done, so bottlenecks show themselves. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/wip-limit-kanban/)
+- console: A case with limited space: things take their real room, and something must go out. See [Attache Grid Inventory](https://mj1618.github.io/handfeel-ux-library/components/console/attache-grid-inventory/component.json): Pack a case where every item takes real squares: lift, rotate, drop, swap, stack, and make room for one more find. [Demo](https://mj1618.github.io/handfeel-ux-library/components/console/attache-grid-inventory/)
+- desktop: A limit per column instead of per two weeks. See [WIP-Limit Kanban with Split Columns](https://mj1618.github.io/handfeel-ux-library/components/desktop/wip-limit-kanban/component.json): Pull cards across a board whose columns have soft limits and separate Doing from Done, so bottlenecks show themselves. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/wip-limit-kanban/)
 
 ## Also consider
 
-- [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
-- [Workload heatmap](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/who-has-too-much.md) in Gantt charts, roadmaps and goals: People down, weeks across, hours in each square. Press a red one and give work to somebody with room.
-- [Grouped issue list](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/issue-list.md): One line per task, grouped by status, with every field changed in the row.
-- [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
-- Alternative to [Queue with a stop line](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/safe-to-stop.md) in Work queues and triage: Say when you are back. A line in the list shows how far you must get before you can stop.
-- Alternative to [Reschedule overdue items](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/spread-the-overdue.md) in Work queues and triage: Late work is laid over the coming days that have room. You see every new date first.
+- [Kanban boards](https://mj1618.github.io/handfeel-ux-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
+- [Workload heatmap](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/who-has-too-much.md) in Gantt charts, roadmaps and goals: People down, weeks across, hours in each square. Press a red one and give work to somebody with room.
+- [Grouped issue list](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/issue-list.md): One line per task, grouped by status, with every field changed in the row.
+- [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
+- Alternative to [Queue with a stop line](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/safe-to-stop.md) in Work queues and triage: Say when you are back. A line in the list shows how far you must get before you can stop.
+- Alternative to [Reschedule overdue items](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/spread-the-overdue.md) in Work queues and triage: Late work is laid over the coming days that have room. You see every new date first.
 
 ## Tested by agents, not by people
 

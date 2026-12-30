@@ -3,7 +3,7 @@
 
 Type a detail and see it change on a sample invoice, email or packing slip.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/organisation-settings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/organisation-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that send invoices, receipts or letters in the company’s name, and logos and footers in particular.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody has to guess what “trading name” is for; A too long name or missing phone is seen before a customer sees it; Pressing a part of the invoice leads to its field
 - Costs: The preview must match the real document, or it lies; Needs width: on a phone it is a second view; Tax and year settings have nothing to show
 - Seen in: Stripe (branding, listed per email, invoice, checkout and portal)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/organisation-settings/details-with-invoice-preview.html (add `?state=changed`, `?state=email`, `?state=long-name`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/organisation-settings/previews/details-with-invoice-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/organisation-settings/previews/details-with-invoice-preview-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/organisation-settings/details-with-invoice-preview.html (add `?state=changed`, `?state=email`, `?state=long-name`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/organisation-settings/previews/details-with-invoice-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/organisation-settings/previews/details-with-invoice-preview-phone.jpg)
 
 ## Anatomy
 
@@ -80,6 +80,6 @@ A switch at the top, Details or Preview, stays in view. Pressing a part of the p
 
 ## Also consider
 
-- [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/click-the-preview.md) in Settings pages: See the real invoice or email, and click any part of it to change its settings.
-- [Profile form with preview](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/profile-with-preview.md) in Profile and account security: Edit your photo and details, and see the card that others see change beside it.
-- Alternative to [Document numbering table](https://mj1618.github.io/handfeel-ui-library/index/types/company-defaults/numbering-table.md) in Numbering, currency and unit settings: One row per kind of document: prefix, next number, yearly restart, and the result.
+- [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/click-the-preview.md) in Settings pages: See the real invoice or email, and click any part of it to change its settings.
+- [Profile form with preview](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/profile-with-preview.md) in Profile and account security: Edit your photo and details, and see the card that others see change beside it.
+- Alternative to [Document numbering table](https://mj1618.github.io/handfeel-ux-library/index/types/company-defaults/numbering-table.md) in Numbering, currency and unit settings: One row per kind of document: prefix, next number, yearly restart, and the result.

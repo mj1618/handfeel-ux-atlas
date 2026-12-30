@@ -3,7 +3,7 @@
 
 A small guide in the corner of every page that leads you to each step.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists.md
 Rebuild it with the product's own components. 
 
 - Best for: Steps that are done in different parts of the product, on a computer.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Always within reach, on every page, with the time that is left; Takes people to the real button, so they learn where things are; Doing something without the guide still ticks it
 - Costs: Covers a corner of the page while it is open; Fights with chat buttons and messages for the same place; Has to know every page and button it points at
 - Seen in: Userflow, Jimo
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/follows-you-around.html (add `?state=small`, `?state=guiding`, `?state=ticked`, `?state=waiting`, `?state=problem`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/follows-you-around.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/follows-you-around-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/setup-checklists/follows-you-around.html (add `?state=small`, `?state=guiding`, `?state=ticked`, `?state=waiting`, `?state=problem`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/setup-checklists/previews/follows-you-around.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/setup-checklists/previews/follows-you-around-phone.jpg)
 
 ## Anatomy
 
@@ -82,18 +82,18 @@ The open list would cover half the screen, so the guide is one line above the ta
 
 ## The same job elsewhere
 
-- phone: A card on the home screen, with each step opening its screen and coming back. See [Checklist card on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/card-with-one-open.md): All steps in one card on the home page, with the next one open.
+- phone: A card on the home screen, with each step opening its screen and coming back. See [Checklist card on the home page](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/card-with-one-open.md): All steps in one card on the home page, with the next one open.
 - desktop: A small window or a panel docked in the side bar, which does not cover the work.
 - tablet: The same panel, or a side column in landscape.
 - spatial: A panel that stays beside the work and can be moved.
 
 ## Also consider
 
-- [Checklist card on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/card-with-one-open.md): All steps in one card on the home page, with the next one open.
-- [Help side panel](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/help-beside-the-work.md) in Product tours, hints and what’s new: Help for this page opens beside it and stays open while you follow the steps.
-- [Interactive walkthrough](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/learn-by-doing.md) in Product tours, hints and what’s new: Each step waits until you do the real thing, and what you make is yours.
-- [Help widget](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/in-the-corner.md) in Help centres, articles and portals: A Help button in the corner opens answers for this page, and a person if they fail.
-- Alternative to [Sidebar with a card](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/card-in-the-menu.md) in Sidebars: One small card above your name shows plan use, trial days, set-up steps or news.
+- [Checklist card on the home page](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/card-with-one-open.md): All steps in one card on the home page, with the next one open.
+- [Help side panel](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/help-beside-the-work.md) in Product tours, hints and what’s new: Help for this page opens beside it and stays open while you follow the steps.
+- [Interactive walkthrough](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/learn-by-doing.md) in Product tours, hints and what’s new: Each step waits until you do the real thing, and what you make is yours.
+- [Help widget](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/in-the-corner.md) in Help centres, articles and portals: A Help button in the corner opens answers for this page, and a person if they fail.
+- Alternative to [Sidebar with a card](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/card-in-the-menu.md) in Sidebars: One small card above your name shows plan use, trial days, set-up steps or news.
 
 ## Tested by agents, not by people
 

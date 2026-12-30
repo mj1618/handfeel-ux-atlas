@@ -5,7 +5,7 @@ Say how often something happens, when it stops, and which dates a change touches
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 7 options, most useful first. Usefulness 55 of 100, which is how likely a normal product needs this. Also called: recurrence, recurring event, recurrence rule, rrule, repeat picker, weekday picker, day of week picker, recurring task, repeating task, schedule picker, edit series, this event or all events, cron expression, custom recurrence, natural language date.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -34,37 +34,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Repeat menu with a custom rule (`common-then-custom`)
 
 Pick a common repeat made from the date, such as every Tuesday, or open Custom. Best for: Events, tasks, bills, reports: every product where something can repeat. Avoid when: Only the days of the week matter, or the next date depends on finishing.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules/common-then-custom.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/previews/common-then-custom.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/previews/common-then-custom-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/common-then-custom.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/common-then-custom.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/previews/common-then-custom.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/previews/common-then-custom-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/common-then-custom.html)
 
 ### 2. Weekday picker (`weekday-picker`)
 
 Seven buttons, one per day. Press the days you want. Best for: Alarms, opening days, delivery days, reports, shifts: anything that follows the week. Avoid when: Something happens every second week or once a month.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules/weekday-picker.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/previews/weekday-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/previews/weekday-picker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/weekday-picker.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/weekday-picker.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/previews/weekday-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/previews/weekday-picker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/weekday-picker.html)
 
 ### 3. This one, later ones or all (`this-later-or-all`)
 
 On saving, choose how far the change reaches and see the dates it changes. Best for: Calendars, rosters, bookings and bills where single dates of a series are edited or deleted. Avoid when: Dates of a series are never changed one by one.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules/this-later-or-all.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/previews/this-later-or-all.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/previews/this-later-or-all-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/this-later-or-all.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/this-later-or-all.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/previews/this-later-or-all.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/previews/this-later-or-all-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/this-later-or-all.html)
 
 ### 4. Repeating task, counted from done (`counted-from-done`)
 
 Finish the task and it sets its own next date, counted from the day it was done. Best for: Tasks that need a pause between them: calls to customers, checks, cleaning, password changes, care. Avoid when: A date is fixed from outside: tax, rent, pay day, a weekly meeting.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules/counted-from-done.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/previews/counted-from-done.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/previews/counted-from-done-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/counted-from-done.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/counted-from-done.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/previews/counted-from-done.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/previews/counted-from-done-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/counted-from-done.html)
 
 ### 5. Repeat typed in words (`type-it-in-words`)
 
 Type “every last friday” and see what was understood, with the next dates. Best for: Task apps and quick-add fields where hands are on the keyboard. Avoid when: People repeat something once a year and do not know what can be typed.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules/type-it-in-words.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/previews/type-it-in-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/previews/type-it-in-words-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/type-it-in-words.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/type-it-in-words.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/previews/type-it-in-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/previews/type-it-in-words-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/type-it-in-words.html)
 
 ### 6. Repeat rule as a sentence (`rule-as-a-sentence`)
 
 Read the rule as one sentence and change any part of it. Best for: Pages where the rule is the point: scheduled reports, standing orders, invoices that repeat. Avoid when: A small field inside a longer form.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules/rule-as-a-sentence.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/previews/rule-as-a-sentence.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/previews/rule-as-a-sentence-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/rule-as-a-sentence.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/rule-as-a-sentence.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/previews/rule-as-a-sentence.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/previews/rule-as-a-sentence-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/rule-as-a-sentence.html)
 
 ### 7. Cron schedule editor (`cron-editor`)
 
 Type the five parts of a cron schedule and read what it does in words. Best for: Developer tools, hosting, data pipelines: people who know cron or paste it from elsewhere. Avoid when: Anybody else. Use the repeat menu.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules/cron-editor.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/previews/cron-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/previews/cron-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/cron-editor.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/cron-editor.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/previews/cron-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/previews/cron-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/cron-editor.html)
 
 ## Pitfalls
 
@@ -82,6 +82,6 @@ Type the five parts of a cron schedule and read what it does in words. Best for:
 
 ## Often used with it
 
-[Event forms and repeats](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md), [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md), [Automation builders](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours.md), [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md), [Prompt libraries and playgrounds](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-libraries.md)
+[Event forms and repeats](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors.md), [Automation builders](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ux-library/index/types/working-hours.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists.md), [Calendars](https://mj1618.github.io/handfeel-ux-library/index/types/calendars.md), [Prompt libraries and playgrounds](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=repeat-rules. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=repeat-rules. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules.json

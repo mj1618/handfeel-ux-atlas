@@ -3,7 +3,7 @@
 
 One button per size and one dot per colour, all in view; sold-out ones are crossed out.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-option-pickers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-option-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clothing, shoes and most products with one or two options.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everything on offer is seen at once; Sold out is known before pressing; One press per choice
 - Costs: Takes room with many values; Dots look alike for close colours; No help with which size fits
 - Seen in: L.L.Bean, Shops on Shopify themes, 72% of the desktop shops Baymard compared
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/product-option-pickers/size-buttons-and-swatches.html (add `?state=chosen`, `?state=last-few`, `?state=sold-out`, `?state=reduced`, `?state=price-changes`, `?state=no-size-chosen`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-option-pickers/previews/size-buttons-and-swatches.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-option-pickers/previews/size-buttons-and-swatches-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-option-pickers/size-buttons-and-swatches.html (add `?state=chosen`, `?state=last-few`, `?state=sold-out`, `?state=reduced`, `?state=price-changes`, `?state=no-size-chosen`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-option-pickers/previews/size-buttons-and-swatches.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-option-pickers/previews/size-buttons-and-swatches-phone.jpg)
 
 ## Anatomy
 
@@ -83,8 +83,8 @@ Picture on top, then the same order. Six sizes still fit in a row; from seven on
 
 ## Also consider
 
-- [Option dropdowns](https://mj1618.github.io/handfeel-ui-library/index/types/product-option-pickers/option-dropdowns.md): One menu per option; each line shows its stock and price.
-- [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md): Let someone answer from a few options, with all of them in view.
-- [Gallery that follows the colour](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries/pictures-per-colour.md) in Product picture galleries: Choose a colour and every picture changes to it, while you stay on the same view.
-- Alternative to [Picture swatches](https://mj1618.github.io/handfeel-ui-library/index/types/product-option-pickers/picture-per-version.md): Every design is a small picture with its name; choosing it changes the large picture.
-- Alternative to [Quick add: size asked on Add to basket](https://mj1618.github.io/handfeel-ui-library/index/types/product-option-pickers/asked-when-adding.md): Press Add to basket on a product card and the sizes open; the size you press is added.
+- [Option dropdowns](https://mj1618.github.io/handfeel-ux-library/index/types/product-option-pickers/option-dropdowns.md): One menu per option; each line shows its stock and price.
+- [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists.md): Let someone answer from a few options, with all of them in view.
+- [Gallery that follows the colour](https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries/pictures-per-colour.md) in Product picture galleries: Choose a colour and every picture changes to it, while you stay on the same view.
+- Alternative to [Picture swatches](https://mj1618.github.io/handfeel-ux-library/index/types/product-option-pickers/picture-per-version.md): Every design is a small picture with its name; choosing it changes the large picture.
+- Alternative to [Quick add: size asked on Add to basket](https://mj1618.github.io/handfeel-ux-library/index/types/product-option-pickers/asked-when-adding.md): Press Add to basket on a product card and the sizes open; the size you press is added.

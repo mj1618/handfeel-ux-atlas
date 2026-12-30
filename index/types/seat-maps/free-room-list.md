@@ -3,7 +3,7 @@
 
 Say how many people and how long; see free rooms, nearest first, with one button each.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/seat-maps.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Somebody who needs a meeting room now or later today.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Booked in one press; Only rooms that fit; Works on any phone
 - Costs: Shows no free times of the other days; You do not see who has a room; “Nearest” needs to know where you are
 - Seen in: Envoy, Outlook
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/seat-maps/free-room-list.html (add `?state=booked`, `?state=later`, `?state=large`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/seat-maps/previews/free-room-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/seat-maps/previews/free-room-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/free-room-list.html (add `?state=booked`, `?state=later`, `?state=large`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/previews/free-room-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/previews/free-room-list-phone.jpg)
 
 ## Anatomy
 
@@ -69,14 +69,14 @@ Needs in two columns, rooms below each other, buttons as wide as the screen.
 
 ## The same job elsewhere
 
-- kiosk: The screen at the door: free or not, until when, and how long you need it. See [Calendar on a room door](https://mj1618.github.io/handfeel-ui-library/components/kiosk/calendars-on-kiosk/component.json): One word in colour says if the room is free, and until when. Tap how long you need and it is yours. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/calendars-on-kiosk/)
+- kiosk: The screen at the door: free or not, until when, and how long you need it. See [Calendar on a room door](https://mj1618.github.io/handfeel-ux-library/components/kiosk/calendars-on-kiosk/component.json): One word in colour says if the room is free, and until when. Tap how long you need and it is yours. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/calendars-on-kiosk/)
 - phone: The same list, starting from where the phone is.
 - voice: “Find a room for four for half an hour.” It names one and books it.
 - watch: The nearest free room and one button.
 
 ## Also consider
 
-- [Rooms and hours grid](https://mj1618.github.io/handfeel-ui-library/index/types/seat-maps/rooms-and-hours-grid.md): Rooms down the side, hours across; press or drag in a gap to book it.
-- [Room added in the meeting form](https://mj1618.github.io/handfeel-ui-library/index/types/seat-maps/room-in-meeting-form.md): While you make the meeting, it offers free rooms that fit its time and people.
-- [Next available slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
-- Alternative to [Desk booking on a floor plan](https://mj1618.github.io/handfeel-ui-library/index/types/seat-maps/desk-floor-plan.md): Pick a free desk on the office plan, near your team, or take your last one again.
+- [Rooms and hours grid](https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps/rooms-and-hours-grid.md): Rooms down the side, hours across; press or drag in a gap to book it.
+- [Room added in the meeting form](https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps/room-in-meeting-form.md): While you make the meeting, it offers free rooms that fit its time and people.
+- [Next available slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
+- Alternative to [Desk booking on a floor plan](https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps/desk-floor-plan.md): Pick a free desk on the office plan, near your team, or take your last one again.

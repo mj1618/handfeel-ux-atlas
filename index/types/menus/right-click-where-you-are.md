@@ -3,7 +3,7 @@
 
 Right-click a row, or several selected rows, and the menu opens at the pointer.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/menus.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/menus.md
 Rebuild it with the product's own components. 
 
 - Best for: File lists, tables, boards and canvases that people work in for hours.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The menu opens where the hand is; One menu for one row or many; Takes no space on the page
 - Costs: Invisible, so new people do not find it; Replaces the browser's own menu; On touch it needs a long press; With several rows, an action that fits none of them is missing without a reason
 - Seen in: Google Drive, Apple platforms, as context menus
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/right-click-where-you-are.html (add `?state=one`, `?state=several`, `?state=empty-space`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/right-click-where-you-are.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/right-click-where-you-are-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/menus/right-click-where-you-are.html (add `?state=one`, `?state=several`, `?state=empty-space`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/menus/previews/right-click-where-you-are.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/menus/previews/right-click-where-you-are-phone.jpg)
 
 ## Anatomy
 
@@ -77,16 +77,16 @@ A tap selects, a second tap deselects. Holding a row for half a second opens the
 
 ## The same job elsewhere
 
-- phone: Hold the row or press its dots. The same actions come from the bottom. See [Bottom action sheet](https://mj1618.github.io/handfeel-ui-library/index/types/menus/sheet-from-below.md): On a phone the actions slide up from the bottom, as large rows near the thumb.
+- phone: Hold the row or press its dots. The same actions come from the bottom. See [Bottom action sheet](https://mj1618.github.io/handfeel-ux-library/index/types/menus/sheet-from-below.md): On a phone the actions slide up from the bottom, as large rows near the thumb.
 - tablet: Hold with a finger, or use the button of the pen. The menu opens beside the hand.
-- spatial: Look at the thing, pinch and hold. See [Palm-Up Hand Menu](https://mj1618.github.io/handfeel-ui-library/components/spatial/palm-up-hand-menu/component.json): Turn your palm toward you for a three-button menu beside your hand, then pull it off to pin it in the air. [Demo](https://mj1618.github.io/handfeel-ui-library/components/spatial/palm-up-hand-menu/)
+- spatial: Look at the thing, pinch and hold. See [Palm-Up Hand Menu](https://mj1618.github.io/handfeel-ux-library/components/spatial/palm-up-hand-menu/component.json): Turn your palm toward you for a three-button menu beside your hand, then pull it off to pin it in the air. [Demo](https://mj1618.github.io/handfeel-ux-library/components/spatial/palm-up-hand-menu/)
 - tv: Hold OK on the card that has the focus.
 
 ## Also consider
 
-- [Row action with overflow menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/actions-on-the-row.md): Each row shows its main action as a button, with the rest behind three dots.
-- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
-- Alternative to [Floating selection toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/appears-at-the-selection.md) in Toolbars and menu bars: Select words or a picture and a small bar of tools appears right above.
+- [Row action with overflow menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/actions-on-the-row.md): Each row shows its main action as a button, with the rest behind three dots.
+- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
+- Alternative to [Floating selection toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars/appears-at-the-selection.md) in Toolbars and menu bars: Select words or a picture and a small bar of tools appears right above.
 
 ## Tested by agents, not by people
 

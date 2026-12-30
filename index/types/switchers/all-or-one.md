@@ -3,7 +3,7 @@
 
 Start with all companies in one list, or pick one to narrow the same page.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/switchers.md
 Rebuild it with the product's own components. 
 
 - Best for: One owner or team with several shops, sites or brands, who asks every morning what waits in any of them.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: What waits anywhere is in one list, with its total and no visits; Page, filter, search and sorting stay when the company changes; A shared link opens the same companies, filter and record
 - Costs: Records of several companies stand side by side, so each must name its company or people act in the wrong one; One more question before anything is created; Pages that belong to one company need a list of companies first
 - Seen in: Stripe Organisations, with payments of all accounts, filtered by account, Vercel, with projects as filters on the pages of the team, Shopify, with figures of all stores or chosen ones
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/all-or-one.html (add `?state=one-company`, `?state=record`, `?state=which-company`, `?state=new-invoice`, `?state=choose-first`, `?state=two-currencies`, `?state=not-loaded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/all-or-one.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/all-or-one-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/switchers/all-or-one.html (add `?state=one-company`, `?state=record`, `?state=which-company`, `?state=new-invoice`, `?state=choose-first`, `?state=two-currencies`, `?state=not-loaded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/switchers/previews/all-or-one.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/switchers/previews/all-or-one-phone.jpg)
 
 ## Anatomy
 
@@ -103,11 +103,11 @@ The name in the top bar shows All companies or the company, and opens a sheet wi
 
 ## Also consider
 
-- [Workspace dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/short-list.md): Press the company name, pick another, and stay on the same page.
-- [Searchable workspace switcher](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/find-among-many.md): Type two letters to find one of many companies, or pick a starred or recent one.
-- [Workspace field in the form](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/create-in-field.md): No switching: each new bill has a Company field that says where it is saved.
-- [Table of all locations](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/table-of-all-locations.md) in Dashboards: One row per site or client with the same figures. A press opens its dashboard.
-- [Inherited settings with overrides](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
+- [Workspace dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/switchers/short-list.md): Press the company name, pick another, and stay on the same page.
+- [Searchable workspace switcher](https://mj1618.github.io/handfeel-ux-library/index/types/switchers/find-among-many.md): Type two letters to find one of many companies, or pick a starred or recent one.
+- [Workspace field in the form](https://mj1618.github.io/handfeel-ux-library/index/types/switchers/create-in-field.md): No switching: each new bill has a Company field that says where it is saved.
+- [Table of all locations](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/table-of-all-locations.md) in Dashboards: One row per site or client with the same figures. A press opens its dashboard.
+- [Inherited settings with overrides](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
 
 ## Tested by agents, not by people
 

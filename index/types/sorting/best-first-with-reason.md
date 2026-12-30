@@ -3,7 +3,7 @@
 
 The product puts the best first and each row says why. A plain order is one menu away.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sorting.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sorting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Search results, and work queues where some things cannot wait.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: What people want is on top without a press; The reason on each row makes the order easy to trust or to doubt; A plain order is always there for those who want it
 - Costs: The rules must be thought out, and explained in one line; The order cannot be checked by looking down one column; Rows are a line taller
 - Seen in: Google Drive (search sorted by relevance, headings to change it), GitHub (relevance or another order for search)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/sorting/best-first-with-reason.html (add `?state=most-urgent-first`, `?state=plain-order`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/sorting/previews/best-first-with-reason.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/sorting/previews/best-first-with-reason-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/best-first-with-reason.html (add `?state=most-urgent-first`, `?state=plain-order`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/previews/best-first-with-reason.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/previews/best-first-with-reason-phone.jpg)
 
 ## Anatomy
 
@@ -76,8 +76,8 @@ The same order of parts. The reason wraps under the row, the sort menu is a shee
 
 ## Also consider
 
-- [Sort menu](https://mj1618.github.io/handfeel-ui-library/index/types/sorting/sort-menu.md): One button names the order, such as Newest first, and opens a short list of others.
-- [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
-- [Search results pages](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md): Find the right thing among everything a search brought back.
-- [Sort tabs](https://mj1618.github.io/handfeel-ui-library/index/types/sorting/sort-tabs.md): Two to four orders stand above the list as tabs or chips. One press changes the order.
-- Alternative to [Cells coloured by value (conditional formatting)](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/shaded-by-value.md) in Data tables: Colour marks high, low and odd values: shades along a scale, a limit, an icon or a whole row.
+- [Sort menu](https://mj1618.github.io/handfeel-ux-library/index/types/sorting/sort-menu.md): One button names the order, such as Newest first, and opens a short list of others.
+- [Work queues and triage](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- [Search results pages](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages.md): Find the right thing among everything a search brought back.
+- [Sort tabs](https://mj1618.github.io/handfeel-ux-library/index/types/sorting/sort-tabs.md): Two to four orders stand above the list as tabs or chips. One press changes the order.
+- Alternative to [Cells coloured by value (conditional formatting)](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/shaded-by-value.md) in Data tables: Colour marks high, low and odd values: shades along a scale, a limit, an icon or a whole row.

@@ -3,7 +3,7 @@
 
 A ring or a bar gets shorter as the time runs out, with the number in it or above it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/countdowns.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/countdowns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tests, meetings, focus sessions, sign-in codes that change
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The share that is left can be seen without reading; Works from across the room
 - Costs: Says little without the number; A constantly moving thing beside a text distracts
 - Seen in: Common in meeting timers, focus tools and beside the changing codes of authenticator apps
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/countdowns/time-left-ring.html (add `?state=last-minute`, `?state=time-is-up`, `?state=paused`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/countdowns/previews/time-left-ring.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/countdowns/previews/time-left-ring-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/countdowns/time-left-ring.html (add `?state=last-minute`, `?state=time-is-up`, `?state=paused`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/countdowns/previews/time-left-ring.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/countdowns/previews/time-left-ring-phone.jpg)
 
 ## Anatomy
 
@@ -76,7 +76,7 @@ The ring and the bar stand under each other. In a test the bar sticks to the top
 
 ## Also consider
 
-- [Progress and long jobs](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
-- [Quizzes and tests](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes.md): Answer questions, find out what I know, and get better at the rest.
-- [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md): Prove it is really you, with something besides a password.
-- Alternative to [Ring with a percentage](https://mj1618.github.io/handfeel-ui-library/index/types/meters-gauges/ring-with-figure.md) in Meters and gauges: A circle fills up around its percentage; small ones stand in front of a name.
+- [Progress and long jobs](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
+- [Quizzes and tests](https://mj1618.github.io/handfeel-ux-library/index/types/quizzes.md): Answer questions, find out what I know, and get better at the rest.
+- [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks.md): Prove it is really you, with something besides a password.
+- Alternative to [Ring with a percentage](https://mj1618.github.io/handfeel-ux-library/index/types/meters-gauges/ring-with-figure.md) in Meters and gauges: A circle fills up around its percentage; small ones stand in front of a name.

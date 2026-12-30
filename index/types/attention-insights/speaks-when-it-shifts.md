@@ -3,7 +3,7 @@
 
 Silent while figures are normal. When one shifts, a card shows how much, since when and why.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights.md
 Rebuild it with the product's own components. 
 
 - Best for: Figures nobody wants to check every day: durations, cancellations, late payments, supplies
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody has to look at charts to be safe; Shows where the change comes from, not only that there is one; Knowing the reason once stops the same alarm
 - Costs: It explains but does not fix: people look, give a reason, and act somewhere else; Comes late on purpose: it waits for a lasting change; Seasons look like alarms in the first year; Finding a cause is hard, and often there is none
 - Seen in: Google Analytics, Datadog, Shopify
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/speaks-when-it-shifts.html (add `?state=no-cause`, `?state=explained`, `?state=quiet`, `?state=learning`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/speaks-when-it-shifts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/speaks-when-it-shifts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/attention-insights/speaks-when-it-shifts.html (add `?state=no-cause`, `?state=explained`, `?state=quiet`, `?state=learning`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/attention-insights/previews/speaks-when-it-shifts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/attention-insights/previews/speaks-when-it-shifts-phone.jpg)
 
 ## Anatomy
 
@@ -79,21 +79,21 @@ Chart first, the parts below it, then the buttons. In the list of figures the ra
 
 ## The same job elsewhere
 
-- watch: One notice with the changed figure and its usual range. The reason waits for a larger screen. See [Figures on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/)
-- phone: A notification on the day it appears, which opens the card. See [Figures on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/stat-tiles-on-phone/component.json): Keep figures as home screen widgets, tap one for its last 7 days, hold it to change what it shows. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/stat-tiles-on-phone/)
-- panel: Beside a machine: every value with its usual range, and only the one outside stands out. See [Figures on a control panel](https://mj1618.github.io/handfeel-ui-library/components/panel/stat-tiles-on-panel/component.json): See at a glance if every value is where it should be, how far off a bad one is, and what to do about it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/panel/stat-tiles-on-panel/)
+- watch: One notice with the changed figure and its usual range. The reason waits for a larger screen. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/)
+- phone: A notification on the day it appears, which opens the card. See [Figures on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/stat-tiles-on-phone/component.json): Keep figures as home screen widgets, tap one for its last 7 days, hold it to change what it shows. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/stat-tiles-on-phone/)
+- panel: Beside a machine: every value with its usual range, and only the one outside stands out. See [Figures on a control panel](https://mj1618.github.io/handfeel-ux-library/components/panel/stat-tiles-on-panel/component.json): See at a glance if every value is where it should be, how far off a bad one is, and what to do about it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/panel/stat-tiles-on-panel/)
 - email: Sent only in weeks with a card. The title is the subject line.
-- tv: On the wall only the shifted figure gets colour. See [Figures on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/stat-tiles-on-tv/)
+- tv: On the wall only the shifted figure gets colour. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/)
 
 ## Also consider
 
-- [Stat with comparison](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
-- [Written daily summary](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/the-day-in-sentences.md) in Dashboards: A few sentences say how the day went. Press a phrase to see the numbers.
-- [Metric tree](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-tree.md) in Analytics report pages: One figure splits into its causes, column by column, the largest first.
-- [Alerts and monitoring](https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch.md): Hear about real problems early, and about nothing else.
-- Alternative to [Scheduled reports and alerts](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/sent-by-itself.md) in Report builders: A saved report goes out by email every week or month, or only when a figure crosses a limit.
-- Alternative to [Alert threshold with history preview](https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch/threshold-with-history.md) in Alerts and monitoring: Drag the limit over the last 14 days and see how often it would have alerted you.
-- Alternative to [Automation list with status](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/automation-list.md) in Automation overviews and runs: One row per automation: last result, next run and an on switch, broken ones on top.
+- [Stat with comparison](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
+- [Written daily summary](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/the-day-in-sentences.md) in Dashboards: A few sentences say how the day went. Press a phrase to see the numbers.
+- [Metric tree](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/metric-tree.md) in Analytics report pages: One figure splits into its causes, column by column, the largest first.
+- [Alerts and monitoring](https://mj1618.github.io/handfeel-ux-library/index/types/alert-watch.md): Hear about real problems early, and about nothing else.
+- Alternative to [Scheduled reports and alerts](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/sent-by-itself.md) in Report builders: A saved report goes out by email every week or month, or only when a figure crosses a limit.
+- Alternative to [Alert threshold with history preview](https://mj1618.github.io/handfeel-ux-library/index/types/alert-watch/threshold-with-history.md) in Alerts and monitoring: Drag the limit over the last 14 days and see how often it would have alerted you.
+- Alternative to [Automation list with status](https://mj1618.github.io/handfeel-ux-library/index/types/automation-runs/automation-list.md) in Automation overviews and runs: One row per automation: last result, next run and an on switch, broken ones on top.
 
 ## Tested by agents, not by people
 

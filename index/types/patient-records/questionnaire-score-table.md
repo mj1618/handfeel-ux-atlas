@@ -3,7 +3,7 @@
 
 All questions in one grid, number keys to answer, score and meaning beside it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/patient-records.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/patient-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A clinician asking the questions, or typing in a paper form
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Seven answers in seven keys; The whole pattern of answers in one look; Score, band and last scores side by side
 - Costs: Dense for people who see it once; The live score can steer the answers if the patient sees it
 - Seen in: MDCalc
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/patient-records/questionnaire-score-table.html (add `?state=missing`, `?state=empty`, `?state=urgent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/patient-records/previews/questionnaire-score-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/patient-records/previews/questionnaire-score-table-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-records/questionnaire-score-table.html (add `?state=missing`, `?state=empty`, `?state=urgent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-records/previews/questionnaire-score-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-records/previews/questionnaire-score-table-phone.jpg)
 
 ## Anatomy
 
@@ -68,10 +68,10 @@ Each question becomes a line with four buttons that hold the words. The score co
 ## The same job elsewhere
 
 - tablet: Same grid, held by the clinician.
-- phone: One question per screen. See [Questionnaire, one question per screen](https://mj1618.github.io/handfeel-ui-library/index/types/patient-records/questionnaire-one-by-one.md): One question, four large answers, then the score and what it means.
+- phone: One question per screen. See [Questionnaire, one question per screen](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/questionnaire-one-by-one.md): One question, four large answers, then the score and what it means.
 
 ## Also consider
 
-- [Questionnaire, one question per screen](https://mj1618.github.io/handfeel-ui-library/index/types/patient-records/questionnaire-one-by-one.md): One question, four large answers, then the score and what it means.
-- [One page in sections](https://mj1618.github.io/handfeel-ui-library/index/types/surveys/one-page-in-sections.md) in Surveys: All questions on one page in groups, with the time it takes and how many are left.
-- [Calculator with live result](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/calculator-with-live-result.md) in Checkers and calculators: Fields start with typical values; the answer beside them changes as you type or drag.
+- [Questionnaire, one question per screen](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/questionnaire-one-by-one.md): One question, four large answers, then the score and what it means.
+- [One page in sections](https://mj1618.github.io/handfeel-ux-library/index/types/surveys/one-page-in-sections.md) in Surveys: All questions on one page in groups, with the time it takes and how many are left.
+- [Calculator with live result](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators/calculator-with-live-result.md) in Checkers and calculators: Fields start with typical values; the answer beside them changes as you type or drag.

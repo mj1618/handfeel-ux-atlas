@@ -3,7 +3,7 @@
 
 A button on every page opens a small panel with one text field. The page address goes along.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/feedback-forms.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/feedback-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any web app, as the first and always present way to hear from users
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Takes seconds, and the person stays on the page; The team knows the page and the browser without asking; One place for praise, problems and ideas
 - Costs: Messages are short and often vague; The button covers a corner of every page; Somebody has to sort what comes in
 - Seen in: Sentry user feedback widget, Usersnap
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/feedback-forms/feedback-button-with-panel.html (add `?state=closed`, `?state=filled`, `?state=nothing-written`, `?state=not-sent`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/feedback-forms/previews/feedback-button-with-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/feedback-forms/previews/feedback-button-with-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/feedback-forms/feedback-button-with-panel.html (add `?state=closed`, `?state=filled`, `?state=nothing-written`, `?state=not-sent`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/feedback-forms/previews/feedback-button-with-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/feedback-forms/previews/feedback-button-with-panel-phone.jpg)
 
 ## Anatomy
 
@@ -82,8 +82,8 @@ The panel is a sheet at the bottom edge, full width, with a full-width send butt
 
 ## Also consider
 
-- [Feedback page](https://mj1618.github.io/handfeel-ui-library/index/types/feedback-forms/feedback-page.md): A full form: choose problem, idea or praise first, then answer the questions that fit.
-- [Feedback with a marked screenshot](https://mj1618.github.io/handfeel-ui-library/index/types/feedback-forms/marked-screenshot.md): Press or draw on a picture of the page to show what is wrong, and cover what is private.
-- [Chat widgets and live chat](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md): Let a visitor ask for help from any page and get an answer, now or later.
-- [Was this helpful](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/helpful-or-not.md) in Ratings and reviews: Yes and No under the content. Only No opens a short question.
-- Alternative to [Short survey card in the product](https://mj1618.github.io/handfeel-ui-library/index/types/surveys/card-in-the-product.md) in Surveys: A small card in the corner asks three questions, one after another, while people work.
+- [Feedback page](https://mj1618.github.io/handfeel-ux-library/index/types/feedback-forms/feedback-page.md): A full form: choose problem, idea or praise first, then answer the questions that fit.
+- [Feedback with a marked screenshot](https://mj1618.github.io/handfeel-ux-library/index/types/feedback-forms/marked-screenshot.md): Press or draw on a picture of the page to show what is wrong, and cover what is private.
+- [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets.md): Let a visitor ask for help from any page and get an answer, now or later.
+- [Was this helpful](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/helpful-or-not.md) in Ratings and reviews: Yes and No under the content. Only No opens a short question.
+- Alternative to [Short survey card in the product](https://mj1618.github.io/handfeel-ux-library/index/types/surveys/card-in-the-product.md) in Surveys: A small card in the corner asks three questions, one after another, while people work.

@@ -3,7 +3,7 @@
 
 One case fills the page: open tasks on top, then the whole history, with details beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Business customers, IT and repairs: cases with several people, several steps and more than one day
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Whoever takes over sees what is left without reading everything; Nothing closes with a promise still open; It says what the customer has not been told yet
 - Costs: The queue is out of sight: it cannot say who should be answered first; Tasks must be kept up to date; Too much page for a simple question; Shows who has the ticket, but not whether that person is writing right now
 - Seen in: HubSpot
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/help-desk-screen/full-ticket-page.html (add `?state=booking-courier`, `?state=news-to-tell`, `?state=close-too-early`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/help-desk-screen/previews/full-ticket-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/help-desk-screen/previews/full-ticket-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/help-desk-screen/full-ticket-page.html (add `?state=booking-courier`, `?state=news-to-tell`, `?state=close-too-early`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/help-desk-screen/previews/full-ticket-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/help-desk-screen/previews/full-ticket-page-phone.jpg)
 
 ## Anatomy
 
@@ -78,16 +78,16 @@ One column: head, tasks, reply and history, then the details. Close ticket and R
 ## The same job elsewhere
 
 - phone: The same page in one column, with Reply at the thumb.
-- tablet: The case at the right, the other tickets in a list that slides in. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/)
-- watch: Your next task of the case, with Done. See [Task list on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/task-lists-on-watch/)
+- tablet: The case at the right, the other tickets in a list that slides in. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/)
+- watch: Your next task of the case, with Done. See [Task list on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/)
 
 ## Also consider
 
-- [Three-pane agent workspace](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/three-pane-agent-workspace.md): Queue, conversation and order side by side; an exchange or refund goes out with the reply.
-- [Ticket workspace with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/tickets-in-tabs.md) in Support inboxes and tickets: Each ticket opens in its own tab, with its draft kept and a dot when the customer writes.
-- [Main column with details sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
-- [Record page with stage path](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/stage-on-top.md) in Record pages and their headers: The steps of the work across the top, with what the current step still needs.
-- [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md): Let a client see how their work is going, answer what is asked and find their papers.
+- [Three-pane agent workspace](https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen/three-pane-agent-workspace.md): Queue, conversation and order side by side; an exchange or refund goes out with the reply.
+- [Ticket workspace with tabs](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/tickets-in-tabs.md) in Support inboxes and tickets: Each ticket opens in its own tab, with its draft kept and a dot when the customer writes.
+- [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
+- [Record page with stage path](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/stage-on-top.md) in Record pages and their headers: The steps of the work across the top, with what the current step still needs.
+- [Client portal pages](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages.md): Let a client see how their work is going, answer what is asked and find their papers.
 
 ## Tested by agents, not by people
 

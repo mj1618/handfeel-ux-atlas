@@ -3,7 +3,7 @@
 
 An open surface for sticky notes, boxes and arrows that several people move at once.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/canvas-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Planning, sorting ideas and drawing how something works, in a team.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A note is one key and one click; Areas take their notes with them; Tidy up makes a pile of notes straight in one press
 - Costs: Grows messy without somebody who sorts; Little structure to search or report on; Large to build: many inputs, live with others
 - Seen in: Freeform, tldraw
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/canvas-editors/whiteboard.html (add `?state=empty`, `?state=chosen`, `?state=view-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/canvas-editors/previews/whiteboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/canvas-editors/previews/whiteboard-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/whiteboard.html (add `?state=empty`, `?state=chosen`, `?state=view-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/previews/whiteboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/previews/whiteboard-phone.jpg)
 
 ## Anatomy
 
@@ -71,13 +71,13 @@ The tools fill the bottom edge. One finger moves the view, two zoom. The first t
 
 ## The same job elsewhere
 
-- tablet: Tools come to the pen instead of the pen going to the bar. See [On-Canvas Tool Wheel](https://mj1618.github.io/handfeel-ui-library/components/tablet/canvas-tool-wheel/component.json): Switch brushes, flick size, opacity and smoothing, and pick colour from one ringed dial beside your drawing. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/canvas-tool-wheel/)
-- desktop: The same wheel at the pointer. See [On-Canvas Tool Wheel](https://mj1618.github.io/handfeel-ui-library/components/tablet/canvas-tool-wheel/component.json): Switch brushes, flick size, opacity and smoothing, and pick colour from one ringed dial beside your drawing. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/canvas-tool-wheel/)
-- phone: A list of cards instead of a surface. See [Dot voting](https://mj1618.github.io/handfeel-ui-library/index/types/polls/dot-voting.md) in Polls and date polls: You get five votes to spread. Put more than one on what you want most.
+- tablet: Tools come to the pen instead of the pen going to the bar. See [On-Canvas Tool Wheel](https://mj1618.github.io/handfeel-ux-library/components/tablet/canvas-tool-wheel/component.json): Switch brushes, flick size, opacity and smoothing, and pick colour from one ringed dial beside your drawing. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/canvas-tool-wheel/)
+- desktop: The same wheel at the pointer. See [On-Canvas Tool Wheel](https://mj1618.github.io/handfeel-ux-library/components/tablet/canvas-tool-wheel/component.json): Switch brushes, flick size, opacity and smoothing, and pick colour from one ringed dial beside your drawing. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/canvas-tool-wheel/)
+- phone: A list of cards instead of a surface. See [Dot voting](https://mj1618.github.io/handfeel-ux-library/index/types/polls/dot-voting.md) in Polls and date polls: You get five votes to spread. Put more than one on what you want most.
 
 ## Also consider
 
-- [Whiteboard with steps](https://mj1618.github.io/handfeel-ui-library/index/types/canvas-editors/workshop-board.md): A board that leads a group: write alone, sort together, vote, then decide who does what.
-- [Infinite canvas with overview map](https://mj1618.github.io/handfeel-ui-library/index/types/canvas-editors/infinite-canvas.md): A very large surface with a small map, a list of frames and titles that stay readable.
-- [Workflow canvas](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/free-canvas.md) in Automation builders: Boxes and lines on a large map; drag from a box to link it, even where paths meet again.
-- Alternative to [Drawing canvas](https://mj1618.github.io/handfeel-ui-library/index/types/canvas-editors/drawing-canvas.md): A sheet to draw on with a finger, pen or mouse: colours, thickness, eraser, undo.
+- [Whiteboard with steps](https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors/workshop-board.md): A board that leads a group: write alone, sort together, vote, then decide who does what.
+- [Infinite canvas with overview map](https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors/infinite-canvas.md): A very large surface with a small map, a list of frames and titles that stay readable.
+- [Workflow canvas](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/free-canvas.md) in Automation builders: Boxes and lines on a large map; drag from a box to link it, even where paths meet again.
+- Alternative to [Drawing canvas](https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors/drawing-canvas.md): A sheet to draw on with a finger, pen or mouse: colours, thickness, eraser, undo.

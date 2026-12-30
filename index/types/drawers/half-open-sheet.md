@@ -3,7 +3,7 @@
 
 Drag it to one of three heights, so a list and a map share the screen.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/drawers.md
 Rebuild it with the product's own components. 
 
 - Best for: Maps, plans and photos on a phone, with a list or details that belong to them
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Map and list at once on a phone; People choose how much they see, with one thumb; The first line is always there, even at the lowest stop; Tap a pin or a row, both open the same details
 - Costs: Dragging the sheet and scrolling the list are the same finger movement: hard to build well; Three heights need three good layouts; Not obvious without the buttons that do the same; Little room for forms; No way straight from one stop to the next: back to the list first, unless the pin is in view
 - Seen in: Google Maps (details over a map you can still move), Apple Podcasts (small player that opens fully), Base UI (snap points)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/half-open-sheet.html (add `?state=peek`, `?state=full`, `?state=one-stop`, `?state=all-delivered`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/half-open-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/half-open-sheet-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/drawers/half-open-sheet.html (add `?state=peek`, `?state=full`, `?state=one-stop`, `?state=all-delivered`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/drawers/previews/half-open-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/drawers/previews/half-open-sheet-phone.jpg)
 
 ## Anatomy
 
@@ -81,21 +81,21 @@ Made for it. On a wide screen it becomes a 400 px card at the bottom left with t
 
 ## The same job elsewhere
 
-- phone: The native version, with a map that follows the finger and a sheet you can throw and catch. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/)
+- phone: The native version, with a map that follows the finger and a sheet you can throw and catch. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/)
 - tablet: A card at the left edge with the same stops, or a fixed list beside the map in landscape.
 - car: No dragging: a short list next to the map, and one large button for the next stop.
-- desktop: A list beside the map, both in full. There is room, so nothing has to move. See [Split list and map](https://mj1618.github.io/handfeel-ui-library/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
-- Equivalent to [Dialog that becomes a sheet](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/dialog-or-sheet.md) in Dialogs: The same content opens in the middle on a wide screen and slides up from below on a phone.
-- Equivalent to [Checkbox menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/stays-open.md) in Menus: Tick several options in a row. The page updates at once and the menu stays open.
-- Equivalent to [Quick-create dialog](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
+- desktop: A list beside the map, both in full. There is room, so nothing has to move. See [Split list and map](https://mj1618.github.io/handfeel-ux-library/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
+- Equivalent to [Dialog that becomes a sheet](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs/dialog-or-sheet.md) in Dialogs: The same content opens in the middle on a wide screen and slides up from below on a phone.
+- Equivalent to [Checkbox menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/stays-open.md) in Menus: Tick several options in a row. The page updates at once and the menu stays open.
+- Equivalent to [Quick-create dialog](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
 
 ## Also consider
 
-- [Split list and map](https://mj1618.github.io/handfeel-ui-library/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
-- [Bottom action sheet](https://mj1618.github.io/handfeel-ui-library/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
-- [Modal drawer](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/over-the-page.md): Slides over the dimmed page. Finish or close it to go back.
-- [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/)
-- [Map with bottom sheet](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/map-with-bottom-sheet.md) in Map and list search pages: The map fills the screen. Pull a sheet up from the bottom for the list.
+- [Split list and map](https://mj1618.github.io/handfeel-ux-library/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
+- [Bottom action sheet](https://mj1618.github.io/handfeel-ux-library/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
+- [Modal drawer](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/over-the-page.md): Slides over the dimmed page. Finish or close it to go back.
+- [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/)
+- [Map with bottom sheet](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/map-with-bottom-sheet.md) in Map and list search pages: The map fills the screen. Pull a sheet up from the bottom for the list.
 
 ## Tested by agents, not by people
 

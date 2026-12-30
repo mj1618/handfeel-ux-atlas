@@ -3,7 +3,7 @@
 
 A chat panel beside your app knows the open record and can change it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: A product people already work in all day, that is given an assistant
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No copying across and no explaining: it already looks at the same record; It can act, and the result is seen on the page beside it; Closed, it costs nothing
 - Costs: Narrow: long answers and tables are cramped; Takes 380 px from the page, so the page needs a good narrow form; What it is looking at changes when people move on, and that has to be said every time
 - Seen in: Gemini in Google Docs and Gmail
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/assistant-side-panel.html (add `?state=closed`, `?state=new`, `?state=answering`, `?state=proposes-change`, `?state=changed`, `?state=other-order`, `?state=limit`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/previews/assistant-side-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/previews/assistant-side-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-assistant-pages/assistant-side-panel.html (add `?state=closed`, `?state=new`, `?state=answering`, `?state=proposes-change`, `?state=changed`, `?state=other-order`, `?state=limit`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-assistant-pages/previews/assistant-side-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-assistant-pages/previews/assistant-side-panel-phone.jpg)
 
 ## Anatomy
 
@@ -87,20 +87,20 @@ The panel covers the whole screen, opened by "Assistant" in the bar at the top. 
 
 ## The same job elsewhere
 
-- phone: A sheet that can be pulled to half height, so that the record stays visible above the answer. See [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md): View or edit one record without leaving the page.
+- phone: A sheet that can be pulled to half height, so that the record stays visible above the answer. See [Drawers and sheets](https://mj1618.github.io/handfeel-ux-library/index/types/drawers.md): View or edit one record without leaving the page.
 - car: Spoken, about what is on the screen: "Move this stop to the end". It says the change back and waits for yes.
-- desktop: The frame alone, with the same place used for help, notes or comments. See [Layout with right side panel](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/with-a-side-helper.md) in App shells: Notes, customer and history beside the page, in a panel you open and close.
+- desktop: The frame alone, with the same place used for help, notes or comments. See [Layout with right side panel](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/with-a-side-helper.md) in App shells: Notes, customer and history beside the page, in a panel you open and close.
 
 ## Also consider
 
-- [Chat with a history sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/chat-with-history-sidebar.md): One conversation fills the page. All earlier ones are in a list at the side.
-- [Layout with right side panel](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/with-a-side-helper.md) in App shells: Notes, customer and history beside the page, in a panel you open and close.
-- [AI approvals and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions.md): Let an AI assistant do work for you, and be asked before it does something that matters.
-- [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md): Let someone open any page or record, or start an action, without going through menus.
-- [Writing and filling-in help](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help.md): Let someone get help with words or form fields right where they type, and stay in charge of the result.
-- Alternative to [Context-aware prompt box](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/it-knows-where-you-are.md) in Prompt boxes: A chip in the box names the record you are looking at; remove it to ask about everything.
-- Alternative to [Interactive answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/interactive-answer.md) in AI answers and sources: The answer is one sentence and a live table you can filter, sort and act on.
-- Alternative to [Chatbot with handover to a person](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/bot-to-human.md) in Chat widgets and live chat: A bot asks short questions, looks things up, then passes it all to a person.
+- [Chat with a history sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/chat-with-history-sidebar.md): One conversation fills the page. All earlier ones are in a list at the side.
+- [Layout with right side panel](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/with-a-side-helper.md) in App shells: Notes, customer and history beside the page, in a panel you open and close.
+- [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions.md): Let an AI assistant do work for you, and be asked before it does something that matters.
+- [Launchers and command menus](https://mj1618.github.io/handfeel-ux-library/index/types/launchers.md): Let someone open any page or record, or start an action, without going through menus.
+- [Writing and filling-in help](https://mj1618.github.io/handfeel-ux-library/index/types/writing-help.md): Let someone get help with words or form fields right where they type, and stay in charge of the result.
+- Alternative to [Context-aware prompt box](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/it-knows-where-you-are.md) in Prompt boxes: A chip in the box names the record you are looking at; remove it to ask about everything.
+- Alternative to [Interactive answer](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/interactive-answer.md) in AI answers and sources: The answer is one sentence and a live table you can filter, sort and act on.
+- Alternative to [Chatbot with handover to a person](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/bot-to-human.md) in Chat widgets and live chat: A bot asks short questions, looks things up, then passes it all to a person.
 
 ## Tested by agents, not by people
 

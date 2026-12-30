@@ -3,7 +3,7 @@
 
 The page is the worktable from above: paper sheets, tools and the finished thing on a cutting mat.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-page-designs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/event-page-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A class of a few people who make something with their hands in a day: books, food, ceramics, sewing, repairs. Places are few and the thing they take home is the reason to come.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows what happens, with which tools, and what people take home; Six named books make the few places honest and visible; Beginners see that everything is there for them
 - Costs: Every object has to be drawn or photographed from the same height in the same light; Tilted sheets and shadows look cheap when the drawing is weak; Suits one event at a time, not a long list of courses
 - Seen in: The Bluecoat (one-day bookbinding: date, hours, price and what is included stated together), San Francisco Center for the Book (tools of the craft as the opening picture), The Goodlife Centre (people at the bench, workshops shown by what is made)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/event-page-designs/small-workshop-page.html (add `?state=full`, `?state=confirmed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/event-page-designs/previews/small-workshop-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/event-page-designs/previews/small-workshop-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/event-page-designs/small-workshop-page.html (add `?state=full`, `?state=confirmed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/event-page-designs/previews/small-workshop-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/event-page-designs/previews/small-workshop-page-phone.jpg)
 
 ## Anatomy
 
@@ -89,7 +89,7 @@ Sheets fill the width with the objects between them. The steel rule turns uprigh
 
 ## Also consider
 
-- [Warm local business page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/warm-local-landing-page.md) in Landing page designs: Warm paper colours, soft serifs and cut-paper pictures; hours, address and phone come first.
-- [Poster event page](https://mj1618.github.io/handfeel-ui-library/index/types/event-page-designs/poster-event-page.md): One evening as a screen-printed poster: the drawn title fills the screen, three inks, no photos.
-- [Formal invitation page](https://mj1618.github.io/handfeel-ui-library/index/types/event-page-designs/gala-invitation-page.md): Fine stationery as a page: engraved lettering on coloured paper, half the picture only embossed.
-- Alternative to [Conference schedule page](https://mj1618.github.io/handfeel-ui-library/index/types/event-page-designs/conference-schedule-page.md): The timetable is the hero: rooms are coloured lines and your own day is drawn through them.
+- [Warm local business page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/warm-local-landing-page.md) in Landing page designs: Warm paper colours, soft serifs and cut-paper pictures; hours, address and phone come first.
+- [Poster event page](https://mj1618.github.io/handfeel-ux-library/index/types/event-page-designs/poster-event-page.md): One evening as a screen-printed poster: the drawn title fills the screen, three inks, no photos.
+- [Formal invitation page](https://mj1618.github.io/handfeel-ux-library/index/types/event-page-designs/gala-invitation-page.md): Fine stationery as a page: engraved lettering on coloured paper, half the picture only embossed.
+- Alternative to [Conference schedule page](https://mj1618.github.io/handfeel-ux-library/index/types/event-page-designs/conference-schedule-page.md): The timetable is the hero: rooms are coloured lines and your own day is drawn through them.

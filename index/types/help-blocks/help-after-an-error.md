@@ -3,7 +3,7 @@
 
 When something fails twice, help appears there with a reference for the call.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/help-blocks.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/help-blocks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Steps that fail for reasons outside the page: bank checks, payments, imports, connections
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Help is there at the moment it is needed, and only then; A reference replaces the long explanation on the phone; Somebody can hand the problem over and leave
 - Costs: Does nothing for people who are stuck without an error; Support has to see the case behind the reference; Wrong reasons listed there send people in circles
 - Seen in: Stripe (request IDs), GOV.UK problem pages
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-blocks/help-after-an-error.html (add `?state=start`, `?state=first-failure`, `?state=asked`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-blocks/previews/help-after-an-error.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-blocks/previews/help-after-an-error-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-blocks/help-after-an-error.html (add `?state=start`, `?state=first-failure`, `?state=asked`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-blocks/previews/help-after-an-error.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-blocks/previews/help-after-an-error-phone.jpg)
 
 ## Anatomy
 
@@ -77,7 +77,7 @@ The box is as wide as the fields, buttons across the full width. It is scrolled 
 
 ## Also consider
 
-- [500 page with retry and saved work](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/broken-try-again.md) in Error and no-access pages: Shows your unsaved work, keeps it, and tries again by itself.
-- [Message beside the button](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/at-the-control.md) in Alerts and inline messages: The result appears next to the button you pressed, with Undo or a fix.
-- [Contextual help on an order](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/contextual-help.md) in Chat widgets and live chat: Press Get help on the order itself, pick the problem and choose a solution there.
-- [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md): Show people what is wrong in a form and how to fix it.
+- [500 page with retry and saved work](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/broken-try-again.md) in Error and no-access pages: Shows your unsaved work, keeps it, and tries again by itself.
+- [Message beside the button](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages/at-the-control.md) in Alerts and inline messages: The result appears next to the button you pressed, with Undo or a fix.
+- [Contextual help on an order](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/contextual-help.md) in Chat widgets and live chat: Press Get help on the order itself, pick the problem and choose a solution there.
+- [Validation and errors](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation.md): Show people what is wrong in a form and how to fix it.

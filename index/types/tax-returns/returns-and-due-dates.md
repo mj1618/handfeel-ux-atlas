@@ -3,7 +3,7 @@
 
 Every return by due date: what to do next, what is lodged, what is paid, and what to set aside.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/tax-returns.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/tax-returns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Businesses with several kinds of return, and as the first page of the tax part
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing is forgotten: lodging and paying are two steps; Shows in time if the money is there; Hands one return to the accountant
 - Costs: Does not help with the figures; Estimates can be wrong and must say so
 - Seen in: Odoo 19
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/tax-returns/returns-and-due-dates.html (add `?state=ready`, `?state=to-pay`, `?state=overdue`, `?state=nothing-to-do`, `?state=first-return`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/tax-returns/previews/returns-and-due-dates.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/tax-returns/previews/returns-and-due-dates-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/tax-returns/returns-and-due-dates.html (add `?state=ready`, `?state=to-pay`, `?state=overdue`, `?state=nothing-to-do`, `?state=first-return`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/tax-returns/previews/returns-and-due-dates.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/tax-returns/previews/returns-and-due-dates-phone.jpg)
 
 ## Anatomy
 
@@ -79,5 +79,5 @@ The box on top with buttons that fill the width. In a row: date, name and status
 
 ## Also consider
 
-- [Return boxes with their entries](https://mj1618.github.io/handfeel-ui-library/index/types/tax-returns/boxes-with-entries.md): The boxes of the return at the left; press one to see and fix the entries behind it.
-- [Period close checklist](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/period-close-checklist.md) in Financial reports and ledgers: A list of checks with proof under each, and a lock on the month when all are done.
+- [Return boxes with their entries](https://mj1618.github.io/handfeel-ux-library/index/types/tax-returns/boxes-with-entries.md): The boxes of the return at the left; press one to see and fix the entries behind it.
+- [Period close checklist](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/period-close-checklist.md) in Financial reports and ledgers: A list of checks with proof under each, and a lock on the month when all are done.

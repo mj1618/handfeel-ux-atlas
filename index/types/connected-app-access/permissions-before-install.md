@@ -3,7 +3,7 @@
 
 Before an add-on is added, read what it can see and change, and tick the extras you want.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/connected-app-access.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/connected-app-access.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Plugin stores and extensions that need a few rights to work at all.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No surprise later; Extras are off until somebody wants them; The same list is there afterwards
 - Costs: Long lists are not read; Some leave because the reason is not yet clear
 - Seen in: Google Chrome
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/connected-app-access/permissions-before-install.html (add `?state=added`, `?state=wants-more`, `?state=needs-admin`, `?state=not-added`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/connected-app-access/previews/permissions-before-install.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/connected-app-access/previews/permissions-before-install-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/connected-app-access/permissions-before-install.html (add `?state=added`, `?state=wants-more`, `?state=needs-admin`, `?state=not-added`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/connected-app-access/previews/permissions-before-install.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/connected-app-access/previews/permissions-before-install-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ The same list as a full page. The two buttons stay at the bottom edge.
 
 ## Also consider
 
-- [Granular consent: choose the rights](https://mj1618.github.io/handfeel-ui-library/index/types/app-authorisation/choose-the-rights.md) in Allow an app to use your account (OAuth consent): Needed rights are fixed; each extra is a switch that says what stops without it.
-- [Permission asked at first use](https://mj1618.github.io/handfeel-ui-library/index/types/connected-app-access/ask-at-first-use.md): The add-on asks at the moment it needs something: only this time, always, or not.
-- [Integration directory](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/directory-and-page.md) in Integrations, API keys and webhooks: Browse or search apps, read what each may read and change, then connect.
+- [Granular consent: choose the rights](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/choose-the-rights.md) in Allow an app to use your account (OAuth consent): Needed rights are fixed; each extra is a switch that says what stops without it.
+- [Permission asked at first use](https://mj1618.github.io/handfeel-ux-library/index/types/connected-app-access/ask-at-first-use.md): The add-on asks at the moment it needs something: only this time, always, or not.
+- [Integration directory](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/directory-and-page.md) in Integrations, API keys and webhooks: Browse or search apps, read what each may read and change, then connect.

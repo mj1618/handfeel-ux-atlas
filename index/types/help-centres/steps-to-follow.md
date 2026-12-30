@@ -3,7 +3,7 @@
 
 Every step has a picture; the current one is marked and a bar takes you to the next.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/help-centres.md
 Rebuild it with the product's own components. 
 
 - Best for: Something done with the hands or in another window, in 3 to 12 steps.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody loses the place after looking away; The button stays in one spot, so it works with full hands; Says what to do when it did not work, at any step and cause by cause
 - Costs: A good picture for every step is real work, and again after every change of the product; Long: five steps fill two screens, and five on a phone; Experts want to skim, so all steps must stay readable; One task only: whoever wanted something else has to go back to the start
 - Seen in: iFixit
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/steps-to-follow.html (add `?state=step-3`, `?state=worked`, `?state=did-not-work`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/steps-to-follow.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/steps-to-follow-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-centres/steps-to-follow.html (add `?state=step-3`, `?state=worked`, `?state=did-not-work`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-centres/previews/steps-to-follow.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-centres/previews/steps-to-follow-phone.jpg)
 
 ## Anatomy
 
@@ -79,16 +79,16 @@ The picture stands above its text at full width. The bar sits at the lower edge 
 - watch: One step at a time, turn the crown for the next, a tap on the wrist when a waiting time is over.
 - voice: “Next”, “back”, “say that again”, with the hands busy.
 - spatial: The arrow stands on the real part.
-- Equivalent to [FAQ links to answer pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-links-to-answer-pages.md) in FAQ pages: The page lists only questions, and each one links to a page with the full answer.
+- Equivalent to [FAQ links to answer pages](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages/faq-links-to-answer-pages.md) in FAQ pages: The page lists only questions, and each one links to a page with the full answer.
 
 ## Also consider
 
-- [Help article with side navigation](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/help-article-with-side-navigation.md): The article stands between a list of all articles and the headings of this page.
-- [Guided troubleshooter](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/guided-troubleshooter.md): One question at a time leads to the likely cause and its cure, or to a person.
-- [How-to page (task recipe)](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/task-recipe-page.md) in Documentation pages: One question per page: the working answer first, the explanation below it.
-- [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
-- Alternative to [Bulleted, numbered and tick lists](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles/bulleted-and-numbered-lists.md) in Text styles and lists: Short points with dots, numbers for steps, ticks for what is included.
-- Alternative to [Help side panel](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/help-beside-the-work.md) in Product tours, hints and what’s new: Help for this page opens beside it and stays open while you follow the steps.
+- [Help article with side navigation](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/help-article-with-side-navigation.md): The article stands between a list of all articles and the headings of this page.
+- [Guided troubleshooter](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/guided-troubleshooter.md): One question at a time leads to the likely cause and its cure, or to a person.
+- [How-to page (task recipe)](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages/task-recipe-page.md) in Documentation pages: One question per page: the working answer first, the explanation below it.
+- [Multi-step forms](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+- Alternative to [Bulleted, numbered and tick lists](https://mj1618.github.io/handfeel-ux-library/index/types/text-styles/bulleted-and-numbered-lists.md) in Text styles and lists: Short points with dots, numbers for steps, ticks for what is included.
+- Alternative to [Help side panel](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/help-beside-the-work.md) in Product tours, hints and what’s new: Help for this page opens beside it and stays open while you follow the steps.
 
 ## Tested by agents, not by people
 

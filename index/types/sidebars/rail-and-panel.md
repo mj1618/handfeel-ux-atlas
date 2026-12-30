@@ -3,7 +3,7 @@
 
 A narrow strip picks the area, and a second column lists its pages.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sidebars.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with four to seven large areas that each have their own lists and queues.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Room for 40 to 70 pages while never showing more than ten; Every area is always one press away and brings you back to where you were; Turns into a bar below on a phone without changing the idea
 - Costs: 300 pixels with the panel open; A page in another area takes two presses, and people must know its area; Two marks for where you are: the area and the page
 - Seen in: Slack, Visual Studio Code
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/rail-and-panel.html (add `?state=area-b`, `?state=panel-closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/rail-and-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/rail-and-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/sidebars/rail-and-panel.html (add `?state=area-b`, `?state=panel-closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/sidebars/previews/rail-and-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/sidebars/previews/rail-and-panel-phone.jpg)
 
 ## Anatomy
 
@@ -74,20 +74,20 @@ The rail becomes a bar at the bottom with four areas and More. A tab opens the l
 
 ## The same job elsewhere
 
-- phone: The rail turns into the bar below, and the panel into the first screen of each tab. See [Bottom tab bar](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bottom-bar.md) in Phone navigation: Three to five main places in a fixed bar at the bottom, always in view.
-- tablet: Upright: the rail stays, the panel floats in after a press. Lying down: both. See [Sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sidebar-and-page.md) in App shells: All places in a list at the left, the page at the right.
-- spatial: A strip outside the window switches between whole windows. See [Gaze-Expand Tab Rail](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/component.json): Look at a floating strip of icons and it widens to show labels; pinch to switch the window beside it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/)
+- phone: The rail turns into the bar below, and the panel into the first screen of each tab. See [Bottom tab bar](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/bottom-bar.md) in Phone navigation: Three to five main places in a fixed bar at the bottom, always in view.
+- tablet: Upright: the rail stays, the panel floats in after a press. Lying down: both. See [Sidebar layout](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/sidebar-and-page.md) in App shells: All places in a list at the left, the page at the right.
+- spatial: A strip outside the window switches between whole windows. See [Gaze-Expand Tab Rail](https://mj1618.github.io/handfeel-ux-library/components/spatial/gaze-expand-tab-rail/component.json): Look at a floating strip of icons and it widens to show labels; pinch to switch the window beside it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/spatial/gaze-expand-tab-rail/)
 - desktop: In a desktop application the areas can also be numbered shortcuts: Command 1 to Command 7.
 
 ## Also consider
 
-- [Collapsible icon sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folds-to-icons.md): One click shrinks the menu to icons. Hover an icon to see its name.
-- [Drill-down sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/drill-in.md): Opening a section replaces the whole menu with its pages, with a way back on top.
-- [Header and sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sections-on-top-pages-at-side.md) in App shells: The top bar picks an area, the sidebar shows the pages of that area.
-- [Two-row navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/two-rows.md) in Navbars: Areas of the product in the top row, pages of the chosen area below it.
-- Alternative to [Expandable tree sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folding-tree.md): Sections open in place to show the pages inside them, up to three levels deep.
-- Alternative to [App launcher grid](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/app-launcher.md) in Launchers and command menus: Press the nine-dot button and pick an app from a grid of icons.
-- Alternative to [Overview with a section menu](https://mj1618.github.io/handfeel-ui-library/index/types/section-landing-pages/section-menu-beside-the-page.md) in Section landing pages: The menu of the area stays at the side; the first page explains how things work here.
+- [Collapsible icon sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/folds-to-icons.md): One click shrinks the menu to icons. Hover an icon to see its name.
+- [Drill-down sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/drill-in.md): Opening a section replaces the whole menu with its pages, with a way back on top.
+- [Header and sidebar layout](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/sections-on-top-pages-at-side.md) in App shells: The top bar picks an area, the sidebar shows the pages of that area.
+- [Two-row navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/two-rows.md) in Navbars: Areas of the product in the top row, pages of the chosen area below it.
+- Alternative to [Expandable tree sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/folding-tree.md): Sections open in place to show the pages inside them, up to three levels deep.
+- Alternative to [App launcher grid](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/app-launcher.md) in Launchers and command menus: Press the nine-dot button and pick an app from a grid of icons.
+- Alternative to [Overview with a section menu](https://mj1618.github.io/handfeel-ux-library/index/types/section-landing-pages/section-menu-beside-the-page.md) in Section landing pages: The menu of the area stays at the side; the first page explains how things work here.
 
 ## Tested by agents, not by people
 

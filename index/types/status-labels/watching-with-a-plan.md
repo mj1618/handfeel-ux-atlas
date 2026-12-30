@@ -3,7 +3,7 @@
 
 Says what is watched and until when. Then it changes to Decide now.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/status-labels.md
 Rebuild it with the product's own components. 
 
 - Best for: Things to keep an eye on: a customer with complaints, a shaky deal, a returning fault
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The day to look again is in the list, without a press; Watched things cannot be forgotten: each one ends in a decision; The decision comes with what was seen
 - Costs: Three answers to set it, where a plain badge takes one; The software has to count the orders and the problems; Says nothing about work that is stuck today
 - Seen in: Sentry: an issue can be archived for a time, until it happens a number of times or until it affects a number of people
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/watching-with-a-plan.html (add `?state=open`, `?state=setting`, `?state=decide`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/watching-with-a-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/watching-with-a-plan-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/status-labels/watching-with-a-plan.html (add `?state=open`, `?state=setting`, `?state=decide`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/status-labels/previews/watching-with-a-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/status-labels/previews/watching-with-a-plan-phone.jpg)
 
 ## Anatomy
 
@@ -81,10 +81,10 @@ The badge goes under the name, full width and 44 px high. The panel is almost as
 
 ## Also consider
 
-- [Status badge with reason](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/state-with-reason.md): Shows why and since when under the badge. Press it for details and the next step.
-- [Snooze until date or reply](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/later-with-a-date.md) in Work queues and triage: Put a row away until a day you choose. It comes back sooner if the person writes.
-- [Mute until threshold](https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch/quiet-until-worse.md) in Alerts and monitoring: Mute a known problem up to a limit. It speaks again only if it gets worse, or on a day.
-- Alternative to [Time left in a list (SLA timer)](https://mj1618.github.io/handfeel-ui-library/index/types/countdowns/time-left-in-a-list.md) in Countdowns and time left: Each row says how long is left or how late it is, and the most urgent one is on top.
+- [Status badge with reason](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/state-with-reason.md): Shows why and since when under the badge. Press it for details and the next step.
+- [Snooze until date or reply](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/later-with-a-date.md) in Work queues and triage: Put a row away until a day you choose. It comes back sooner if the person writes.
+- [Mute until threshold](https://mj1618.github.io/handfeel-ux-library/index/types/alert-watch/quiet-until-worse.md) in Alerts and monitoring: Mute a known problem up to a limit. It speaks again only if it gets worse, or on a day.
+- Alternative to [Time left in a list (SLA timer)](https://mj1618.github.io/handfeel-ux-library/index/types/countdowns/time-left-in-a-list.md) in Countdowns and time left: Each row says how long is left or how late it is, and the most urgent one is on top.
 
 ## Tested by agents, not by people
 

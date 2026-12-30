@@ -3,7 +3,7 @@
 
 Says what failed and until when all works, with a box beside it to pay right there.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Every product that charges a card by itself. The email and the banner in the product both lead here.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Reason, deadline and fix are on one screen; A second saved card is chosen already, so it is often one press; Somebody without access to billing can pass it on
 - Costs: Dates must match the real retry plan and the real access rules; The bank’s reason is often vague; Needs a version for members, for expired cards and for the time after the deadline
 - Seen in: Polar customer portal, Descript, Stripe Billing
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/payment-failed.html (add `?state=expired`, `?state=refused`, `?state=bank-check`, `?state=limited`, `?state=solved`, `?state=banner`, `?state=member`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/payment-failed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/payment-failed-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/billing-pages/payment-failed.html (add `?state=expired`, `?state=refused`, `?state=bank-check`, `?state=limited`, `?state=solved`, `?state=banner`, `?state=member`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/billing-pages/previews/payment-failed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/billing-pages/previews/payment-failed-phone.jpg)
 
 ## Anatomy
 
@@ -84,14 +84,14 @@ Title and reason, then the pay box, then the dates. The button is on the first s
 - email: Reason, date and one button that opens the pay box without the usual sign-in, for this invoice only.
 - phone: A notification that opens the pay sheet with the backup card or the wallet on the device.
 - tv: A line on the home screen and a square code: the payment happens on the phone.
-- Equivalent to [Payment failed or expiry warning](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/deadline-warning-email.md) in Transactional emails: Says what stops and on which day, what keeps working, and the one way to fix it.
+- Equivalent to [Payment failed or expiry warning](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/deadline-warning-email.md) in Transactional emails: Says what stops and on which day, what keeps working, and the one way to fix it.
 
 ## Also consider
 
-- [Payment method manager](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/cards-on-file.md): A list of saved cards that says which one is charged next and which one is the backup.
-- [Payment pending page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/payment-pending-page.md) in Order confirmation and thank-you pages: Says it is not paid yet, how to pay or what we wait for, and until when.
-- Alternative to [Required action banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
-- Alternative to [Single-line card field](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/single-line-card-field.md) in Payment fields: Number, expiry and code in one box that moves on by itself.
+- [Payment method manager](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/cards-on-file.md): A list of saved cards that says which one is charged next and which one is the backup.
+- [Payment pending page](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/payment-pending-page.md) in Order confirmation and thank-you pages: Says it is not paid yet, how to pay or what we wait for, and until when.
+- Alternative to [Required action banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
+- Alternative to [Single-line card field](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/single-line-card-field.md) in Payment fields: Number, expiry and code in one box that moves on by itself.
 
 ## Tested by agents, not by people
 

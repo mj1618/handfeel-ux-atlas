@@ -5,7 +5,7 @@ Give an event page a look that fits the event and sells its tickets.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 5 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: event website design, event landing page, event website template, conference website, festival website, concert page, gig poster website, workshop page, class page, course sign-up page, gala invitation, online invitation, RSVP page, ticket page design, event registration page, summit website, fundraiser page.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -30,27 +30,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Poster event page (`poster-event-page`)
 
 One evening as a screen-printed poster: the drawn title fills the screen, three inks, no photos. Best for: One night with one strong idea: a concert, premiere, exhibition opening, club night, talk or community event. Avoid when: There are many sessions, speakers or days to compare, or the guests expect a formal invitation.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/event-page-designs/poster-event-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/event-page-designs/previews/poster-event-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/event-page-designs/previews/poster-event-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/event-page-designs/poster-event-page.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/event-page-designs/poster-event-page.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/event-page-designs/previews/poster-event-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/event-page-designs/previews/poster-event-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/event-page-designs/poster-event-page.html)
 
 ### 2. Small workshop page (`small-workshop-page`)
 
 The page is the worktable from above: paper sheets, tools and the finished thing on a cutting mat. Best for: A class of a few people who make something with their hands in a day: books, food, ceramics, sewing, repairs. Places are few and the thing they take home is the reason to come. Avoid when: The event is talks on a stage, has dozens of sessions, or is about something that cannot be laid on a table.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/event-page-designs/small-workshop-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/event-page-designs/previews/small-workshop-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/event-page-designs/previews/small-workshop-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/event-page-designs/small-workshop-page.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/event-page-designs/small-workshop-page.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/event-page-designs/previews/small-workshop-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/event-page-designs/previews/small-workshop-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/event-page-designs/small-workshop-page.html)
 
 ### 3. Conference schedule page (`conference-schedule-page`)
 
 The timetable is the hero: rooms are coloured lines and your own day is drawn through them. Best for: Conferences, trade days, congresses and school open days with several rooms at the same time. Avoid when: There is one stage or one session, or the programme is not known when tickets go on sale.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/event-page-designs/conference-schedule-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/event-page-designs/previews/conference-schedule-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/event-page-designs/previews/conference-schedule-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/event-page-designs/conference-schedule-page.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/event-page-designs/conference-schedule-page.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/event-page-designs/previews/conference-schedule-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/event-page-designs/previews/conference-schedule-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/event-page-designs/conference-schedule-page.html)
 
 ### 4. Festival page (`festival-page`)
 
 One long drawn creature runs through flat, loud colours from the title to the footer. Best for: A music, food or street festival with many acts over several days, where the mood sells the ticket and the line-up is what people read. Avoid when: There is one speaker or one evening, guests must compare sessions in detail, or the host has to look sober.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/event-page-designs/festival-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/event-page-designs/previews/festival-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/event-page-designs/previews/festival-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/event-page-designs/festival-page.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/event-page-designs/festival-page.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/event-page-designs/previews/festival-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/event-page-designs/previews/festival-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/event-page-designs/festival-page.html)
 
 ### 5. Formal invitation page (`gala-invitation-page`)
 
 Fine stationery as a page: engraved lettering on coloured paper, half the picture only embossed. Best for: A ball, benefit dinner, anniversary or award night where people are invited by name, dress up and pay a high price, and the host has standing. Avoid when: Anybody may walk in, the price is low, the programme has more than about six points, or guests decide in a hurry on a phone.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/event-page-designs/gala-invitation-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/event-page-designs/previews/gala-invitation-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/event-page-designs/previews/gala-invitation-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/event-page-designs/gala-invitation-page.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/event-page-designs/gala-invitation-page.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/event-page-designs/previews/gala-invitation-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/event-page-designs/previews/gala-invitation-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/event-page-designs/gala-invitation-page.html)
 
 ## Pitfalls
 
@@ -64,6 +64,6 @@ Fine stationery as a page: engraved lettering on coloured paper, half the pictur
 
 ## Often used with it
 
-[Event pages](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages.md), [Event listing pages](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages.md), [Landing page designs](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs.md), [Hero designs](https://mj1618.github.io/handfeel-ui-library/index/types/hero-designs.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action.md), [Footers](https://mj1618.github.io/handfeel-ui-library/index/types/footers.md), [Maps and locations](https://mj1618.github.io/handfeel-ui-library/index/types/maps.md), [Partner, sponsor and referral pages](https://mj1618.github.io/handfeel-ui-library/index/types/partner-pages.md)
+[Event pages](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages.md), [Event listing pages](https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages.md), [Landing page designs](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs.md), [Hero designs](https://mj1618.github.io/handfeel-ux-library/index/types/hero-designs.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action.md), [Footers](https://mj1618.github.io/handfeel-ux-library/index/types/footers.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-library/index/types/maps.md), [Partner, sponsor and referral pages](https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=event-page-designs. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/event-page-designs.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=event-page-designs. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/event-page-designs.json

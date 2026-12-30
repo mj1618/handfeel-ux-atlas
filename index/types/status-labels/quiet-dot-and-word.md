@@ -3,7 +3,7 @@
 
 A small coloured label, or a dot and a word, that says what state something is in.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/status-labels.md
 Rebuild it with the product's own components. 
 
 - Best for: Any status in a list, a table or a page title
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Understood at once by everybody; Small enough for any column, and calm in long lists; Works without colour, because the word is always there
 - Costs: Says what, not why; Needs a firm rule for what gets a strong colour, or everything becomes loud
 - Seen in: IBM Carbon advises plain text unless the status is significant or needs action, GOV.UK uses a tag for status only, never as a button
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/quiet-dot-and-word.html (add `?state=in-a-list`, `?state=all-quiet`, `?state=unknown`, `?state=many`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/quiet-dot-and-word.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/quiet-dot-and-word-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/status-labels/quiet-dot-and-word.html (add `?state=in-a-list`, `?state=all-quiet`, `?state=unknown`, `?state=many`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/status-labels/previews/quiet-dot-and-word.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/status-labels/previews/quiet-dot-and-word-phone.jpg)
 
 ## Anatomy
 
@@ -77,7 +77,7 @@ The badge sits at the right end of the first line of the row, with the row butto
 
 ## The same job elsewhere
 
-- phone: The badge ends the first line of a two-line row. See [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- phone: The badge ends the first line of a two-line row. See [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
 - watch: Show only what needs action, one line each. Leave the normal states out.
 - tv: List what needs action in large type, and give one number for each normal state.
 - voice: Speak the exceptions first: 2 orders need action, the other 58 are fine.
@@ -85,12 +85,12 @@ The badge sits at the right end of the first line of the row, with the row butto
 
 ## Also consider
 
-- [Status badge with reason](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/state-with-reason.md): Shows why and since when under the badge. Press it for details and the next step.
-- [Combined status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/worst-one-speaks.md): One badge for a whole group: the worst status inside it, and how many have it.
-- [Simple table with clickable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
-- Alternative to [Icon with label](https://mj1618.github.io/handfeel-ui-library/index/types/icons-logos/icon-beside-a-word.md) in Icons, logos and illustrations: The word says it, and the icon beside it helps you find it again.
-- Alternative to [Removable chips](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/removable-chips.md): Each tag has a small cross; press it and the tag is gone, with Undo.
-- Alternative to [Tag list with +3 more](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/tags-that-overflow.md): Tags stay on one line; those that do not fit are counted, and +3 more lists them all.
+- [Status badge with reason](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/state-with-reason.md): Shows why and since when under the badge. Press it for details and the next step.
+- [Combined status badge](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/worst-one-speaks.md): One badge for a whole group: the worst status inside it, and how many have it.
+- [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
+- Alternative to [Icon with label](https://mj1618.github.io/handfeel-ux-library/index/types/icons-logos/icon-beside-a-word.md) in Icons, logos and illustrations: The word says it, and the icon beside it helps you find it again.
+- Alternative to [Removable chips](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/removable-chips.md): Each tag has a small cross; press it and the tag is gone, with Undo.
+- Alternative to [Tag list with +3 more](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/tags-that-overflow.md): Tags stay on one line; those that do not fit are counted, and +3 more lists them all.
 
 ## Tested by agents, not by people
 

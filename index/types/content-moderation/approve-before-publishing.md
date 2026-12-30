@@ -3,7 +3,7 @@
 
 Posts wait, seen only by their writer and the team, until somebody publishes them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/content-moderation.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-moderation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: First posts, links from new members, children, health, reviews, shop questions.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Bad posts never appear; “Always publish” makes the pile smaller each day; The writer sees where the post is
 - Costs: Kills quick conversation; Somebody has to be there every day; Good people wait because of a few bad ones
 - Seen in: YouTube
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/content-moderation/approve-before-publishing.html (add `?state=published`, `?state=declined`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/content-moderation/previews/approve-before-publishing.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/content-moderation/previews/approve-before-publishing-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/content-moderation/approve-before-publishing.html (add `?state=published`, `?state=declined`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/content-moderation/previews/approve-before-publishing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/content-moderation/previews/approve-before-publishing-phone.jpg)
 
 ## Anatomy
 
@@ -70,11 +70,11 @@ A switch at the top shows either the team’s list or the writer’s view. In a 
 
 ## The same job elsewhere
 
-- phone: Notification with the text, Publish and Do not publish on it. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/)
+- phone: Notification with the text, Publish and Do not publish on it. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
 - watch: Short posts can be read and published from the wrist; a no waits for the phone.
 
 ## Also consider
 
-- [Moderation queue](https://mj1618.github.io/handfeel-ui-library/index/types/content-moderation/moderation-queue.md): A list of reported posts, each with the reason, the writer’s past, Keep and Remove.
-- [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
-- [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- [Moderation queue](https://mj1618.github.io/handfeel-ux-library/index/types/content-moderation/moderation-queue.md): A list of reported posts, each with the reason, the writer’s past, Keep and Remove.
+- [Approvals](https://mj1618.github.io/handfeel-ux-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- [One-at-a-time review](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.

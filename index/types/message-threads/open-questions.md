@@ -3,7 +3,7 @@
 
 Questions to you stay on top of the chat until you answer them.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-threads.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. In other chats a question scrolls away like any line, and unread marks clear when it was seen, not when it was answered. Here a question to a named person stays in a list for both sides until it is answered, and the pair is kept. Closest: add-ons for team chats that remind about messages without a reply; they work beside the chat, not in it. It fails when it guesses wrongly, so the person who asks sees a tick before sending, and anybody can add or take off a question.
@@ -12,8 +12,8 @@ A new idea of this library, not seen in a product yet. In other chats a question
 - Avoid when: The chat is mostly news and small talk, or a task list already holds what people ask for.
 - Gains: What waits for you is there without reading 21 messages; You see which of your own questions nobody answered; Every answer stands beside its question, so it is easy to find again
 - Costs: Takes a quarter of the screen, on a phone a third; Works only when questions name a person, or somebody marks them; An answer written without Reply has to be confirmed; Opens at the end, so catching up starts with a press back
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/open-questions.html (add `?state=answering`, `?state=you-asked`, `?state=answered`, `?state=nothing-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/open-questions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/open-questions-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-threads/open-questions.html (add `?state=answering`, `?state=you-asked`, `?state=answered`, `?state=nothing-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-threads/previews/open-questions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-threads/previews/open-questions-phone.jpg)
 
 ## Anatomy
 
@@ -86,12 +86,12 @@ Same order, without faces in the list. The tabs share the width. "Hide questions
 
 ## Also consider
 
-- [Channel message list](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/channel-message-list.md): One row per message, all on the left, with name and time.
-- [Assigned comments](https://mj1618.github.io/handfeel-ui-library/index/types/comments/comment-with-a-job.md) in Comments and mentions: Name a person and a day in a comment; it stays on their list until it is done.
-- [Actionable notifications](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/answer-on-the-spot.md) in Notification centres: Approve, decline or reply with buttons in the row.
-- [AI summary inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/summary-first.md) in Inbox pages: A page of things to do and to know, each linked to its message.
-- Alternative to [Mentions and replies inbox](https://mj1618.github.io/handfeel-ui-library/index/types/chat-home-pages/mentions-inbox.md) in Team chat home pages: One list of messages that name you, answer you or are written only to you.
-- Alternative to [Remind me if no reply](https://mj1618.github.io/handfeel-ui-library/index/types/reminders/only-if-nobody-answered.md) in Reminders and appointment reminders: Send a message or invoice; it only comes back to you if no reply or payment arrives.
+- [Channel message list](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/channel-message-list.md): One row per message, all on the left, with name and time.
+- [Assigned comments](https://mj1618.github.io/handfeel-ux-library/index/types/comments/comment-with-a-job.md) in Comments and mentions: Name a person and a day in a comment; it stays on their list until it is done.
+- [Actionable notifications](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/answer-on-the-spot.md) in Notification centres: Approve, decline or reply with buttons in the row.
+- [AI summary inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/summary-first.md) in Inbox pages: A page of things to do and to know, each linked to its message.
+- Alternative to [Mentions and replies inbox](https://mj1618.github.io/handfeel-ux-library/index/types/chat-home-pages/mentions-inbox.md) in Team chat home pages: One list of messages that name you, answer you or are written only to you.
+- Alternative to [Remind me if no reply](https://mj1618.github.io/handfeel-ux-library/index/types/reminders/only-if-nobody-answered.md) in Reminders and appointment reminders: Send a message or invoice; it only comes back to you if no reply or payment arrives.
 
 ## Tested by agents, not by people
 

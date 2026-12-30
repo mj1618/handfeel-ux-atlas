@@ -3,7 +3,7 @@
 
 Three money figures, what is left after this week’s bills, and who to chase.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Owners of small businesses who look in for a few minutes and do not speak accounting
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers the worry first: is there enough until Friday; Every figure opens the entries behind it; The usual three actions are on the page: approve, remind, answer
 - Costs: Only as true as the bank connection and the matching; Looks one week ahead, not further; Too shallow for a bookkeeper
 - Seen in: Xero, QuickBooks Online
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/business-owner-dashboard.html (add `?state=money-tight`, `?state=bank-stopped`, `?state=new-account`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/previews/business-owner-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/previews/business-owner-dashboard-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/accounting-screen/business-owner-dashboard.html (add `?state=money-tight`, `?state=bank-stopped`, `?state=new-account`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/accounting-screen/previews/business-owner-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/accounting-screen/previews/business-owner-dashboard-phone.jpg)
 
 ## Anatomy
 
@@ -82,10 +82,10 @@ One column: figures as three rows, the sentence and its sum without the running 
 
 ## Also consider
 
-- [Bookkeeping to-do list](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/bookkeeping-to-do-list.md): Everything open in the books as one list, each with proof, a button, or "Ask Ruth".
-- [Cash flow planner](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/cash-flow-planner.md): Six weeks side by side; drag a bill to a later week and see if the money lasts.
-- [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
-- [Cash flow overview](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/business-cash-overview.md) in Bank account overview pages: Shows the lowest day in the next six weeks, and what comes in and goes out each week.
+- [Bookkeeping to-do list](https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen/bookkeeping-to-do-list.md): Everything open in the books as one list, each with proof, a button, or "Ask Ruth".
+- [Cash flow planner](https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen/cash-flow-planner.md): Six weeks side by side; drag a bill to a later week and see if the money lasts.
+- [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
+- [Cash flow overview](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages/business-cash-overview.md) in Bank account overview pages: Shows the lowest day in the next six weeks, and what comes in and goes out each week.
 
 ## Tested by agents, not by people
 

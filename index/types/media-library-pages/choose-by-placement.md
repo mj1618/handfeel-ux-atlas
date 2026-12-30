@@ -3,7 +3,7 @@
 
 First say where the picture will go; then see only those that fit, as they will be cut.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/media-library-pages.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Other libraries ask what the picture shows and let people find out later that it is too small, cut badly or no longer allowed. This one asks where it will go and for how long, then shows each picture as it will be cut. The closest things are filters for smallest size or for shape. It could fail if a team has no fixed places, if the place list is out of date, or if people only want to browse.
@@ -12,8 +12,8 @@ A new idea of this library, not seen in a product yet. Other libraries ask what 
 - Avoid when: Pictures are used at any size, or the page crops by itself around the subject
 - Gains: No picture turns out too small or badly cut after it has been placed; Licences are checked against the days it will be shown, not only today; The cut is made in the same step, and the original stays whole
 - Costs: One question before the first answer; Somebody has to keep the list of places right; Pictures that would work with a little editing are left out; A known picture that does not fit is only found behind the reasons at the end, one press more
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/choose-by-placement.html (add `?state=print`, `?state=left-out`, `?state=nothing-fits`, `?state=one-open`, `?state=first-use`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/choose-by-placement.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/choose-by-placement-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/media-library-pages/choose-by-placement.html (add `?state=print`, `?state=left-out`, `?state=nothing-fits`, `?state=one-open`, `?state=first-use`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-library-pages/previews/choose-by-placement.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-library-pages/previews/choose-by-placement-phone.jpg)
 
 ## Anatomy
 
@@ -107,11 +107,11 @@ The places scroll sideways as cards. Search and dates are below each other. Bann
 
 ## Also consider
 
-- [Faceted media search](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/faceted-media-search.md): Search on top, ticks at the side for subject, shape, colour and licence, each with a count.
-- [Image slots with crop](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/image-slots-with-crop.md) in File uploads: Named places show which photos you need; crop, swap or replace each in place.
-- [File picker dialog](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/pick-one-for-here.md) in File managers: A dialog over your form that puts the files that fit this field first.
-- [Page builders and publishing](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders.md): Make a web page without code, and put it online.
-- Alternative to [Product editor with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/beside-the-shop-page.md) in Product and variant editors: The form on the left, the shop page on the right. It changes while you type.
+- [Faceted media search](https://mj1618.github.io/handfeel-ux-library/index/types/media-library-pages/faceted-media-search.md): Search on top, ticks at the side for subject, shape, colour and licence, each with a count.
+- [Image slots with crop](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/image-slots-with-crop.md) in File uploads: Named places show which photos you need; crop, swap or replace each in place.
+- [File picker dialog](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/pick-one-for-here.md) in File managers: A dialog over your form that puts the files that fit this field first.
+- [Page builders and publishing](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders.md): Make a web page without code, and put it online.
+- Alternative to [Product editor with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors/beside-the-shop-page.md) in Product and variant editors: The form on the left, the shop page on the right. It changes while you type.
 
 ## Tested by agents, not by people
 

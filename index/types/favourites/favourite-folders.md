@@ -3,7 +3,7 @@
 
 The star saves the page in a folder you choose. A menu shows your folders.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/favourites.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/favourites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bookkeepers, account managers and analysts who keep 15 to 100 things for several clients or jobs.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Room for many; Groups by job, such as Month end, across kinds; Needs no sidebar
 - Costs: A choice at every star; Two presses to open something; Folders need looking after
 - Seen in: Linear, Google Chrome
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/favourites/favourite-folders.html (add `?state=just-starred`, `?state=search`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/favourites/previews/favourite-folders.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/favourites/previews/favourite-folders-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/favourite-folders.html (add `?state=just-starred`, `?state=search`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/previews/favourite-folders.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/previews/favourite-folders-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ Both the box and the menu come up from the bottom. Rows are 48 px high.
 
 ## Also consider
 
-- [Star and a Favourites group in the sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/favourites/star-to-sidebar.md): Press the star beside a title, and the page stands under Favourites in the sidebar.
-- [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
-- [Named collections](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/named-collections.md) in Saved items and wish list pages: Saved things sit in lists you name, each shown as a card with four pictures.
+- [Star and a Favourites group in the sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/favourites/star-to-sidebar.md): Press the star beside a title, and the page stands under Favourites in the sidebar.
+- [Trees and reordering](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
+- [Named collections](https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages/named-collections.md) in Saved items and wish list pages: Saved things sit in lists you name, each shown as a card with four pictures.

@@ -3,7 +3,7 @@
 
 Each tag has a small cross; press it and the tag is gone, with Undo.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/status-labels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tags on one record, people on an invitation, files on a message and filters above a list
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press takes one off, without opening an editor; What is on and what you can do about it are the same thing; No question to answer first: Undo brings it back
 - Costs: The cross is a small target next to other small targets; Takes several lines from about five chips on; Adding needs its own button or field
 - Seen in: Material UI, Carbon Design System, React Aria, PatternFly
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/removable-chips.html (add `?state=removed`, `?state=none`, `?state=not-saved`, `?state=read-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/removable-chips.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/removable-chips-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/status-labels/removable-chips.html (add `?state=removed`, `?state=none`, `?state=not-saved`, `?state=read-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/status-labels/previews/removable-chips.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/status-labels/previews/removable-chips-phone.jpg)
 
 ## Anatomy
 
@@ -75,7 +75,7 @@ Chips are 40 px high and the cross is 40 px wide, with a little more target abov
 
 ## The same job elsewhere
 
-- phone: While picking, the chips stand in the field and the keyboard is open. Afterwards they are the same chips, 40 px high. See [Multi-select with chips](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/chips-in-the-field.md) in Multi-selects and tag inputs: Every pick becomes a removable chip inside the text field.
+- phone: While picking, the chips stand in the field and the keyboard is open. Afterwards they are the same chips, 40 px high. See [Multi-select with chips](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/chips-in-the-field.md) in Multi-selects and tag inputs: Every pick becomes a removable chip inside the text field.
 - tablet: The same chips, 40 px high. No long press: the cross is always there.
 - watch: No crosses. A list of the tags; press one, then Remove fills the screen.
 - tv: A row of chips. OK on a chip removes it, and Undo gets the focus next to it.
@@ -83,9 +83,9 @@ Chips are 40 px high and the cross is 40 px wide, with a little more target abov
 
 ## Also consider
 
-- [Multi-select with chips](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/chips-in-the-field.md) in Multi-selects and tag inputs: Every pick becomes a removable chip inside the text field.
-- [Tag picker](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/shared-tags.md) in Multi-selects and tag inputs: Tick tags from a shared list, or type a new one; near matches are shown first.
-- [Tag list with +3 more](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/tags-that-overflow.md): Tags stay on one line; those that do not fit are counted, and +3 more lists them all.
-- [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
-- [Status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/quiet-dot-and-word.md): A small coloured label, or a dot and a word, that says what state something is in.
-- Alternative to [To, Cc and Bcc fields](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/to-cc-and-bcc.md) in Message composers: Addresses become chips as you type or paste. Wrong ones turn red. Cc and Bcc open when asked for.
+- [Multi-select with chips](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/chips-in-the-field.md) in Multi-selects and tag inputs: Every pick becomes a removable chip inside the text field.
+- [Tag picker](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/shared-tags.md) in Multi-selects and tag inputs: Tick tags from a shared list, or type a new one; near matches are shown first.
+- [Tag list with +3 more](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/tags-that-overflow.md): Tags stay on one line; those that do not fit are counted, and +3 more lists them all.
+- [Filters](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
+- [Status badge](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/quiet-dot-and-word.md): A small coloured label, or a dot and a word, that says what state something is in.
+- Alternative to [To, Cc and Bcc fields](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/to-cc-and-bcc.md) in Message composers: Addresses become chips as you type or paste. Wrong ones turn red. Cc and Bcc open when asked for.

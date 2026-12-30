@@ -3,7 +3,7 @@
 
 Pick a setting, tick branches, and see now and after before you apply.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/organisation-settings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/organisation-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Five or more branches and a change that reaches many of them: new hours, new terms, a new email.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No surprise: every row shows its old and new value; Whole states or regions with one tick; A failure in one branch does not stop the others, and all can be undone
 - Costs: One setting at a time; Sets copies: a later main change does not reach them; Needs a job on the server that can finish in part
 - Seen in: Toast (publish to several restaurants), Google Business Profile (bulk upload with a spreadsheet)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/organisation-settings/bulk-edit-branches.html (add `?state=review`, `?state=nothing-to-change`, `?state=partly-failed`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/organisation-settings/previews/bulk-edit-branches.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/organisation-settings/previews/bulk-edit-branches-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/organisation-settings/bulk-edit-branches.html (add `?state=review`, `?state=nothing-to-change`, `?state=partly-failed`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/organisation-settings/previews/bulk-edit-branches.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/organisation-settings/previews/bulk-edit-branches-phone.jpg)
 
 ## Anatomy
 
@@ -73,12 +73,12 @@ Setting and value stand above each other. Rows become cards with “Now:” and 
 ## The same job elsewhere
 
 - phone: The same cards, with the bar near the thumb.
-- spreadsheet: For hundreds of places: download, change, upload, then the same now and after table to check. See [Review changes by kind](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/changes-by-kind.md) in Imports and exports: Changes to records you already have are grouped by kind; tick the kinds to save.
+- spreadsheet: For hundreds of places: download, change, upload, then the same now and after table to check. See [Review changes by kind](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/changes-by-kind.md) in Imports and exports: Changes to records you already have are grouped by kind; tick the kinds to save.
 - email: A note to each branch manager: what changed, by whom, from which value.
 - terminal: A command with a dry run that prints the same now and after lines.
 
 ## Also consider
 
-- [Import preview](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/see-the-result-first.md) in Imports and exports: See the finished list before saving, with new, changed and troubled rows marked.
-- [Effective-dated rates](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/from-a-date.md) in Shipping zones and tax rates: Every rate is a line in time: plan the next one now, and old orders keep theirs.
-- Alternative to [Duplicate a workspace](https://mj1618.github.io/handfeel-ui-library/index/types/workspace-setup/duplicate-workspace.md) in Create a workspace or company account: Tick what to take from an existing workspace; its records stay behind.
+- [Import preview](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/see-the-result-first.md) in Imports and exports: See the finished list before saving, with new, changed and troubled rows marked.
+- [Effective-dated rates](https://mj1618.github.io/handfeel-ux-library/index/types/rates-zones/from-a-date.md) in Shipping zones and tax rates: Every rate is a line in time: plan the next one now, and old orders keep theirs.
+- Alternative to [Duplicate a workspace](https://mj1618.github.io/handfeel-ux-library/index/types/workspace-setup/duplicate-workspace.md) in Create a workspace or company account: Tick what to take from an existing workspace; its records stay behind.

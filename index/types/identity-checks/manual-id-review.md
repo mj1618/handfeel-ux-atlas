@@ -3,7 +3,7 @@
 
 For your team: ID, selfie and typed details side by side, with differences marked.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that decide doubtful cases themselves, from a few to some hundred a day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One decision on one screen; The reason for the case is said first; Ready reasons write the email
 - Costs: Reviewers need training, and a second look at hard cases; Shows sensitive data: limit and record access; Faces are hard to compare. The score is only a hint
 - Seen in: Didit
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/manual-id-review.html (add `?state=faces-differ`, `?state=nothing-different`, `?state=ask-for-more`, `?state=refuse`, `?state=nothing-waiting`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/previews/manual-id-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/identity-checks/previews/manual-id-review-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/manual-id-review.html (add `?state=faces-differ`, `?state=nothing-different`, `?state=ask-for-more`, `?state=refuse`, `?state=nothing-waiting`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/manual-id-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/identity-checks/previews/manual-id-review-phone.jpg)
 
 ## Anatomy
 
@@ -76,11 +76,11 @@ The queue is a row to swipe above the case. The table becomes blocks with both v
 
 ## The same job elsewhere
 
-- tablet: Queue at the left, pinch to enlarge both pictures at once. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/)
-- phone: Only for clean cases picked at random. Doubtful ones wait for a large screen. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/)
+- tablet: Queue at the left, pinch to enlarge both pictures at once. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/)
+- phone: Only for clean cases picked at random. Doubtful ones wait for a large screen. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
 
 ## Also consider
 
-- [Approvals inbox](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
-- [Application review queue](https://mj1618.github.io/handfeel-ui-library/index/types/hiring/application-review-queue.md) in Hiring and performance reviews: One application at a time beside the same few points. Decide, and the next one opens.
-- [Duplicate review list](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/duplicate-review-list.md) in Customer profiles and duplicates: All suspected duplicates in one list: merge the certain ones together, check the rest.
+- [Approvals inbox](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
+- [Application review queue](https://mj1618.github.io/handfeel-ux-library/index/types/hiring/application-review-queue.md) in Hiring and performance reviews: One application at a time beside the same few points. Decide, and the next one opens.
+- [Duplicate review list](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/duplicate-review-list.md) in Customer profiles and duplicates: All suspected duplicates in one list: merge the certain ones together, check the rest.

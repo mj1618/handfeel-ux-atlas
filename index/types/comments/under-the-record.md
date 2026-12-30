@@ -3,7 +3,7 @@
 
 A list of comments under the page, oldest first, with one level of replies.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comments.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/comments.md
 Rebuild it with the product's own components. 
 
 - Best for: Any record people talk about: orders, customers, tasks, invoices, articles.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everybody knows it, and it is always in the same place; Works for every kind of record and on every screen; Resolved talks shrink to one line, so the open ones stand out
 - Costs: You have to describe which part you mean; It stands at the foot of the page, so new comments need a count higher up; A long list hides the one question that is still open, unless people resolve
 - Seen in: Notion (page comments), Attio (comments on a record), GitHub (pull request conversation)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/under-the-record.html (add `?state=replying`, `?state=resolved`, `?state=cannot-open`, `?state=not-sent`, `?state=many`, `?state=read-only`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/under-the-record.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/under-the-record-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/comments/under-the-record.html (add `?state=replying`, `?state=resolved`, `?state=cannot-open`, `?state=not-sent`, `?state=many`, `?state=read-only`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/comments/previews/under-the-record.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/comments/previews/under-the-record-phone.jpg)
 
 ## Anatomy
 
@@ -87,18 +87,18 @@ The same list, edge to edge with 16 px at the sides. Buttons are 44 px high. Thr
 - watch: Only comments that name you: read, a ready answer or speech, Resolve.
 - tv: Not on the TV: a code that opens the comments on the phone.
 - voice: "Malik wrote: we cannot deliver free to Tasmania. Do you want to answer?".
-- Equivalent to [Comment email you can reply to](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/comment-email-with-reply.md) in Transactional emails: Shows the whole comment. Reply from your inbox, and the answer appears in the product.
+- Equivalent to [Comment email you can reply to](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/comment-email-with-reply.md) in Transactional emails: Shows the whole comment. Reply from your inbox, and the answer appears in the product.
 
 ## Also consider
 
-- [Comments beside the text](https://mj1618.github.io/handfeel-ui-library/index/types/comments/margin-comments.md): Select words and comment. The comment stands beside them in the margin.
-- [Assigned comments](https://mj1618.github.io/handfeel-ui-library/index/types/comments/comment-with-a-job.md): Name a person and a day in a comment; it stays on their list until it is done.
-- [Activity timeline with notes](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
-- [Reply and internal note composer](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/reply-or-note.md) in Message composers: One box, two sides: a reply the customer gets, or a tinted note only the team sees.
-- [Chronological thread](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/chronological-thread.md) in Discussion and question pages: All replies in the order they came, with a bar at the side that jumps in time.
-- [Thread side panel](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/thread-side-panel.md) in Conversations and threads: Replies to one message open beside the channel, not in it.
-- Alternative to [Text post](https://mj1618.github.io/handfeel-ui-library/index/types/social-posts/text-post.md) in Social posts and likes: Person, time and text, cut after six lines, with like, comment and share below.
-- Alternative to [Comment box, for members and guests](https://mj1618.github.io/handfeel-ui-library/index/types/comments/comment-box.md): One line that opens into a text box with Comment and Cancel. Guests add their name below it.
+- [Comments beside the text](https://mj1618.github.io/handfeel-ux-library/index/types/comments/margin-comments.md): Select words and comment. The comment stands beside them in the margin.
+- [Assigned comments](https://mj1618.github.io/handfeel-ux-library/index/types/comments/comment-with-a-job.md): Name a person and a day in a comment; it stays on their list until it is done.
+- [Activity timeline with notes](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
+- [Reply and internal note composer](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/reply-or-note.md) in Message composers: One box, two sides: a reply the customer gets, or a tinted note only the team sees.
+- [Chronological thread](https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages/chronological-thread.md) in Discussion and question pages: All replies in the order they came, with a bar at the side that jumps in time.
+- [Thread side panel](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/thread-side-panel.md) in Conversations and threads: Replies to one message open beside the channel, not in it.
+- Alternative to [Text post](https://mj1618.github.io/handfeel-ux-library/index/types/social-posts/text-post.md) in Social posts and likes: Person, time and text, cut after six lines, with like, comment and share below.
+- Alternative to [Comment box, for members and guests](https://mj1618.github.io/handfeel-ux-library/index/types/comments/comment-box.md): One line that opens into a text box with Comment and Cancel. Guests add their name below it.
 
 ## Tested by agents, not by people
 

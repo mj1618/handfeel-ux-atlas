@@ -3,7 +3,7 @@
 
 A thin line on top fills up as you read, with the minutes that are left.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/scroll-areas.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/scroll-areas.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Articles, guides, policies and courses of three minutes or more, read from start to end
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Says how much is left without a number to work out; By section it is also a small table of contents; A few pixels high
 - Costs: Moves all the time at the edge of the eye; Says nothing on short pages; The scrollbar already tells some of it
 - Seen in: News sites and blogs, WordPress plugins such as ZenRead
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/scroll-areas/reading-progress-line.html (add `?state=by-section`, `?state=start`, `?state=read-to-the-end`, `?state=come-back-later`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/scroll-areas/previews/reading-progress-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/scroll-areas/previews/reading-progress-line-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/scroll-areas/reading-progress-line.html (add `?state=by-section`, `?state=start`, `?state=read-to-the-end`, `?state=come-back-later`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/scroll-areas/previews/reading-progress-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/scroll-areas/previews/reading-progress-line-phone.jpg)
 
 ## Anatomy
 
@@ -77,7 +77,7 @@ The same line under a lower bar. By section the names are left out, the bar show
 
 ## Also consider
 
-- [Sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
-- [Guide split into pages](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/guide-in-pages.md) in Breadcrumbs and page contents: One part per page, with a list of parts on top and the next part named at the end.
-- [Article with sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/article-with-sticky-contents.md) in Article and blog post pages: A list of the headings stays beside the text and marks the part you are reading.
-- [Back to top button](https://mj1618.github.io/handfeel-ui-library/index/types/scroll-areas/back-to-top-button.md): After two screens a button appears that jumps to the top, and back again.
+- [Sticky table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
+- [Guide split into pages](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/guide-in-pages.md) in Breadcrumbs and page contents: One part per page, with a list of parts on top and the next part named at the end.
+- [Article with sticky table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/article-with-sticky-contents.md) in Article and blog post pages: A list of the headings stays beside the text and marks the part you are reading.
+- [Back to top button](https://mj1618.github.io/handfeel-ux-library/index/types/scroll-areas/back-to-top-button.md): After two screens a button appears that jumps to the top, and back again.

@@ -3,7 +3,7 @@
 
 The form is already filled in. You only check the few doubtful answers.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Repeat orders, uploads, emails and imported data
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Three decisions instead of fourteen answers; The words it came from are there to judge by; Works for software that reads, and for plain copies of an earlier record
 - Costs: People stop checking when it is usually right; Needs an honest measure of doubt; A wrong answer among the sure ones is easy to miss
 - Seen in: Gusto (proposed clock-out times with a reason)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/already-filled-in.html (add `?state=corrected`, `?state=all-clear`, `?state=sure-open`, `?state=reading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/already-filled-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/already-filled-in-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/already-filled-in.html (add `?state=corrected`, `?state=all-clear`, `?state=sure-open`, `?state=reading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/previews/already-filled-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/previews/already-filled-in-phone.jpg)
 
 ## Anatomy
 
@@ -80,19 +80,19 @@ The same single column. Questions keep the quote above the answer. In the folded
 ## The same job elsewhere
 
 - phone: One doubtful answer per screen with the quote above it, then the button.
-- desktop: For hundreds of filled-in records, check a sample until the rest can be trusted. See [Spot-Check Until Sure](https://mj1618.github.io/handfeel-ui-library/components/desktop/spot-check-until-sure/component.json): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/spot-check-until-sure/)
-- desktop: The same idea for a column of a table: guesses in grey, accepted with one key. See [Fill by Example Column](https://mj1618.github.io/handfeel-ui-library/components/desktop/fill-by-example-column/component.json): Type one or two examples of the result you want and the rest of the column appears in grey; press Enter to accept. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/fill-by-example-column/)
+- desktop: For hundreds of filled-in records, check a sample until the rest can be trusted. See [Spot-Check Until Sure](https://mj1618.github.io/handfeel-ux-library/components/desktop/spot-check-until-sure/component.json): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/spot-check-until-sure/)
+- desktop: The same idea for a column of a table: guesses in grey, accepted with one key. See [Fill by Example Column](https://mj1618.github.io/handfeel-ux-library/components/desktop/fill-by-example-column/component.json): Type one or two examples of the result you want and the rest of the column appears in grey; press Enter to accept. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/fill-by-example-column/)
 - email: Reply with the three questions only. The answers fill in the record.
 
 ## Also consider
 
-- [AI field suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/drafts-in-the-fields.md) in Writing and filling-in help: Empty fields get a suggested answer with its source; accept them one by one or all at once.
-- [Partial submit with held rows](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/hold-only-the-doubtful.md) in Validation and errors: Good rows are sent; the few that look wrong wait in a list for your answer.
-- [Bill capture with document view](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/bill-capture-beside-document.md) in Bills, receipts and expense claims: The bill is on the left, the fields read from it are on the right, ready to check.
-- [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md): All fields stand one below the other, with the button at the end.
-- Alternative to [Review and submit step](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
-- Alternative to [Autofill from a chosen record](https://mj1618.github.io/handfeel-ui-library/index/types/dependent-fields/autofill-from-record.md) in Fields that depend on other fields: Choose a customer and their email, terms and address fill in, each still open to change.
-- Alternative to [Returning customer: check and confirm](https://mj1618.github.io/handfeel-ui-library/index/types/booking-forms/known-customer.md) in Booking details forms and widgets: Everything is filled in already; read it, change a line if you must, confirm in one press.
+- [AI field suggestions](https://mj1618.github.io/handfeel-ux-library/index/types/writing-help/drafts-in-the-fields.md) in Writing and filling-in help: Empty fields get a suggested answer with its source; accept them one by one or all at once.
+- [Partial submit with held rows](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/hold-only-the-doubtful.md) in Validation and errors: Good rows are sent; the few that look wrong wait in a list for your answer.
+- [Bill capture with document view](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/bill-capture-beside-document.md) in Bills, receipts and expense claims: The bill is on the left, the fields read from it are on the right, ready to check.
+- [Single-column form](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/one-column.md): All fields stand one below the other, with the button at the end.
+- Alternative to [Review and submit step](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
+- Alternative to [Autofill from a chosen record](https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields/autofill-from-record.md) in Fields that depend on other fields: Choose a customer and their email, terms and address fill in, each still open to change.
+- Alternative to [Returning customer: check and confirm](https://mj1618.github.io/handfeel-ux-library/index/types/booking-forms/known-customer.md) in Booking details forms and widgets: Everything is filled in already; read it, change a line if you must, confirm in one press.
 
 ## Tested by agents, not by people
 

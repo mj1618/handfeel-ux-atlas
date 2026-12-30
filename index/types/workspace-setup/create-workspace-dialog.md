@@ -3,7 +3,7 @@
 
 Create workspace in the switcher opens a small dialog, then the new space.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/workspace-setup.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/workspace-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who already work in the product and need a second space: another firm, client or brand.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One field, and nothing else is left; People see it is separate and what it costs before they press; One press leads back
 - Costs: Nobody finds it who never opens the switcher; Easy to end up with empty spaces; Members and settings start from nothing
 - Seen in: Linear, Notion, GitHub (New organization in the settings)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/workspace-setup/create-workspace-dialog.html (add `?state=menu`, `?state=dialog`, `?state=name-used`, `?state=created`, `?state=not-allowed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/workspace-setup/previews/create-workspace-dialog.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/workspace-setup/previews/create-workspace-dialog-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/workspace-setup/create-workspace-dialog.html (add `?state=menu`, `?state=dialog`, `?state=name-used`, `?state=created`, `?state=not-allowed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/workspace-setup/previews/create-workspace-dialog.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/workspace-setup/previews/create-workspace-dialog-phone.jpg)
 
 ## Anatomy
 
@@ -69,12 +69,12 @@ The switcher is in the top bar. The menu and the dialog come up from the bottom,
 
 ## The same job elsewhere
 
-- phone: The same dialog as a sheet from the account page. See [Workspace dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/short-list.md) in Account and workspace switchers: Press the company name, pick another, and stay on the same page.
+- phone: The same dialog as a sheet from the account page. See [Workspace dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/switchers/short-list.md) in Account and workspace switchers: Press the company name, pick another, and stay on the same page.
 - desktop: An item in the menu of the app; the new space opens in its own window.
 - tablet: The dialog over the page.
 
 ## Also consider
 
-- [Workspace dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/short-list.md) in Account and workspace switchers: Press the company name, pick another, and stay on the same page.
-- [Duplicate a workspace](https://mj1618.github.io/handfeel-ui-library/index/types/workspace-setup/duplicate-workspace.md): Tick what to take from an existing workspace; its records stay behind.
-- [Create workspace form](https://mj1618.github.io/handfeel-ui-library/index/types/workspace-setup/create-workspace-form.md): Type a name; the web address fills itself in and says if it is free.
+- [Workspace dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/switchers/short-list.md) in Account and workspace switchers: Press the company name, pick another, and stay on the same page.
+- [Duplicate a workspace](https://mj1618.github.io/handfeel-ux-library/index/types/workspace-setup/duplicate-workspace.md): Tick what to take from an existing workspace; its records stay behind.
+- [Create workspace form](https://mj1618.github.io/handfeel-ux-library/index/types/workspace-setup/create-workspace-form.md): Type a name; the web address fills itself in and says if it is free.

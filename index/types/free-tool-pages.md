@@ -5,7 +5,7 @@ Give a result at once, without an account, and show what more there is.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 6 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: free tools, online tool, side product, free side product, converter page, file converter, one-job tool page, generator page, calculator page, engineering as marketing, lead magnet tool, website grader.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -32,32 +32,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Calculator page with explanation (`calculator-page`)
 
 The answer changes as you type; below it stands how it was worked out, with your numbers. Best for: Prices, margins, tax, loans, savings, sizes: anything with a formula people search for. Avoid when: The answer needs an expert, or a wrong number does harm.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/free-tool-pages/calculator-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/free-tool-pages/previews/calculator-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/free-tool-pages/previews/calculator-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/free-tool-pages/calculator-page.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/free-tool-pages/calculator-page.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/previews/calculator-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/previews/calculator-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/calculator-page.html)
 
 ### 2. Drop a file, get a file (`file-converter`)
 
 Drop in one file, compare before and after, press Download. Best for: Compress, convert, crop, clean or unlock one file: photos, PDFs, sound, video. Avoid when: People bring ten files, or the work takes minutes.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/free-tool-pages/file-converter.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/free-tool-pages/previews/file-converter.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/free-tool-pages/previews/file-converter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/free-tool-pages/file-converter.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/free-tool-pages/file-converter.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/previews/file-converter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/previews/file-converter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/file-converter.html)
 
 ### 3. Two-pane converter, input left, result right (`two-pane-converter`)
 
 Paste on the left and the converted result stands on the right as you type. Best for: Text, data and code: CSV to JSON, Markdown to HTML, format, clean up, translate, compare. Avoid when: The input is a file nobody can read, such as a photo or a PDF.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/free-tool-pages/two-pane-converter.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/free-tool-pages/previews/two-pane-converter.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/free-tool-pages/previews/two-pane-converter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/free-tool-pages/two-pane-converter.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/free-tool-pages/two-pane-converter.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/previews/two-pane-converter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/previews/two-pane-converter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/two-pane-converter.html)
 
 ### 4. Generator with live preview (`document-generator`)
 
 Fill in a form and watch the finished document beside it, then download it. Best for: Invoices, contracts, quotes, email signatures, QR codes, CVs, policies, name badges. Avoid when: Two fields are enough, or the result is only a number.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/free-tool-pages/document-generator.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/free-tool-pages/previews/document-generator.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/free-tool-pages/previews/document-generator-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/free-tool-pages/document-generator.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/free-tool-pages/document-generator.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/previews/document-generator.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/previews/document-generator-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/document-generator.html)
 
 ### 5. Many files at once (batch converter) (`batch-converter`)
 
 Drop a pile of files; each has its own row, its own state and its own download. Best for: Folders of receipts, product photos, recordings or scans that all need the same thing. Avoid when: People nearly always bring one file, or each file needs its own settings.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/free-tool-pages/batch-converter.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/free-tool-pages/previews/batch-converter.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/free-tool-pages/previews/batch-converter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/free-tool-pages/batch-converter.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/free-tool-pages/batch-converter.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/previews/batch-converter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/previews/batch-converter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/batch-converter.html)
 
 ### 6. Result page to share (`shareable-result`)
 
 Answer a few questions and get a big result with its own link and picture to send on. Best for: Scores, grades, tests, benchmarks and checks: website grader, readiness test, how do I compare. Avoid when: The answer is private, or nobody else would care.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/free-tool-pages/shareable-result.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/free-tool-pages/previews/shareable-result.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/free-tool-pages/previews/shareable-result-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/free-tool-pages/shareable-result.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/free-tool-pages/shareable-result.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/previews/shareable-result.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/previews/shareable-result-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/free-tool-pages/shareable-result.html)
 
 ## Pitfalls
 
@@ -73,6 +73,6 @@ Answer a few questions and get a big result with its own link and picture to sen
 
 ## Often used with it
 
-[Section landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/section-landing-pages.md), [Template gallery pages](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action.md), [FAQ pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md), [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md), [Footers](https://mj1618.github.io/handfeel-ui-library/index/types/footers.md), [Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md)
+[Section landing pages](https://mj1618.github.io/handfeel-ux-library/index/types/section-landing-pages.md), [Template gallery pages](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators.md), [File uploads](https://mj1618.github.io/handfeel-ux-library/index/types/uploads.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs.md), [Footers](https://mj1618.github.io/handfeel-ux-library/index/types/footers.md), [Landing pages](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=free-tool-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/free-tool-pages.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=free-tool-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/free-tool-pages.json

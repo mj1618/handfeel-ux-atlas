@@ -3,7 +3,7 @@
 
 Entries are numbered by votes, for the week, the month or the year.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Launches, tools and communities, where what is popular now is the news.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows at once what others liked; The order changes, so there is a reason to return; People take part with one press; Costs no editor
 - Costs: The first places get seen, and so stay first; Popular is not the same as right for this job: the most recommended electrician costs $85 to call out, others come for free; Votes are bought and traded: it needs watching; Anything new or rare is invisible without its own place
 - Seen in: Product Hunt
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/ranked-list-by-votes.html (add `?state=this-week`, `?state=one-trade`, `?state=voted`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/ranked-list-by-votes.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/ranked-list-by-votes-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/directory-pages/ranked-list-by-votes.html (add `?state=this-week`, `?state=one-trade`, `?state=voted`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/directory-pages/previews/ranked-list-by-votes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/directory-pages/previews/ranked-list-by-votes-phone.jpg)
 
 ## Anatomy
 
@@ -83,13 +83,13 @@ Trade above the tabs. Initials go, place and vote button stay at the left and ri
 
 ## Also consider
 
-- [Curated collections directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/curated-collections-directory.md): An editor's themed picks come first, each with a reason. Categories follow.
-- [Discussion and question pages](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages.md): Read what was said, find the answer that counts, and add mine.
-- [Feed pages](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md): See what the people and groups I follow have posted, answer, and know when I am up to date.
-- [Filterable directory list](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/filterable-directory-list.md): Every entry in one table, with filters at the side to make it short.
-- Alternative to [Public roadmap with shipped items](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/public-roadmap-with-shipped-items.md) in Changelog and release pages: Ideas, plans, current work and shipped items stand side by side, and people vote.
-- Alternative to [Leaderboard](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/leaderboard.md) in Lists and feeds: People in order of their score: the top five, then your own place with its neighbours.
-- Alternative to [Shared shortlist with votes](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/shared-shortlist.md) in Saved items and wish list pages: Several people say yes or no and comment on each item until one is chosen.
+- [Curated collections directory](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/curated-collections-directory.md): An editor's themed picks come first, each with a reason. Categories follow.
+- [Discussion and question pages](https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages.md): Read what was said, find the answer that counts, and add mine.
+- [Feed pages](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds.md): See what the people and groups I follow have posted, answer, and know when I am up to date.
+- [Filterable directory list](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/filterable-directory-list.md): Every entry in one table, with filters at the side to make it short.
+- Alternative to [Public roadmap with shipped items](https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages/public-roadmap-with-shipped-items.md) in Changelog and release pages: Ideas, plans, current work and shipped items stand side by side, and people vote.
+- Alternative to [Leaderboard](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/leaderboard.md) in Lists and feeds: People in order of their score: the top five, then your own place with its neighbours.
+- Alternative to [Shared shortlist with votes](https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages/shared-shortlist.md) in Saved items and wish list pages: Several people say yes or no and comment on each item until one is chosen.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 One button shows the current value; each click moves to the next one.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to four values of a small, harmless preference in a tight spot: row height, theme, units, repeat.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The smallest: one button for the whole choice; No aiming: repeated clicks land in the same place
 - Costs: The other values are hidden until they come round; Going one too far means going all the way round; Every value on the way is really applied
 - Seen in: Apple Music
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/press-to-cycle.html (add `?state=last`, `?state=two-values`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/press-to-cycle.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/press-to-cycle-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/segmented-controls/press-to-cycle.html (add `?state=last`, `?state=two-values`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/segmented-controls/previews/press-to-cycle.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/segmented-controls/previews/press-to-cycle-phone.jpg)
 
 ## Anatomy
 
@@ -75,9 +75,9 @@ The same button, 44 px high. There is no hover, so the dots are the only hint th
 
 ## Also consider
 
-- [Single-select segmented control](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/choose-one-view.md): All choices sit in one row; click one and the view changes at once.
-- [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md): Let someone pick one thing, or a few, from a list.
-- [Toggle switch](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/switch-saves-itself.md) in Checkboxes and switches: Slide it on or off; it saves by itself, so there is no Save button.
+- [Single-select segmented control](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls/choose-one-view.md): All choices sit in one row; click one and the view changes at once.
+- [Selects](https://mj1618.github.io/handfeel-ux-library/index/types/selects.md): Let someone pick one thing, or a few, from a list.
+- [Toggle switch](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/switch-saves-itself.md) in Checkboxes and switches: Slide it on or off; it saves by itself, so there is no Save button.
 
 ## Tested by agents, not by people
 

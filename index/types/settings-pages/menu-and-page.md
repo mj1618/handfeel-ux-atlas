@@ -3,7 +3,7 @@
 
 Topics at the side, one page of fields each, and a save bar when something changed.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Most products with 15 to 100 settings, set up on a computer by an admin.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Related settings are seen and saved together; The menu shows what can be set at all; Nothing takes effect by accident; Room for a description beside the fields
 - Costs: People have to guess the right topic; Needs a save bar, a question on leaving and an answer to conflicts; Two steps on a phone before a value is visible
 - Seen in: Shopify app settings (groups with a save bar), macOS System Settings (topics beside one page)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/menu-and-page.html (add `?state=changed`, `?state=leaving`, `?state=wrong-value`, `?state=save-failed`, `?state=someone-else`, `?state=locked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/menu-and-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/menu-and-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/settings-pages/menu-and-page.html (add `?state=changed`, `?state=leaving`, `?state=wrong-value`, `?state=save-failed`, `?state=someone-else`, `?state=locked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/settings-pages/previews/menu-and-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/settings-pages/previews/menu-and-page-phone.jpg)
 
 ## Anatomy
 
@@ -80,23 +80,23 @@ The menu becomes the first screen: 64 px rows with the topic, its sections or fi
 
 ## The same job elsewhere
 
-- phone: The menu is a list of topics, and each row can carry its current value. See [Settings list with current values](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/rows-that-show-the-value.md): Each row shows what a setting is set to now. Press it to change that one thing.
+- phone: The menu is a list of topics, and each row can carry its current value. See [Settings list with current values](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/rows-that-show-the-value.md): Each row shows what a setting is set to now. Press it to change that one thing.
 - tablet: The same two columns in landscape. In portrait the menu is a screen of its own, as on a phone.
 - tv: Topics at the left, options at the right, moved through with the arrows. Every choice saves at once.
 - car: Topics at the side with at most five large rows each, saved on press, and locked while driving unless it is about driving.
 
 ## Also consider
 
-- [Settings list with current values](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/rows-that-show-the-value.md): Each row shows what a setting is set to now. Press it to change that one thing.
-- [Searchable settings](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/find-the-setting.md): Type a word, see matching settings with their values, and jump to the right row.
-- [Settings dialog](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/in-a-window.md): Settings open in a dialog, and the page behind shows each change at once.
-- [Inherited settings with overrides](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/set-for-everyone-or-here.md): Each store follows the shared settings, and every row says what was changed there.
-- [Unsaved changes bar](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/bar-when-changed.md) in Saving changes: A bar comes up with the first change: 3 unsaved changes, Discard, Save.
-- [Edit one section at a time](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/section-by-section.md) in Saving changes: The page shows plain text. Edit opens one section as a form, with its own Save.
-- [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/click-the-preview.md): See the real invoice or email, and click any part of it to change its settings.
-- Alternative to [Organisation details page](https://mj1618.github.io/handfeel-ui-library/index/types/organisation-settings/organisation-details-page.md) in Organisation and branch settings: Company details in four groups, each with its own Save.
-- Alternative to [Account overview with sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/account-overview-with-side-menu.md) in My account pages: A sidebar lists the sections. The overview shows the current order and subscription.
-- Alternative to [Form with section descriptions](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/explained-sections.md) in Form layouts: Each group has a short explanation on the left and its fields on the right.
+- [Settings list with current values](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/rows-that-show-the-value.md): Each row shows what a setting is set to now. Press it to change that one thing.
+- [Searchable settings](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/find-the-setting.md): Type a word, see matching settings with their values, and jump to the right row.
+- [Settings dialog](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/in-a-window.md): Settings open in a dialog, and the page behind shows each change at once.
+- [Inherited settings with overrides](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/set-for-everyone-or-here.md): Each store follows the shared settings, and every row says what was changed there.
+- [Unsaved changes bar](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/bar-when-changed.md) in Saving changes: A bar comes up with the first change: 3 unsaved changes, Discard, Save.
+- [Edit one section at a time](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/section-by-section.md) in Saving changes: The page shows plain text. Edit opens one section as a form, with its own Save.
+- [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/click-the-preview.md): See the real invoice or email, and click any part of it to change its settings.
+- Alternative to [Organisation details page](https://mj1618.github.io/handfeel-ux-library/index/types/organisation-settings/organisation-details-page.md) in Organisation and branch settings: Company details in four groups, each with its own Save.
+- Alternative to [Account overview with sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/customer-account-pages/account-overview-with-side-menu.md) in My account pages: A sidebar lists the sections. The overview shows the current order and subscription.
+- Alternative to [Form with section descriptions](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/explained-sections.md) in Form layouts: Each group has a short explanation on the left and its fields on the right.
 
 ## Tested by agents, not by people
 

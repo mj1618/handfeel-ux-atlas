@@ -3,7 +3,7 @@
 
 After you do something the slow way three times, one tip shows the faster way.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-tours.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-tours.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shortcuts, bulk actions and settings that save time for people who already work here.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Only reaches people it helps; Comes when the reason is fresh; Can be tried on the spot
 - Costs: Needs a rule for every tip; Many people never see it; Annoying at once when the rule is wrong
 - Seen in: Apple TipKit, GitHub
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/product-tours/one-hint-when-needed.html (add `?state=before-it-shows`, `?state=tried`, `?state=gone`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/product-tours/previews/one-hint-when-needed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/product-tours/previews/one-hint-when-needed-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/product-tours/one-hint-when-needed.html (add `?state=before-it-shows`, `?state=tried`, `?state=gone`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/product-tours/previews/one-hint-when-needed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/product-tours/previews/one-hint-when-needed-phone.jpg)
 
 ## Anatomy
 
@@ -78,8 +78,8 @@ The card sits at the bottom of the screen, and the list moves so that the ringed
 
 ## Also consider
 
-- [Hotspots on new features](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/hotspot.md): A small dot marks something new; press the dot to read what it does.
-- [Key tips on the controls](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/keys-shown-in-place.md) in Tooltips and popovers: Hold Alt and every button shows its letter. Press the letter to use the button.
-- [Help popover](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/press-for-help.md) in Tooltips and popovers: Press a small ? and a short explanation opens and stays until you close it.
-- [Dismissible announcement bar](https://mj1618.github.io/handfeel-ui-library/index/types/banners/news-you-can-skip.md) in Banners and site-wide notices: A slim dark strip with one piece of news and a link. Close it once and it never returns.
-- Alternative to [Tooltip tour](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/tooltip-tour.md): A small card points at one thing after another; press Next to go on.
+- [Hotspots on new features](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/hotspot.md): A small dot marks something new; press the dot to read what it does.
+- [Key tips on the controls](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips/keys-shown-in-place.md) in Tooltips and popovers: Hold Alt and every button shows its letter. Press the letter to use the button.
+- [Help popover](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips/press-for-help.md) in Tooltips and popovers: Press a small ? and a short explanation opens and stays until you close it.
+- [Dismissible announcement bar](https://mj1618.github.io/handfeel-ux-library/index/types/banners/news-you-can-skip.md) in Banners and site-wide notices: A slim dark strip with one piece of news and a link. Close it once and it never returns.
+- Alternative to [Tooltip tour](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/tooltip-tour.md): A small card points at one thing after another; press Next to go on.

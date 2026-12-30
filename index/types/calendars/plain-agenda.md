@@ -3,7 +3,7 @@
 
 Only days with something on them, one under the other, starting today.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/calendars.md
 Rebuild it with the product's own components. 
 
 - Best for: What comes next, on any screen. Also for search results, printing and screen readers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Full names, places and people, nothing cut off; Any number of entries in a day; Search and filters fit in naturally; The least work to build
 - Costs: Gaps and lengths have to be read, not seen; A busy week is a long scroll; No moving by dragging, and a new event has no day to start from
 - Seen in: Google Calendar, Apple Calendar, Teamup
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/plain-agenda.html (add `?state=search`, `?state=nothing-found`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/plain-agenda.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/plain-agenda-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendars/plain-agenda.html (add `?state=search`, `?state=nothing-found`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendars/previews/plain-agenda.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendars/previews/plain-agenda-phone.jpg)
 
 ## Anatomy
 
@@ -80,22 +80,22 @@ The same list. The number and weekday stand above each other at the left, and th
 ## The same job elsewhere
 
 - phone: The same list, with the time under the name.
-- watch: The next event first, and one step at a time into the future or back. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ui-library/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/past-future-button-timeline/)
+- watch: The next event first, and one step at a time into the future or back. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ux-library/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/past-future-button-timeline/)
 - voice: Reads the next three entries, then asks whether to go on.
 - car: The next two entries, large, with a button to navigate there.
 - terminal: One line per entry: date, time, name, ready to be filtered.
 - eink: A printed day sheet: today only, changed once an hour.
-- Equivalent to [Event list by day](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/events-list-by-day.md) in Event listing pages: A row of days with counts, and under it every event of each day in order of time.
+- Equivalent to [Event list by day](https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages/events-list-by-day.md) in Event listing pages: A row of days with counts, and under it every event of each day in order of time.
 
 ## Also consider
 
-- [Month with day agenda](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/month-with-day-agenda.md): A small month with dots; choose a day and its events are listed beside it.
-- [Agenda with free gaps](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/agenda-with-free-gaps.md): A day-by-day list where each free gap is its own row, with a button to fill it.
-- [Week time grid](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/week-with-hours.md): Days side by side, hours down the side; draw a box to add an event.
-- [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
-- [Event listing pages](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages.md): Find an event to go to, on a day that suits you and near enough.
-- Alternative to [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
-- Alternative to [Calendar toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts/calendar-toolbar.md) in Calendar toolbar, mini calendar and events: One row: before, after, Today, the name of the period, and day, week or month.
+- [Month with day agenda](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/month-with-day-agenda.md): A small month with dots; choose a day and its events are listed beside it.
+- [Agenda with free gaps](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/agenda-with-free-gaps.md): A day-by-day list where each free gap is its own row, with a button to fill it.
+- [Week time grid](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/week-with-hours.md): Days side by side, hours down the side; draw a box to add an event.
+- [Lists and feeds](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
+- [Event listing pages](https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages.md): Find an event to go to, on a day that suits you and near enough.
+- Alternative to [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- Alternative to [Calendar toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/calendar-parts/calendar-toolbar.md) in Calendar toolbar, mini calendar and events: One row: before, after, Today, the name of the period, and day, week or month.
 
 ## Tested by agents, not by people
 

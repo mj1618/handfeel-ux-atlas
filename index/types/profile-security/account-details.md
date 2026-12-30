@@ -3,7 +3,7 @@
 
 Each detail is a row with an Edit button; the email changes only after a code.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/profile-security.md
 Rebuild it with the product's own components. 
 
 - Best for: Almost every account page: a few private details that are read often and changed rarely, one at a time.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: All values can be read at a glance; A sensitive change gets its own steps without a new page; No doubt about what was saved
 - Costs: Slow when several things change together; Each row needs its own error, saving and saved states; The pending email has to be kept and shown on every visit
 - Seen in: Google Account (personal info)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/account-details.html (add `?state=editing`, `?state=new-email`, `?state=code`, `?state=email-changed`, `?state=save-failed`, `?state=long`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/previews/account-details.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/previews/account-details-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/profile-security/account-details.html (add `?state=editing`, `?state=new-email`, `?state=code`, `?state=email-changed`, `?state=save-failed`, `?state=long`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/profile-security/previews/account-details.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/profile-security/previews/account-details-phone.jpg)
 
 ## Anatomy
 
@@ -84,12 +84,12 @@ Label above the value, Edit at the right with a 44 px target. An open row takes 
 
 ## Also consider
 
-- [Profile form with preview](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/profile-with-preview.md): Edit your photo and details, and see the card that others see change beside it.
-- [Change link on each row](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/change-each-row.md) in Details and inline editing: Each row has a Change link. It opens a small dialog for that one value.
-- [Edit one section at a time](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/section-by-section.md) in Saving changes: The page shows plain text. Edit opens one section as a form, with its own Save.
-- [Settings list with current values](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
-- Alternative to [Personal data overview](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/personal-data-overview.md) in Privacy settings and data requests: Every fact kept about you in a row: why, who sees it, and Correct or Delete.
-- Alternative to [Profile completeness meter](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/profile-completeness.md) in Setup checklists: A ring shows how much of your profile is filled in, what to add next and what that brings.
+- [Profile form with preview](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/profile-with-preview.md): Edit your photo and details, and see the card that others see change beside it.
+- [Change link on each row](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/change-each-row.md) in Details and inline editing: Each row has a Change link. It opens a small dialog for that one value.
+- [Edit one section at a time](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/section-by-section.md) in Saving changes: The page shows plain text. Edit opens one section as a form, with its own Save.
+- [Settings list with current values](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
+- Alternative to [Personal data overview](https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices/personal-data-overview.md) in Privacy settings and data requests: Every fact kept about you in a row: why, who sees it, and Correct or Delete.
+- Alternative to [Profile completeness meter](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/profile-completeness.md) in Setup checklists: A ring shows how much of your profile is filled in, what to add next and what that brings.
 
 ## Tested by agents, not by people
 

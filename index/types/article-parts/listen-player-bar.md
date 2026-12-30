@@ -3,7 +3,7 @@
 
 Press Listen and a player reads the article to you; a small bar stays while you scroll away.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/article-parts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/article-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long articles, news and courses, heard on the way or while doing something else
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Works with the phone in the pocket; A good voice keeps people longer
 - Costs: A recording costs time and is wrong after a change of the text; You cannot find a sentence again quickly
 - Seen in: Korea’s public design system has a listen button for a page or for one part, never starting by itself, Listening and Voice Dream let people choose a voice after a sample
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/article-parts/listen-player-bar.html (add `?state=paused`, `?state=mini-bar`, `?state=loading`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-parts/previews/listen-player-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-parts/previews/listen-player-bar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/article-parts/listen-player-bar.html (add `?state=paused`, `?state=mini-bar`, `?state=loading`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-parts/previews/listen-player-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-parts/previews/listen-player-bar-phone.jpg)
 
 ## Anatomy
 
@@ -81,6 +81,6 @@ Play button 56 px. The small bar has 8 px to each edge, above the system’s own
 
 ## Also consider
 
-- [Read aloud with word highlight](https://mj1618.github.io/handfeel-ui-library/index/types/article-parts/read-aloud-with-word-highlight.md): The computer reads and marks each word; press any sentence to hear it from there.
-- [Audio player with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.
-- [Video and audio pages](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages.md): Watch or listen to a recording, find a moment in it again, and go on to the next one.
+- [Read aloud with word highlight](https://mj1618.github.io/handfeel-ux-library/index/types/article-parts/read-aloud-with-word-highlight.md): The computer reads and marks each word; press any sentence to hear it from there.
+- [Audio player with transcript](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.
+- [Video and audio pages](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages.md): Watch or listen to a recording, find a moment in it again, and go on to the next one.

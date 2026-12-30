@@ -3,7 +3,7 @@
 
 Open a row and a small table appears under it, with its own headings, total and buttons.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Orders and their products, invoices and their lines, projects and tasks, shipments and parcels: up to about 200 rows with 2 to 30 lines each
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The list of orders and the content of one order are on the same screen; Lines are dealt with where they are found, and the order's status changes with them; Search can find an order by a product inside it
 - Costs: Two sets of headings on one screen; the inner table must look clearly set in; Lines of two orders cannot be sorted together; Every opened row needs its own loading, error and empty state
 - Seen in: AG Grid master and detail, Ignite UI hierarchical grid
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/table-inside-a-row.html (add `?state=all-closed`, `?state=two-open`, `?state=long-table`, `?state=empty-table`, `?state=not-loaded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/table-inside-a-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/table-inside-a-row-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/table-inside-a-row.html (add `?state=all-closed`, `?state=two-open`, `?state=long-table`, `?state=empty-table`, `?state=not-loaded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/previews/table-inside-a-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/previews/table-inside-a-row-phone.jpg)
 
 ## Anatomy
 
@@ -78,13 +78,13 @@ Orders are two-line rows: supplier and total, number and status. Open, the lines
 
 ## The same job elsewhere
 
-- phone: The order opens downward and its lines are a list with one button each. See [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md): Let people skim what there is and open only what they need.
-- tablet: Orders at the left, the lines of the chosen one at the right. See [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- phone: The order opens downward and its lines are a list with one button each. See [Accordions and show more](https://mj1618.github.io/handfeel-ux-library/index/types/accordions.md): Let people skim what there is and open only what they need.
+- tablet: Orders at the left, the lines of the chosen one at the right. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - voice: “What is still missing from Northgate?” names the products and how many, then asks whether they have arrived.
 
 ## Also consider
 
-- [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md): Click a row to unfold its details underneath, without leaving the table.
-- [Tree table](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/rows-inside-rows.md) in Tree and pivot tables: Rows open to show the rows inside them. Figures stay in their columns, and closed rows keep their total.
-- [Table with side peek](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
-- [Expandable line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/line-opens-in-full.md) in Repeating rows and line items: Each line is one short row; press it to open all its fields.
+- [Table with expandable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/opens-in-the-row.md): Click a row to unfold its details underneath, without leaving the table.
+- [Tree table](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables/rows-inside-rows.md) in Tree and pivot tables: Rows open to show the rows inside them. Figures stay in their columns, and closed rows keep their total.
+- [Table with side peek](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
+- [Expandable line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/line-opens-in-full.md) in Repeating rows and line items: Each line is one short row; press it to open all its fields.

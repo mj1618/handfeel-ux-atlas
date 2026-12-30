@@ -3,7 +3,7 @@
 
 One list down, one across, a number in each cell, shaded by how strong the pair is.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pattern-charts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pattern-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Product and region, page and device, reason and team: finding pairs worth acting on
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Exact numbers and pattern together; “More than expected” finds what size hides; Sorting brings strong ones together
 - Costs: Plain counts mostly show the large rows; Too wide for a phone beyond eight columns
 - Seen in: Shopify, heat map for pairs such as product and channel
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/pattern-charts/matrix-heatmap.html (add `?state=expected`, `?state=pair-open`, `?state=sorted`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/pattern-charts/previews/matrix-heatmap.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/pattern-charts/previews/matrix-heatmap-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/matrix-heatmap.html (add `?state=expected`, `?state=pair-open`, `?state=sorted`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/previews/matrix-heatmap.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/previews/matrix-heatmap-phone.jpg)
 
 ## Anatomy
 
@@ -74,7 +74,7 @@ The name of a row stands above its eight cells, so cells are about 42 px wide. M
 
 ## Also consider
 
-- [Scatter plot with four groups](https://mj1618.github.io/handfeel-ui-library/index/types/pattern-charts/scatter-plot.md): One dot per product, two numbers as its place, and a name for each corner.
-- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
-- [Retention cohort table](https://mj1618.github.io/handfeel-ui-library/index/types/funnel-retention-charts/retention-cohort-table.md) in Funnels and retention: One row per month joined; cells show how many still pay after 1, 2, 3 months.
-- Alternative to [Cells coloured by value (conditional formatting)](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/shaded-by-value.md) in Data tables: Colour marks high, low and odd values: shades along a scale, a limit, an icon or a whole row.
+- [Scatter plot with four groups](https://mj1618.github.io/handfeel-ux-library/index/types/pattern-charts/scatter-plot.md): One dot per product, two numbers as its place, and a name for each corner.
+- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
+- [Retention cohort table](https://mj1618.github.io/handfeel-ux-library/index/types/funnel-retention-charts/retention-cohort-table.md) in Funnels and retention: One row per month joined; cells show how many still pay after 1, 2, 3 months.
+- Alternative to [Cells coloured by value (conditional formatting)](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/shaded-by-value.md) in Data tables: Colour marks high, low and odd values: shades along a scale, a limit, an icon or a whole row.

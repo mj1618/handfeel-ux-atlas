@@ -3,7 +3,7 @@
 
 All your lists down the side with open counts: Today on top, then folders and projects with a colour.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/task-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Task tools and team tools where people have five to fifty lists, projects or customers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows where work is waiting before opening a list; Today and Next 7 days gather tasks from all lists; A task is moved by dropping it on a list
 - Costs: Takes about 290 px; Old lists pile up unless archiving is easy; Many counts can feel like a reproach
 - Seen in: Todoist, Apple Reminders, Microsoft To Do
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/lists-and-projects-sidebar.html (add `?state=in-a-list`, `?state=folded`, `?state=new-list`, `?state=empty-list`, `?state=many`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/previews/lists-and-projects-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/previews/lists-and-projects-sidebar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/task-lists/lists-and-projects-sidebar.html (add `?state=in-a-list`, `?state=folded`, `?state=new-list`, `?state=empty-list`, `?state=many`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/task-lists/previews/lists-and-projects-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/task-lists/previews/lists-and-projects-sidebar-phone.jpg)
 
 ## Anatomy
 
@@ -85,14 +85,14 @@ The sidebar is the first screen, “My lists”, with lines of 48 px and the dot
 
 ## The same job elsewhere
 
-- phone: Lists are the first screen, the tasks the second. See [Task list on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/task-lists-on-phone/component.json): Type a task with its day and press Return for the next. Swipe right for done, left for another day. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/task-lists-on-phone/)
-- tablet: The sidebar folds away in portrait. See [Week plan on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/task-lists-on-tablet/component.json): Drag tasks from a list onto the days of the week. Each block is as wide as the time it takes. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/task-lists-on-tablet/)
-- watch: Today opens at once; the other lists are one step back. See [Task list on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/task-lists-on-watch/)
+- phone: Lists are the first screen, the tasks the second. See [Task list on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/task-lists-on-phone/component.json): Type a task with its day and press Return for the next. Swipe right for done, left for another day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/task-lists-on-phone/)
+- tablet: The sidebar folds away in portrait. See [Week plan on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/task-lists-on-tablet/component.json): Drag tasks from a list onto the days of the week. Each block is as wide as the time it takes. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/task-lists-on-tablet/)
+- watch: Today opens at once; the other lists are one step back. See [Task list on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/)
 
 ## Also consider
 
-- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/by-when.md): My tasks under Overdue, Today, This week and Later, moved with one key.
-- [Task list with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/list-with-detail-panel.md): The list stays on the left; the task you pick opens beside it, ready to edit.
-- [Expandable tree sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folding-tree.md) in Sidebars: Sections open in place to show the pages inside them, up to three levels deep.
-- [Grouped sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/grouped-list.md) in Sidebars: Every page in a few named groups, always open.
-- [Board column with menu](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/column-with-its-own-menu.md) in Kanban boards: The head of a column: name, count, total, a plus, and a menu to rename, colour, sort, move or fold it.
+- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/by-when.md): My tasks under Overdue, Today, This week and Later, moved with one key.
+- [Task list with detail panel](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/list-with-detail-panel.md): The list stays on the left; the task you pick opens beside it, ready to edit.
+- [Expandable tree sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/folding-tree.md) in Sidebars: Sections open in place to show the pages inside them, up to three levels deep.
+- [Grouped sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/grouped-list.md) in Sidebars: Every page in a few named groups, always open.
+- [Board column with menu](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/column-with-its-own-menu.md) in Kanban boards: The head of a column: name, count, total, a plus, and a menu to rename, colour, sort, move or fold it.

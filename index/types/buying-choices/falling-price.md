@@ -3,7 +3,7 @@
 
 The price starts high and drops every few seconds. The first person to press buys.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/buying-choices.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/buying-choices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Flowers, fish, last tickets, and clearing several equal things fast
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Over in minutes; One press and it is yours; A limit can press for you
 - Costs: Tense, and easy to regret; A slow connection loses; Hard for people who need more time
 - Seen in: Flower auctions
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/buying-choices/falling-price.html (add `?state=before-the-start`, `?state=limit-set`, `?state=you-got-it`, `?state=all-gone`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/buying-choices/previews/falling-price.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/buying-choices/previews/falling-price-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/falling-price.html (add `?state=before-the-start`, `?state=limit-set`, `?state=you-got-it`, `?state=all-gone`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/falling-price.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/falling-price-phone.jpg)
 
 ## Anatomy
 
@@ -78,6 +78,6 @@ Clock on top, the button right below it at the thumb, the limit under it.
 
 ## Also consider
 
-- [Auction page](https://mj1618.github.io/handfeel-ui-library/index/types/buying-choices/auction-page.md): Write the most you would pay. The page bids for you in small steps until time runs out.
-- [Countdowns and time left](https://mj1618.github.io/handfeel-ui-library/index/types/countdowns.md): Show how long is left, and what happens then.
-- [Promotion and sale sections](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections.md): Tell shoppers what is on offer, what it applies to and when it ends.
+- [Auction page](https://mj1618.github.io/handfeel-ux-library/index/types/buying-choices/auction-page.md): Write the most you would pay. The page bids for you in small steps until time runs out.
+- [Countdowns and time left](https://mj1618.github.io/handfeel-ux-library/index/types/countdowns.md): Show how long is left, and what happens then.
+- [Promotion and sale sections](https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections.md): Tell shoppers what is on offer, what it applies to and when it ends.

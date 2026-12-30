@@ -3,7 +3,7 @@
 
 Folders on the left, the files of the open folder in a table on the right.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/file-managers.md
 Rebuild it with the product's own components. 
 
 - Best for: A team that files things together: shared folders, many kinds of files, work such as moving, renaming and sharing
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everybody knows it from their computer, and nothing needs explaining; Moving, renaming and sharing many files is quick; Where a file is and who may see it follow from the folder
 - Costs: Finding depends on somebody having filed it well; Three things compete for the width: tree, table and details; Folders grow deep, and the tree has to be narrower than the names in it
 - Seen in: Google Drive, Figma, SharePoint
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/folders-and-table.html (add `?state=details`, `?state=selected`, `?state=renaming`, `?state=still-used`, `?state=many`, `?state=view-only`, `?state=no-access`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/folders-and-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/folders-and-table-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/file-managers/folders-and-table.html (add `?state=details`, `?state=selected`, `?state=renaming`, `?state=still-used`, `?state=many`, `?state=view-only`, `?state=no-access`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/file-managers/previews/folders-and-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/file-managers/previews/folders-and-table-phone.jpg)
 
 ## Anatomy
 
@@ -91,21 +91,21 @@ The tree goes; the path and the folder rows do its work, and Trash becomes a but
 
 ## The same job elsewhere
 
-- phone: Recent files and search first, folders one tap away: nobody walks through a deep tree with a thumb. See [Recent files with search](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/recent-and-search.md): One search field and the files you are likely to want now, whatever folder they are in.
+- phone: Recent files and search first, folders one tap away: nobody walks through a deep tree with a thumb. See [Recent files with search](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/recent-and-search.md): One search field and the files you are likely to want now, whatever folder they are in.
 - tablet: On its side as on a desk. Upright the tree slides in from the left; hold one file and tap others to carry a pile.
-- desktop: In a window, columns are a second view beside the table, and files can be dragged out into other programs. See [Column browser](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/column-browser.md): Each folder opens as a new column to the right, so the whole way stays in view.
-- terminal: Folders are paths. A file goes to the trash at once, and a folder with files in it needs a y. See [Confirm in a terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/confirmations-on-terminal/component.json): One file goes to the trash, a folder needs a y, and a live database needs its name typed. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/confirmations-on-terminal/)
+- desktop: In a window, columns are a second view beside the table, and files can be dragged out into other programs. See [Column browser](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/column-browser.md): Each folder opens as a new column to the right, so the whole way stays in view.
+- terminal: Folders are paths. A file goes to the trash at once, and a folder with files in it needs a y. See [Confirm in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/confirmations-on-terminal/component.json): One file goes to the trash, a folder needs a y, and a live database needs its name typed. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/confirmations-on-terminal/)
 
 ## Also consider
 
-- [Recent files with search](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/recent-and-search.md): One search field and the files you are likely to want now, whatever folder they are in.
-- [Column browser](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/column-browser.md): Each folder opens as a new column to the right, so the whole way stays in view.
-- [Team wiki pages](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md): Find how we do things here, see whether it is still right, and correct it when it is not.
-- [Albums and collections](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/albums-and-collections.md) in Media library pages: You see named sets with a cover first; open one to see, add and share its pictures.
-- [Tree view](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/folders-that-open.md) in Trees and reordering: Folders inside folders. The arrow opens one; pressing the name chooses it.
-- Alternative to [File list](https://mj1618.github.io/handfeel-ui-library/index/types/file-lists/file-rows.md) in File and document lists: One row per file: icon, full name, type and size, date, Download and a menu.
-- Alternative to [Image grid library](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/pictures-first.md): Rows of whole pictures, as large as you like. Press one to see it big.
-- Alternative to [File preview with details panel](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/file-preview-with-details.md) in File viewers, galleries and players: Opens any kind of file over the list, with the next file one arrow away and comments beside it.
+- [Recent files with search](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/recent-and-search.md): One search field and the files you are likely to want now, whatever folder they are in.
+- [Column browser](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/column-browser.md): Each folder opens as a new column to the right, so the whole way stays in view.
+- [Team wiki pages](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages.md): Find how we do things here, see whether it is still right, and correct it when it is not.
+- [Albums and collections](https://mj1618.github.io/handfeel-ux-library/index/types/media-library-pages/albums-and-collections.md) in Media library pages: You see named sets with a cover first; open one to see, add and share its pictures.
+- [Tree view](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/folders-that-open.md) in Trees and reordering: Folders inside folders. The arrow opens one; pressing the name chooses it.
+- Alternative to [File list](https://mj1618.github.io/handfeel-ux-library/index/types/file-lists/file-rows.md) in File and document lists: One row per file: icon, full name, type and size, date, Download and a menu.
+- Alternative to [Image grid library](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/pictures-first.md): Rows of whole pictures, as large as you like. Press one to see it big.
+- Alternative to [File preview with details panel](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/file-preview-with-details.md) in File viewers, galleries and players: Opens any kind of file over the list, with the next file one arrow away and comments beside it.
 
 ## Tested by agents, not by people
 

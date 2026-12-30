@@ -3,7 +3,7 @@
 
 The whole receipt is in the email: items, total, tax and address. No click needed.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails.md
 Rebuild it with the product's own components. 
 
 - Best for: Payments, orders, bookings, refunds and monthly charges: anything a person files, forwards or claims back.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Works offline, years later and after the account is closed; Found by searching the inbox for the shop, the amount or the number; Can be forwarded to a bookkeeper as it is
 - Costs: What is sent cannot be changed: a correction needs a second email; Long orders make long emails; Prices and addresses lie in the inbox for anybody who can open it
 - Seen in: Stripe receipts, with the PDF attached for invoices, Shopify order and refund emails, Postmark receipt and invoice templates
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/receipt-email.html (add `?state=refund`, `?state=long-order`, `?state=attachment`, `?state=correct-it`, `?state=inbox`, `?state=pictures-off`, `?state=plain-text`, `?state=dark-mode`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/receipt-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/receipt-email-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/receipt-email.html (add `?state=refund`, `?state=long-order`, `?state=attachment`, `?state=correct-it`, `?state=inbox`, `?state=pictures-off`, `?state=plain-text`, `?state=dark-mode`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/previews/receipt-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/previews/receipt-email-phone.jpg)
 
 ## Anatomy
 
@@ -83,18 +83,18 @@ The table keeps three columns: the item wraps, quantity and amount do not. The p
 
 ## The same job elsewhere
 
-- phone: A notification with shop and amount. Pressing it opens the receipt in the app. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/)
+- phone: A notification with shop and amount. Pressing it opens the receipt in the app. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/)
 - paper: The PDF is the printed form: the same order of parts on one light page.
-- web page: The page right after paying, with the same content. See [Receipt confirmation page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/receipt-confirmation.md) in Order confirmation and thank-you pages: The page is the receipt: number, items, tax and address on one sheet you can print.
-- Equivalent to [Receipt-style order page](https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages/order-as-receipt.md) in Order detail pages: The page is the receipt on paper: lines, tax, address. Print, save or email it.
+- web page: The page right after paying, with the same content. See [Receipt confirmation page](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/receipt-confirmation.md) in Order confirmation and thank-you pages: The page is the receipt: number, items, tax and address on one sheet you can print.
+- Equivalent to [Receipt-style order page](https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages/order-as-receipt.md) in Order detail pages: The page is the receipt on paper: lines, tax, address. Print, save or email it.
 
 ## Also consider
 
-- [Order status email](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/order-status-email.md): The same email comes at each stage, with the arrival day on top and all stages below.
-- [Receipt confirmation page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/receipt-confirmation.md) in Order confirmation and thank-you pages: The page is the receipt: number, items, tax and address on one sheet you can print.
-- [Pay an invoice online](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md): Let a customer see what they owe, trust it, and pay it from a link.
-- Alternative to [Send invoice panel](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/send-invoice-panel.md) in Invoice editors: The finished invoice stays in view while a panel beside it asks who gets it, what to say and when.
-- Alternative to [Renewal or cancelled email](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/renewal-email.md): Says what renews or ends, on which day and for how much, with one button to change it.
+- [Order status email](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/order-status-email.md): The same email comes at each stage, with the arrival day on top and all stages below.
+- [Receipt confirmation page](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/receipt-confirmation.md) in Order confirmation and thank-you pages: The page is the receipt: number, items, tax and address on one sheet you can print.
+- [Pay an invoice online](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages.md): Let a customer see what they owe, trust it, and pay it from a link.
+- Alternative to [Send invoice panel](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/send-invoice-panel.md) in Invoice editors: The finished invoice stays in view while a panel beside it asks who gets it, what to say and when.
+- Alternative to [Renewal or cancelled email](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/renewal-email.md): Says what renews or ends, on which day and for how much, with one button to change it.
 
 ## Tested by agents, not by people
 

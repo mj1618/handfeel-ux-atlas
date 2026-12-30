@@ -3,7 +3,7 @@
 
 One toast counts up while the job runs, then shows the result.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/toasts.md
 Rebuild it with the product's own components. 
 
 - Best for: Sending, exporting, importing or uploading for about 1 second to 1 minute, while people do something else.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Work can go on during the job, on any page; The result has its button in the toast: View; Partly done and stopped are told apart, each with its next step
 - Costs: Covers a corner for the whole job; a second toast on a phone hides half the list; Needs a second place for the result once it is closed; Every ending needs its own words
 - Seen in: Base UI, toasts that follow a promise, Microsoft Fluent 2, progress toasts
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/progress-toast.html (add `?state=done`, `?state=partly`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/progress-toast.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/progress-toast-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/toasts/progress-toast.html (add `?state=done`, `?state=partly`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/toasts/previews/progress-toast.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/toasts/previews/progress-toast-phone.jpg)
 
 ## Anatomy
 
@@ -79,19 +79,19 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 
 ## The same job elsewhere
 
-- phone: A live activity around the camera cutout or on the lock screen keeps the count while the app is closed. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/)
+- phone: A live activity around the camera cutout or on the lock screen keeps the count while the app is closed. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/)
 - watch: A ring with the count, then one tap on the wrist at the end.
 - email: For longer jobs: "80 reminders sent", with the same link.
 - tv: A small line in the corner; the result waits in the menu.
 
 ## Also consider
 
-- [Progress and long jobs](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
-- [Buttons](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md): Let someone press to do something, and see that it worked.
-- [Persistent error toast](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/persistent-error-toast.md): An error stays until you retry or close it, and is kept in a Messages list.
-- Alternative to [Loading button](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/reports-its-own-progress.md) in Buttons: Shows a spinner while it works, then says it is done or failed.
-- Alternative to [Inline progress bar with count](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/count-in-place.md) in Progress and long jobs: A bar where you pressed the button, with "340 of 1,250" and the time left.
-- Alternative to [Background task tray](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/goes-to-the-tray.md) in Progress and long jobs: A button in the top bar lists every running job, on whichever page you are.
+- [Progress and long jobs](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
+- [Buttons](https://mj1618.github.io/handfeel-ux-library/index/types/buttons.md): Let someone press to do something, and see that it worked.
+- [Persistent error toast](https://mj1618.github.io/handfeel-ux-library/index/types/toasts/persistent-error-toast.md): An error stays until you retry or close it, and is kept in a Messages list.
+- Alternative to [Loading button](https://mj1618.github.io/handfeel-ux-library/index/types/buttons/reports-its-own-progress.md) in Buttons: Shows a spinner while it works, then says it is done or failed.
+- Alternative to [Inline progress bar with count](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/count-in-place.md) in Progress and long jobs: A bar where you pressed the button, with "340 of 1,250" and the time left.
+- Alternative to [Background task tray](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/goes-to-the-tray.md) in Progress and long jobs: A button in the top bar lists every running job, on whichever page you are.
 
 ## Tested by agents, not by people
 

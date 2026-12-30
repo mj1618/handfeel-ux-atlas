@@ -3,7 +3,7 @@
 
 You see named sets with a cover first; open one to see, add and share its pictures.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/media-library-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams that work in campaigns, clients or ranges, and send picture sets to printers, press or shops
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The choice is made once and used by everybody; A set can be shared by link, with an end date, without an account; One file can be in several albums and is stored once
 - Costs: One more step before the first picture; It is only as good as the filing: here 14,885 of 18,720 files are in no album; Similar names pile up: Winter, Winter sale, Winter final
 - Seen in: Acquia DAM, Cloudinary
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/albums-and-collections.html (add `?state=album-open`, `?state=shared`, `?state=empty-album`, `?state=no-albums`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/albums-and-collections.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/albums-and-collections-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/media-library-pages/albums-and-collections.html (add `?state=album-open`, `?state=shared`, `?state=empty-album`, `?state=no-albums`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-library-pages/previews/albums-and-collections.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-library-pages/previews/albums-and-collections-phone.jpg)
 
 ## Anatomy
 
@@ -113,11 +113,11 @@ Album covers in two columns, and the tabs scroll sideways. Inside an album the n
 
 ## Also consider
 
-- [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/thumbnail-grid-with-details-panel.md): Pictures on the left; press one and the panel on the right says all about it.
-- [Folder tree with file table](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/folders-and-table.md) in File managers: Folders on the left, the files of the open folder in a table on the right.
-- [Share link with expiry and password](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/link-with-limits.md) in Sharing and access: One link with an end date and a password. See how often it was opened, or turn it off.
-- [Portfolio pages](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages.md): Judge somebody’s work in a minute, and get in touch.
-- Alternative to [Photo timeline by date](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/photo-timeline-by-date.md): All pictures in the order they were taken, day by day, with a year rail to jump along.
+- [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ux-library/index/types/media-library-pages/thumbnail-grid-with-details-panel.md): Pictures on the left; press one and the panel on the right says all about it.
+- [Folder tree with file table](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/folders-and-table.md) in File managers: Folders on the left, the files of the open folder in a table on the right.
+- [Share link with expiry and password](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/link-with-limits.md) in Sharing and access: One link with an end date and a password. See how often it was opened, or turn it off.
+- [Portfolio pages](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages.md): Judge somebody’s work in a minute, and get in touch.
+- Alternative to [Photo timeline by date](https://mj1618.github.io/handfeel-ux-library/index/types/media-library-pages/photo-timeline-by-date.md): All pictures in the order they were taken, day by day, with a year rail to jump along.
 
 ## Tested by agents, not by people
 

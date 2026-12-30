@@ -3,7 +3,7 @@
 
 Type 1h 30, 90m or 1.5 and it becomes 1 h 30 min.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Logging and planning work: tasks, timesheets, treatments.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everybody writes it their way; One form everywhere after that, so columns can be compared; Buttons for more and less need no keyboard
 - Costs: A bare number is a guess that has to be shown; It records a claim, not a clock
 - Seen in: Jira
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/how-long.html (add `?state=empty`, `?state=read-back`, `?state=too-long`, `?state=not-a-length`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/how-long.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/how-long-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/how-long.html (add `?state=empty`, `?state=read-back`, `?state=too-long`, `?state=not-a-length`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/previews/how-long.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/previews/how-long-phone.jpg)
 
 ## Anatomy
 
@@ -68,16 +68,16 @@ Full width with 16 px text. The buttons are the quicker way there, and the only 
 
 ## The same job elsewhere
 
-- watch: Turn the crown: slow by minutes, fast to whole hours. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/)
-- phone: For stays of months, a dial that is dragged round. See [Month Duration Dial](https://mj1618.github.io/handfeel-ui-library/components/phone/month-duration-dial/component.json): Drag a chunky knob round a ring to choose a stay of 1 to 12 months while the dates and price follow. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/month-duration-dial/)
+- watch: Turn the crown: slow by minutes, fast to whole hours. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/)
+- phone: For stays of months, a dial that is dragged round. See [Month Duration Dial](https://mj1618.github.io/handfeel-ux-library/components/phone/month-duration-dial/component.json): Drag a chunky knob round a ring to choose a stay of 1 to 12 months while the dates and price follow. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/month-duration-dial/)
 - voice: Log an hour and a half. The answer repeats the length.
-- desktop: A timer that runs while you work and can be corrected afterwards. See [Timer with idle correction](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/timer-that-forgives.md) in Time tracking and timesheets: Press Start and Stop. If it ran too long, it asks when you really stopped.
+- desktop: A timer that runs while you work and can be corrected afterwards. See [Timer with idle correction](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/timer-that-forgives.md) in Time tracking and timesheets: Press Start and Stop. If it ran too long, it asks when you really stopped.
 
 ## Also consider
 
-- [Time picker with durations](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/times-that-make-sense.md): Start and end times, where each end time in the list shows how long it makes it.
-- [Weekly timesheet](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/fill-in-the-week.md) in Time tracking and timesheets: One table for the week: jobs down, days across, type the hours.
-- [Number stepper](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/step-or-type.md) in Number, money and slider fields: Minus and plus buttons around a number you can also type.
+- [Time picker with durations](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/times-that-make-sense.md): Start and end times, where each end time in the list shows how long it makes it.
+- [Weekly timesheet](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/fill-in-the-week.md) in Time tracking and timesheets: One table for the week: jobs down, days across, type the hours.
+- [Number stepper](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/step-or-type.md) in Number, money and slider fields: Minus and plus buttons around a number you can also type.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Warm paper colours, soft serifs and cut-paper pictures; hours, address and phone come first.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs.md
 Rebuild it with the product's own components. 
 
 - Best for: Businesses people walk into: bakeries, cafés, clinics, salons, workshops, small shops and community places.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers the three local questions at once: open when, where, what number; People and place make it hard to confuse with anybody else; Small businesses can keep it true: few words, few prices, real names
 - Costs: Needs drawings or photos in one hand; mixed clip art ruins it; Paper, pins and tilts turn into kitsch when there are too many; Hard to stretch over a second, very different business
 - Seen in: Flour and Stone: cream page, handwritten name, opening news and food first, Bourke Street Bakery: cream and brown page, ordering next to the shops and their places, Paddington Clinic: soft serif on a pale ground, with opening hours and appointments on the front page
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-page-designs/warm-local-landing-page.html (add `?state=wrong-day`, `?state=ordered`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-page-designs/previews/warm-local-landing-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-page-designs/previews/warm-local-landing-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-page-designs/warm-local-landing-page.html (add `?state=wrong-day`, `?state=ordered`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-page-designs/previews/warm-local-landing-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-page-designs/previews/warm-local-landing-page-phone.jpg)
 
 ## Anatomy
 
@@ -90,12 +90,12 @@ At 390 px the headline and button come first, then the shop, then the fact slip 
 
 ## Also consider
 
-- [Full-picture landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/full-picture-landing-page.md): One large scene fills the first screen, text sits on it, and a picture leads every section.
-- [Playful landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/playful-landing-page.md): Bright flat colours, big round shapes and drawn characters that react when you press them.
-- [Long scrolling landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
-- Alternative to [Fresh market shop](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-designs/market-stall-shop.md) in Shop home page designs: The first screen is a wall of full crates with hand-painted price tickets; your bag is a scale.
-- Alternative to [Neighbourhood cafe](https://mj1618.github.io/handfeel-ui-library/index/types/restaurant-page-designs/neighbourhood-cafe-page.md) in Restaurant page designs: The page is a tiled wall: one letter per tile, food painted across tiles, green, white and yolk yellow.
-- Alternative to [Small workshop page](https://mj1618.github.io/handfeel-ui-library/index/types/event-page-designs/small-workshop-page.md) in Event page designs: The page is the worktable from above: paper sheets, tools and the finished thing on a cutting mat.
+- [Full-picture landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/full-picture-landing-page.md): One large scene fills the first screen, text sits on it, and a picture leads every section.
+- [Playful landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/playful-landing-page.md): Bright flat colours, big round shapes and drawn characters that react when you press them.
+- [Long scrolling landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
+- Alternative to [Fresh market shop](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-designs/market-stall-shop.md) in Shop home page designs: The first screen is a wall of full crates with hand-painted price tickets; your bag is a scale.
+- Alternative to [Neighbourhood cafe](https://mj1618.github.io/handfeel-ux-library/index/types/restaurant-page-designs/neighbourhood-cafe-page.md) in Restaurant page designs: The page is a tiled wall: one letter per tile, food painted across tiles, green, white and yolk yellow.
+- Alternative to [Small workshop page](https://mj1618.github.io/handfeel-ux-library/index/types/event-page-designs/small-workshop-page.md) in Event page designs: The page is the worktable from above: paper sheets, tools and the finished thing on a cutting mat.
 
 ## Tested by agents, not by people
 

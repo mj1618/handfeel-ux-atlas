@@ -3,7 +3,7 @@
 
 A table of costs, size, rules and gaps comes first; pictures stand beside it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Long lets, used cars, machines and offices, where people compare figures over days
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Thirteen to sixteen facts before any scrolling; Shows who says so: agreement, certificate, or the owner; Gaps are counted, and one message asks for all of them; Saved ones stand beside it with their total for the same dates, and "Only what differs" shortens the table
 - Costs: Cold: does nothing to make somebody want it; Looks careless if half the rows say "Not stated"; Every listing needs the same fields filled in
 - Seen in: Rightmove (the facts a listing has to state)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/key-facts-first-listing.html (add `?state=compare`, `?state=paper-open`, `?state=missing-fact`, `?state=let`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/previews/key-facts-first-listing.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/previews/key-facts-first-listing-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/listing-detail-pages/key-facts-first-listing.html (add `?state=compare`, `?state=paper-open`, `?state=missing-fact`, `?state=let`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/listing-detail-pages/previews/key-facts-first-listing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/listing-detail-pages/previews/key-facts-first-listing-phone.jpg)
 
 ## Anatomy
 
@@ -76,19 +76,19 @@ The title has a small picture at its right that opens all of them. The table los
 
 ## The same job elsewhere
 
-- phone: Two columns, fact and value. One other home at a time when comparing. See [Tables on small screens](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
-- tablet: Table and pictures side by side in landscape, three homes in columns. See [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
+- phone: Two columns, fact and value. One other home at a time when comparing. See [Tables on small screens](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
+- tablet: Table and pictures side by side in landscape, three homes in columns. See [Comparisons](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
 - tv: Too much to read from a sofa: show six facts beside the picture and send the rest to the phone.
 - voice: Ask for one fact at a time: "How high is it? Is there a lift?".
 
 ## Also consider
 
-- [Must-have checklist listing](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/must-have-checklist-listing.md): Starts with your own list: what fits, what does not, and what is not stated.
-- [Listing with section menu](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/listing-with-section-menu.md): One long page; a bar that stays on top jumps to pictures, facts, costs and place.
-- [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
-- [Grouped description list](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
-- Alternative to [Shortlist comparison page](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/shortlist-comparison-page.md) in Saved items and wish list pages: Saved things of one kind stand side by side, with the facts that decide in rows.
-- Alternative to [Specification-first product page](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/specification-first-product-page.md) in Product pages: Measurements, a fit check and documents come first. The picture is small.
+- [Must-have checklist listing](https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages/must-have-checklist-listing.md): Starts with your own list: what fits, what does not, and what is not stated.
+- [Listing with section menu](https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages/listing-with-section-menu.md): One long page; a bar that stays on top jumps to pictures, facts, costs and place.
+- [Comparisons](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
+- [Grouped description list](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
+- Alternative to [Shortlist comparison page](https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages/shortlist-comparison-page.md) in Saved items and wish list pages: Saved things of one kind stand side by side, with the facts that decide in rows.
+- Alternative to [Specification-first product page](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/specification-first-product-page.md) in Product pages: Measurements, a fit check and documents come first. The picture is small.
 
 ## Tested by agents, not by people
 

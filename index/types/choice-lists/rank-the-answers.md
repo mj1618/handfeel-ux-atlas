@@ -3,7 +3,7 @@
 
 Click answers in the order you like them, or drag them. A number shows the place.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Finding out what matters most: wishes, priorities, preferred days or places, three to seven answers
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Forces a choice where ratings make everything important; Works by clicking alone; dragging is only for changes; Answers that do not matter can stay out
 - Costs: Takes thought: every answer is weighed against the others; Says which comes first, not by how much; The rows move while you choose; More to build than any other radio group
 - Seen in: SurveyMonkey, Alchemer, Qualtrics, LimeSurvey
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/rank-the-answers.html (add `?state=empty`, `?state=all`, `?state=lifted`, `?state=left-out`, `?state=error`, `?state=saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/rank-the-answers.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/rank-the-answers-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/choice-lists/rank-the-answers.html (add `?state=empty`, `?state=all`, `?state=lifted`, `?state=left-out`, `?state=error`, `?state=saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/choice-lists/previews/rank-the-answers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/choice-lists/previews/rank-the-answers-phone.jpg)
 
 ## Anatomy
 
@@ -95,11 +95,11 @@ The same list with rows of 48 px and more. The line says Tap instead of Click, t
 
 ## Also consider
 
-- [Radio button list](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/plain-list.md): Labels under a question, one line each. Click a line to select it.
-- [Question grid (matrix)](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/question-grid.md): Questions down the side, the same answers across the top, one mark per row.
-- [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/drag-or-move.md) in Trees and reordering: Drag a row by its handle, or press the arrows to move it up or down.
-- [Numbered position input](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/type-the-position.md) in Trees and reordering: Every row has its number in a field. Type another number to send it there.
-- [Weighted scoring comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/weighted-scoring.md) in Comparisons: Say how much each point matters, and the list sorts itself by score.
+- [Radio button list](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/plain-list.md): Labels under a question, one line each. Click a line to select it.
+- [Question grid (matrix)](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/question-grid.md): Questions down the side, the same answers across the top, one mark per row.
+- [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/drag-or-move.md) in Trees and reordering: Drag a row by its handle, or press the arrows to move it up or down.
+- [Numbered position input](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/type-the-position.md) in Trees and reordering: Every row has its number in a field. Type another number to send it there.
+- [Weighted scoring comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/weighted-scoring.md) in Comparisons: Say how much each point matters, and the list sorts itself by score.
 
 ## Tested by agents, not by people
 

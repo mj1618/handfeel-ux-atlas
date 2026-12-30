@@ -3,7 +3,7 @@
 
 Pick another plan and see what you pay today, what you pay next and what you lose.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Existing customers in billing settings: moving up, moving down, switching to yearly, cancelling.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No surprise on the next statement, so fewer questions and disputes; Moving down shows its consequences with the customer's own numbers before it happens; Cancelling is an equal choice in the same list
 - Costs: The figures must come from the billing system, live, for every choice; What is lost has to be written and counted for every step down; More to read than one confirm button; Prices are for the team as it is now. A larger team is not priced
 - Seen in: GitHub plan changes: up at once and prorated, down at the end of the cycle, Intercom billing settings
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/change-with-the-sum.html (add `?state=over-limit`, `?state=down`, `?state=yearly`, `?state=cancel`, `?state=declined`, `?state=no-change`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/change-with-the-sum.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/change-with-the-sum-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/plan-pickers/change-with-the-sum.html (add `?state=over-limit`, `?state=down`, `?state=yearly`, `?state=cancel`, `?state=declined`, `?state=no-change`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/plan-pickers/previews/change-with-the-sum.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/plan-pickers/previews/change-with-the-sum-phone.jpg)
 
 ## Anatomy
 
@@ -92,15 +92,15 @@ One column: list, projects, panel. A bar at the bottom always shows the amount t
 
 ## Also consider
 
-- [Cancel subscription flow](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/leave-without-a-fight.md) in Billing, payment methods and cancelling: One page with the end date, what changes, a pause as the other choice, and the button.
-- [Pricing cards](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/three-cards.md): Two to four plans side by side, each with price, limits and a button.
-- [Base plan plus add-ons](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/base-plus-add-ons.md): Tick the features you want and watch the total add up.
-- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
-- [Locked feature with upgrade](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/locked-but-visible.md) in Usage and limits: A paid feature stays in its place and shows part of your own data, with a trial or a request.
-- [Share checkout with the payer](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/share-checkout-with-payer.md): Pick the plan, then send a link so the person with the company card can pay.
-- Alternative to [Billing overview](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/next-charge-on-top.md) in Billing, payment methods and cancelling: Your next payment in large type, who pays and how beside it, and all invoices below.
-- Alternative to [Invite with seat price](https://mj1618.github.io/handfeel-ui-library/index/types/seats-licences/invite-with-price.md) in Seats and licences: Type the addresses and see what they add today and each month before you send.
-- Alternative to [Compare two scenarios](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/scenario-comparison.md) in Checkers and calculators: Keep one case, change something in the other, and read the difference between them.
+- [Cancel subscription flow](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/leave-without-a-fight.md) in Billing, payment methods and cancelling: One page with the end date, what changes, a pause as the other choice, and the button.
+- [Pricing cards](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/three-cards.md): Two to four plans side by side, each with price, limits and a button.
+- [Base plan plus add-ons](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/base-plus-add-ons.md): Tick the features you want and watch the total add up.
+- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
+- [Locked feature with upgrade](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/locked-but-visible.md) in Usage and limits: A paid feature stays in its place and shows part of your own data, with a trial or a request.
+- [Share checkout with the payer](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/share-checkout-with-payer.md): Pick the plan, then send a link so the person with the company card can pay.
+- Alternative to [Billing overview](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/next-charge-on-top.md) in Billing, payment methods and cancelling: Your next payment in large type, who pays and how beside it, and all invoices below.
+- Alternative to [Invite with seat price](https://mj1618.github.io/handfeel-ux-library/index/types/seats-licences/invite-with-price.md) in Seats and licences: Type the addresses and see what they add today and each month before you send.
+- Alternative to [Compare two scenarios](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators/scenario-comparison.md) in Checkers and calculators: Keep one case, change something in the other, and read the difference between them.
 
 ## Tested by agents, not by people
 

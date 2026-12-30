@@ -3,7 +3,7 @@
 
 Press the mark in the row, or a key from 1 to 4, and choose Urgent, High, Medium or Low.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-cards.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/task-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Issue lists, support queues and backlogs that somebody goes through from top to bottom.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One key per task when sorting out many; The count shows when half of all tasks are urgent; Works from the row, the card and the form
 - Costs: Four levels mean something else to everybody until the team writes it down; A mark that is a button looks like any other mark until it is pressed; The list goes out of order until it is sorted again
 - Seen in: Linear, Todoist, Jira
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/task-cards/priority-picker.html (add `?state=menu-open`, `?state=view-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/task-cards/previews/priority-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/task-cards/previews/priority-picker-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/priority-picker.html (add `?state=menu-open`, `?state=view-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/previews/priority-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/previews/priority-picker-phone.jpg)
 
 ## Anatomy
 
@@ -73,8 +73,8 @@ The menu is a sheet from the bottom. The key hints are left out. The target is 4
 
 ## Also consider
 
-- [Priority from impact and urgency](https://mj1618.github.io/handfeel-ui-library/index/types/task-cards/impact-and-urgency.md): Answer how many are affected and how long it can wait; the priority follows from a grid.
-- [Status dropdown badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/change-from-the-label.md) in Status badges and tags: The badge is a menu button: press it and pick the next status.
-- [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
-- [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
-- Alternative to [Priority mark](https://mj1618.github.io/handfeel-ui-library/index/types/task-cards/priority-mark.md): Bars, a flag, a word or a code that shows the level, and stays clear without colour.
+- [Priority from impact and urgency](https://mj1618.github.io/handfeel-ux-library/index/types/task-cards/impact-and-urgency.md): Answer how many are affected and how long it can wait; the priority follows from a grid.
+- [Status dropdown badge](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/change-from-the-label.md) in Status badges and tags: The badge is a menu button: press it and pick the next status.
+- [Trees and reordering](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
+- [Work queues and triage](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- Alternative to [Priority mark](https://mj1618.github.io/handfeel-ux-library/index/types/task-cards/priority-mark.md): Bars, a flag, a word or a code that shows the level, and stays clear without colour.

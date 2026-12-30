@@ -3,7 +3,7 @@
 
 Shows when, where and on what device. No signs it out and helps you secure the account.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-messages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accounts with money, customers or messages in them, after a sign-in from a new device or place.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The owner decides with facts in view; No does the urgent part at once; Finds what the stranger changed, not only the password
 - Costs: Places are guesses and can frighten people; Yes by habit makes it worthless; False alarms when people travel or use a VPN
 - Seen in: Google accounts: device, time and place, then Yes, or No, secure account
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-messages/was-this-you.html (add `?state=yes`, `?state=no`, `?state=check-changes`, `?state=safe`, `?state=blocked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-messages/previews/was-this-you.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-messages/previews/was-this-you-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-messages/was-this-you.html (add `?state=yes`, `?state=no`, `?state=check-changes`, `?state=safe`, `?state=blocked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-messages/previews/was-this-you.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-messages/previews/was-this-you-phone.jpg)
 
 ## Anatomy
 
@@ -78,12 +78,12 @@ The same card, edge to edge with 16 px of air. Buttons fill the width and stand 
 ## The same job elsewhere
 
 - phone: A notification with device and place. It opens the same question in the app.
-- watch: Device and place on one screen, Yes and No. No ends the session, and the rest waits on the phone. See [Sign-in on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/sign-in-on-watch/component.json): One press signs in the account the watch already knows. No typing, and a timer that works before you do. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/sign-in-on-watch/)
-- email: The same facts and one link to the page. No password field, because attackers copy these emails. See [Email with one button](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/email-with-one-button.md) in Transactional emails: One sentence says what happened, and one button does the next step.
-- Equivalent to [Sign-in history for one person](https://mj1618.github.io/handfeel-ui-library/index/types/security-settings/sign-in-history.md) in Company security settings: Your own sign-ins by day. Say “This was not me” and it helps you lock them out.
+- watch: Device and place on one screen, Yes and No. No ends the session, and the rest waits on the phone. See [Sign-in on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/sign-in-on-watch/component.json): One press signs in the account the watch already knows. No typing, and a timer that works before you do. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/sign-in-on-watch/)
+- email: The same facts and one link to the page. No password field, because attackers copy these emails. See [Email with one button](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/email-with-one-button.md) in Transactional emails: One sentence says what happened, and one button does the next step.
+- Equivalent to [Sign-in history for one person](https://mj1618.github.io/handfeel-ux-library/index/types/security-settings/sign-in-history.md) in Company security settings: Your own sign-ins by day. Say “This was not me” and it helps you lock them out.
 
 ## Also consider
 
-- [Active sessions list](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
-- [Push approval with number matching](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/approve-on-your-phone.md) in Second factor and extra checks: The screen shows a number; press the same number in the app on your phone.
-- [Step-up authentication](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/just-before-it-matters.md) in Second factor and extra checks: A dialog asks you to confirm it is you, only when you do something risky.
+- [Active sessions list](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
+- [Push approval with number matching](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/approve-on-your-phone.md) in Second factor and extra checks: The screen shows a number; press the same number in the app on your phone.
+- [Step-up authentication](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/just-before-it-matters.md) in Second factor and extra checks: A dialog asks you to confirm it is you, only when you do something risky.

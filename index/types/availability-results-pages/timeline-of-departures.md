@@ -3,7 +3,7 @@
 
 Each journey is a bar on the hours of the day; a line marks when you must be there.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/availability-results-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Work trips, connections and events with a fixed hour, and days with many changes of plane
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Early, late, long and broken journeys are seen without reading; The line at an hour sorts out what is too late, and says how much time is left over; A night on the way cannot be missed
 - Costs: Price is one small column, and the bars say nothing about it; Short journeys become thin bars on a long day; Towns with different clocks need two scales; Fewer people know it, so a list must be one press away
 - Seen in: Hipmunk (flights as bars on a time grid, with handles for earliest and latest; closed since)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/timeline-of-departures.html (add `?state=arrive-by`, `?state=overnight`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/timeline-of-departures.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/timeline-of-departures-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/availability-results-pages/timeline-of-departures.html (add `?state=arrive-by`, `?state=overnight`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/availability-results-pages/previews/timeline-of-departures.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/availability-results-pages/previews/timeline-of-departures-phone.jpg)
 
 ## Anatomy
 
@@ -88,10 +88,10 @@ The search folds into one row, “Sydney to Hobart, Thu 18 Feb, 2 travellers, Ch
 
 ## Also consider
 
-- [Departure list with ticket panel](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/departure-list-with-ticket-panel.md): Departures in time order, earlier and later; the chosen one’s tickets stay beside it.
-- [Results list with Best, Cheapest, Fastest](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/results-list-with-best-cheapest-fastest.md): Three tiles name the best, cheapest and fastest; press one to reorder the list.
-- [Staff day timeline](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/people-across-the-day.md) in Team and resource planners: A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
-- [Gantt chart with dependencies](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/bars-and-links.md) in Gantt charts, roadmaps and goals: Tasks as bars on a calendar, joined by lines. Move one and see what it does to the end date.
+- [Departure list with ticket panel](https://mj1618.github.io/handfeel-ux-library/index/types/availability-results-pages/departure-list-with-ticket-panel.md): Departures in time order, earlier and later; the chosen one’s tickets stay beside it.
+- [Results list with Best, Cheapest, Fastest](https://mj1618.github.io/handfeel-ux-library/index/types/availability-results-pages/results-list-with-best-cheapest-fastest.md): Three tiles name the best, cheapest and fastest; press one to reorder the list.
+- [Staff day timeline](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/people-across-the-day.md) in Team and resource planners: A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
+- [Gantt chart with dependencies](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/bars-and-links.md) in Gantt charts, roadmaps and goals: Tasks as bars on a calendar, joined by lines. Move one and see what it does to the end date.
 
 ## Tested by agents, not by people
 

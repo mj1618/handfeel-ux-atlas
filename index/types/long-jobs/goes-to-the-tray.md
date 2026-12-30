@@ -3,7 +3,7 @@
 
 A button in the top bar lists every running job, on whichever page you are.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs.md
 Rebuild it with the product's own components. 
 
 - Best for: Products where people start sending, importing and exporting and then work on other pages.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Follows from page to page; Several jobs in one place; Shows what colleagues started
 - Costs: Easy to forget what is behind a button; Needs a job list on the server; One more thing in the top bar
 - Seen in: Azure portal, Kibana background searches
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/goes-to-the-tray.html (add `?state=one`, `?state=finished`, `?state=failed`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/previews/goes-to-the-tray.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/previews/goes-to-the-tray-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/long-jobs/goes-to-the-tray.html (add `?state=one`, `?state=finished`, `?state=failed`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/long-jobs/previews/goes-to-the-tray.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/long-jobs/previews/goes-to-the-tray-phone.jpg)
 
 ## Anatomy
 
@@ -78,21 +78,21 @@ The button is in the top bar beside the search. The panel comes up from the bott
 
 ## The same job elsewhere
 
-- phone: The system list of notifications takes this place: one entry per job, updated in place. See [Peek and Drag Lock Screen](https://mj1618.github.io/handfeel-ui-library/components/phone/peek-hold-notifications/component.json): Hold a glowing icon on a sleeping screen to read the message, then drag it to reply, archive, open or dismiss. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/peek-hold-notifications/)
+- phone: The system list of notifications takes this place: one entry per job, updated in place. See [Peek and Drag Lock Screen](https://mj1618.github.io/handfeel-ux-library/components/phone/peek-hold-notifications/component.json): Hold a glowing icon on a sleeping screen to read the message, then drag it to reply, archive, open or dismiss. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/peek-hold-notifications/)
 - desktop: Progress on the app icon and an entry in the menu bar or system tray.
-- terminal: A list of running processes with a key to stop one. See [Process Tree with Signal Menu](https://mj1618.github.io/handfeel-ui-library/components/terminal/process-tree-signal-menu/component.json): Watch a live process list, fold it into a family tree, tag the culprits and choose exactly how to stop them. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/process-tree-signal-menu/)
+- terminal: A list of running processes with a key to stop one. See [Process Tree with Signal Menu](https://mj1618.github.io/handfeel-ux-library/components/terminal/process-tree-signal-menu/component.json): Watch a live process list, fold it into a family tree, tag the culprits and choose exactly how to stop them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/process-tree-signal-menu/)
 - tv: A corner line during the job, and the list under settings.
 
 ## Also consider
 
-- [Inline progress bar with count](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/count-in-place.md): A bar where you pressed the button, with "340 of 1,250" and the time left.
-- [Notify when ready](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/ready-later.md): You ask for a file and leave. An email tells you when it is ready to download.
-- [Background upload queue](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/background-upload-queue.md) in File uploads: Uploads run in a small corner panel while you keep working on other pages.
-- [Progress toast](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/progress-toast.md) in Toasts and undo messages: One toast counts up while the job runs, then shows the result.
-- [Notification bell dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
-- [Agent task list](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/all-that-is-running.md) in Agents at work: All jobs on one page: those that need you on top, then those at work, then the finished ones.
-- Alternative to [Blocking wait dialog](https://mj1618.github.io/handfeel-ui-library/index/types/result-messages/busy-dialog.md) in Results, celebrations and error details: A window over the screen says what is running. Nothing else can be pressed until it ends.
-- Alternative to [Run log with filters](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/run-log.md) in Automation overviews and runs: Every run of every automation, newest first, with search, filters and equal failures folded.
+- [Inline progress bar with count](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/count-in-place.md): A bar where you pressed the button, with "340 of 1,250" and the time left.
+- [Notify when ready](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/ready-later.md): You ask for a file and leave. An email tells you when it is ready to download.
+- [Background upload queue](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/background-upload-queue.md) in File uploads: Uploads run in a small corner panel while you keep working on other pages.
+- [Progress toast](https://mj1618.github.io/handfeel-ux-library/index/types/toasts/progress-toast.md) in Toasts and undo messages: One toast counts up while the job runs, then shows the result.
+- [Notification bell dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
+- [Agent task list](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work/all-that-is-running.md) in Agents at work: All jobs on one page: those that need you on top, then those at work, then the finished ones.
+- Alternative to [Blocking wait dialog](https://mj1618.github.io/handfeel-ux-library/index/types/result-messages/busy-dialog.md) in Results, celebrations and error details: A window over the screen says what is running. Nothing else can be pressed until it ends.
+- Alternative to [Run log with filters](https://mj1618.github.io/handfeel-ux-library/index/types/automation-runs/run-log.md) in Automation overviews and runs: Every run of every automation, newest first, with search, filters and equal failures folded.
 
 ## Tested by agents, not by people
 

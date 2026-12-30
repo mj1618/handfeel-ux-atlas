@@ -5,7 +5,7 @@ Let people write code, a database query, a formula or a pattern inside your prod
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 9 options, most useful first. Usefulness 44 of 100, which is how likely a normal product needs this. Also called: code editor, script editor, code input, json editor, yaml editor, sql editor, query editor, query console, database browser, formula field, formula bar, expression editor, calculated column, regex tester, pattern field, text to sql, syntax highlighting, config editor.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -38,47 +38,47 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Code editor (`code-editor`)
 
 A script in your product, with suggestions, marked problems and a safe test run beside it. Best for: Automations, custom functions and templates that people who can program write in your product. Avoid when: The code is five lines in a form, or the people do not program.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/code-editors/code-editor.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/previews/code-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/previews/code-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/code-editor.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/code-editor.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/code-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/code-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/code-editor.html)
 
 ### 2. Formula editor (`formula-editor`)
 
 Type a formula with suggestions, read it back in words, and see it work on real rows. Best for: Calculated columns in tables and reports, for people who know spreadsheets. Avoid when: Most people never write formulas: offer ready-made ones and steps.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/code-editors/formula-editor.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/previews/formula-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/previews/formula-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/formula-editor.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/formula-editor.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/formula-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/formula-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/formula-editor.html)
 
 ### 3. Formula builder (`formula-builder`)
 
 Pick a ready-made formula, or build one from steps that each show the value so far. Best for: Products where many people want a margin, a due date or a label, and few have typed a formula. Avoid when: People nest functions in functions: let them type.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/code-editors/formula-builder.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/previews/formula-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/previews/formula-builder-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/formula-builder.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/formula-builder.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/formula-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/formula-builder-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/formula-builder.html)
 
 ### 4. SQL editor (`sql-editor`)
 
 Write a query, see the rows under it, and look at any change before it happens. Best for: Admin and analytics products whose people know SQL and want to look things up themselves. Avoid when: People ask the same few questions again and again: give them a saved query with fields.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/code-editors/sql-editor.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/previews/sql-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/previews/sql-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/sql-editor.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/sql-editor.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/sql-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/sql-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/sql-editor.html)
 
 ### 5. Code field (`code-field`)
 
 A form field for JSON, YAML or a one-line rule, with the error on its line. Best for: One technical setting among other fields: headers, zones, a network range, a version rule. Avoid when: The setting has a fixed set of parts: make fields of them.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/code-editors/code-field.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/previews/code-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/previews/code-field-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/code-field.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/code-field.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/code-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/code-field-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/code-field.html)
 
 ### 6. Form and code side by side (`form-or-code`)
 
 The same settings as a form and as a file, each following the other. Best for: Settings that newcomers fill in and developers paste, review or keep in their own files. Avoid when: Nobody edits the file, or the form cannot show everything in it.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/code-editors/form-or-code.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/previews/form-or-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/previews/form-or-code-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/form-or-code.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/form-or-code.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/form-or-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/form-or-code-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/form-or-code.html)
 
 ### 7. Write SQL from words (`text-to-sql`)
 
 Ask in a sentence, check how it was read, then run the query it became. Best for: Analytics and admin products where people know the data but not the query language. Avoid when: Questions repeat (save them as a query), or a wrong answer would be expensive and nobody can check it.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/code-editors/text-to-sql.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/previews/text-to-sql.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/previews/text-to-sql-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/text-to-sql.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/text-to-sql.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/text-to-sql.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/text-to-sql-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/text-to-sql.html)
 
 ### 8. Saved query with fields (`saved-query`)
 
 Somebody writes the query once. Everybody else fills in two fields and gets the rows. Best for: Support and finance teams who look up the same thing for another customer every day. Avoid when: Each question is new, or people want to change what is shown.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/code-editors/saved-query.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/previews/saved-query.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/previews/saved-query-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/saved-query.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/saved-query.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/saved-query.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/saved-query-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/saved-query.html)
 
 ### 9. Pattern field with live matches (`regex-tester`)
 
 Type a regular expression or wildcards and see what it finds in your own examples. Best for: Bank rules, mail filters, file names and field checks where a text must fit a pattern. Avoid when: A choice such as "starts with" or "contains" is enough: use a rule row.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/code-editors/regex-tester.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/previews/regex-tester.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/previews/regex-tester-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/regex-tester.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/regex-tester.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/regex-tester.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/regex-tester-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/regex-tester.html)
 
 ## Pitfalls
 
@@ -97,6 +97,6 @@ Type a regular expression or wildcards and see what it finds in your own example
 
 ## Often used with it
 
-[Automation builders](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md), [Report builders](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Form and field builders](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders.md), [Code blocks and snippets](https://mj1618.github.io/handfeel-ui-library/index/types/code-blocks.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md), [Key and value editors](https://mj1618.github.io/handfeel-ui-library/index/types/key-value-editors.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md)
+[Automation builders](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders.md), [Report builders](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-library/index/types/integrations.md), [Data tables](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md), [Form and field builders](https://mj1618.github.io/handfeel-ux-library/index/types/form-builders.md), [Code blocks and snippets](https://mj1618.github.io/handfeel-ux-library/index/types/code-blocks.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders.md), [Key and value editors](https://mj1618.github.io/handfeel-ux-library/index/types/key-value-editors.md), [Saving changes](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes.md), [Editable tables](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=code-editors. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/code-editors.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=code-editors. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/code-editors.json

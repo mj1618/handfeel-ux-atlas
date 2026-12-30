@@ -3,7 +3,7 @@
 
 A line shows where you stopped reading, and a button counts what is still below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-actions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-actions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every chat or feed that goes on while people are away.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Reading starts at the right message; You see how much is left; New messages never pull the page away
 - Costs: Needs an exact record of what was read; Opening in the middle surprises people who expect the end
 - Seen in: Stream chat components
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/message-actions/new-messages-line.html (add `?state=arriving`, `?state=at-the-end`, `?state=many`, `?state=read`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-actions/previews/new-messages-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-actions/previews/new-messages-line-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-actions/new-messages-line.html (add `?state=arriving`, `?state=at-the-end`, `?state=many`, `?state=read`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-actions/previews/new-messages-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-actions/previews/new-messages-line-phone.jpg)
 
 ## Anatomy
 
@@ -70,16 +70,16 @@ The same. Button and pill are at least 44 px high and keep clear of the field.
 
 ## The same job elsewhere
 
-- phone: The same line, larger buttons. See [Chat on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/message-threads-on-phone/component.json): Swipe a message to the right to answer it. Hold it to react, copy or delete. Push the chat left to see the times. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/message-threads-on-phone/)
+- phone: The same line, larger buttons. See [Chat on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/message-threads-on-phone/component.json): Swipe a message to the right to answer it. Hold it to react, copy or delete. Push the chat left to see the times. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/message-threads-on-phone/)
 - tablet: The same.
 - watch: Opens at the first new message; the crown goes on.
-- tv: The line, and "newest" on one key. See [Video call on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/message-threads-on-tv/component.json): Whoever talks fills the TV and your phone is the camera. Any press brings five buttons, and Back never ends the call. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/message-threads-on-tv/)
+- tv: The line, and "newest" on one key. See [Video call on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/message-threads-on-tv/component.json): Whoever talks fills the TV and your phone is the camera. Any press brings five buttons, and Back never ends the call. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/message-threads-on-tv/)
 - terminal: A dashed line, and a key for the end.
 - desktop: The same.
 - car: New messages are read out in order.
 
 ## Also consider
 
-- [Mark as read or unread](https://mj1618.github.io/handfeel-ui-library/index/types/message-actions/mark-as-unread.md): Press the dot beside a chat, mark from one message on, or clear everything, with Undo.
-- [Count badges, unread and new marks](https://mj1618.github.io/handfeel-ui-library/index/types/count-badges.md): Show that something is waiting or new, and how much, without opening it.
-- [Channel message list](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/channel-message-list.md) in Conversations and threads: One row per message, all on the left, with name and time.
+- [Mark as read or unread](https://mj1618.github.io/handfeel-ux-library/index/types/message-actions/mark-as-unread.md): Press the dot beside a chat, mark from one message on, or clear everything, with Undo.
+- [Count badges, unread and new marks](https://mj1618.github.io/handfeel-ux-library/index/types/count-badges.md): Show that something is waiting or new, and how much, without opening it.
+- [Channel message list](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/channel-message-list.md) in Conversations and threads: One row per message, all on the left, with name and time.

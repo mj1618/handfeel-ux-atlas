@@ -3,7 +3,7 @@
 
 Guest and sign-in side by side. The account is offered when the order is done.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Checkouts, bookings, donations and any one-time job that needs only a name and an address.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody has to invent a password to buy; Regular buyers still get their address filled in; The account costs one field at the end
 - Costs: Orders by guests are harder to join up later; One more page before the address, unless you fold it into the first step; Returns and questions need a link that works without an account
 - Seen in: Home Depot, which told guests that they can create an account later (Nielsen Norman Group), Online shops in general; Baymard finds most of them hide the choice
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-walls/continue-as-guest.html (add `?state=wrong-password`, `?state=guest-details`, `?state=signed-in`, `?state=placed`, `?state=account-made`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-walls/previews/continue-as-guest.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-walls/previews/continue-as-guest-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-walls/continue-as-guest.html (add `?state=wrong-password`, `?state=guest-details`, `?state=signed-in`, `?state=placed`, `?state=account-made`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-walls/previews/continue-as-guest.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-walls/previews/continue-as-guest-phone.jpg)
 
 ## Anatomy
 
@@ -77,11 +77,11 @@ Guest on top, sign-in under it, the order as one line with the total. The addres
 ## The same job elsewhere
 
 - phone: The same order in one column. The phone's own wallet fills in email and address, which makes it shorter still.
-- kiosk: Skip is as large as Sign in, and the screen forgets the person by itself. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/sign-in-on-kiosk/)
-- car: While driving nobody signs in: it plays without an account. See [Sign-in in a car](https://mj1618.github.io/handfeel-ui-library/components/car/sign-in-on-car/component.json): Parked: scan a code with your phone. Driving: the code is gone, and you listen without an account. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/sign-in-on-car/)
+- kiosk: Skip is as large as Sign in, and the screen forgets the person by itself. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/sign-in-on-kiosk/)
+- car: While driving nobody signs in: it plays without an account. See [Sign-in in a car](https://mj1618.github.io/handfeel-ux-library/components/car/sign-in-on-car/component.json): Parked: scan a code with your phone. Driving: the code is gone, and you listen without an account. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/sign-in-on-car/)
 
 ## Also consider
 
-- [Try first, sign up later](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/after-the-first-use.md) in Sign-up and joining: Use the product without an account. Enter an email to save your work.
-- [Express wallet checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/express-wallet-checkout.md) in Checkouts: A wallet button on top fills in address and card, so there is no form.
-- [Sign-in dialog](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls/sign-in-dialog.md): A dialog over the page. Sign in, and the button you pressed does its work.
+- [Try first, sign up later](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/after-the-first-use.md) in Sign-up and joining: Use the product without an account. Enter an email to save your work.
+- [Express wallet checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/express-wallet-checkout.md) in Checkouts: A wallet button on top fills in address and card, so there is no form.
+- [Sign-in dialog](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls/sign-in-dialog.md): A dialog over the page. Sign in, and the button you pressed does its work.

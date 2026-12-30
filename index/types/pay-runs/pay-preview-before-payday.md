@@ -3,7 +3,7 @@
 
 Staff see their draft pay two days early and say what is missing while it can be fixed.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pay-runs.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pay-runs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shift and hourly work, where clock times, overtime and claims are often incomplete.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Mistakes are found by the person who knows; Fewer corrections and separate payments after payday; Missing approvals come up in time
 - Costs: Needs a day or two between the hours and the deadline; A draft that changes can worry people; Payroll gets its questions all at once
 - Seen in: Paycom Beti
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/pay-runs/pay-preview-before-payday.html (add `?state=days-open`, `?state=telling-payroll`, `?state=checked`, `?state=changed-after-checking`, `?state=pay-run-closed`, `?state=what-payroll-sees`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/pay-runs/previews/pay-preview-before-payday.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/pay-runs/previews/pay-preview-before-payday-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/pay-runs/pay-preview-before-payday.html (add `?state=days-open`, `?state=telling-payroll`, `?state=checked`, `?state=changed-after-checking`, `?state=pay-run-closed`, `?state=what-payroll-sees`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/pay-runs/previews/pay-preview-before-payday.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/pay-runs/previews/pay-preview-before-payday-phone.jpg)
 
 ## Anatomy
 
@@ -85,6 +85,6 @@ The main place for it. “Not right?” stands under the name of the line, the f
 
 ## Also consider
 
-- [Explained payslip](https://mj1618.github.io/handfeel-ui-library/index/types/pay-runs/explained-payslip.md): The amount in your account, why it differs from last time, and each step from gross to net.
-- [Timesheet filled from the plan](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/confirm-planned-hours.md) in Time tracking and timesheets: The planned shifts are filled in already. Change only the day that was different.
-- [Default on no response](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/silence-means.md) in Approvals: The question says what happens, and when, if nobody answers in time.
+- [Explained payslip](https://mj1618.github.io/handfeel-ux-library/index/types/pay-runs/explained-payslip.md): The amount in your account, why it differs from last time, and each step from gross to net.
+- [Timesheet filled from the plan](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/confirm-planned-hours.md) in Time tracking and timesheets: The planned shifts are filled in already. Change only the day that was different.
+- [Default on no response](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/silence-means.md) in Approvals: The question says what happens, and when, if nobody answers in time.

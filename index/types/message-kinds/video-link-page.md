@@ -3,7 +3,7 @@
 
 Share one link; the page plays the video, shows its text and takes comments at a moment.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-kinds.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-kinds.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Explanations, demos and bug reports for people in several places or outside the company.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Works in email, chat and tickets; Comments belong to a moment; One place to update or withdraw it
 - Costs: A click away from the talk; Needs hosting and rights
 - Seen in: Loom
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/message-kinds/video-link-page.html (add `?state=playing`, `?state=commenting`, `?state=no-comments`, `?state=link-in-an-email`, `?state=being-prepared`, `?state=no-access`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-kinds/previews/video-link-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-kinds/previews/video-link-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-kinds/video-link-page.html (add `?state=playing`, `?state=commenting`, `?state=no-comments`, `?state=link-in-an-email`, `?state=being-prepared`, `?state=no-access`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-kinds/previews/video-link-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-kinds/previews/video-link-page-phone.jpg)
 
 ## Anatomy
 
@@ -81,6 +81,6 @@ One column: player, text, comments. The timeline takes a row of its own, with bu
 
 ## Also consider
 
-- [Video message in the chat](https://mj1618.github.io/handfeel-ui-library/index/types/message-kinds/video-message.md): Record yourself or the screen in the chat, look at it, send it; it plays in place.
-- [Video and audio pages](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages.md): Watch or listen to a recording, find a moment in it again, and go on to the next one.
-- [Videos inside a page](https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages.md): Watch a short video about something without losing the page.
+- [Video message in the chat](https://mj1618.github.io/handfeel-ux-library/index/types/message-kinds/video-message.md): Record yourself or the screen in the chat, look at it, send it; it plays in place.
+- [Video and audio pages](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages.md): Watch or listen to a recording, find a moment in it again, and go on to the next one.
+- [Videos inside a page](https://mj1618.github.io/handfeel-ux-library/index/types/videos-in-pages.md): Watch a short video about something without losing the page.

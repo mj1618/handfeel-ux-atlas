@@ -3,7 +3,7 @@
 
 A team works from one list. Take one, and your name on it tells the others.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to thirty people who answer the same customers, orders or tickets.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody does the same thing twice; The urgent ones go first, not the easy ones; Everybody sees who has what
 - Costs: Needs live updates and a rule for held work; Names on rows can feel like being watched; One more press before the work starts; Handing back returns it to the team, not to a later day
 - Seen in: Stripe, Zendesk, Help Scout
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/take-the-next.html (add `?state=yours`, `?state=clash`, `?state=full`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/previews/take-the-next.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/previews/take-the-next-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/triage-queues/take-the-next.html (add `?state=yours`, `?state=clash`, `?state=full`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/triage-queues/previews/take-the-next.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/triage-queues/previews/take-the-next-phone.jpg)
 
 ## Anatomy
 
@@ -75,20 +75,20 @@ Yours comes first with the large button, the queue below it. Taking one opens it
 ## The same job elsewhere
 
 - phone: One button, Take the next one, and the case under it. The queue is a second screen.
-- kiosk: On a workshop screen people tap their name first, then the job. See [List on a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/stacked-lists-on-kiosk/component.json): Tap your name in a short list with big rows. Pages instead of scrolling, and letters when the list is long. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/stacked-lists-on-kiosk/)
-- tv: A board on the wall: what waits, who has what, nothing to press. See [List on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/stacked-lists-on-tv/)
+- kiosk: On a workshop screen people tap their name first, then the job. See [List on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/stacked-lists-on-kiosk/component.json): Tap your name in a short list with big rows. Pages instead of scrolling, and letters when the list is long. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/stacked-lists-on-kiosk/)
+- tv: A board on the wall: what waits, who has what, nothing to press. See [List on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/)
 - watch: A tap on the wrist when something urgent arrives: take it or leave it.
 
 ## Also consider
 
-- [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md): One case fills the screen with its proof and three answers. Then the next one comes.
-- [Queue with reasons](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/why-its-here.md): One list of everything waiting. Each row says why it is here and when it is due.
-- [Previous and next record](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/previous-and-next-record.md) in Pagination and loading more: From an open record, go straight to the next one, with "14 of 48" beside it.
-- [Live shared checklist](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/shared-list-that-holds-still.md) in Task lists and task pages: Several people tick one list at once; rows never move, each tick shows who.
-- [Bill capture with document view](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/bill-capture-beside-document.md) in Bills, receipts and expense claims: The bill is on the left, the fields read from it are on the right, ready to check.
-- Alternative to [Moderation queue](https://mj1618.github.io/handfeel-ui-library/index/types/content-moderation/moderation-queue.md) in Reporting and moderating content: A list of reported posts, each with the reason, the writer’s past, Keep and Remove.
-- Alternative to [Front desk arrivals list](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/who-is-here.md) in Team and resource planners: Today’s visits by what happens now: waiting, with somebody, expected, done. One button is the next step.
-- Alternative to [Alerts grouped by owner](https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch/whose-move.md) in Alerts and monitoring: Your problems on top, then what others are on, what recovers by itself, and what is coming up.
+- [One-at-a-time review](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/one-at-a-time.md): One case fills the screen with its proof and three answers. Then the next one comes.
+- [Queue with reasons](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/why-its-here.md): One list of everything waiting. Each row says why it is here and when it is due.
+- [Previous and next record](https://mj1618.github.io/handfeel-ux-library/index/types/pagination/previous-and-next-record.md) in Pagination and loading more: From an open record, go straight to the next one, with "14 of 48" beside it.
+- [Live shared checklist](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/shared-list-that-holds-still.md) in Task lists and task pages: Several people tick one list at once; rows never move, each tick shows who.
+- [Bill capture with document view](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/bill-capture-beside-document.md) in Bills, receipts and expense claims: The bill is on the left, the fields read from it are on the right, ready to check.
+- Alternative to [Moderation queue](https://mj1618.github.io/handfeel-ux-library/index/types/content-moderation/moderation-queue.md) in Reporting and moderating content: A list of reported posts, each with the reason, the writer’s past, Keep and Remove.
+- Alternative to [Front desk arrivals list](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/who-is-here.md) in Team and resource planners: Today’s visits by what happens now: waiting, with somebody, expected, done. One button is the next step.
+- Alternative to [Alerts grouped by owner](https://mj1618.github.io/handfeel-ux-library/index/types/alert-watch/whose-move.md) in Alerts and monitoring: Your problems on top, then what others are on, what recovers by itself, and what is coming up.
 
 ## Tested by agents, not by people
 

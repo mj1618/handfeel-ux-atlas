@@ -3,15 +3,15 @@
 
 Shows only the most urgent notice. "2 more" opens the rest underneath.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/banners.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/banners.md
 Rebuild it with the product's own components. 
 
 - Best for: Products where several teams or systems put up notices: payments, bank links, storage, maintenance, news.
 - Avoid when: There is hardly ever more than one. Then a basic banner is enough.
 - Gains: The page loses one line, however many notices there are; The one that costs most to ignore is always in front; A clear place to go through them all
 - Costs: What is behind the count is seen by fewer people; Somebody has to agree on one order for all teams; To clear it all takes one press to open and one for each notice; A notice you hid cannot be read again once the list is closed
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/several-in-one.html (add `?state=open`, `?state=one`, `?state=many`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/several-in-one.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/several-in-one-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/banners/several-in-one.html (add `?state=open`, `?state=one`, `?state=many`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/banners/previews/several-in-one.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/banners/previews/several-in-one-phone.jpg)
 
 ## Anatomy
 
@@ -72,16 +72,16 @@ The count is at the right of the button, under the text. The list covers the pag
 
 ## The same job elsewhere
 
-- phone: The system stacks notifications of one app in the same way; a tap spreads them. See [Grouped notifications](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
+- phone: The system stacks notifications of one app in the same way; a tap spreads them. See [Grouped notifications](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
 - watch: One card with the most urgent, turn the crown for the next.
-- panel: A panel that shows only the gauges that need a look, and keeps the rest dark. See [Night Panel Cluster](https://mj1618.github.io/handfeel-ui-library/components/car/night-panel-cluster/component.json): Press one button and the dashboard goes dark except for speed. Other gauges wake only when they need you. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/night-panel-cluster/)
+- panel: A panel that shows only the gauges that need a look, and keeps the rest dark. See [Night Panel Cluster](https://mj1618.github.io/handfeel-ux-library/components/car/night-panel-cluster/component.json): Press one button and the dashboard goes dark except for speed. Other gauges wake only when they need you. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/night-panel-cluster/)
 
 ## Also consider
 
-- [Basic banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/basic-banner.md): One line across the top of every page, with a colour, a message and at most one button.
-- [Notification bell dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
-- [Expandable alert](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/opens-to-the-list.md) in Alerts and inline messages: One line says how many failed. Open it to see each one with its reason and fix.
-- [Stacked toasts](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/stacked-toasts.md) in Toasts and undo messages: Several toasts pile up; open the pile to undo any one of them.
+- [Basic banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/basic-banner.md): One line across the top of every page, with a colour, a message and at most one button.
+- [Notification bell dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
+- [Expandable alert](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages/opens-to-the-list.md) in Alerts and inline messages: One line says how many failed. Open it to see each one with its reason and fix.
+- [Stacked toasts](https://mj1618.github.io/handfeel-ux-library/index/types/toasts/stacked-toasts.md) in Toasts and undo messages: Several toasts pile up; open the pile to undo any one of them.
 
 ## Tested by agents, not by people
 

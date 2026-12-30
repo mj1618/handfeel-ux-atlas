@@ -3,7 +3,7 @@
 
 Search on top, ticks at the side for subject, shape, colour and licence, each with a count.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/media-library-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Large libraries where many people look for pictures that others have uploaded and labelled
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Several wishes at once: a lamp, wide, green or blue, free for print; Counts show what the library holds before anyone presses; A search is an address, so it can be sent to a colleague
 - Costs: Useless without labels, and somebody has to check them; The filter column is always there, also for people who only want the newest file; More to understand on the first visit than a plain grid
 - Seen in: Cloudinary, Immich, Shopify
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/faceted-media-search.html (add `?state=filtered`, `?state=no-match`, `?state=many-chosen`, `?state=first-use`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/faceted-media-search.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/faceted-media-search-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/media-library-pages/faceted-media-search.html (add `?state=filtered`, `?state=no-match`, `?state=many-chosen`, `?state=first-use`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-library-pages/previews/faceted-media-search.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-library-pages/previews/faceted-media-search-phone.jpg)
 
 ## Anatomy
 
@@ -99,18 +99,18 @@ The column becomes a sheet from the bottom, opened with Filters beside the searc
 
 ## The same job elsewhere
 
-- phone: A sheet with the same ticks, and a button that says how many files are left. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
+- phone: A sheet with the same ticks, and a button that says how many files are left. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
 - tablet: On its side the column stays; upright it is the sheet, half as wide as the screen.
 - voice: "Wide pictures of lamps, green, free for print". It answers with the number and sends them to the screen.
-- tv: Rows by subject in place of ticks, and one line of large buttons for shape. See [Search results pages](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md): Find the right thing among everything a search brought back.
+- tv: Rows by subject in place of ticks, and one line of large buttons for shape. See [Search results pages](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages.md): Find the right thing among everything a search brought back.
 - desktop: The column can be dragged wider, and a search can be saved as a folder that fills itself.
 
 ## Also consider
 
-- [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/thumbnail-grid-with-details-panel.md): Pictures on the left; press one and the panel on the right says all about it.
-- [Choose by placement and size](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/choose-by-placement.md): First say where the picture will go; then see only those that fit, as they will be cut.
-- [Faceted filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
-- [Search results pages](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md): Find the right thing among everything a search brought back.
+- [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ux-library/index/types/media-library-pages/thumbnail-grid-with-details-panel.md): Pictures on the left; press one and the panel on the right says all about it.
+- [Choose by placement and size](https://mj1618.github.io/handfeel-ux-library/index/types/media-library-pages/choose-by-placement.md): First say where the picture will go; then see only those that fit, as they will be cut.
+- [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
+- [Search results pages](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages.md): Find the right thing among everything a search brought back.
 
 ## Tested by agents, not by people
 

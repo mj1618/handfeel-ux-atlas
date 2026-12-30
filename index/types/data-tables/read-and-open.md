@@ -3,7 +3,7 @@
 
 A plain table with few columns. Click anywhere in a row to open that record.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md
 Rebuild it with the product's own components. 
 
 - Best for: Products, orders, customers, invoices: everyday lists where people look for one thing
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing to learn: press the thing you want; Few columns leave room for long names; Turns into a good phone list
 - Costs: Only two or three figures can be compared; Every action on a record costs a visit to its page; About 11 rows on a laptop screen
 - Seen in: Shopify admin (Polaris index table), IBM Carbon data table
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/read-and-open.html (add `?state=empty`, `?state=loading`, `?state=failed`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/read-and-open.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/read-and-open-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/read-and-open.html (add `?state=empty`, `?state=loading`, `?state=failed`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/previews/read-and-open.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/previews/read-and-open-phone.jpg)
 
 ## Anatomy
 
@@ -78,22 +78,22 @@ No header and no columns. Each row is a list item: name with the price at the ri
 
 ## The same job elsewhere
 
-- phone: A list of two-line rows. Swipe back returns to the same place. See [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
-- tablet: The list stays at the left and the record opens beside it. See [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- car: A few large rows with one line each, fewer still while driving. See [Driving-State List](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/)
+- phone: A list of two-line rows. Swipe back returns to the same place. See [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- tablet: The list stays at the left and the record opens beside it. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- car: A few large rows with one line each, fewer still while driving. See [Driving-State List](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/)
 - watch: The three newest records, name and state only. A press sends the record to the phone.
 - voice: Say how many there are, read the first three names, then ask whether to go on.
 
 ## Also consider
 
-- [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/tick-and-act.md): Tick rows, and the header turns into a bar of actions for everything you selected.
-- [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md): Click a row to unfold its details underneath, without leaving the table.
-- [Table with side peek](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
-- [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
-- [Simple list with search and filters](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/simple-list-with-search-and-filters.md) in List pages (index pages): A search box, one Filter button and plain rows. Nothing to set up.
-- Alternative to [Plain table](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/plain-table.md): A few rows of facts under headings, with lines, stripes or borders. Nothing to press.
-- Alternative to [Status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/quiet-dot-and-word.md) in Status badges and tags: A small coloured label, or a dot and a word, that says what state something is in.
-- Alternative to [One card with rows](https://mj1618.github.io/handfeel-ui-library/index/types/cards/list-in-one-card.md) in Cards and containers: Many items share one card, with a thin line between the rows.
+- [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/tick-and-act.md): Tick rows, and the header turns into a bar of actions for everything you selected.
+- [Table with expandable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/opens-in-the-row.md): Click a row to unfold its details underneath, without leaving the table.
+- [Table with side peek](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
+- [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- [Simple list with search and filters](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/simple-list-with-search-and-filters.md) in List pages (index pages): A search box, one Filter button and plain rows. Nothing to set up.
+- Alternative to [Plain table](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/plain-table.md): A few rows of facts under headings, with lines, stripes or borders. Nothing to press.
+- Alternative to [Status badge](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/quiet-dot-and-word.md) in Status badges and tags: A small coloured label, or a dot and a word, that says what state something is in.
+- Alternative to [One card with rows](https://mj1618.github.io/handfeel-ux-library/index/types/cards/list-in-one-card.md) in Cards and containers: Many items share one card, with a thin line between the rows.
 
 ## Tested by agents, not by people
 

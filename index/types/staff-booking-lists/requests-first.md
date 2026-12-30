@@ -3,7 +3,7 @@
 
 Requests as cards on top, with the facts that decide, Accept, Decline and the time left.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/staff-booking-lists.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/staff-booking-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Businesses that confirm by hand and get a few to some dozens of requests a day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Most requests need one press; Nothing runs out unseen; Works as well on a phone
 - Costs: The day itself is only described, not seen; Long when many wait
 - Seen in: Square Appointments, MyTime
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/staff-booking-lists/requests-first.html (add `?state=empty`, `?state=expired`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/staff-booking-lists/previews/requests-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/staff-booking-lists/previews/requests-first-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/staff-booking-lists/requests-first.html (add `?state=empty`, `?state=expired`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/staff-booking-lists/previews/requests-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/staff-booking-lists/previews/requests-first-phone.jpg)
 
 ## Anatomy
 
@@ -73,10 +73,10 @@ One card under the other: facts first, then the time left and Accept beside Decl
 - phone: A message with Accept and Decline on the lock screen, then the same card.
 - watch: Name, time and “free”, with Accept and Later.
 - voice: Reads one request at a time and asks for yes or no.
-- Equivalent to [Appointment request form](https://mj1618.github.io/handfeel-ui-library/index/types/patient-forms/appointment-request.md) in Patient registration and requests: Say what is wrong and mark every part of a day that suits you. The clinic answers.
+- Equivalent to [Appointment request form](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/appointment-request.md) in Patient registration and requests: Say what is wrong and mark every part of a day that suits you. The clinic answers.
 
 ## Also consider
 
-- [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
-- [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
-- [Request with day calendar](https://mj1618.github.io/handfeel-ui-library/index/types/staff-booking-lists/request-beside-the-calendar.md): The wanted time is drawn into that day, with what is in the way and who else is free.
+- [Work queues and triage](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- [Approvals](https://mj1618.github.io/handfeel-ux-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- [Request with day calendar](https://mj1618.github.io/handfeel-ux-library/index/types/staff-booking-lists/request-beside-the-calendar.md): The wanted time is drawn into that day, with what is in the way and who else is free.

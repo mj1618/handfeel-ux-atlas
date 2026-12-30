@@ -5,7 +5,7 @@ See what takes space, get an earlier state back, or remove all of it for good.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 7 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: storage settings, storage manager, free up space, disk space, quota, backup settings, restore points, snapshots, point-in-time recovery, disaster recovery, database backup, system backup, delete workspace, purge data, delete all records, wipe account.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -34,37 +34,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Storage by kind (`storage-by-kind`)
 
 One bar shows what fills the space. Open a kind to see its largest files first. Best for: Every product with a storage limit. The version people know from phones and computers. Avoid when: The trouble is one deep folder tree: a map of folders finds it faster.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/storage-by-kind.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/previews/storage-by-kind.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/previews/storage-by-kind-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/storage-by-kind.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups/storage-by-kind.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/previews/storage-by-kind.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/previews/storage-by-kind-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/storage-by-kind.html)
 
 ### 2. List of backups (`backup-list-and-restore`)
 
 When the last good backup was made and tried out, and every earlier one to restore. Best for: Any product that keeps a company’s data and lets its owner get a copy back. Avoid when: You keep every change anyway: then let people choose a minute instead of a copy.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/backup-list-and-restore.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/previews/backup-list-and-restore.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/previews/backup-list-and-restore-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/backup-list-and-restore.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups/backup-list-and-restore.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/previews/backup-list-and-restore.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/previews/backup-list-and-restore-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/backup-list-and-restore.html)
 
 ### 3. Suggested clean-up (`suggested-clean-up`)
 
 Groups that are safe to remove, already ticked. One button frees the space. Best for: People who want space, not a job: shared drives, media libraries, mail. Avoid when: You cannot tell what is safe. Then show the largest files and let people choose.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/suggested-clean-up.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/previews/suggested-clean-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/previews/suggested-clean-up-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/suggested-clean-up.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups/suggested-clean-up.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/previews/suggested-clean-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/previews/suggested-clean-up-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/suggested-clean-up.html)
 
 ### 4. Delete all data of a workspace (`delete-workspace-data`)
 
 Copy first, type the name, 30 days to change your mind, then a certificate. Best for: Products that companies buy. Many contracts and privacy laws ask for it. Avoid when: One person leaves: delete only their account.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/delete-workspace-data.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/previews/delete-workspace-data.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/previews/delete-workspace-data-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/delete-workspace-data.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups/delete-workspace-data.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/previews/delete-workspace-data.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/previews/delete-workspace-data-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/delete-workspace-data.html)
 
 ### 5. Point-in-time restore (`point-in-time-restore`)
 
 Choose the minute before it went wrong, check it beside the live one, then switch. Best for: Products where a bad import or script can spoil thousands of records in a second. Avoid when: You keep only nightly copies: do not show minutes you cannot give back.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/point-in-time-restore.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/previews/point-in-time-restore.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/previews/point-in-time-restore-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/point-in-time-restore.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups/point-in-time-restore.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/previews/point-in-time-restore.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/previews/point-in-time-restore-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/point-in-time-restore.html)
 
 ### 6. Restore selected records (`restore-selected-records`)
 
 Compares a backup with now. Tick the records that should come back. Best for: Somebody deleted three customers or a script changed one column, and the day’s work must stay. Avoid when: Nearly everything is wrong: going back as a whole is quicker and safer.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/restore-selected-records.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/previews/restore-selected-records.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/previews/restore-selected-records-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/restore-selected-records.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups/restore-selected-records.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/previews/restore-selected-records.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/previews/restore-selected-records-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/restore-selected-records.html)
 
 ### 7. Folder size map (treemap) (`folder-size-map`)
 
 Folders as blocks: the larger, the more space. Press one to look inside. Best for: Admins of shared drives and servers with deep folders. Avoid when: Most people only need the largest files: show storage by kind.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/folder-size-map.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/previews/folder-size-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/previews/folder-size-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/folder-size-map.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups/folder-size-map.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/previews/folder-size-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/previews/folder-size-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/folder-size-map.html)
 
 ## Pitfalls
 
@@ -82,6 +82,6 @@ Folders as blocks: the larger, the more space. Press one to look inside. Best fo
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ui-library/index/types/admin-panels.md), [File managers](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md), [Action panels (single settings)](https://mj1618.github.io/handfeel-ui-library/index/types/action-panels.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ui-library/index/types/organisation-settings.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md), [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-library/index/types/admin-panels.md), [File managers](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-library/index/types/change-history.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages.md), [Action panels (single settings)](https://mj1618.github.io/handfeel-ux-library/index/types/action-panels.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-library/index/types/organisation-settings.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=storage-and-backups. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=storage-and-backups. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups.json

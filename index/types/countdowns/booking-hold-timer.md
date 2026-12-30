@@ -3,7 +3,7 @@
 
 “We hold this time for 7:42 minutes”, with a button for more time before it ends.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/countdowns.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/countdowns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tickets, appointments, rooms and scarce stock while somebody pays or fills in details
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody loses the place while they type; More time is one press, so people are not rushed; A clear way on when it ends
 - Costs: Others see the place as taken in the meantime; Needs a real reservation on the server
 - Seen in: W3C describes a ticket site with an Extend time limit button as one that meets the rule
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/countdowns/booking-hold-timer.html (add `?state=nearly-over`, `?state=ended`, `?state=taken`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/countdowns/previews/booking-hold-timer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/countdowns/previews/booking-hold-timer-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/countdowns/booking-hold-timer.html (add `?state=nearly-over`, `?state=ended`, `?state=taken`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/countdowns/previews/booking-hold-timer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/countdowns/previews/booking-hold-timer-phone.jpg)
 
 ## Anatomy
 
@@ -80,8 +80,8 @@ The strip stands on top of the form, and its button takes the full width under t
 
 ## Also consider
 
-- [Session timeout warning](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/about-to-sign-out.md) in Password reset and session timeout: A countdown asks if you are still there before it signs you out.
-- [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
-- [Shopping carts](https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md): See what you are buying and what it costs, change it, and go on to pay.
-- Alternative to [Ticket checkout with a hold timer](https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details/ticket-checkout-with-timer.md) in Traveller details and places: Date, seats, names, pay. The summary shows how long your seats are kept.
-- Alternative to [Floating licences](https://mj1618.github.io/handfeel-ui-library/index/types/seats-licences/floating-licences.md) in Seats and licences: A few licences shared by many: see who has one, take a free one or wait in line.
+- [Session timeout warning](https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery/about-to-sign-out.md) in Password reset and session timeout: A countdown asks if you are still there before it signs you out.
+- [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
+- [Shopping carts](https://mj1618.github.io/handfeel-ux-library/index/types/baskets.md): See what you are buying and what it costs, change it, and go on to pay.
+- Alternative to [Ticket checkout with a hold timer](https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details/ticket-checkout-with-timer.md) in Traveller details and places: Date, seats, names, pay. The summary shows how long your seats are kept.
+- Alternative to [Floating licences](https://mj1618.github.io/handfeel-ux-library/index/types/seats-licences/floating-licences.md) in Seats and licences: A few licences shared by many: see who has one, take a free one or wait in line.

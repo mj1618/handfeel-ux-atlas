@@ -3,7 +3,7 @@
 
 Shows the wait at each branch now, and lets you join the queue from home.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Barbers, walk-in clinics, repair counters and restaurants without reservations
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People wait at home, not on a chair; Sends people to the branch or the hour that is quiet; No calendar to keep
 - Costs: Wrong numbers hurt more than none; Somebody has to run the list all day; No promise of a time or a person; Anything longer than a cut is an extra step: it needs a booking
 - Seen in: Great Clips Online Check-In (wait per salon, name and phone, a text at 15 minutes)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/walk-in-wait-times-page.html (add `?state=on-the-list`, `?state=nearly-your-turn`, `?state=list-closed`, `?state=not-live`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/previews/walk-in-wait-times-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/previews/walk-in-wait-times-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/local-business-pages/walk-in-wait-times-page.html (add `?state=on-the-list`, `?state=nearly-your-turn`, `?state=list-closed`, `?state=not-live`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/local-business-pages/previews/walk-in-wait-times-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/local-business-pages/previews/walk-in-wait-times-page-phone.jpg)
 
 ## Anatomy
 
@@ -80,16 +80,16 @@ The panels stand under each other, so two waits and two buttons fit on one scree
 
 - phone: Your place in the list as a live line on the lock screen, and a text when you are next.
 - watch: A tap on the wrist: "You are next. Come in by 11:30.".
-- kiosk: At the door: the wait now, and join with a first name. See [Figures on a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/stat-tiles-on-kiosk/component.json): Show a stranger how long the wait is now, whether that is usual, and when it will be shorter. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/stat-tiles-on-kiosk/)
+- kiosk: At the door: the wait now, and join with a first name. See [Figures on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/stat-tiles-on-kiosk/component.json): Show a stranger how long the wait is now, whether that is usual, and when it will be shorter. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/stat-tiles-on-kiosk/)
 - tv: In the shop: numbers and first letters of who is next.
 - voice: "How long is the wait?" and "Put me on the list" by phone.
 
 ## Also consider
 
-- [Opening hours and address first](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/visit-information-first.md): The headline says open or closed. Address, directions and phone are right under it.
-- [Booking calendar on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/booking-first-page.md): The next free times are on the first screen. Press one, add name and mobile, done.
-- [Office locations page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
-- Alternative to [Open now badge](https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks/open-now-badge.md) in Call bars, app badges and open-now marks: One word, open or closed, with the time it changes. Press it to see the week.
+- [Opening hours and address first](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/visit-information-first.md): The headline says open or closed. Address, directions and phone are right under it.
+- [Booking calendar on the home page](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/booking-first-page.md): The next free times are on the first screen. Press one, add name and mobile, done.
+- [Office locations page](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
+- Alternative to [Open now badge](https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks/open-now-badge.md) in Call bars, app badges and open-now marks: One word, open or closed, with the time it changes. Press it to see the week.
 
 ## Tested by agents, not by people
 

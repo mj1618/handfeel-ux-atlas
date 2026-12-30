@@ -3,7 +3,7 @@
 
 Fill in the rule on the left; one sentence on the right says what shoppers get.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/discounts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/discounts.md
 Rebuild it with the product's own components. 
 
 - Best for: Any shop. Codes and automatic discounts, made one at a time.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Covers nearly every offer in one page that people already know; The sentence shows a wrong date or a forgotten limit at once; Losses and clashes come up before it starts, each with a button that fixes it
 - Costs: Long: a simple 10% code still passes five groups of fields; Shows the loss on one item, not on a whole month, and cannot say why a code failed; People can save without reading the summary
 - Seen in: Shopify, WooCommerce, Square, Stripe
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/discount-form.html (add `?state=new`, `?state=on-now`, `?state=ended`, `?state=errors`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/previews/discount-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/previews/discount-form-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/discounts/discount-form.html (add `?state=new`, `?state=on-now`, `?state=ended`, `?state=errors`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/discounts/previews/discount-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/discounts/previews/discount-form-phone.jpg)
 
 ## Anatomy
 
@@ -86,19 +86,19 @@ One column, the summary after the form. A bar at the bottom always shows the off
 
 - phone: The same form in one column, with the offer in short above the main button.
 - tablet: Form and summary side by side when it lies flat.
-- kiosk: At the till only a percentage or an amount for this sale, with a manager code above a limit. See [Amount to add at a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/number-fields-on-kiosk/component.json): Touch $20 and pay, or type another amount and see what your card will hold. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/number-fields-on-kiosk/)
+- kiosk: At the till only a percentage or an amount for this sale, with a manager code above a limit. See [Amount to add at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/number-fields-on-kiosk/component.json): Touch $20 and pay, or type another amount and see what your card will hold. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/number-fields-on-kiosk/)
 - voice: "Make a code for 20 percent off knitwear until Saturday": it reads the sentence back before it saves.
 
 ## Also consider
 
-- [Sale price list](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/sale-price-list.md): A table of products with old price, sale price and what you keep on each.
-- [Discount tester](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/discount-tester.md): Fill a test basket and see which discounts count, and why the others do not.
-- [Discount check on past orders](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/past-order-check.md): Move a slider and see what the discount would have cost on your own past orders.
-- [Sentence rule builder](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/sentence.md) in Rule and condition builders: The rule is one readable sentence; press an underlined word to change it.
-- [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
-- Alternative to [Promo code field](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/promo-code-field.md) in Shopping carts: A quiet link opens the field, which says what the code took off or exactly why not.
-- Alternative to [Bulk code generator](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/bulk-codes.md): Make hundreds of codes that work once each, then see who used which.
-- Alternative to [Promotion calendar](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/promotion-calendar.md): All promotions as bars on a time line; days where two add up are marked.
+- [Sale price list](https://mj1618.github.io/handfeel-ux-library/index/types/discounts/sale-price-list.md): A table of products with old price, sale price and what you keep on each.
+- [Discount tester](https://mj1618.github.io/handfeel-ux-library/index/types/discounts/discount-tester.md): Fill a test basket and see which discounts count, and why the others do not.
+- [Discount check on past orders](https://mj1618.github.io/handfeel-ux-library/index/types/discounts/past-order-check.md): Move a slider and see what the discount would have cost on your own past orders.
+- [Sentence rule builder](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/sentence.md) in Rule and condition builders: The rule is one readable sentence; press an underlined word to change it.
+- [Form layouts](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
+- Alternative to [Promo code field](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/promo-code-field.md) in Shopping carts: A quiet link opens the field, which says what the code took off or exactly why not.
+- Alternative to [Bulk code generator](https://mj1618.github.io/handfeel-ux-library/index/types/discounts/bulk-codes.md): Make hundreds of codes that work once each, then see who used which.
+- Alternative to [Promotion calendar](https://mj1618.github.io/handfeel-ux-library/index/types/discounts/promotion-calendar.md): All promotions as bars on a time line; days where two add up are marked.
 
 ## Tested by agents, not by people
 

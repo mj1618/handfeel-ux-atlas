@@ -3,7 +3,7 @@
 
 Each option is a card with its price and details, side by side.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Delivery, plans, rooms and account types: two to four options that differ in two to four facts
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People compare price and date without opening anything; Room to say why an option is not available; A large target that is hard to miss
 - Costs: Four cards fill most of a phone screen; One option with a long text stretches all the others; Every fact has to exist for every option; No place for an answer that is not on a card
 - Seen in: Radix Themes, shadcn/ui, Checkouts with dated delivery options
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/cards-with-facts.html (add `?state=chosen`, `?state=long`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/cards-with-facts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/cards-with-facts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/choice-lists/cards-with-facts.html (add `?state=chosen`, `?state=long`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/choice-lists/previews/cards-with-facts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/choice-lists/previews/cards-with-facts-phone.jpg)
 
 ## Anatomy
 
@@ -80,15 +80,15 @@ Cards stack. Name and price share the first line, then the description, then the
 
 ## Also consider
 
-- [Radio button list](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/plain-list.md): Labels under a question, one line each. Click a line to select it.
-- [Auto-advance choices](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/answer-moves-on.md): Click an answer and the next question appears. No Continue button.
-- [Swatch picker with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/see-it-as-you-choose.md): Click a colour and a preview of the real thing changes at once.
-- [Pricing cards](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
-- [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
-- [Select with descriptions](https://mj1618.github.io/handfeel-ui-library/index/types/selects/rich-rows.md) in Selects: Each option shows a second line, a price, or why it is unavailable.
-- Alternative to [Clickable card](https://mj1618.github.io/handfeel-ui-library/index/types/cards/clickable-card.md) in Cards and containers: The whole card is one link; buttons and menus on it still work by themselves.
-- Alternative to [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
-- Alternative to [Saved address picker](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/saved-first.md) in Address and place fields: Your saved addresses are a list. Pick one, edit it in place, or add another.
+- [Radio button list](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/plain-list.md): Labels under a question, one line each. Click a line to select it.
+- [Auto-advance choices](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/answer-moves-on.md): Click an answer and the next question appears. No Continue button.
+- [Swatch picker with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/see-it-as-you-choose.md): Click a colour and a preview of the real thing changes at once.
+- [Pricing cards](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
+- [Comparisons](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
+- [Select with descriptions](https://mj1618.github.io/handfeel-ux-library/index/types/selects/rich-rows.md) in Selects: Each option shows a second line, a price, or why it is unavailable.
+- Alternative to [Clickable card](https://mj1618.github.io/handfeel-ux-library/index/types/cards/clickable-card.md) in Cards and containers: The whole card is one link; buttons and menus on it still work by themselves.
+- Alternative to [Uniform card grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
+- Alternative to [Saved address picker](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/saved-first.md) in Address and place fields: Your saved addresses are a list. Pick one, edit it in place, or add another.
 
 ## Tested by agents, not by people
 

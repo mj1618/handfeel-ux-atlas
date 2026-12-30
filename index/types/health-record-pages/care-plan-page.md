@@ -3,7 +3,7 @@
 
 Today's tasks to tick off, what the clinic does and when, and how close the goals are.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/health-record-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Living with a condition, recovering after an operation, pregnancy, and coaching over months.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Turns results into a few things to do; Shows that the clinic has tasks too; A missed day has an answer instead of a blame
 - Costs: Both sides must keep it up to date; Daily ticks tire people. Three or four tasks at most; History is one press away, then a long scroll; An appointment to book stands below the tasks, not in the title
 - Seen in: MyChart Care Companion
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/care-plan-page.html (add `?state=behind`, `?state=changed`, `?state=all-done`, `?state=child`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/care-plan-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/care-plan-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-record-pages/care-plan-page.html (add `?state=behind`, `?state=changed`, `?state=all-done`, `?state=child`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-record-pages/previews/care-plan-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-record-pages/previews/care-plan-page-phone.jpg)
 
 ## Anatomy
 
@@ -80,19 +80,19 @@ One column: tasks, what comes when, goals, when to call. The seven squares move 
 
 ## The same job elsewhere
 
-- phone: A daily reminder with “Taken” and “Later” on it, so the page often need not be opened. See [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
-- watch: One task per screen at its time, done with one tap and an Undo. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
-- home: On the kitchen wall: the tasks of the day for each person, ticked in passing. See [Chore board on a kitchen display](https://mj1618.github.io/handfeel-ui-library/components/home/kanban-on-home/component.json): Today's chores in a column per person, ticked in passing by a tap or by saying who did what. [Demo](https://mj1618.github.io/handfeel-ui-library/components/home/kanban-on-home/)
-- voice: “What is left today?” reads the open tasks. “I took my tablet” ticks it and says so. See [List on a smart display](https://mj1618.github.io/handfeel-ui-library/components/home/stacked-lists-on-home/component.json): Three numbered rows at a time, read out in turn. Say "more", a number or a name to go on. [Demo](https://mj1618.github.io/handfeel-ui-library/components/home/stacked-lists-on-home/)
+- phone: A daily reminder with “Taken” and “Later” on it, so the page often need not be opened. See [Task lists and task pages](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
+- watch: One task per screen at its time, done with one tap and an Undo. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
+- home: On the kitchen wall: the tasks of the day for each person, ticked in passing. See [Chore board on a kitchen display](https://mj1618.github.io/handfeel-ux-library/components/home/kanban-on-home/component.json): Today's chores in a column per person, ticked in passing by a tap or by saying who did what. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/kanban-on-home/)
+- voice: “What is left today?” reads the open tasks. “I took my tablet” ticks it and says so. See [List on a smart display](https://mj1618.github.io/handfeel-ux-library/components/home/stacked-lists-on-home/component.json): Three numbered rows at a time, read out in turn. Say "more", a number or a name to go on. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/stacked-lists-on-home/)
 
 ## Also consider
 
-- [Test results in plain words](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/results-explained.md): Each result says what it means and what to do. The number and its range come after.
-- [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
-- [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
-- [Week-by-week course plan](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/week-by-week-course-plan.md) in Course home pages: Pick a week and see what to do before class, in class and after. It opens on this week.
-- Alternative to [Patient portal home](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen/patient-portal-home.md) in Health app screens: The patient’s start page: new result in the doctor’s words, what to do, next visit, ask a question.
-- Alternative to [Medicines by time of day](https://mj1618.github.io/handfeel-ui-library/index/types/patient-records/medicines-by-time.md) in Patient records and visit notes: Today in order: morning, evening, bedtime. Press Taken for each.
+- [Test results in plain words](https://mj1618.github.io/handfeel-ux-library/index/types/health-record-pages/results-explained.md): Each result says what it means and what to do. The number and its range come after.
+- [Setup checklists](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- [Task lists and task pages](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
+- [Week-by-week course plan](https://mj1618.github.io/handfeel-ux-library/index/types/course-home-pages/week-by-week-course-plan.md) in Course home pages: Pick a week and see what to do before class, in class and after. It opens on this week.
+- Alternative to [Patient portal home](https://mj1618.github.io/handfeel-ux-library/index/types/health-screen/patient-portal-home.md) in Health app screens: The patient’s start page: new result in the doctor’s words, what to do, next visit, ask a question.
+- Alternative to [Medicines by time of day](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/medicines-by-time.md) in Patient records and visit notes: Today in order: morning, evening, bedtime. Press Taken for each.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Choose a colour and every picture changes to it, while you stay on the same view.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clothing, furniture, paint and cases: anything sold in three to eight colours.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows exactly what will arrive; The same view in all colours, side by side; Says honestly when a picture is missing
 - Costs: Needs a full set of pictures per colour; Two rows of small pictures to tell apart; Above eight colours the row gets long
 - Seen in: Shops on Shopify with grouped pictures, Clothing and phone case shops
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/pictures-per-colour.html (add `?state=another-colour`, `?state=comparing`, `?state=shown-in-navy`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/previews/pictures-per-colour.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/previews/pictures-per-colour-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/pictures-per-colour.html (add `?state=another-colour`, `?state=comparing`, `?state=shown-in-navy`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/previews/pictures-per-colour.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/previews/pictures-per-colour-phone.jpg)
 
 ## Anatomy
 
@@ -74,5 +74,5 @@ Picture, views in a row that scrolls, colours below, four across. Swiping the pi
 
 ## Also consider
 
-- [Picture swatches](https://mj1618.github.io/handfeel-ui-library/index/types/product-option-pickers/picture-per-version.md) in Size, colour and option pickers: Every design is a small picture with its name; choosing it changes the large picture.
-- [Size buttons and colour swatches](https://mj1618.github.io/handfeel-ui-library/index/types/product-option-pickers/size-buttons-and-swatches.md) in Size, colour and option pickers: One button per size and one dot per colour, all in view; sold-out ones are crossed out.
+- [Picture swatches](https://mj1618.github.io/handfeel-ux-library/index/types/product-option-pickers/picture-per-version.md) in Size, colour and option pickers: Every design is a small picture with its name; choosing it changes the large picture.
+- [Size buttons and colour swatches](https://mj1618.github.io/handfeel-ux-library/index/types/product-option-pickers/size-buttons-and-swatches.md) in Size, colour and option pickers: One button per size and one dot per colour, all in view; sold-out ones are crossed out.

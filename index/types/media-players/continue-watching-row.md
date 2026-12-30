@@ -3,7 +3,7 @@
 
 A row of videos you have started, each with a bar and the minutes that are left.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/media-players.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/media-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Libraries where people have several things on the go: courses, webinars, films
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Every unfinished video is one press away; The picture shows the moment you stopped; The next lesson appears by itself
 - Costs: Fills with things people gave up on, so it needs Remove; Positions have to be stored for each person; Others who share the account see it
 - Seen in: Netflix, Roku home screen, Course libraries
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/continue-watching-row.html (add `?state=one`, `?state=empty`, `?state=playing`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/previews/continue-watching-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/previews/continue-watching-row-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/continue-watching-row.html (add `?state=one`, `?state=empty`, `?state=playing`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/previews/continue-watching-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/previews/continue-watching-row-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ Cards take 78% of the width and are swiped. No arrows. More opens a sheet from t
 
 ## Also consider
 
-- [Resume card on top](https://mj1618.github.io/handfeel-ui-library/index/types/media-players/resume-card.md): One large card with the last lesson, where you stopped, and a Continue button.
-- [Carousel](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/row-that-slides.md) in File viewers, galleries and players: A row of cards that slides sideways; the last one is cut off to show there is more.
-- [Watch page with up next list](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-up-next-list.md) in Video and audio pages: The player and its facts on the left, a list of what to watch next on the right.
+- [Resume card on top](https://mj1618.github.io/handfeel-ux-library/index/types/media-players/resume-card.md): One large card with the last lesson, where you stopped, and a Continue button.
+- [Carousel](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/row-that-slides.md) in File viewers, galleries and players: A row of cards that slides sideways; the last one is cut off to show there is more.
+- [Watch page with up next list](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/player-with-up-next-list.md) in Video and audio pages: The player and its facts on the left, a list of what to watch next on the right.

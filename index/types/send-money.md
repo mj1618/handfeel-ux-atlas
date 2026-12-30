@@ -5,7 +5,7 @@ Move money to the right person and know what is really available.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 7 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: person to person payment, P2P payment, pay a friend, request money, money request, account balance, available balance, balance card, wallet balance, currency exchange, exchange rate calculator, currency transfer calculator, limit order, auto exchange, account opening, open a bank account.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -34,37 +34,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Send or request money (`send-or-request`)
 
 Amount, person, then two buttons: Send or Request. Open requests stand beside it. Best for: Money between people who know each other: friends, flatmates, colleagues. Avoid when: First payment to a stranger or a business: use the step by step payment with checks.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/send-money/send-or-request.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/send-money/previews/send-or-request.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/send-money/previews/send-or-request-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/send-money/send-or-request.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/send-money/send-or-request.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/previews/send-or-request.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/previews/send-or-request-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/send-or-request.html)
 
 ### 2. Account balance card (`balance-card`)
 
 One large figure: what you can really spend. Balance, pending and overdraft stand under it. Best for: The top of every bank, wallet and account page. Avoid when: Many accounts at once: a list with one line each.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/send-money/balance-card.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/send-money/previews/balance-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/send-money/previews/balance-card-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/send-money/balance-card.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/send-money/balance-card.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/previews/balance-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/previews/balance-card-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/balance-card.html)
 
 ### 3. Open an account: one question per screen (`open-account-one-question`)
 
 Seven short screens, one question each, from phone number to a working account number. Best for: New customers on a phone, who do it in one go. Avoid when: People who want to look around first, or lack their ID right now.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/send-money/open-account-one-question.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/send-money/previews/open-account-one-question.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/send-money/previews/open-account-one-question-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/send-money/open-account-one-question.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/send-money/open-account-one-question.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/previews/open-account-one-question.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/previews/open-account-one-question-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/open-account-one-question.html)
 
 ### 4. Currency converter: send, fee, rate, they get (`currency-converter`)
 
 Two linked amounts. Type in either; fee and rate stand between them. Best for: Sending or changing money: what leaves, what it costs, what arrives. Avoid when: Somebody only wants to know what a price is in their money: show several currencies.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/send-money/currency-converter.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/send-money/previews/currency-converter.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/send-money/previews/currency-converter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/send-money/currency-converter.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/send-money/currency-converter.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/previews/currency-converter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/previews/currency-converter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/currency-converter.html)
 
 ### 5. Open an account: checklist (`open-account-checklist`)
 
 The account works at once, with limits. A list of steps opens the rest, in any order. Best for: Products that may open a limited account first, and people without their ID at hand. Avoid when: The law wants the full check before an account exists.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/send-money/open-account-checklist.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/send-money/previews/open-account-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/send-money/previews/open-account-checklist-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/send-money/open-account-checklist.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/send-money/open-account-checklist.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/previews/open-account-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/previews/open-account-checklist-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/open-account-checklist.html)
 
 ### 6. Several currencies at once (`several-currencies`)
 
 A list of currencies. Type an amount in any row and all others follow. Best for: Travel, prices in shops, comparing offers from several countries. Avoid when: Sending money: the fee and a promised rate are missing.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/send-money/several-currencies.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/send-money/previews/several-currencies.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/send-money/previews/several-currencies-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/send-money/several-currencies.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/send-money/several-currencies.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/previews/several-currencies.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/previews/several-currencies-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/several-currencies.html)
 
 ### 7. Exchange at a target rate (`target-rate-order`)
 
 Set the rate you want on the chart. The money is exchanged by itself when it comes. Best for: People and small firms that change larger sums and can wait. Avoid when: The money is needed this week: change it now.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/send-money/target-rate-order.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/send-money/previews/target-rate-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/send-money/previews/target-rate-order-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/send-money/target-rate-order.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/send-money/target-rate-order.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/previews/target-rate-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/previews/target-rate-order-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/target-rate-order.html)
 
 ## Pitfalls
 
@@ -79,6 +79,6 @@ Set the rate you want on the chart. The money is exchanged by itself when it com
 
 ## Often used with it
 
-[Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen.md), [Bank account overview pages](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages.md), [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Transaction history pages](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages.md)
+[Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen.md), [Bank account overview pages](https://mj1618.github.io/handfeel-ux-library/index/types/bank-overview-pages.md), [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields.md), [Transaction history pages](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=send-money. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/send-money.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=send-money. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/send-money.json

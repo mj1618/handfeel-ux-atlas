@@ -3,7 +3,7 @@
 
 Write the most you would pay. The page bids for you in small steps until time runs out.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/buying-choices.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/buying-choices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Rare, used or collected things with several interested people
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No need to watch it; You often pay less than your limit; Buying at once is still possible at first
 - Costs: Takes days; The limit has to be explained; You can lose at the end
 - Seen in: eBay
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/buying-choices/auction-page.html (add `?state=you-lead`, `?state=outbid`, `?state=last-minutes`, `?state=won`, `?state=lost`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/buying-choices/previews/auction-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/buying-choices/previews/auction-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/auction-page.html (add `?state=you-lead`, `?state=outbid`, `?state=last-minutes`, `?state=won`, `?state=lost`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/auction-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/auction-page-phone.jpg)
 
 ## Anatomy
 
@@ -79,13 +79,13 @@ State and field directly under the picture, the list of bids last. The field and
 
 ## The same job elsewhere
 
-- phone: A message when you are outbid, with “Bid $480” in it. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/)
-- watch: Outbid: the next amount and one press. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
+- phone: A message when you are outbid, with “Bid $480” in it. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/)
+- watch: Outbid: the next amount and one press. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
 - tv: The lot, the price and the clock for the room. Bidding is on the phone.
 
 ## Also consider
 
-- [Sealed bid](https://mj1618.github.io/handfeel-ui-library/index/types/buying-choices/sealed-bid.md): You hand in one secret bid. All are opened together, and the highest wins.
-- [Falling price auction](https://mj1618.github.io/handfeel-ui-library/index/types/buying-choices/falling-price.md): The price starts high and drops every few seconds. The first person to press buys.
-- [Countdowns and time left](https://mj1618.github.io/handfeel-ui-library/index/types/countdowns.md): Show how long is left, and what happens then.
-- Alternative to [Make an offer](https://mj1618.github.io/handfeel-ui-library/index/types/buying-choices/make-an-offer.md): Press an amount below the price, send it, and the seller says yes, no, or names another.
+- [Sealed bid](https://mj1618.github.io/handfeel-ux-library/index/types/buying-choices/sealed-bid.md): You hand in one secret bid. All are opened together, and the highest wins.
+- [Falling price auction](https://mj1618.github.io/handfeel-ux-library/index/types/buying-choices/falling-price.md): The price starts high and drops every few seconds. The first person to press buys.
+- [Countdowns and time left](https://mj1618.github.io/handfeel-ux-library/index/types/countdowns.md): Show how long is left, and what happens then.
+- Alternative to [Make an offer](https://mj1618.github.io/handfeel-ux-library/index/types/buying-choices/make-an-offer.md): Press an amount below the price, send it, and the seller says yes, no, or names another.

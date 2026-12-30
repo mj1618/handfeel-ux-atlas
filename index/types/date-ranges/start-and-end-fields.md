@@ -3,7 +3,7 @@
 
 Two date fields side by side, typed or filled one after the other from one calendar.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges.md
 Rebuild it with the product's own components. 
 
 - Best for: Forms: leave, projects, contracts, offers, campaigns and anything else with a start and an end.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Quick for people who know the dates; An open end is possible; An ordinary form field, with label, help and error
 - Costs: Two answers where one might do; No shortcut for usual periods; The calendar covers what is below the fields
 - Seen in: React Aria, MUI X, Agriculture Design System
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/start-and-end-fields.html (add `?state=choosing-the-end`, `?state=typed`, `?state=end-moved`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/previews/start-and-end-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/previews/start-and-end-fields-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/date-ranges/start-and-end-fields.html (add `?state=choosing-the-end`, `?state=typed`, `?state=end-moved`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-ranges/previews/start-and-end-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-ranges/previews/start-and-end-fields-phone.jpg)
 
 ## Anatomy
 
@@ -81,21 +81,21 @@ The two fields stay side by side when each has at least 160 px, and stand under 
 
 ## The same job elsewhere
 
-- phone: Two date fields side by side with one month under them. See [Date input with calendar](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/type-or-pick.md) in Date and time fields: A text field you can type a date into, with a button that opens a calendar.
+- phone: Two date fields side by side with one month under them. See [Date input with calendar](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/type-or-pick.md) in Date and time fields: A text field you can type a date into, with a button that opens a calendar.
 - tablet: The same fields, with two months and 44 px days.
 - terminal: Two options, --from and --to, that take the same words: 12 jan, 2 weeks.
 - voice: "Leave from 4 January for two weeks". It reads back both dates and the number of days.
-- Equivalent to [Date ranges and durations](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text/date-range-text.md) in Dates and times as text: Two ends in one line: 4 – 8 Jan 2027, or 2:00 – 3:30 pm. What both share is said once.
+- Equivalent to [Date ranges and durations](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-text/date-range-text.md) in Dates and times as text: Two ends in one line: 4 – 8 Jan 2027, or 2:00 – 3:30 pm. What both share is said once.
 
 ## Also consider
 
-- [Date range picker with presets](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/presets-then-calendar.md): A button opens a list of periods, such as Last 30 days, beside a two-month calendar.
-- [Check-in and check-out picker](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/stay-with-rules.md): Pick a first day, and the calendar marks which days you can leave, with prices.
-- [Date input with calendar](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/type-or-pick.md) in Date and time fields: A text field you can type a date into, with a button that opens a calendar.
-- [Time picker with durations](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/times-that-make-sense.md) in Date and time fields: Start and end times, where each end time in the list shows how long it makes it.
-- [Cross-field validation](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/rules-between-fields.md) in Validation and errors: When two fields clash, one message joins both and offers ways to settle it.
-- Alternative to [Leave request with balance](https://mj1618.github.io/handfeel-ui-library/index/types/leave/leave-request-with-balance.md) in Leave and absence: A short form; beside it the days it costs, what is left, and who else is away.
-- Alternative to [Multiple date picker](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/several-separate-days.md) in Date and time fields: Press as many days as you want in one calendar; they are listed beside it.
+- [Date range picker with presets](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/presets-then-calendar.md): A button opens a list of periods, such as Last 30 days, beside a two-month calendar.
+- [Check-in and check-out picker](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/stay-with-rules.md): Pick a first day, and the calendar marks which days you can leave, with prices.
+- [Date input with calendar](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/type-or-pick.md) in Date and time fields: A text field you can type a date into, with a button that opens a calendar.
+- [Time picker with durations](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/times-that-make-sense.md) in Date and time fields: Start and end times, where each end time in the list shows how long it makes it.
+- [Cross-field validation](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/rules-between-fields.md) in Validation and errors: When two fields clash, one message joins both and offers ways to settle it.
+- Alternative to [Leave request with balance](https://mj1618.github.io/handfeel-ux-library/index/types/leave/leave-request-with-balance.md) in Leave and absence: A short form; beside it the days it costs, what is left, and who else is away.
+- Alternative to [Multiple date picker](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/several-separate-days.md) in Date and time fields: Press as many days as you want in one calendar; they are listed beside it.
 
 ## Tested by agents, not by people
 

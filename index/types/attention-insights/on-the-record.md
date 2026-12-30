@@ -3,7 +3,7 @@
 
 The suggestion sits on the customer’s own page, next to the facts it is based on.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights.md
 Rebuild it with the product's own components. 
 
 - Best for: Customer, order, ticket and invoice pages that people open anyway while working
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The proof is on the same screen, and one press marks it; Comes at the moment somebody is already dealing with that customer; The answer is kept in the history, so colleagues see it
 - Costs: Unseen until somebody opens the record; Takes space at the top of a page people came to for something else; Only one can be shown, so the choice has to be good; No view across customers of what was offered or whether it worked
 - Seen in: Zendesk
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/on-the-record.html (add `?state=evidence`, `?state=draft`, `?state=sent`, `?state=declined`, `?state=on-a-field`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/on-the-record.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/on-the-record-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/attention-insights/on-the-record.html (add `?state=evidence`, `?state=draft`, `?state=sent`, `?state=declined`, `?state=on-a-field`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/attention-insights/previews/on-the-record.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/attention-insights/previews/on-the-record-phone.jpg)
 
 ## Anatomy
 
@@ -81,13 +81,13 @@ The box keeps its place under the name, with the two buttons side by side below 
 
 ## Also consider
 
-- [Next best action cards](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/do-this-next.md): Each card names one thing to do, why, and a button that does it.
-- [Alert on the row](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/on-the-thing-itself.md) in Alerts and inline messages: Each row with a problem shows its own warning and fix. A line on top counts them.
-- [AI answers and sources](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md): Get an answer from an AI, see how far to trust it, and use it.
-- [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md): Know who a customer is and what is going on with them, before you answer.
-- Alternative to [Inactive customer alerts](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/gone-quiet.md): Lists regulars who are late against their own habit, with the message ready to send.
-- Alternative to [Prediction with its reasons](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/prediction-with-reasons.md): A score for a record, with the reasons that raise or lower it and how often such guesses came true.
-- Alternative to [HR deadline list](https://mj1618.github.io/handfeel-ui-library/index/types/hr-screen/hr-deadline-list.md) in HR screens: Every certificate, contract and probation that ends, by date, with what happens if nobody acts.
+- [Next best action cards](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/do-this-next.md): Each card names one thing to do, why, and a button that does it.
+- [Alert on the row](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages/on-the-thing-itself.md) in Alerts and inline messages: Each row with a problem shows its own warning and fix. A line on top counts them.
+- [AI answers and sources](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers.md): Get an answer from an AI, see how far to trust it, and use it.
+- [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles.md): Know who a customer is and what is going on with them, before you answer.
+- Alternative to [Inactive customer alerts](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/gone-quiet.md): Lists regulars who are late against their own habit, with the message ready to send.
+- Alternative to [Prediction with its reasons](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/prediction-with-reasons.md): A score for a record, with the reasons that raise or lower it and how often such guesses came true.
+- Alternative to [HR deadline list](https://mj1618.github.io/handfeel-ux-library/index/types/hr-screen/hr-deadline-list.md) in HR screens: Every certificate, contract and probation that ends, by date, with what happens if nobody acts.
 
 ## Tested by agents, not by people
 

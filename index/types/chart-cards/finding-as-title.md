@@ -3,7 +3,7 @@
 
 The title says what the chart shows, and the bar it talks about has the colour.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/chart-cards.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reports, monthly emails, slides and pages for people who read charts seldom
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The answer is read in two seconds; Still makes sense as a picture elsewhere; Source and definition travel with it
 - Costs: The sentence has to be worked out and checked for each set of figures; It steers the eye, so other things in the data are missed; Two lines of title on a phone
 - Seen in: Datawrapper, Our World in Data (source and definition below the chart)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/chart-cards/finding-as-title.html (add `?state=steady-growth`, `?state=nothing-stands-out`, `?state=how-counted`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/chart-cards/previews/finding-as-title.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/chart-cards/previews/finding-as-title-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/chart-cards/finding-as-title.html (add `?state=steady-growth`, `?state=nothing-stands-out`, `?state=how-counted`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-cards/previews/finding-as-title.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-cards/previews/finding-as-title-phone.jpg)
 
 ## Anatomy
 
@@ -72,8 +72,8 @@ The title is 20 px and takes two or three lines. Source and button stand below e
 
 ## Also consider
 
-- [Written daily summary](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/the-day-in-sentences.md) in Dashboards: A few sentences say how the day went. Press a phrase to see the numbers.
-- [Line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
-- [Annotated line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/with-what-happened.md) in Line charts and trends: Notes above the line mark what happened; press one to compare before and after.
-- Alternative to [Chart card with title and menu](https://mj1618.github.io/handfeel-ui-library/index/types/chart-cards/card-with-title-and-menu.md): Title and period at the top left, one menu at the top right, and the chart below.
-- Alternative to [Chart summary in words](https://mj1618.github.io/handfeel-ui-library/index/types/chart-parts/chart-summary-in-words.md) in Chart axes, gaps, limits and marked periods: Two sentences say what the chart shows; press a figure to see its bars light up.
+- [Written daily summary](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/the-day-in-sentences.md) in Dashboards: A few sentences say how the day went. Press a phrase to see the numbers.
+- [Line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
+- [Annotated line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/with-what-happened.md) in Line charts and trends: Notes above the line mark what happened; press one to compare before and after.
+- Alternative to [Chart card with title and menu](https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards/card-with-title-and-menu.md): Title and period at the top left, one menu at the top right, and the chart below.
+- Alternative to [Chart summary in words](https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts/chart-summary-in-words.md) in Chart axes, gaps, limits and marked periods: Two sentences say what the chart shows; press a figure to see its bars light up.

@@ -3,7 +3,7 @@
 
 Search and tick the projects, pages or folders the app may touch; the rest stays closed.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-authorisation.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Workspaces with many projects, clients, repositories, pages, folders or shops
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The rest stays closed, whatever goes wrong; A question people can answer: which projects?; Private ones can be seen and left out
 - Costs: The slowest of the seven; New projects are forgotten, and the app seems broken; Large lists need search and groups
 - Seen in: Notion (page picker), GitHub Apps (all or selected repositories)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/app-authorisation/choose-the-records.html (add `?state=three-picked`, `?state=all-projects`, `?state=nothing-found`, `?state=allowed`, `?state=cancelled`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/app-authorisation/previews/choose-the-records.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/app-authorisation/previews/choose-the-records-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/choose-the-records.html (add `?state=three-picked`, `?state=all-projects`, `?state=nothing-found`, `?state=allowed`, `?state=cancelled`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/previews/choose-the-records.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/previews/choose-the-records-phone.jpg)
 
 ## Anatomy
 
@@ -84,7 +84,7 @@ One column: title, choice, search, list. The page scrolls, not the list. The foo
 
 ## Also consider
 
-- [Consent with a preview of your data](https://mj1618.github.io/handfeel-ui-library/index/types/app-authorisation/see-what-it-sees.md): Beside each right you see your real projects and names that the app would get.
-- [Granular consent: choose the rights](https://mj1618.github.io/handfeel-ui-library/index/types/app-authorisation/choose-the-rights.md): Needed rights are fixed; each extra is a switch that says what stops without it.
-- [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md): Let someone pick several things from a list, and see what they picked.
-- Alternative to [Access per project](https://mj1618.github.io/handfeel-ui-library/index/types/connected-app-access/access-per-project.md) in Apps and people with access: Choose where an add-on may work: on press, in chosen projects, or everywhere.
+- [Consent with a preview of your data](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/see-what-it-sees.md): Beside each right you see your real projects and names that the app would get.
+- [Granular consent: choose the rights](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/choose-the-rights.md): Needed rights are fixed; each extra is a switch that says what stops without it.
+- [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects.md): Let someone pick several things from a list, and see what they picked.
+- Alternative to [Access per project](https://mj1618.github.io/handfeel-ux-library/index/types/connected-app-access/access-per-project.md) in Apps and people with access: Choose where an add-on may work: on press, in chosen projects, or everywhere.

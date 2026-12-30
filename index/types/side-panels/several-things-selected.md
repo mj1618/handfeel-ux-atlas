@@ -3,7 +3,7 @@
 
 Select many things and change them together; what differs says Mixed.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/side-panels.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/side-panels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Page builders, diagrams, floor plans, slides and calendars, where things should look alike.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One change instead of ten; Shows at a glance where things are not alike; One of the existing values can be used for all
 - Costs: Two of the same switch look different from a mixed one: it has to be learned; Easy to change more than you meant, so undo must be good; Every field needs a third state
 - Seen in: Unity, Visual Studio
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/app-shells/side-panels/several-things-selected.html (add `?state=different-kinds`, `?state=one-selected`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/side-panels/previews/several-things-selected.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/side-panels/previews/several-things-selected-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/app-shells/side-panels/several-things-selected.html (add `?state=different-kinds`, `?state=one-selected`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/app-shells/side-panels/previews/several-things-selected.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/app-shells/side-panels/previews/several-things-selected-phone.jpg)
 
 ## Anatomy
 
@@ -75,6 +75,6 @@ The page stays on top and the panel is docked under it at half the height, with 
 
 ## Also consider
 
-- [Bulk edit form](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
-- [Properties panel](https://mj1618.github.io/handfeel-ui-library/index/types/side-panels/properties-panel.md): A panel at the side shows the settings of whatever you select.
-- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- [Bulk edit form](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
+- [Properties panel](https://mj1618.github.io/handfeel-ux-library/index/types/side-panels/properties-panel.md): A panel at the side shows the settings of whatever you select.
+- [Editable tables](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.

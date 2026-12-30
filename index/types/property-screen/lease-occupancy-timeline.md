@@ -3,7 +3,7 @@
 
 A row per home across 15 months: who lives there, when it ends, and where it is empty.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/property-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/property-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Managers with 20 to 200 homes who plan renewals and want few empty weeks
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Gaps and leases that end soon are visible without reading dates; Shows when too many leases end in one month, before an offer is sent; A new lease is drawn into its row while its length is chosen
 - Costs: Needs width: on a phone the bars lose their text and only compare lengths; Useful once a month, not every day; Rent, repairs and people are somewhere else; A signed lease can be read here but its days cannot be changed
 - Seen in: TurboTenant occupancy board (a bar per lease, warning three months before the end)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/property-screen/lease-occupancy-timeline.html (add `?state=offering-a-lease`, `?state=offers-sent`, `?state=empty-homes`, `?state=by-street`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/property-screen/previews/lease-occupancy-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/property-screen/previews/lease-occupancy-timeline-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/property-screen/lease-occupancy-timeline.html (add `?state=offering-a-lease`, `?state=offers-sent`, `?state=empty-homes`, `?state=by-street`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/property-screen/previews/lease-occupancy-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/property-screen/previews/lease-occupancy-timeline-phone.jpg)
 
 ## Anatomy
 
@@ -81,20 +81,20 @@ The names move above the bars, with the end written on the right (“Ends 31 Jan
 
 ## The same job elsewhere
 
-- phone: A list by month: “January: 2 Orchard Terrace, 31 Jan”, with days left and Offer. See [List and detail on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/list-and-detail-on-phone/)
-- tablet: The same rows in landscape. A bar is pressed, not dragged. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/calendars-on-tablet/)
-- tv: Office wall: empty homes and the leases that end in the next 90 days. See [Team calendar on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/calendars-on-tv/component.json): The wall screen of a team: today large, the week beside it. The remote opens another day, then it returns. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/calendars-on-tv/)
+- phone: A list by month: “January: 2 Orchard Terrace, 31 Jan”, with days left and Offer. See [List and detail on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/)
+- tablet: The same rows in landscape. A bar is pressed, not dragged. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/)
+- tv: Office wall: empty homes and the leases that end in the next 90 days. See [Team calendar on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/calendars-on-tv/component.json): The wall screen of a team: today large, the week beside it. The remote opens another day, then it returns. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/calendars-on-tv/)
 - print: One landscape page per street for the yearly talk with the owner.
 - email: On the first of the month: leases that end within 90 days without an offer.
 
 ## Also consider
 
-- [Room and resource timeline](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/stays-across-weeks.md) in Team and resource planners: Rooms or vehicles as rows and days across. Each booking is a bar from the day it starts to the day it ends.
-- [Project timeline by team](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/bars-by-team.md) in Gantt charts, roadmaps and goals: One lane per team, whole projects as bars. See what runs side by side and where there is a gap.
-- [HR deadline list](https://mj1618.github.io/handfeel-ui-library/index/types/hr-screen/hr-deadline-list.md) in HR screens: Every certificate, contract and probation that ends, by date, with what happens if nobody acts.
-- [Property list with detail](https://mj1618.github.io/handfeel-ui-library/index/types/property-screen/property-list-with-detail.md): Every home in one list, the ones that need something on top, and one home open beside it.
-- [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
-- Alternative to [Room by room, compared with last time](https://mj1618.github.io/handfeel-ui-library/index/types/inspections/room-by-room.md) in Inspections and safety checklists: Pick a room on the plan; each check shows last time's answer and photo beside today's.
+- [Room and resource timeline](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/stays-across-weeks.md) in Team and resource planners: Rooms or vehicles as rows and days across. Each booking is a bar from the day it starts to the day it ends.
+- [Project timeline by team](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/bars-by-team.md) in Gantt charts, roadmaps and goals: One lane per team, whole projects as bars. See what runs side by side and where there is a gap.
+- [HR deadline list](https://mj1618.github.io/handfeel-ux-library/index/types/hr-screen/hr-deadline-list.md) in HR screens: Every certificate, contract and probation that ends, by date, with what happens if nobody acts.
+- [Property list with detail](https://mj1618.github.io/handfeel-ux-library/index/types/property-screen/property-list-with-detail.md): Every home in one list, the ones that need something on top, and one home open beside it.
+- [Data tables](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- Alternative to [Room by room, compared with last time](https://mj1618.github.io/handfeel-ux-library/index/types/inspections/room-by-room.md) in Inspections and safety checklists: Pick a room on the plan; each check shows last time's answer and photo beside today's.
 
 ## Tested by agents, not by people
 

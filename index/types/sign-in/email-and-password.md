@@ -3,7 +3,7 @@
 
 Type email and password in one form, then sign in.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-in.md
 Rebuild it with the product's own components. 
 
 - Best for: Products where most people have a password and one kind of account.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The fastest for anyone with a password manager; Needs no explanation; Works without mail, phone or another site
 - Costs: Forgotten passwords are your most common support question; You have to store and guard passwords; Does not say when somebody joined another way, so they guess at a password they never had
 - Seen in: Most ready-made login blocks, such as those of shadcn/ui, GOV.UK guidance for public services
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/email-and-password.html (add `?state=wrong`, `?state=locked`, `?state=working`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/email-and-password.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/email-and-password-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/email-and-password.html (add `?state=wrong`, `?state=locked`, `?state=working`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/previews/email-and-password.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/previews/email-and-password-phone.jpg)
 
 ## Anatomy
 
@@ -86,19 +86,19 @@ One column over the whole width, without the card. Fields and buttons are 44 px 
 ## The same job elsewhere
 
 - phone: The same form; the system offers the saved password above the keyboard.
-- tv: Never type a password with a remote: show a code to scan. See [QR code sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/scan-with-your-phone.md): Scan a code with a phone that is already signed in, and confirm there.
+- tv: Never type a password with a remote: show a code to scan. See [QR code sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/scan-with-your-phone.md): Scan a code with a phone that is already signed in, and confirm there.
 - watch: No form. The paired phone signs the watch in.
 - desktop: The app opens the browser for this page and gets the session back.
 
 ## Also consider
 
-- [Email-first sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/email-first.md): Type your email first, then get the right next step: password, SSO or sign-up.
-- [Magic link sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/link-by-email.md): No password: we email a link and a code that sign you in.
-- [Password reset by email link](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/link-in-the-mail.md) in Password reset and session timeout: Give your email, open the link, choose a new password, and you are signed in.
-- [Single-page sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/one-short-form.md) in Sign-up and joining: Email, password and one button. Everything else is asked later.
-- Alternative to [Quiet centred card](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-page-designs/quiet-centred-sign-in.md) in Sign-in page designs: One small sheet with the form in the middle of an almost empty, softly lit page.
-- Alternative to [Login wall (message in place of the content)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls/message-in-place-of-content.md) in Sign in to continue and guest access: The page says what is behind it and why, with sign in and join beside it.
-- Alternative to [Split with picture](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-page-designs/split-picture-sign-in.md) in Sign-in page designs: Form on one half, one large picture of the business on the other, meeting at a shared edge.
+- [Email-first sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/email-first.md): Type your email first, then get the right next step: password, SSO or sign-up.
+- [Magic link sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/link-by-email.md): No password: we email a link and a code that sign you in.
+- [Password reset by email link](https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery/link-in-the-mail.md) in Password reset and session timeout: Give your email, open the link, choose a new password, and you are signed in.
+- [Single-page sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/one-short-form.md) in Sign-up and joining: Email, password and one button. Everything else is asked later.
+- Alternative to [Quiet centred card](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-page-designs/quiet-centred-sign-in.md) in Sign-in page designs: One small sheet with the form in the middle of an almost empty, softly lit page.
+- Alternative to [Login wall (message in place of the content)](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls/message-in-place-of-content.md) in Sign in to continue and guest access: The page says what is behind it and why, with sign in and join beside it.
+- Alternative to [Split with picture](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-page-designs/split-picture-sign-in.md) in Sign-in page designs: Form on one half, one large picture of the business on the other, meeting at a shared edge.
 
 ## Tested by agents, not by people
 

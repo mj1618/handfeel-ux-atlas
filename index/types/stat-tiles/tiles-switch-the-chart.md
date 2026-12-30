@@ -3,7 +3,7 @@
 
 Press a number and the large chart below switches to it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles.md
 Rebuild it with the product's own components. 
 
 - Best for: Analytics, shop and finance overviews where three to six figures share one period.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One readable chart with a scale instead of four small ones; The verdict stays in sight for all figures while one is studied; The page keeps its height whatever is chosen
 - Costs: Only one shape is visible at a time; A figure without a useful chart does not fit in; People may not notice that the figures can be pressed
 - Seen in: Plausible Analytics
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/tiles-switch-the-chart.html (add `?state=other-tile`, `?state=gap-in-data`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/tiles-switch-the-chart.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/tiles-switch-the-chart-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/stat-tiles/tiles-switch-the-chart.html (add `?state=other-tile`, `?state=gap-in-data`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/stat-tiles/previews/tiles-switch-the-chart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/stat-tiles/previews/tiles-switch-the-chart-phone.jpg)
 
 ## Anatomy
 
@@ -71,20 +71,20 @@ The tabs stand two by two, all visible, above a 220 px chart with five dates. To
 
 ## The same job elsewhere
 
-- phone: The chart fills the screen; one finger reads a day, two fingers read the change between two days. See [Two-Finger Range Compare](https://mj1618.github.io/handfeel-ui-library/components/phone/two-finger-range-compare/component.json): Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-finger-range-compare/)
+- phone: The chart fills the screen; one finger reads a day, two fingers read the change between two days. See [Two-Finger Range Compare](https://mj1618.github.io/handfeel-ux-library/components/phone/two-finger-range-compare/component.json): Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-finger-range-compare/)
 - tablet: The same strip and chart. In portrait, the strip may stand at the left of the chart.
-- tv: Nobody presses, so the chosen figure moves on by itself every 20 seconds, with the name large. See [Wall display dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
+- tv: Nobody presses, so the chosen figure moves on by itself every 20 seconds, with the name large. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 - watch: Swipe between figures; each page is one figure with its line, and the crown moves through the days.
 
 ## Also consider
 
-- [Stat with sparkline](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-with-its-shape.md): A number with a small line chart of how it changed. Point at it to read a day.
-- [Stat with comparison](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-against-usual.md): A number with one line that says better or worse than before, and by how much.
-- [Period comparison line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/this-and-last.md) in Line charts and trends: This year as a strong line, last year in grey; pointing gives both and the difference.
-- [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
-- Alternative to [One-page overview](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/one-page-overview.md) in Analytics report pages: Figures, one chart and four ranked lists. Press a row and the whole page follows.
-- Alternative to [Line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
-- Alternative to [Big number with chart](https://mj1618.github.io/handfeel-ui-library/index/types/chart-cards/figure-over-the-chart.md) in Chart cards: The total and its change stand large on top, with buttons for the period.
+- [Stat with sparkline](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-with-its-shape.md): A number with a small line chart of how it changed. Point at it to read a day.
+- [Stat with comparison](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-against-usual.md): A number with one line that says better or worse than before, and by how much.
+- [Period comparison line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/this-and-last.md) in Line charts and trends: This year as a strong line, last year in grey; pointing gives both and the difference.
+- [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
+- Alternative to [One-page overview](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/one-page-overview.md) in Analytics report pages: Figures, one chart and four ranked lists. Press a row and the whole page follows.
+- Alternative to [Line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
+- Alternative to [Big number with chart](https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards/figure-over-the-chart.md) in Chart cards: The total and its change stand large on top, with buttons for the period.
 
 ## Tested by agents, not by people
 

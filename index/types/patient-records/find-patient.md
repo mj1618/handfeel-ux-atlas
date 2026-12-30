@@ -3,7 +3,7 @@
 
 One box takes a name, birth date, phone or number and warns about namesakes.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/patient-records.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/patient-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reception, phone calls and any staff who open many records a day
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One habit for every kind of detail; Finds names that only sound right; Namesakes are pointed out before opening
 - Costs: Loose matching can show people who do not fit; One more press to confirm
 - Seen in: Open Dental
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/patient-records/find-patient.html (add `?state=recent`, `?state=results`, `?state=fields`, `?state=none`, `?state=check`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/patient-records/previews/find-patient.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/patient-records/previews/find-patient-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-records/find-patient.html (add `?state=recent`, `?state=results`, `?state=fields`, `?state=none`, `?state=check`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-records/previews/find-patient.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-records/previews/find-patient-phone.jpg)
 
 ## Anatomy
 
@@ -72,14 +72,14 @@ Name and birth date on the first line, the rest below. The key hints go. The sca
 
 ## The same job elsewhere
 
-- phone: Full-screen search with the camera for a card. See [Search on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/search-boxes-on-phone/component.json): The search field sits at the bottom, above the keyboard, and one search covers customers, items and orders. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/search-boxes-on-phone/)
-- tablet: Search at the left, check page at the right. See [Search on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/search-boxes-on-tablet/component.json): Results narrow in the left column while the order you opened stays on the right, with the matching lines marked. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/search-boxes-on-tablet/)
-- kiosk: The patient types their own birth date and name. See [Check-in at a stand on site](https://mj1618.github.io/handfeel-ui-library/index/types/queues-check-in/check-in-kiosk.md) in Check-in and waiting: Large buttons at the entrance. Type your birth date and one letter, and it says where to sit.
+- phone: Full-screen search with the camera for a card. See [Search on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/search-boxes-on-phone/component.json): The search field sits at the bottom, above the keyboard, and one search covers customers, items and orders. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/search-boxes-on-phone/)
+- tablet: Search at the left, check page at the right. See [Search on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/search-boxes-on-tablet/component.json): Results narrow in the left column while the order you opened stays on the right, with the matching lines marked. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/search-boxes-on-tablet/)
+- kiosk: The patient types their own birth date and name. See [Check-in at a stand on site](https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in/check-in-kiosk.md) in Check-in and waiting: Large buttons at the entrance. Type your birth date and one letter, and it says where to sit.
 
 ## Also consider
 
-- [Match check before adding a patient](https://mj1618.github.io/handfeel-ui-library/index/types/patient-records/match-before-adding.md): As you type a new patient, records of the same person show side by side.
-- [Search with autosuggest](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/suggests-as-you-type.md) in Search and results: A panel under the field suggests searches and shows top products as you type.
-- [Advanced search form](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/advanced-search-form.md) in Search and results: A form with one field per fact: words, number, customer, date, amount.
-- [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
-- Alternative to [Patient banner](https://mj1618.github.io/handfeel-ui-library/index/types/patient-records/patient-banner.md): A strip that stays on top with name, birth date, number and allergies.
+- [Match check before adding a patient](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/match-before-adding.md): As you type a new patient, records of the same person show side by side.
+- [Search with autosuggest](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/suggests-as-you-type.md) in Search and results: A panel under the field suggests searches and shows top products as you type.
+- [Advanced search form](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/advanced-search-form.md) in Search and results: A form with one field per fact: words, number, customer, date, amount.
+- [Global search in the top bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
+- Alternative to [Patient banner](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/patient-banner.md): A strip that stays on top with name, birth date, number and allergies.

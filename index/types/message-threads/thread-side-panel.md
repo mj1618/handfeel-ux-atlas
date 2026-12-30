@@ -3,7 +3,7 @@
 
 Replies to one message open beside the channel, not in it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-threads.md
 Rebuild it with the product's own components. 
 
 - Best for: Busy channels, where one message can start a long talk that most people do not need.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The channel stays short: 6 messages instead of 31 here; All replies to one matter stand together; You can read the channel while you answer
 - Costs: Two places to look, and new replies do not move the channel; A decision in a thread is missed by the others: here the channel still shows the old date; People answer in the channel by mistake; Needs about 960 px for both sides
 - Seen in: Slack (threads), Microsoft Teams (threads layout)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/thread-side-panel.html (add `?state=closed`, `?state=first-reply`, `?state=also-to-all`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/thread-side-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/thread-side-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-threads/thread-side-panel.html (add `?state=closed`, `?state=first-reply`, `?state=also-to-all`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-threads/previews/thread-side-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-threads/previews/thread-side-panel-phone.jpg)
 
 ## Anatomy
 
@@ -77,16 +77,16 @@ The channel comes first. A thread covers it as its own screen with Back. Below 9
 
 - phone: A screen of its own with Back.
 - tablet: Panel over the right half, the channel stays visible lying down.
-- foldable: Channel on one half, thread on the other. See [Inbox on a foldable phone](https://mj1618.github.io/handfeel-ui-library/components/foldable/mail-inbox-on-foldable/component.json): Flat: list and message side by side. Half folded on a table: read on the upper half, act and type on the lower. [Demo](https://mj1618.github.io/handfeel-ui-library/components/foldable/mail-inbox-on-foldable/)
+- foldable: Channel on one half, thread on the other. See [Inbox on a foldable phone](https://mj1618.github.io/handfeel-ux-library/components/foldable/mail-inbox-on-foldable/component.json): Flat: list and message side by side. Half folded on a table: read on the upper half, act and type on the lower. [Demo](https://mj1618.github.io/handfeel-ux-library/components/foldable/mail-inbox-on-foldable/)
 
 ## Also consider
 
-- [Channel with topics](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/topics-in-a-channel.md): Every message belongs to a named topic; read one topic at a time.
-- [Channel message list](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/channel-message-list.md): One row per message, all on the left, with name and time.
-- [Nested replies](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/nested-replies.md) in Discussion and question pages: Each reply is indented under the post it answers, and branches fold away.
-- [Comment thread](https://mj1618.github.io/handfeel-ui-library/index/types/comments/under-the-record.md) in Comments and mentions: A list of comments under the page, oldest first, with one level of replies.
-- Alternative to [Quoted reply](https://mj1618.github.io/handfeel-ui-library/index/types/message-actions/quoted-reply.md) in Message actions, replies and read receipts: The message you answer stands above your reply. Press it to jump to the original and back.
-- Alternative to [Ask about selected text](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/ask-about-selected-text.md) in AI answers and sources: Select words in an answer and ask about them beside it. The main chat stays as it is.
+- [Channel with topics](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/topics-in-a-channel.md): Every message belongs to a named topic; read one topic at a time.
+- [Channel message list](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/channel-message-list.md): One row per message, all on the left, with name and time.
+- [Nested replies](https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages/nested-replies.md) in Discussion and question pages: Each reply is indented under the post it answers, and branches fold away.
+- [Comment thread](https://mj1618.github.io/handfeel-ux-library/index/types/comments/under-the-record.md) in Comments and mentions: A list of comments under the page, oldest first, with one level of replies.
+- Alternative to [Quoted reply](https://mj1618.github.io/handfeel-ux-library/index/types/message-actions/quoted-reply.md) in Message actions, replies and read receipts: The message you answer stands above your reply. Press it to jump to the original and back.
+- Alternative to [Ask about selected text](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/ask-about-selected-text.md) in AI answers and sources: Select words in an answer and ask about them beside it. The main chat stays as it is.
 
 ## Tested by agents, not by people
 

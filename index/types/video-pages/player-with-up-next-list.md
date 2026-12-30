@@ -3,7 +3,7 @@
 
 The player and its facts on the left, a list of what to watch next on the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/video-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/video-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Libraries where people watch one thing after another: webinars, product tutorials, a video channel, training clips
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Known from the big video sites, so nobody has to learn it; Going on is one press, at any time; Shows how large the library is; Still useful when the video itself is private or gone
 - Costs: The list competes with the video all the time; Parts and transcript are below the edge, so finding a moment again is slower; On a phone the list is under everything else; Needs at least ten recordings to look alive
 - Seen in: YouTube, Vimeo
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/player-with-up-next-list.html (add `?state=playing`, `?state=ended`, `?state=private`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/player-with-up-next-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/player-with-up-next-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/video-pages/player-with-up-next-list.html (add `?state=playing`, `?state=ended`, `?state=private`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/video-pages/previews/player-with-up-next-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/video-pages/previews/player-with-up-next-list-phone.jpg)
 
 ## Anatomy
 
@@ -87,18 +87,18 @@ The player goes edge to edge and stays at the top while the page scrolls under i
 ## The same job elsewhere
 
 - phone: Player fixed on top, the list below. A swipe down makes the player a small bar over the app.
-- tv: Next episode as a card in the corner of the last minute. OK plays it, Back stays. Searching in the film by a strip of pictures. See [Trick-Play Filmstrip](https://mj1618.github.io/handfeel-ui-library/components/tv/trick-play-filmstrip/component.json): Pause, step or speed through a film by its preview frames, then play from the new spot or back out to where you were. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/trick-play-filmstrip/)
+- tv: Next episode as a card in the corner of the last minute. OK plays it, Back stays. Searching in the film by a strip of pictures. See [Trick-Play Filmstrip](https://mj1618.github.io/handfeel-ux-library/components/tv/trick-play-filmstrip/component.json): Pause, step or speed through a film by its preview frames, then play from the new spot or back out to where you were. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/trick-play-filmstrip/)
 - tablet: Two columns in landscape, the phone form in portrait.
 - car: Sound only: next and play on the wheel, the list only when parked.
 
 ## Also consider
 
-- [Series page with episodes](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/show-page-with-episodes.md): The series is the page. Press play on any episode and it plays in a bar at the foot.
-- [Theatre mode page](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/theatre-mode-page.md): The video fills the whole width on a dark ground. Everything else is below it.
-- [Video lesson with outline](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/video-lesson-with-outline.md) in Lesson pages: The video on top, its transcript, practice and notes in tabs, all lessons beside it.
-- Alternative to [Media list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/media-rows.md) in Lists and feeds: Rows led by a picture. Press the picture to play or add, the words to open.
-- Alternative to [Video with still picture and play button](https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages/still-with-play-button.md) in Videos inside a page: A chosen picture with a play button and the length; press it and it plays right there.
-- Alternative to [Video player with one control row](https://mj1618.github.io/handfeel-ui-library/index/types/media-players/video-controls-bar.md) in Audio and video players: One row over the bottom of the video: play, time line, sound, captions, full screen.
+- [Series page with episodes](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/show-page-with-episodes.md): The series is the page. Press play on any episode and it plays in a bar at the foot.
+- [Theatre mode page](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/theatre-mode-page.md): The video fills the whole width on a dark ground. Everything else is below it.
+- [Video lesson with outline](https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages/video-lesson-with-outline.md) in Lesson pages: The video on top, its transcript, practice and notes in tabs, all lessons beside it.
+- Alternative to [Media list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/media-rows.md) in Lists and feeds: Rows led by a picture. Press the picture to play or add, the words to open.
+- Alternative to [Video with still picture and play button](https://mj1618.github.io/handfeel-ux-library/index/types/videos-in-pages/still-with-play-button.md) in Videos inside a page: A chosen picture with a play button and the length; press it and it plays right there.
+- Alternative to [Video player with one control row](https://mj1618.github.io/handfeel-ux-library/index/types/media-players/video-controls-bar.md) in Audio and video players: One row over the bottom of the video: play, time line, sound, captions, full screen.
 
 ## Tested by agents, not by people
 

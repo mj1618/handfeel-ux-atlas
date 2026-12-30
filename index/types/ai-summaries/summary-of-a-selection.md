@@ -3,7 +3,7 @@
 
 Mark a passage, press Summarize, and the short version stands beside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Contracts, reports, research and long threads, when one part is long or hard.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Exactly what you want, nothing else; Short and quick, and the original stays in view; Can tell when the passage is no longer true
 - Costs: Nobody finds it without being shown; Marking text on a phone is slow; A passage alone can mislead
 - Seen in: Apple Writing Tools (summary of selected text), Notion (edit selected text with AI)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-summaries/summary-of-a-selection.html (add `?state=nothing-marked`, `?state=words-marked`, `?state=choosing`, `?state=too-short`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-summaries/previews/summary-of-a-selection.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-summaries/previews/summary-of-a-selection-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-summaries/summary-of-a-selection.html (add `?state=nothing-marked`, `?state=words-marked`, `?state=choosing`, `?state=too-short`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-summaries/previews/summary-of-a-selection.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-summaries/previews/summary-of-a-selection-phone.jpg)
 
 ## Anatomy
 
@@ -85,8 +85,8 @@ The card stands at the bottom, at most 60% high, and the passage moves to the to
 
 ## Also consider
 
-- [Summarize button with side panel](https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries/summary-on-request.md): Press Summarize and it opens in a panel beside the text, short or detailed.
-- [Rewrite selected text](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/change-what-you-marked.md) in Writing and filling-in help: Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
-- [Ask about selected text](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/ask-about-selected-text.md) in AI answers and sources: Select words in an answer and ask about them beside it. The main chat stays as it is.
-- [Plain summary beside legal text](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/plain-summary-beside-legal-text.md) in Legal and policy pages: Each section has a short everyday summary next to the exact words.
-- Alternative to [Dictionary lookup on any word](https://mj1618.github.io/handfeel-ui-library/index/types/names-ids-in-text/dictionary-lookup.md) in Names, IDs and terms in text: Double-click any word, marked or not, and a small card shows its meaning.
+- [Summarize button with side panel](https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries/summary-on-request.md): Press Summarize and it opens in a panel beside the text, short or detailed.
+- [Rewrite selected text](https://mj1618.github.io/handfeel-ux-library/index/types/writing-help/change-what-you-marked.md) in Writing and filling-in help: Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
+- [Ask about selected text](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/ask-about-selected-text.md) in AI answers and sources: Select words in an answer and ask about them beside it. The main chat stays as it is.
+- [Plain summary beside legal text](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages/plain-summary-beside-legal-text.md) in Legal and policy pages: Each section has a short everyday summary next to the exact words.
+- Alternative to [Dictionary lookup on any word](https://mj1618.github.io/handfeel-ux-library/index/types/names-ids-in-text/dictionary-lookup.md) in Names, IDs and terms in text: Double-click any word, marked or not, and a small card shows its meaning.

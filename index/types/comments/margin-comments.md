@@ -3,7 +3,7 @@
 
 Select words and comment. The comment stands beside them in the margin.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comments.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/comments.md
 Rebuild it with the product's own components. 
 
 - Best for: Reviewing documents, articles, contracts, help pages, quotes.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Comment and words are read together, without jumping; No need to say which sentence you mean; Marked words show at a glance where a text is still discussed
 - Costs: Needs about 1040 px. Below that the margin has to go; With many comments on one paragraph the cards slide away from their words; When the words are rewritten the comment loses its place
 - Seen in: Google Docs, Notion (inline comments in the right margin), Hypothesis (notes on web pages)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/margin-comments.html (add `?state=writing`, `?state=crowded`, `?state=words-gone`, `?state=resolved`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/margin-comments.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/margin-comments-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/comments/margin-comments.html (add `?state=writing`, `?state=crowded`, `?state=words-gone`, `?state=resolved`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/comments/previews/margin-comments.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/comments/previews/margin-comments-phone.jpg)
 
 ## Anatomy
 
@@ -80,16 +80,16 @@ No margin. Each paragraph has a speech bubble with the number of open comments a
 - tablet: Upright as on a phone, across with the margin. With a pen: circle the words, write beside them.
 - desktop: The same, with a shortcut to comment on the selection.
 - eink: Marked words with a number, comments as notes at the foot of the page.
-- Equivalent to [Ask about selected text](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/ask-about-selected-text.md) in AI answers and sources: Select words in an answer and ask about them beside it. The main chat stays as it is.
+- Equivalent to [Ask about selected text](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/ask-about-selected-text.md) in AI answers and sources: Select words in an answer and ask about them beside it. The main chat stays as it is.
 
 ## Also consider
 
-- [Suggested edits](https://mj1618.github.io/handfeel-ui-library/index/types/comments/suggested-edits.md): Change the text yourself. The owner accepts or declines each change.
-- [Pinned annotations](https://mj1618.github.io/handfeel-ui-library/index/types/comments/on-the-exact-spot.md): Click a spot on a picture or page to leave a numbered pin with a comment.
-- [Comment thread](https://mj1618.github.io/handfeel-ui-library/index/types/comments/under-the-record.md): A list of comments under the page, oldest first, with one level of replies.
-- [Document editor with toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/document-editor.md) in Text and block editors: A sheet of paper under one bar with every tool, and a list of contents at the left.
-- Alternative to [Article editor with comments](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen/article-editor-with-comments.md) in Content management pages: The text in the middle, comments and checks beside it, and Schedule at the top.
-- Alternative to [Select and request a change](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/select-and-request-change.md) in Versions and suggested changes: Select words, say what should change, and see old and new right there before you use it.
+- [Suggested edits](https://mj1618.github.io/handfeel-ux-library/index/types/comments/suggested-edits.md): Change the text yourself. The owner accepts or declines each change.
+- [Pinned annotations](https://mj1618.github.io/handfeel-ux-library/index/types/comments/on-the-exact-spot.md): Click a spot on a picture or page to leave a numbered pin with a comment.
+- [Comment thread](https://mj1618.github.io/handfeel-ux-library/index/types/comments/under-the-record.md): A list of comments under the page, oldest first, with one level of replies.
+- [Document editor with toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/document-editor.md) in Text and block editors: A sheet of paper under one bar with every tool, and a list of contents at the left.
+- Alternative to [Article editor with comments](https://mj1618.github.io/handfeel-ux-library/index/types/content-screen/article-editor-with-comments.md) in Content management pages: The text in the middle, comments and checks beside it, and Schedule at the top.
+- Alternative to [Select and request a change](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/select-and-request-change.md) in Versions and suggested changes: Select words, say what should change, and see old and new right there before you use it.
 
 ## Tested by agents, not by people
 

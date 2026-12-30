@@ -3,7 +3,7 @@
 
 People by days, and each cell says how many hours are left. No start times, only what still fits.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Agencies, workshops and project teams who plan a week or two ahead and think in hours and days.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: “Can we take this on?” is answered with a number; Overbooked days stand out; Long work can be split over days; Quick to plan: no exact times to set
 - Costs: Does not show when in the day; Free hours may be in pieces too short to use; Only as good as the estimates
 - Seen in: Float
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/team-schedulers/week-capacity.html (add `?state=choosing`, `?state=too-long`, `?state=day-open`, `?state=all-planned`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/team-schedulers/previews/week-capacity.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/team-schedulers/previews/week-capacity-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/team-schedulers/week-capacity.html (add `?state=choosing`, `?state=too-long`, `?state=day-open`, `?state=all-planned`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/team-schedulers/previews/week-capacity.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/team-schedulers/previews/week-capacity-phone.jpg)
 
 ## Anatomy
 
@@ -86,15 +86,15 @@ Days are five buttons across the top with the hours free that day, or “2 fit�
 ## The same job elsewhere
 
 - phone: One day at a time, people sorted by who has room.
-- tv: In the Monday meeting: the week on the wall, one job after another given out with the remote. See [Board on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/kanban-on-tv/)
+- tv: In the Monday meeting: the week on the wall, one job after another given out with the remote. See [Board on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/kanban-on-tv/)
 - eink: A printed week for the wall: hours left as numbers, over in bold with an outline.
 - voice: “Who has six hours on Thursday?” gets two or three names with the hours they have left.
 
 ## Also consider
 
-- [Team workload by week](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/team-workload-by-week.md) in Project management pages: People down, weeks across: planned hours against the hours each person has.
-- [Workload heatmap](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/who-has-too-much.md) in Gantt charts, roadmaps and goals: People down, weeks across, hours in each square. Press a red one and give work to somebody with room.
-- [Staff day timeline](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/people-across-the-day.md): A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
-- [Team absence calendar](https://mj1618.github.io/handfeel-ui-library/index/types/leave/team-absence-calendar.md) in Leave and absence: A row per person across four weeks, with a bar when they are away. Or a list by day.
-- Alternative to [Weekly roster grid](https://mj1618.github.io/handfeel-ui-library/index/types/rosters/weekly-roster-grid.md) in Shift rosters: A row per person, a column per day. Type 7-3 in a field to give somebody a shift.
-- Alternative to [Load planning by vehicle](https://mj1618.github.io/handfeel-ui-library/index/types/logistics-screen/load-planning-by-vehicle.md) in Logistics and delivery pages: Orders without a van at the left, every van drawn with its pallets at the right. Choose an order and see where it fits.
+- [Team workload by week](https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen/team-workload-by-week.md) in Project management pages: People down, weeks across: planned hours against the hours each person has.
+- [Workload heatmap](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/who-has-too-much.md) in Gantt charts, roadmaps and goals: People down, weeks across, hours in each square. Press a red one and give work to somebody with room.
+- [Staff day timeline](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/people-across-the-day.md): A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
+- [Team absence calendar](https://mj1618.github.io/handfeel-ux-library/index/types/leave/team-absence-calendar.md) in Leave and absence: A row per person across four weeks, with a bar when they are away. Or a list by day.
+- Alternative to [Weekly roster grid](https://mj1618.github.io/handfeel-ux-library/index/types/rosters/weekly-roster-grid.md) in Shift rosters: A row per person, a column per day. Type 7-3 in a field to give somebody a shift.
+- Alternative to [Load planning by vehicle](https://mj1618.github.io/handfeel-ux-library/index/types/logistics-screen/load-planning-by-vehicle.md) in Logistics and delivery pages: Orders without a van at the left, every van drawn with its pallets at the right. Choose an order and see where it fits.

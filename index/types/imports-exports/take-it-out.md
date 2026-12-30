@@ -3,7 +3,7 @@
 
 Choose which rows, columns and file type, and see the first lines of the file.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports.md
 Rebuild it with the product's own components. 
 
 - Best for: Any list or report that people take into a spreadsheet, print or hand to somebody.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody gets the wrong 640 rows; The preview answers questions about columns; The small arrow exports the list at once
 - Costs: A dialog for something many want in one press; Large files need a queue and an email; Every choice added makes it slower to read
 - Seen in: Shopify, HubSpot
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/take-it-out.html (add `?state=choose-columns`, `?state=quick`, `?state=preparing`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/take-it-out.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/take-it-out-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/imports-exports/take-it-out.html (add `?state=choose-columns`, `?state=quick`, `?state=preparing`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/imports-exports/previews/take-it-out.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/imports-exports/previews/take-it-out-phone.jpg)
 
 ## Anatomy
 
@@ -89,12 +89,12 @@ The dialog is a sheet from the bottom that scrolls under a solid foot. With "Cho
 
 ## Also consider
 
-- [Scheduled export](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/scheduled-export.md): Set the days, time and people once; the file is sent by itself.
-- [Dropdown menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
-- [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
-- Alternative to [Download link](https://mj1618.github.io/handfeel-ui-library/index/types/text-links/download-link.md) in Links: Names the file with its type and size, so you know what you get.
-- Alternative to [Download your data](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/download-your-data.md) in Privacy settings and data requests: Tick what you want, see the size and the time, and get an email when the file is ready.
-- Alternative to [Notify when ready](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/ready-later.md) in Progress and long jobs: You ask for a file and leave. An email tells you when it is ready to download.
+- [Scheduled export](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/scheduled-export.md): Set the days, time and people once; the file is sent by itself.
+- [Dropdown menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
+- [Bulk actions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
+- Alternative to [Download link](https://mj1618.github.io/handfeel-ux-library/index/types/text-links/download-link.md) in Links: Names the file with its type and size, so you know what you get.
+- Alternative to [Download your data](https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices/download-your-data.md) in Privacy settings and data requests: Tick what you want, see the size and the time, and get an email when the file is ready.
+- Alternative to [Notify when ready](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/ready-later.md) in Progress and long jobs: You ask for a file and leave. An email tells you when it is ready to download.
 
 ## Tested by agents, not by people
 

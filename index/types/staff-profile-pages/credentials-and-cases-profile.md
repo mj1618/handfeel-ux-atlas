@@ -3,7 +3,7 @@
 
 Closed cases with their results first, then training; press “Mine is similar” to ask about one.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/staff-profile-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lawyers, surgeons, architects, tax advisers and consultants with rare or costly work
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People recognise their own situation; Result, time and cost of each case stand together; The question arrives with its context
 - Costs: Cases must be agreed with each client; Somebody new has little to show; Longer to read
 - Seen in: Allens (experience on each lawyer’s page), Cleveland Clinic (education and certificates with years)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/staff-profile-pages/credentials-and-cases-profile.html (add `?state=none`, `?state=new-lawyer`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/staff-profile-pages/previews/credentials-and-cases-profile.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/staff-profile-pages/previews/credentials-and-cases-profile-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/staff-profile-pages/credentials-and-cases-profile.html (add `?state=none`, `?state=new-lawyer`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/staff-profile-pages/previews/credentials-and-cases-profile.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/staff-profile-pages/previews/credentials-and-cases-profile-phone.jpg)
 
 ## Anatomy
 
@@ -71,13 +71,13 @@ Name first, then a small portrait beside phone and email, “Ask Helen” over t
 
 ## The same job elsewhere
 
-- phone: A list of cases, each on its own screen with “Mine is similar” at the bottom. See [List and detail on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/list-and-detail-on-phone/)
+- phone: A list of cases, each on its own screen with “Mine is similar” at the bottom. See [List and detail on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/)
 - print: One page for a tender: summary, five cases, training.
 - tablet: In a first meeting: filter to one kind and hand it over.
 
 ## Also consider
 
-- [Customer story index with filters](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/story-index-with-filters.md) in Case study and customer story pages: Lists all stories as cards; filter by trade, size and use to find one like you.
-- [Project matcher](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/projects-like-yours.md) in Portfolio pages: Say what you plan and the budget; the closest projects come first, with the reason.
-- [Services with proof](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/services-with-proof.md) in Services sections and pages: Beside each service stands one finished job with the figure before and after.
-- [Profile with next free times](https://mj1618.github.io/handfeel-ui-library/index/types/staff-profile-pages/profile-with-free-times.md): Who she is on the left, her next free times on the right; book without leaving the page.
+- [Customer story index with filters](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages/story-index-with-filters.md) in Case study and customer story pages: Lists all stories as cards; filter by trade, size and use to find one like you.
+- [Project matcher](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages/projects-like-yours.md) in Portfolio pages: Say what you plan and the budget; the closest projects come first, with the reason.
+- [Services with proof](https://mj1618.github.io/handfeel-ux-library/index/types/services-pages/services-with-proof.md) in Services sections and pages: Beside each service stands one finished job with the figure before and after.
+- [Profile with next free times](https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages/profile-with-free-times.md): Who she is on the left, her next free times on the right; book without leaving the page.

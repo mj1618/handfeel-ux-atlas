@@ -3,7 +3,7 @@
 
 One line says how many failed. Open it to see each one with its reason and fix.
 
-One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md
+One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages.md
 Rebuild it with the product's own components. 
 
 - Best for: What is left over after sending, importing or changing many things at once.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The size of the problem is clear before the details; Different causes get different fixes in one place; Works for four failures and for hundreds
 - Costs: The names are one press away when it arrives closed; The most to build: causes, fixes in place, groups; The failures are away from the list they came from; A resent email or text cannot be taken back, so there is no Undo
 - Seen in: Atlassian Design System (inline message that opens to the full text), Shopify (import problems by cause, each with its own way to put it right)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/opens-to-the-list.html (add `?state=closed`, `?state=long`, `?state=before`, `?state=solved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/opens-to-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/opens-to-the-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/inline-messages/opens-to-the-list.html (add `?state=closed`, `?state=long`, `?state=before`, `?state=solved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/inline-messages/previews/opens-to-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/inline-messages/previews/opens-to-the-list-phone.jpg)
 
 ## Anatomy
 
@@ -89,12 +89,12 @@ The line keeps the count and 'Show', and the causes wrap below. Each failure is 
 
 ## Also consider
 
-- [Partial success result](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
-- [Bulk action with exceptions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
-- [Column mapping import](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.
-- [Alert on the row](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/on-the-thing-itself.md): Each row with a problem shows its own warning and fix. A line on top counts them.
-- Alternative to [Error summary with links](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/list-that-jumps.md) in Validation and errors: After Save, a list at the top names every problem and links to its field.
-- Alternative to [Combined banner with count](https://mj1618.github.io/handfeel-ui-library/index/types/banners/several-in-one.md) in Banners and site-wide notices: Shows only the most urgent notice. "2 more" opens the rest underneath.
+- [Partial success result](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
+- [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
+- [Column mapping import](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.
+- [Alert on the row](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages/on-the-thing-itself.md): Each row with a problem shows its own warning and fix. A line on top counts them.
+- Alternative to [Error summary with links](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/list-that-jumps.md) in Validation and errors: After Save, a list at the top names every problem and links to its field.
+- Alternative to [Combined banner with count](https://mj1618.github.io/handfeel-ux-library/index/types/banners/several-in-one.md) in Banners and site-wide notices: Shows only the most urgent notice. "2 more" opens the rest underneath.
 
 ## Tested by agents, not by people
 

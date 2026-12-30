@@ -3,7 +3,7 @@
 
 A line with a word on it, such as "or", or the name of the next group.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dividers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dividers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two ways to sign in or pay, and lists with two or three named groups
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Tells people that one of two ways is enough; Names a group in 20 px of height; Marks a change in the middle of a list
 - Costs: A small grey word is easy to miss; Long labels leave no line
 - Seen in: Ant Design and MUI put text at the start, middle or end of a line
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/dividers/divider-with-label.html (add `?state=long-label`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/dividers/previews/divider-with-label.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/dividers/previews/divider-with-label-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/divider-with-label.html (add `?state=long-label`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/previews/divider-with-label.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/previews/divider-with-label-phone.jpg)
 
 ## Anatomy
 
@@ -71,8 +71,8 @@ The same. Buttons are full width and 44 px high.
 
 ## Also consider
 
-- [Line divider](https://mj1618.github.io/handfeel-ui-library/index/types/dividers/line-divider.md): A thin line between two groups, across or upright.
-- [Date divider](https://mj1618.github.io/handfeel-ui-library/index/types/dividers/date-divider.md): The day stands once on a line between the rows, and stays in view as you scroll.
-- [Sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md): Let someone get back into their account.
-- [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
-- Alternative to [Divider with a button](https://mj1618.github.io/handfeel-ui-library/index/types/dividers/divider-with-button.md): A line with a button on it: show the rows left out here, or add one here.
+- [Line divider](https://mj1618.github.io/handfeel-ux-library/index/types/dividers/line-divider.md): A thin line between two groups, across or upright.
+- [Date divider](https://mj1618.github.io/handfeel-ux-library/index/types/dividers/date-divider.md): The day stands once on a line between the rows, and stays in view as you scroll.
+- [Sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in.md): Let someone get back into their account.
+- [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- Alternative to [Divider with a button](https://mj1618.github.io/handfeel-ux-library/index/types/dividers/divider-with-button.md): A line with a button on it: show the rows left out here, or add one here.

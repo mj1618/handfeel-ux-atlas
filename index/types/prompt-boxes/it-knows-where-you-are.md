@@ -3,7 +3,7 @@
 
 A chip in the box names the record you are looking at; remove it to ask about everything.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: An assistant beside records: customers, orders, tickets, documents
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: “How late do they usually pay?” works without a name; Ticking rows narrows the question to them; What is read, and what is not, can be looked up in one press
 - Costs: Every page has to tell the box what it is about; A question about the whole business takes one more press; Needs a rule for moving on with a half-written question
 - Seen in: Notion (the page you are on is the context, selected blocks narrow it)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/it-knows-where-you-are.html (add `?state=rows-ticked`, `?state=moved-on`, `?state=without-the-page`, `?state=limited-access`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/it-knows-where-you-are.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/it-knows-where-you-are-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-boxes/it-knows-where-you-are.html (add `?state=rows-ticked`, `?state=moved-on`, `?state=without-the-page`, `?state=limited-access`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-boxes/previews/it-knows-where-you-are.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-boxes/previews/it-knows-where-you-are-phone.jpg)
 
 ## Anatomy
 
@@ -82,10 +82,10 @@ The box is fixed at the bottom of the record page and the conversation is writte
 
 ## Also consider
 
-- [Prompt with attached context](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/choose-what-it-reads.md): Type @ to add customers, reports or files to the question, and see how much still fits.
-- [Assistant side panel](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/assistant-side-panel.md) in AI assistant pages: A chat panel beside your app knows the open record and can change it.
-- [AI command bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
-- [Prompt box](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/standard-prompt-box.md): A box that grows as you type, takes files, and swaps Send for Stop while it works.
+- [Prompt with attached context](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/choose-what-it-reads.md): Type @ to add customers, reports or files to the question, and see how much still fits.
+- [Assistant side panel](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/assistant-side-panel.md) in AI assistant pages: A chat panel beside your app knows the open record and can change it.
+- [AI command bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
+- [Prompt box](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/standard-prompt-box.md): A box that grows as you type, takes files, and swaps Send for Stop while it works.
 
 ## Tested by agents, not by people
 

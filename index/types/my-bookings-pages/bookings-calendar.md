@@ -3,7 +3,7 @@
 
 Five weeks as a calendar with your bookings in it. Press a day to see them beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Classes, lessons, courts, desks and care visits: several bookings a week, many of them alike
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Free days and full days are visible at once; Stays and hired cars show how long they last; A clash stands out; Moving through past and coming weeks works the same way
 - Costs: Cells hold one word: "Train", "Table", not where to; Hours, place and actions need a press on the day; An old booking takes paging or stepping back, then its title; Mostly empty for occasional customers; On a phone only bars are left in the grid
 - Seen in: ABC Fitness (My Schedule by week and month), Zipper (My calendar by month, week or list)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/bookings-calendar.html (add `?state=two-at-once`, `?state=free-day`, `?state=later`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/bookings-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/bookings-calendar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/my-bookings-pages/bookings-calendar.html (add `?state=two-at-once`, `?state=free-day`, `?state=later`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/my-bookings-pages/previews/bookings-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/my-bookings-pages/previews/bookings-calendar-phone.jpg)
 
 ## Anatomy
 
@@ -79,16 +79,16 @@ Cells 60 px high with bars of 5 px in place of names, amber for what needs a loo
 
 ## The same job elsewhere
 
-- phone: A small month with dots, the day under it. Pull the month down to one week. See [Month with day agenda](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/month-with-day-agenda.md) in Calendars: A small month with dots; choose a day and its events are listed beside it.
+- phone: A small month with dots, the day under it. Pull the month down to one week. See [Month with day agenda](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/month-with-day-agenda.md) in Calendars: A small month with dots; choose a day and its events are listed beside it.
 - desktop: The subscribed calendar in the calendar app people already keep open is often the better page.
 - watch: Only today, as a list of hours.
 
 ## Also consider
 
-- [Upcoming and past list](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/upcoming-and-past-list.md): Tabs for coming up, past and cancelled. One row per booking, grouped by date.
-- [Month with day agenda](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/month-with-day-agenda.md) in Calendars: A small month with dots; choose a day and its events are listed beside it.
-- [Month view](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/month-at-a-glance.md) in Calendars: Four to six weeks as a grid of days, with the names of events in each day.
-- [Trip itinerary by day](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/trip-itinerary-by-day.md): One trip, day by day and hour by hour, with the ways between and the free time.
+- [Upcoming and past list](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/upcoming-and-past-list.md): Tabs for coming up, past and cancelled. One row per booking, grouped by date.
+- [Month with day agenda](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/month-with-day-agenda.md) in Calendars: A small month with dots; choose a day and its events are listed beside it.
+- [Month view](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/month-at-a-glance.md) in Calendars: Four to six weeks as a grid of days, with the names of events in each day.
+- [Trip itinerary by day](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/trip-itinerary-by-day.md): One trip, day by day and hour by hour, with the ways between and the free time.
 
 ## Tested by agents, not by people
 

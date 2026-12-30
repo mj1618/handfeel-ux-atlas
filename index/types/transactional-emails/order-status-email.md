@@ -3,7 +3,7 @@
 
 The same email comes at each stage, with the arrival day on top and all stages below.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails.md
 Rebuild it with the product's own components. 
 
 - Best for: Things that pass through stages while the person waits: deliveries, repairs, applications, refunds, claims.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The newest one is enough: nobody has to piece the story together; Fewer “where is my order” questions; Late news uses the same place, so it is noticed
 - Costs: Every email is out of date some hours later; Four or more emails per order; Needs honest dates from the carrier or the workshop
 - Seen in: Shopify: shipping confirmation, shipping update, out for delivery, delivered
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/order-status-email.html (add `?state=packed`, `?state=late`, `?state=delivered`, `?state=old-email-opened`, `?state=inbox`, `?state=pictures-off`, `?state=plain-text`, `?state=dark-mode`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/order-status-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/order-status-email-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/order-status-email.html (add `?state=packed`, `?state=late`, `?state=delivered`, `?state=old-email-opened`, `?state=inbox`, `?state=pictures-off`, `?state=plain-text`, `?state=dark-mode`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/previews/order-status-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/previews/order-status-email-phone.jpg)
 
 ## Anatomy
 
@@ -83,19 +83,19 @@ Same order. The stages stay a table with three columns: Done or Now, the stage, 
 
 ## The same job elsewhere
 
-- phone: One live entry on the lock screen that changes instead of several messages. See [Order tracking on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/status-trackers-on-phone/component.json): The arrival time stays on the lock screen; one tap opens the map, the steps and where to leave it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/status-trackers-on-phone/)
-- watch: The hours left and the stage, at a glance. See [Order tracking on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/status-trackers-on-watch/component.json): One order fills the screen: minutes left in a ring of steps. Turn the crown for the next, answer a delay with a tap. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/status-trackers-on-watch/)
-- home: The arrival time on a screen in the hall. See [What is coming, on a smart display](https://mj1618.github.io/handfeel-ui-library/components/home/status-trackers-on-home/component.json): Everything the house waits for on one line of time. Read the next from across the room, or ask about any. [Demo](https://mj1618.github.io/handfeel-ui-library/components/home/status-trackers-on-home/)
-- web page: The page behind the button, always up to date. See [Milestone tracker with dates](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
-- Equivalent to [Status-first order page](https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages/status-first-order.md) in Order detail pages: The arrival day is the page title, with the steps under it. Items and sums come below.
+- phone: One live entry on the lock screen that changes instead of several messages. See [Order tracking on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/status-trackers-on-phone/component.json): The arrival time stays on the lock screen; one tap opens the map, the steps and where to leave it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/status-trackers-on-phone/)
+- watch: The hours left and the stage, at a glance. See [Order tracking on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/status-trackers-on-watch/component.json): One order fills the screen: minutes left in a ring of steps. Turn the crown for the next, answer a delay with a tap. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/status-trackers-on-watch/)
+- home: The arrival time on a screen in the hall. See [What is coming, on a smart display](https://mj1618.github.io/handfeel-ux-library/components/home/status-trackers-on-home/component.json): Everything the house waits for on one line of time. Read the next from across the room, or ask about any. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/status-trackers-on-home/)
+- web page: The page behind the button, always up to date. See [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
+- Equivalent to [Status-first order page](https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages/status-first-order.md) in Order detail pages: The arrival day is the page title, with the steps under it. Items and sums come below.
 
 ## Also consider
 
-- [Receipt email](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/receipt-email.md): The whole receipt is in the email: items, total, tax and address. No click needed.
-- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
-- [Delay notice with choices](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/it-is-late.md) in Progress and status trackers: The new date is on top, with the reason, and you choose to wait, move or cancel.
-- [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md) in Order confirmation and thank-you pages: The thank-you page later shows packing, shipping and delivery at the same address.
-- Alternative to [Refund status tracker](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/refund-status-tracker.md) in Returns and refunds: Shows the amount, the card it goes to, the step it is at and the last day it should arrive.
+- [Receipt email](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/receipt-email.md): The whole receipt is in the email: items, total, tax and address. No click needed.
+- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
+- [Delay notice with choices](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/it-is-late.md) in Progress and status trackers: The new date is on top, with the reason, and you choose to wait, move or cancel.
+- [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md) in Order confirmation and thank-you pages: The thank-you page later shows packing, shipping and delivery at the same address.
+- Alternative to [Refund status tracker](https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds/refund-status-tracker.md) in Returns and refunds: Shows the amount, the card it goes to, the step it is at and the last day it should arrive.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 All places in a list at the left, the page at the right.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/app-shells.md
 Rebuild it with the product's own components. 
 
 - Best for: Back offices and business tools with 6 to 20 places that people move between all day
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People see what the product can do without opening anything; Room to grow: a new place is one more line; Counts sit beside the place they belong to; The bar on top is free for search and page tools
 - Costs: Takes 232 px from every page; On a phone all places are behind a button; Tempts teams to add places without tidying
 - Seen in: Catalyst sidebar layout, Windows apps with a left navigation pane, Preline application sidebars
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/sidebar-and-page.html (add `?state=icons`, `?state=notice`, `?state=loading`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/sidebar-and-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/sidebar-and-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/app-shells/app-shells/sidebar-and-page.html (add `?state=icons`, `?state=notice`, `?state=loading`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/app-shells/app-shells/previews/sidebar-and-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/app-shells/app-shells/previews/sidebar-and-page-phone.jpg)
 
 ## Anatomy
 
@@ -81,20 +81,20 @@ A 56 px bar with Menu, the company name and search. The bar shows the page title
 
 ## The same job elsewhere
 
-- phone: The list goes behind Menu. If four places take most visits, put those in a bar below instead. See [Hamburger menu](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/menu-drawer.md) in Phone navigation: A Menu button opens a panel from the side with every place in it.
-- tablet: Icons only in portrait, names in landscape. See [Collapsible icon sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folds-to-icons.md) in Sidebars: One click shrinks the menu to icons. Hover an icon to see its name.
-- tv: The list opens when focus reaches the left edge and leaves again. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/)
-- spatial: Icons beside the window that show names when looked at. See [Gaze-Expand Tab Rail](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/component.json): Look at a floating strip of icons and it widens to show labels; pinch to switch the window beside it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/)
-- foldable: Folded it is the phone form, open it is the sidebar beside the page. See [Off-Screen App Canvas](https://mj1618.github.io/handfeel-ui-library/components/foldable/offscreen-app-canvas/component.json): Three full-size apps share a canvas wider than the screen; tap the sliver at the edge to slide it into view. [Demo](https://mj1618.github.io/handfeel-ui-library/components/foldable/offscreen-app-canvas/)
-- Equivalent to [Grouped sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/grouped-list.md) in Sidebars: Every page in a few named groups, always open.
-- Equivalent to [Bottom tab bar](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bottom-bar.md) in Phone navigation: Three to five main places in a fixed bar at the bottom, always in view.
-- Equivalent to [Icon rail with second panel](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/rail-and-panel.md) in Sidebars: A narrow strip picks the area, and a second column lists its pages.
+- phone: The list goes behind Menu. If four places take most visits, put those in a bar below instead. See [Hamburger menu](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/menu-drawer.md) in Phone navigation: A Menu button opens a panel from the side with every place in it.
+- tablet: Icons only in portrait, names in landscape. See [Collapsible icon sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/folds-to-icons.md) in Sidebars: One click shrinks the menu to icons. Hover an icon to see its name.
+- tv: The list opens when focus reaches the left edge and leaves again. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
+- spatial: Icons beside the window that show names when looked at. See [Gaze-Expand Tab Rail](https://mj1618.github.io/handfeel-ux-library/components/spatial/gaze-expand-tab-rail/component.json): Look at a floating strip of icons and it widens to show labels; pinch to switch the window beside it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/spatial/gaze-expand-tab-rail/)
+- foldable: Folded it is the phone form, open it is the sidebar beside the page. See [Off-Screen App Canvas](https://mj1618.github.io/handfeel-ux-library/components/foldable/offscreen-app-canvas/component.json): Three full-size apps share a canvas wider than the screen; tap the sliver at the edge to slide it into view. [Demo](https://mj1618.github.io/handfeel-ux-library/components/foldable/offscreen-app-canvas/)
+- Equivalent to [Grouped sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/grouped-list.md) in Sidebars: Every page in a few named groups, always open.
+- Equivalent to [Bottom tab bar](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/bottom-bar.md) in Phone navigation: Three to five main places in a fixed bar at the bottom, always in view.
+- Equivalent to [Icon rail with second panel](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/rail-and-panel.md) in Sidebars: A narrow strip picks the area, and a second column lists its pages.
 
 ## Also consider
 
-- [Top navigation layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/top-bar-only.md): Up to five links on top, the page in a centred column below.
-- [Responsive sidebar and bottom bar](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/tabs-below-on-phone.md): A sidebar on a computer, a bar with four places at the bottom of a phone.
-- [Header and sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sections-on-top-pages-at-side.md): The top bar picks an area, the sidebar shows the pages of that area.
+- [Top navigation layout](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/top-bar-only.md): Up to five links on top, the page in a centred column below.
+- [Responsive sidebar and bottom bar](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/tabs-below-on-phone.md): A sidebar on a computer, a bar with four places at the bottom of a phone.
+- [Header and sidebar layout](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/sections-on-top-pages-at-side.md): The top bar picks an area, the sidebar shows the pages of that area.
 
 ## Tested by agents, not by people
 

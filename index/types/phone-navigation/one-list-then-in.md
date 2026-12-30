@@ -3,7 +3,7 @@
 
 The first screen is a list of all places. Each one opens full screen, with Back.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation.md
 Rebuild it with the product's own components. 
 
 - Best for: One job per visit: settings, account areas, staff tools, check-in, booking a service.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Each place says what is going on before you open it; Room for ten or more places with whole sentences; Inside a place the page has the whole screen, and there is only one way back
 - Costs: Going from one place to another takes a step back first: opening an order, checking stock and returning to the order took 8 presses, against 4 with a bar; Nothing shows what is new while you are inside a place; The first screen is a menu, not work
 - Seen in: Phone settings apps, as described by Nielsen Norman Group, Airline apps for check-in, as described by Nielsen Norman Group
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/one-list-then-in.html (add `?state=inside`, `?state=scrolled`, `?state=deep-page`, `?state=all-quiet`, `?state=could-not-check`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/one-list-then-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/one-list-then-in-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-navigation/one-list-then-in.html (add `?state=inside`, `?state=scrolled`, `?state=deep-page`, `?state=all-quiet`, `?state=could-not-check`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-navigation/previews/one-list-then-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-navigation/previews/one-list-then-in-phone.jpg)
 
 ## Anatomy
 
@@ -74,21 +74,21 @@ This is the phone form. On a wide screen the list stays at the side and the chos
 
 ## The same job elsewhere
 
-- tablet: The list stays at the left and the place opens at the right. See [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- desktop: The same list as a column beside the page. See [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
-- phone: In a native app, swiping back shows the list before you let go. See [Predictive Back Peek](https://mj1618.github.io/handfeel-ui-library/components/phone/predictive-back-peek/component.json): Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/predictive-back-peek/)
+- tablet: The list stays at the left and the place opens at the right. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- desktop: The same list as a column beside the page. See [Settings pages](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
+- phone: In a native app, swiping back shows the list before you let go. See [Predictive Back Peek](https://mj1618.github.io/handfeel-ux-library/components/phone/predictive-back-peek/component.json): Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/predictive-back-peek/)
 - watch: The same thing: one list, crown to scroll, press to go in.
 - kiosk: The rows become large buttons on the first screen.
 - voice: "3 orders to pack, 2 returns to approve. Which one first?".
-- Equivalent to [Horizontal tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
-- Equivalent to [Expandable tree sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folding-tree.md) in Sidebars: Sections open in place to show the pages inside them, up to three levels deep.
-- Equivalent to [Links with one line each](https://mj1618.github.io/handfeel-ui-library/index/types/section-landing-pages/links-with-one-line-each.md) in Section landing pages: Every page of the area as a link, with one line that says what is inside.
+- Equivalent to [Horizontal tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
+- Equivalent to [Expandable tree sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/folding-tree.md) in Sidebars: Sections open in place to show the pages inside them, up to three levels deep.
+- Equivalent to [Links with one line each](https://mj1618.github.io/handfeel-ux-library/index/types/section-landing-pages/links-with-one-line-each.md) in Section landing pages: Every page of the area as a link, with one line that says what is inside.
 
 ## Also consider
 
-- [Hamburger menu](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/menu-drawer.md): A Menu button opens a panel from the side with every place in it.
-- [Bottom tab bar](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bottom-bar.md): Three to five main places in a fixed bar at the bottom, always in view.
-- [Drill-down sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/drill-in.md) in Sidebars: Opening a section replaces the whole menu with its pages, with a way back on top.
+- [Hamburger menu](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/menu-drawer.md): A Menu button opens a panel from the side with every place in it.
+- [Bottom tab bar](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/bottom-bar.md): Three to five main places in a fixed bar at the bottom, always in view.
+- [Drill-down sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/drill-in.md) in Sidebars: Opening a section replaces the whole menu with its pages, with a way back on top.
 
 ## Tested by agents, not by people
 

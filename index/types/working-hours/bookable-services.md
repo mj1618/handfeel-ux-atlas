@@ -3,7 +3,7 @@
 
 A list of what people can book, each with length, price and a switch, beside what customers see.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/working-hours.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/working-hours.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Salons, clinics, consultants, trades and studios that offer more than one kind of appointment.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Length, price and people for every service in one look; One press takes a service offline and keeps the visits; Wrong names and missing prices show in the preview, before customers see them
 - Costs: Needs people and places to be set up first; The preview takes a third of the width, and a second view on a phone; Services with many versions and extras outgrow the short form
 - Seen in: Microsoft Bookings, Bella Booking, Fresha
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/bookable-services.html (add `?state=editing`, `?state=nobody`, `?state=all-off`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/previews/bookable-services.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/previews/bookable-services-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/working-hours/bookable-services.html (add `?state=editing`, `?state=nobody`, `?state=all-off`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/working-hours/previews/bookable-services.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/working-hours/previews/bookable-services-phone.jpg)
 
 ## Anatomy
 
@@ -87,8 +87,8 @@ Two views with a switch on top: Services and What patients see. In the list, len
 
 ## Also consider
 
-- [Booking rules with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/rules-with-preview.md): Change notice, gaps or limits and see at once which times patients lose or gain.
-- [Team shifts table](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/shifts-by-person.md): People down, days across: press a cell to change a shift, for one day or every week.
-- [Services section with cards](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/service-cards.md) in Services sections and pages: Three to six services as cards: a picture, a name, one line and a price to start from.
-- [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
-- Alternative to [Cancellation and no-show policy settings](https://mj1618.github.io/handfeel-ui-library/index/types/booking-extras/cancellation-policy-editor.md) in Booking payment, extras and rules: Set fee steps by time before, and a card or deposit. Beside it stands what clients will read.
+- [Booking rules with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/working-hours/rules-with-preview.md): Change notice, gaps or limits and see at once which times patients lose or gain.
+- [Team shifts table](https://mj1618.github.io/handfeel-ux-library/index/types/working-hours/shifts-by-person.md): People down, days across: press a cell to change a shift, for one day or every week.
+- [Services section with cards](https://mj1618.github.io/handfeel-ux-library/index/types/services-pages/service-cards.md) in Services sections and pages: Three to six services as cards: a picture, a name, one line and a price to start from.
+- [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
+- Alternative to [Cancellation and no-show policy settings](https://mj1618.github.io/handfeel-ux-library/index/types/booking-extras/cancellation-policy-editor.md) in Booking payment, extras and rules: Set fee steps by time before, and a card or deposit. Beside it stands what clients will read.

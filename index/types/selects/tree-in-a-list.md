@@ -3,7 +3,7 @@
 
 A folder tree inside a dropdown; pick any level, wide or exact.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/selects.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/selects.md
 Rebuild it with the product's own components. 
 
 - Best for: Departments, regions, categories and accounts, where the answer may be wide or exact
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Broad and exact answers in the same field, and a press on a branch name is never a mistake; Fits a narrow form and works the same way on a phone; Several branches can be open at once, to look before choosing
 - Costs: One extra row in every branch, and one extra press to take a whole branch; A long scroll as soon as a few branches are open; People have to understand that a parent covers everything under it, so you must say it
 - Seen in: Ant Design (TreeSelect), KendoReact (DropDownTree), Mantine (TreeSelect)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/tree-in-a-list.html (add `?state=collapsed`, `?state=searching`, `?state=ends-only`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/tree-in-a-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/tree-in-a-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/selects/tree-in-a-list.html (add `?state=collapsed`, `?state=searching`, `?state=ends-only`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/selects/previews/tree-in-a-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/selects/previews/tree-in-a-list-phone.jpg)
 
 ## Anatomy
 
@@ -97,14 +97,14 @@ The same tree in a sheet of 80% of the screen, with search on top. Rows are 48 p
 
 ## Also consider
 
-- [Cascading select](https://mj1618.github.io/handfeel-ui-library/index/types/selects/column-by-column.md): Pick a level and the next one opens in a column beside it.
-- [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
-- [Checkbox dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
-- [Tree view](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/folders-that-open.md) in Trees and reordering: Folders inside folders. The arrow opens one; pressing the name chooses it.
-- [Tree and pivot tables](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables.md): See a total and what it is made of, as deep as needed.
-- Alternative to [Select with descriptions](https://mj1618.github.io/handfeel-ui-library/index/types/selects/rich-rows.md): Each option shows a second line, a price, or why it is unavailable.
-- Alternative to [Linked dropdowns](https://mj1618.github.io/handfeel-ui-library/index/types/dependent-fields/linked-dropdowns.md) in Fields that depend on other fields: The second list waits for the first, then shows only what fits.
-- Alternative to [Move-to dialog](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/pick-a-new-place.md) in Trees and reordering: Choose the new folder in a dialog, with recent ones first and the full path shown.
+- [Cascading select](https://mj1618.github.io/handfeel-ux-library/index/types/selects/column-by-column.md): Pick a level and the next one opens in a column beside it.
+- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
+- [Checkbox dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
+- [Tree view](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/folders-that-open.md) in Trees and reordering: Folders inside folders. The arrow opens one; pressing the name chooses it.
+- [Tree and pivot tables](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables.md): See a total and what it is made of, as deep as needed.
+- Alternative to [Select with descriptions](https://mj1618.github.io/handfeel-ux-library/index/types/selects/rich-rows.md): Each option shows a second line, a price, or why it is unavailable.
+- Alternative to [Linked dropdowns](https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields/linked-dropdowns.md) in Fields that depend on other fields: The second list waits for the first, then shows only what fits.
+- Alternative to [Move-to dialog](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/pick-a-new-place.md) in Trees and reordering: Choose the new folder in a dialog, with recent ones first and the full path shown.
 
 ## Tested by agents, not by people
 

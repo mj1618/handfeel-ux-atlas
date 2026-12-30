@@ -3,7 +3,7 @@
 
 Steps from top to bottom; press a loss to see who stopped there and what they saw last.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/analytics-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sign-up, onboarding, checkout, applications and every other job with a fixed order of steps
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The step that got worse is already open; Shows the last page people saw, which is often the reason; Ends in real accounts you can call or write to
 - Costs: Somebody has to define the steps and record each one; Says nothing about people after the last step; New sign-ups cannot be counted until their time is over
 - Seen in: PostHog funnels (window, breakdown, people behind a step), Amplitude funnel analysis (largest drop-off step), Mixpanel funnels
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/analytics-screen/funnel-analysis-page.html (add `?state=other-step`, `?state=one-group`, `?state=still-counting`, `?state=too-few`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/analytics-screen/previews/funnel-analysis-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/analytics-screen/previews/funnel-analysis-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/analytics-screen/funnel-analysis-page.html (add `?state=other-step`, `?state=one-group`, `?state=still-counting`, `?state=too-few`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/analytics-screen/previews/funnel-analysis-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/analytics-screen/previews/funnel-analysis-page-phone.jpg)
 
 ## Anatomy
 
@@ -83,9 +83,9 @@ Steps first, details below. A press on a loss moves down to its details. Loss bu
 
 ## Also consider
 
-- [Funnels and retention](https://mj1618.github.io/handfeel-ui-library/index/types/funnel-retention-charts.md): See where people drop out, and whether customers stay.
-- [Cohort retention page](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen/cohort-retention-page.md): One row per sign-up week shows how many are still active; press a figure to see who.
-- [Explain a selected dip](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen/explain-a-selected-dip.md): Drag over the odd days on the chart; the page shows which group was different then.
-- [Pipeline changes this week](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/what-changed.md) in Sales pipelines: A chart from last week's total to today's. Press a step to see its deals.
-- [Funnel drop-off list](https://mj1618.github.io/handfeel-ui-library/index/types/funnel-retention-charts/funnel-drop-off-list.md) in Funnels and retention: Pick a step to list the people who stopped there, with the last thing they did.
-- Alternative to [Funnel chart](https://mj1618.github.io/handfeel-ui-library/index/types/funnel-retention-charts/funnel-chart.md) in Funnels and retention: One bar per step, shorter each time, with the number lost written between them.
+- [Funnels and retention](https://mj1618.github.io/handfeel-ux-library/index/types/funnel-retention-charts.md): See where people drop out, and whether customers stay.
+- [Cohort retention page](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-screen/cohort-retention-page.md): One row per sign-up week shows how many are still active; press a figure to see who.
+- [Explain a selected dip](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-screen/explain-a-selected-dip.md): Drag over the odd days on the chart; the page shows which group was different then.
+- [Pipeline changes this week](https://mj1618.github.io/handfeel-ux-library/index/types/pipelines/what-changed.md) in Sales pipelines: A chart from last week's total to today's. Press a step to see its deals.
+- [Funnel drop-off list](https://mj1618.github.io/handfeel-ux-library/index/types/funnel-retention-charts/funnel-drop-off-list.md) in Funnels and retention: Pick a step to list the people who stopped there, with the last thing they did.
+- Alternative to [Funnel chart](https://mj1618.github.io/handfeel-ux-library/index/types/funnel-retention-charts/funnel-chart.md) in Funnels and retention: One bar per step, shorter each time, with the number lost written between them.

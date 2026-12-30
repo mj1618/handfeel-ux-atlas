@@ -3,7 +3,7 @@
 
 Work to hand in, by date: late, due, marked. Each task lists the lessons it needs.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/course-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Marked courses with several tasks, and people who come mainly to see what is due and what they got.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing is missed: late and due come first; Each task lists the lessons it needs; Mark, feedback and weight in one place
 - Costs: Turns learning into ticking off tasks; Lessons without a task are only in another tab; Somebody with nothing due sees an almost empty top
 - Seen in: Google Classroom, Canvas
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/assignments-and-due-dates-page.html (add `?state=late`, `?state=nothing-due`, `?state=all-marked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/previews/assignments-and-due-dates-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/previews/assignments-and-due-dates-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/course-home-pages/assignments-and-due-dates-page.html (add `?state=late`, `?state=nothing-due`, `?state=all-marked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/course-home-pages/previews/assignments-and-due-dates-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/course-home-pages/previews/assignments-and-due-dates-page-phone.jpg)
 
 ## Anatomy
 
@@ -75,16 +75,16 @@ Up to 860 px one line stands under the course name on every tab: "13 of 29 lesso
 ## The same job elsewhere
 
 - phone: The same list. A reminder comes two days before, with the name and the lessons still to do.
-- watch: The next due date and its name. No handing in. See [List on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/)
+- watch: The next due date and its name. No handing in. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
 - email: A message on Friday: what is due on Sunday, and what is late.
 - calendar: Every due date and class as an entry in the person’s own calendar.
 
 ## Also consider
 
-- [Week-by-week course plan](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/week-by-week-course-plan.md): Pick a week and see what to do before class, in class and after. It opens on this week.
-- [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
-- [My work today](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
-- Alternative to [Student home with week planner](https://mj1618.github.io/handfeel-ui-library/index/types/education-screen/student-home-with-week-planner.md) in Education screens: All courses in one week. Drag each task to the day you will do it; due dates stay put.
+- [Week-by-week course plan](https://mj1618.github.io/handfeel-ux-library/index/types/course-home-pages/week-by-week-course-plan.md): Pick a week and see what to do before class, in class and after. It opens on this week.
+- [Task lists and task pages](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
+- [My work today](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
+- Alternative to [Student home with week planner](https://mj1618.github.io/handfeel-ux-library/index/types/education-screen/student-home-with-week-planner.md) in Education screens: All courses in one week. Drag each task to the day you will do it; due dates stay put.
 
 ## Tested by agents, not by people
 

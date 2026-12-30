@@ -3,7 +3,7 @@
 
 Knows when each thing usually arrives, and tells you when one has not come.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/alert-watch.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Backups, reports, files, deliveries and imports that come at regular times
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Finds what no error message reports: silence; Shows how unusual the delay is; Reasons people give make it right next time
 - Costs: Needs a few weeks to learn the usual time; Holidays cause false alarms at first; Says that something is missing, not why
 - Seen in: Healthchecks.io, Sentry
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/alert-watch/did-not-happen.html (add `?state=excused`, `?state=arrived`, `?state=all-arrived`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/alert-watch/previews/did-not-happen.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/alert-watch/previews/did-not-happen-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/alert-watch/did-not-happen.html (add `?state=excused`, `?state=arrived`, `?state=all-arrived`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/alert-watch/previews/did-not-happen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/alert-watch/previews/did-not-happen-phone.jpg)
 
 ## Anatomy
 
@@ -73,11 +73,11 @@ The line of hours gets a row of its own under each name, without the hour labels
 ## The same job elsewhere
 
 - phone: One push message when the usual time ends, with Ask and It is fine.
-- watch: The same message, with the two answers. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/notification-centres-on-watch/)
+- watch: The same message, with the two answers. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/)
 - voice: “The stock count has not come. It is four hours late. Shall I ask Tomas?”.
 
 ## Also consider
 
-- [Inactive customer alerts](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/gone-quiet.md) in To-do cards and insights: Lists regulars who are late against their own habit, with the message ready to send.
-- [Progress and status trackers](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
-- [Alert list with severity](https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch/alert-list.md): A table of open problems, worst first. Acknowledge one, solve it, then resolve it.
+- [Inactive customer alerts](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/gone-quiet.md) in To-do cards and insights: Lists regulars who are late against their own habit, with the message ready to send.
+- [Progress and status trackers](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
+- [Alert list with severity](https://mj1618.github.io/handfeel-ux-library/index/types/alert-watch/alert-list.md): A table of open problems, worst first. Acknowledge one, solve it, then resolve it.

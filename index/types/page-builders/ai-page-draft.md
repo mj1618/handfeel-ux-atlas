@@ -3,7 +3,7 @@
 
 Describe the page, agree on a plan, get a full draft. Facts only you know are marked, not made up.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/page-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/page-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The first version of a page, for people who stop at an empty one. Followed by one of the other editors.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A full page in under a minute; A plan first, so a wrong idea costs nothing; Missing facts are listed instead of made up
 - Costs: Sounds like everybody else if nobody edits it; Each statement still has to be read; Costs money and waiting time per page
 - Seen in: Squarespace AI builder: a description, an outline, sections, then editing by hand, Framer AI: a request becomes sections that can be changed on the canvas or by asking
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/ai-page-draft.html (add `?state=start`, `?state=plan`, `?state=writing`, `?state=new-version`, `?state=broken-off`, `?state=complete`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/previews/ai-page-draft.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/previews/ai-page-draft-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/page-builders/ai-page-draft.html (add `?state=start`, `?state=plan`, `?state=writing`, `?state=new-version`, `?state=broken-off`, `?state=complete`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/page-builders/previews/ai-page-draft.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/page-builders/previews/ai-page-draft-phone.jpg)
 
 ## Anatomy
 
@@ -91,8 +91,8 @@ First the request on the whole screen, then the plan. With the page come two tab
 
 ## Also consider
 
-- [Template gallery pages](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md): Pick a good starting point instead of an empty page.
-- [Chat beside a document canvas](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/chat-with-document-canvas.md) in AI assistant pages: The text it writes opens beside the chat, and you can edit it there yourself.
-- [Prompt boxes](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
-- [Section-based page builder](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/section-builder.md): Build a page from ready sections: a list at the left, the page in the middle, settings at the right.
-- Alternative to [Form from pasted text or AI prompt](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/paste-or-describe.md) in Form and field builders: Paste your questions, or describe the form, and check the form it makes beside it.
+- [Template gallery pages](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages.md): Pick a good starting point instead of an empty page.
+- [Chat beside a document canvas](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/chat-with-document-canvas.md) in AI assistant pages: The text it writes opens beside the chat, and you can edit it there yourself.
+- [Prompt boxes](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
+- [Section-based page builder](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/section-builder.md): Build a page from ready sections: a list at the left, the page in the middle, settings at the right.
+- Alternative to [Form from pasted text or AI prompt](https://mj1618.github.io/handfeel-ux-library/index/types/form-builders/paste-or-describe.md) in Form and field builders: Paste your questions, or describe the form, and check the form it makes beside it.

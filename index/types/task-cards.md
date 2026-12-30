@@ -5,7 +5,7 @@ See a task or project at a glance and change its date, priority or state on the 
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 7 options, most useful first. Usefulness 61 of 100, which is how likely a normal product needs this. Also called: task card, issue card, ticket card, kanban card, to-do card, project card, project tile, due date, due date badge, due date picker, overdue label, deadline chip, priority picker, priority selector, priority flag, priority icon, priority badge, P1 P2 P3, complete a task, mark as done, task checkbox, impact urgency matrix, priority matrix.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -34,37 +34,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Task card (`task-card`)
 
 A small box with title, date, person and priority. Tick it or change date and person right there. Best for: Boards, day plans and search results in columns, where tasks are compared side by side. Avoid when: There are more than about 40 tasks in one view, or people read down a list: rows fit three times as many.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/task-cards/task-card.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/task-cards/previews/task-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/task-cards/previews/task-card-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/task-cards/task-card.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/task-cards/task-card.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/previews/task-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/previews/task-card-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/task-card.html)
 
 ### 2. Tick off a task (`tick-off-a-task`)
 
 Press the circle: the line is crossed out, waits a moment with Undo, then joins the finished ones. Best for: Personal lists and shared lists where several tasks are finished in a row. Avoid when: Finishing needs an answer, such as hours or a result: use a button that asks.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/task-cards/tick-off-a-task.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/task-cards/previews/tick-off-a-task.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/task-cards/previews/tick-off-a-task-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/task-cards/tick-off-a-task.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/task-cards/tick-off-a-task.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/previews/tick-off-a-task.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/previews/tick-off-a-task-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/tick-off-a-task.html)
 
 ### 3. Due date chip and menu (`due-date-chip`)
 
 A small date button that says Tomorrow, Friday or 5 days late; press it to move the date. Best for: Every list, card and detail page of tasks, invoices, follow-ups and other things with a deadline. Avoid when: The exact date is a legal fact, such as an invoice date: print the date, not “5 days late” alone.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/task-cards/due-date-chip.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/task-cards/previews/due-date-chip.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/task-cards/previews/due-date-chip-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/task-cards/due-date-chip.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/task-cards/due-date-chip.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/previews/due-date-chip.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/previews/due-date-chip-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/due-date-chip.html)
 
 ### 4. Project card (`project-card`)
 
 Name, state, the latest update in one sentence, progress, end date and people of one project. Best for: Overviews of 3 to 30 projects for owners, team leads and customers. Avoid when: People compare numbers across many projects: a table sorts, cards do not.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/task-cards/project-card.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/task-cards/previews/project-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/task-cards/previews/project-card-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/task-cards/project-card.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/task-cards/project-card.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/previews/project-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/previews/project-card-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/project-card.html)
 
 ### 5. Priority picker (`priority-picker`)
 
 Press the mark in the row, or a key from 1 to 4, and choose Urgent, High, Medium or Low. Best for: Issue lists, support queues and backlogs that somebody goes through from top to bottom. Avoid when: The order of the list is the priority: drag the tasks instead.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/task-cards/priority-picker.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/task-cards/previews/priority-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/task-cards/previews/priority-picker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/task-cards/priority-picker.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/task-cards/priority-picker.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/previews/priority-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/previews/priority-picker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/priority-picker.html)
 
 ### 6. Priority mark (`priority-mark`)
 
 Bars, a flag, a word or a code that shows the level, and stays clear without colour. Best for: Any place that shows tasks: rows, cards, search results, emails and exports. Avoid when: Nearly every task has the same priority. Then it is noise: show it only for Urgent and High.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/task-cards/priority-mark.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/task-cards/previews/priority-mark.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/task-cards/previews/priority-mark-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/task-cards/priority-mark.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/task-cards/priority-mark.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/previews/priority-mark.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/previews/priority-mark-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/priority-mark.html)
 
 ### 7. Priority from impact and urgency (`impact-and-urgency`)
 
 Answer how many are affected and how long it can wait; the priority follows from a grid. Best for: Help desks, IT and bug reports, where many people file requests for one team. Avoid when: One small team plans its own work: two questions for each task are too many.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/task-cards/impact-and-urgency.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/task-cards/previews/impact-and-urgency.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/task-cards/previews/impact-and-urgency-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/task-cards/impact-and-urgency.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/task-cards/impact-and-urgency.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/previews/impact-and-urgency.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/previews/impact-and-urgency-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/impact-and-urgency.html)
 
 ## Pitfalls
 
@@ -83,6 +83,6 @@ Answer how many are affected and how long it can wait; the priority follows from
 
 ## Often used with it
 
-[Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md), [Project home pages](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages.md), [Project management pages](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md), [Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md), [Create task and create project forms](https://mj1618.github.io/handfeel-ui-library/index/types/task-project-creation.md), [People and avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md), [Status badges and tags](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
+[Kanban boards](https://mj1618.github.io/handfeel-ux-library/index/types/kanban.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists.md), [Project home pages](https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages.md), [Project management pages](https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen.md), [Dashboards](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md), [Create task and create project forms](https://mj1618.github.io/handfeel-ux-library/index/types/task-project-creation.md), [People and avatars](https://mj1618.github.io/handfeel-ux-library/index/types/avatars.md), [Status badges and tags](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields.md), [Menus](https://mj1618.github.io/handfeel-ux-library/index/types/menus.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-library/index/types/toasts.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=task-cards. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/task-cards.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=task-cards. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/task-cards.json

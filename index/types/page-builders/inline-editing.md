@@ -3,7 +3,7 @@
 
 Press a text or picture on the finished page and change it right there. The design stays locked.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/page-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/page-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sites that a designer built and other people keep up to date: opening hours, prices of a sale, team pictures, a new sentence.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing to learn: the page is the editor; Nobody can break the layout; Corrections take seconds
 - Costs: Parts that cannot be seen, such as search text, need another place; New sections need another tool; Each editable place has to be marked by a developer
 - Seen in: Webflow edit mode: editors change words, pictures and links on the page while the design is protected, Framer: click words on the canvas and type
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/inline-editing.html (add `?state=rest`, `?state=text`, `?state=picture`, `?state=button`, `?state=product`, `?state=someone-else`, `?state=review`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/previews/inline-editing.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/page-builders/previews/inline-editing-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/page-builders/inline-editing.html (add `?state=rest`, `?state=text`, `?state=picture`, `?state=button`, `?state=product`, `?state=someone-else`, `?state=review`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/page-builders/previews/inline-editing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/page-builders/previews/inline-editing-phone.jpg)
 
 ## Anatomy
 
@@ -89,9 +89,9 @@ The page is shown as it is on phones. A press opens the text in place. The bar d
 
 ## Also consider
 
-- [Section-based page builder](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/section-builder.md): Build a page from ready sections: a list at the left, the page in the middle, settings at the right.
-- [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.
-- [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/click-the-preview.md) in Settings pages: See the real invoice or email, and click any part of it to change its settings.
-- Alternative to [Properties panel](https://mj1618.github.io/handfeel-ui-library/index/types/side-panels/properties-panel.md) in Properties and side panels: A panel at the side shows the settings of whatever you select.
-- Alternative to [Locked layout with editable parts](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates/only-the-changeable-parts.md) in Message and email templates: Shows the finished email; only the three parts with a dashed line can be typed in.
-- Alternative to [Content fields with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen/fields-beside-live-preview.md) in Content management pages: Fill in fields at the left and see the real page change at the right; click the page to find a field.
+- [Section-based page builder](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/section-builder.md): Build a page from ready sections: a list at the left, the page in the middle, settings at the right.
+- [Text and block editors](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.
+- [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/click-the-preview.md) in Settings pages: See the real invoice or email, and click any part of it to change its settings.
+- Alternative to [Properties panel](https://mj1618.github.io/handfeel-ux-library/index/types/side-panels/properties-panel.md) in Properties and side panels: A panel at the side shows the settings of whatever you select.
+- Alternative to [Locked layout with editable parts](https://mj1618.github.io/handfeel-ux-library/index/types/message-templates/only-the-changeable-parts.md) in Message and email templates: Shows the finished email; only the three parts with a dashed line can be typed in.
+- Alternative to [Content fields with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/content-screen/fields-beside-live-preview.md) in Content management pages: Fill in fields at the left and see the real page change at the right; click the page to find a field.

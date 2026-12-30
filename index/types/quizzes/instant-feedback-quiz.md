@@ -3,7 +3,7 @@
 
 One question at a time. Press Check and see at once if you were right, and why.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/quizzes.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/quizzes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Practice: after a lesson, before a test, for staff training and languages, mostly on a phone
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The reason comes while the question is still in mind; A hint and a second try turn a miss into a right answer; Missed questions come back before the end; One question and one button: works with a thumb
 - Costs: Not a fair test: people learn while they answer; Two presses for every question; No way back to an earlier question; Somebody has to write a hint and a reason for each question
 - Seen in: Moodle, Microsoft Learn practice assessments
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/quizzes/instant-feedback-quiz.html (add `?state=question`, `?state=not-yet`, `?state=answer-shown`, `?state=picture`, `?state=once-more`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/quizzes/previews/instant-feedback-quiz.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/quizzes/previews/instant-feedback-quiz-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/quizzes/instant-feedback-quiz.html (add `?state=question`, `?state=not-yet`, `?state=answer-shown`, `?state=picture`, `?state=once-more`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/quizzes/previews/instant-feedback-quiz.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/quizzes/previews/instant-feedback-quiz-phone.jpg)
 
 ## Anatomy
 
@@ -87,14 +87,14 @@ The layout to design first. The question is on top, the bar with the buttons is 
 - watch: One question with two or three short answers, a tap for each, then the reason in one line.
 - voice: Reads the question and the answers, waits, then says right or not and why. “Again” and “skip” are enough.
 - car: By voice only, and only questions without a picture.
-- tablet: Cover parts of your own notes and recall them before you look. See [Study Tape](https://mj1618.github.io/handfeel-ui-library/components/tablet/study-tape-recall/component.json): Lay patterned tape over parts of your notes, try to recall what is beneath, then tap to reveal and check. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/study-tape-recall/)
+- tablet: Cover parts of your own notes and recall them before you look. See [Study Tape](https://mj1618.github.io/handfeel-ux-library/components/tablet/study-tape-recall/component.json): Lay patterned tape over parts of your notes, try to recall what is beneath, then tap to reveal and check. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/study-tape-recall/)
 - chat: A bot asks one question a day, the answers are buttons under the message.
 
 ## Also consider
 
-- [Flashcards](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes/flashcards.md): See a question, recall it, turn the card, say if you knew it. It returns when due.
-- [Quiz on one page](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes/one-page-quiz.md): All questions stand on one page like a form. Hand in once, then see each one marked.
-- [Results with targeted practice](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes/results-with-targeted-practice.md): The result lists topics, weakest first. One button starts a short round on that topic.
-- [Card-by-card lesson](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/card-by-card-lesson.md) in Lesson pages: One small step fills the screen; press Continue, and answer a question now and then.
-- Alternative to [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
-- Alternative to [Live quiz with a host](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes/live-quiz.md): A host runs the questions on a big screen, and everybody answers on their own phone.
+- [Flashcards](https://mj1618.github.io/handfeel-ux-library/index/types/quizzes/flashcards.md): See a question, recall it, turn the card, say if you knew it. It returns when due.
+- [Quiz on one page](https://mj1618.github.io/handfeel-ux-library/index/types/quizzes/one-page-quiz.md): All questions stand on one page like a form. Hand in once, then see each one marked.
+- [Results with targeted practice](https://mj1618.github.io/handfeel-ux-library/index/types/quizzes/results-with-targeted-practice.md): The result lists topics, weakest first. One button starts a short round on that topic.
+- [Card-by-card lesson](https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages/card-by-card-lesson.md) in Lesson pages: One small step fills the screen; press Continue, and answer a question now and then.
+- Alternative to [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- Alternative to [Live quiz with a host](https://mj1618.github.io/handfeel-ux-library/index/types/quizzes/live-quiz.md): A host runs the questions on a big screen, and everybody answers on their own phone.

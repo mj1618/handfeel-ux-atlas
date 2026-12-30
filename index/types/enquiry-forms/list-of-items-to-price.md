@@ -3,7 +3,7 @@
 
 Collect products and numbers while you look around, then send the list for one price.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/enquiry-forms.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/enquiry-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Wholesale, hire, furniture, building supplies, print: many pieces, negotiable prices
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No typing of product names; One price for everything, with delivery; Room for what is not in the catalogue
 - Costs: Looks like a shop, so people expect to pay; Needs a catalogue with pictures and sizes; Nothing is final today
 - Seen in: Adobe Commerce (request a quote from the cart)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/enquiry-forms/list-of-items-to-price.html (add `?state=empty`, `?state=long-list`, `?state=nothing-found`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/enquiry-forms/previews/list-of-items-to-price.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/enquiry-forms/previews/list-of-items-to-price-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/enquiry-forms/list-of-items-to-price.html (add `?state=empty`, `?state=long-list`, `?state=nothing-found`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/enquiry-forms/previews/list-of-items-to-price.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/enquiry-forms/previews/list-of-items-to-price-phone.jpg)
 
 ## Anatomy
 
@@ -76,10 +76,10 @@ Two products per row. A bar at the bottom shows the number of pieces and opens t
 - phone: The list as a sheet; scanning a barcode adds a line.
 - tablet: In a showroom: staff walk along and add pieces.
 - kiosk: In a hire shop: pick pieces and dates, get a printed number for the counter.
-- email: The answer: the same lines with prices to accept. See [Quote with e-signature](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/read-and-sign.md) in Quotes and approvals by customers: One page with the work and the price, and a box beside it to type or draw a signature.
+- email: The answer: the same lines with prices to accept. See [Quote with e-signature](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/read-and-sign.md) in Quotes and approvals by customers: One page with the work and the price, and a box beside it to type or draw a signature.
 
 ## Also consider
 
-- [Shopping carts](https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md): See what you are buying and what it costs, change it, and go on to pay.
-- [Saved items and wish list pages](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages.md): Keep things for later, choose between them, and buy when the time is right.
-- [Repeating rows and line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md): Let someone add several lines to a quote, invoice, order or bill, with correct totals.
+- [Shopping carts](https://mj1618.github.io/handfeel-ux-library/index/types/baskets.md): See what you are buying and what it costs, change it, and go on to pay.
+- [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages.md): Keep things for later, choose between them, and buy when the time is right.
+- [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items.md): Let someone add several lines to a quote, invoice, order or bill, with correct totals.

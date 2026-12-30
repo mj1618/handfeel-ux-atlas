@@ -3,7 +3,7 @@
 
 Pictures in a row to swipe through; dots and a count show where you are.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phones and apps, with three to ten pictures.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The gesture everybody tries first on a phone; The picture gets nearly the whole width; Little to build and little to explain
 - Costs: Dots do not say what comes next; The eighth picture is seven swipes away; On a computer it is slower than thumbnails
 - Seen in: Most phone shops Baymard compared, Polaroid
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/swipe-with-dots.html (add `?state=last-picture`, `?state=many-pictures`, `?state=one-picture`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/previews/swipe-with-dots.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/previews/swipe-with-dots-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/swipe-with-dots.html (add `?state=last-picture`, `?state=many-pictures`, `?state=one-picture`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/previews/swipe-with-dots.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/previews/swipe-with-dots-phone.jpg)
 
 ## Anatomy
 
@@ -75,5 +75,5 @@ This is its home: picture at 90% of the width so the next one shows, no arrow bu
 
 ## Also consider
 
-- [Main picture with thumbnails](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries/main-picture-with-thumbnails.md): One large picture with small ones beside or below it; press a small one to change it.
-- [Carousel](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/row-that-slides.md) in File viewers, galleries and players: A row of cards that slides sideways; the last one is cut off to show there is more.
+- [Main picture with thumbnails](https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries/main-picture-with-thumbnails.md): One large picture with small ones beside or below it; press a small one to change it.
+- [Carousel](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/row-that-slides.md) in File viewers, galleries and players: A row of cards that slides sideways; the last one is cut off to show there is more.

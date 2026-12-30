@@ -3,7 +3,7 @@
 
 Every service as a link with one line, under a few headings, with a search box.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/services-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/services-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Firms, councils, clinics and agencies with many services
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Holds dozens of services on one page; Finds a service under the word the client uses; No pictures to make
 - Costs: Plain to look at; Works only if the groups make sense to outsiders; Says nothing about which service to take
 - Seen in: Molly Maid (residential and commercial lists), thoughtbot (all services in groups), Deloitte Australia (groups in its menu)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/services-pages/services-by-group.html (add `?state=searching`, `?state=nothing-found`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/services-pages/previews/services-by-group.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/services-pages/previews/services-by-group-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/services-pages/services-by-group.html (add `?state=searching`, `?state=nothing-found`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/services-pages/previews/services-by-group.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/services-pages/previews/services-by-group-phone.jpg)
 
 ## Anatomy
 
@@ -69,12 +69,12 @@ One column. The group names become a strip that stays at the top and scrolls sid
 
 ## The same job elsewhere
 
-- phone: A grouped list with search on top. See [List and detail on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/list-and-detail-on-phone/)
-- kiosk: Large groups first, then the services of one group. See [List on a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/stacked-lists-on-kiosk/component.json): Tap your name in a short list with big rows. Pages instead of scrolling, and letters when the list is long. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/stacked-lists-on-kiosk/)
+- phone: A grouped list with search on top. See [List and detail on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/)
+- kiosk: Large groups first, then the services of one group. See [List on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/stacked-lists-on-kiosk/component.json): Tap your name in a short list with big rows. Pages instead of scrolling, and letters when the list is long. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/stacked-lists-on-kiosk/)
 - voice: “Say in a few words what you need” and at most three matches read back.
 
 ## Also consider
 
-- [Services section with cards](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/service-cards.md): Three to six services as cards: a picture, a name, one line and a price to start from.
-- [Grouped feature list](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/grouped-feature-list.md) in Feature sections: Every feature by name and one line, in groups, with a search box.
-- [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
+- [Services section with cards](https://mj1618.github.io/handfeel-ux-library/index/types/services-pages/service-cards.md): Three to six services as cards: a picture, a name, one line and a price to start from.
+- [Grouped feature list](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/grouped-feature-list.md) in Feature sections: Every feature by name and one line, in groups, with a search box.
+- [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.

@@ -3,7 +3,7 @@
 
 A sidebar on a computer, a bar with four places at the bottom of a phone.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/app-shells.md
 Rebuild it with the product's own components. 
 
 - Best for: Tools used at a desk and while moving: warehouses, field work, shops, care
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: On the phone the main places are one tap away and always in view; Each place keeps where you were in it; The same links and addresses work on every device; Counts are seen without opening a menu
 - Costs: 56 px of every phone screen; Somebody has to decide which four, and defend it; Two forms of navigation to design and test; Fights with other things at the bottom: main buttons, toasts, the keyboard
 - Seen in: Android adaptive navigation: bar on small windows, rail on larger ones
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/tabs-below-on-phone.html (add `?state=tablet`, `?state=keyboard-open`, `?state=desktop`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/tabs-below-on-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/tabs-below-on-phone-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/app-shells/app-shells/tabs-below-on-phone.html (add `?state=tablet`, `?state=keyboard-open`, `?state=desktop`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/app-shells/app-shells/previews/tabs-below-on-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/app-shells/app-shells/previews/tabs-below-on-phone-phone.jpg)
 
 ## Anatomy
 
@@ -75,18 +75,18 @@ This option is the phone form: five entries, each at least 64 by 56 px, names al
 
 ## The same job elsewhere
 
-- phone: The bar alone, with its details. See [Bottom tab bar with More](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bar-with-more.md) in Phone navigation: Four places in the bar, the rest in a sheet under More. You choose which four.
-- phone: A bar that also answers to holding and sliding, for native apps. See [Hold-and-Slide Thumb Button](https://mj1618.github.io/handfeel-ui-library/components/phone/thumb-hold-tab-dock/component.json): Hold one button at the bottom of the screen, slide out to a recent tab or page action, and let go to jump there. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/thumb-hold-tab-dock/)
-- tablet: The rail, when icons need no names. See [Collapsible icon sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folds-to-icons.md) in Sidebars: One click shrinks the menu to icons. Hover an icon to see its name.
-- watch: No bar. The places are a list and the main action sits at the edge. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/)
-- car: Fewer places and larger targets, and a shorter list while driving. See [Driving-State List](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/)
+- phone: The bar alone, with its details. See [Bottom tab bar with More](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/bar-with-more.md) in Phone navigation: Four places in the bar, the rest in a sheet under More. You choose which four.
+- phone: A bar that also answers to holding and sliding, for native apps. See [Hold-and-Slide Thumb Button](https://mj1618.github.io/handfeel-ux-library/components/phone/thumb-hold-tab-dock/component.json): Hold one button at the bottom of the screen, slide out to a recent tab or page action, and let go to jump there. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/thumb-hold-tab-dock/)
+- tablet: The rail, when icons need no names. See [Collapsible icon sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/folds-to-icons.md) in Sidebars: One click shrinks the menu to icons. Hover an icon to see its name.
+- watch: No bar. The places are a list and the main action sits at the edge. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/)
+- car: Fewer places and larger targets, and a shorter list while driving. See [Driving-State List](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/)
 
 ## Also consider
 
-- [Sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sidebar-and-page.md): All places in a list at the left, the page at the right.
-- [Bottom tab bar](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bottom-bar.md) in Phone navigation: Three to five main places in a fixed bar at the bottom, always in view.
-- [Hamburger menu](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/menu-drawer.md) in Phone navigation: A Menu button opens a panel from the side with every place in it.
-- Alternative to [Top navigation layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/top-bar-only.md): Up to five links on top, the page in a centred column below.
+- [Sidebar layout](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/sidebar-and-page.md): All places in a list at the left, the page at the right.
+- [Bottom tab bar](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/bottom-bar.md) in Phone navigation: Three to five main places in a fixed bar at the bottom, always in view.
+- [Hamburger menu](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/menu-drawer.md) in Phone navigation: A Menu button opens a panel from the side with every place in it.
+- Alternative to [Top navigation layout](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/top-bar-only.md): Up to five links on top, the page in a centred column below.
 
 ## Tested by agents, not by people
 

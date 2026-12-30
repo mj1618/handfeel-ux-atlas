@@ -3,7 +3,7 @@
 
 Everything is filled in already; read it, change a line if you must, confirm in one press.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/booking-forms.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/booking-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Signed-in customers, app users, and people who come from a personal link in a message.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press for most people; No mistakes from typing again; Old details get noticed and put right
 - Costs: Needs an account or a safe personal link; People skim, so old details slip through unless you ask; Shared phones and forwarded links need a way out
 - Seen in: OnceHub, Fresha
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/booking-forms/known-customer.html (add `?state=changing-a-detail`, `?state=old-number`, `?state=from-a-link`, `?state=not-me`, `?state=booked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/booking-forms/previews/known-customer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/booking-forms/previews/known-customer-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-forms/known-customer.html (add `?state=changing-a-detail`, `?state=old-number`, `?state=from-a-link`, `?state=not-me`, `?state=booked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-forms/previews/known-customer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-forms/previews/known-customer-phone.jpg)
 
 ## Anatomy
 
@@ -74,14 +74,14 @@ Rows are stacked, label above value, Change at the right. Confirm stays at the b
 
 ## The same job elsewhere
 
-- watch: A card with the time and one press to confirm. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
-- phone: A notification with the usual time and Book, for people who come every month. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/confirmations-on-phone/)
+- watch: A card with the time and one press to confirm. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
+- phone: A notification with the usual time and Book, for people who come every month. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/confirmations-on-phone/)
 - voice: "The usual, next Tuesday": repeated once, then booked.
-- car: Only yes or no to a suggested time. See [Confirm in a car](https://mj1618.github.io/handfeel-ui-library/components/car/confirmations-on-car/component.json): One short question with two large answers, by voice, knob or touch; no answer means nothing changes. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/confirmations-on-car/)
+- car: Only yes or no to a suggested time. See [Confirm in a car](https://mj1618.github.io/handfeel-ux-library/components/car/confirmations-on-car/component.json): One short question with two large answers, by voice, knob or touch; no answer means nothing changes. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/confirmations-on-car/)
 
 ## Also consider
 
-- [Booking details form with the time held](https://mj1618.github.io/handfeel-ui-library/index/types/booking-forms/details-with-time-held.md): Name, contact and a few questions beside the chosen time, with how long it is kept for you.
-- [My bookings and trips pages](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages.md): See what I have booked, get there, and change it if I must.
-- [Returning customer checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/returning-customer-checkout.md) in Checkouts: Address, delivery and card are filled in from last time. Check three lines and pay.
-- [Prefilled form to check](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/already-filled-in.md) in Form layouts: The form is already filled in. You only check the few doubtful answers.
+- [Booking details form with the time held](https://mj1618.github.io/handfeel-ux-library/index/types/booking-forms/details-with-time-held.md): Name, contact and a few questions beside the chosen time, with how long it is kept for you.
+- [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages.md): See what I have booked, get there, and change it if I must.
+- [Returning customer checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/returning-customer-checkout.md) in Checkouts: Address, delivery and card are filled in from last time. Check three lines and pay.
+- [Prefilled form to check](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/already-filled-in.md) in Form layouts: The form is already filled in. You only check the few doubtful answers.

@@ -3,7 +3,7 @@
 
 Nothing is hidden: every match is marked, and arrows jump from one to the next.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Long documents, price lists, contracts, logs and policies
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Every match is seen in its context; You stay where you were reading; Shows which sections mention a word
 - Costs: One match at a time, and no list of them; Only searches the open document; Has to live beside the browser's own find
 - Seen in: VS Code
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/finds-in-place.html (add `?state=closed`, `?state=no-match`, `?state=misspelt`, `?state=in-a-closed-part`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/finds-in-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/finds-in-place-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/search-boxes/finds-in-place.html (add `?state=closed`, `?state=no-match`, `?state=misspelt`, `?state=in-a-closed-part`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/search-boxes/previews/finds-in-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/search-boxes/previews/finds-in-place-phone.jpg)
 
 ## Anatomy
 
@@ -77,14 +77,14 @@ A magnifier in the header opens a bar over it: field, count, two arrows and a cr
 
 - phone: A bar over the header or above the keyboard with two large arrows.
 - tablet: The same bar, with the contents as a side panel.
-- terminal: Search in a pager: n for the next match, N for the one before. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/)
+- terminal: Search in a pager: n for the next match, N for the one before. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
 - eink: A list of matches with the line around each, because jumping redraws the whole screen.
 
 ## Also consider
 
-- [Live list filter](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/narrows-the-list.md): The list below gets shorter with every letter you type.
-- [File viewers, galleries and players](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md): Let someone look closely at a picture, document or recording without downloading it.
-- Alternative to [Highlighted text](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles/highlighted-text.md) in Text styles and lists: Marks the words that match a search, or what a reader selected to keep.
+- [Live list filter](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/narrows-the-list.md): The list below gets shorter with every letter you type.
+- [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers.md): Let someone look closely at a picture, document or recording without downloading it.
+- Alternative to [Highlighted text](https://mj1618.github.io/handfeel-ux-library/index/types/text-styles/highlighted-text.md) in Text styles and lists: Marks the words that match a search, or what a reader selected to keep.
 
 ## Tested by agents, not by people
 

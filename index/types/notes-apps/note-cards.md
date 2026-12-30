@@ -3,7 +3,7 @@
 
 Every note is a card on one wall, as high as its text. Write in the box on top.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notes-apps.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reminders, ideas, small lists and facts of up to ten lines. Notes a team looks at together.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Many notes can be read without opening one; Lists are ticked right on the card; Colour and shape help to find a card by eye
 - Costs: No fixed place: a new card moves all the others; Long texts are cut at nine lines; With more than about a hundred cards only search helps
 - Seen in: Google Keep
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/notes-apps/note-cards.html (add `?state=writing`, `?state=open-note`, `?state=search`, `?state=nothing-found`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/notes-apps/previews/note-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/notes-apps/previews/note-cards-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/note-cards.html (add `?state=writing`, `?state=open-note`, `?state=search`, `?state=nothing-found`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/previews/note-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/notes-apps/previews/note-cards-phone.jpg)
 
 ## Anatomy
 
@@ -74,11 +74,11 @@ Two narrow columns. The box is replaced by a New note button at the lower right 
 
 - phone: Two columns and a button at the thumb, as described here.
 - tablet: Three columns, cards moved with a finger, a pen writes on them.
-- desktop: Notes written on one surface by several people, each in their own ink. See [Ink Authorship Notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/ink-authorship-notes/component.json): Meeting notes that keep your words in dark ink and AI words in grey, with a lens on each line to see its source. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/ink-authorship-notes/)
+- desktop: Notes written on one surface by several people, each in their own ink. See [Ink Authorship Notes](https://mj1618.github.io/handfeel-ux-library/components/desktop/ink-authorship-notes/component.json): Meeting notes that keep your words in dark ink and AI words in grey, with a lens on each line to see its source. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/ink-authorship-notes/)
 - home: Pinned cards on the kitchen screen.
 
 ## Also consider
 
-- [Notes list and editor](https://mj1618.github.io/handfeel-ui-library/index/types/notes-apps/list-and-note.md): All notes in a list on the left, newest first; the one you choose opens beside it, ready to edit.
-- [Checklist in a note](https://mj1618.github.io/handfeel-ui-library/index/types/notes-apps/checklist-in-a-note.md): Lines in a note get tick boxes. Ticked ones are crossed out and move down.
-- [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
+- [Notes list and editor](https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps/list-and-note.md): All notes in a list on the left, newest first; the one you choose opens beside it, ready to edit.
+- [Checklist in a note](https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps/checklist-in-a-note.md): Lines in a note get tick boxes. Ticked ones are crossed out and move down.
+- [Kanban boards](https://mj1618.github.io/handfeel-ux-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.

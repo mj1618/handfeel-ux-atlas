@@ -5,7 +5,7 @@ Switch between sections of the same page or record.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 5 options, most useful first. Usefulness 91 of 100, which is how likely a normal product needs this. Also called: tab bar, tabbed panel, underline tabs, vertical tabs, document tabs, closable tabs, overflow tabs, responsive tabs, tab strip, underline nav, tab accordion.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -31,27 +31,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Horizontal tabs (`in-one-row`)
 
 Section names in one row; press one to show its content below. Best for: Two to six parts of one record that people look at one at a time. Avoid when: People must compare the parts or read them in order: put them on one page under headings. In the test: Nothing to learn. One press, the content changes, the row stays still. All five names also fit a phone.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/in-one-row.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/in-one-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/in-one-row-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/in-one-row.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/in-one-row.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/tabs/previews/in-one-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/tabs/previews/in-one-row-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/navigation/tabs/in-one-row.html)
 
 ### 2. Tabs with a More menu (`rest-under-more`)
 
 Tabs that do not fit go into a More menu at the end of the row. Best for: Seven or more parts, or a width that changes, such as a page with a side panel. Avoid when: Five short names always fit, or the hidden parts matter as much as the first ones. In the test: Like a plain row until you need a part that is not in it. Then one more press, and that part stays in the row.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/rest-under-more.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/rest-under-more.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/rest-under-more-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/rest-under-more.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/rest-under-more.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/tabs/previews/rest-under-more.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/tabs/previews/rest-under-more-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/navigation/tabs/rest-under-more.html)
 
 ### 3. Tabs that become an accordion (`becomes-a-list-on-phone`)
 
 Tabs on a wide screen, an accordion of the same sections on a narrow one. Best for: Records and product pages that are read on phones as often as on desks, or shown in a side panel. Avoid when: Tools where only one part is used at a time, or parts that are several screens long. In the test: On a phone the closed headings already read like a summary. On a wide screen it is ordinary tabs.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/becomes-a-list-on-phone.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/becomes-a-list-on-phone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/becomes-a-list-on-phone.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/becomes-a-list-on-phone.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/tabs/previews/becomes-a-list-on-phone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/navigation/tabs/becomes-a-list-on-phone.html)
 
 ### 4. Vertical tabs (`down-the-side`)
 
 Section names in a list on the left, with groups and a tick when complete. Best for: Eight to twenty parts with long names, above all when each has to be completed. Avoid when: The content needs the full width, or there are fewer than six parts. In the test: A check list that opens. What is done and what is missing is plain, but on a phone you go in and out a lot.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/down-the-side.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/down-the-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/down-the-side-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/down-the-side.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/down-the-side.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/tabs/previews/down-the-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/tabs/previews/down-the-side-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/navigation/tabs/down-the-side.html)
 
 ### 5. Closable document tabs (`open-documents`)
 
 Each record you open gets a tab you can close, pin, move and reopen. Best for: People who work on several records at once and jump between them all day. Avoid when: The parts are fixed, or people do one thing and leave. In the test: Like a browser inside the app. Quick between records you have open, too much for a few fixed parts.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/open-documents.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/open-documents.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/open-documents-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/open-documents.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/open-documents.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/tabs/previews/open-documents.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/tabs/previews/open-documents-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/navigation/tabs/open-documents.html)
 
 ## Pitfalls
 
@@ -93,6 +93,6 @@ Goals:
 
 ## Often used with it
 
-[Project management pages](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md), [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [Phone navigation](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [Section and card headings](https://mj1618.github.io/handfeel-ui-library/index/types/section-headings.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [Count badges, unread and new marks](https://mj1618.github.io/handfeel-ui-library/index/types/count-badges.md), [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md)
+[Project management pages](https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages.md), [Page headers](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers.md), [Accordions and show more](https://mj1618.github.io/handfeel-ux-library/index/types/accordions.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-library/index/types/switchers.md), [Sidebars](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars.md), [Phone navigation](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation.md), [Section and card headings](https://mj1618.github.io/handfeel-ux-library/index/types/section-headings.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls.md), [Count badges, unread and new marks](https://mj1618.github.io/handfeel-ux-library/index/types/count-badges.md), [Card grids](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=tabs. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/tabs.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=tabs. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/tabs.json

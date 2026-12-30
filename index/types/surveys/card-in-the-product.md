@@ -3,7 +3,7 @@
 
 A small card in the corner asks three questions, one after another, while people work.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/surveys.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/surveys.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps and shops people use often, to ask a few of them a little at a time
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Reaches people who never open a survey link; You know what they had just done; Each answer counts, even if they stop after one
 - Costs: An interruption, so it has to be rare; Room for three questions only; Covers a corner of the page
 - Seen in: PostHog, Sprig
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/surveys/card-in-the-product.html (add `?state=before`, `?state=follow-up`, `?state=last-question`, `?state=made-small`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/surveys/previews/card-in-the-product.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/surveys/previews/card-in-the-product-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/surveys/card-in-the-product.html (add `?state=before`, `?state=follow-up`, `?state=last-question`, `?state=made-small`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/surveys/previews/card-in-the-product.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/surveys/previews/card-in-the-product-phone.jpg)
 
 ## Anatomy
 
@@ -80,6 +80,6 @@ A strip at the bottom edge over the full width. Made small it is a button in the
 
 ## Also consider
 
-- [In-app survey card](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/in-app-survey.md) in Ratings and reviews: After a task, a small card in the corner asks one question. You can ignore or close it.
-- [Emoji faces, then a comment](https://mj1618.github.io/handfeel-ui-library/index/types/feedback-forms/faces-then-words.md) in Feedback widgets and forms: Press one of five faces. That counts as an answer, and a comment field opens under it.
-- [Feedback button with a small panel](https://mj1618.github.io/handfeel-ui-library/index/types/feedback-forms/feedback-button-with-panel.md) in Feedback widgets and forms: A button on every page opens a small panel with one text field. The page address goes along.
+- [In-app survey card](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/in-app-survey.md) in Ratings and reviews: After a task, a small card in the corner asks one question. You can ignore or close it.
+- [Emoji faces, then a comment](https://mj1618.github.io/handfeel-ux-library/index/types/feedback-forms/faces-then-words.md) in Feedback widgets and forms: Press one of five faces. That counts as an answer, and a comment field opens under it.
+- [Feedback button with a small panel](https://mj1618.github.io/handfeel-ux-library/index/types/feedback-forms/feedback-button-with-panel.md) in Feedback widgets and forms: A button on every page opens a small panel with one text field. The page address goes along.

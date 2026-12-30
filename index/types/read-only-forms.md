@@ -5,7 +5,7 @@ Show a form to someone who may see it but not change it, and say why.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 7 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: read-only form, readonly fields, disabled form, disabled fields, view mode, view-only form, locked form, locked fields, greyed-out fields, no permission to edit, request edit access, edit mode toggle, field-level permissions, suggest an edit.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -34,37 +34,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Read-only and disabled fields (`read-only-fields`)
 
 The same form with quiet boxes: you can select and copy, but not type. Best for: Forms that the same person can edit at other times, or that a colleague is editing right now. Avoid when: Nobody on this page ever edits: plain text reads better.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/read-only-forms/read-only-fields.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/previews/read-only-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/previews/read-only-fields-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/read-only-fields.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms/read-only-fields.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/previews/read-only-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/previews/read-only-fields-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/read-only-fields.html)
 
 ### 2. Values as plain text (`values-as-text`)
 
 No boxes at all: each label with its value as text, and a copy button. Best for: People who only look things up: sales seeing billing details, support seeing an account. Avoid when: The same person switches to editing often: the page jumps between two layouts.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/read-only-forms/values-as-text.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/previews/values-as-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/previews/values-as-text-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/values-as-text.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms/values-as-text.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/previews/values-as-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/previews/values-as-text-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/values-as-text.html)
 
 ### 3. Some fields locked, with the reason (`some-fields-locked`)
 
 Most fields are open. Each locked one has a lock and says who or what sets it. Best for: Records whose values come partly from another system, a plan, a manager or a finished step. Avoid when: Nearly everything is locked: show text, and open the two editable fields in place.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/read-only-forms/some-fields-locked.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/previews/some-fields-locked.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/previews/some-fields-locked-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/some-fields-locked.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms/some-fields-locked.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/previews/some-fields-locked.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/previews/some-fields-locked-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/some-fields-locked.html)
 
 ### 4. Disabled until another answer (`disabled-until-answered`)
 
 A group stays grey, with one line that says which answer switches it on. Best for: Two to five fields that apply only after one choice on the same screen. Avoid when: The fields almost never apply (hide them), or somebody lacks permission (read-only).
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/read-only-forms/disabled-until-answered.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/previews/disabled-until-answered.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/previews/disabled-until-answered-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/disabled-until-answered.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms/disabled-until-answered.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/previews/disabled-until-answered.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/previews/disabled-until-answered-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/disabled-until-answered.html)
 
 ### 5. Unlock to edit (`unlock-to-edit`)
 
 The form is locked until you press "Unlock to edit". Saving locks it again. Best for: Live or finished records that are read often and changed rarely: customers, price lists, published pages. Avoid when: People come to edit: the extra press becomes a tax on every visit.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/read-only-forms/unlock-to-edit.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/previews/unlock-to-edit.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/previews/unlock-to-edit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/unlock-to-edit.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms/unlock-to-edit.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/previews/unlock-to-edit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/previews/unlock-to-edit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/unlock-to-edit.html)
 
 ### 6. Ask to edit (`ask-to-edit`)
 
 You can only view. "Ask to edit" sends a request, and the form opens once it is accepted. Best for: Teams with roles, where people now and then need to change something outside their own. Avoid when: Nobody answers such requests within a day, or one single value is wrong: let people suggest it.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/read-only-forms/ask-to-edit.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/previews/ask-to-edit.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/previews/ask-to-edit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/ask-to-edit.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms/ask-to-edit.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/previews/ask-to-edit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/previews/ask-to-edit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/ask-to-edit.html)
 
 ### 7. Suggest a change (`suggest-a-change`)
 
 Fill in the new value. It is sent as a suggestion, and the owner accepts or declines it. Best for: Records with one owner and many people who hear about changes first: customers, staff details, prices, help pages. Avoid when: Changes are urgent, or nobody owns the record.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/read-only-forms/suggest-a-change.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/previews/suggest-a-change.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/previews/suggest-a-change-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/suggest-a-change.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms/suggest-a-change.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/previews/suggest-a-change.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/previews/suggest-a-change-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/suggest-a-change.html)
 
 ## Pitfalls
 
@@ -80,6 +80,6 @@ Fill in the new value. It is sent as a suggestion, and the owner accepts or decl
 
 ## Often used with it
 
-[Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling.md), [Profile and account security](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md), [Roles and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md), [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
+[Record pages and their headers](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles.md), [Settings pages](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-library/index/types/permissions.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists.md), [Saving changes](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence.md), [Form layouts](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=read-only-forms. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/read-only-forms.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=read-only-forms. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms.json

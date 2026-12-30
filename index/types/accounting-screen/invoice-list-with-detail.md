@@ -3,7 +3,7 @@
 
 Invoices on the left; the chosen one beside it, with what is owed and what happened.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Businesses that send invoices every week and have to follow them up
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: List, paper and payment history without leaving the page; Going through the late ones takes one arrow key each; Writing and sending happen in the same place
 - Costs: The list shows only name, amount and state; Needs about 1,100 px for list, paper and history; Nothing for many invoices at once; The list does not show who was reminded today: open the invoice
 - Seen in: Zoho Books
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/invoice-list-with-detail.html (add `?state=late`, `?state=payment-found`, `?state=writing`, `?state=paid`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/previews/invoice-list-with-detail.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/previews/invoice-list-with-detail-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/accounting-screen/invoice-list-with-detail.html (add `?state=late`, `?state=payment-found`, `?state=writing`, `?state=paid`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/accounting-screen/previews/invoice-list-with-detail.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/accounting-screen/previews/invoice-list-with-detail-phone.jpg)
 
 ## Anatomy
 
@@ -89,10 +89,10 @@ The list fills the screen. Pressing a row opens the invoice as its own page with
 
 ## Also consider
 
-- [List with summary figures on top](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/list-with-summary-figures-on-top.md) in List pages (index pages): Totals over the list. Click one to see the rows behind it.
-- [Invoice form with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/form-beside-the-paper.md) in Invoice editors: Fill in a short form on the left and watch the finished invoice on the right.
-- [Aged receivables table](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/who-owes-by-age.md) in Payments in and reminders: One row per customer, one column per age of the debt. Press a figure to see its invoices.
-- [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- [List with summary figures on top](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/list-with-summary-figures-on-top.md) in List pages (index pages): Totals over the list. Click one to see the rows behind it.
+- [Invoice form with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/form-beside-the-paper.md) in Invoice editors: Fill in a short form on the left and watch the finished invoice on the right.
+- [Aged receivables table](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/who-owes-by-age.md) in Payments in and reminders: One row per customer, one column per age of the debt. Press a figure to see its invoices.
+- [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 
 ## Tested by agents, not by people
 

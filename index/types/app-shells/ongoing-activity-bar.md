@@ -3,7 +3,7 @@
 
 A slim bar keeps a call, timer or upload in reach on every page.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/app-shells.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Anything that goes on while people work elsewhere in the product: calls, time tracking, players, recordings, long uploads.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People leave the page without losing the call or forgetting the timer; One press back to where it belongs; Stop, mute and pause are at hand everywhere
 - Costs: 48 px of every page for as long as it runs; Needs one place in the app that outlives page changes; Closing the browser tab still ends a call or an upload: the browser has to ask first
 - Seen in: Slack (a huddle runs on in its own window), Players and calls in a picture-in-picture window (MDN)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/ongoing-activity-bar.html (add `?state=timer`, `?state=upload`, `?state=upload-failed`, `?state=several-at-once`, `?state=sidebar`, `?state=window`, `?state=nothing-running`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/ongoing-activity-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/ongoing-activity-bar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/app-shells/app-shells/ongoing-activity-bar.html (add `?state=timer`, `?state=upload`, `?state=upload-failed`, `?state=several-at-once`, `?state=sidebar`, `?state=window`, `?state=nothing-running`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/app-shells/app-shells/previews/ongoing-activity-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/app-shells/app-shells/previews/ongoing-activity-bar-phone.jpg)
 
 ## Anatomy
 
@@ -80,13 +80,13 @@ The bar stands at the bottom, directly above the tab bar, 56 px high, with the n
 
 ## The same job elsewhere
 
-- phone: In an app the system shows it around the camera and on the lock screen, also outside your app. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/)
+- phone: In an app the system shows it around the camera and on the lock screen, also outside your app. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/)
 - tablet: The bar on top, or the small window in a corner.
 - watch: The running thing is the first screen: time and one large button to stop it.
 - car: Only calls and players: one line under the map with one large button.
 
 ## Also consider
 
-- [Sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sidebar-and-page.md): All places in a list at the left, the page at the right.
-- [Background upload queue](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/background-upload-queue.md) in File uploads: Uploads run in a small corner panel while you keep working on other pages.
-- [Layout with right side panel](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/with-a-side-helper.md): Notes, customer and history beside the page, in a panel you open and close.
+- [Sidebar layout](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/sidebar-and-page.md): All places in a list at the left, the page at the right.
+- [Background upload queue](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/background-upload-queue.md) in File uploads: Uploads run in a small corner panel while you keep working on other pages.
+- [Layout with right side panel](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/with-a-side-helper.md): Notes, customer and history beside the page, in a panel you open and close.

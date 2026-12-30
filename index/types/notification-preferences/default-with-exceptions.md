@@ -3,7 +3,7 @@
 
 One level for all projects, and a different one for the few that need it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences.md
 Rebuild it with the product's own components. 
 
 - Best for: Project tools, chat and code hosts, where people are in ten or more spaces and care about three
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Muting a loud project takes two presses; A new project is covered without doing anything; All exceptions are listed in one place, and reset in one press
 - Costs: A second layer: people must understand “same as all projects”; Exceptions are forgotten, and nobody wonders why a project is silent; Does not separate kinds inside a project unless you add a custom level
 - Seen in: GitLab (global, group and project levels), GitHub (watch level per repository), Jira (own rules for up to 50 spaces), Slack (channel exceptions)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/default-with-exceptions.html (add `?state=none`, `?state=choosing`, `?state=all-projects`, `?state=searching`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/default-with-exceptions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/default-with-exceptions-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/notification-preferences/default-with-exceptions.html (add `?state=none`, `?state=choosing`, `?state=all-projects`, `?state=searching`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/notification-preferences/previews/default-with-exceptions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/notification-preferences/previews/default-with-exceptions-phone.jpg)
 
 ## Anatomy
 
@@ -78,10 +78,10 @@ Project and customer on top, its level as a full-width button below. The menu co
 
 ## Also consider
 
-- [Notification level presets](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/three-levels.md): Pick one of three levels, and see which of last week’s news it lets through.
-- [Inherited settings with overrides](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
-- [Grouped notifications](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
-- Alternative to [Team notification recipients](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/team-recipients.md): Each work event with the people who are really told about it, and a warning when it is nobody.
+- [Notification level presets](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/three-levels.md): Pick one of three levels, and see which of last week’s news it lets through.
+- [Inherited settings with overrides](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
+- [Grouped notifications](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
+- Alternative to [Team notification recipients](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/team-recipients.md): Each work event with the people who are really told about it, and a warning when it is nobody.
 
 ## Tested by agents, not by people
 

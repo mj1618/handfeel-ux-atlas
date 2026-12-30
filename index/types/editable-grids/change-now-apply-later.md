@@ -3,7 +3,7 @@
 
 Changes are collected and marked, reviewed as old and new, then applied together.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md
 Rebuild it with the product's own components. 
 
 - Best for: Price lists, pay rates, tax and budgets: many changes that must be right and go live together.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing goes live by accident; Slips stand out: below cost, up 82%; All changes go live in the same moment, now or on a day; One Undo for the whole set
 - Costs: Two more steps for every small change; People forget to apply: the bar must stay in view; Others may change the same values meanwhile; Drafts have to be stored somewhere; Odd values are ticked already: a hurried Apply still sends them
 - Seen in: DevExpress grid, AG Grid, Syncfusion grid
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/change-now-apply-later.html (add `?state=untouched`, `?state=review`, `?state=scheduled`, `?state=applied`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/change-now-apply-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/change-now-apply-later-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/editable-grids/change-now-apply-later.html (add `?state=untouched`, `?state=review`, `?state=scheduled`, `?state=applied`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/editable-grids/previews/change-now-apply-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/editable-grids/previews/change-now-apply-later-phone.jpg)
 
 ## Anatomy
 
@@ -82,20 +82,20 @@ Rows are blocks with two boxes, price and reorder level; a changed box has an ac
 
 ## The same job elsewhere
 
-- phone: Rows with old and new, and the review as a full screen with one button at the bottom. See [Bulk edit form](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
+- phone: Rows with old and new, and the review as a full screen with one button at the bottom. See [Bulk edit form](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
 - tablet: The review stays open beside the table and grows with every change.
 - terminal: A plan and apply pair of commands: the first prints old and new, the second needs a yes.
 - watch: Only the approval: "8 price changes, up 4%", with Approve and Later.
 
 ## Also consider
 
-- [Unsaved changes bar](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/bar-when-changed.md) in Saving changes: A bar comes up with the first change: 3 unsaved changes, Discard, Save.
-- [Draft and publish](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
-- [Bulk edit form](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
-- [Inline cell editing](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/cell-by-cell.md): Looks like a normal table. Click a value to change it, and it saves itself.
-- Alternative to [Import preview](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/see-the-result-first.md) in Imports and exports: See the finished list before saving, with new, changed and troubled rows marked.
-- Alternative to [Paste and match by SKU or name](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/paste-and-match.md): Paste codes and new values in any order, and each value finds its own row.
-- Alternative to [Review changes by kind](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/changes-by-kind.md) in Imports and exports: Changes to records you already have are grouped by kind; tick the kinds to save.
+- [Unsaved changes bar](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/bar-when-changed.md) in Saving changes: A bar comes up with the first change: 3 unsaved changes, Discard, Save.
+- [Draft and publish](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
+- [Bulk edit form](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
+- [Inline cell editing](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/cell-by-cell.md): Looks like a normal table. Click a value to change it, and it saves itself.
+- Alternative to [Import preview](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/see-the-result-first.md) in Imports and exports: See the finished list before saving, with new, changed and troubled rows marked.
+- Alternative to [Paste and match by SKU or name](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/paste-and-match.md): Paste codes and new values in any order, and each value finds its own row.
+- Alternative to [Review changes by kind](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/changes-by-kind.md) in Imports and exports: Changes to records you already have are grouped by kind; tick the kinds to save.
 
 ## Tested by agents, not by people
 

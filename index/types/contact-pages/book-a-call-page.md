@@ -3,7 +3,7 @@
 
 Pick a free time with a named person, and they call you.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Sales, advice and anything that needs ten minutes of talking
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Ends with a fixed time instead of waiting for an answer; Both sides are prepared: the subject and the number are known; No messages back and forth to find a time
 - Costs: Needs real diaries that are kept up to date; Too much for a small question; The answer comes at the next free time, which can be days away
 - Seen in: Calendly, Doodle
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/book-a-call-page.html (add `?state=no-times`, `?state=booked`, `?state=just-taken`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/book-a-call-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/book-a-call-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/contact-pages/book-a-call-page.html (add `?state=no-times`, `?state=booked`, `?state=just-taken`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/contact-pages/previews/book-a-call-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/contact-pages/previews/book-a-call-page-phone.jpg)
 
 ## Anatomy
 
@@ -86,13 +86,13 @@ The person comes first in short, then the subject in one row, five days in one r
 
 ## Also consider
 
-- [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
-- [Next available slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
-- [Book a call](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/talk-to-someone.md) in Calls to action, newsletter and contact: The next free times with a named person as buttons: press one, leave a number, done.
-- [Contact channels grid](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-channels-grid.md): One card for each way to get in touch, with waiting time, hours and one button.
-- Alternative to [Booking calendar on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/booking-first-page.md) in Small business website pages: The next free times are on the first screen. Press one, add name and mobile, done.
-- Alternative to [Short form, we call back](https://mj1618.github.io/handfeel-ui-library/index/types/enquiry-forms/short-form-we-call-back.md) in Enquiry and quote request forms: Name, phone, one line and a time that suits. A named person calls you then.
-- Alternative to [Public booking page](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/public-booking-page.md) in Appointment booking pages: Four questions on one page; each folds to one line when it is answered.
+- [Calendar then time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
+- [Next available slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
+- [Book a call](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/talk-to-someone.md) in Calls to action, newsletter and contact: The next free times with a named person as buttons: press one, leave a number, done.
+- [Contact channels grid](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-channels-grid.md): One card for each way to get in touch, with waiting time, hours and one button.
+- Alternative to [Booking calendar on the home page](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/booking-first-page.md) in Small business website pages: The next free times are on the first screen. Press one, add name and mobile, done.
+- Alternative to [Short form, we call back](https://mj1618.github.io/handfeel-ux-library/index/types/enquiry-forms/short-form-we-call-back.md) in Enquiry and quote request forms: Name, phone, one line and a time that suits. A named person calls you then.
+- Alternative to [Public booking page](https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen/public-booking-page.md) in Appointment booking pages: Four questions on one page; each folds to one line when it is answered.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Add names, choose view, comment or edit, and see everyone who has access.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs.md
 Rebuild it with the product's own components. 
 
 - Best for: Documents, projects, reports and records shared with people you can name, inside and outside the company.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Exactly the people you chose, by name; One place to add, change and remove; Familiar from every document tool
 - Costs: The list goes stale when people change jobs; Slow for a large audience; Removing one member of a listed project is not enough; A copied link fails for everybody else
 - Seen in: Google Drive, Notion, Figma, Attio
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/people-and-roles.html (add `?state=open`, `?state=inviting`, `?state=wrong-address`, `?state=failed`, `?state=many`, `?state=removed`, `?state=view-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/people-and-roles.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/people-and-roles-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/share-dialogs/people-and-roles.html (add `?state=open`, `?state=inviting`, `?state=wrong-address`, `?state=failed`, `?state=many`, `?state=removed`, `?state=view-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/share-dialogs/previews/people-and-roles.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/share-dialogs/previews/people-and-roles-phone.jpg)
 
 ## Anatomy
 
@@ -95,15 +95,15 @@ A sheet from the bottom. The role moves under the field at full width, rows are 
 
 ## Also consider
 
-- [General access selector](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/audience-first.md): One sentence says who can open it. Choose a wider or narrower audience below.
-- [Access by source](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/where-access-comes-from.md): Shows how each person gets in: added, through the project, or by working here.
-- [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/invite-many.md) in Team members and invitations: Paste a list of addresses, check who it found, and send all invitations at once.
-- [Multi-select with chips](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/chips-in-the-field.md) in Multi-selects and tag inputs: Every pick becomes a removable chip inside the text field.
-- [Members table with roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/list-with-roles.md) in Team members and invitations: Everyone in one table. Change a role in the row, and see open invitations on top.
-- [Access that pauses when unused](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/pauses-when-unused.md): Shows when each person last opened it. After 90 days without use, access pauses.
-- Alternative to [Search and add to a list](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/rows-under-the-search.md) in Multi-selects and tag inputs: A search box on top; each pick becomes a row below with its own settings.
-- Alternative to [Avatar stack with list](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/stack-that-opens.md) in People and avatars: Overlapping avatars and “+9”; press them to see, add or remove everybody.
-- Alternative to [Paste a list of emails](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/paste-a-messy-list.md) in Multi-selects and tag inputs: Paste names and emails in any format; each becomes a chip, and bad ones are listed.
+- [General access selector](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/audience-first.md): One sentence says who can open it. Choose a wider or narrower audience below.
+- [Access by source](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/where-access-comes-from.md): Shows how each person gets in: added, through the project, or by working here.
+- [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/invite-many.md) in Team members and invitations: Paste a list of addresses, check who it found, and send all invitations at once.
+- [Multi-select with chips](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/chips-in-the-field.md) in Multi-selects and tag inputs: Every pick becomes a removable chip inside the text field.
+- [Members table with roles](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/list-with-roles.md) in Team members and invitations: Everyone in one table. Change a role in the row, and see open invitations on top.
+- [Access that pauses when unused](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/pauses-when-unused.md): Shows when each person last opened it. After 90 days without use, access pauses.
+- Alternative to [Search and add to a list](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/rows-under-the-search.md) in Multi-selects and tag inputs: A search box on top; each pick becomes a row below with its own settings.
+- Alternative to [Avatar stack with list](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/stack-that-opens.md) in People and avatars: Overlapping avatars and “+9”; press them to see, add or remove everybody.
+- Alternative to [Paste a list of emails](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/paste-a-messy-list.md) in Multi-selects and tag inputs: Paste names and emails in any format; each becomes a chip, and bad ones are listed.
 
 ## Tested by agents, not by people
 

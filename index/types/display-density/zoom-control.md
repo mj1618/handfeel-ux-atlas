@@ -3,7 +3,7 @@
 
 Minus, slider and plus under the sheet make everything in it smaller or larger.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/display-density.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/display-density.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sheets, plans, timelines and boards that are wider than the screen.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Any size between 50% and 200%; Fit all columns shows the whole year in one press; The layout keeps its shape
 - Costs: Text gets too small to read under about 70%; Three ways to do it need care: buttons, wheel and pinch; Easily confused with the browser’s zoom
 - Seen in: Excel, Slack (whole app)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/display-density/zoom-control.html (add `?state=small`, `?state=large`, `?state=fit`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/display-density/previews/zoom-control.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/display-density/previews/zoom-control-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/zoom-control.html (add `?state=small`, `?state=large`, `?state=fit`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/previews/zoom-control.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/previews/zoom-control-phone.jpg)
 
 ## Anatomy
 
@@ -73,6 +73,6 @@ The slider goes. Minus, percentage and plus stand in the middle under the sheet,
 
 ## Also consider
 
-- [Tables on small screens](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
-- [Density switch on the table](https://mj1618.github.io/handfeel-ui-library/index/types/display-density/density-switch.md): Compact, Standard or Comfortable: one press above the table changes the rows.
-- [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ui-library/index/types/gantt.md): Plan work over weeks and months, see what a change does, and tell people honestly where it stands.
+- [Tables on small screens](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
+- [Density switch on the table](https://mj1618.github.io/handfeel-ux-library/index/types/display-density/density-switch.md): Compact, Standard or Comfortable: one press above the table changes the rows.
+- [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-library/index/types/gantt.md): Plan work over weeks and months, see what a change does, and tell people honestly where it stands.

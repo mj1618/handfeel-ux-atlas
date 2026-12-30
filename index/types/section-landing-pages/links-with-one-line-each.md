@@ -3,7 +3,7 @@
 
 Every page of the area as a link, with one line that says what is inside.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/section-landing-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/section-landing-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Areas with about 8 to 25 pages, visited now and then or by many different people. Start here.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everything the area has is in one view, under a few headings; The line answers "is it this one?" before the press; Nothing to load, nothing to configure, works without rights to any figure
 - Costs: The daily task is no nearer than the yearly one; Says nothing about what waits; Needs somebody who writes good lines, and keeps them true
 - Seen in: Canada.ca topic pages, GOV.UK browse pages
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/section-landing-pages/links-with-one-line-each.html (add `?state=many`, `?state=limited`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/section-landing-pages/previews/links-with-one-line-each.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/section-landing-pages/previews/links-with-one-line-each-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/section-landing-pages/links-with-one-line-each.html (add `?state=many`, `?state=limited`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/section-landing-pages/previews/links-with-one-line-each.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/section-landing-pages/previews/links-with-one-line-each-phone.jpg)
 
 ## Anatomy
 
@@ -64,16 +64,16 @@ One column, groups below each other. Rows of 64px or more. The headings show tha
 
 ## The same job elsewhere
 
-- phone: A list of the pages with a line under each; opening one slides in, and the back arrow returns. See [Menu as the home screen](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/one-list-then-in.md) in Phone navigation: The first screen is a list of all places. Each one opens full screen, with Back.
+- phone: A list of the pages with a line under each; opening one slides in, and the back arrow returns. See [Menu as the home screen](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/one-list-then-in.md) in Phone navigation: The first screen is a list of all places. Each one opens full screen, with Back.
 - tablet: Two columns in landscape, one in portrait.
-- tv: One row per group, moved through with the arrows. See [List on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/stacked-lists-on-tv/)
-- kiosk: At most eight large rows and no groups. See [List on a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/stacked-lists-on-kiosk/component.json): Tap your name in a short list with big rows. Pages instead of scrolling, and letters when the list is long. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/stacked-lists-on-kiosk/)
+- tv: One row per group, moved through with the arrows. See [List on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/)
+- kiosk: At most eight large rows and no groups. See [List on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/stacked-lists-on-kiosk/component.json): Tap your name in a short list with big rows. Pages instead of scrolling, and letters when the list is long. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/stacked-lists-on-kiosk/)
 - voice: "In Finance you can ask for invoices, bills, bank or reports." Four names, then wait.
 
 ## Also consider
 
-- [The usual tasks, then all pages](https://mj1618.github.io/handfeel-ui-library/index/types/section-landing-pages/usual-tasks-first.md): Three to five large tasks on top, then every page of the area as a plain list.
-- [Reports by category](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/reports-by-category.md) in Report library pages: Every report is a line of text under a heading such as Sales or Money.
-- [Help topics grid](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/help-topics-grid.md) in Help centres, articles and portals: Eight topics as cards, each with the three articles people read most.
-- Alternative to [Action list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/action-list.md) in Lists and feeds: Each row is a job: what it is for, what is left of it, and an arrow to do it.
-- Alternative to [Grouped by what people want to do](https://mj1618.github.io/handfeel-ui-library/index/types/section-landing-pages/grouped-by-goal.md): Headings are goals such as "Get paid"; the links under them are the tasks.
+- [The usual tasks, then all pages](https://mj1618.github.io/handfeel-ux-library/index/types/section-landing-pages/usual-tasks-first.md): Three to five large tasks on top, then every page of the area as a plain list.
+- [Reports by category](https://mj1618.github.io/handfeel-ux-library/index/types/report-library-pages/reports-by-category.md) in Report library pages: Every report is a line of text under a heading such as Sales or Money.
+- [Help topics grid](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/help-topics-grid.md) in Help centres, articles and portals: Eight topics as cards, each with the three articles people read most.
+- Alternative to [Action list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/action-list.md) in Lists and feeds: Each row is a job: what it is for, what is left of it, and an arrow to do it.
+- Alternative to [Grouped by what people want to do](https://mj1618.github.io/handfeel-ux-library/index/types/section-landing-pages/grouped-by-goal.md): Headings are goals such as "Get paid"; the links under them are the tasks.

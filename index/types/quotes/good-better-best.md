@@ -3,7 +3,7 @@
 
 Three versions side by side, extras to tick, and a total that follows.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/quotes.md
 Rebuild it with the product's own components. 
 
 - Best for: Jobs with room for choice: repairs, renovation, events, websites, service plans.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A cheaper way to say yes; Shows what more money buys; Extras sell themselves without a call
 - Costs: Three versions to price; More to read before deciding; Badly chosen packages push people to the cheapest
 - Seen in: ServiceTitan, Qwilr, Bolster
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/good-better-best.html (add `?state=chosen`, `?state=extras`, `?state=accepted`, `?state=expired`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/previews/good-better-best.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/previews/good-better-best-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/quotes/good-better-best.html (add `?state=chosen`, `?state=extras`, `?state=accepted`, `?state=expired`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/quotes/previews/good-better-best.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/quotes/previews/good-better-best-phone.jpg)
 
 ## Anatomy
 
@@ -82,15 +82,15 @@ Cards stand under each other, cheapest first, so each reads as "the one before, 
 - tv: Three cards in a showroom, chosen with the remote. The quote then goes to a phone by a code.
 - voice: Names the three prices and what is different, one at a time, and sends the page.
 - kiosk: Large cards, one question per screen, print or send at the end.
-- Equivalent to [Service packages](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/packages-section.md) in Services sections and pages: Two to four fixed bundles side by side, each with its price and all that is in it.
+- Equivalent to [Service packages](https://mj1618.github.io/handfeel-ux-library/index/types/services-pages/packages-section.md) in Services sections and pages: Two to four fixed bundles side by side, each with its price and all that is in it.
 
 ## Also consider
 
-- [Quote that fits a budget](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/fit-to-budget.md): Type what you can spend, and see which lines change and what you give up.
-- [Pricing cards](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
-- [Comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
-- Alternative to [Services with prices](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/services-with-prices.md) in Services sections and pages: Each service with what is in it, what is not and its price; add some and see the total.
-- Alternative to [Quote builder with margin](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/lines-and-margin.md): Type the lines of a quote and see beside them what you earn. The customer never does.
+- [Quote that fits a budget](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/fit-to-budget.md): Type what you can spend, and see which lines change and what you give up.
+- [Pricing cards](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
+- [Comparison table](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
+- Alternative to [Services with prices](https://mj1618.github.io/handfeel-ux-library/index/types/services-pages/services-with-prices.md) in Services sections and pages: Each service with what is in it, what is not and its price; add some and see the total.
+- Alternative to [Quote builder with margin](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/lines-and-margin.md): Type the lines of a quote and see beside them what you earn. The customer never does.
 
 ## Tested by agents, not by people
 

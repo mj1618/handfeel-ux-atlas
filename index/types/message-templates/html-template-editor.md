@@ -3,7 +3,7 @@
 
 Write HTML with variables and conditions, with the finished email beside it and errors by line.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-templates.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-templates.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Developer products, large shops and agencies that need their own layout and conditions such as “if there is a technician”.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everything is possible: layout, conditions, defaults; Errors are found before publishing, with the line; Texts can be kept with the code
 - Costs: Only for people who read HTML; Emails need old-fashioned HTML that looks different in each mail program; Your later improvements do not reach a changed template
 - Seen in: Auth0 email templates with Liquid variables, conditions and filters
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/message-templates/html-template-editor.html (add `?state=draft`, `?state=with-problems`, `?state=no-technician`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/message-templates/previews/html-template-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/message-templates/previews/html-template-editor-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/message-templates/html-template-editor.html (add `?state=draft`, `?state=with-problems`, `?state=no-technician`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/message-templates/previews/html-template-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/message-templates/previews/html-template-editor-phone.jpg)
 
 ## Anatomy
 
@@ -73,7 +73,7 @@ Code and Preview are two halves behind a switch. The code scrolls sideways. Good
 
 ## Also consider
 
-- [Markdown editor with preview](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/markdown-with-preview.md) in Text and block editors: Type plain text with symbols such as ## on the left, and see the page on the right.
-- [Block email editor](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns/built-in-blocks.md) in Email campaigns and sequences: Build the email from blocks: add, drag and type right in it, with settings at the side.
-- [Version history](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/version-history.md) in Versions and suggested changes: Pick an earlier version from a list, see what changed, and restore all or one paragraph.
-- Alternative to [Block email builder](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates/block-email-builder.md): Build the email from a list of blocks: drag them, open one to change it, see it on computer or phone.
+- [Markdown editor with preview](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/markdown-with-preview.md) in Text and block editors: Type plain text with symbols such as ## on the left, and see the page on the right.
+- [Block email editor](https://mj1618.github.io/handfeel-ux-library/index/types/campaigns/built-in-blocks.md) in Email campaigns and sequences: Build the email from blocks: add, drag and type right in it, with settings at the side.
+- [Version history](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/version-history.md) in Versions and suggested changes: Pick an earlier version from a list, see what changed, and restore all or one paragraph.
+- Alternative to [Block email builder](https://mj1618.github.io/handfeel-ux-library/index/types/message-templates/block-email-builder.md): Build the email from a list of blocks: drag them, open one to change it, see it on computer or phone.

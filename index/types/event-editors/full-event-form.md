@@ -3,7 +3,7 @@
 
 One page with every field: title, time, repeat, place and notes, with the people beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-editors.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/event-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Meetings and appointments with other people, a room, notes or a repeat. The form behind “New event” and “Edit”.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everything can be seen and changed in one place; Says who is busy and which room is taken before anybody is invited; The same page creates and edits
 - Costs: Hides the calendar: you pick a time first and hear about clashes after; More to fill in for a small event; Long on a phone, with people last
 - Seen in: Google Calendar, Outlook on the web
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/full-event-form.html (add `?state=empty`, `?state=busy`, `?state=error`, `?state=all-day`, `?state=repeating`, `?state=saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/previews/full-event-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/previews/full-event-form-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-editors/full-event-form.html (add `?state=empty`, `?state=busy`, `?state=error`, `?state=all-day`, `?state=repeating`, `?state=saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-editors/previews/full-event-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-editors/previews/full-event-form-phone.jpg)
 
 ## Anatomy
 
@@ -86,20 +86,20 @@ One column: title, day, start and end side by side, the rest, and people last. C
 
 ## The same job elsewhere
 
-- phone: A full-height sheet with the same order, saved from the top or the bottom bar. See [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
+- phone: A full-height sheet with the same order, saved from the top or the bottom bar. See [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
 - tablet: The form as a panel beside the calendar in landscape, so the day stays in view.
-- watch: Only title by voice, day and time. The rest is added later. See [Date and time on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/date-time-fields-on-watch/component.json): Take a likely time with one tap, or turn the crown to set the day, hour and minute. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/date-time-fields-on-watch/)
+- watch: Only title by voice, day and time. The rest is added later. See [Date and time on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/date-time-fields-on-watch/component.json): Take a likely time with one tap, or turn the crown to set the day, hour and minute. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/date-time-fields-on-watch/)
 - voice: Asks only for what is missing, then reads the whole event back before it sends.
 
 ## Also consider
 
-- [Quick event popover](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/name-it-in-place.md): Click or drag in the calendar, type a title in the small box beside it, and press Enter.
-- [Meeting time finder](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/find-a-time-for-all.md): Add people and a length. It offers the best times and shows everybody’s day side by side.
-- [Two-column edit page](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/two-column-edit-page.md) in Form layouts: Main fields in a wide column, status, dates and owner in a narrow one beside it.
-- [Time picker with durations](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/times-that-make-sense.md) in Date and time fields: Start and end times, where each end time in the list shows how long it makes it.
-- Alternative to [Add to calendar button](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/add-to-calendar.md) in Event pages: One button opens a short menu: your web calendar, a calendar file, or follow all dates.
-- Alternative to [Attendee list inside an event](https://mj1618.github.io/handfeel-ui-library/index/types/group-bookings/attendees-in-an-event.md) in Classes and guest lists: Names with their answers inside the event card, with your own answer, adding and reminding.
-- Alternative to [Reminder schedule](https://mj1618.github.io/handfeel-ui-library/index/types/reminders/several-before-a-date.md) in Reminders and appointment reminders: Set once: a week before by email, a day before by text, an hour before in the app.
+- [Quick event popover](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/name-it-in-place.md): Click or drag in the calendar, type a title in the small box beside it, and press Enter.
+- [Meeting time finder](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/find-a-time-for-all.md): Add people and a length. It offers the best times and shows everybody’s day side by side.
+- [Two-column edit page](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/two-column-edit-page.md) in Form layouts: Main fields in a wide column, status, dates and owner in a narrow one beside it.
+- [Time picker with durations](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/times-that-make-sense.md) in Date and time fields: Start and end times, where each end time in the list shows how long it makes it.
+- Alternative to [Add to calendar button](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/add-to-calendar.md) in Event pages: One button opens a short menu: your web calendar, a calendar file, or follow all dates.
+- Alternative to [Attendee list inside an event](https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings/attendees-in-an-event.md) in Classes and guest lists: Names with their answers inside the event card, with your own answer, adding and reminding.
+- Alternative to [Reminder schedule](https://mj1618.github.io/handfeel-ux-library/index/types/reminders/several-before-a-date.md) in Reminders and appointment reminders: Set once: a week before by email, a day before by text, an hour before in the app.
 
 ## Tested by agents, not by people
 

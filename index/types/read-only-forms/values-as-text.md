@@ -3,7 +3,7 @@
 
 No boxes at all: each label with its value as text, and a copy button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/read-only-forms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who only look things up: sales seeing billing details, support seeing an account.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Fastest to read and to print; Long values wrap and are never cut off; Room to say "Not given" or "Hidden from your role"
 - Costs: A second layout to build beside the edit form; Nothing shows that this is a form somebody else can fill in, apart from the line
 - Seen in: GOV.UK
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/values-as-text.html (add `?state=long-values`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/previews/values-as-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/read-only-forms/previews/values-as-text-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/values-as-text.html (add `?state=long-values`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/previews/values-as-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/read-only-forms/previews/values-as-text-phone.jpg)
 
 ## Anatomy
 
@@ -72,6 +72,6 @@ The label stands small above its value. The copy button is 44 px at the right ed
 
 ## Also consider
 
-- [Grouped description list](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
-- [Copy and reveal fields](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/copy-and-reveal.md) in Details and inline editing: Each value has a Copy button. Secrets stay hidden until you press Show.
-- [Read-only and disabled fields](https://mj1618.github.io/handfeel-ui-library/index/types/read-only-forms/read-only-fields.md): The same form with quiet boxes: you can select and copy, but not type.
+- [Grouped description list](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
+- [Copy and reveal fields](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/copy-and-reveal.md) in Details and inline editing: Each value has a Copy button. Secrets stay hidden until you press Show.
+- [Read-only and disabled fields](https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms/read-only-fields.md): The same form with quiet boxes: you can select and copy, but not type.

@@ -3,7 +3,7 @@
 
 Type name:value and press Enter. Each pair becomes a small tag in the same box.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/key-value-editors.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/key-value-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Short labels to filter, group or split costs by: region:au-east, team:web.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A dozen pairs in the height of three rows; Suggests names, then the values used for that name; Fast without leaving the keyboard
 - Costs: The colon has to be learned; Long values make clumsy tags; Tags are harder to compare than a column of values
 - Seen in: Datadog
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/key-value-editors/pairs-as-tags.html (add `?state=empty`, `?state=choosing`, `?state=error`, `?state=many`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/key-value-editors/previews/pairs-as-tags.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/key-value-editors/previews/pairs-as-tags-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/key-value-editors/pairs-as-tags.html (add `?state=empty`, `?state=choosing`, `?state=error`, `?state=many`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/key-value-editors/previews/pairs-as-tags.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/key-value-editors/previews/pairs-as-tags-phone.jpg)
 
 ## Anatomy
 
@@ -78,6 +78,6 @@ Tags and crosses are 44 px high. The suggestions are as wide as they need under 
 
 ## Also consider
 
-- [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md): Let someone pick several things from a list, and see what they picked.
-- [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
-- [Choose from known names](https://mj1618.github.io/handfeel-ui-library/index/types/key-value-editors/known-names.md): Pick a name from a searchable list. The value gets the right control: menu, switch, number.
+- [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects.md): Let someone pick several things from a list, and see what they picked.
+- [Filters](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
+- [Choose from known names](https://mj1618.github.io/handfeel-ux-library/index/types/key-value-editors/known-names.md): Pick a name from a searchable list. The value gets the right control: menu, switch, number.

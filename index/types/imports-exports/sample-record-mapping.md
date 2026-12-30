@@ -3,7 +3,7 @@
 
 Check three finished records and fix what is wrong; all rows follow.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Mapping asks people to think in columns. Here they correct one real record as it will look, and the whole column follows. The program picks the three records that reveal most mistakes. Closest: Pimcore and FileMaker Pro step through source records while mapping, but the matching itself happens in lists of fields. It could fail when an oddity is in none of the three; the count of problem rows and "Show another customer" are there for that.
@@ -12,8 +12,8 @@ A new idea of this library, not seen in a product yet. Mapping asks people to th
 - Avoid when: Files that update many records, experts with wide files, or fields filled in only a few rows.
 - Gains: No talk of columns: one real person on the screen; Swapped names and wrong dates are obvious; Three yes answers instead of ten dropdowns
 - Costs: Tells how many rows change or fail, not which; they are repaired outside, in a file; Three records cannot show every oddity; Slow with 30 fields
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/sample-record-mapping.html (add `?state=wrong-columns`, `?state=checked`, `?state=choose`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/sample-record-mapping.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/sample-record-mapping-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/imports-exports/sample-record-mapping.html (add `?state=wrong-columns`, `?state=checked`, `?state=choose`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/imports-exports/previews/sample-record-mapping.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/imports-exports/previews/sample-record-mapping-phone.jpg)
 
 ## Anatomy
 
@@ -87,10 +87,10 @@ Made for it: one record fills the screen, the three are a row of numbers on top,
 
 ## Also consider
 
-- [Column mapping import](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/match-check-import.md): Each column of the file gets a dropdown for its field; then you fix the bad rows.
-- [Review changes by kind](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/changes-by-kind.md): Changes to records you already have are grouped by kind; tick the kinds to save.
-- [Import preview](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/see-the-result-first.md): See the finished list before saving, with new, changed and troubled rows marked.
-- Alternative to [Field mapping](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/match-the-fields.md) in Integrations, API keys and webhooks: Say which field goes where, and see a real record change as you choose.
+- [Column mapping import](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/match-check-import.md): Each column of the file gets a dropdown for its field; then you fix the bad rows.
+- [Review changes by kind](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/changes-by-kind.md): Changes to records you already have are grouped by kind; tick the kinds to save.
+- [Import preview](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/see-the-result-first.md): See the finished list before saving, with new, changed and troubled rows marked.
+- Alternative to [Field mapping](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/match-the-fields.md) in Integrations, API keys and webhooks: Say which field goes where, and see a real record change as you choose.
 
 ## Tested by agents, not by people
 

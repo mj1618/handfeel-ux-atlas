@@ -3,7 +3,7 @@
 
 The assistant offers one sentence to remember. You keep it, reword it or refuse it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions.md
 Rebuild it with the product's own components. 
 
 - Best for: Assistants that people use for months, about the same customers and habits.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing is stored that nobody saw; Wrong or badly worded facts are caught at the start; Later answers can name the sentence they used
 - Costs: One more thing to answer; Offered too often, it is ignored; Needs a list where everything can be found and deleted; Gives no control over what the assistant does
 - Seen in: Augment Code (Memory Review), ChatGPT (list of saved memories)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/remember-this.html (add `?state=reworded`, `?state=used`, `?state=refused`, `?state=replaces-old`, `?state=list`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/remember-this.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/remember-this-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-permissions/remember-this.html (add `?state=reworded`, `?state=used`, `?state=refused`, `?state=replaces-old`, `?state=list`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-permissions/previews/remember-this.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-permissions/previews/remember-this-phone.jpg)
 
 ## Anatomy
 
@@ -79,17 +79,17 @@ The card has the full width and the buttons share a row. The list fills the scre
 ## The same job elsewhere
 
 - phone: The same card. The list is a page in the settings, with Forget behind a swipe and a button.
-- home: “Shall I remember that you are away on Fridays?” Yes, or nothing. “Forget that” takes it back. See [Undo by voice at home](https://mj1618.github.io/handfeel-ui-library/components/home/confirmations-on-home/component.json): Say it, see what was heard and what changed, and say undo; only deleting all alarms asks first. [Demo](https://mj1618.github.io/handfeel-ui-library/components/home/confirmations-on-home/)
+- home: “Shall I remember that you are away on Fridays?” Yes, or nothing. “Forget that” takes it back. See [Undo by voice at home](https://mj1618.github.io/handfeel-ux-library/components/home/confirmations-on-home/component.json): Say it, see what was heard and what changed, and say undo; only deleting all alarms asks first. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/confirmations-on-home/)
 - watch: Not offered here. The sentence waits in the chat on the phone.
-- car: One short question by voice after the trip, not while driving. See [Confirm in a car](https://mj1618.github.io/handfeel-ui-library/components/car/confirmations-on-car/component.json): One short question with two large answers, by voice, knob or touch; no answer means nothing changes. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/confirmations-on-car/)
+- car: One short question by voice after the trip, not while driving. See [Confirm in a car](https://mj1618.github.io/handfeel-ux-library/components/car/confirmations-on-car/component.json): One short question with two large answers, by voice, knob or touch; no answer means nothing changes. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/confirmations-on-car/)
 
 ## Also consider
 
-- [Answer with citations](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
-- [Allow once or always](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/allow-once-or-always.md): A small question in the chat: allow this action once, always, or not at all.
-- [Prompt with visible assumptions](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/shows-its-assumptions.md) in Prompt boxes: While you type, it lists what it will use, marks what it assumed, and lets you change it.
-- [To-do cards and insights](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights.md): Tell people the few things worth doing or knowing, and let them act right there.
-- Alternative to [AI memory manager](https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings/ai-memory-manager.md) in AI settings: A list of all it remembers: find, correct or forget one, and a notice in the chat when it learns.
+- [Answer with citations](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
+- [Allow once or always](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/allow-once-or-always.md): A small question in the chat: allow this action once, always, or not at all.
+- [Prompt with visible assumptions](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/shows-its-assumptions.md) in Prompt boxes: While you type, it lists what it will use, marks what it assumed, and lets you change it.
+- [To-do cards and insights](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights.md): Tell people the few things worth doing or knowing, and let them act right there.
+- Alternative to [AI memory manager](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/ai-memory-manager.md) in AI settings: A list of all it remembers: find, correct or forget one, and a notice in the chat when it learns.
 
 ## Tested by agents, not by people
 

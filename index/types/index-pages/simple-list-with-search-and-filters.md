@@ -3,7 +3,7 @@
 
 A search box, one Filter button and plain rows. Nothing to set up.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/index-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/index-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Small products, lists under a few hundred, and people who come rarely
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Understood at first sight; The rows of the desk are nearly the rows of the phone: one layout to build and keep; First thing to build: tabs, figures or a preview can be added later without moving anything
 - Costs: The same filter is set by hand again and again; No column heads, so sorting hides in a menu and totals are harder to compare; No ticks: giving six orders to somebody else took 22 presses, against 4 with a saved view and ticks; Fewer facts in a row than a table shows
 - Seen in: GitHub issue lists
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/simple-list-with-search-and-filters.html (add `?state=filtered`, `?state=no-match`, `?state=first-use`, `?state=load-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/previews/simple-list-with-search-and-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/previews/simple-list-with-search-and-filters-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/index-pages/simple-list-with-search-and-filters.html (add `?state=filtered`, `?state=no-match`, `?state=first-use`, `?state=load-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/index-pages/previews/simple-list-with-search-and-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/index-pages/previews/simple-list-with-search-and-filters-phone.jpg)
 
 ## Anatomy
 
@@ -85,19 +85,19 @@ Almost the same page. Filter and order become square icon buttons beside the sea
 
 ## The same job elsewhere
 
-- phone: The same rows, two lines of text and one fact at the end. The search box slides away with the title. See [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
-- tablet: In landscape the list becomes the left pane and the record the right one. See [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- watch: Name and lateness only, ten rows, with the one action at the end of the list. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/)
-- car: Six large rows while driving, without search and filters. See [Driving-State List](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/)
+- phone: The same rows, two lines of text and one fact at the end. The search box slides away with the title. See [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- tablet: In landscape the list becomes the left pane and the record the right one. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- watch: Name and lateness only, ten rows, with the one action at the end of the list. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/)
+- car: Six large rows while driving, without search and filters. See [Driving-State List](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/)
 
 ## Also consider
 
-- [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
-- [Simple table with clickable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
-- [Table with saved view tabs](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-with-saved-view-tabs.md): Tabs over the table hold the filters people use every day, each with its count.
-- [Faceted filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
-- Alternative to [Orders table for business buyers](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/orders-table-for-business-buyers.md) in Order history pages: A table with buyer, reference, status, total and invoice, to filter, tick and export.
-- Alternative to [Template strip above recent files](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-strip-above-recent-files.md) in Template gallery pages: One row of starters above your recent projects; a press asks for a name, and it is made.
+- [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
+- [Table with saved view tabs](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/table-with-saved-view-tabs.md): Tabs over the table hold the filters people use every day, each with its count.
+- [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
+- Alternative to [Orders table for business buyers](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages/orders-table-for-business-buyers.md) in Order history pages: A table with buyer, reference, status, total and invoice, to filter, tick and export.
+- Alternative to [Template strip above recent files](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/template-strip-above-recent-files.md) in Template gallery pages: One row of starters above your recent projects; a press asks for a name, and it is made.
 
 ## Tested by agents, not by people
 

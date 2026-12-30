@@ -3,7 +3,7 @@
 
 Each service with what is in it, what is not and its price; add some and see the total.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/services-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/services-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accountants, cleaners, IT support, photographers: work with fixed or typical prices
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers the first question of every buyer; Shows limits before they become an argument; The request arrives as a list with a total
 - Costs: Competitors and existing clients read it too; Prices must be kept true; Odd cases do not fit the lines
 - Seen in: The Accountancy (packages and single services with prices)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/services-pages/services-with-prices.html (add `?state=nothing-added`, `?state=with-staff`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/services-pages/previews/services-with-prices.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/services-pages/previews/services-with-prices-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/services-pages/services-with-prices.html (add `?state=nothing-added`, `?state=with-staff`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/services-pages/previews/services-with-prices.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/services-pages/previews/services-with-prices-phone.jpg)
 
 ## Anatomy
 
@@ -71,13 +71,13 @@ One column. A bar at the bottom shows the first totals and “See your list”, 
 
 - phone: The total as a bar and the list as a sheet, as described under phone.
 - tablet: At a first meeting: both look at the list and tick it together.
-- email: The answer: the same lines as an offer to accept. See [Quote with e-signature](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/read-and-sign.md) in Quotes and approvals by customers: One page with the work and the price, and a box beside it to type or draw a signature.
-- print: A price list on one sheet, with the date it is valid from. See [Printed documents and PDFs](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents.md): Give somebody a page that is right on paper: complete, clear without the product, nothing cut off.
+- email: The answer: the same lines as an offer to accept. See [Quote with e-signature](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/read-and-sign.md) in Quotes and approvals by customers: One page with the work and the price, and a box beside it to type or draw a signature.
+- print: A price list on one sheet, with the date it is valid from. See [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents.md): Give somebody a page that is right on paper: complete, clear without the product, nothing cut off.
 
 ## Also consider
 
-- [Pricing and plan pickers](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md): Let someone compare plans, see the full price and choose or change one.
-- [Service and price list page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/service-and-price-list-page.md) in Small business website pages: Every service with its time and price. Add one or more, see the total, then pick a time.
-- [Good, better, best packages](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/good-better-best.md) in Quotes and approvals by customers: Three versions side by side, extras to tick, and a total that follows.
-- Alternative to [Single service page](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/single-service-page.md): One service in full: cost, what is in it, steps, who does it, with the enquiry beside it.
-- Alternative to [Service packages](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/packages-section.md): Two to four fixed bundles side by side, each with its price and all that is in it.
+- [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers.md): Let someone compare plans, see the full price and choose or change one.
+- [Service and price list page](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/service-and-price-list-page.md) in Small business website pages: Every service with its time and price. Add one or more, see the total, then pick a time.
+- [Good, better, best packages](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/good-better-best.md) in Quotes and approvals by customers: Three versions side by side, extras to tick, and a total that follows.
+- Alternative to [Single service page](https://mj1618.github.io/handfeel-ux-library/index/types/services-pages/single-service-page.md): One service in full: cost, what is in it, steps, who does it, with the enquiry beside it.
+- Alternative to [Service packages](https://mj1618.github.io/handfeel-ux-library/index/types/services-pages/packages-section.md): Two to four fixed bundles side by side, each with its price and all that is in it.

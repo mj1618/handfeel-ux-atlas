@@ -3,7 +3,7 @@
 
 Say “Yes, if”: tick what must be true, and the order goes out by itself once it is.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/approvals.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. With only yes and no, people wait for the last detail, or say yes in a comment that nothing checks. Here the approver sets limits and the product watches them. Closest: answers such as “up to 10%” in Power Automate, “approve with changes” in Filestage, automatic merging in GitHub. A search on 28 December 2026 found no business approval with conditions that complete it. It fails if conditions cannot be checked, or if they are added out of habit.
@@ -12,8 +12,8 @@ A new idea of this library, not seen in a product yet. With only yes and no, peo
 - Avoid when: All facts are known, so a plain yes will do, or nothing can be checked by the product.
 - Gains: The approver answers once and is not asked about details; No waiting for a small missing fact; A price that moves a little does not start the approval again; If something fails, only that comes back
 - Costs: Takes longer than a plain yes; The product must know prices, dates and answers; Free conditions depend on somebody who ticks them; New to most people; No question back: put Ask beside it if people need one
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/approve-with-conditions.html (add `?state=plain-yes`, `?state=waiting`, `?state=went-out`, `?state=came-back`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/previews/approve-with-conditions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/previews/approve-with-conditions-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/approvals/approve-with-conditions.html (add `?state=plain-yes`, `?state=waiting`, `?state=went-out`, `?state=came-back`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/approvals/previews/approve-with-conditions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/approvals/previews/approve-with-conditions-phone.jpg)
 
 ## Anatomy
 
@@ -93,11 +93,11 @@ The card runs from edge to edge. Each condition wraps: sentence, field, and belo
 
 ## Also consider
 
-- [Approve, reject or ask](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-no-or-ask.md): One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
-- [Default on no response](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/silence-means.md): The question says what happens, and when, if nobody answers in time.
-- [Condition rows with live count](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
-- [Auto-approval rules](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/auto-approval-rules.md) in Bills, receipts and expense claims: Set a limit for a supplier and see which past bills it would have approved.
-- Alternative to [Write hours down or up before billing](https://mj1618.github.io/handfeel-ui-library/index/types/hours-reports/adjust-before-billing.md) in Hours reports and unbilled work: Change the hours a customer pays for, line by line, with a reason; the log stays as it was.
+- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-no-or-ask.md): One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- [Default on no response](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/silence-means.md): The question says what happens, and when, if nobody answers in time.
+- [Condition rows with live count](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
+- [Auto-approval rules](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/auto-approval-rules.md) in Bills, receipts and expense claims: Set a limit for a supplier and see which past bills it would have approved.
+- Alternative to [Write hours down or up before billing](https://mj1618.github.io/handfeel-ux-library/index/types/hours-reports/adjust-before-billing.md) in Hours reports and unbilled work: Change the hours a customer pays for, line by line, with a reason; the log stays as it was.
 
 ## Tested by agents, not by people
 

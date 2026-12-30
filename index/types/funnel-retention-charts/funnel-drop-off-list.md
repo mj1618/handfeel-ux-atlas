@@ -3,7 +3,7 @@
 
 Pick a step to list the people who stopped there, with the last thing they did.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/funnel-retention-charts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/funnel-retention-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams who can write, call or help: trials, abandoned checkouts, applications, sales.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Ends in something you can do today; The last action often is the reason; A saved list stays up to date by itself
 - Costs: Needs names, and consent to write; Shows no proportions between the steps; Only as good as the actions you record
 - Seen in: PostHog, Shopify abandoned checkouts
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/funnel-retention-charts/funnel-drop-off-list.html (add `?state=one-reason`, `?state=people-picked`, `?state=written`, `?state=saved-list`, `?state=nobody-left`, `?state=visitors`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/funnel-retention-charts/previews/funnel-drop-off-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/funnel-retention-charts/previews/funnel-drop-off-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/funnel-retention-charts/funnel-drop-off-list.html (add `?state=one-reason`, `?state=people-picked`, `?state=written`, `?state=saved-list`, `?state=nobody-left`, `?state=visitors`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/funnel-retention-charts/previews/funnel-drop-off-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/funnel-retention-charts/previews/funnel-drop-off-list-phone.jpg)
 
 ## Anatomy
 
@@ -88,7 +88,7 @@ The strip of figures scrolls sideways with the chosen one in view. Reasons becom
 
 ## Also consider
 
-- [Funnel chart](https://mj1618.github.io/handfeel-ui-library/index/types/funnel-retention-charts/funnel-chart.md): One bar per step, shorter each time, with the number lost written between them.
-- [Inactive customer alerts](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/gone-quiet.md) in To-do cards and insights: Lists regulars who are late against their own habit, with the message ready to send.
-- [Deal list by next activity](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/list-by-next-step.md) in Sales pipelines: Deals listed by what to do next and when: overdue, today, nothing planned, later.
-- [Funnel analysis page](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen/funnel-analysis-page.md) in Analytics screens: Steps from top to bottom; press a loss to see who stopped there and what they saw last.
+- [Funnel chart](https://mj1618.github.io/handfeel-ux-library/index/types/funnel-retention-charts/funnel-chart.md): One bar per step, shorter each time, with the number lost written between them.
+- [Inactive customer alerts](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/gone-quiet.md) in To-do cards and insights: Lists regulars who are late against their own habit, with the message ready to send.
+- [Deal list by next activity](https://mj1618.github.io/handfeel-ux-library/index/types/pipelines/list-by-next-step.md) in Sales pipelines: Deals listed by what to do next and when: overdue, today, nothing planned, later.
+- [Funnel analysis page](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-screen/funnel-analysis-page.md) in Analytics screens: Steps from top to bottom; press a loss to see who stopped there and what they saw last.

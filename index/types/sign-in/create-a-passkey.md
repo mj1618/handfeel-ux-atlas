@@ -3,7 +3,7 @@
 
 Right after signing in, one offer: replace password and code with one touch next time.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products where most people still sign in with a password and you want fewer forgotten passwords and codes.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Asked at the moment when the long way was just felt; No new account and no new page: two presses in all; The password stays, so nothing can go wrong; "Not now" is counted, so nobody is asked for ever
 - Costs: Stands between people and what they came for; "Passkey" is still a new word for many; Each kind of device needs its own, unless they share one keychain; Support has to explain lost devices
 - Seen in: Google (advice for its own passkey journeys)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/create-a-passkey.html (add `?state=stopped`, `?state=created`, `?state=have-one`, `?state=not-now`, `?state=security`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/create-a-passkey.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/create-a-passkey-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/create-a-passkey.html (add `?state=stopped`, `?state=created`, `?state=have-one`, `?state=not-now`, `?state=security`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/previews/create-a-passkey.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/previews/create-a-passkey-phone.jpg)
 
 ## Anatomy
 
@@ -85,13 +85,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 - phone: The same offer. In an app it is a sheet over the first page.
 - watch: Not created there. The watch can confirm the touch for a computer beside it.
-- tv: No sensor: sign in with the passkey on the phone. See [QR code sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/scan-with-your-phone.md): Scan a code with a phone that is already signed in, and confirm there.
-- desktop: The place where passkeys are listed, added and removed later. See [Sign-in methods and password](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/sign-in-methods.md) in Profile and account security: One list of every way into the account, and the last one cannot be removed.
+- tv: No sensor: sign in with the passkey on the phone. See [QR code sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/scan-with-your-phone.md): Scan a code with a phone that is already signed in, and confirm there.
+- desktop: The place where passkeys are listed, added and removed later. See [Sign-in methods and password](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/sign-in-methods.md) in Profile and account security: One list of every way into the account, and the last one cannot be removed.
 
 ## Also consider
 
-- [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md): One button, then your fingerprint, face or screen lock.
-- [Sign-in methods and password](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/sign-in-methods.md) in Profile and account security: One list of every way into the account, and the last one cannot be removed.
-- [Two-factor setup](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/set-it-up.md) in Second factor and extra checks: Scan a QR code with your app, type one code to test it, save ten recovery codes.
-- [Keep me signed in on this device](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/remember-this-device.md): After sign-in it asks: stay signed in here for 30 days, or only this time?
-- Alternative to [Face or fingerprint](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/face-or-finger.md) in Second factor and extra checks: The device asks for your fingerprint or face. Its PIN and a security key also work.
+- [Passkey sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/passkey-first.md): One button, then your fingerprint, face or screen lock.
+- [Sign-in methods and password](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/sign-in-methods.md) in Profile and account security: One list of every way into the account, and the last one cannot be removed.
+- [Two-factor setup](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/set-it-up.md) in Second factor and extra checks: Scan a QR code with your app, type one code to test it, save ten recovery codes.
+- [Keep me signed in on this device](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/remember-this-device.md): After sign-in it asks: stay signed in here for 30 days, or only this time?
+- Alternative to [Face or fingerprint](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/face-or-finger.md) in Second factor and extra checks: The device asks for your fingerprint or face. Its PIN and a security key also work.

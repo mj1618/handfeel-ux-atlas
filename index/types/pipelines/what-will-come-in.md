@@ -3,7 +3,7 @@
 
 One column per month against its goal. Drag a deal to the month it will close.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pipelines.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pipelines.md
 Rebuild it with the product's own components. 
 
 - Best for: Sales leads and owners who plan money, stock or staff on what will be signed.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows the gap to the goal for each month; A new date shows its effect at once; Deals with a passed date stand out
 - Costs: Only as good as the dates; Says little about what to do next; Goals have to be set by somebody
 - Seen in: Pipedrive, HubSpot
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/what-will-come-in.html (add `?state=dates-changed`, `?state=no-goal`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/what-will-come-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/what-will-come-in-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/pipelines/what-will-come-in.html (add `?state=dates-changed`, `?state=no-goal`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/pipelines/previews/what-will-come-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/pipelines/previews/what-will-come-in-phone.jpg)
 
 ## Anatomy
 
@@ -77,19 +77,19 @@ Months stand below each other, each with its figure, bar and gap. A press opens 
 ## The same job elsewhere
 
 - phone: Months as rows with bars; open one to see its deals.
-- tv: This month against its goal, large, on the sales office wall. See [Figures on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/stat-tiles-on-tv/)
-- watch: Won this month and what is left to the goal. See [Figures on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/)
+- tv: This month against its goal, large, on the sales office wall. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/)
+- watch: Won this month and what is left to the goal. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/)
 - voice: How does January look? 80,600 committed of 90,000. Three more are likely.
 
 ## Also consider
 
-- [Budget vs actual table](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/plan-and-real.md) in Budgets and cash forecasts: Each line shows budget, spent so far and where it ends in June; the worst gaps come first.
-- [Bar chart with targets](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/against-the-plan.md) in Bar and share charts: Every bar has a mark for its own plan; what is missing or over is written out.
-- [Forecast chart with range](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/what-may-come.md) in Line charts and trends: The line goes on past today as a dashed line inside a band that gets wider.
-- [Pipeline board](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/board-by-stage.md): One column per stage with its total. Drag a deal to the next column.
-- Alternative to [Team deal review](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/team-deal-review.md) in CRM screens: For each seller, only the deals worth talking about, why, and what you agree on.
-- Alternative to [Pipeline changes this week](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/what-changed.md): A chart from last week's total to today's. Press a step to see its deals.
-- Alternative to [Funnel what-if sliders](https://mj1618.github.io/handfeel-ui-library/index/types/funnel-retention-charts/funnel-what-if.md) in Funnels and retention: Drag one step up to its best month and see how many more customers that would bring.
+- [Budget vs actual table](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/plan-and-real.md) in Budgets and cash forecasts: Each line shows budget, spent so far and where it ends in June; the worst gaps come first.
+- [Bar chart with targets](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/against-the-plan.md) in Bar and share charts: Every bar has a mark for its own plan; what is missing or over is written out.
+- [Forecast chart with range](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/what-may-come.md) in Line charts and trends: The line goes on past today as a dashed line inside a band that gets wider.
+- [Pipeline board](https://mj1618.github.io/handfeel-ux-library/index/types/pipelines/board-by-stage.md): One column per stage with its total. Drag a deal to the next column.
+- Alternative to [Team deal review](https://mj1618.github.io/handfeel-ux-library/index/types/crm-screen/team-deal-review.md) in CRM screens: For each seller, only the deals worth talking about, why, and what you agree on.
+- Alternative to [Pipeline changes this week](https://mj1618.github.io/handfeel-ux-library/index/types/pipelines/what-changed.md): A chart from last week's total to today's. Press a step to see its deals.
+- Alternative to [Funnel what-if sliders](https://mj1618.github.io/handfeel-ux-library/index/types/funnel-retention-charts/funnel-what-if.md) in Funnels and retention: Drag one step up to its best month and see how many more customers that would bring.
 
 ## Tested by agents, not by people
 

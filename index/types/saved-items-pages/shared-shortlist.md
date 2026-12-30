@@ -3,7 +3,7 @@
 
 Several people say yes or no and comment on each item until one is chosen.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Couples, families, teams and groups that choose one thing together
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Ends the chat with twelve links in it; Everybody sees who said what, and why; One person closes it, so it does end
 - Costs: Only works if the others answer; Needs invitations, rights and guests without an account; One question per list: the rest of what you saved is elsewhere
 - Seen in: Airbnb shared wishlists, Rightmove Shared Lists, Amazon Lists with invited people
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/shared-shortlist.html (add `?state=invited`, `?state=chosen`, `?state=nobody-yet`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/previews/shared-shortlist.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/previews/shared-shortlist-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/saved-items-pages/shared-shortlist.html (add `?state=invited`, `?state=chosen`, `?state=nobody-yet`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/saved-items-pages/previews/shared-shortlist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/saved-items-pages/previews/shared-shortlist-phone.jpg)
 
 ## Anatomy
 
@@ -81,16 +81,16 @@ Small picture with name, price and facts beside it. Yes and No share the full wi
 
 ## The same job elsewhere
 
-- phone: One candidate fills the screen, swipe right for yes and left for no, with both as buttons below. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/)
+- phone: One candidate fills the screen, swipe right for yes and left for no, with both as buttons below. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
 - tablet: Lies on the table: everybody votes in turn on the same screen, with their own colour.
 - tv: Pictures large on the television, votes come from the phones.
 - email: The invitation shows the pictures with Yes and No under each. A press counts and opens the list.
 
 ## Also consider
 
-- [Shortlist comparison page](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/shortlist-comparison-page.md): Saved things of one kind stand side by side, with the facts that decide in rows.
-- [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md) in Sharing and access: Add names, choose view, comment or edit, and see everyone who has access.
-- [Ranked list by votes](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/ranked-list-by-votes.md) in Directory pages: Entries are numbered by votes, for the week, the month or the year.
+- [Shortlist comparison page](https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages/shortlist-comparison-page.md): Saved things of one kind stand side by side, with the facts that decide in rows.
+- [Invite people with roles](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/people-and-roles.md) in Sharing and access: Add names, choose view, comment or edit, and see everyone who has access.
+- [Ranked list by votes](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/ranked-list-by-votes.md) in Directory pages: Entries are numbered by votes, for the week, the month or the year.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Someone without a seat asks where they are stuck; the owner says yes with the price in view.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/seats-licences.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/seats-licences.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams where most people can read for free and a few pay the bill.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Seats go to people who need one for something; The owner has reason and price in one place; The locked place becomes a way on
 - Costs: The member waits for an answer; The owner gets messages; Somebody has to look after open requests
 - Seen in: Figma, Mattermost, Whimsical
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/seats-licences/seat-requests.html (add `?state=asked`, `?state=free-seat`, `?state=approved`, `?state=declined`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/seats-licences/previews/seat-requests.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/seats-licences/previews/seat-requests-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/seat-requests.html (add `?state=asked`, `?state=free-seat`, `?state=approved`, `?state=declined`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/previews/seat-requests.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/previews/seat-requests-phone.jpg)
 
 ## Anatomy
 
@@ -72,12 +72,12 @@ Two different phones: the member sees the locked page, the owner a card with bot
 ## The same job elsewhere
 
 - phone: A notification to the owner: "Sam asks for a seat, $24.00 a month", with Yes and Not now.
-- watch: The same with two buttons. The sum is on the first screen. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
+- watch: The same with two buttons. The sum is on the first screen. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
 - voice: "Sam asks for a seat for 24 dollars a month. Shall I say yes?".
 
 ## Also consider
 
-- [Approve, reject or ask](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
-- [Locked feature with upgrade](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/locked-but-visible.md) in Usage and limits: A paid feature stays in its place and shows part of your own data, with a trial or a request.
-- [Approve new members](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/approve-new-members.md) in Team members and invitations: People who asked to join, each with who they are, a role to give, and Accept or Decline.
-- Alternative to [Floating licences](https://mj1618.github.io/handfeel-ui-library/index/types/seats-licences/floating-licences.md): A few licences shared by many: see who has one, take a free one or wait in line.
+- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- [Locked feature with upgrade](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/locked-but-visible.md) in Usage and limits: A paid feature stays in its place and shows part of your own data, with a trial or a request.
+- [Approve new members](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/approve-new-members.md) in Team members and invitations: People who asked to join, each with who they are, a role to give, and Accept or Decline.
+- Alternative to [Floating licences](https://mj1618.github.io/handfeel-ux-library/index/types/seats-licences/floating-licences.md): A few licences shared by many: see who has one, take a free one or wait in line.

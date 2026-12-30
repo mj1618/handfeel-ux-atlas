@@ -3,7 +3,7 @@
 
 When the button scrolls away, a slim bar with price and button stays in view.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/cart-pay-buttons.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/cart-pay-buttons.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Product pages longer than two screens, and nearly every product page on a phone
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The button is there in the moment of deciding; Name, choice and price stay in view; No way back to the top
 - Costs: Takes 60 px from every screen; Two buttons that must always agree; Can cover fields and messages
 - Seen in: Shopify themes
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/cart-pay-buttons/sticky-add-to-cart-bar.html (add `?state=choose-first`, `?state=bar-showing`, `?state=in-cart`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/cart-pay-buttons/previews/sticky-add-to-cart-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/cart-pay-buttons/previews/sticky-add-to-cart-bar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/cart-pay-buttons/sticky-add-to-cart-bar.html (add `?state=choose-first`, `?state=bar-showing`, `?state=in-cart`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/cart-pay-buttons/previews/sticky-add-to-cart-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/cart-pay-buttons/previews/sticky-add-to-cart-bar-phone.jpg)
 
 ## Anatomy
 
@@ -70,9 +70,9 @@ At the bottom above the safe area, button at the right under the thumb. The name
 
 - phone: The bottom bar of the shop’s app, above the tab bar or in its place.
 - tablet: Upright as on a phone, sideways the buy block itself stays beside the text.
-- Equivalent to [In stock with delivery date](https://mj1618.github.io/handfeel-ui-library/index/types/stock-delivery-messages/in-stock-with-arrival-day.md) in Stock and delivery date messages: One line says it is in stock, which day it arrives, and until when to order.
+- Equivalent to [In stock with delivery date](https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages/in-stock-with-arrival-day.md) in Stock and delivery date messages: One line says it is in stock, which day it arrives, and until when to order.
 
 ## Also consider
 
-- [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/gallery-with-sticky-buy-box.md) in Product pages: Pictures at the left. Price, choices and button stay in view at the right.
-- [App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md): Move around the product and still have room for the work.
+- [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/gallery-with-sticky-buy-box.md) in Product pages: Pictures at the left. Price, choices and button stay in view at the right.
+- [App shells](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells.md): Move around the product and still have room for the work.

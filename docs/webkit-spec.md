@@ -2,7 +2,7 @@
 
 ## 0. What this is for
 
-handfeel-ui-library is a **UX index**. Agents write their own code from scratch and do it well; what costs them time is finding out, again and
+handfeel-ux-library is a **UX index**. Agents write their own code from scratch and do it well; what costs them time is finding out, again and
 again, which ways exist to do a page, a layout or a component, and which one suits the job. This index answers that in one look:
 
 > "I need a bank reconciliation screen / a launcher / a sign-in / a settings page. What are the genuinely different ways to do it,

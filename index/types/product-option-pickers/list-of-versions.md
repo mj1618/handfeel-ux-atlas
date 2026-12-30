@@ -3,7 +3,7 @@
 
 Each line is one whole version with its stock and price; choose one line.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-option-pickers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-option-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Few versions, versions with their own prices, and buyers who know what they need.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing impossible can be chosen; Stock and price of all versions in one look; One press for the whole choice
 - Costs: Long as soon as options multiply; Colours are read, not seen; Less inviting for clothing
 - Seen in: Shops for parts and supplies, Ticket shops
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/product-option-pickers/list-of-versions.html (add `?state=chosen`, `?state=in-stock-only`, `?state=sold-out`, `?state=nothing-found`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-option-pickers/previews/list-of-versions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-option-pickers/previews/list-of-versions-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-option-pickers/list-of-versions.html (add `?state=chosen`, `?state=in-stock-only`, `?state=sold-out`, `?state=nothing-found`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-option-pickers/previews/list-of-versions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-option-pickers/previews/list-of-versions-phone.jpg)
 
 ## Anatomy
 
@@ -70,12 +70,12 @@ Same lines, 48 px high. A small picture on top. With up to 12 lines let the page
 ## The same job elsewhere
 
 - phone: The same list over the full width.
-- desktop: A table with amounts, when several are bought at once. See [Variant order table](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/variant-order-table.md) in Product pages: Every size and colour is a row. Type how many of each, then add all at once.
+- desktop: A table with amounts, when several are bought at once. See [Variant order table](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/variant-order-table.md) in Product pages: Every size and colour is a row. Type how many of each, then add all at once.
 - terminal: A numbered list: type the number.
 - kiosk: Large lines with the shelf number.
 
 ## Also consider
 
-- [Variant order table](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/variant-order-table.md) in Product pages: Every size and colour is a row. Type how many of each, then add all at once.
-- [Radio button list](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
-- [Option dropdowns](https://mj1618.github.io/handfeel-ui-library/index/types/product-option-pickers/option-dropdowns.md): One menu per option; each line shows its stock and price.
+- [Variant order table](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/variant-order-table.md) in Product pages: Every size and colour is a row. Type how many of each, then add all at once.
+- [Radio button list](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
+- [Option dropdowns](https://mj1618.github.io/handfeel-ux-library/index/types/product-option-pickers/option-dropdowns.md): One menu per option; each line shows its stock and price.

@@ -3,7 +3,7 @@
 
 Goal, people, budget and ad on one page, with the ad and an estimate beside them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/journey-builders.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/journey-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A shop or a local business that advertises one offer to one group of people.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everything can be seen before any money is spent; The estimate moves with each change, so budget makes sense; Few words to learn
 - Costs: One audience and one ad; Specialists miss bids and placements by hand; The estimate needs data from the ad network
 - Seen in: Google Ads, LinkedIn, HighLevel
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/journey-builders/ad-campaign-one-page.html (add `?state=known`, `?state=too-narrow`, `?state=missing`, `?state=in-review`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/journey-builders/previews/ad-campaign-one-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/journey-builders/previews/ad-campaign-one-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/journey-builders/ad-campaign-one-page.html (add `?state=known`, `?state=too-narrow`, `?state=missing`, `?state=in-review`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/journey-builders/previews/ad-campaign-one-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/journey-builders/previews/ad-campaign-one-page-phone.jpg)
 
 ## Anatomy
 
@@ -82,6 +82,6 @@ One column. The ad and the estimate stand below the form; the total and Publish 
 
 ## Also consider
 
-- [Campaign, ad set and ad tree](https://mj1618.github.io/handfeel-ui-library/index/types/journey-builders/campaign-ad-set-ad-tree.md): Campaigns hold ad sets, ad sets hold ads; choose one in the tree and edit it beside.
-- [Campaign checklist setup](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns/who-what-when.md) in Email campaigns and sequences: One page with five parts, To, From, Subject, Email, Send time, each marked ready or missing.
-- [Journey builder canvas](https://mj1618.github.io/handfeel-ui-library/index/types/journey-builders/journey-canvas.md): Messages, waits and checks as cards on a canvas; drag one in, and paths split and meet again.
+- [Campaign, ad set and ad tree](https://mj1618.github.io/handfeel-ux-library/index/types/journey-builders/campaign-ad-set-ad-tree.md): Campaigns hold ad sets, ad sets hold ads; choose one in the tree and edit it beside.
+- [Campaign checklist setup](https://mj1618.github.io/handfeel-ux-library/index/types/campaigns/who-what-when.md) in Email campaigns and sequences: One page with five parts, To, From, Subject, Email, Send time, each marked ready or missing.
+- [Journey builder canvas](https://mj1618.github.io/handfeel-ux-library/index/types/journey-builders/journey-canvas.md): Messages, waits and checks as cards on a canvas; drag one in, and paths split and meet again.

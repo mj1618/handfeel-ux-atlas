@@ -3,7 +3,7 @@
 
 Press a pin and all its facts open beside the map, or in a sheet on a phone.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/map-parts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/map-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long details, going from place to place, and every map on a phone.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Room for all facts and buttons; Pins next to the chosen one stay in view; Arrows go through all places in order
 - Costs: The eye goes from the map to the side; Takes 380 px of the map; The sheet needs a drag and a button
 - Seen in: Google Maps, Apple Maps
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/map-parts/map-side-panel.html (add `?state=closed`, `?state=loading`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/map-parts/previews/map-side-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/map-parts/previews/map-side-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/map-side-panel.html (add `?state=closed`, `?state=loading`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/previews/map-side-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/previews/map-side-panel-phone.jpg)
 
 ## Anatomy
 
@@ -70,12 +70,12 @@ A sheet from below with two heights, moved by drag or by a press on the handle. 
 
 ## The same job elsewhere
 
-- phone: A sheet with three heights over a live map. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/)
+- phone: A sheet with three heights over a live map. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/)
 - tablet: The side panel in landscape, the sheet in portrait.
 - car: A card at the side with name, distance and Go, nothing to scroll.
 
 ## Also consider
 
-- [Map pop-up](https://mj1618.github.io/handfeel-ui-library/index/types/map-parts/map-popup.md): Press a pin and a small card with the facts stands on it.
-- [Split list and map](https://mj1618.github.io/handfeel-ui-library/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
-- [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md): View or edit one record without leaving the page.
+- [Map pop-up](https://mj1618.github.io/handfeel-ux-library/index/types/map-parts/map-popup.md): Press a pin and a small card with the facts stands on it.
+- [Split list and map](https://mj1618.github.io/handfeel-ux-library/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
+- [Drawers and sheets](https://mj1618.github.io/handfeel-ux-library/index/types/drawers.md): View or edit one record without leaving the page.

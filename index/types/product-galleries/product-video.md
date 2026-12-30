@@ -3,7 +3,7 @@
 
 Short upright films of the product in use; choose a size and add it while you watch.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clothes, cosmetics, tools and toys: things people want to see on somebody or at work before they buy.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows size, movement and use, which pictures cannot; From wanting to basket without leaving the film; The same films work on the home page, in lists and in messages
 - Costs: Films have to be made, cut upright and given words; Heavy to load: only the first picture may load with the page; Somebody in a hurry learns less from it than from good pictures
 - Seen in: Shopify shops with Advantage Shoppable Videos or WhyNot, Firework, Tolstoy
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/product-video.html (add `?state=floating`, `?state=watching`, `?state=choosing-size`, `?state=ended`, `?state=not-loaded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/previews/product-video.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/previews/product-video-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/product-video.html (add `?state=floating`, `?state=watching`, `?state=choosing-size`, `?state=ended`, `?state=not-loaded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/previews/product-video.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/previews/product-video-phone.jpg)
 
 ## Anatomy
 
@@ -85,7 +85,7 @@ In the page the films move sideways, one and a half in view. The player fills th
 
 ## Also consider
 
-- [Gallery with video and 360-degree view](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries/pictures-and-video.md): A short film and a turning view stand among the pictures, each clearly marked.
-- [Videos inside a page](https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages.md): Watch a short video about something without losing the page.
-- [Shop the look page](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/shop-the-look-page.md) in Product lists and shop filters: A furnished room with numbers on it. Buy one thing in it, or all of them.
-- [Featured product](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/one-featured-product.md) in Related products and add-ons: One product inside another page, with a large picture, its choices, price and buy button.
+- [Gallery with video and 360-degree view](https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries/pictures-and-video.md): A short film and a turning view stand among the pictures, each clearly marked.
+- [Videos inside a page](https://mj1618.github.io/handfeel-ux-library/index/types/videos-in-pages.md): Watch a short video about something without losing the page.
+- [Shop the look page](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/shop-the-look-page.md) in Product lists and shop filters: A furnished room with numbers on it. Buy one thing in it, or all of them.
+- [Featured product](https://mj1618.github.io/handfeel-ux-library/index/types/related-products/one-featured-product.md) in Related products and add-ons: One product inside another page, with a large picture, its choices, price and buy button.

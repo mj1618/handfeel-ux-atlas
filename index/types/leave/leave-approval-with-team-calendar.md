@@ -3,7 +3,7 @@
 
 The request drawn on the team's calendar, with how many people are in each day.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/leave.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/leave.md
 Rebuild it with the product's own components. 
 
 - Best for: Managers of teams that need a minimum number of people: support, shops, care, warehouses.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The question that matters, are enough people in, is answered in words on top; Two requests for the same days are seen together, not one after the other; Offering other dates is as quick as declining; Every answer can be undone on the spot
 - Costs: Needs a number to compare with: somebody must set the minimum; A large team makes a tall grid; Counts heads, not skills: five people in may still be the wrong five
 - Seen in: Vacation Tracker, Breathe, Timetastic
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/leave-approval-with-team-calendar.html (add `?state=too-few-people`, `?state=suggest-dates`, `?state=approved`, `?state=declined`, `?state=all-answered`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/previews/leave-approval-with-team-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/previews/leave-approval-with-team-calendar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/leave/leave-approval-with-team-calendar.html (add `?state=too-few-people`, `?state=suggest-dates`, `?state=approved`, `?state=declined`, `?state=all-answered`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/leave/previews/leave-approval-with-team-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/leave/previews/leave-approval-with-team-calendar-phone.jpg)
 
 ## Anatomy
 
@@ -78,18 +78,18 @@ One request fills the screen, with "All requests" on top. The calendar drops wee
 ## The same job elsewhere
 
 - phone: One request on a screen, weekdays only, and three buttons at the thumb.
-- watch: The request with the verdict, "5 in, 5 needed", then Approve or Later. A clash is only shown, and answered on the phone. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/notification-centres-on-watch/)
-- tablet: List and request side by side, as on the desktop. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/)
+- watch: The request with the verdict, "5 in, 5 needed", then Approve or Later. A clash is only shown, and answered on the phone. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/)
+- tablet: List and request side by side, as on the desktop. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/)
 - email: The verdict, the three facts, and buttons that open the request. The calendar as a small table of days and numbers.
 - chat: A card for the manager with verdict and Approve. "Other dates" opens the page.
 
 ## Also consider
 
-- [Approve, reject or ask](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
-- [Approvals inbox](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
-- [Team absence calendar](https://mj1618.github.io/handfeel-ui-library/index/types/leave/team-absence-calendar.md): A row per person across four weeks, with a bar when they are away. Or a list by day.
-- Alternative to [Manager team dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/hr-screen/manager-team-dashboard.md) in HR screens: What a team lead must settle, most urgent first and answered in place; beside it, who is in today.
-- Alternative to [Request with day calendar](https://mj1618.github.io/handfeel-ui-library/index/types/staff-booking-lists/request-beside-the-calendar.md) in Bookings list for staff: The wanted time is drawn into that day, with what is in the way and who else is free.
+- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- [Approvals inbox](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
+- [Team absence calendar](https://mj1618.github.io/handfeel-ux-library/index/types/leave/team-absence-calendar.md): A row per person across four weeks, with a bar when they are away. Or a list by day.
+- Alternative to [Manager team dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/hr-screen/manager-team-dashboard.md) in HR screens: What a team lead must settle, most urgent first and answered in place; beside it, who is in today.
+- Alternative to [Request with day calendar](https://mj1618.github.io/handfeel-ux-library/index/types/staff-booking-lists/request-beside-the-calendar.md) in Bookings list for staff: The wanted time is drawn into that day, with what is in the way and who else is free.
 
 ## Tested by agents, not by people
 

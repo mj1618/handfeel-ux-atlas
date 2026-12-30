@@ -3,7 +3,7 @@
 
 Open a mail, press Make a rule, and pick which others like it should go the same way.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/mail-rules.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Everybody. It is the first way to a rule in any mail product, with the editor behind it.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing to look up: sender, company and subject are filled in; Three presses from annoyance to rule; Can be offered at the right moment, after moving the third one by hand
 - Costs: Only four kinds of rule; Easy to choose too wide a sentence: the count has to warn; People forget which rules they made, so a list is still needed
 - Seen in: Gmail, Outlook, Fastmail
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-rules/rule-from-a-message.html (add `?state=closed`, `?state=after-moving`, `?state=rule-exists`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-rules/previews/rule-from-a-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-rules/previews/rule-from-a-message-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/rule-from-a-message.html (add `?state=closed`, `?state=after-moving`, `?state=rule-exists`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/rule-from-a-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/rule-from-a-message-phone.jpg)
 
 ## Anatomy
 
@@ -80,6 +80,6 @@ The panel takes the place of the message, with a cross at the top. Make a rule s
 
 ## Also consider
 
-- [Email rules editor](https://mj1618.github.io/handfeel-ui-library/index/types/mail-rules/email-rules-editor.md): When these conditions are true, do this: with a list of rules and a test on your own mail.
-- [New sender screener](https://mj1618.github.io/handfeel-ui-library/index/types/mail-rules/new-sender-screener.md): The first time somebody writes, you say yes or no. After that they get in, or never again.
-- [Manage subscriptions by sender](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/manage-by-sender.md) in Inbox pages: One row per sender with how much they send. Unsubscribe or clear all their mail in one press.
+- [Email rules editor](https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules/email-rules-editor.md): When these conditions are true, do this: with a list of rules and a test on your own mail.
+- [New sender screener](https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules/new-sender-screener.md): The first time somebody writes, you say yes or no. After that they get in, or never again.
+- [Manage subscriptions by sender](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/manage-by-sender.md) in Inbox pages: One row per sender with how much they send. Unsubscribe or clear all their mail in one press.

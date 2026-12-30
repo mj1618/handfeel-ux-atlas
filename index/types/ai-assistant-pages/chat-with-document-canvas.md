@@ -3,7 +3,7 @@
 
 The text it writes opens beside the chat, and you can edit it there yourself.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: A text, table, page or program that goes through many small changes before it is used
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: There is one newest version and it is always in the same place; Change a word by typing it, not by describing it; Versions can be compared and taken back, so trying costs nothing
 - Costs: Two places to look at while an answer comes; On a phone only one of the two fits; The hardest to build: versions, comparing, and what happens to your own words when the machine writes again
 - Seen in: Claude (artifacts), ChatGPT (canvas; since replaced by writing blocks in the answer)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/chat-with-document-canvas.html (add `?state=writing`, `?state=compared`, `?state=edited`, `?state=new`, `?state=limit`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/previews/chat-with-document-canvas.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/previews/chat-with-document-canvas-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-assistant-pages/chat-with-document-canvas.html (add `?state=writing`, `?state=compared`, `?state=edited`, `?state=new`, `?state=limit`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-assistant-pages/previews/chat-with-document-canvas.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-assistant-pages/previews/chat-with-document-canvas-phone.jpg)
 
 ## Anatomy
 
@@ -91,21 +91,21 @@ One at a time, with a switch at the top: Chat, Document. Finishing a version nev
 ## The same job elsewhere
 
 - phone: Document first, chat as a sheet from the bottom that covers half: ask, watch the text change above it, pull it down.
-- tablet: Side by side when held wide. Some wishes become a control on the document itself, such as a slider for how simple the text is. See [Reading Level Slider](https://mj1618.github.io/handfeel-ui-library/components/desktop/reading-level-slider/component.json): Drag a vertical slider to rewrite a whole document from kindergarten to graduate school, then step back. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/reading-level-slider/)
+- tablet: Side by side when held wide. Some wishes become a control on the document itself, such as a slider for how simple the text is. See [Reading Level Slider](https://mj1618.github.io/handfeel-ux-library/components/desktop/reading-level-slider/component.json): Drag a vertical slider to rewrite a whole document from kindergarten to graduate school, then step back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/reading-level-slider/)
 - foldable: The document on one half, the chat and the keyboard on the other; closed, it is the switch of the phone.
-- terminal: The change is shown as lines added and taken out, and you say yes, no or what to do instead. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ui-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/plan-approval-prompt/)
+- terminal: The change is shown as lines added and taken out, and you say yes, no or what to do instead. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/)
 
 ## Also consider
 
-- [Chat with a history sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/chat-with-history-sidebar.md): One conversation fills the page. All earlier ones are in a list at the side.
-- [AI project workspace](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/ai-project-workspace.md): One page holds the files, instructions and chats of one project.
-- [Writing and filling-in help](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help.md): Let someone get help with words or form fields right where they type, and stay in charge of the result.
-- [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
-- [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.
-- [Chat with document canvas](https://mj1618.github.io/handfeel-ui-library/index/types/ai-screen/chat-with-document-canvas.md) in AI product pages: Talk at the left, the document grows at the right, and every change is marked until you keep it.
-- Alternative to [AI chat answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/chat-answer.md) in AI answers and sources: Your question, then a written answer you can stop, retry, copy or ask differently.
-- Alternative to [Rewrite selected text](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/change-what-you-marked.md) in Writing and filling-in help: Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
-- Alternative to [Select and request a change](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/select-and-request-change.md) in Versions and suggested changes: Select words, say what should change, and see old and new right there before you use it.
+- [Chat with a history sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/chat-with-history-sidebar.md): One conversation fills the page. All earlier ones are in a list at the side.
+- [AI project workspace](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/ai-project-workspace.md): One page holds the files, instructions and chats of one project.
+- [Writing and filling-in help](https://mj1618.github.io/handfeel-ux-library/index/types/writing-help.md): Let someone get help with words or form fields right where they type, and stay in charge of the result.
+- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
+- [Text and block editors](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.
+- [Chat with document canvas](https://mj1618.github.io/handfeel-ux-library/index/types/ai-screen/chat-with-document-canvas.md) in AI product pages: Talk at the left, the document grows at the right, and every change is marked until you keep it.
+- Alternative to [AI chat answer](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/chat-answer.md) in AI answers and sources: Your question, then a written answer you can stop, retry, copy or ask differently.
+- Alternative to [Rewrite selected text](https://mj1618.github.io/handfeel-ux-library/index/types/writing-help/change-what-you-marked.md) in Writing and filling-in help: Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
+- Alternative to [Select and request a change](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/select-and-request-change.md) in Versions and suggested changes: Select words, say what should change, and see old and new right there before you use it.
 
 ## Tested by agents, not by people
 

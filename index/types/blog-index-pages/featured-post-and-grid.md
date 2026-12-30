@@ -3,7 +3,7 @@
 
 One large post at the top, then all others as cards with pictures.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Company blogs and magazines with a real picture for most posts and a new one every week or two
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The choice is made for people in a hurry: read this one; Looks full and alive with as few as three posts; Pictures tell a customer story from a tax guide before a word is read
 - Costs: The big post is not always the newest: today’s post can be a small card below the first screen; Few titles on a screen: comparing ten posts takes two or three screens; Every post needs a picture that is worth the space; Whatever is older than the first page is hard to come across
 - Seen in: The GitHub Blog, Stripe blog
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/featured-post-and-grid.html (add `?state=few-posts`, `?state=no-picture`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/previews/featured-post-and-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/previews/featured-post-and-grid-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/blog-index-pages/featured-post-and-grid.html (add `?state=few-posts`, `?state=no-picture`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/blog-index-pages/previews/featured-post-and-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/blog-index-pages/previews/featured-post-and-grid-phone.jpg)
 
 ## Anatomy
 
@@ -85,7 +85,7 @@ One column. The featured picture goes across the page with topic, title and summ
 
 ## The same job elsewhere
 
-- phone: One large post, then rows with a square picture on the left. See [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
+- phone: One large post, then rows with a square picture on the left. See [Uniform card grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
 - tablet: Upright: featured post stacked, cards in two columns. On its side as on a desk.
 - tv: The featured post as a full-width banner with one button, and below it one row per topic that moves with left and right.
 - watch: Only the title and minutes of the newest post, with Read later on the phone.
@@ -93,13 +93,13 @@ One column. The featured picture goes across the page with topic, title and summ
 
 ## Also consider
 
-- [Blog with category sections](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/sections-by-topic.md): Each category has its own row with three chosen posts and a link to all.
-- [News front page](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/newspaper-front-page.md): Stories in different sizes, placed by an editor: the biggest matters most.
-- [Blog list by year](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/dated-text-list.md): All posts as plain dated rows under their year, with no pictures.
-- [Bento grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/planned-mosaic.md) in Card grids: A few tiles of different sizes; the biggest one matters most.
-- Alternative to [Large lead article](https://mj1618.github.io/handfeel-ui-library/index/types/article-cards/large-lead-article.md) in Article cards, lists and related articles: One article large, three small ones beside it; the size says which matters most.
-- Alternative to [Customer story index with filters](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/story-index-with-filters.md) in Case study and customer story pages: Lists all stories as cards; filter by trade, size and use to find one like you.
-- Alternative to [Curated collections directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/curated-collections-directory.md) in Directory pages: An editor's themed picks come first, each with a reason. Categories follow.
+- [Blog with category sections](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages/sections-by-topic.md): Each category has its own row with three chosen posts and a link to all.
+- [News front page](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages/newspaper-front-page.md): Stories in different sizes, placed by an editor: the biggest matters most.
+- [Blog list by year](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages/dated-text-list.md): All posts as plain dated rows under their year, with no pictures.
+- [Bento grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/planned-mosaic.md) in Card grids: A few tiles of different sizes; the biggest one matters most.
+- Alternative to [Large lead article](https://mj1618.github.io/handfeel-ux-library/index/types/article-cards/large-lead-article.md) in Article cards, lists and related articles: One article large, three small ones beside it; the size says which matters most.
+- Alternative to [Customer story index with filters](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages/story-index-with-filters.md) in Case study and customer story pages: Lists all stories as cards; filter by trade, size and use to find one like you.
+- Alternative to [Curated collections directory](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/curated-collections-directory.md) in Directory pages: An editor's themed picks come first, each with a reason. Categories follow.
 
 ## Tested by agents, not by people
 

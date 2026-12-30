@@ -3,7 +3,7 @@
 
 One small sheet with the form in the middle of an almost empty, softly lit page.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-page-designs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-page-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tools people open every day, and careful work: health, law, finance, notes, admin, anything confidential.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing competes with the form; the eye lands on it at once; Works for any brand, and hardly ages; Same sheet for every later step: code, new password, company sign-in
 - Costs: Without one fine detail it looks like every default page; Says little about what the product is; Depends on exact spacing and type; small mistakes show
 - Seen in: Linear: mark, one line and a short stack of buttons on an empty page, Basecamp: a small white card on a barely tinted ground, the mark above it, Squarespace: plain page, small title, thin fields, nothing else
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-page-designs/quiet-centred-sign-in.html (add `?state=wrong`, `?state=forgot`, `?state=signed-in`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-page-designs/previews/quiet-centred-sign-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-page-designs/previews/quiet-centred-sign-in-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-page-designs/quiet-centred-sign-in.html (add `?state=wrong`, `?state=forgot`, `?state=signed-in`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-page-designs/previews/quiet-centred-sign-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-page-designs/previews/quiet-centred-sign-in-phone.jpg)
 
 ## Anatomy
 
@@ -86,10 +86,10 @@ At 390 px the sheet fills the width less 16 px on each side, with 24 px inside; 
 ## The same job elsewhere
 
 - phone: The sheet nearly fills the screen, the light still falls across it.
-- tv: Keep the look, replace the form by a code to scan. See [QR code sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/scan-with-your-phone.md) in Sign-in: Scan a code with a phone that is already signed in, and confirm there.
+- tv: Keep the look, replace the form by a code to scan. See [QR code sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/scan-with-your-phone.md) in Sign-in: Scan a code with a phone that is already signed in, and confirm there.
 
 ## Also consider
 
-- [Split with picture](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-page-designs/split-picture-sign-in.md): Form on one half, one large picture of the business on the other, meeting at a shared edge.
-- [A look at the product behind](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-page-designs/product-peek-sign-in.md): The real product fills the page, sharp and readable, and the form lies on it as one of its own objects.
-- [Email and password sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/email-and-password.md) in Sign-in: Type email and password in one form, then sign in.
+- [Split with picture](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-page-designs/split-picture-sign-in.md): Form on one half, one large picture of the business on the other, meeting at a shared edge.
+- [A look at the product behind](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-page-designs/product-peek-sign-in.md): The real product fills the page, sharp and readable, and the form lies on it as one of its own objects.
+- [Email and password sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/email-and-password.md) in Sign-in: Type email and password in one form, then sign in.

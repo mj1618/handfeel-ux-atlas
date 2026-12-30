@@ -3,7 +3,7 @@
 
 Every page with its title and description in one table. Filter what is missing, type, press Enter.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/site-settings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/site-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sites of 20 pages and more, after a move or when somebody takes over
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows at once what is missing, too long or doubled; Titles next to each other show repetition; Fast from the keyboard
 - Costs: No picture of the result; Long on a phone; Invites to write in bulk, without looking at the page
 - Seen in: Yoast bulk editor, SEO audits in site tools, Shop admins with bulk edit
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/seo-table-all-pages.html (add `?state=missing`, `?state=all-good`, `?state=nothing-found`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/previews/seo-table-all-pages.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/previews/seo-table-all-pages-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/seo-table-all-pages.html (add `?state=missing`, `?state=all-good`, `?state=nothing-found`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/previews/seo-table-all-pages.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/previews/seo-table-all-pages-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ Each page is a block: name and check on top, then title and description as open 
 
 ## Also consider
 
-- [Search and share preview](https://mj1618.github.io/handfeel-ui-library/index/types/site-settings/search-and-share-preview.md): Title, description and picture at the left. The search result and share cards at the right.
-- [Inline cell editing](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
-- [Always-open input column](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/one-column-open.md) in Editable tables: One column is a row of open fields: type, Enter, type, Enter, down the list.
+- [Search and share preview](https://mj1618.github.io/handfeel-ux-library/index/types/site-settings/search-and-share-preview.md): Title, description and picture at the left. The search result and share cards at the right.
+- [Inline cell editing](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
+- [Always-open input column](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/one-column-open.md) in Editable tables: One column is a row of open fields: type, Enter, type, Enter, down the list.

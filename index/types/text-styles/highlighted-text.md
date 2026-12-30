@@ -3,7 +3,7 @@
 
 Marks the words that match a search, or what a reader selected to keep.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-styles.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-styles.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Search results, long documents, study and research, reviews
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The word is found without reading; Readers can come back to what mattered; Works on text of any length
 - Costs: Loses its force when more than a tenth is marked; Own highlights have to survive changes of the text
 - Seen in: Hypothesis shows a small menu at the selection and saves at once, Readwise Reader highlights with H, Mantine and Algolia mark search matches
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/text-styles/highlighted-text.html (add `?state=no-match`, `?state=nothing-marked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/text-styles/previews/highlighted-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/text-styles/previews/highlighted-text-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-styles/highlighted-text.html (add `?state=no-match`, `?state=nothing-marked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-styles/previews/highlighted-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-styles/previews/highlighted-text-phone.jpg)
 
 ## Anatomy
 
@@ -79,7 +79,7 @@ Search field on its own line, count and arrows below it. Hold a word to select, 
 
 ## Also consider
 
-- [Find in page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/finds-in-place.md) in Search and results: Nothing is hidden: every match is marked, and arrows jump from one to the next.
-- [Matching passages inside each document](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/matching-passages-inside-documents.md) in Search results pages: Each document lists the places where your words stand. Press one to open it there.
-- [Article with margin notes (sidenotes)](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/article-with-margin-notes.md) in Article and blog post pages: Footnotes stand in the margin, next to the line they belong to.
-- [PDF viewer with thumbnails](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/paper-with-pages.md) in File viewers, galleries and players: Pages scroll one under another; small pages, contents and search results sit at the side.
+- [Find in page](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/finds-in-place.md) in Search and results: Nothing is hidden: every match is marked, and arrows jump from one to the next.
+- [Matching passages inside each document](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/matching-passages-inside-documents.md) in Search results pages: Each document lists the places where your words stand. Press one to open it there.
+- [Article with margin notes (sidenotes)](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/article-with-margin-notes.md) in Article and blog post pages: Footnotes stand in the margin, next to the line they belong to.
+- [PDF viewer with thumbnails](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/paper-with-pages.md) in File viewers, galleries and players: Pages scroll one under another; small pages, contents and search results sit at the side.

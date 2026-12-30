@@ -3,7 +3,7 @@
 
 Prove your age with a look at the camera, a photo of your ID or an ID app.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/entry-gates.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/entry-gates.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Content, chats and goods for adults where the law asks for real checks.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Real evidence; Most people need no ID and give no name; Everybody has at least one way that works
 - Costs: A guess from the face can be out by about two years; Some people have no camera, no ID, or do not want either; A supplier has to be paid and trusted
 - Seen in: Yoti, Google accounts (photo of an ID), Roblox and other communities
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/entry-gates/age-by-face-or-id.html (add `?state=face-scan`, `?state=close-to-18`, `?state=under-18`, `?state=passed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/entry-gates/previews/age-by-face-or-id.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/entry-gates/previews/age-by-face-or-id-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/age-by-face-or-id.html (add `?state=face-scan`, `?state=close-to-18`, `?state=under-18`, `?state=passed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/previews/age-by-face-or-id.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/previews/age-by-face-or-id-phone.jpg)
 
 ## Anatomy
 
@@ -78,15 +78,15 @@ The same. The camera fills the width. The ID app opens by itself on the same pho
 
 ## The same job elsewhere
 
-- phone: The ID app on the same phone sends only “over 18”. See [Share from a digital ID](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/digital-id-wallet.md) in Identity verification (ID and selfie): Your ID app sends only the facts asked for, after you agree with face or PIN.
-- desktop: Scan a code and use the camera of the phone. See [Continue on your phone (QR code)](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/continue-on-phone.md) in Identity verification (ID and selfie): Scan a code, take the photos on your phone, and the computer carries on by itself.
+- phone: The ID app on the same phone sends only “over 18”. See [Share from a digital ID](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/digital-id-wallet.md) in Identity verification (ID and selfie): Your ID app sends only the facts asked for, after you agree with face or PIN.
+- desktop: Scan a code and use the camera of the phone. See [Continue on your phone (QR code)](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/continue-on-phone.md) in Identity verification (ID and selfie): Scan a code, take the photos on your phone, and the computer carries on by itself.
 - tv: A code on the screen, the check on the phone.
 - kiosk: Camera at the till, a member of staff for the close cases.
 
 ## Also consider
 
-- [Share from a digital ID](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/digital-id-wallet.md) in Identity verification (ID and selfie): Your ID app sends only the facts asked for, after you agree with face or PIN.
-- [ID photo capture](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/id-photo-capture.md) in Identity verification (ID and selfie): Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.
-- [Age check by date of birth](https://mj1618.github.io/handfeel-ui-library/index/types/entry-gates/age-by-birth-date.md): Asks when you were born, without saying which age is needed.
-- [Selfie match with your ID](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/selfie-match.md) in Identity verification (ID and selfie): Look into an oval and turn your head once. It compares you with your ID photo.
-- Alternative to [Over 18? Yes or no](https://mj1618.github.io/handfeel-ui-library/index/types/entry-gates/age-yes-or-no.md): One question and two buttons: yes, I am 18 or older, or no.
+- [Share from a digital ID](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/digital-id-wallet.md) in Identity verification (ID and selfie): Your ID app sends only the facts asked for, after you agree with face or PIN.
+- [ID photo capture](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/id-photo-capture.md) in Identity verification (ID and selfie): Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.
+- [Age check by date of birth](https://mj1618.github.io/handfeel-ux-library/index/types/entry-gates/age-by-birth-date.md): Asks when you were born, without saying which age is needed.
+- [Selfie match with your ID](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/selfie-match.md) in Identity verification (ID and selfie): Look into an oval and turn your head once. It compares you with your ID photo.
+- Alternative to [Over 18? Yes or no](https://mj1618.github.io/handfeel-ux-library/index/types/entry-gates/age-yes-or-no.md): One question and two buttons: yes, I am 18 or older, or no.

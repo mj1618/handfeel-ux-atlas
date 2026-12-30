@@ -3,7 +3,7 @@
 
 The total is large; the price per kilo, metre or sheet stands under it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/price-displays.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/price-displays.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Food, cleaning, paper, building material, pet food: the same thing in many sizes
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Sizes and brands can be compared at once; Shows when the large pack is the dearer one; Required for food in many countries
 - Costs: A second figure on every card; Somebody has to keep the contents of each pack right; Unfamiliar units help nobody
 - Seen in: Grocery shops
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/price-displays/price-per-unit.html (add `?state=best-size`, `?state=bigger-is-dearer`, `?state=sorted-by-unit`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/price-displays/previews/price-per-unit.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/price-displays/previews/price-per-unit-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/price-displays/price-per-unit.html (add `?state=best-size`, `?state=bigger-is-dearer`, `?state=sorted-by-unit`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/price-displays/previews/price-per-unit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/price-displays/previews/price-per-unit-phone.jpg)
 
 ## Anatomy
 
@@ -74,5 +74,5 @@ In a list the price per unit goes under the name and the total stays on the righ
 
 ## Also consider
 
-- [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
-- [Quantity calculator](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/quantity-calculator.md) in Product pages: Type the size of your room. The page says how many boxes you need and what they cost.
+- [Comparisons](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
+- [Quantity calculator](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/quantity-calculator.md) in Product pages: Type the size of your room. The page says how many boxes you need and what they cost.

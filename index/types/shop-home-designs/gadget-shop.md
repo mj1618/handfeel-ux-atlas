@@ -3,7 +3,7 @@
 
 A dark bench of machines you can switch on: the only colour on the page is their own light.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-designs.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A small range of devices with a face worth looking at, such as audio, lamps, keyboards, cameras or tools, sold on how they are made and used.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The product explains itself: people work the real controls before buying; Very strong pictures from few products, and one accent never has to be invented; The shop's rule, half a watt, is seen in the header all the way down
 - Costs: Each product needs its own large drawing or render, in an on and an off state; Long text on black tires the eye, so there is room for little of it; Dark, glowing pages are common for devices; without a real idea it looks like everybody
 - Seen in: Teenage Engineering (one device alone on black, line-drawn menu), Analogue (device in the dark, lit by its own screens and leds), Fractal Design (black opening picture of light, products after it)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/shop-home-designs/gadget-shop.html (add `?state=off`, `?state=bag`, `?state=error`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/shop-home-designs/previews/gadget-shop.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/shop-home-designs/previews/gadget-shop-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/shop-home-designs/gadget-shop.html (add `?state=off`, `?state=bag`, `?state=error`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/shop-home-designs/previews/gadget-shop.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/shop-home-designs/previews/gadget-shop-phone.jpg)
 
 ## Anatomy
 
@@ -93,6 +93,6 @@ Headline, price and button come first, then the radio cropped to its right half 
 
 ## Also consider
 
-- [Bold streetwear shop](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-designs/bold-streetwear-shop.md): A clothing drop floats in a swimming pool; loud signs, tile letters, and sizes you press to buy.
-- [Dense catalogue shop](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-designs/catalogue-shop.md): A printed parts catalogue: thirty line drawings with numbers and prices, and yellow for what you picked.
-- [Dark product landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/dark-product-landing-page.md) in Landing page designs: A near-black page where the live product is the only light: fine lines, small type, one big headline.
+- [Bold streetwear shop](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-designs/bold-streetwear-shop.md): A clothing drop floats in a swimming pool; loud signs, tile letters, and sizes you press to buy.
+- [Dense catalogue shop](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-designs/catalogue-shop.md): A printed parts catalogue: thirty line drawings with numbers and prices, and yellow for what you picked.
+- [Dark product landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/dark-product-landing-page.md) in Landing page designs: A near-black page where the live product is the only light: fine lines, small type, one big headline.

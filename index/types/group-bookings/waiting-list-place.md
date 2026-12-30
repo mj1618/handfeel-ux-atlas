@@ -3,7 +3,7 @@
 
 Shows your place in line, and lets you choose: book me in, or ask me first.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/group-bookings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Full classes, courses and tours where people cancel in the last days.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People know where they stand and what will happen; Nobody is booked in at a moment when cancelling already costs; Places are filled without a call
 - Costs: Two rules to explain; Answers by text need a phone number
 - Seen in: Mindbody, [solidcore], Stone’s Throw Yoga
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/group-bookings/waiting-list-place.html (add `?state=full`, `?state=next-in-line`, `?state=offered`, `?state=got-a-place`, `?state=missed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/group-bookings/previews/waiting-list-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/group-bookings/previews/waiting-list-place-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/waiting-list-place.html (add `?state=full`, `?state=next-in-line`, `?state=offered`, `?state=got-a-place`, `?state=missed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/waiting-list-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/waiting-list-place-phone.jpg)
 
 ## Anatomy
 
@@ -79,5 +79,5 @@ The same, one column. The offer opens from the text message.
 
 ## Also consider
 
-- [Class timetable with Book buttons](https://mj1618.github.io/handfeel-ui-library/index/types/group-bookings/class-timetable.md): A week of days on top, the classes of one day below, each with places left and one button.
-- [Waitlist for an earlier time](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/earlier-time-waitlist.md) in Booking pages and time slots: Book a time now; when an earlier one opens, see both and choose to move or keep.
+- [Class timetable with Book buttons](https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings/class-timetable.md): A week of days on top, the classes of one day below, each with places left and one button.
+- [Waitlist for an earlier time](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/earlier-time-waitlist.md) in Booking pages and time slots: Book a time now; when an earlier one opens, see both and choose to move or keep.

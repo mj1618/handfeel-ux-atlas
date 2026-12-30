@@ -3,7 +3,7 @@
 
 Everything that is said stands beside the video. Search it, press a sentence, hear it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/video-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/video-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Meetings, interviews, sales calls, webinars and lectures, where people look for one thing that was said
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A word finds the moment in seconds; Can be read without sound, and faster than it is spoken; A quote is copied together with a link to its second; Works for people who do not hear
 - Costs: The video gets about half the width; An everyday word gives too many places: "free" has 13; Wrong words are there for all to see, so somebody has to correct names and figures; A wall of text for somebody who only wants to watch; What comes next is one small row
 - Seen in: Vimeo, YouTube
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/player-with-transcript.html (add `?state=following`, `?state=searched`, `?state=no-words`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/player-with-transcript.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/player-with-transcript-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/video-pages/player-with-transcript.html (add `?state=following`, `?state=searched`, `?state=no-words`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/video-pages/previews/player-with-transcript.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/video-pages/previews/player-with-transcript-phone.jpg)
 
 ## Anatomy
 
@@ -89,16 +89,16 @@ The player stays at the top, the search field sticks under it, and the text scro
 - tablet: Two panes in landscape, text under the player in portrait.
 - eink: The transcript as an article with times, for reading without the film.
 - voice: Ask "where do they talk about returns" and the player goes there.
-- desktop: Meeting notes in which each line leads back to what was said. See [Ink Authorship Notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/ink-authorship-notes/component.json): Meeting notes that keep your words in dark ink and AI words in grey, with a lens on each line to see its source. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/ink-authorship-notes/)
-- Equivalent to [Video lesson with outline](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/video-lesson-with-outline.md) in Lesson pages: The video on top, its transcript, practice and notes in tabs, all lessons beside it.
+- desktop: Meeting notes in which each line leads back to what was said. See [Ink Authorship Notes](https://mj1618.github.io/handfeel-ux-library/components/desktop/ink-authorship-notes/component.json): Meeting notes that keep your words in dark ink and AI words in grey, with a lens on each line to see its source. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/ink-authorship-notes/)
+- Equivalent to [Video lesson with outline](https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages/video-lesson-with-outline.md) in Lesson pages: The video on top, its transcript, practice and notes in tabs, all lessons beside it.
 
 ## Also consider
 
-- [Recording with chapters](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/chaptered-recording-page.md): The recording is a list of named parts with pictures. Press one to play only that.
-- [Player with timed comments](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-timed-comments.md): Comments hang at their second: faces on the time line, the talk beside the video.
-- [Audio player with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.
-- Alternative to [Video with chapters beside it](https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages/video-beside-chapters.md) in Videos inside a page: The parts of the film stand beside it with name and time; press one to start there.
-- Alternative to [Subtitles and captions with a style panel](https://mj1618.github.io/handfeel-ui-library/index/types/media-players/subtitles-and-captions.md) in Audio and video players: Speech and sounds as words on the video. Choose language, size and background beside it.
+- [Recording with chapters](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/chaptered-recording-page.md): The recording is a list of named parts with pictures. Press one to play only that.
+- [Player with timed comments](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/player-with-timed-comments.md): Comments hang at their second: faces on the time line, the talk beside the video.
+- [Audio player with transcript](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.
+- Alternative to [Video with chapters beside it](https://mj1618.github.io/handfeel-ux-library/index/types/videos-in-pages/video-beside-chapters.md) in Videos inside a page: The parts of the film stand beside it with name and time; press one to start there.
+- Alternative to [Subtitles and captions with a style panel](https://mj1618.github.io/handfeel-ux-library/index/types/media-players/subtitles-and-captions.md) in Audio and video players: Speech and sounds as words on the video. Choose language, size and background beside it.
 
 ## Tested by agents, not by people
 

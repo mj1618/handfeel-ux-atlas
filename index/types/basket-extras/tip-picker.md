@@ -3,7 +3,7 @@
 
 Press a percent and see at once what it comes to. No tip is one of the choices.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/basket-extras.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Food, deliveries, taxis, salons and other services paid in the app or shop
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press for most people; The amount is known before paying; No tip is as easy as any other choice
 - Costs: Asked before the service has happened; Percents of a large order come to a lot; Seen as pressure when it turns up everywhere
 - Seen in: Shopify checkout, Square
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/basket-extras/tip-picker.html (add `?state=chosen`, `?state=other-amount`, `?state=wrong-amount`, `?state=small-order`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/basket-extras/previews/tip-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/basket-extras/previews/tip-picker-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/tip-picker.html (add `?state=chosen`, `?state=other-amount`, `?state=wrong-amount`, `?state=small-order`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/tip-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/tip-picker-phone.jpg)
 
 ## Anatomy
 
@@ -80,6 +80,6 @@ Four choices in a row, Other on its own row below. The number pad opens for the 
 
 ## Also consider
 
-- [Tip after delivery, shared by person](https://mj1618.github.io/handfeel-ui-library/index/types/basket-extras/tip-after-service.md): After the order arrives, choose an amount and move it between the people who helped.
-- [Pay button with the amount](https://mj1618.github.io/handfeel-ui-library/index/types/cart-pay-buttons/pay-button-with-amount.md) in Add to cart, buy now and pay buttons: Says exactly what you pay, then Paying, then Paid. A second press does nothing.
-- [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md): Pay for an order with as few questions as possible, and be sure it worked.
+- [Tip after delivery, shared by person](https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras/tip-after-service.md): After the order arrives, choose an amount and move it between the people who helped.
+- [Pay button with the amount](https://mj1618.github.io/handfeel-ux-library/index/types/cart-pay-buttons/pay-button-with-amount.md) in Add to cart, buy now and pay buttons: Says exactly what you pay, then Paying, then Paid. A second press does nothing.
+- [Checkouts](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts.md): Pay for an order with as few questions as possible, and be sure it worked.

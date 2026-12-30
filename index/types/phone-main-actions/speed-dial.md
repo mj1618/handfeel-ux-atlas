@@ -3,7 +3,7 @@
 
 A floating plus that opens three to six named actions above it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/phone-main-actions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/phone-main-actions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Home screens and lists where people create several kinds of things about equally often.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Several actions near the thumb, one button in view; Words on each action once it is open; Quicker than a full-screen menu
 - Costs: Two presses for everything; Closed, nobody knows what is in it; Covers the list while open
 - Seen in: MUI, speed dial, Material Design, FAB menu
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-main-actions/speed-dial.html (add `?state=closed`, `?state=end`, `?state=order`, `?state=empty`, `?state=no-permission`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-main-actions/previews/speed-dial.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-main-actions/previews/speed-dial-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-main-actions/speed-dial.html (add `?state=closed`, `?state=end`, `?state=order`, `?state=empty`, `?state=no-permission`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-main-actions/previews/speed-dial.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-main-actions/previews/speed-dial-phone.jpg)
 
 ## Anatomy
 
@@ -71,13 +71,13 @@ This is the phone form. On its side, with little height, the actions open to the
 
 ## The same job elsewhere
 
-- desktop: A New button in the header that opens a short menu. See [Dropdown menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
-- phone: A sheet with the same list, for more than six. See [Bottom action sheet](https://mj1618.github.io/handfeel-ui-library/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
+- desktop: A New button in the header that opens a short menu. See [Dropdown menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
+- phone: A sheet with the same list, for more than six. See [Bottom action sheet](https://mj1618.github.io/handfeel-ux-library/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
 - tablet: The same, or a menu under a New button.
-- Equivalent to [New button with a menu](https://mj1618.github.io/handfeel-ui-library/index/types/quick-create/new-menu.md) in New button and create menu: One New button on every page opens a list of everything you can create.
+- Equivalent to [New button with a menu](https://mj1618.github.io/handfeel-ux-library/index/types/quick-create/new-menu.md) in New button and create menu: One New button on every page opens a list of everything you can create.
 
 ## Also consider
 
-- [Bottom action sheet](https://mj1618.github.io/handfeel-ui-library/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
-- [Floating action button (FAB)](https://mj1618.github.io/handfeel-ui-library/index/types/phone-main-actions/floating-action-button.md): One round or rounded button that floats over the bottom right corner of the list.
-- [Center button in the tab bar](https://mj1618.github.io/handfeel-ui-library/index/types/phone-main-actions/action-in-tab-bar.md): A filled plus in the middle of the tab bar, the same on every screen.
+- [Bottom action sheet](https://mj1618.github.io/handfeel-ux-library/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
+- [Floating action button (FAB)](https://mj1618.github.io/handfeel-ux-library/index/types/phone-main-actions/floating-action-button.md): One round or rounded button that floats over the bottom right corner of the list.
+- [Center button in the tab bar](https://mj1618.github.io/handfeel-ux-library/index/types/phone-main-actions/action-in-tab-bar.md): A filled plus in the middle of the tab bar, the same on every screen.

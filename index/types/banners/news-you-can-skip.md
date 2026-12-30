@@ -3,7 +3,7 @@
 
 A slim dark strip with one piece of news and a link. Close it once and it never returns.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/banners.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/banners.md
 Rebuild it with the product's own components. 
 
 - Best for: A new feature, an offer with an end date, an event.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Seen by everybody, without stopping anybody; Slim: one line; Gone for good after one press
 - Costs: Many people close it unread; It wears out: more than one or two a month and nobody looks
 - Seen in: GitHub, GitLab
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/news-you-can-skip.html (add `?state=offer`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/news-you-can-skip.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/news-you-can-skip-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/banners/news-you-can-skip.html (add `?state=offer`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/banners/previews/news-you-can-skip.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/banners/previews/news-you-can-skip-phone.jpg)
 
 ## Anatomy
 
@@ -74,13 +74,13 @@ Left aligned. The bold words and the link fit on one line, and the longer senten
 
 ## Also consider
 
-- [What’s new panel](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/what-is-new.md) in Product tours, hints and what’s new: A count in the top bar opens a short dated list of changes, each with Try it.
-- [Contextual hint](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/one-hint-when-needed.md) in Product tours, hints and what’s new: After you do something the slow way three times, one tip shows the faster way.
-- [Notification bell dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
-- [Basic banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/basic-banner.md): One line across the top of every page, with a colour, a message and at most one button.
-- Alternative to [Announcement bar](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/announcement-bar.md) in Promotion and sale sections: One line above the header on every page, with an arrow to the next message.
-- Alternative to [Pre-permission prompt](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/pre-permission-prompt.md) in Device permission prompts: Your own panel says what for, with Not now. Only a yes brings the browser’s question.
-- Alternative to [Feature announcement dialog](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/announcement-dialog.md) in Product tours, hints and what’s new: One big piece of news in the middle of the screen, with a picture and one button.
+- [What’s new panel](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/what-is-new.md) in Product tours, hints and what’s new: A count in the top bar opens a short dated list of changes, each with Try it.
+- [Contextual hint](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/one-hint-when-needed.md) in Product tours, hints and what’s new: After you do something the slow way three times, one tip shows the faster way.
+- [Notification bell dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
+- [Basic banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/basic-banner.md): One line across the top of every page, with a colour, a message and at most one button.
+- Alternative to [Announcement bar](https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections/announcement-bar.md) in Promotion and sale sections: One line above the header on every page, with an arrow to the next message.
+- Alternative to [Pre-permission prompt](https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts/pre-permission-prompt.md) in Device permission prompts: Your own panel says what for, with Not now. Only a yes brings the browser’s question.
+- Alternative to [Feature announcement dialog](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/announcement-dialog.md) in Product tours, hints and what’s new: One big piece of news in the middle of the screen, with a picture and one button.
 
 ## Tested by agents, not by people
 

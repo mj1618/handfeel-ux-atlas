@@ -3,7 +3,7 @@
 
 One line across the top of every page, with a colour, a message and at most one button.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/banners.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/banners.md
 Rebuild it with the product's own components. 
 
 - Best for: Something that is true for the whole product or account right now: an outage, a mode, a trial that ends, being offline.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Seen on every page; One part covers every kind of message; Leaves by itself when it is no longer true
 - Costs: Takes height from every page; People stop reading it if it is always there; Once closed, there is nowhere to read it again
 - Seen in: Atlassian, Shopify, GitLab
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/basic-banner.html (add `?state=at-the-top`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/basic-banner.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/basic-banner-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/banners/basic-banner.html (add `?state=at-the-top`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/banners/previews/basic-banner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/banners/previews/basic-banner-phone.jpg)
 
 ## Anatomy
 
@@ -68,19 +68,19 @@ Text wraps to 2 or 3 lines with the button below it, at the left. The cross stay
 ## The same job elsewhere
 
 - phone: A strip under the status bar inside the app; the system's own banner for messages from outside it.
-- desktop: The same box, moved into the part of the page it is about. See [Alert box](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/note-in-the-section.md) in Alerts and inline messages: A box above the content with an icon, a title, one line of text and an action.
+- desktop: The same box, moved into the part of the page it is about. See [Alert box](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages/note-in-the-section.md) in Alerts and inline messages: A box above the content with an icon, a title, one line of text and an action.
 - tv: A line along the bottom edge for ten seconds, repeated on the home screen while it is true.
 - watch: One full-screen card with the title and one button, then a dot at the top of the face.
 
 ## Also consider
 
-- [Alert box](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/note-in-the-section.md) in Alerts and inline messages: A box above the content with an icon, a title, one line of text and an action.
-- [Basic toast](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/basic-toast.md) in Toasts and undo messages: A small card slides in at the bottom, says one thing and leaves by itself.
-- [Mode banner (test or view-as)](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/marked-mode.md) in Account and workspace switchers: A coloured band and edge say you are in test mode or viewing as a customer.
-- [Offline queue indicator](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/waiting-to-send.md) in Offline, sync and live presence: “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
-- Alternative to [Required action banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/must-act.md): Cannot be closed: names the deadline and stays on every page until it is solved.
-- Alternative to [Planned maintenance banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/ahead-of-time.md): Announces a date and time, then changes its words before, during and after the event.
-- Alternative to [Announcement bar](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/announcement-bar.md) in Promotion and sale sections: One line above the header on every page, with an arrow to the next message.
+- [Alert box](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages/note-in-the-section.md) in Alerts and inline messages: A box above the content with an icon, a title, one line of text and an action.
+- [Basic toast](https://mj1618.github.io/handfeel-ux-library/index/types/toasts/basic-toast.md) in Toasts and undo messages: A small card slides in at the bottom, says one thing and leaves by itself.
+- [Mode banner (test or view-as)](https://mj1618.github.io/handfeel-ux-library/index/types/switchers/marked-mode.md) in Account and workspace switchers: A coloured band and edge say you are in test mode or viewing as a customer.
+- [Offline queue indicator](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence/waiting-to-send.md) in Offline, sync and live presence: “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
+- Alternative to [Required action banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/must-act.md): Cannot be closed: names the deadline and stays on every page until it is solved.
+- Alternative to [Planned maintenance banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/ahead-of-time.md): Announces a date and time, then changes its words before, during and after the event.
+- Alternative to [Announcement bar](https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections/announcement-bar.md) in Promotion and sale sections: One line above the header on every page, with an arrow to the next message.
 
 ## Tested by agents, not by people
 

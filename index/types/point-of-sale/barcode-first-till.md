@@ -3,7 +3,7 @@
 
 Scan items one after another; the newest shows large on top and the list fills the screen.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops with hundreds or thousands of labelled goods: grocery, books, hardware, pharmacy, gifts.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Fastest for full baskets; Any number of products; Stock counts stay right, because the exact item is known
 - Costs: Every product needs a code in the list; Needs a scanner, or a phone camera; Unlabelled goods need a second way in; Its small payment window cannot split a payment
 - Seen in: Odoo Point of Sale
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/barcode-first-till.html (add `?state=unknown`, `?state=by-name`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/previews/barcode-first-till.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/previews/barcode-first-till-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/point-of-sale/barcode-first-till.html (add `?state=unknown`, `?state=by-name`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/point-of-sale/previews/barcode-first-till.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/point-of-sale/previews/barcode-first-till-phone.jpg)
 
 ## Anatomy
 
@@ -80,16 +80,16 @@ Name, quantity and amount in one row per item. Taking one off at quantity 1 remo
 
 ## The same job elsewhere
 
-- phone: The camera reads codes in a strip on top and keeps going, with a buzz for each. See [Barcode and code lookup field](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/paste-or-scan-to-find.md) in Search and pick fields: Scan, paste or type a code and the record opens at once, with no list.
+- phone: The camera reads codes in a strip on top and keeps going, with a buzz for each. See [Barcode and code lookup field](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/paste-or-scan-to-find.md) in Search and pick fields: Scan, paste or type a code and the record opens at once, with no list.
 - kiosk: Self-checkout: the customer scans, one item at a time in large type, with a button that calls staff.
 - watch: A scanner ring or glove, and the watch shows only the last name and price.
 
 ## Also consider
 
-- [Product tiles with cart](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/product-tiles-with-cart.md): Press a product tile to add it; the cart grows beside the tiles, with Pay and the total below.
-- [Scan-to-pack station](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/scan-to-pack.md) in Orders and dispatch: Scan each item as it goes in the box; a wrong or extra item is caught at once.
-- [Barcode stocktake](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/count-with-a-scanner.md) in Stock and receiving: Scan item after item along the shelf; only at the end you see which counts differ.
-- [Barcode and code lookup field](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/paste-or-scan-to-find.md) in Search and pick fields: Scan, paste or type a code and the record opens at once, with no list.
+- [Product tiles with cart](https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale/product-tiles-with-cart.md): Press a product tile to add it; the cart grows beside the tiles, with Pay and the total below.
+- [Scan-to-pack station](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/scan-to-pack.md) in Orders and dispatch: Scan each item as it goes in the box; a wrong or extra item is caught at once.
+- [Barcode stocktake](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/count-with-a-scanner.md) in Stock and receiving: Scan item after item along the shelf; only at the end you see which counts differ.
+- [Barcode and code lookup field](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/paste-or-scan-to-find.md) in Search and pick fields: Scan, paste or type a code and the record opens at once, with no list.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 A styled field that opens the device's own list.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/selects.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/selects.md
 Rebuild it with the product's own components. 
 
 - Best for: Plain names, phones, public forms, and any list you have no reason to draw yourself
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Works on every device, with every assistive tool, on the first day; The best list there is on a phone, at the thumb and full width; Never cut off by a dialog, a small window or a scrolling panel
 - Costs: One line of plain text per option: no second line, no price column, no icon; The open list looks different on each system and cannot be styled reliably; No search beyond the first letters; Typing the name of an option that is off picks another one without a word
 - Seen in: GOV.UK, Tremor (Select Native)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/system-list.html (add `?state=error`, `?state=no-longer-offered`, `?state=failed-to-load`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/system-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/system-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/selects/system-list.html (add `?state=error`, `?state=no-longer-offered`, `?state=failed-to-load`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/selects/previews/system-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/selects/previews/system-list-phone.jpg)
 
 ## Anatomy
 
@@ -79,22 +79,22 @@ Nothing to do: the phone shows its own wheel or list. The field is 44 px high an
 ## The same job elsewhere
 
 - phone: The same element. iOS shows a menu or wheel, Android a dialog with radio buttons.
-- watch: Up to ten names: a list you turn through with the crown, the middle one is the choice. For numbers, the scrubber. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/)
+- watch: Up to ten names: a list you turn through with the crown, the middle one is the choice. For numbers, the scrubber. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/)
 - tv: OK opens a panel at the right edge with one name per row, focus on the current one. OK chooses, Back changes nothing.
-- car: A short list with large rows. While driving, only the six most likely and voice for the rest. See [Driving-State List](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/)
+- car: A short list with large rows. While driving, only the six most likely and voice for the rest. See [Driving-State List](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/)
 - terminal: Arrow keys through a list under the question, with a mark before the current one, Enter to confirm. Letters narrow it.
-- home: Say it. If it is not clear, the speaker offers two names, never nine. See [Voice Attention Ring](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/component.json): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/)
+- home: Say it. If it is not clear, the speaker offers two names, never nine. See [Voice Attention Ring](https://mj1618.github.io/handfeel-ux-library/components/home/voice-attention-ring/component.json): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/voice-attention-ring/)
 
 ## Also consider
 
-- [Select with descriptions](https://mj1618.github.io/handfeel-ui-library/index/types/selects/rich-rows.md): Each option shows a second line, a price, or why it is unavailable.
-- [Inline select](https://mj1618.github.io/handfeel-ui-library/index/types/selects/quiet-in-the-sentence.md): Looks like text; click it, pick another value, and it is saved.
-- [Radio button list](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
-- [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
-- [Single-select segmented control](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/choose-one-view.md) in Segmented controls and toggles: All choices sit in one row; click one and the view changes at once.
-- Alternative to [Postcode lookup](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/postcode-lookup.md) in Address and place fields: Type your postcode, press Find address, and choose your house from the list.
-- Alternative to [Language menu](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/language-menu.md) in Language and region pickers: A button with the current language opens a short list, each written in its own words.
-- Alternative to [Time zone picker by city](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/time-zone-picker.md) in Language and region pickers: Type a city and see the time there now, so you know it is the right one.
+- [Select with descriptions](https://mj1618.github.io/handfeel-ux-library/index/types/selects/rich-rows.md): Each option shows a second line, a price, or why it is unavailable.
+- [Inline select](https://mj1618.github.io/handfeel-ux-library/index/types/selects/quiet-in-the-sentence.md): Looks like text; click it, pick another value, and it is saved.
+- [Radio button list](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
+- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
+- [Single-select segmented control](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls/choose-one-view.md) in Segmented controls and toggles: All choices sit in one row; click one and the view changes at once.
+- Alternative to [Postcode lookup](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/postcode-lookup.md) in Address and place fields: Type your postcode, press Find address, and choose your house from the list.
+- Alternative to [Language menu](https://mj1618.github.io/handfeel-ux-library/index/types/language-region-pickers/language-menu.md) in Language and region pickers: A button with the current language opens a short list, each written in its own words.
+- Alternative to [Time zone picker by city](https://mj1618.github.io/handfeel-ux-library/index/types/language-region-pickers/time-zone-picker.md) in Language and region pickers: Type a city and see the time there now, so you know it is the right one.
 
 ## Tested by agents, not by people
 

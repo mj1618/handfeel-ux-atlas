@@ -3,7 +3,7 @@
 
 Pick one of three levels, and see which of last week’s news it lets through.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences.md
 Rebuild it with the product's own components. 
 
 - Best for: People who will not read a list of settings, and the first question during sign-up
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One decision instead of twelve; The effect is visible: real examples and a number per week; New kinds of notifications fit into a level without asking again
 - Costs: Three levels never fit everybody exactly; The levels need a clear line between them, and that is hard to draw; Real examples need a few days of history; Stopping one kind means opening the list under the cards
 - Seen in: Basecamp (everything, or only what is meant for you), GitLab (watch, participate, on mention, disabled), Slack (everything, or mentions and direct messages)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/three-levels.html (add `?state=customised`, `?state=everything`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/three-levels.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/three-levels-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/notification-preferences/three-levels.html (add `?state=customised`, `?state=everything`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/notification-preferences/previews/three-levels.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/notification-preferences/previews/three-levels-phone.jpg)
 
 ## Anatomy
 
@@ -68,18 +68,18 @@ One column: the three cards, “Adjust single kinds”, then last week’s list.
 ## The same job elsewhere
 
 - phone: Three rows with a tick, and the number per week on each. The same choice works as a step in sign-up.
-- watch: Three rows: everything, only for me, nothing. See [Settings on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/settings-pages-on-watch/component.json): Four settings that matter on the wrist: read the value in the list, open one, turn the crown, done. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/settings-pages-on-watch/)
-- car: Only what cannot wait, chosen automatically while driving. See [Settings in a car](https://mj1618.github.io/handfeel-ui-library/components/car/settings-pages-on-car/component.json): Five large rows on one screen. A press moves to the next value; some wait until you park. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/settings-pages-on-car/)
-- home: One setting per speaker: announce everything, only what is urgent, or nothing. See [Settings on a smart display](https://mj1618.github.io/handfeel-ui-library/components/home/settings-pages-on-home/component.json): Say it from across the room or turn the dial: one setting, one big value, and the answer in a sentence. [Demo](https://mj1618.github.io/handfeel-ui-library/components/home/settings-pages-on-home/)
+- watch: Three rows: everything, only for me, nothing. See [Settings on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/settings-pages-on-watch/component.json): Four settings that matter on the wrist: read the value in the list, open one, turn the crown, done. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/settings-pages-on-watch/)
+- car: Only what cannot wait, chosen automatically while driving. See [Settings in a car](https://mj1618.github.io/handfeel-ux-library/components/car/settings-pages-on-car/component.json): Five large rows on one screen. A press moves to the next value; some wait until you park. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/settings-pages-on-car/)
+- home: One setting per speaker: announce everything, only what is urgent, or nothing. See [Settings on a smart display](https://mj1618.github.io/handfeel-ux-library/components/home/settings-pages-on-home/component.json): Say it from across the room or turn the dial: one setting, one big value, and the answer in a sentence. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/settings-pages-on-home/)
 
 ## Also consider
 
-- [Per-project notification settings](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/default-with-exceptions.md): One level for all projects, and a different one for the few that need it.
-- [Notification switch list](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/switch-list.md): One switch for each kind of notification, and all go to the same places.
-- [Notification volume review](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/volume-review.md): See which kinds sent the most last week, how many you opened, and turn those down.
-- [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md): Let someone answer from a few options, with all of them in view.
-- Alternative to [Notification matrix](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/grid-of-kinds.md): A table: kinds of notifications down, channels across, a box where they meet.
-- Alternative to [Do not disturb schedule](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/quiet-times.md): Set the days and hours notifications may arrive; the rest waits.
+- [Per-project notification settings](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/default-with-exceptions.md): One level for all projects, and a different one for the few that need it.
+- [Notification switch list](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/switch-list.md): One switch for each kind of notification, and all go to the same places.
+- [Notification volume review](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/volume-review.md): See which kinds sent the most last week, how many you opened, and turn those down.
+- [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists.md): Let someone answer from a few options, with all of them in view.
+- Alternative to [Notification matrix](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/grid-of-kinds.md): A table: kinds of notifications down, channels across, a box where they meet.
+- Alternative to [Do not disturb schedule](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/quiet-times.md): Set the days and hours notifications may arrive; the rest waits.
 
 ## Tested by agents, not by people
 

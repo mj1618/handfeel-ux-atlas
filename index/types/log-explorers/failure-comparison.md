@@ -3,7 +3,7 @@
 
 Choose the bad requests, and see which facts they share that the others do not.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/log-explorers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers.md
 Rebuild it with the product's own components. 
 
 - Best for: Faults that hit only some people, when nobody can say which.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Checks every field, also those nobody would have thought of; The answer is a sentence that anyone can read; Leaving a value out shows at once whether the fault is gone
 - Costs: Two things that go together are not yet a cause; Needs many requests and many facts about each; Leads to a pattern, never to one customer; Drawing a box is fiddly with a finger
 - Seen in: Honeycomb
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/log-explorers/failure-comparison.html (add `?state=box-drawn`, `?state=one-left-out`, `?state=nothing-stands-out`, `?state=too-few`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/log-explorers/previews/failure-comparison.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/log-explorers/previews/failure-comparison-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/log-explorers/failure-comparison.html (add `?state=box-drawn`, `?state=one-left-out`, `?state=nothing-stands-out`, `?state=too-few`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/log-explorers/previews/failure-comparison.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/log-explorers/previews/failure-comparison-phone.jpg)
 
 ## Anatomy
 
@@ -75,16 +75,16 @@ Same order, one field per row. The ready choices matter more than the box; a fin
 
 ## The same job elsewhere
 
-- desktop: Drag a window over one histogram and see all others change for those records. See [Linked Brush Histograms](https://mj1618.github.io/handfeel-ui-library/components/desktop/linked-brush-histograms/component.json): Drag a window across any histogram and every other chart instantly redraws for just those records. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/linked-brush-histograms/)
+- desktop: Drag a window over one histogram and see all others change for those records. See [Linked Brush Histograms](https://mj1618.github.io/handfeel-ux-library/components/desktop/linked-brush-histograms/component.json): Drag a window across any histogram and every other chart instantly redraws for just those records. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/linked-brush-histograms/)
 - phone: The ready choices and the sentence; bars below.
 - voice: The sentence alone answers "what do the failed payments have in common?".
 
 ## Also consider
 
-- [Grouped error list](https://mj1618.github.io/handfeel-ui-library/index/types/log-explorers/grouped-errors.md): The same fault is one line, with how many people it hit, since when, and who has it.
-- [Log histogram with drill-in](https://mj1618.github.io/handfeel-ui-library/index/types/log-explorers/log-histogram.md): Bars show lines per minute. Drag over the peak to read just those, and what was new.
-- [Linked Brush Histograms](https://mj1618.github.io/handfeel-ui-library/components/desktop/linked-brush-histograms/component.json): Drag a window across any histogram and every other chart instantly redraws for just those records. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/linked-brush-histograms/)
-- Alternative to [Trace waterfall](https://mj1618.github.io/handfeel-ui-library/index/types/log-explorers/trace-waterfall.md): Every step of one request as a bar, placed by when it started and how long it took.
+- [Grouped error list](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers/grouped-errors.md): The same fault is one line, with how many people it hit, since when, and who has it.
+- [Log histogram with drill-in](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers/log-histogram.md): Bars show lines per minute. Drag over the peak to read just those, and what was new.
+- [Linked Brush Histograms](https://mj1618.github.io/handfeel-ux-library/components/desktop/linked-brush-histograms/component.json): Drag a window across any histogram and every other chart instantly redraws for just those records. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/linked-brush-histograms/)
+- Alternative to [Trace waterfall](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers/trace-waterfall.md): Every step of one request as a bar, placed by when it started and how long it took.
 
 ## Tested by agents, not by people
 

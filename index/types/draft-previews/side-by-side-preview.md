@@ -3,7 +3,7 @@
 
 Fields at the left, the page at the right. It changes with every key.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/draft-previews.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/draft-previews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Product texts, landing pages, emails and other short texts in a fixed design
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: You see at once whether a text fits; Pressing a text in the page leads to its field; No switching back and forth
 - Costs: Needs a wide screen; Every part of the page must know its field
 - Seen in: Contentful (live preview), Shop themes (theme editors)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/side-by-side-preview.html (add `?state=preview-hidden`, `?state=preview-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/previews/side-by-side-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/previews/side-by-side-preview-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/side-by-side-preview.html (add `?state=preview-hidden`, `?state=preview-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/previews/side-by-side-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/previews/side-by-side-preview-phone.jpg)
 
 ## Anatomy
 
@@ -71,7 +71,7 @@ Two tabs, Edit and Preview. Pressing a text in the preview goes back to Edit wit
 
 ## Also consider
 
-- [Inline visual editing](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/inline-editing.md) in Page builders and publishing: Press a text or picture on the finished page and change it right there. The design stays locked.
-- [Preview with a draft bar](https://mj1618.github.io/handfeel-ui-library/index/types/draft-previews/draft-bar-preview.md): The real page at full size, with a bar that says Draft and lets you edit or publish.
-- [Phone and desktop side by side](https://mj1618.github.io/handfeel-ui-library/index/types/draft-previews/phone-and-desktop-together.md): The same draft on a phone and a desktop at once. Both scroll together.
-- Alternative to [Search and share preview](https://mj1618.github.io/handfeel-ui-library/index/types/site-settings/search-and-share-preview.md) in Website settings and menus: Title, description and picture at the left. The search result and share cards at the right.
+- [Inline visual editing](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/inline-editing.md) in Page builders and publishing: Press a text or picture on the finished page and change it right there. The design stays locked.
+- [Preview with a draft bar](https://mj1618.github.io/handfeel-ux-library/index/types/draft-previews/draft-bar-preview.md): The real page at full size, with a bar that says Draft and lets you edit or publish.
+- [Phone and desktop side by side](https://mj1618.github.io/handfeel-ux-library/index/types/draft-previews/phone-and-desktop-together.md): The same draft on a phone and a desktop at once. Both scroll together.
+- Alternative to [Search and share preview](https://mj1618.github.io/handfeel-ux-library/index/types/site-settings/search-and-share-preview.md) in Website settings and menus: Title, description and picture at the left. The search result and share cards at the right.

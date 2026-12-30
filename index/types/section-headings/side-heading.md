@@ -3,7 +3,7 @@
 
 Title and explanation on the left, the fields or rows on the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/section-headings.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/section-headings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Settings, profiles and long forms with three to eight groups.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The explanation is there without pushing the fields down; All fields start at the same line, so the eye runs down once; Titles alone in a column make the page easy to scan
 - Costs: A third of the width stays mostly empty; Wide content does not fit
 - Seen in: Shopify admin settings pages
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/section-headings/side-heading.html (add `?state=unsaved`, `?state=error`, `?state=empty`, `?state=read-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/section-headings/previews/side-heading.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/section-headings/previews/side-heading-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-headers/section-headings/side-heading.html (add `?state=unsaved`, `?state=error`, `?state=empty`, `?state=read-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-headers/section-headings/previews/side-heading.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-headers/section-headings/previews/side-heading-phone.jpg)
 
 ## Anatomy
 
@@ -66,11 +66,11 @@ The heading and its explanation move on top of the fields. The heading no longer
 
 ## The same job elsewhere
 
-- phone: A group title above its rows and the explanation in small print below them. See [Settings in a phone app](https://mj1618.github.io/handfeel-ui-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/settings-pages-on-phone/)
-- tablet: The same two columns in landscape, one in portrait. See [Settings on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/settings-pages-on-tablet/component.json): Topics with their values at the left, the page at the right, choices beside the row, hours set by dragging. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/settings-pages-on-tablet/)
+- phone: A group title above its rows and the explanation in small print below them. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/)
+- tablet: The same two columns in landscape, one in portrait. See [Settings on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/settings-pages-on-tablet/component.json): Topics with their values at the left, the page at the right, choices beside the row, hours set by dragging. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/settings-pages-on-tablet/)
 
 ## Also consider
 
-- [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
-- [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
-- [Section heading with action](https://mj1618.github.io/handfeel-ui-library/index/types/section-headings/heading-with-action.md): The name of the section on the left, one button for it on the right.
+- [Form layouts](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
+- [Settings with side menu](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
+- [Section heading with action](https://mj1618.github.io/handfeel-ux-library/index/types/section-headings/heading-with-action.md): The name of the section on the left, one button for it on the right.

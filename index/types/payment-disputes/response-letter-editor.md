@@ -3,7 +3,7 @@
 
 Write the answer on the page the bank will read, with each proof as a numbered page behind it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/payment-disputes.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/payment-disputes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Large sums and odd cases that need explaining as one story, and teams that know what banks want.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: You see exactly what the bank sees; The words can point to a page; One file that any bank accepts
 - Costs: Nothing says what is missing for this reason; Slower than ticking off a list; Hard work on a phone
 - Seen in: Stripe
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/payment-disputes/response-letter-editor.html (add `?state=blank`, `?state=too-long`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/payment-disputes/previews/response-letter-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/payment-disputes/previews/response-letter-editor-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/payment-disputes/response-letter-editor.html (add `?state=blank`, `?state=too-long`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/payment-disputes/previews/response-letter-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/payment-disputes/previews/response-letter-editor-phone.jpg)
 
 ## Anatomy
 
@@ -73,4 +73,4 @@ The proofs come first, then the letter over the full width. A bar at the bottom 
 
 ## Also consider
 
-- [Evidence checklist by reason](https://mj1618.github.io/handfeel-ui-library/index/types/payment-disputes/evidence-checklist-by-reason.md): A list of the proof this reason needs, most important first, filled in from the order.
+- [Evidence checklist by reason](https://mj1618.github.io/handfeel-ux-library/index/types/payment-disputes/evidence-checklist-by-reason.md): A list of the proof this reason needs, most important first, filled in from the order.

@@ -3,7 +3,7 @@
 
 Type .back and a paragraph appears. Tab jumps from blank to blank.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/patient-records.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/patient-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinicians who type fast and see the same problems often
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Fastest way to a full note; The story stays in the writer’s order; Everybody can make their own shortcuts
 - Costs: Shortcuts must be learned; Harder to search and compare than parts; Notes can start to sound the same
 - Seen in: Open Dental
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/patient-records/note-with-shortcuts.html (add `?state=shortcuts`, `?state=filled`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/patient-records/previews/note-with-shortcuts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/patient-records/previews/note-with-shortcuts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-records/note-with-shortcuts.html (add `?state=shortcuts`, `?state=filled`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-records/previews/note-with-shortcuts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-records/previews/note-with-shortcuts-phone.jpg)
 
 ## Anatomy
 
@@ -75,11 +75,11 @@ The shortcuts stand in a row above the text, to press. The number keys and Tab a
 ## The same job elsewhere
 
 - phone: A row of shortcuts above the keyboard, and dictation.
-- desktop: The same menu at the cursor for any text. See [Slash menu](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
+- desktop: The same menu at the cursor for any text. See [Slash menu](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
 
 ## Also consider
 
-- [Visit note in sections (SOAP note)](https://mj1618.github.io/handfeel-ui-library/index/types/patient-records/sectioned-visit-note.md): Four fixed parts: what the patient says, what you find, what you think, the plan.
-- [Slash menu](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
-- [AI visit note review](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen/ai-visit-note-review.md) in Health app screens: An AI drafts the note from the recording; press a sentence to see the words it came from.
-- [AI field suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/drafts-in-the-fields.md) in Writing and filling-in help: Empty fields get a suggested answer with its source; accept them one by one or all at once.
+- [Visit note in sections (SOAP note)](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/sectioned-visit-note.md): Four fixed parts: what the patient says, what you find, what you think, the plan.
+- [Slash menu](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
+- [AI visit note review](https://mj1618.github.io/handfeel-ux-library/index/types/health-screen/ai-visit-note-review.md) in Health app screens: An AI drafts the note from the recording; press a sentence to see the words it came from.
+- [AI field suggestions](https://mj1618.github.io/handfeel-ux-library/index/types/writing-help/drafts-in-the-fields.md) in Writing and filling-in help: Empty fields get a suggested answer with its source; accept them one by one or all at once.

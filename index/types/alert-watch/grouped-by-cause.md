@@ -3,7 +3,7 @@
 
 Fourteen alerts become one problem, with its signs listed by time and the first marked.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/alert-watch.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products where parts depend on each other, so one failure sets off many checks
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One problem to take, solve and close; The order of the signs points to the cause; Something that goes on and off counts once
 - Costs: Wrong grouping can hide a second problem; Needs to know what depends on what; People must be able to correct it
 - Seen in: PagerDuty, incident.io
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/alert-watch/grouped-by-cause.html (add `?state=split`, `?state=many`, `?state=resolved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/alert-watch/previews/grouped-by-cause.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/alert-watch/previews/grouped-by-cause-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/alert-watch/grouped-by-cause.html (add `?state=split`, `?state=many`, `?state=resolved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/alert-watch/previews/grouped-by-cause.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/alert-watch/previews/grouped-by-cause-phone.jpg)
 
 ## Anatomy
 
@@ -73,14 +73,14 @@ The line in time stays at the left edge, with the time above each sign. The two 
 
 ## The same job elsewhere
 
-- phone: One pile on the lock screen for the problem, updated while signs join. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/)
-- watch: Name of the problem and the number of alerts, with I am on it. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/notification-centres-on-watch/)
-- terminal: A tree: the problem, with its signs indented below. See [Live dashboard in a terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/dashboards-on-terminal/component.json): Four numbered panes fill the terminal: what needs you, all services, a chart and the log of the one you choose. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/dashboards-on-terminal/)
+- phone: One pile on the lock screen for the problem, updated while signs join. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/)
+- watch: Name of the problem and the number of alerts, with I am on it. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/)
+- terminal: A tree: the problem, with its signs indented below. See [Live dashboard in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/dashboards-on-terminal/component.json): Four numbered panes fill the terminal: what needs you, all services, a chart and the log of the one you choose. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/dashboards-on-terminal/)
 
 ## Also consider
 
-- [Alert list with severity](https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch/alert-list.md): A table of open problems, worst first. Acknowledge one, solve it, then resolve it.
-- [Grouped notifications](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
-- [Incident timeline page](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/incident-timeline-page.md) in Service status pages: One problem fills the page: the latest news, what still works, and every update by time.
-- [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/sync-errors-by-reason.md) in Integrations, API keys and webhooks: Records that did not arrive, grouped by cause. Fix the cause once and send them all.
-- Alternative to [Grouped error list](https://mj1618.github.io/handfeel-ui-library/index/types/log-explorers/grouped-errors.md) in Logs, errors and traces: The same fault is one line, with how many people it hit, since when, and who has it.
+- [Alert list with severity](https://mj1618.github.io/handfeel-ux-library/index/types/alert-watch/alert-list.md): A table of open problems, worst first. Acknowledge one, solve it, then resolve it.
+- [Grouped notifications](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
+- [Incident timeline page](https://mj1618.github.io/handfeel-ux-library/index/types/status-pages/incident-timeline-page.md) in Service status pages: One problem fills the page: the latest news, what still works, and every update by time.
+- [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/sync-errors-by-reason.md) in Integrations, API keys and webhooks: Records that did not arrive, grouped by cause. Fix the cause once and send them all.
+- Alternative to [Grouped error list](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers/grouped-errors.md) in Logs, errors and traces: The same fault is one line, with how many people it hit, since when, and who has it.

@@ -3,7 +3,7 @@
 
 Press Add to basket on a product card and the sizes open; the size you press is added.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-option-pickers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-option-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Product lists, wish lists and repeat purchases, where people know their size.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Two presses from list to basket; People keep their place in the list; Cards stay clean
 - Costs: What is sold out shows only after a press; No room for advice on size; Presses add at once, so Undo must be there
 - Seen in: Shopify themes with quick add, Fashion shops, Search with product cards by Maropost
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/product-option-pickers/asked-when-adding.html (add `?state=closed`, `?state=added`, `?state=many-sold-out`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-option-pickers/previews/asked-when-adding.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-option-pickers/previews/asked-when-adding-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-option-pickers/asked-when-adding.html (add `?state=closed`, `?state=added`, `?state=many-sold-out`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-option-pickers/previews/asked-when-adding.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-option-pickers/previews/asked-when-adding-phone.jpg)
 
 ## Anatomy
 
@@ -74,7 +74,7 @@ A sheet from the bottom with a small picture, name and one line per size, 52 px 
 
 ## Also consider
 
-- [Quick view over the list](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/quick-view.md) in Product pages: A dialog over the product list shows enough to choose and buy, then closes.
-- [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md): Let shoppers get from many products to the few worth opening or buying.
-- [Size buttons and colour swatches](https://mj1618.github.io/handfeel-ui-library/index/types/product-option-pickers/size-buttons-and-swatches.md): One button per size and one dot per colour, all in view; sold-out ones are crossed out.
-- Alternative to [Dish options in a sheet](https://mj1618.github.io/handfeel-ui-library/index/types/food-menus/dish-options-sheet.md) in Restaurant menus and dish options: Size, side, sauce and extras in groups; what is required comes first, and the total is on the button.
+- [Quick view over the list](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/quick-view.md) in Product pages: A dialog over the product list shows enough to choose and buy, then closes.
+- [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings.md): Let shoppers get from many products to the few worth opening or buying.
+- [Size buttons and colour swatches](https://mj1618.github.io/handfeel-ux-library/index/types/product-option-pickers/size-buttons-and-swatches.md): One button per size and one dot per colour, all in view; sold-out ones are crossed out.
+- Alternative to [Dish options in a sheet](https://mj1618.github.io/handfeel-ux-library/index/types/food-menus/dish-options-sheet.md) in Restaurant menus and dish options: Size, side, sauce and extras in groups; what is required comes first, and the total is on the button.

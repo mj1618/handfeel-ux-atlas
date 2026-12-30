@@ -3,7 +3,7 @@
 
 Guests have their own tab: what each can open, who invited them, and the day access ends.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/connected-app-access.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/connected-app-access.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that work with fitters, agencies, accountants or clients in the same product.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody stays for ever by accident; Somebody answers for each guest; Access can be taken away piece by piece
 - Costs: End dates cut off people who are still needed; One more list to look after
 - Seen in: Slack, Notion
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/connected-app-access/guest-list.html (add `?state=one-guest`, `?state=many`, `?state=empty`, `?state=no-permission`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/connected-app-access/previews/guest-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/connected-app-access/previews/guest-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/connected-app-access/guest-list.html (add `?state=one-guest`, `?state=many`, `?state=empty`, `?state=no-permission`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/connected-app-access/previews/guest-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/connected-app-access/previews/guest-list-phone.jpg)
 
 ## Anatomy
 
@@ -78,6 +78,6 @@ Each guest is a card: name and company, the end date at the right, then what the
 
 ## Also consider
 
-- [Members table with roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/list-with-roles.md) in Team members and invitations: Everyone in one table. Change a role in the row, and see open invitations on top.
-- [Temporary access](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/temporary-access.md) in Roles and permissions: Give extra access until a set day or hour. It ends by itself.
-- [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
+- [Members table with roles](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/list-with-roles.md) in Team members and invitations: Everyone in one table. Change a role in the row, and see open invitations on top.
+- [Temporary access](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/temporary-access.md) in Roles and permissions: Give extra access until a set day or hour. It ends by itself.
+- [Sharing and access](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.

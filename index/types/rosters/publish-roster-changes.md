@@ -3,7 +3,7 @@
 
 Before it goes out: what is still wrong, who has a change, and what each one is told.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rosters.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/rosters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Changes to a roster people already have, and planners who answer for rest times and cost.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Only people with a change hear about it; The last look catches short rest and open shifts; You see who has not read it yet
 - Costs: One more step for a small change; Two versions of the roster have to be kept; Seen is not the same as agreed
 - Seen in: Zoho Shifts, Microsoft Shifts, Deputy
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/rosters/publish-roster-changes.html (add `?state=everything-in-order`, `?state=nothing-changed`, `?state=published`, `?state=message-not-delivered`, `?state=everybody-has-seen-it`, `?state=goes-out-later`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/rosters/previews/publish-roster-changes.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/rosters/previews/publish-roster-changes-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/rosters/publish-roster-changes.html (add `?state=everything-in-order`, `?state=nothing-changed`, `?state=published`, `?state=message-not-delivered`, `?state=everybody-has-seen-it`, `?state=goes-out-later`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/rosters/previews/publish-roster-changes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/rosters/previews/publish-roster-changes-phone.jpg)
 
 ## Anatomy
 
@@ -77,14 +77,14 @@ One column: problems, people with their changes under the name, message. The pub
 
 ## The same job elsewhere
 
-- phone: What staff get: the new shift in bold, the old one below, one press to say seen. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/)
-- watch: “Friday is now 2pm to 10pm”, with Seen. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/notification-centres-on-watch/)
-- tv: Staff room screen: what changed since Monday, for a day. See [List on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/stacked-lists-on-tv/)
+- phone: What staff get: the new shift in bold, the old one below, one press to say seen. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/)
+- watch: “Friday is now 2pm to 10pm”, with Seen. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/)
+- tv: Staff room screen: what changed since Monday, for a day. See [List on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/)
 - voice: “What changed in my roster?” Reads only the days that differ.
 
 ## Also consider
 
-- [Weekly roster grid](https://mj1618.github.io/handfeel-ui-library/index/types/rosters/weekly-roster-grid.md): A row per person, a column per day. Type 7-3 in a field to give somebody a shift.
-- [Draft and publish](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
-- [Approve a whole plan](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-to-the-whole-plan.md) in Approvals: A list of steps gets one yes. Untick what you do not want; final steps are marked.
-- Alternative to [Pay run changes review](https://mj1618.github.io/handfeel-ui-library/index/types/pay-runs/pay-run-changes-review.md) in Pay runs and payslips: Shows only who gets a different amount than last time, by how much and why.
+- [Weekly roster grid](https://mj1618.github.io/handfeel-ux-library/index/types/rosters/weekly-roster-grid.md): A row per person, a column per day. Type 7-3 in a field to give somebody a shift.
+- [Draft and publish](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
+- [Approve a whole plan](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-to-the-whole-plan.md) in Approvals: A list of steps gets one yes. Untick what you do not want; final steps are marked.
+- Alternative to [Pay run changes review](https://mj1618.github.io/handfeel-ux-library/index/types/pay-runs/pay-run-changes-review.md) in Pay runs and payslips: Shows only who gets a different amount than last time, by how much and why.

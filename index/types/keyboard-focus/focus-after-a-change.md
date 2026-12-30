@@ -3,7 +3,7 @@
 
 After delete, errors, load more or a new page, focus goes to the next thing.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/keyboard-focus.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/keyboard-focus.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lists with delete, forms, "Show more", steps, pages that change without loading
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People who use a keyboard never start again at the top; Screen readers say what happened; Several deletes in a row need only Enter
 - Costs: Has to be decided for every action; Moves people who did not expect it when used too often
 - Seen in: GOV.UK moves the focus to the summary of errors, The W3C keyboard guide sends it to the item after the deleted one, React Aria lets you name another target when the old one is gone
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/keyboard-focus/focus-after-a-change.html (add `?state=before`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/keyboard-focus/previews/focus-after-a-change.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/keyboard-focus/previews/focus-after-a-change-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/keyboard-focus/focus-after-a-change.html (add `?state=before`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/keyboard-focus/previews/focus-after-a-change.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/keyboard-focus/previews/focus-after-a-change-phone.jpg)
 
 ## Anatomy
 
@@ -66,13 +66,13 @@ The same rules help people with a screen reader. The keyboard of the phone stays
 
 ## The same job elsewhere
 
-- phone: The list closes the gap, the screen reader moves to the next row. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/confirmations-on-phone/)
-- tv: The next tile takes the frame. See [Confirm and undo on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/confirmations-on-tv/component.json): Delete a recording and press OK again to undo, or choose how much of a series goes, with the remote only. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/confirmations-on-tv/)
-- watch: The next item comes to the middle. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
+- phone: The list closes the gap, the screen reader moves to the next row. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/confirmations-on-phone/)
+- tv: The next tile takes the frame. See [Confirm and undo on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/confirmations-on-tv/component.json): Delete a recording and press OK again to undo, or choose how much of a series goes, with the remote only. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/confirmations-on-tv/)
+- watch: The next item comes to the middle. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
 
 ## Also consider
 
-- [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md): Show people what is wrong in a form and how to fix it.
-- [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
-- [Focus kept in a dialog](https://mj1618.github.io/handfeel-ui-library/index/types/keyboard-focus/focus-kept-in-a-dialog.md): Tab goes round inside the dialog. Closing puts you back on its button.
-- Alternative to [Skip link](https://mj1618.github.io/handfeel-ui-library/index/types/keyboard-focus/skip-link.md): The first Tab shows a link that jumps over the menu to the content.
+- [Validation and errors](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation.md): Show people what is wrong in a form and how to fix it.
+- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
+- [Focus kept in a dialog](https://mj1618.github.io/handfeel-ux-library/index/types/keyboard-focus/focus-kept-in-a-dialog.md): Tab goes round inside the dialog. Closing puts you back on its button.
+- Alternative to [Skip link](https://mj1618.github.io/handfeel-ux-library/index/types/keyboard-focus/skip-link.md): The first Tab shows a link that jumps over the menu to the content.

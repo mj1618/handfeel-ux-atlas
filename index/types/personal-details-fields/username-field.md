@@ -3,7 +3,7 @@
 
 It suggests a username from your name, checks it and offers free ones.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products where people mention each other, or have a public page, or sign in without email.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Most people get a good name without thinking; Taken names are told at once, with free ones to press; The preview shows what the name is for
 - Costs: Needs a fast answer from the server; Good short names run out, so many get a number or an ending; People change their name: old mentions and links have to be thought about; It tells strangers which usernames exist
 - Seen in: GitHub (username in links and mentions), GOV.UK Design System (say if it is unique, suggest one), Chat and community products
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/personal-details-fields/username-field.html (add `?state=try-it`, `?state=taken`, `?state=offline`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/personal-details-fields/previews/username-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/personal-details-fields/previews/username-field-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/personal-details-fields/username-field.html (add `?state=try-it`, `?state=taken`, `?state=offline`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/personal-details-fields/previews/username-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/personal-details-fields/previews/username-field-phone.jpg)
 
 ## Anatomy
 
@@ -81,9 +81,9 @@ The same at full width. The free names wrap to a second line and have 44 px targ
 
 ## Also consider
 
-- [Live availability check](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/checks-while-you-type.md) in Text fields: Pause typing and the field says "free" or "taken", and offers free ones.
-- [Email field](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields/email-field.md): Type gmial.com and it asks “Did you mean gmail.com?” One press corrects it.
-- [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md): Let someone create an account and start using the product quickly.
-- [Short address made from the title](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields/short-address-field.md): The address writes itself from the title until you change it (also called a slug).
-- Alternative to [Full name field](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields/full-name-field.md): One field takes a name of any shape. A second asks what to call you.
-- Alternative to [Change the workspace address](https://mj1618.github.io/handfeel-ui-library/index/types/organisation-settings/change-the-address.md) in Organisation and branch settings: Type a new web address, see if it is free, what follows by itself and what you must change.
+- [Live availability check](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/checks-while-you-type.md) in Text fields: Pause typing and the field says "free" or "taken", and offers free ones.
+- [Email field](https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields/email-field.md): Type gmial.com and it asks “Did you mean gmail.com?” One press corrects it.
+- [Sign-up and joining](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up.md): Let someone create an account and start using the product quickly.
+- [Short address made from the title](https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields/short-address-field.md): The address writes itself from the title until you change it (also called a slug).
+- Alternative to [Full name field](https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields/full-name-field.md): One field takes a name of any shape. A second asks what to call you.
+- Alternative to [Change the workspace address](https://mj1618.github.io/handfeel-ux-library/index/types/organisation-settings/change-the-address.md) in Organisation and branch settings: Type a new web address, see if it is free, what follows by itself and what you must change.

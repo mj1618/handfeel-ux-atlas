@@ -3,7 +3,7 @@
 
 Shows every category with its count. Pick one to see the entries.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: People who know what kind of thing they need, but no names.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The whole range is visible in one look, with sizes; One press to a list that can be sorted four ways; Search engines and people get a page for every category and job; Hardly any work once the categories are right
 - Costs: No business on the first screen; People must guess your names for things: a water stain is a roofer or a plumber; One order at a time: near, cheap and well reviewed cannot be combined
 - Seen in: Zapier, GOV.UK
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/category-directory.html (add `?state=category`, `?state=empty-category`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/category-directory.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/category-directory-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/directory-pages/category-directory.html (add `?state=category`, `?state=empty-category`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/directory-pages/previews/category-directory.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/directory-pages/previews/category-directory-phone.jpg)
 
 ## Anatomy
 
@@ -80,22 +80,22 @@ Groups stack, one category per row. Icons, counts and jobs stay. On the category
 
 ## The same job elsewhere
 
-- phone: The groups as one long list, or as a Browse tab in an app that opens category after category. See [Phone navigation](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md): Let people get to the main parts of an app on a phone.
+- phone: The groups as one long list, or as a Browse tab in an app that opens category after category. See [Phone navigation](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation.md): Let people get to the main parts of an app on a phone.
 - tablet: Two groups side by side; the category page keeps the jobs at the left in landscape.
-- tv: A row of large tiles per group, moved through with the arrow keys of the remote. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/)
+- tv: A row of large tiles per group, moved through with the arrow keys of the remote. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
 - kiosk: Up to 12 large tiles, then a list with a map of where to go. Back to the start after a minute.
 - voice: "Which trade do you need?" The answer is matched to a category, then the nearest three are read out.
 
 ## Also consider
 
-- [Filterable directory list](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/filterable-directory-list.md): Every entry in one table, with filters at the side to make it short.
-- [Curated collections directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/curated-collections-directory.md): An editor's themed picks come first, each with a reason. Categories follow.
-- [FAQ pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md): Help visitors find the answer to a common question without contacting support.
-- [Shop by category tiles](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/category-tiles-first.md) in Shop home pages: A picture tile for each category, with links to its subcategories.
-- [Integration directory](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/directory-and-page.md) in Integrations, API keys and webhooks: Browse or search apps, read what each may read and change, then connect.
-- Alternative to [Template categories sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-categories-sidebar.md) in Template gallery pages: Purposes at the left; the chosen one lists its templates with a line on when to use each.
-- Alternative to [Event cards by category](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/event-cards-by-category.md) in Event listing pages: Pictures in rows, one row for each kind of event, with tiles to open a whole kind.
-- Alternative to [Wiki home by topic](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/handbook-home-by-topic.md) in Team wiki pages: A front page with one search field and eight topics, each with its most-read pages.
+- [Filterable directory list](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/filterable-directory-list.md): Every entry in one table, with filters at the side to make it short.
+- [Curated collections directory](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/curated-collections-directory.md): An editor's themed picks come first, each with a reason. Categories follow.
+- [FAQ pages](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages.md): Help visitors find the answer to a common question without contacting support.
+- [Shop by category tiles](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/category-tiles-first.md) in Shop home pages: A picture tile for each category, with links to its subcategories.
+- [Integration directory](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/directory-and-page.md) in Integrations, API keys and webhooks: Browse or search apps, read what each may read and change, then connect.
+- Alternative to [Template categories sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/template-categories-sidebar.md) in Template gallery pages: Purposes at the left; the chosen one lists its templates with a line on when to use each.
+- Alternative to [Event cards by category](https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages/event-cards-by-category.md) in Event listing pages: Pictures in rows, one row for each kind of event, with tiles to open a whole kind.
+- Alternative to [Wiki home by topic](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages/handbook-home-by-topic.md) in Team wiki pages: A front page with one search field and eight topics, each with its most-read pages.
 
 ## Tested by agents, not by people
 

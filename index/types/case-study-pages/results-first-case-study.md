@@ -3,7 +3,7 @@
 
 Three large figures come first; charts and text below explain each one.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Readers who have to defend a price to somebody else, and products whose effect can be counted
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The gain is read on the first screen, without a press; Figures can be checked and copied with their source; Shows cost and own time next to the gain; Little to write: every part has the same form
 - Costs: Needs counts from before the change, so plan it before the customer starts; Weak or rounded figures do harm here; Says little about the people and the way there; Readers doubt large figures: how it was counted must be one press away; What was hard and what it cost come after all charts, far down on a phone
 - Seen in: Stripe (three figures above the text), GitHub (four figures on a featured story), Sanity and Mews (figures over the opening picture)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/case-study-pages/results-first-case-study.html (add `?state=how-counted`, `?state=one-figure`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/case-study-pages/previews/results-first-case-study.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/case-study-pages/previews/results-first-case-study-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/case-study-pages/results-first-case-study.html (add `?state=how-counted`, `?state=one-figure`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/case-study-pages/previews/results-first-case-study.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/case-study-pages/previews/results-first-case-study-phone.jpg)
 
 ## Anatomy
 
@@ -83,17 +83,17 @@ Figures become three rows: the figure at the left (34 px, 138 px wide), what it 
 - presentation: One slide with the three figures and a footnote with periods and sources, ready for the meeting where the price is discussed.
 - email: The copied text itself: customer, three lines, periods, cost.
 - print: One page: figures, how it was counted, cost.
-- Equivalent to [Selected case studies](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/selected-case-studies.md) in Portfolio pages: Three to five projects told in full on the page, each beside a large picture.
+- Equivalent to [Selected case studies](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages/selected-case-studies.md) in Portfolio pages: Three to five projects told in full on the page, each beside a large picture.
 
 ## Also consider
 
-- [Problem, solution, result case study](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/problem-solution-result-story.md): Tells one customer’s story in three parts, with a box of facts at the side.
-- [Stats strip with sources](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/figures-that-hold.md) in Testimonials and social proof: Four large figures in a row; press "How we count" to see what each one is based on.
-- [Before and after comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
-- [Mission and impact page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/mission-and-impact-page.md) in About pages: One aim on top, then yearly figures against goals, each with how it was counted.
-- [Featured customer story](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/one-story.md) in Testimonials and social proof: One customer: the result, their quote, and what it looked like before and after.
-- Alternative to [Services with proof](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/services-with-proof.md) in Services sections and pages: Beside each service stands one finished job with the figure before and after.
-- Alternative to [Text with key figures beside it](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/text-with-figures.md) in Text and content sections on marketing pages: Two or three large results stand beside the text that explains them.
+- [Problem, solution, result case study](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages/problem-solution-result-story.md): Tells one customer’s story in three parts, with a box of facts at the side.
+- [Stats strip with sources](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/figures-that-hold.md) in Testimonials and social proof: Four large figures in a row; press "How we count" to see what each one is based on.
+- [Before and after comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
+- [Mission and impact page](https://mj1618.github.io/handfeel-ux-library/index/types/about-pages/mission-and-impact-page.md) in About pages: One aim on top, then yearly figures against goals, each with how it was counted.
+- [Featured customer story](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/one-story.md) in Testimonials and social proof: One customer: the result, their quote, and what it looked like before and after.
+- Alternative to [Services with proof](https://mj1618.github.io/handfeel-ux-library/index/types/services-pages/services-with-proof.md) in Services sections and pages: Beside each service stands one finished job with the figure before and after.
+- Alternative to [Text with key figures beside it](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/text-with-figures.md) in Text and content sections on marketing pages: Two or three large results stand beside the text that explains them.
 
 ## Tested by agents, not by people
 

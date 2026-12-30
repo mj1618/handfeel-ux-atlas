@@ -3,7 +3,7 @@
 
 One badge for a whole group: the worst status inside it, and how many have it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/status-labels.md
 Rebuild it with the product's own components. 
 
 - Best for: Things made of parts: orders with many items, checks before a release, shipments
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Hundreds of states fit in a few lines; A single problem cannot hide; Fine means every part is fine
 - Costs: One small old problem keeps the whole group red; Needs an agreed order from worst to best; The reason for a problem is one press away, inside the group
 - Seen in: IBM Carbon: a combined status takes the colour of the one that needs most attention, GitHub: the combined commit status is a failure if any check failed, pending if any is pending, and a success only if all passed
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/worst-one-speaks.html (add `?state=many-problems`, `?state=not-known`, `?state=all-fine`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/worst-one-speaks.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/worst-one-speaks-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/status-labels/worst-one-speaks.html (add `?state=many-problems`, `?state=not-known`, `?state=all-fine`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/status-labels/previews/worst-one-speaks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/status-labels/previews/worst-one-speaks-phone.jpg)
 
 ## Anatomy
 
@@ -74,17 +74,17 @@ The badge goes under the name. In an open group each problem has its name first,
 
 ## The same job elsewhere
 
-- phone: A home screen widget shows the one combined badge when small, and the problems when larger. See [Breakpoint Widget Resizer](https://mj1618.github.io/handfeel-ui-library/components/phone/breakpoint-widget-resizer/component.json): Hold a home-screen widget, drag the dots on its outline, and watch it re-compose at every grid size. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/breakpoint-widget-resizer/)
+- phone: A home screen widget shows the one combined badge when small, and the problems when larger. See [Breakpoint Widget Resizer](https://mj1618.github.io/handfeel-ux-library/components/phone/breakpoint-widget-resizer/component.json): Hold a home-screen widget, drag the dots on its outline, and watch it re-compose at every grid size. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/breakpoint-widget-resizer/)
 - watch: One line per group, only those with a problem.
 - panel: A master alarm lamp: one lamp for the whole system, and the display shows which part set it off.
 - tv: One tile per group, coloured only when a part needs somebody.
 
 ## Also consider
 
-- [Status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/quiet-dot-and-word.md): A small coloured label, or a dot and a word, that says what state something is in.
-- [Two-part status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/several-parts-of-one-state.md): Two statuses in one badge: payment on the left, delivery on the right.
-- [Multi-parcel tracker](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/parts-travel-apart.md) in Progress and status trackers: One order in several parcels: each has its own date, progress and contents.
-- Alternative to [Order list with progress bars](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/progress-in-a-list.md) in Progress and status trackers: Many orders in one list, a small progress bar in each row, late ones first.
+- [Status badge](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/quiet-dot-and-word.md): A small coloured label, or a dot and a word, that says what state something is in.
+- [Two-part status badge](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/several-parts-of-one-state.md): Two statuses in one badge: payment on the left, delivery on the right.
+- [Multi-parcel tracker](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/parts-travel-apart.md) in Progress and status trackers: One order in several parcels: each has its own date, progress and contents.
+- Alternative to [Order list with progress bars](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/progress-in-a-list.md) in Progress and status trackers: Many orders in one list, a small progress bar in each row, late ones first.
 
 ## Tested by agents, not by people
 

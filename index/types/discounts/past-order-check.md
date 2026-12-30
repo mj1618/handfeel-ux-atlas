@@ -3,7 +3,7 @@
 
 Move a slider and see what the discount would have cost on your own past orders.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/discounts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/discounts.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Discount forms show the rule, and simulators such as VTEX and Antavo test one made-up basket. Neither says what an offer costs over a month. This runs it over real past orders before it starts. Closest: testing a rule on past records in rule builders, and what-if runs in retail planning suites. It fails if people read it as a forecast, so it never adds expected sales and only says how many more orders are needed.
@@ -12,8 +12,8 @@ A new idea of this library, not seen in a product yet. Discount forms show the r
 - Avoid when: New shops with few orders, or shops that do not enter what goods cost.
 - Gains: Turns "is 20% too much?" into a figure from your own shop; Says how many extra orders are needed to earn the same; Shows the very orders that would lose money
 - Costs: Says nothing about how many people come because of it; Needs costs for all products; Heavy to work out for large shops
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/past-order-check.html (add `?state=loss`, `?state=minimum`, `?state=few-orders`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/previews/past-order-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/previews/past-order-check-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/discounts/past-order-check.html (add `?state=loss`, `?state=minimum`, `?state=few-orders`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/discounts/previews/past-order-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/discounts/previews/past-order-check-phone.jpg)
 
 ## Anatomy
 
@@ -81,10 +81,10 @@ One column: slider first, figures below each other, levels in two rows of four. 
 
 ## Also consider
 
-- [Discount form with summary](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/discount-form.md): Fill in the rule on the left; one sentence on the right says what shoppers get.
-- [Discount tester](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/discount-tester.md): Fill a test basket and see which discounts count, and why the others do not.
-- [Rule test on past records](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
-- [Sale price list](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/sale-price-list.md): A table of products with old price, sale price and what you keep on each.
+- [Discount form with summary](https://mj1618.github.io/handfeel-ux-library/index/types/discounts/discount-form.md): Fill in the rule on the left; one sentence on the right says what shoppers get.
+- [Discount tester](https://mj1618.github.io/handfeel-ux-library/index/types/discounts/discount-tester.md): Fill a test basket and see which discounts count, and why the others do not.
+- [Rule test on past records](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
+- [Sale price list](https://mj1618.github.io/handfeel-ux-library/index/types/discounts/sale-price-list.md): A table of products with old price, sale price and what you keep on each.
 
 ## Tested by agents, not by people
 

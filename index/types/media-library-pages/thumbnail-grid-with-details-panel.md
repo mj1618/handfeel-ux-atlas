@@ -3,7 +3,7 @@
 
 Pictures on the left; press one and the panel on the right says all about it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/media-library-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: The media page of a shop or website: up to a few thousand files, one to ten people, newest files used most
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Licence, places and description can be read without leaving the grid; Looking after files is quick: press, write the description, press the next; Everybody knows it, and it works from the first file
 - Costs: The panel takes more than a quarter of the width, so fewer pictures fit; Only one menu of filters: "green, wide, for print" is not possible; Old files are far down unless somebody types what is in them, or the date
 - Seen in: WordPress, Shopify
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/thumbnail-grid-with-details-panel.html (add `?state=none-chosen`, `?state=many-chosen`, `?state=uploading`, `?state=no-match`, `?state=first-use`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/thumbnail-grid-with-details-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/thumbnail-grid-with-details-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/media-library-pages/thumbnail-grid-with-details-panel.html (add `?state=none-chosen`, `?state=many-chosen`, `?state=uploading`, `?state=no-match`, `?state=first-use`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-library-pages/previews/thumbnail-grid-with-details-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-library-pages/previews/thumbnail-grid-with-details-panel-phone.jpg)
 
 ## Anatomy
 
@@ -94,21 +94,21 @@ Two columns on a phone, three on an upright tablet, and no panel. A tap opens th
 
 ## The same job elsewhere
 
-- phone: Two columns of pictures. The panel becomes a full screen with the facts below the picture. See [Image grid library](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/pictures-first.md) in File managers: Rows of whole pictures, as large as you like. Press one to see it big.
+- phone: Two columns of pictures. The panel becomes a full screen with the facts below the picture. See [Image grid library](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/pictures-first.md) in File managers: Rows of whole pictures, as large as you like. Press one to see it big.
 - tablet: On its side as on a desk with a narrower panel; upright the panel slides over the grid from the right.
 - tv: A wall of pictures; the focused one is shown large on the right with its name and licence, and nothing can be edited.
 - spatial: The grid as a curved wall, and the chosen picture held beside the hand at its real print size.
 - desktop: The same as a window: files can be dragged out into other programs.
-- Equivalent to [Project thumbnail grid](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/project-thumbnail-grid.md) in Portfolio pages: All projects as pictures of one size, each opening its own page.
+- Equivalent to [Project thumbnail grid](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages/project-thumbnail-grid.md) in Portfolio pages: All projects as pictures of one size, each opening its own page.
 
 ## Also consider
 
-- [Faceted media search](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/faceted-media-search.md): Search on top, ticks at the side for subject, shape, colour and licence, each with a count.
-- [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
-- [Image grid library](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/pictures-first.md) in File managers: Rows of whole pictures, as large as you like. Press one to see it big.
-- [Selectable cards](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/select-several.md) in Card grids: Tick several cards, then use one bar to change them all.
-- Alternative to [Albums and collections](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/albums-and-collections.md): You see named sets with a cover first; open one to see, add and share its pictures.
-- Alternative to [Image lightbox](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/picture-in-full.md) in File viewers, galleries and players: Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
+- [Faceted media search](https://mj1618.github.io/handfeel-ux-library/index/types/media-library-pages/faceted-media-search.md): Search on top, ticks at the side for subject, shape, colour and licence, each with a count.
+- [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- [Image grid library](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/pictures-first.md) in File managers: Rows of whole pictures, as large as you like. Press one to see it big.
+- [Selectable cards](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/select-several.md) in Card grids: Tick several cards, then use one bar to change them all.
+- Alternative to [Albums and collections](https://mj1618.github.io/handfeel-ux-library/index/types/media-library-pages/albums-and-collections.md): You see named sets with a cover first; open one to see, add and share its pictures.
+- Alternative to [Image lightbox](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/picture-in-full.md) in File viewers, galleries and players: Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
 
 ## Tested by agents, not by people
 

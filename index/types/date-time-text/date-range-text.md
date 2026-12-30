@@ -3,7 +3,7 @@
 
 Two ends in one line: 4 – 8 Jan 2027, or 2:00 – 3:30 pm. What both share is said once.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/date-time-text.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bookings, leave, projects, offers, invoice periods, shifts and meetings
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Short, and the length can be seen; The same rule works from minutes to years
 - Costs: Many cases to get right: midnight, midday, year ends, open ends; Dashes are read out badly by some screen readers
 - Seen in: The date formatter built into browsers drops what both ends share: Jan 10 – 20, 1906, GOV.UK writes “to” instead of a dash
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/date-time-text/date-range-text.html (add `?state=with-to`, `?state=over-midnight`, `?state=end-before-start`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/date-time-text/previews/date-range-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/date-time-text/previews/date-range-text-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/date-time-text/date-range-text.html (add `?state=with-to`, `?state=over-midnight`, `?state=end-before-start`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/date-time-text/previews/date-range-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/date-time-text/previews/date-range-text-phone.jpg)
 
 ## Anatomy
 
@@ -70,12 +70,12 @@ The same text. Long ranges wrap after the dash. The four fields stand in two row
 
 ## The same job elsewhere
 
-- phone: The text above, the fields below it. See [Start and end date fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/start-and-end-fields.md) in Date ranges and periods: Two date fields side by side, typed or filled one after the other from one calendar.
+- phone: The text above, the fields below it. See [Start and end date fields](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/start-and-end-fields.md) in Date ranges and periods: Two date fields side by side, typed or filled one after the other from one calendar.
 - watch: Start time large, length below it.
 - voice: From two to half past three.
 
 ## Also consider
 
-- [Exact date and time](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text/exact-date-time.md): The date itself, such as 12 Nov 2026, 9:05 am, written the way the reader’s language does.
-- [Start and end date fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/start-and-end-fields.md) in Date ranges and periods: Two date fields side by side, typed or filled one after the other from one calendar.
-- [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md): See what is on which day, find a gap, and move things.
+- [Exact date and time](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-text/exact-date-time.md): The date itself, such as 12 Nov 2026, 9:05 am, written the way the reader’s language does.
+- [Start and end date fields](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/start-and-end-fields.md) in Date ranges and periods: Two date fields side by side, typed or filled one after the other from one calendar.
+- [Calendars](https://mj1618.github.io/handfeel-ux-library/index/types/calendars.md): See what is on which day, find a gap, and move things.

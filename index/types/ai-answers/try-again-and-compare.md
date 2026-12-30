@@ -3,7 +3,7 @@
 
 Try again keeps every answer. See two side by side, with the differences marked, and go on from one.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Writing, advice and analysis where chance or the model changes the answer, and people have to pick
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No answer is lost, and neither is what was asked after it; Differences are seen, not searched for; A side question gets its own chat and leaves the first one alone
 - Costs: Two answers take twice as long to read and cost twice; Two answers that agree can still both be wrong; Versions inside versions are hard to picture, so keep to one level at a time
 - Seen in: LibreChat (copy a chat from any message), AI Elements (several versions of one answer with previous and next), Adobe Firefly, Grammarly (several variants to pick from, described by Shape of AI)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/try-again-and-compare.html (add `?state=one-answer`, `?state=writing`, `?state=question-changed`, `?state=new-chat`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/try-again-and-compare.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/try-again-and-compare-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/try-again-and-compare.html (add `?state=one-answer`, `?state=writing`, `?state=question-changed`, `?state=new-chat`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/previews/try-again-and-compare.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/previews/try-again-and-compare-phone.jpg)
 
 ## Anatomy
 
@@ -88,9 +88,9 @@ Two columns do not fit. Two tabs, “Answer 1” and “Answer 3”, stand above
 
 ## Also consider
 
-- [AI chat answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/chat-answer.md): Your question, then a written answer you can stop, retry, copy or ask differently.
-- [Answer that shows what changed](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/what-changed-since-last-time.md): Ask the same question again and see then, now and the difference.
-- [Writing and filling-in help](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help.md): Let someone get help with words or form fields right where they type, and stay in charge of the result.
-- [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
-- [Batch prompt table](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/batch-prompt-table.md) in AI assistant pages: A table where the AI fills a whole column, one answer for each row.
-- Alternative to [Side-by-side prompt comparison](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-libraries/prompt-side-by-side.md) in Prompt libraries and playgrounds: The same input goes to two to four prompts or models; the answers stand beside each other.
+- [AI chat answer](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/chat-answer.md): Your question, then a written answer you can stop, retry, copy or ask differently.
+- [Answer that shows what changed](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/what-changed-since-last-time.md): Ask the same question again and see then, now and the difference.
+- [Writing and filling-in help](https://mj1618.github.io/handfeel-ux-library/index/types/writing-help.md): Let someone get help with words or form fields right where they type, and stay in charge of the result.
+- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
+- [Batch prompt table](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/batch-prompt-table.md) in AI assistant pages: A table where the AI fills a whole column, one answer for each row.
+- Alternative to [Side-by-side prompt comparison](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries/prompt-side-by-side.md) in Prompt libraries and playgrounds: The same input goes to two to four prompts or models; the answers stand beside each other.

@@ -3,7 +3,7 @@
 
 Score, how it was made and what clients wrote; filter to cases like yours, then book.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/staff-profile-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Estate agents, lawyers, trades, tutors and advisers with many past clients
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The most trusted voice comes first; Bad reviews with an answer show how she works; Scores for single things, not only one figure
 - Costs: Every client has to be asked, always; One bad month is visible; Not allowed for medical results in some countries
 - Seen in: Cleveland Clinic (score per question, searchable reviews), RateMyAgent (each review tied to a sale)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/staff-profile-pages/reviews-first-profile.html (add `?state=lowest`, `?state=few`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/staff-profile-pages/previews/reviews-first-profile.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/staff-profile-pages/previews/reviews-first-profile-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/staff-profile-pages/reviews-first-profile.html (add `?state=lowest`, `?state=few`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/staff-profile-pages/previews/reviews-first-profile.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/staff-profile-pages/previews/reviews-first-profile-phone.jpg)
 
 ## Anatomy
 
@@ -67,12 +67,12 @@ Score and text side by side, the bars 44 px high, the single scores under them. 
 
 ## The same job elsewhere
 
-- phone: Score on top, reviews as a list, booking bar at the bottom. See [Testimonial wall with topic filter](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/many-voices.md) in Testimonials and social proof: Many short quotes in columns; press a topic to read only those, problems included.
+- phone: Score on top, reviews as a list, booking bar at the bottom. See [Testimonial wall with topic filter](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/many-voices.md) in Testimonials and social proof: Many short quotes in columns; press a topic to read only those, problems included.
 - voice: “Helen has 4.8 from 63 clients. The lowest is about late news. Shall I read it?”.
 - print: Three reviews with date and kind in a leaflet.
 
 ## Also consider
 
-- [Outside review score and awards](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/review-score-from-outside.md) in Testimonials and social proof: Your stars on other review sites, side by side; press one to read reviews. Awards below.
-- [Testimonial wall with topic filter](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/many-voices.md) in Testimonials and social proof: Many short quotes in columns; press a topic to read only those, problems included.
-- [Profile with next free times](https://mj1618.github.io/handfeel-ui-library/index/types/staff-profile-pages/profile-with-free-times.md): Who she is on the left, her next free times on the right; book without leaving the page.
+- [Outside review score and awards](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/review-score-from-outside.md) in Testimonials and social proof: Your stars on other review sites, side by side; press one to read reviews. Awards below.
+- [Testimonial wall with topic filter](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/many-voices.md) in Testimonials and social proof: Many short quotes in columns; press a topic to read only those, problems included.
+- [Profile with next free times](https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages/profile-with-free-times.md): Who she is on the left, her next free times on the right; book without leaving the page.

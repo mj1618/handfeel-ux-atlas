@@ -3,7 +3,7 @@
 
 One card in the middle of an empty page, with no menu.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/page-layouts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/page-layouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sign-in, confirm, accept, pay, reset, and links opened from an email
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing to choose but the one thing; Looks the same for every small task; Works for people who are not signed in
 - Costs: No way to the rest of the product unless you add one; Too narrow for tables and comparisons; Feels like a dead end after the task
 - Seen in: Sign-in and hosted payment pages of most web products
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/app-shells/page-layouts/centred-card-page.html (add `?state=error`, `?state=single-task`, `?state=done`, `?state=link-expired`, `?state=layout-shown`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/page-layouts/previews/centred-card-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/page-layouts/previews/centred-card-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/app-shells/page-layouts/centred-card-page.html (add `?state=error`, `?state=single-task`, `?state=done`, `?state=link-expired`, `?state=layout-shown`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/app-shells/page-layouts/previews/centred-card-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/app-shells/page-layouts/previews/centred-card-page-phone.jpg)
 
 ## Anatomy
 
@@ -70,15 +70,15 @@ No box, no grey background: the content starts at the top with 16 px at the side
 
 ## The same job elsewhere
 
-- phone: The whole screen, without a box, button above the keyboard. See [Sign-in on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/sign-in-on-phone/component.json): Saved accounts rise in a sheet over the app: choose one, hold your finger on the sensor, and you are in. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/sign-in-on-phone/)
-- tv: A code to type on the phone, in the middle of the screen. See [Sign-in on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/sign-in-on-tv/component.json): Scan the code from the sofa, say yes on your phone, and the TV moves on by itself. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/sign-in-on-tv/)
-- eink: One field per page with large letters. See [Sign-in on an e-reader](https://mj1618.github.io/handfeel-ui-library/components/eink/sign-in-on-eink/component.json): The code stays on the page while you enter it elsewhere. No countdown, no blinking, just a time. [Demo](https://mj1618.github.io/handfeel-ui-library/components/eink/sign-in-on-eink/)
+- phone: The whole screen, without a box, button above the keyboard. See [Sign-in on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/sign-in-on-phone/component.json): Saved accounts rise in a sheet over the app: choose one, hold your finger on the sensor, and you are in. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/sign-in-on-phone/)
+- tv: A code to type on the phone, in the middle of the screen. See [Sign-in on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/sign-in-on-tv/component.json): Scan the code from the sofa, say yes on your phone, and the TV moves on by itself. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/sign-in-on-tv/)
+- eink: One field per page with large letters. See [Sign-in on an e-reader](https://mj1618.github.io/handfeel-ux-library/components/eink/sign-in-on-eink/component.json): The code stays on the page while you enter it elsewhere. No countdown, no blinking, just a time. [Demo](https://mj1618.github.io/handfeel-ux-library/components/eink/sign-in-on-eink/)
 - kiosk: A card at hand height that goes back to the start after 30 seconds.
 - tablet: The same card, 440 px wide.
 
 ## Also consider
 
-- [Single centred column](https://mj1618.github.io/handfeel-ui-library/index/types/page-layouts/one-centred-column.md): Everything stands in one column in the middle, in order of importance.
-- [Split with picture](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-page-designs/split-picture-sign-in.md) in Sign-in page designs: Form on one half, one large picture of the business on the other, meeting at a shared edge.
-- [Focus mode layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/one-task-no-distraction.md) in App shells: The menu disappears until one task is finished or left.
-- [Sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md): Let someone get back into their account.
+- [Single centred column](https://mj1618.github.io/handfeel-ux-library/index/types/page-layouts/one-centred-column.md): Everything stands in one column in the middle, in order of importance.
+- [Split with picture](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-page-designs/split-picture-sign-in.md) in Sign-in page designs: Form on one half, one large picture of the business on the other, meeting at a shared edge.
+- [Focus mode layout](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/one-task-no-distraction.md) in App shells: The menu disappears until one task is finished or left.
+- [Sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in.md): Let someone get back into their account.

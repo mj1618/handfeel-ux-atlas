@@ -3,7 +3,7 @@
 
 A grid of filled-in previews, with search, filters and sorting on top.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: A dozen to some thousands of templates that look different from each other, such as pages, posters, boards and calendars
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People choose by eye, quickly; Grows from 12 to thousands without a new layout; Everybody knows the pattern
 - Costs: A picture does not say when to use a template; Filters need good, complete facts on every template; Two similar templates have to be opened to tell them apart
 - Seen in: Taskade, Zoho Projects
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/template-grid-with-filters.html (add `?state=filtered`, `?state=many`, `?state=locked`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/previews/template-grid-with-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/previews/template-grid-with-filters-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/template-gallery-pages/template-grid-with-filters.html (add `?state=filtered`, `?state=many`, `?state=locked`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/template-gallery-pages/previews/template-grid-with-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/template-gallery-pages/previews/template-grid-with-filters-phone.jpg)
 
 ## Anatomy
 
@@ -82,18 +82,18 @@ Two cards across. Search takes a full row, the filters a block of two by two, st
 ## The same job elsewhere
 
 - phone: Two columns of pictures under one search field, with the filters as menus.
-- tablet: Three columns; the preview opens as a sheet over the grid. See [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
+- tablet: Three columns; the preview opens as a sheet over the grid. See [Uniform card grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
 - tv: Rows of large pictures by purpose; the picture in focus grows and shows its facts.
 
 ## Also consider
 
-- [Template categories sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-categories-sidebar.md): Purposes at the left; the chosen one lists its templates with a line on when to use each.
-- [Template preview and use](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-preview-and-use.md): Names at the left, a large live preview at the right that takes your name and dates.
-- [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
-- [Filterable directory list](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/filterable-directory-list.md) in Directory pages: Every entry in one table, with filters at the side to make it short.
-- Alternative to [Template picker](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/choose-a-template.md) in First-run questions and templates: Pick a ready set-up for your trade, look inside first, or start empty.
-- Alternative to [Template strip above recent files](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-strip-above-recent-files.md): One row of starters above your recent projects; a press asks for a name, and it is made.
-- Alternative to [Editorial template collections](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/editorial-template-collections.md): A magazine front: picked sets, new ones and the people who made them.
+- [Template categories sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/template-categories-sidebar.md): Purposes at the left; the chosen one lists its templates with a line on when to use each.
+- [Template preview and use](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/template-preview-and-use.md): Names at the left, a large live preview at the right that takes your name and dates.
+- [Uniform card grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
+- [Filterable directory list](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/filterable-directory-list.md) in Directory pages: Every entry in one table, with filters at the side to make it short.
+- Alternative to [Template picker](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/choose-a-template.md) in First-run questions and templates: Pick a ready set-up for your trade, look inside first, or start empty.
+- Alternative to [Template strip above recent files](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/template-strip-above-recent-files.md): One row of starters above your recent projects; a press asks for a name, and it is made.
+- Alternative to [Editorial template collections](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/editorial-template-collections.md): A magazine front: picked sets, new ones and the people who made them.
 
 ## Tested by agents, not by people
 

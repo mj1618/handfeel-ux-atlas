@@ -3,7 +3,7 @@
 
 All entries under their day with a total; change text, project or time right in the row.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/hours-reports.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/hours-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Anybody who tracks time and looks over the week before it is approved or billed.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everything is corrected where it stands, without a form; Totals follow at once; Several entries move to another project together; Entries on an invoice are visibly locked
 - Costs: A missing hour is not visible; Long for people with 15 entries a day; Fields that look like text need a hover or a tap to be found
 - Seen in: Clockify, Kimai
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/time-log-by-day.html (add `?state=some-ticked`, `?state=approved-week`, `?state=empty-week`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/previews/time-log-by-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/previews/time-log-by-day-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/time-log-by-day.html (add `?state=some-ticked`, `?state=approved-week`, `?state=empty-week`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/previews/time-log-by-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/previews/time-log-by-day-phone.jpg)
 
 ## Anatomy
 
@@ -74,12 +74,12 @@ An entry has two lines: text and time, then project, $ and more. From and to are
 
 ## The same job elsewhere
 
-- phone: Today only, with the timer on top; older days one swipe away. See [Timer with idle correction](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/timer-that-forgives.md) in Time tracking and timesheets: Press Start and Stop. If it ran too long, it asks when you really stopped.
+- phone: Today only, with the timer on top; older days one swipe away. See [Timer with idle correction](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/timer-that-forgives.md) in Time tracking and timesheets: Press Start and Stop. If it ran too long, it asks when you really stopped.
 - watch: The running entry and the total of today.
 - voice: "Add an hour and a half for Bellbird, enrolment form".
 
 ## Also consider
 
-- [Timeline with gaps and overlaps marked](https://mj1618.github.io/handfeel-ui-library/index/types/hours-reports/timeline-with-gaps.md): Each day is a strip of time; missing and double hours are marked and fixed with one press.
-- [Weekly timesheet](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/fill-in-the-week.md) in Time tracking and timesheets: One table for the week: jobs down, days across, type the hours.
-- [Calendar time entry](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/calendar-time-entry.md) in Time tracking and timesheets: Drag over the hours you worked. Your meetings are there already, one press logs them.
+- [Timeline with gaps and overlaps marked](https://mj1618.github.io/handfeel-ux-library/index/types/hours-reports/timeline-with-gaps.md): Each day is a strip of time; missing and double hours are marked and fixed with one press.
+- [Weekly timesheet](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/fill-in-the-week.md) in Time tracking and timesheets: One table for the week: jobs down, days across, type the hours.
+- [Calendar time entry](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/calendar-time-entry.md) in Time tracking and timesheets: Drag over the hours you worked. Your meetings are there already, one press logs them.

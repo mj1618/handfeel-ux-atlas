@@ -3,7 +3,7 @@
 
 A score for a record, with the reasons that raise or lower it and how often such guesses came true.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Leads, renewals, late payments and missed appointments, with some hundred past cases to learn from
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows where to look first in a long list; Each reason leads to the records behind it; A person can overrule it, and that is kept
 - Costs: A number looks more exact than it is; Needs enough past cases, and a check whether it still holds; Reasons that go together are easily read as causes
 - Seen in: Dynamics 365 Sales (lead score, grade, trend and top reasons), HubSpot (scores made of points)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/prediction-with-reasons.html (add `?state=reason-open`, `?state=low`, `?state=set-aside`, `?state=not-enough-data`, `?state=out-of-date`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/prediction-with-reasons.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/prediction-with-reasons-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/attention-insights/prediction-with-reasons.html (add `?state=reason-open`, `?state=low`, `?state=set-aside`, `?state=not-enough-data`, `?state=out-of-date`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/attention-insights/previews/prediction-with-reasons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/attention-insights/previews/prediction-with-reasons-phone.jpg)
 
 ## Anatomy
 
@@ -87,8 +87,8 @@ The list fills the screen; a record opens on its own page with “All customers�
 
 ## Also consider
 
-- [Inactive customer alerts](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/gone-quiet.md): Lists regulars who are late against their own habit, with the message ready to send.
-- [Contextual suggestion on a record](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/on-the-record.md): The suggestion sits on the customer’s own page, next to the facts it is based on.
-- [Anomaly insight card](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/speaks-when-it-shifts.md): Silent while figures are normal. When one shifts, a card shows how much, since when and why.
-- [Queue with reasons](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
-- [Customer profile with highlights](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/customer-profile-with-highlights.md) in Customer profiles and duplicates: Name on top, then what is open now, then the history with details beside it.
+- [Inactive customer alerts](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/gone-quiet.md): Lists regulars who are late against their own habit, with the message ready to send.
+- [Contextual suggestion on a record](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/on-the-record.md): The suggestion sits on the customer’s own page, next to the facts it is based on.
+- [Anomaly insight card](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/speaks-when-it-shifts.md): Silent while figures are normal. When one shifts, a card shows how much, since when and why.
+- [Queue with reasons](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
+- [Customer profile with highlights](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/customer-profile-with-highlights.md) in Customer profiles and duplicates: Name on top, then what is open now, then the history with details beside it.

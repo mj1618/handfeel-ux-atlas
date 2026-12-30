@@ -3,7 +3,7 @@
 
 Asks what brings you here; your choice changes the headline, facts and button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/heroes.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to four groups with different goals: buyers and sellers, patients and clinics, guests and hosts
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody reads the pitch for somebody else; Every group gets its own button; Shows that you serve all of them
 - Costs: One more press before anything useful; People who fit two groups, or none, hesitate; Three offers to write and keep up to date; The first screen says little about each
 - Seen in: Handshake (job seekers and employers, each with its own button), Deskpass (book a space, or manage a team's access)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/which-one-are-you.html (add `?state=company-chosen`, `?state=owner-chosen`, `?state=returning`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/previews/which-one-are-you.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/previews/which-one-are-you-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/heroes/which-one-are-you.html (add `?state=company-chosen`, `?state=owner-chosen`, `?state=returning`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/heroes/previews/which-one-are-you.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/heroes/previews/which-one-are-you-phone.jpg)
 
 ## Anatomy
 
@@ -76,11 +76,11 @@ Cards become three rows with an arrow at the right, all on the first screen toge
 
 ## Also consider
 
-- [Audience split home page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/audience-split-home-page.md) in Landing pages: Visitors pick their group first, and each group gets its own page and button.
-- [Text-only hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/words-first.md): One very large sentence, a line under it and one button. No picture at all.
-- [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md): Let someone answer from a few options, with all of them in view.
-- Alternative to [Testimonial tabs](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/testimonial-tabs.md) in Testimonials and social proof: Press the customer most like you; one large quote and one figure change below.
-- Alternative to [Solutions index by trade and problem](https://mj1618.github.io/handfeel-ui-library/index/types/solution-pages/solutions-index.md) in Solution pages: Pick your trade and what you want to fix; the page that fits both appears beside it.
+- [Audience split home page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/audience-split-home-page.md) in Landing pages: Visitors pick their group first, and each group gets its own page and button.
+- [Text-only hero](https://mj1618.github.io/handfeel-ux-library/index/types/heroes/words-first.md): One very large sentence, a line under it and one button. No picture at all.
+- [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists.md): Let someone answer from a few options, with all of them in view.
+- Alternative to [Testimonial tabs](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/testimonial-tabs.md) in Testimonials and social proof: Press the customer most like you; one large quote and one figure change below.
+- Alternative to [Solutions index by trade and problem](https://mj1618.github.io/handfeel-ux-library/index/types/solution-pages/solutions-index.md) in Solution pages: Pick your trade and what you want to fix; the page that fits both appears beside it.
 
 ## Tested by agents, not by people
 

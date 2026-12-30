@@ -3,7 +3,7 @@
 
 A page lists every service, grouped by kind of customer, with a line about each.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/entry-gates.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/entry-gates.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banks, governments, universities and large firms with more than six sign-ins.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Room to explain each service; Has its own address: for letters, search and help; Can be filtered and searched
 - Costs: One more page before the sign-in; Has to be kept up to date by somebody
 - Seen in: Westpac (personal, business, corporate), GOV.UK (sign in to a service), HMRC
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/entry-gates/sign-in-options-page.html (add `?state=business-only`, `?state=used-before`, `?state=one-is-down`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/entry-gates/previews/sign-in-options-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/entry-gates/previews/sign-in-options-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/sign-in-options-page.html (add `?state=business-only`, `?state=used-before`, `?state=one-is-down`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/previews/sign-in-options-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/previews/sign-in-options-page-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ One column: group title, then its services. The word “Sign in” goes and the 
 
 ## Also consider
 
-- [Sign-in menu with several services](https://mj1618.github.io/handfeel-ui-library/index/types/entry-gates/sign-in-menu.md): The Sign in button opens a short list of services, each with a line about it.
-- [Email-first sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/email-first.md) in Sign-in: Type your email first, then get the right next step: password, SSO or sign-up.
-- [Country and region page](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/country-region-page.md) in Language and region pickers: One page lists every country site by continent, with its languages as links.
+- [Sign-in menu with several services](https://mj1618.github.io/handfeel-ux-library/index/types/entry-gates/sign-in-menu.md): The Sign in button opens a short list of services, each with a line about it.
+- [Email-first sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/email-first.md) in Sign-in: Type your email first, then get the right next step: password, SSO or sign-up.
+- [Country and region page](https://mj1618.github.io/handfeel-ux-library/index/types/language-region-pickers/country-region-page.md) in Language and region pickers: One page lists every country site by continent, with its languages as links.

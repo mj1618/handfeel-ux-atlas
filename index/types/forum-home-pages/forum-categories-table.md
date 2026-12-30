@@ -3,7 +3,7 @@
 
 A table of boards, each with what it is for, its size and its latest topic.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/forum-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Broad communities with many clearly different subjects, and visitors who come for one of them.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows at a glance what can be talked about here; A quiet subject keeps its place instead of sinking; People learn where a question belongs before they ask
 - Costs: One more press before a list of topics; Only the latest topic of each board is in sight; Empty and old boards make the whole place look dead; The front page does not show who still waits for a reply
 - Seen in: Shopify Community, Discourse Meta, Discussions on Python.org
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/forum-categories-table.html (add `?state=board-open`, `?state=closed-board`, `?state=quiet-board`, `?state=up-to-date`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/previews/forum-categories-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/previews/forum-categories-table-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/forum-home-pages/forum-categories-table.html (add `?state=board-open`, `?state=closed-board`, `?state=quiet-board`, `?state=up-to-date`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/forum-home-pages/previews/forum-categories-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/forum-home-pages/previews/forum-categories-table-phone.jpg)
 
 ## Anatomy
 
@@ -77,14 +77,14 @@ Each board is a block: name and number, description, latest topic. About five fi
 ## The same job elsewhere
 
 - phone: A list of boards with number of new topics; the latest topic only for boards you follow.
-- kiosk: Large rows for the subjects only, read without signing in. See [List on a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/stacked-lists-on-kiosk/component.json): Tap your name in a short list with big rows. Pages instead of scrolling, and letters when the list is long. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/stacked-lists-on-kiosk/)
-- web: The same overview by subject for articles written by the company. See [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
+- kiosk: Large rows for the subjects only, read without signing in. See [List on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/stacked-lists-on-kiosk/component.json): Tap your name in a short list with big rows. Pages instead of scrolling, and letters when the list is long. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/stacked-lists-on-kiosk/)
+- web: The same overview by subject for articles written by the company. See [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
 
 ## Also consider
 
-- [Categories with latest topics](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/categories-with-latest-topics.md): Boards stay at the left, the newest topics at the right; a board narrows the list.
-- [Search-first community home](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/search-first-community-home.md): One large search field on top; results show the answer, and asking comes last.
-- [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
+- [Categories with latest topics](https://mj1618.github.io/handfeel-ux-library/index/types/forum-home-pages/categories-with-latest-topics.md): Boards stay at the left, the newest topics at the right; a board narrows the list.
+- [Search-first community home](https://mj1618.github.io/handfeel-ux-library/index/types/forum-home-pages/search-first-community-home.md): One large search field on top; results show the answer, and asking comes last.
+- [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
 
 ## Tested by agents, not by people
 

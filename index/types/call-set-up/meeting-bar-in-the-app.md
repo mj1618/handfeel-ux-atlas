@@ -3,15 +3,15 @@
 
 A bar across the app shortly before the start, with one button: Join.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/call-set-up.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/call-set-up.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Work tools where people spend the day: CRM, projects, help desk, booking.
 - Avoid when: People are mostly outside your app: a notification reaches them.
 - Gains: Covers nothing: it pushes the page down; Stays until you join; After hiding it a small button remains
 - Costs: Only seen inside the app; Moves the page once by 68 px
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/call-set-up/meeting-bar-in-the-app.html (add `?state=started`, `?state=two-at-once`, `?state=in-a-room`, `?state=hidden`, `?state=joined`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/call-set-up/previews/meeting-bar-in-the-app.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/call-set-up/previews/meeting-bar-in-the-app-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/call-set-up/meeting-bar-in-the-app.html (add `?state=started`, `?state=two-at-once`, `?state=in-a-room`, `?state=hidden`, `?state=joined`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/call-set-up/previews/meeting-bar-in-the-app.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/call-set-up/previews/meeting-bar-in-the-app-phone.jpg)
 
 ## Anatomy
 
@@ -74,6 +74,6 @@ Text and cross in the first line, a full-width Join below.
 
 ## Also consider
 
-- [Meeting notification with Join and Running late](https://mj1618.github.io/handfeel-ui-library/index/types/call-set-up/notification-with-join.md): A notification two minutes before: join, or tell the others you are late.
-- [Next meeting in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/call-set-up/next-meeting-in-the-top-bar.md): The next meeting and the minutes left always stand in the top or menu bar.
-- [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
+- [Meeting notification with Join and Running late](https://mj1618.github.io/handfeel-ux-library/index/types/call-set-up/notification-with-join.md): A notification two minutes before: join, or tell the others you are late.
+- [Next meeting in the top bar](https://mj1618.github.io/handfeel-ux-library/index/types/call-set-up/next-meeting-in-the-top-bar.md): The next meeting and the minutes left always stand in the top or menu bar.
+- [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.

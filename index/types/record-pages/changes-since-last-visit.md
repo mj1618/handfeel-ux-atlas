@@ -3,7 +3,7 @@
 
 A line says what others changed since you last opened it, and marks each change.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/record-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Orders, cases and projects that several people work on, and that each of them opens again every few days.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Coming back takes one line to read, not the whole page; A moved date cannot be missed: the old value stands next to the new one; Each change is one press away, in its own place on the page; Goes on top of any other record layout, and disappears when there is nothing new
 - Costs: Needs the last visit of every person to every record to be stored; Somebody has to choose which fields count, or automatic updates flood the line; Two people see two different pages, which confuses when they talk about it; Seen is a guess: the page was open, which does not prove that it was read
 - Seen in: Smartsheet, for the cells of a sheet, Microsoft Word, as Catch Up, Google Docs, as a dot on the last edit
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/changes-since-last-visit.html (add `?state=nothing-new`, `?state=many-changes`, `?state=kept`, `?state=no-permission`, `?state=the-list`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/changes-since-last-visit.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/changes-since-last-visit-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-headers/record-pages/changes-since-last-visit.html (add `?state=nothing-new`, `?state=many-changes`, `?state=kept`, `?state=no-permission`, `?state=the-list`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-headers/record-pages/previews/changes-since-last-visit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-headers/record-pages/previews/changes-since-last-visit-phone.jpg)
 
 ## Anatomy
 
@@ -82,16 +82,16 @@ The line becomes a small block: the title, then each change on a row of its own,
 - phone: A block with two changes and "Show 2 more". Each row goes to the place on the page.
 - watch: The most important change only: "Due back moved to Fri 20 March, was the 27th".
 - voice: "Three things changed since Monday", then one sentence for each, details first.
-- desktop: The same question for the whole account: what happened everywhere while you were away. See [While you were away summary](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
+- desktop: The same question for the whole account: what happened everywhere while you were away. See [While you were away summary](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
 
 ## Also consider
 
-- [Main column with details sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md): Activity in the wide column, editable details in a sidebar next to it.
-- [While you were away summary](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
-- [What changed since you last read](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/changes-since-last-read.md) in Team wiki pages: Only the lines that changed in pages you know, old crossed out and new marked.
-- [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
-- Alternative to [Changes since you last opened the view](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/changes-since-last-opened.md) in Saved views and columns: A line says what is new, changed or gone since your last visit, and marks each row.
-- Alternative to [Changes since your last visit](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/changes-since-last-visit.md) in Change history and audit logs: Fields that changed since you last opened the record are highlighted, with the old value.
+- [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/story-and-facts.md): Activity in the wide column, editable details in a sidebar next to it.
+- [While you were away summary](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
+- [What changed since you last read](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages/changes-since-last-read.md) in Team wiki pages: Only the lines that changed in pages you know, old crossed out and new marked.
+- [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
+- Alternative to [Changes since you last opened the view](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/changes-since-last-opened.md) in Saved views and columns: A line says what is new, changed or gone since your last visit, and marks each row.
+- Alternative to [Changes since your last visit](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/changes-since-last-visit.md) in Change history and audit logs: Fields that changed since you last opened the record are highlighted, with the old value.
 
 ## Tested by agents, not by people
 

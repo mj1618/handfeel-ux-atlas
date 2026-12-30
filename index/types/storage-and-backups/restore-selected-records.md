@@ -3,7 +3,7 @@
 
 Compares a backup with now. Tick the records that should come back.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Somebody deleted three customers or a script changed one column, and the day’s work must stay.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody else’s work is touched; Then and now stand side by side, so there is no guessing; Warns when a record was changed again since
 - Costs: Comparing takes a while on large data; Records hang together: an order needs its customer; Hard to use for changes in many places at once
 - Seen in: Time Machine, Dropbox
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/restore-selected-records.html (add `?state=missing-customers`, `?state=some-ticked`, `?state=comparing`, `?state=nothing-missing`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/previews/restore-selected-records.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/previews/restore-selected-records-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/restore-selected-records.html (add `?state=missing-customers`, `?state=some-ticked`, `?state=comparing`, `?state=nothing-missing`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/previews/restore-selected-records.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/previews/restore-selected-records-phone.jpg)
 
 ## Anatomy
 
@@ -79,8 +79,8 @@ Rows become cards: name, the old value at the right, the present one struck thro
 
 ## Also consider
 
-- [Restore previous version](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/restore-previous-version.md) in Change history and audit logs: Pick a version from a list, see the record as it was, and restore all or some fields.
-- [Undo an import or bulk change](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/undo-bulk-change.md) in Change history and audit logs: Choose a past import, see what each record goes back to, and put hundreds back at once.
-- [Trash with restore](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/bin-with-days.md) in File managers: A list of deleted files with the days left, and Put back on every row.
-- Alternative to [List of backups](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/backup-list-and-restore.md): When the last good backup was made and tried out, and every earlier one to restore.
-- Alternative to [Point-in-time restore](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/point-in-time-restore.md): Choose the minute before it went wrong, check it beside the live one, then switch.
+- [Restore previous version](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/restore-previous-version.md) in Change history and audit logs: Pick a version from a list, see the record as it was, and restore all or some fields.
+- [Undo an import or bulk change](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/undo-bulk-change.md) in Change history and audit logs: Choose a past import, see what each record goes back to, and put hundreds back at once.
+- [Trash with restore](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/bin-with-days.md) in File managers: A list of deleted files with the days left, and Put back on every row.
+- Alternative to [List of backups](https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups/backup-list-and-restore.md): When the last good backup was made and tried out, and every earlier one to restore.
+- Alternative to [Point-in-time restore](https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups/point-in-time-restore.md): Choose the minute before it went wrong, check it beside the live one, then switch.

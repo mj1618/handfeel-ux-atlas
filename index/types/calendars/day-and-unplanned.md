@@ -3,7 +3,7 @@
 
 Tasks without a time wait in a list; drag one onto a free hour of the day.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/calendars.md
 Rebuild it with the product's own components. 
 
 - Best for: People who plan their own day around fixed appointments, and jobs that still need a slot.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows at once whether the work fits in the day; Free time is labelled with its length; Pressing a marked time is as quick as dragging
 - Costs: Every task needs a length, and people guess badly; One day at a time: finding a busy day or a free week means stepping; Plans break: tasks have to go back to the list easily
 - Seen in: Todoist, Sunsama, Housecall Pro
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/day-and-unplanned.html (add `?state=choosing`, `?state=does-not-fit`, `?state=placed`, `?state=all-scheduled`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/day-and-unplanned.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/day-and-unplanned-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendars/day-and-unplanned.html (add `?state=choosing`, `?state=does-not-fit`, `?state=placed`, `?state=all-scheduled`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendars/previews/day-and-unplanned.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendars/previews/day-and-unplanned-phone.jpg)
 
 ## Anatomy
 
@@ -85,21 +85,21 @@ The day fills the screen, with one button at the bottom: “Schedule a task (6)�
 
 - phone: Choose the task in a sheet, then tap one of the marked times in the day.
 - tablet: The list stays beside the day in landscape, and tasks are lifted with a long press.
-- desktop: When order matters more than the hour, a board with limits does the same planning. See [WIP-Limit Kanban with Split Columns](https://mj1618.github.io/handfeel-ui-library/components/desktop/wip-limit-kanban/component.json): Pull cards across a board whose columns have soft limits and separate Doing from Done, so bottlenecks show themselves. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/wip-limit-kanban/)
+- desktop: When order matters more than the hour, a board with limits does the same planning. See [WIP-Limit Kanban with Split Columns](https://mj1618.github.io/handfeel-ux-library/components/desktop/wip-limit-kanban/component.json): Pull cards across a board whose columns have soft limits and separate Doing from Done, so bottlenecks show themselves. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/wip-limit-kanban/)
 - voice: “Find an hour for the quote” proposes the first time that fits and waits for a yes.
 - watch: Only the next placed task, with Done and Later.
-- Equivalent to [Resource day schedule](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/resource-day-schedule.md) in Appointment booking pages: One column per person or room over the day, with the waiting list beside it.
+- Equivalent to [Resource day schedule](https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen/resource-day-schedule.md) in Appointment booking pages: One column per person or room over the day, with the waiting list beside it.
 
 ## Also consider
 
-- [Week time grid](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/week-with-hours.md): Days side by side, hours down the side; draw a box to add an event.
-- [Agenda with free gaps](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/agenda-with-free-gaps.md): A day-by-day list where each free gap is its own row, with a button to fill it.
-- [Team and resource planners](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
-- [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
-- [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
-- [Event forms and repeats](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors.md): Put an event in the calendar, once or repeatedly, and change it later.
-- Alternative to [Table, board and calendar switcher](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-board-and-calendar-switcher.md) in List pages (index pages): Show the same filtered records as a table, a board or a calendar.
-- Alternative to [Tasks grouped by due date](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
+- [Week time grid](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/week-with-hours.md): Days side by side, hours down the side; draw a box to add an event.
+- [Agenda with free gaps](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/agenda-with-free-gaps.md): A day-by-day list where each free gap is its own row, with a button to fill it.
+- [Team and resource planners](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
+- [Task lists and task pages](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
+- [Kanban boards](https://mj1618.github.io/handfeel-ux-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
+- [Event forms and repeats](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors.md): Put an event in the calendar, once or repeatedly, and change it later.
+- Alternative to [Table, board and calendar switcher](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/table-board-and-calendar-switcher.md) in List pages (index pages): Show the same filtered records as a table, a board or a calendar.
+- Alternative to [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Pass an open chat to a colleague or team, with a note on what is known and what to do.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams where one person starts and another finishes: live chat, special skills, end of a shift
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The customer does not explain it all again; You see who is free before you choose; Nobody hangs in the air: the chat is yours until they accept; Inviting works too, for a question that needs both of you
 - Costs: Writing a note takes half a minute; Someone has to be there to accept; Free, busy and away must be true, or people stop looking at them
 - Seen in: Twilio Flex, Zendesk Chat, Comm100
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/hand-over-a-conversation.html (add `?state=team`, `?state=waiting`, `?state=handed-over`, `?state=invited`, `?state=receiver`, `?state=refused`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/hand-over-a-conversation.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/hand-over-a-conversation-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/support-inboxes/hand-over-a-conversation.html (add `?state=team`, `?state=waiting`, `?state=handed-over`, `?state=invited`, `?state=receiver`, `?state=refused`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/support-inboxes/previews/hand-over-a-conversation.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/support-inboxes/previews/hand-over-a-conversation-phone.jpg)
 
 ## Anatomy
 
@@ -89,7 +89,7 @@ The panel takes the whole screen with the button fixed at the bottom. Waiting, a
 
 ## Also consider
 
-- [Routing rules](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/routing-rules.md): A list of rules decides who gets each new ticket: the first one that fits wins.
-- [Auto-assigned next ticket](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/auto-assigned-next-ticket.md): No list to choose from: the most urgent ticket opens by itself, then the next one.
-- [Question-by-question reply](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/question-by-question-reply.md): A long message is split into its questions, and each one gets its own answer.
-- [Ticket table for managers](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/ticket-table-for-managers.md): All open tickets in a table, with each person’s load beside it, to share out the work.
+- [Routing rules](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/routing-rules.md): A list of rules decides who gets each new ticket: the first one that fits wins.
+- [Auto-assigned next ticket](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/auto-assigned-next-ticket.md): No list to choose from: the most urgent ticket opens by itself, then the next one.
+- [Question-by-question reply](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/question-by-question-reply.md): A long message is split into its questions, and each one gets its own answer.
+- [Ticket table for managers](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/ticket-table-for-managers.md): All open tickets in a table, with each person’s load beside it, to share out the work.

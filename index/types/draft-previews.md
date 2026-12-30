@@ -5,7 +5,7 @@ See unpublished work as readers will, on each device, and what to fix before it 
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 7 options, most useful first. Usefulness 45 of 100, which is how likely a normal product needs this. Also called: draft preview, preview page, page preview, live preview, share preview, preview link, secret link, device preview, mobile preview, responsive preview, breakpoints, viewport switcher, content score, SEO score, readability score, content grader, writing checker.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -34,37 +34,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Preview with a draft bar (`draft-bar-preview`)
 
 The real page at full size, with a bar that says Draft and lets you edit or publish. Best for: The last look before publishing, for articles, products, events and landing pages. Avoid when: People need to change words while they look, or outsiders have to see it.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/draft-previews/draft-bar-preview.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/previews/draft-bar-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/previews/draft-bar-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/draft-bar-preview.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/draft-previews/draft-bar-preview.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/previews/draft-bar-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/previews/draft-bar-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/draft-bar-preview.html)
 
 ### 2. Secret preview link (`share-preview-link`)
 
 Make a link that shows the draft to anybody who has it, until a day you choose. Best for: Clients, lawyers, guest authors and managers without an account. Avoid when: Secrets that must not get out: a link can be passed on.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/draft-previews/share-preview-link.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/previews/share-preview-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/previews/share-preview-link-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/share-preview-link.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/draft-previews/share-preview-link.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/previews/share-preview-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/previews/share-preview-link-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/share-preview-link.html)
 
 ### 3. Responsive preview switch (`responsive-preview`)
 
 Press Phone, Tablet or Desktop, or drag the edge, to see the page at that width. Best for: Page builders, theme editors, email editors and every tool where the layout can change. Avoid when: People who only write: they forget to press the switch.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/draft-previews/responsive-preview.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/previews/responsive-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/previews/responsive-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/responsive-preview.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/draft-previews/responsive-preview.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/previews/responsive-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/previews/responsive-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/responsive-preview.html)
 
 ### 4. Live preview beside the editor (`side-by-side-preview`)
 
 Fields at the left, the page at the right. It changes with every key. Best for: Product texts, landing pages, emails and other short texts in a fixed design. Avoid when: Long articles, where a second column only takes space from the text.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/draft-previews/side-by-side-preview.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/previews/side-by-side-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/previews/side-by-side-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/side-by-side-preview.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/draft-previews/side-by-side-preview.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/previews/side-by-side-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/previews/side-by-side-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/side-by-side-preview.html)
 
 ### 5. Content score with a checklist (`content-score`)
 
 A score from 0 to 100 beside your text, and the one thing to do next. Best for: Blogs, shops and help centres where many people write and search traffic matters. Avoid when: Personal or literary texts, or authors who feel judged by a number.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/draft-previews/content-score.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/previews/content-score.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/previews/content-score-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/content-score.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/draft-previews/content-score.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/previews/content-score.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/previews/content-score-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/content-score.html)
 
 ### 6. Phone and desktop side by side (`phone-and-desktop-together`)
 
 The same draft on a phone and a desktop at once. Both scroll together. Best for: Teams that write on a computer for readers on phones. Avoid when: Small laptop screens, or work on one part of the layout in detail.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/draft-previews/phone-and-desktop-together.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/previews/phone-and-desktop-together.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/previews/phone-and-desktop-together-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/phone-and-desktop-together.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/draft-previews/phone-and-desktop-together.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/previews/phone-and-desktop-together.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/previews/phone-and-desktop-together-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/phone-and-desktop-together.html)
 
 ### 7. Marks in the text while writing (`marks-in-the-text`)
 
 Long sentences and difficult words are marked where they stand. Press one to change it. Best for: Help texts, letters, public information and anything that has to be easy to read. Avoid when: Facts, structure and missing parts: use a checklist for those.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/draft-previews/marks-in-the-text.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/previews/marks-in-the-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/previews/marks-in-the-text-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/marks-in-the-text.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/draft-previews/marks-in-the-text.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/previews/marks-in-the-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/previews/marks-in-the-text-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/marks-in-the-text.html)
 
 ## Pitfalls
 
@@ -82,6 +82,6 @@ Long sentences and difficult words are marked where they stand. Press one to cha
 
 ## Often used with it
 
-[Content management pages](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen.md), [Blog and news front pages](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.md), [Product and variant editors](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md), [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md), [Page builders and publishing](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md), [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [Website settings and menus](https://mj1618.github.io/handfeel-ui-library/index/types/site-settings.md)
+[Content management pages](https://mj1618.github.io/handfeel-ux-library/index/types/content-screen.md), [Blog and news front pages](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages.md), [Product and variant editors](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors.md), [Page builders and publishing](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls.md), [Website settings and menus](https://mj1618.github.io/handfeel-ux-library/index/types/site-settings.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=draft-previews. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/draft-previews.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=draft-previews. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/draft-previews.json

@@ -3,7 +3,7 @@
 
 Nothing to do: the check runs while you type, and only a doubtful visit is asked.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bot-checks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every public form with many honest visitors: sign-up, contact, checkout, comments
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nearly all people notice nothing; No loss on the form; The harder step falls on few, and only once
 - Costs: People do not know that they are measured, so you have to say it; When it is wrong, the extra step comes as a surprise; Needs signals from the browser, which privacy tools hide
 - Seen in: Cloudflare Turnstile (invisible mode), Google reCAPTCHA v3, Friendly Captcha
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/bot-checks/unseen-check.html (add `?state=doubtful`, `?state=asks-for-a-tick`, `?state=looks-like-a-robot`, `?state=created`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/bot-checks/previews/unseen-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/bot-checks/previews/unseen-check-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/unseen-check.html (add `?state=doubtful`, `?state=asks-for-a-tick`, `?state=looks-like-a-robot`, `?state=created`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/previews/unseen-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/previews/unseen-check-phone.jpg)
 
 ## Anatomy
 
@@ -79,8 +79,8 @@ The same. The tick box is full width and pushes the button down; the page scroll
 
 ## Also consider
 
-- [Tick box: I am not a robot](https://mj1618.github.io/handfeel-ui-library/index/types/bot-checks/tick-box-check.md): Press one box. It checks for a second, then shows a tick or a way on.
-- [Confirm by email (double opt-in)](https://mj1618.github.io/handfeel-ui-library/index/types/bot-checks/confirm-by-email.md): No puzzle: the form is kept, and counts once you press the link we mailed you.
-- Alternative to [Full-page check before the site](https://mj1618.github.io/handfeel-ui-library/index/types/bot-checks/full-page-check.md): A page of its own says "Checking" for 3 seconds, then takes you where you were going.
-- Alternative to [Question: a small sum or a word](https://mj1618.github.io/handfeel-ui-library/index/types/bot-checks/simple-question.md): One more field asks "What is 7 plus 4?" and takes the answer in figures or words.
-- Alternative to [Slider CAPTCHA: push the piece into the gap](https://mj1618.github.io/handfeel-ui-library/index/types/bot-checks/slider-puzzle.md): Drag a slider until the puzzle piece sits in the gap of the picture.
+- [Tick box: I am not a robot](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/tick-box-check.md): Press one box. It checks for a second, then shows a tick or a way on.
+- [Confirm by email (double opt-in)](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/confirm-by-email.md): No puzzle: the form is kept, and counts once you press the link we mailed you.
+- Alternative to [Full-page check before the site](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/full-page-check.md): A page of its own says "Checking" for 3 seconds, then takes you where you were going.
+- Alternative to [Question: a small sum or a word](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/simple-question.md): One more field asks "What is 7 plus 4?" and takes the answer in figures or words.
+- Alternative to [Slider CAPTCHA: push the piece into the gap](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/slider-puzzle.md): Drag a slider until the puzzle piece sits in the gap of the picture.

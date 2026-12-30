@@ -3,7 +3,7 @@
 
 Press a bar and its orders open beside the chart, which stays usable.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/chart-controls.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Checking what is behind a peak, and going from month to month
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Chart and rows in view together; Another bar changes the rows with one press; The rows add up to the bar
 - Costs: The chart gets a third narrower; Little room per row
 - Seen in: Mixpanel, Amplitude, Microsoft Power BI
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/chart-controls/records-side-panel.html (add `?state=closed`, `?state=nothing-behind-it`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/chart-controls/previews/records-side-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/chart-controls/previews/records-side-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/records-side-panel.html (add `?state=closed`, `?state=nothing-behind-it`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/records-side-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/records-side-panel-phone.jpg)
 
 ## Anatomy
 
@@ -78,6 +78,6 @@ The panel covers the lower 54% of the screen and the chart stays above it, so ot
 
 ## Also consider
 
-- [Drill-through menu](https://mj1618.github.io/handfeel-ui-library/index/types/chart-controls/drill-through-menu.md): Press a bar for a menu: see its records, zoom in to days, or break it down.
-- [Stat with breakdown](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/opens-into-its-parts.md) in Figures and stat tiles: Press a number to see the sum behind it, down to single orders.
-- [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md): View or edit one record without leaving the page.
+- [Drill-through menu](https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls/drill-through-menu.md): Press a bar for a menu: see its records, zoom in to days, or break it down.
+- [Stat with breakdown](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/opens-into-its-parts.md) in Figures and stat tiles: Press a number to see the sum behind it, down to single orders.
+- [Drawers and sheets](https://mj1618.github.io/handfeel-ux-library/index/types/drawers.md): View or edit one record without leaving the page.

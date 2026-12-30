@@ -3,7 +3,7 @@
 
 Messages about stock, price and delivery, each at the line it is about.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/basket-extras.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every shop where stock, prices or codes can change after something was added
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The reason and the way out are in one place; Nothing changes silently; Works without a press when it is already handled
 - Costs: Needs live checks each time the cart opens; Many notices at once bury the important one; Every kind of change needs its own words
 - Seen in: WooCommerce, Shopify themes
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/basket-extras/shop-notices.html (add `?state=sold-out`, `?state=just-removed`, `?state=nothing-to-say`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/basket-extras/previews/shop-notices.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/basket-extras/previews/shop-notices-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/shop-notices.html (add `?state=sold-out`, `?state=just-removed`, `?state=nothing-to-say`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/shop-notices.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/shop-notices-phone.jpg)
 
 ## Anatomy
 
@@ -76,12 +76,12 @@ Stepper and Remove stand under the name. Notices take the full width of the line
 
 ## The same job elsewhere
 
-- phone: Notices stay in the lines. Only “removed” may be a toast with Undo. See [Toasts on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/toasts-on-phone/component.json): One bar above the tabs or the keyboard says what happened. Leave the app, and the system tells you instead. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/toasts-on-phone/)
+- phone: Notices stay in the lines. Only “removed” may be a toast with Undo. See [Toasts on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/toasts-on-phone/component.json): One bar above the tabs or the keyboard says what happened. Leave the app, and the system tells you instead. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/toasts-on-phone/)
 - email: “The oat milk in your cart is sold out”: one mail, one button.
 - kiosk: The changed line opens full screen with two big buttons: remove, or take the other one.
 
 ## Also consider
 
-- [Cart with issue resolution](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/sorts-out-trouble.md) in Shopping carts: What changed since last time stands on top, each with buttons that settle it.
-- [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
-- [Low stock message](https://mj1618.github.io/handfeel-ui-library/index/types/stock-delivery-messages/low-stock.md) in Stock and delivery date messages: Shows the real number left when few remain, and splits an order that asks for more.
+- [Cart with issue resolution](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/sorts-out-trouble.md) in Shopping carts: What changed since last time stands on top, each with buttons that settle it.
+- [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
+- [Low stock message](https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages/low-stock.md) in Stock and delivery date messages: Shows the real number left when few remain, and splits an order that asks for more.

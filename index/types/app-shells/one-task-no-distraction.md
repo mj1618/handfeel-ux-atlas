@@ -3,7 +3,7 @@
 
 The menu disappears until one task is finished or left.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/app-shells.md
 Rebuild it with the product's own components. 
 
 - Best for: Checkouts, applications, set-ups, counts and other tasks with a clear end
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing to press by mistake; One column that works the same on a phone; Always clear how far along and what is next; Leaving is safe, so people start sooner
 - Costs: Looking something up means leaving; Feels like a trap if the way out is unclear; Needs saving after every change; A second frame to build and keep
 - Seen in: Enclosed checkouts in online shops
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/one-task-no-distraction.html (add `?state=check`, `?state=done`, `?state=left`, `?state=offline`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/one-task-no-distraction.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/one-task-no-distraction-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/app-shells/app-shells/one-task-no-distraction.html (add `?state=check`, `?state=done`, `?state=left`, `?state=offline`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/app-shells/app-shells/previews/one-task-no-distraction.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/app-shells/app-shells/previews/one-task-no-distraction-phone.jpg)
 
 ## Anatomy
 
@@ -81,19 +81,19 @@ Save and leave, the time of saving and help stay in the top bar. The name of the
 
 ## The same job elsewhere
 
-- phone: The same frame with one question per screen. See [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- phone: The same frame with one question per screen. See [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - tablet: The same column with the keypad on screen beside it, for a tablet on a trolley.
 - watch: One item per screen, turn to set the number, tap for the next.
 - kiosk: The usual form of a kiosk: one task, large buttons, and a reset when nobody is there.
 
 ## Also consider
 
-- [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
-- [Full-screen editor layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/full-screen-tool.md): The document fills the screen, with tools around it that you can hide.
-- [Sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sidebar-and-page.md): All places in a list at the left, the page at the right.
-- Alternative to [Centred card](https://mj1618.github.io/handfeel-ui-library/index/types/page-layouts/centred-card-page.md) in Page layouts, grids and sections: One card in the middle of an empty page, with no menu.
-- Alternative to [Distraction-free editor](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/distraction-free-editor.md) in Text and block editors: All buttons fade away while you type, and only the current paragraph stays dark.
-- Alternative to [Quick exit button](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/quick-exit.md): A button that stays on top clears the screen at once and opens a harmless website.
+- [Stepper wizard](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
+- [Full-screen editor layout](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/full-screen-tool.md): The document fills the screen, with tools around it that you can hide.
+- [Sidebar layout](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/sidebar-and-page.md): All places in a list at the left, the page at the right.
+- Alternative to [Centred card](https://mj1618.github.io/handfeel-ux-library/index/types/page-layouts/centred-card-page.md) in Page layouts, grids and sections: One card in the middle of an empty page, with no menu.
+- Alternative to [Distraction-free editor](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/distraction-free-editor.md) in Text and block editors: All buttons fade away while you type, and only the current paragraph stays dark.
+- Alternative to [Quick exit button](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/quick-exit.md): A button that stays on top clears the screen at once and opens a harmless website.
 
 ## Tested by agents, not by people
 

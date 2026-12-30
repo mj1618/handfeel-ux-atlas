@@ -3,7 +3,7 @@
 
 One button names the order, such as Newest first, and opens a short list of others.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sorting.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sorting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any list, cards or search results with 4 to 7 useful orders.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Takes one button of space, and the order is always written out; Every choice is a whole answer: fact and direction together; The same on a phone, as a sheet from the bottom
 - Costs: Two presses for each change; Reversing an order means finding its twin in the list; The list gets long when every fact needs both directions
 - Seen in: GitHub (sort menu above search results), Shopify Polaris (sort button with a list of options)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/sorting/sort-menu.html (add `?state=in-a-list`, `?state=slow`, `?state=error`, `?state=one-order`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/sorting/previews/sort-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/sorting/previews/sort-menu-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/sort-menu.html (add `?state=in-a-list`, `?state=slow`, `?state=error`, `?state=one-order`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/previews/sort-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/previews/sort-menu-phone.jpg)
 
 ## Anatomy
 
@@ -81,8 +81,8 @@ The same button at the right of the title, 40 px high. The menu is a sheet from 
 
 ## Also consider
 
-- [Sort field with a direction button](https://mj1618.github.io/handfeel-ui-library/index/types/sorting/field-and-direction.md): One menu chooses what to sort by. A button beside it turns the order round.
-- [Sort tabs](https://mj1618.github.io/handfeel-ui-library/index/types/sorting/sort-tabs.md): Two to four orders stand above the list as tabs or chips. One press changes the order.
-- [Sortable column headings](https://mj1618.github.io/handfeel-ui-library/index/types/sorting/click-the-column-heading.md): Press a column heading to sort by it. An arrow shows column and direction; press again to reverse.
-- [Display options menu](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/display-options.md) in Saved views and columns: One menu sets grouping, sorting, row height and, with on-off buttons, the columns.
-- Alternative to [Best match, with the reason](https://mj1618.github.io/handfeel-ui-library/index/types/sorting/best-first-with-reason.md): The product puts the best first and each row says why. A plain order is one menu away.
+- [Sort field with a direction button](https://mj1618.github.io/handfeel-ux-library/index/types/sorting/field-and-direction.md): One menu chooses what to sort by. A button beside it turns the order round.
+- [Sort tabs](https://mj1618.github.io/handfeel-ux-library/index/types/sorting/sort-tabs.md): Two to four orders stand above the list as tabs or chips. One press changes the order.
+- [Sortable column headings](https://mj1618.github.io/handfeel-ux-library/index/types/sorting/click-the-column-heading.md): Press a column heading to sort by it. An arrow shows column and direction; press again to reverse.
+- [Display options menu](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/display-options.md) in Saved views and columns: One menu sets grouping, sorting, row height and, with on-off buttons, the columns.
+- Alternative to [Best match, with the reason](https://mj1618.github.io/handfeel-ux-library/index/types/sorting/best-first-with-reason.md): The product puts the best first and each row says why. A plain order is one menu away.

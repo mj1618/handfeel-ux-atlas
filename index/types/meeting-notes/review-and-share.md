@@ -3,7 +3,7 @@
 
 The host answers a few questions, keeps private lines out and chooses who gets it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/meeting-notes.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Recaps for customers, boards and people who were not there.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Doubtful names, missing owners and private remarks are asked about, not guessed; You see exactly what others get; The transcript is a separate choice
 - Costs: Nobody gets anything until the host acts; An email that has been read cannot be taken back
 - Seen in: Google Meet, Zoom
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/meeting-notes/review-and-share.html (add `?state=checked`, `?state=outside-person`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/meeting-notes/previews/review-and-share.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/meeting-notes/previews/review-and-share-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/review-and-share.html (add `?state=checked`, `?state=outside-person`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/previews/review-and-share.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/previews/review-and-share-phone.jpg)
 
 ## Anatomy
 
@@ -74,7 +74,7 @@ Recap first, people below it. Preview and Send stay at the bottom.
 
 ## Also consider
 
-- [Meeting summary with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/meeting-notes/summary-with-transcript.md): Press any line of the summary and the transcript beside it shows the words behind it.
-- [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
-- [Publish checklist](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/publish-checklist.md) in Page builders and publishing: Before a page goes live: what to fix, when it goes live, and how it looks in search results.
-- [AI text attribution](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/who-wrote-what.md) in Writing and filling-in help: Marks which passages you typed, AI wrote or you pasted, and which nobody has checked.
+- [Meeting summary with transcript](https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes/summary-with-transcript.md): Press any line of the summary and the transcript beside it shows the words behind it.
+- [Approvals](https://mj1618.github.io/handfeel-ux-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- [Publish checklist](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/publish-checklist.md) in Page builders and publishing: Before a page goes live: what to fix, when it goes live, and how it looks in search results.
+- [AI text attribution](https://mj1618.github.io/handfeel-ux-library/index/types/writing-help/who-wrote-what.md) in Writing and filling-in help: Marks which passages you typed, AI wrote or you pasted, and which nobody has checked.

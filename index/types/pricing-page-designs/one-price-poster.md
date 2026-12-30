@@ -3,7 +3,7 @@
 
 One giant price is the picture: a “$9” drawn as a swimming pool, with a small form beside it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pricing-page-designs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pricing-page-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One product with one price that everybody pays: a pass, a membership, a club, a simple app.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The price is understood before a word is read; People can start in the first screen, with one field and one choice; The picture can be reused on posters, tickets and social posts
 - Costs: The numeral must be redrawn when the price changes; Needs a real illustrator for the numeral; plain big type is a different, weaker idea; No room in the first screen for conditions or a second price
 - Seen in: HEY (the price of each product set far larger than anything around it), ONCE (one bold colour, very few words, one payment), Hatch Show Print (poster lettering in which the words are the picture)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/pricing-page-designs/one-price-poster.html (add `?state=error`, `?state=started`, `?state=every-day`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/pricing-page-designs/previews/one-price-poster.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/pricing-page-designs/previews/one-price-poster-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/pricing-page-designs/one-price-poster.html (add `?state=error`, `?state=started`, `?state=every-day`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/pricing-page-designs/previews/one-price-poster.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/pricing-page-designs/previews/one-price-poster-phone.jpg)
 
 ## Anatomy
 
@@ -89,7 +89,7 @@ The price comes first at full width, about 290 px high, then headline and form. 
 
 ## Also consider
 
-- [Ledger pricing](https://mj1618.github.io/handfeel-ui-library/index/types/pricing-page-designs/ledger-pricing.md): Every price on one ruled account sheet; write how many beside a line and it adds up your bill.
-- [Colour block pricing](https://mj1618.github.io/handfeel-ui-library/index/types/pricing-page-designs/colour-block-pricing.md): Every price has its own flat colour; big touching blocks show when each one applies.
-- [Big type landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
-- Alternative to [Dark technical pricing](https://mj1618.github.io/handfeel-ui-library/index/types/pricing-page-designs/dark-technical-pricing.md): A near-black page where sliders reshape a 3D week of columns, and their volume is your bill.
+- [Ledger pricing](https://mj1618.github.io/handfeel-ux-library/index/types/pricing-page-designs/ledger-pricing.md): Every price on one ruled account sheet; write how many beside a line and it adds up your bill.
+- [Colour block pricing](https://mj1618.github.io/handfeel-ux-library/index/types/pricing-page-designs/colour-block-pricing.md): Every price has its own flat colour; big touching blocks show when each one applies.
+- [Big type landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
+- Alternative to [Dark technical pricing](https://mj1618.github.io/handfeel-ux-library/index/types/pricing-page-designs/dark-technical-pricing.md): A near-black page where sliders reshape a 3D week of columns, and their volume is your bill.

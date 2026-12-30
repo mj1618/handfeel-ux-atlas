@@ -3,7 +3,7 @@
 
 Says it is not paid yet, how to pay or what we wait for, and until when.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Bank transfers, slow card checks, bank debits, buy-now-pay-later and requests that somebody approves
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Stops second orders and double payments; One page for all outcomes: waiting, paid, too little, twice, refused, too late; People can close it without worry
 - Costs: Something has to watch the bank and update page and mail; Goods are held for people who never pay; No feeling of being done; No proof to print until the money is in
 - Seen in: WooCommerce (bank details on the order received page), Stripe (processing as its own state)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/payment-pending-page.html (add `?state=sent`, `?state=checking`, `?state=arrived`, `?state=short`, `?state=paid-twice`, `?state=failed`, `?state=expired`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/payment-pending-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/payment-pending-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/order-confirmation-pages/payment-pending-page.html (add `?state=sent`, `?state=checking`, `?state=arrived`, `?state=short`, `?state=paid-twice`, `?state=failed`, `?state=expired`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-confirmation-pages/previews/payment-pending-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-confirmation-pages/previews/payment-pending-page-phone.jpg)
 
 ## Anatomy
 
@@ -93,13 +93,13 @@ Labels stand above the values and each Copy is at least 40 px high at the right 
 
 ## Also consider
 
-- [Receipt confirmation page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/receipt-confirmation.md): The page is the receipt: number, items, tax and address on one sheet you can print.
-- [Bank transfer with details to copy](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/bank-transfer-first.md) in Pay an invoice online: Amount, account and reference, each with a Copy button, and a code for the bank app.
-- [Purchase order checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/on-account.md) in Checkouts: Companies give an order number instead of a card, and a manager approves.
-- [Notify when ready](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/ready-later.md) in Progress and long jobs: You ask for a file and leave. An email tells you when it is ready to download.
-- Alternative to [Instant decision](https://mj1618.github.io/handfeel-ui-library/index/types/form-sent-pages/result-at-once.md) in Form sent and thank-you pages: The answer follows in seconds: approved, declined or sent to a person, with the reason.
-- Alternative to [Failed payment recovery](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/payment-failed.md) in Billing, payment methods and cancelling: Says what failed and until when all works, with a box beside it to pay right there.
-- Alternative to [Approve in bank app](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/approve-in-bank-app.md) in Payment fields: Enter your mobile number, then approve the payment in your own bank app.
+- [Receipt confirmation page](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/receipt-confirmation.md): The page is the receipt: number, items, tax and address on one sheet you can print.
+- [Bank transfer with details to copy](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/bank-transfer-first.md) in Pay an invoice online: Amount, account and reference, each with a Copy button, and a code for the bank app.
+- [Purchase order checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/on-account.md) in Checkouts: Companies give an order number instead of a card, and a manager approves.
+- [Notify when ready](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/ready-later.md) in Progress and long jobs: You ask for a file and leave. An email tells you when it is ready to download.
+- Alternative to [Instant decision](https://mj1618.github.io/handfeel-ux-library/index/types/form-sent-pages/result-at-once.md) in Form sent and thank-you pages: The answer follows in seconds: approved, declined or sent to a person, with the reason.
+- Alternative to [Failed payment recovery](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/payment-failed.md) in Billing, payment methods and cancelling: Says what failed and until when all works, with a box beside it to pay right there.
+- Alternative to [Approve in bank app](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/approve-in-bank-app.md) in Payment fields: Enter your mobile number, then approve the payment in your own bank app.
 
 ## Tested by agents, not by people
 

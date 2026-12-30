@@ -3,7 +3,7 @@
 
 On a phone the actions slide up from the bottom, as large rows near the thumb.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/menus.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/menus.md
 Rebuild it with the product's own components. 
 
 - Best for: Any menu that is opened with a thumb.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Large rows within reach of the thumb; Room for the name of the object; A follow-up question fits in the same place
 - Costs: Covers most of the page; Back, dragging and focus need care
 - Seen in: iPhone apps, as action sheets, Android apps, as modal bottom sheets
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/sheet-from-below.html (add `?state=open`, `?state=many`, `?state=disabled-rows`, `?state=risky`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/sheet-from-below.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/sheet-from-below-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/menus/sheet-from-below.html (add `?state=open`, `?state=many`, `?state=disabled-rows`, `?state=risky`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/menus/previews/sheet-from-below.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/menus/previews/sheet-from-below-phone.jpg)
 
 ## Anatomy
 
@@ -81,18 +81,18 @@ This is the phone form. On a wide screen the same rows open as a dropdown menu a
 
 ## The same job elsewhere
 
-- phone: For three or four actions of the whole page: pull the page down and slide to one. See [Pull-Down Action Picker](https://mj1618.github.io/handfeel-ui-library/components/phone/pull-action-picker/component.json): Pull a page past its top, slide a little left or right, and let go to open a new tab, reload or close the tab. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/pull-action-picker/)
-- phone: When the page behind must stay in use, a sheet that rests at several heights. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/)
-- desktop: The same rows in a small panel at the button. See [Dropdown menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/short-action-list.md): Press a button, and a short list of actions opens under it.
+- phone: For three or four actions of the whole page: pull the page down and slide to one. See [Pull-Down Action Picker](https://mj1618.github.io/handfeel-ux-library/components/phone/pull-action-picker/component.json): Pull a page past its top, slide a little left or right, and let go to open a new tab, reload or close the tab. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/pull-action-picker/)
+- phone: When the page behind must stay in use, a sheet that rests at several heights. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/)
+- desktop: The same rows in a small panel at the button. See [Dropdown menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/short-action-list.md): Press a button, and a short list of actions opens under it.
 - watch: A full screen with two to four large buttons, closed with a swipe to the right.
-- Equivalent to [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
-- Equivalent to [Row action with overflow menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/actions-on-the-row.md): Each row shows its main action as a button, with the rest behind three dots.
-- Equivalent to [Click-to-edit values](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/press-a-value.md) in Details and inline editing: Click a value to edit it in place. It saves by itself, with Undo in the row.
+- Equivalent to [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
+- Equivalent to [Row action with overflow menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/actions-on-the-row.md): Each row shows its main action as a button, with the rest behind three dots.
+- Equivalent to [Click-to-edit values](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/press-a-value.md) in Details and inline editing: Click a value to edit it in place. It saves by itself, with Undo in the row.
 
 ## Also consider
 
-- [Dropdown menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/short-action-list.md): Press a button, and a short list of actions opens under it.
-- [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
+- [Dropdown menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/short-action-list.md): Press a button, and a short list of actions opens under it.
+- [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
 
 ## Tested by agents, not by people
 

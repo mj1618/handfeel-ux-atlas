@@ -3,7 +3,7 @@
 
 Says what is coming and on which day, and offers one email when it opens.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A product, shop or place that opens on a known day in the next weeks or months
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Up in an hour, and the address is known before the opening; Collects people who want exactly this; Testers and staff get in by password on the same address
 - Costs: Nothing can be bought or tried, so most visitors do nothing; A date that slips is seen by everybody; Has to be replaced on the day, with the same address
 - Seen in: Shopify password page (message, email form, way in by password), WooCommerce coming soon mode (page for everybody, private link for some), Pages described by Mailchimp
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/coming-soon-page.html (add `?state=sent`, `?state=password`, `?state=inside`, `?state=date-moved`, `?state=open-now`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/coming-soon-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/coming-soon-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-pages/coming-soon-page.html (add `?state=sent`, `?state=password`, `?state=inside`, `?state=date-moved`, `?state=open-now`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-pages/previews/coming-soon-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-pages/previews/coming-soon-page-phone.jpg)
 
 ## Anatomy
 
@@ -88,8 +88,8 @@ Left-aligned in one column. The button is full width under the field, and both a
 
 ## Also consider
 
-- [Lead capture page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/lead-capture-page.md): One offer and one email field, with no menu and nothing else to click.
-- [Countdown with days, hours, minutes](https://mj1618.github.io/handfeel-ui-library/index/types/countdowns/days-hours-countdown.md) in Countdowns and time left: Large numbers count down to one moment: 6 days, 09 hours, 19 minutes, 00 seconds.
-- [Newsletter sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/mail-field.md) in Calls to action, newsletter and contact: One email field that says what comes and how often, and confirms in the same place.
-- [Maintenance page with return time](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/down-for-work.md) in Error and no-access pages: Says until when, what still works, and opens by itself when it is over.
-- [Application with approval](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/steps-with-approval.md) in Sign-up and joining: Apply in steps, then follow a status page until someone approves you.
+- [Lead capture page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/lead-capture-page.md): One offer and one email field, with no menu and nothing else to click.
+- [Countdown with days, hours, minutes](https://mj1618.github.io/handfeel-ux-library/index/types/countdowns/days-hours-countdown.md) in Countdowns and time left: Large numbers count down to one moment: 6 days, 09 hours, 19 minutes, 00 seconds.
+- [Newsletter sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/mail-field.md) in Calls to action, newsletter and contact: One email field that says what comes and how often, and confirms in the same place.
+- [Maintenance page with return time](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/down-for-work.md) in Error and no-access pages: Says until when, what still works, and opens by itself when it is over.
+- [Application with approval](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/steps-with-approval.md) in Sign-up and joining: Apply in steps, then follow a status page until someone approves you.

@@ -3,7 +3,7 @@
 
 Change the hours a customer pays for, line by line, with a reason; the log stays as it was.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/hours-reports.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/hours-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Law, accounting, design and advice, where a partner looks at every invoice before it goes out.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Worked and billed hours are both kept; Reasons show later where money is lost; A round amount is shared out over all lines at once
 - Costs: Slow for long lists; One more step before the invoice; A discount on the whole invoice may be enough
 - Seen in: Xero Practice Manager
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/adjust-before-billing.html (add `?state=reason-missing`, `?state=written-up`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/previews/adjust-before-billing.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/previews/adjust-before-billing-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/adjust-before-billing.html (add `?state=reason-missing`, `?state=written-up`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/previews/adjust-before-billing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/previews/adjust-before-billing-phone.jpg)
 
 ## Anatomy
 
@@ -72,10 +72,10 @@ Each line is a card: work, logged and to bill side by side, the amount, and the 
 ## The same job elsewhere
 
 - tablet: The list with a pencil: cross out a line, write a new figure.
-- phone: The total and the changes only, to approve on the way. See [Approvals inbox](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
+- phone: The total and the changes only, to approve on the way. See [Approvals inbox](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
 
 ## Also consider
 
-- [Unbilled work by client](https://mj1618.github.io/handfeel-ui-library/index/types/hours-reports/unbilled-work-by-client.md): Tick finished hours and costs for each client and watch the invoice build up beside it.
-- [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md): Let someone make a correct invoice and send it to the customer.
-- [Approve with conditions](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/approve-with-conditions.md) in Approvals: Say “Yes, if”: tick what must be true, and the order goes out by itself once it is.
+- [Unbilled work by client](https://mj1618.github.io/handfeel-ux-library/index/types/hours-reports/unbilled-work-by-client.md): Tick finished hours and costs for each client and watch the invoice build up beside it.
+- [Invoice editors](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors.md): Let someone make a correct invoice and send it to the customer.
+- [Approve with conditions](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/approve-with-conditions.md) in Approvals: Say “Yes, if”: tick what must be true, and the order goes out by itself once it is.

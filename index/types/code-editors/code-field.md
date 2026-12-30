@@ -3,7 +3,7 @@
 
 A form field for JSON, YAML or a one-line rule, with the error on its line.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/code-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/code-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One technical setting among other fields: headers, zones, a network range, a version rule.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Fits in any form, with a label and a message like the other fields; The mistake is marked on its line, in plain words; A one-line rule is answered with what it means
 - Costs: Few suggestions, and no test run; Still asks people to know the format
 - Seen in: Mantine
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/code-field.html (add `?state=refused-by-server`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/previews/code-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/previews/code-field-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/code-field.html (add `?state=refused-by-server`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/code-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/code-field-phone.jpg)
 
 ## Anatomy
 
@@ -66,11 +66,11 @@ The same field over the full width, with 16 px text so that the page does not zo
 
 ## The same job elsewhere
 
-- phone: Two short fields per line instead of code. See [Key and value rows](https://mj1618.github.io/handfeel-ui-library/index/types/key-value-editors/key-value-rows.md) in Key and value editors: One row per pair: a box for the name, a box for the value, a cross to remove it.
+- phone: Two short fields per line instead of code. See [Key and value rows](https://mj1618.github.io/handfeel-ux-library/index/types/key-value-editors/key-value-rows.md) in Key and value editors: One row per pair: a box for the name, a box for the value, a cross to remove it.
 
 ## Also consider
 
-- [Bulk edit as text](https://mj1618.github.io/handfeel-ui-library/index/types/key-value-editors/bulk-edit-as-text.md) in Key and value editors: Switch the rows to plain text, one NAME=value per line, and paste or edit them all.
-- [Form and code side by side](https://mj1618.github.io/handfeel-ui-library/index/types/code-editors/form-or-code.md): The same settings as a form and as a file, each following the other.
-- [JSON viewer](https://mj1618.github.io/handfeel-ui-library/index/types/code-blocks/json-viewer.md) in Code blocks and snippets: Data as a tree: open what you need, press a value, copy it or its path.
-- Alternative to [Pattern field with live matches](https://mj1618.github.io/handfeel-ui-library/index/types/code-editors/regex-tester.md): Type a regular expression or wildcards and see what it finds in your own examples.
+- [Bulk edit as text](https://mj1618.github.io/handfeel-ux-library/index/types/key-value-editors/bulk-edit-as-text.md) in Key and value editors: Switch the rows to plain text, one NAME=value per line, and paste or edit them all.
+- [Form and code side by side](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/form-or-code.md): The same settings as a form and as a file, each following the other.
+- [JSON viewer](https://mj1618.github.io/handfeel-ux-library/index/types/code-blocks/json-viewer.md) in Code blocks and snippets: Data as a tree: open what you need, press a value, copy it or its path.
+- Alternative to [Pattern field with live matches](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/regex-tester.md): Type a regular expression or wildcards and see what it finds in your own examples.

@@ -3,7 +3,7 @@
 
 A large headline with the offer, the last day right below it, one button and the terms.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A sale, a seasonal offer, a code for a group of customers, an early-bird price: one offer for a limited time.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Understood from the inbox line alone; One button, so the result is easy to measure; The terms are in the email, so there are fewer questions
 - Costs: Worth nothing after the last day, and still in the inbox; Used often, it teaches people to buy only on sale; People leave the list over offers more than over news
 - Seen in: Product sale and expiration categories at Really Good Emails, Deal labels with code and end date in the Promotions tab of Gmail
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/marketing-emails/promotion-with-an-end.html (add `?state=with-code`, `?state=last-day`, `?state=sale-page`, `?state=ended`, `?state=unsubscribe`, `?state=pictures-off`, `?state=dark-mode`, `?state=plain-text`, `?state=inbox`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/marketing-emails/previews/promotion-with-an-end.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/marketing-emails/previews/promotion-with-an-end-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/marketing-emails/promotion-with-an-end.html (add `?state=with-code`, `?state=last-day`, `?state=sale-page`, `?state=ended`, `?state=unsubscribe`, `?state=pictures-off`, `?state=dark-mode`, `?state=plain-text`, `?state=inbox`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/marketing-emails/previews/promotion-with-an-end.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/marketing-emails/previews/promotion-with-an-end-phone.jpg)
 
 ## Anatomy
 
@@ -86,15 +86,15 @@ Headline 29 px, on two lines at most. The button goes across and is in sight wit
 
 ## The same job elsewhere
 
-- phone: A notification with offer and last day, only for people who follow the shop. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/)
-- watch: The offer in one line. Nobody shops there. See [Inbox on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/)
-- web page: The same offer on the site while it lasts. See [Sale banner](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/sale-banner.md) in Promotion and sale sections: One wide band says the offer in a sentence, with a picture and one button.
+- phone: A notification with offer and last day, only for people who follow the shop. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/)
+- watch: The offer in one line. Nobody shops there. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/)
+- web page: The same offer on the site while it lasts. See [Sale banner](https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections/sale-banner.md) in Promotion and sale sections: One wide band says the offer in a sentence, with a picture and one button.
 
 ## Also consider
 
-- [New products email with a product grid](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/new-products-email.md): Six products in two columns, each with a picture, one line and its price.
-- [Promo code banner](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/promo-code-banner.md) in Promotion and sale sections: Shows a discount code with one button that puts it on your basket.
-- [Promotion calendar](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/promotion-calendar.md) in Discounts and gift cards: All promotions as bars on a time line; days where two add up are marked.
-- Alternative to [Win-back email](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/win-back-email.md): Shows people who stopped buying their last order, with money off and one button to repeat it.
-- Alternative to [Event invitation email](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/event-invitation-email.md): What, when and where, with Yes, Maybe and No in the email. A yes goes in your calendar.
-- Alternative to [Price change email](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/price-change-email.md) in Transactional emails: Old and new price side by side, from which day, why, and what you can do about it.
+- [New products email with a product grid](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/new-products-email.md): Six products in two columns, each with a picture, one line and its price.
+- [Promo code banner](https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections/promo-code-banner.md) in Promotion and sale sections: Shows a discount code with one button that puts it on your basket.
+- [Promotion calendar](https://mj1618.github.io/handfeel-ux-library/index/types/discounts/promotion-calendar.md) in Discounts and gift cards: All promotions as bars on a time line; days where two add up are marked.
+- Alternative to [Win-back email](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/win-back-email.md): Shows people who stopped buying their last order, with money off and one button to repeat it.
+- Alternative to [Event invitation email](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/event-invitation-email.md): What, when and where, with Yes, Maybe and No in the email. A yes goes in your calendar.
+- Alternative to [Price change email](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/price-change-email.md) in Transactional emails: Old and new price side by side, from which day, why, and what you can do about it.

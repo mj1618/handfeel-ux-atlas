@@ -3,7 +3,7 @@
 
 Write several short posts under each other and send them as one thread.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/post-composers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/post-composers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Networks and feeds with a low letter limit, and people who explain things in steps.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The whole story is seen while writing; Each part is counted on its own; A long text is cut at sentence ends for you
 - Costs: Readers may see only one part; Moving a sentence between posts is fiddly; More controls than a simple post needs
 - Seen in: Typefully, X, Threads
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/post-composers/thread-composer.html (add `?state=one`, `?state=too-long`, `?state=numbered`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/post-composers/previews/thread-composer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/post-composers/previews/thread-composer-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/post-composers/thread-composer.html (add `?state=one`, `?state=too-long`, `?state=numbered`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/post-composers/previews/thread-composer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/post-composers/previews/thread-composer-phone.jpg)
 
 ## Anatomy
 
@@ -81,5 +81,5 @@ The same column with smaller faces. Post all stays at the bottom.
 
 ## Also consider
 
-- [Create post box above a feed](https://mj1618.github.io/handfeel-ui-library/index/types/post-composers/create-post-box.md): One line above the feed that opens into a text field with photo, link and poll.
-- [Cross-post composer with previews](https://mj1618.github.io/handfeel-ui-library/index/types/post-composers/cross-post-composer.md): Write once for all networks, change it for one where needed, and see each result.
+- [Create post box above a feed](https://mj1618.github.io/handfeel-ux-library/index/types/post-composers/create-post-box.md): One line above the feed that opens into a text field with photo, link and poll.
+- [Cross-post composer with previews](https://mj1618.github.io/handfeel-ux-library/index/types/post-composers/cross-post-composer.md): Write once for all networks, change it for one where needed, and see each result.

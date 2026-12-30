@@ -3,7 +3,7 @@
 
 All names in one alphabet, with letters to jump to and a field to narrow it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: People who come with a name, and official lists that must be complete.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Complete, neutral and predictable; The fastest way to a name, even half remembered; The browser's own search works, and so does printing; Hardly any upkeep
 - Costs: No help at all in choosing; No facts in the list: price, day and stars show only after opening a name; Businesses call themselves "1st Choice" or "AAA" to be on top; Very long on a phone
 - Seen in: NHS, GOV.UK
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/a-to-z-directory.html (add `?state=letter`, `?state=narrowed`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/a-to-z-directory.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/a-to-z-directory-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/directory-pages/a-to-z-directory.html (add `?state=letter`, `?state=narrowed`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/directory-pages/previews/a-to-z-directory.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/directory-pages/previews/a-to-z-directory-phone.jpg)
 
 ## Anatomy
 
@@ -81,17 +81,17 @@ One column. The letters become a strip that scrolls sideways, stays on top and m
 ## The same job elsewhere
 
 - phone: In an app, the letters stand down the right edge: slide a finger along to jump, with the letter shown large.
-- watch: Turn the crown through the names; a fast turn goes letter by letter. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/)
+- watch: Turn the crown through the names; a fast turn goes letter by letter. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/)
 - tv: Letters at the left, names at the right; the remote moves between both.
 - print: The same page prints as a booklet: columns, letters, and the phone number after each name.
 
 ## Also consider
 
-- [Live list filter](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/narrows-the-list.md) in Search and results: The list below gets shorter with every letter you type.
-- [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
-- [Searchable staff directory](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/search-by-what-they-do.md) in Staff directories and org charts: One search over all staff by name, job or topic, with who is working today in each row.
-- [Category directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/category-directory.md): Shows every category with its count. Pick one to see the entries.
-- Alternative to [Sponsors list with what each pays for](https://mj1618.github.io/handfeel-ui-library/index/types/partner-pages/sponsors-list.md) in Partner, sponsor and referral pages: A sentence for each sponsor: what it pays for, who it is, and a link.
+- [Live list filter](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/narrows-the-list.md) in Search and results: The list below gets shorter with every letter you type.
+- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
+- [Searchable staff directory](https://mj1618.github.io/handfeel-ux-library/index/types/people-directories/search-by-what-they-do.md) in Staff directories and org charts: One search over all staff by name, job or topic, with who is working today in each row.
+- [Category directory](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/category-directory.md): Shows every category with its count. Pick one to see the entries.
+- Alternative to [Sponsors list with what each pays for](https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages/sponsors-list.md) in Partner, sponsor and referral pages: A sentence for each sponsor: what it pays for, who it is, and a link.
 
 ## Tested by agents, not by people
 

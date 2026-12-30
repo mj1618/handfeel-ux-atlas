@@ -3,7 +3,7 @@
 
 Press any line of the summary and the transcript beside it shows the words behind it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/meeting-notes.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Recorded calls and meetings: sales, support, projects, interviews, classes.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Short to read, and every line can be checked in one press; Works for people who were not there; One corrected name changes the summary, the tasks and the transcript
 - Costs: Needs a recording and everybody’s consent; The summary is ready a few minutes later, not at once; Takes the full width on a desktop
 - Seen in: Granola, Notion, Google Meet, Zoom
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/meeting-notes/summary-with-transcript.html (add `?state=processing`, `?state=search`, `?state=no-recording`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/meeting-notes/previews/summary-with-transcript.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/meeting-notes/previews/summary-with-transcript-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/summary-with-transcript.html (add `?state=processing`, `?state=search`, `?state=no-recording`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/previews/summary-with-transcript.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/meeting-notes/previews/summary-with-transcript-phone.jpg)
 
 ## Anatomy
 
@@ -82,9 +82,9 @@ Summary and Transcript are two views with a switch at the top. Pressing a line o
 
 ## Also consider
 
-- [Your notes, completed by AI](https://mj1618.github.io/handfeel-ui-library/index/types/meeting-notes/your-notes-completed-by-ai.md): You type key words. Afterwards each is filled in from the transcript, in a lighter colour.
-- [Action items and decisions list](https://mj1618.github.io/handfeel-ui-library/index/types/meeting-notes/action-items-and-decisions.md): Two short lists: what was decided, and who does what by when. One press sends the tasks on.
-- [Audio player with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.
-- Alternative to [Structured summary: open, decided, who does what](https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries/summary-by-question.md) in AI summaries: Answers three fixed questions beside the original; press an answer to see its place.
-- Alternative to [Live transcript beside the call](https://mj1618.github.io/handfeel-ui-library/index/types/call-screens/live-transcript-beside-the-call.md) in Voice and video calls: A scrolling record of everything said, with names, times, search and marks.
-- Alternative to [Review and share the recap](https://mj1618.github.io/handfeel-ui-library/index/types/meeting-notes/review-and-share.md): The host answers a few questions, keeps private lines out and chooses who gets it.
+- [Your notes, completed by AI](https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes/your-notes-completed-by-ai.md): You type key words. Afterwards each is filled in from the transcript, in a lighter colour.
+- [Action items and decisions list](https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes/action-items-and-decisions.md): Two short lists: what was decided, and who does what by when. One press sends the tasks on.
+- [Audio player with transcript](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.
+- Alternative to [Structured summary: open, decided, who does what](https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries/summary-by-question.md) in AI summaries: Answers three fixed questions beside the original; press an answer to see its place.
+- Alternative to [Live transcript beside the call](https://mj1618.github.io/handfeel-ux-library/index/types/call-screens/live-transcript-beside-the-call.md) in Voice and video calls: A scrolling record of everything said, with names, times, search and marks.
+- Alternative to [Review and share the recap](https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes/review-and-share.md): The host answers a few questions, keeps private lines out and chooses who gets it.

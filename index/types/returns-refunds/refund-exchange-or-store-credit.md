@@ -3,7 +3,7 @@
 
 Three cards side by side show what each way out gives, when, and what it costs.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds.md
 Rebuild it with the product's own components. 
 
 - Best for: Staff on the phone, in chat or at a counter, who want to keep the sale without pushing.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The customer hears all options in one sentence each; More exchanges, fewer refunds; The price difference is worked out on the spot
 - Costs: One item at a time, and no refund for a whole order; Needs live stock and prices; Can feel like pushing when the refund is hidden or harder
 - Seen in: Loop Returns, Shopify, AfterShip
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/refund-exchange-or-store-credit.html (add `?state=refund`, `?state=store-credit`, `?state=price-difference`, `?state=cheaper-item`, `?state=sold-out`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/previews/refund-exchange-or-store-credit.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/previews/refund-exchange-or-store-credit-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/returns-refunds/refund-exchange-or-store-credit.html (add `?state=refund`, `?state=store-credit`, `?state=price-difference`, `?state=cheaper-item`, `?state=sold-out`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/returns-refunds/previews/refund-exchange-or-store-credit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/returns-refunds/previews/refund-exchange-or-store-credit-phone.jpg)
 
 ## Anatomy
 
@@ -78,15 +78,15 @@ The cards stack. The chosen one shows all its lines, the others only amount and 
 - tablet: Turned towards the customer at the counter, without the line about the shop.
 - kiosk: Three large buttons with a sum each. Then the size, or the card that gets the money.
 - voice: "I can send size 40 today, give you $147.51 to spend, or $126.10 back." The customer answers in one word.
-- Equivalent to [Cancel dialog with reason and refund](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/cancel-and-settle.md) in Confirmations and undo: One dialog asks why, and what happens to the money, the booked time and the customer.
+- Equivalent to [Cancel dialog with reason and refund](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/cancel-and-settle.md) in Confirmations and undo: One dialog asks why, and what happens to the money, the booked time and the customer.
 
 ## Also consider
 
-- [Self-service return request](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/self-service-return-request.md): The customer picks items, a reason and what they want, and gets a return code at once.
-- [Radio cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
-- [Item-by-item refund](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/item-by-item-refund.md): Set how many of each item come back, and the refund adds itself up beside them.
-- Alternative to [Gift card manager](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/gift-cards.md) in Discounts and gift cards: Find a card by its last 4 characters and see its balance and every change to it.
-- Alternative to [Message the customer](https://mj1618.github.io/handfeel-ui-library/index/types/payment-disputes/message-the-customer.md) in Payment disputes and chargebacks: A chat with the customer beside the bank deadline, ending in a letter that withdraws the dispute.
+- [Self-service return request](https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds/self-service-return-request.md): The customer picks items, a reason and what they want, and gets a return code at once.
+- [Radio cards](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
+- [Item-by-item refund](https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds/item-by-item-refund.md): Set how many of each item come back, and the refund adds itself up beside them.
+- Alternative to [Gift card manager](https://mj1618.github.io/handfeel-ux-library/index/types/discounts/gift-cards.md) in Discounts and gift cards: Find a card by its last 4 characters and see its balance and every change to it.
+- Alternative to [Message the customer](https://mj1618.github.io/handfeel-ux-library/index/types/payment-disputes/message-the-customer.md) in Payment disputes and chargebacks: A chat with the customer beside the bank deadline, ending in a letter that withdraws the dispute.
 
 ## Tested by agents, not by people
 

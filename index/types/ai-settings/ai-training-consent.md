@@ -3,7 +3,7 @@
 
 Asked once, at first use: may your chats improve the AI? Two equal answers, changeable later.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product that wants to learn from what people write.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A real choice, with proof of when it was made; The person knows what is used and what is not; The question already typed is not lost
 - Costs: Stands between people and their first answer; Fewer say yes than with a hidden switch; Needs a record per person
 - Seen in: ChatGPT (switch in settings)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-settings/ai-training-consent.html (add `?state=said-no`, `?state=said-yes`, `?state=in-settings`, `?state=company-decided`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-settings/previews/ai-training-consent.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-settings/previews/ai-training-consent-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/ai-training-consent.html (add `?state=said-no`, `?state=said-yes`, `?state=in-settings`, `?state=company-decided`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/ai-training-consent.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/ai-training-consent-phone.jpg)
 
 ## Anatomy
 
@@ -78,8 +78,8 @@ The same dialog, lists under each other, both buttons full width with No first.
 
 ## Also consider
 
-- [Just-in-time consent](https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent/just-in-time-consent.md) in Terms and consent checkboxes: Nothing is asked at sign-up. The question comes when you first use the feature it is for.
-- [Separate consent for each purpose](https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent/one-choice-per-purpose.md) in Terms and consent checkboxes: Needed terms come first. News, calls and sharing are separate boxes you may leave empty.
-- [AI settings page](https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings/ai-settings-page.md): One page: a main switch, a switch per function, the model, and what may be done with your data.
-- [AI access by team](https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings/ai-access-by-team.md): A table of functions and teams: a company rule for all, or a switch for each team.
-- [Private AI chat](https://mj1618.github.io/handfeel-ui-library/index/types/ai-notices/private-ai-chat.md) in AI warnings and limits: Switched on before you start: the page looks different, and the chat is not saved or remembered.
+- [Just-in-time consent](https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent/just-in-time-consent.md) in Terms and consent checkboxes: Nothing is asked at sign-up. The question comes when you first use the feature it is for.
+- [Separate consent for each purpose](https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent/one-choice-per-purpose.md) in Terms and consent checkboxes: Needed terms come first. News, calls and sharing are separate boxes you may leave empty.
+- [AI settings page](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/ai-settings-page.md): One page: a main switch, a switch per function, the model, and what may be done with your data.
+- [AI access by team](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/ai-access-by-team.md): A table of functions and teams: a company rule for all, or a switch for each team.
+- [Private AI chat](https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices/private-ai-chat.md) in AI warnings and limits: Switched on before you start: the page looks different, and the chat is not saved or remembered.

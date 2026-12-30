@@ -3,7 +3,7 @@
 
 The badge is a menu button: press it and pick the next status.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/status-labels.md
 Rebuild it with the product's own components. 
 
 - Best for: People who own the status and change it many times a day
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Two presses instead of opening the record; Shows which changes are possible and what stops the others
 - Costs: A slip changes real data, so Undo is a must; Every badge takes a tab stop; People may then expect every badge to be pressable
 - Seen in: Jira: the status at the top of a work item is a menu, and workflow rules can stop a move
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/change-from-the-label.html (add `?state=open`, `?state=blocked-move`, `?state=saving`, `?state=not-saved`, `?state=read-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/change-from-the-label.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/change-from-the-label-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/status-labels/change-from-the-label.html (add `?state=open`, `?state=blocked-move`, `?state=saving`, `?state=not-saved`, `?state=read-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/status-labels/previews/change-from-the-label.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/status-labels/previews/change-from-the-label-phone.jpg)
 
 ## Anatomy
 
@@ -74,18 +74,18 @@ The badge sits at the right of the row, 44 px high. The menu comes up from the b
 
 ## The same job elsewhere
 
-- phone: The menu becomes a sheet from the bottom edge. See [Bottom action sheet](https://mj1618.github.io/handfeel-ui-library/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
-- phone: When one change is by far the most common, a swipe on the row makes it. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/)
-- desktop: On a board, dragging the card to another column is the same change. See [WIP-Limit Kanban with Split Columns](https://mj1618.github.io/handfeel-ui-library/components/desktop/wip-limit-kanban/component.json): Pull cards across a board whose columns have soft limits and separate Doing from Done, so bottlenecks show themselves. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/wip-limit-kanban/)
+- phone: The menu becomes a sheet from the bottom edge. See [Bottom action sheet](https://mj1618.github.io/handfeel-ux-library/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
+- phone: When one change is by far the most common, a swipe on the row makes it. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
+- desktop: On a board, dragging the card to another column is the same change. See [WIP-Limit Kanban with Split Columns](https://mj1618.github.io/handfeel-ux-library/components/desktop/wip-limit-kanban/component.json): Pull cards across a board whose columns have soft limits and separate Doing from Done, so bottlenecks show themselves. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/wip-limit-kanban/)
 - voice: Order 1047 has shipped. The answer repeats the new status and offers Undo.
 
 ## Also consider
 
-- [Status badge with reason](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/state-with-reason.md): Shows why and since when under the badge. Press it for details and the next step.
-- [Select with descriptions](https://mj1618.github.io/handfeel-ui-library/index/types/selects/rich-rows.md) in Selects: Each option shows a second line, a price, or why it is unavailable.
-- [Dropdown menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
-- Alternative to [Priority picker](https://mj1618.github.io/handfeel-ui-library/index/types/task-cards/priority-picker.md) in Task cards, due dates and priority: Press the mark in the row, or a key from 1 to 4, and choose Urgent, High, Medium or Low.
-- Alternative to [Pipeline stages and statuses editor](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/stages-in-order.md) in Categories, tags and statuses: Drag the steps into order under Open, Active and Done, and give each a colour.
+- [Status badge with reason](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/state-with-reason.md): Shows why and since when under the badge. Press it for details and the next step.
+- [Select with descriptions](https://mj1618.github.io/handfeel-ux-library/index/types/selects/rich-rows.md) in Selects: Each option shows a second line, a price, or why it is unavailable.
+- [Dropdown menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
+- Alternative to [Priority picker](https://mj1618.github.io/handfeel-ux-library/index/types/task-cards/priority-picker.md) in Task cards, due dates and priority: Press the mark in the row, or a key from 1 to 4, and choose Urgent, High, Medium or Low.
+- Alternative to [Pipeline stages and statuses editor](https://mj1618.github.io/handfeel-ux-library/index/types/shared-lists/stages-in-order.md) in Categories, tags and statuses: Drag the steps into order under Open, Active and Done, and give each a colour.
 
 ## Tested by agents, not by people
 

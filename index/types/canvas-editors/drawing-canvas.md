@@ -3,7 +3,7 @@
 
 A sheet to draw on with a finger, pen or mouse: colours, thickness, eraser, undo.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/canvas-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sketches in reports, notes on site, school work, and showing what words cannot.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Works at once with any finger or pen; Lines get thinner and thicker like a real pen; The eraser takes a whole line, so cleaning up is quick
 - Costs: Handwriting cannot be searched; Needs a description to be of use to everybody
 - Seen in: Windows Ink, Excalidraw
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/canvas-editors/drawing-canvas.html (add `?state=empty`, `?state=squared-paper`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/canvas-editors/previews/drawing-canvas.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/canvas-editors/previews/drawing-canvas-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/drawing-canvas.html (add `?state=empty`, `?state=squared-paper`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/previews/drawing-canvas.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/canvas-editors/previews/drawing-canvas-phone.jpg)
 
 ## Anatomy
 
@@ -63,11 +63,11 @@ The sheet fills the screen, and the bar has two rows within reach of the thumb. 
 
 ## The same job elsewhere
 
-- tablet: A wheel of tools at the pen. See [On-Canvas Tool Wheel](https://mj1618.github.io/handfeel-ui-library/components/tablet/canvas-tool-wheel/component.json): Switch brushes, flick size, opacity and smoothing, and pick colour from one ringed dial beside your drawing. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/canvas-tool-wheel/)
-- phone: One line in a small field. See [Draw your signature](https://mj1618.github.io/handfeel-ui-library/index/types/signature-fields/draw-signature.md) in Signature fields: An empty box with a line. Sign on it with a finger, pen or mouse.
+- tablet: A wheel of tools at the pen. See [On-Canvas Tool Wheel](https://mj1618.github.io/handfeel-ux-library/components/tablet/canvas-tool-wheel/component.json): Switch brushes, flick size, opacity and smoothing, and pick colour from one ringed dial beside your drawing. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/canvas-tool-wheel/)
+- phone: One line in a small field. See [Draw your signature](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/draw-signature.md) in Signature fields: An empty box with a line. Sign on it with a finger, pen or mouse.
 
 ## Also consider
 
-- [Image annotation](https://mj1618.github.io/handfeel-ui-library/index/types/image-editors/annotate.md) in Image editors: Draw arrows, boxes and text on the photo, and cover what is private.
-- [Draw your signature](https://mj1618.github.io/handfeel-ui-library/index/types/signature-fields/draw-signature.md) in Signature fields: An empty box with a line. Sign on it with a finger, pen or mouse.
-- [Whiteboard](https://mj1618.github.io/handfeel-ui-library/index/types/canvas-editors/whiteboard.md): An open surface for sticky notes, boxes and arrows that several people move at once.
+- [Image annotation](https://mj1618.github.io/handfeel-ux-library/index/types/image-editors/annotate.md) in Image editors: Draw arrows, boxes and text on the photo, and cover what is private.
+- [Draw your signature](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/draw-signature.md) in Signature fields: An empty box with a line. Sign on it with a finger, pen or mouse.
+- [Whiteboard](https://mj1618.github.io/handfeel-ux-library/index/types/canvas-editors/whiteboard.md): An open surface for sticky notes, boxes and arrows that several people move at once.

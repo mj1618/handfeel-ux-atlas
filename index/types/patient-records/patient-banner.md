@@ -3,7 +3,7 @@
 
 A strip that stays on top with name, birth date, number and allergies.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/patient-records.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/patient-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every screen that is about one patient: chart, medicines, orders, video visit
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Wrong-patient mistakes are caught at a glance; Allergies are never out of sight; One shape on every screen
 - Costs: Takes height on every page; Too many flags hide the one that matters
 - Seen in: OpenMRS
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/patient-records/patient-banner.html (add `?state=scrolled`, `?state=open`, `?state=not-asked`, `?state=same-name`, `?state=died`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/patient-records/previews/patient-banner.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/patient-records/previews/patient-banner-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-records/patient-banner.html (add `?state=scrolled`, `?state=open`, `?state=not-asked`, `?state=same-name`, `?state=died`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-records/previews/patient-banner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-records/previews/patient-banner-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ No picture. Name, facts and allergy on three lines, flags wrap below. When scrol
 
 ## Also consider
 
-- [Sticky header that shrinks](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/shrinks-and-stays.md) in Page headers: Scroll down and the header stays on top as one slim line with the main button.
-- [Record page with highlights strip](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/summary-strip.md) in Record pages and their headers: Six key details in a strip under the title. Click one to see more or change it.
-- [Patient search box](https://mj1618.github.io/handfeel-ui-library/index/types/patient-records/find-patient.md): One box takes a name, birth date, phone or number and warns about namesakes.
+- [Sticky header that shrinks](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers/shrinks-and-stays.md) in Page headers: Scroll down and the header stays on top as one slim line with the main button.
+- [Record page with highlights strip](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/summary-strip.md) in Record pages and their headers: Six key details in a strip under the title. Click one to see more or change it.
+- [Patient search box](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/find-patient.md): One box takes a name, birth date, phone or number and warns about namesakes.

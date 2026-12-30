@@ -16,7 +16,7 @@ A review answers three questions: can somebody who has only a goal reach it, how
 
 ```
 node scripts/status.mjs --review      built and not reviewed, most useful first
-gh pr list --repo mj1618/handfeel-ui-library --search "Review:"
+gh pr list --repo mj1618/handfeel-ux-library --search "Review:"
 ```
 
 Open a draft pull request `Review: <piece id>` before you start, so nobody does it twice. Set up once: `npm install && npx playwright install chromium`.

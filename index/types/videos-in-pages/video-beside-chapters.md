@@ -3,7 +3,7 @@
 
 The parts of the film stand beside it with name and time; press one to start there.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/videos-in-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: How-to films and product tours of 1 to 10 minutes on help and product pages.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows what is in the film before play; The right moment is one press away; Easy to come back to one part
 - Costs: Needs room beside the film; Somebody has to cut and name the parts; The list is long on a phone
 - Seen in: YouTube chapters, Wistia chapters, Product help pages
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/videos-in-pages/video-beside-chapters.html (add `?state=playing`, `?state=paused`, `?state=ended`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/videos-in-pages/previews/video-beside-chapters.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/videos-in-pages/previews/video-beside-chapters-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/videos-in-pages/video-beside-chapters.html (add `?state=playing`, `?state=paused`, `?state=ended`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/videos-in-pages/previews/video-beside-chapters.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/videos-in-pages/previews/video-beside-chapters-phone.jpg)
 
 ## Anatomy
 
@@ -73,9 +73,9 @@ Player on top, parts below. The player stays at the top edge while the list is s
 
 ## Also consider
 
-- [Recording with chapters](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/chaptered-recording-page.md) in Video and audio pages: The recording is a list of named parts with pictures. Press one to play only that.
-- [Player with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-transcript.md) in Video and audio pages: Everything that is said stands beside the video. Search it, press a sentence, hear it.
-- [Video with still picture and play button](https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages/still-with-play-button.md): A chosen picture with a play button and the length; press it and it plays right there.
-- Alternative to [Video testimonial](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/customer-video.md) in Testimonials and social proof: A customer says it on film. The quote beside it, parts to jump to, and short tall clips below.
-- Alternative to [Two-row video controls with chapters](https://mj1618.github.io/handfeel-ui-library/index/types/media-players/two-row-controls.md) in Audio and video players: The time line has its own full-width row, cut into chapters, with the buttons below it.
-- Alternative to [Video introduction profile](https://mj1618.github.io/handfeel-ui-library/index/types/staff-profile-pages/video-introduction-profile.md) in Staff profile pages: Hear the person for 52 seconds: four questions, captions, and the next times below.
+- [Recording with chapters](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/chaptered-recording-page.md) in Video and audio pages: The recording is a list of named parts with pictures. Press one to play only that.
+- [Player with transcript](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/player-with-transcript.md) in Video and audio pages: Everything that is said stands beside the video. Search it, press a sentence, hear it.
+- [Video with still picture and play button](https://mj1618.github.io/handfeel-ux-library/index/types/videos-in-pages/still-with-play-button.md): A chosen picture with a play button and the length; press it and it plays right there.
+- Alternative to [Video testimonial](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/customer-video.md) in Testimonials and social proof: A customer says it on film. The quote beside it, parts to jump to, and short tall clips below.
+- Alternative to [Two-row video controls with chapters](https://mj1618.github.io/handfeel-ux-library/index/types/media-players/two-row-controls.md) in Audio and video players: The time line has its own full-width row, cut into chapters, with the buttons below it.
+- Alternative to [Video introduction profile](https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages/video-introduction-profile.md) in Staff profile pages: Hear the person for 52 seconds: four questions, captions, and the next times below.

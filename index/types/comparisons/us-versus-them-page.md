@@ -3,7 +3,7 @@
 
 Your product against one named rival, also where the rival is better.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/comparisons.md
 Rebuild it with the product's own components. 
 
 - Best for: People who search for "you or them", and customers who want to leave the other product
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers a question buyers already have; Admitting a weakness makes the rest believable; Takes away the fear of switching with steps and a price; Sends the wrong customers away early
 - Costs: Gets old whenever the other one changes; Wrong claims can become a legal matter; One page for each rival; Always read as advertising; Answers only the points you listed
 - Seen in: Asana (one page for each competitor, with questions about switching), Vidyard, Mailchimp and Zendesk (examples in Unbounce’s guide)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/us-versus-them-page.html (add `?state=switching-help`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/us-versus-them-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/us-versus-them-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/comparisons/us-versus-them-page.html (add `?state=switching-help`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/comparisons/previews/us-versus-them-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/comparisons/previews/us-versus-them-page-phone.jpg)
 
 ## Anatomy
 
@@ -74,12 +74,12 @@ Both columns stay next to each other with smaller pictures and short lists. In t
 
 ## Also consider
 
-- [Two-item comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/two-with-a-swipe.md): Two stay on screen; swipe or press a name to change either one.
-- [Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md): Tell a visitor what this is, who it is for and what to do next.
-- [Case study and customer story pages](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md): Show a visitor how a customer like them used the product, and what came of it.
-- [Verdict-first comparison page](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/verdict-first-comparison-page.md): Says which one is best for whom at the top; table and reasons follow.
-- Alternative to [Long scrolling landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
-- Alternative to [Objection-handling FAQ with proof](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/doubts-answered.md) in Testimonials and social proof: The five worries people have, each with a short answer and its proof in the same row.
+- [Two-item comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/two-with-a-swipe.md): Two stay on screen; swipe or press a name to change either one.
+- [Landing pages](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages.md): Tell a visitor what this is, who it is for and what to do next.
+- [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages.md): Show a visitor how a customer like them used the product, and what came of it.
+- [Verdict-first comparison page](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/verdict-first-comparison-page.md): Says which one is best for whom at the top; table and reasons follow.
+- Alternative to [Long scrolling landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
+- Alternative to [Objection-handling FAQ with proof](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/doubts-answered.md) in Testimonials and social proof: The five worries people have, each with a short answer and its proof in the same row.
 
 ## Tested by agents, not by people
 

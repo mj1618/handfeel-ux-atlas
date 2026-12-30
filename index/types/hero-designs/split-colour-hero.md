@@ -3,7 +3,7 @@
 
 Two flat colours meet at one line, and everything that crosses it swaps colour.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/hero-designs.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/hero-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Businesses with two sides: matching, marketplaces, lending and borrowing, before and after, agencies for two audiences.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The idea is understood from across the room: two halves, one thing; Two colours and no photos: cheap to make, quick to load, easy to print; The line can mean something: here it stands where the week is divided
 - Costs: The two colours must reach 4.5:1 on each other, which rules out most pairs; Long text cannot cross the line; it has to stay on one side; Needs one drawing made for the split; stock art does not work
 - Seen in: OLIPOP: words on one flat colour, picture on the other half of the hero, Who Gives A Crap: picture and words side by side on a flat colour
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/hero-designs/split-colour-hero.html (add `?state=three-days`, `?state=error`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/hero-designs/previews/split-colour-hero.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/hero-designs/previews/split-colour-hero-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/hero-designs/split-colour-hero.html (add `?state=three-days`, `?state=error`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/hero-designs/previews/split-colour-hero.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/hero-designs/previews/split-colour-hero-phone.jpg)
 
 ## Anatomy
 
@@ -81,7 +81,7 @@ The line stays upright through headline, portrait and weekdays. Below, the form 
 
 ## Also consider
 
-- [Cut-out collage hero](https://mj1618.github.io/handfeel-ui-library/index/types/hero-designs/collage-hero.md): Printed objects cut out with scissors and pasted into one odd figure on torn paper.
-- [Big type landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
-- [Playful landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/playful-landing-page.md) in Landing page designs: Bright flat colours, big round shapes and drawn characters that react when you press them.
-- Alternative to [Swiss grid hero](https://mj1618.github.io/handfeel-ui-library/index/types/hero-designs/grid-hero.md): White page, one huge tight headline, and flat bars that stand on the columns of a strict grid.
+- [Cut-out collage hero](https://mj1618.github.io/handfeel-ux-library/index/types/hero-designs/collage-hero.md): Printed objects cut out with scissors and pasted into one odd figure on torn paper.
+- [Big type landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
+- [Playful landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/playful-landing-page.md) in Landing page designs: Bright flat colours, big round shapes and drawn characters that react when you press them.
+- Alternative to [Swiss grid hero](https://mj1618.github.io/handfeel-ux-library/index/types/hero-designs/grid-hero.md): White page, one huge tight headline, and flat bars that stand on the columns of a strict grid.

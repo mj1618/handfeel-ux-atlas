@@ -3,7 +3,7 @@
 
 All bookings in one table with search, tabs and filters, and actions in each row.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/staff-booking-lists.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/staff-booking-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Looking up a booking by name, phone or date, and managing weeks ahead.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Finds one of thousands; Everything can be done from the row; Known to everybody
 - Costs: Free time is not visible; Little room for the facts behind a request
 - Seen in: Zoho Bookings, Square Appointments
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/staff-booking-lists/bookings-table.html (add `?state=requests`, `?state=no-match`, `?state=empty`, `?state=loading`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/staff-booking-lists/previews/bookings-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/staff-booking-lists/previews/bookings-table-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/staff-booking-lists/bookings-table.html (add `?state=requests`, `?state=no-match`, `?state=empty`, `?state=loading`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/staff-booking-lists/previews/bookings-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/staff-booking-lists/previews/bookings-table-phone.jpg)
 
 ## Anatomy
 
@@ -85,6 +85,6 @@ Each row is a card: name and phone, then time, service and person on one line, t
 
 ## Also consider
 
-- [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
-- [Day list with free gaps](https://mj1618.github.io/handfeel-ui-library/index/types/staff-booking-lists/day-list-with-gaps.md): One day in order, with each free gap as its own row to book, and who has arrived.
-- [Staff columns day view](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/staff-columns-day.md) in Team and resource planners: The appointment book: a column per person, hours down the side. Press a free time to book it.
+- [Data tables](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- [Day list with free gaps](https://mj1618.github.io/handfeel-ux-library/index/types/staff-booking-lists/day-list-with-gaps.md): One day in order, with each free gap as its own row to book, and who has arrived.
+- [Staff columns day view](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/staff-columns-day.md) in Team and resource planners: The appointment book: a column per person, hours down the side. Press a free time to book it.

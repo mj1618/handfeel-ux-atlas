@@ -3,7 +3,7 @@
 
 The old rows stay on screen, greyed out, until the new rows replace them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/loading.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/loading.md
 Rebuild it with the product's own components. 
 
 - Best for: Filters, sorting, search, paging and Refresh
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People can keep reading while they wait; After a failure the old rows are still there; Changing your mind while it loads costs nothing: press the old filter and it is back
 - Costs: For a moment the filter and the rows do not match, so it has to be said; Needs something to keep, so a first opening needs a spinner or skeleton; Two kinds of wait to build: another filter, and a refresh
 - Seen in: React (documented pattern for search results), SWR (keepPreviousData)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/keep-the-old.html (add `?state=refreshing`, `?state=loaded`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/keep-the-old.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/keep-the-old-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/loading/keep-the-old.html (add `?state=refreshing`, `?state=loaded`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/loading/previews/keep-the-old.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/loading/previews/keep-the-old-phone.jpg)
 
 ## Anatomy
 
@@ -79,13 +79,13 @@ The same. The filters take the full width and the line of text has room for two 
 
 ## Also consider
 
-- [Spinner](https://mj1618.github.io/handfeel-ui-library/index/types/loading/spinner.md): A small turning circle where the content or the result will appear.
-- [Skeleton screen](https://mj1618.github.io/handfeel-ui-library/index/types/loading/shape-of-the-page.md): Grey bars in the shape of the content, until the content takes their place.
-- [New version available prompt](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/newer-version-waiting.md) in Offline, sync and live presence: A small card says a new version is ready; you reload when it suits you.
-- [Optimistic update](https://mj1618.github.io/handfeel-ui-library/index/types/loading/optimistic-update.md): Your change shows at once, with a small mark if saving takes a while.
-- Alternative to [Empty, loading and failed charts](https://mj1618.github.io/handfeel-ui-library/index/types/chart-cards/nothing-to-draw.md) in Chart cards: Where the chart would be, the card says why there is none and what to do.
-- Alternative to [Progressive loading](https://mj1618.github.io/handfeel-ui-library/index/types/loading/piece-by-piece.md): Each part of the page appears as soon as it is ready, without waiting for the rest.
-- Alternative to [Updated 4 minutes ago, with refresh](https://mj1618.github.io/handfeel-ui-library/index/types/content-freshness/updated-ago-with-refresh.md) in Last updated and content freshness: The age of the figures counts up beside a Refresh button.
+- [Spinner](https://mj1618.github.io/handfeel-ux-library/index/types/loading/spinner.md): A small turning circle where the content or the result will appear.
+- [Skeleton screen](https://mj1618.github.io/handfeel-ux-library/index/types/loading/shape-of-the-page.md): Grey bars in the shape of the content, until the content takes their place.
+- [New version available prompt](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence/newer-version-waiting.md) in Offline, sync and live presence: A small card says a new version is ready; you reload when it suits you.
+- [Optimistic update](https://mj1618.github.io/handfeel-ux-library/index/types/loading/optimistic-update.md): Your change shows at once, with a small mark if saving takes a while.
+- Alternative to [Empty, loading and failed charts](https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards/nothing-to-draw.md) in Chart cards: Where the chart would be, the card says why there is none and what to do.
+- Alternative to [Progressive loading](https://mj1618.github.io/handfeel-ux-library/index/types/loading/piece-by-piece.md): Each part of the page appears as soon as it is ready, without waiting for the rest.
+- Alternative to [Updated 4 minutes ago, with refresh](https://mj1618.github.io/handfeel-ux-library/index/types/content-freshness/updated-ago-with-refresh.md) in Last updated and content freshness: The age of the figures counts up beside a Refresh button.
 
 ## Tested by agents, not by people
 

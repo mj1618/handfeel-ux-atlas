@@ -3,7 +3,7 @@
 
 One product per row, the same facts in columns. Tick a few to compare them.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-listings.md
 Rebuild it with the product's own components. 
 
 - Best for: Technical goods, tools, appliances, flats and hotels: anything decided by figures.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Facts are compared without opening anything; Sorting by any column answers "which is brightest"; Side-by-side comparison is two ticks away
 - Costs: Small pictures; A missing figure is very visible; Different kinds of product need different columns
 - Seen in: DigiKey, Grid or list switches in many shops
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/rows-with-facts.html (add `?state=sorted`, `?state=compare`, `?state=side-by-side`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/rows-with-facts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/rows-with-facts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-listings/rows-with-facts.html (add `?state=sorted`, `?state=compare`, `?state=side-by-side`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-listings/previews/rows-with-facts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-listings/previews/rows-with-facts-phone.jpg)
 
 ## Anatomy
 
@@ -73,19 +73,19 @@ Each row becomes picture, name, price and three facts with small labels under it
 
 ## The same job elsewhere
 
-- phone: Rows with three labelled facts, and a comparison of three at most. See [Table as stacked cards](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/labelled-cards.md) in Tables on small screens: Each row becomes a card that lists every field with its label.
+- phone: Rows with three labelled facts, and a comparison of three at most. See [Table as stacked cards](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/labelled-cards.md) in Tables on small screens: Each row becomes a card that lists every field with its label.
 - tablet: The full table; the comparison opens beside it in landscape.
-- terminal: A list that narrows while typing, with the facts of the marked line beside it. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/)
+- terminal: A list that narrows while typing, with the facts of the marked line beside it. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
 
 ## Also consider
 
-- [Product grid with filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/grid-with-filters.md): Pictures in a grid. Tick filters at the side and the grid narrows at once.
-- [Comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
-- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
-- [Size line-up](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/size-line-up.md): All products at one scale on a ruled shelf. Set your space to see what fits.
-- Alternative to [Results list with Best, Cheapest, Fastest](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/results-list-with-best-cheapest-fastest.md) in Travel and availability results pages: Three tiles name the best, cheapest and fastest; press one to reorder the list.
-- Alternative to [Grid and list toggle](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/grid-or-list.md) in Card grids: One button switches the same items between picture cards and rows.
-- Alternative to [Filterable directory list](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/filterable-directory-list.md) in Directory pages: Every entry in one table, with filters at the side to make it short.
+- [Product grid with filters](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/grid-with-filters.md): Pictures in a grid. Tick filters at the side and the grid narrows at once.
+- [Comparison table](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
+- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
+- [Size line-up](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/size-line-up.md): All products at one scale on a ruled shelf. Set your space to see what fits.
+- Alternative to [Results list with Best, Cheapest, Fastest](https://mj1618.github.io/handfeel-ux-library/index/types/availability-results-pages/results-list-with-best-cheapest-fastest.md) in Travel and availability results pages: Three tiles name the best, cheapest and fastest; press one to reorder the list.
+- Alternative to [Grid and list toggle](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/grid-or-list.md) in Card grids: One button switches the same items between picture cards and rows.
+- Alternative to [Filterable directory list](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/filterable-directory-list.md) in Directory pages: Every entry in one table, with filters at the side to make it short.
 
 ## Tested by agents, not by people
 

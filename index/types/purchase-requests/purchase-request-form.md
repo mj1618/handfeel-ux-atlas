@@ -3,7 +3,7 @@
 
 Say what you need, why and what it costs; see the budget and who has to agree.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/purchase-requests.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/purchase-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies of 10 to 500 people where anybody can ask and a few decide.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The approver gets the reason and the price at once; People see before sending whether it fits the budget; Small amounts can skip approval
 - Costs: Somebody has to look up the price; Free text has to be sorted later
 - Seen in: Dynamics 365 Supply Chain Management, Zoho Procurement
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/purchase-requests/purchase-request-form.html (add `?state=empty`, `?state=missing`, `?state=no-approval`, `?state=over-budget`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/purchase-requests/previews/purchase-request-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/purchase-requests/previews/purchase-request-form-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/purchase-requests/purchase-request-form.html (add `?state=empty`, `?state=missing`, `?state=no-approval`, `?state=over-budget`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/purchase-requests/previews/purchase-request-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/purchase-requests/previews/purchase-request-form-phone.jpg)
 
 ## Anatomy
 
@@ -76,11 +76,11 @@ One column with budget and approvers after the fields. Total, what is left and S
 ## The same job elsewhere
 
 - phone: Photograph the thing that is broken or empty, add the reason by voice.
-- watch: The approver sees what, why and the amount, and says yes or later. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
+- watch: The approver sees what, why and the amount, and says yes or later. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
 - voice: "Ask for three more monitors" fills the form from the last order.
 
 ## Also consider
 
-- [Approved items catalogue](https://mj1618.github.io/handfeel-ui-library/index/types/purchase-requests/approved-items-catalogue.md): Pick from items with agreed prices; under a monthly limit it is ordered at once.
-- [Approval thresholds](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
-- [Receipt photo expense claim](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/receipt-photo-claim.md) in Bills, receipts and expense claims: Photograph a receipt, check what was read, and send the claim.
+- [Approved items catalogue](https://mj1618.github.io/handfeel-ux-library/index/types/purchase-requests/approved-items-catalogue.md): Pick from items with agreed prices; under a monthly limit it is ordered at once.
+- [Approval thresholds](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
+- [Receipt photo expense claim](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/receipt-photo-claim.md) in Bills, receipts and expense claims: Photograph a receipt, check what was read, and send the claim.

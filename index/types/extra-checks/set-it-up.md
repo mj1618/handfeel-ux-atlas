@@ -3,7 +3,7 @@
 
 Scan a QR code with your app, type one code to test it, save ten recovery codes.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks.md
 Rebuild it with the product's own components. 
 
 - Best for: Turning the second step on, and moving it to another phone
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody is locked out by a set-up that never worked; Recovery codes are met on a calm day; Stopping half-way changes nothing; The same page moves the codes to a new phone
 - Costs: About two minutes and a second device; Needs an app that some people do not know; Codes can be marked as saved and still be lost
 - Seen in: GitHub (scan, code, recovery codes, then on), Notion (method, then backup codes)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/set-it-up.html (add `?state=key-by-hand`, `?state=confirm`, `?state=wrong`, `?state=save-codes`, `?state=codes-saved`, `?state=on`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/set-it-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/set-it-up-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/extra-checks/set-it-up.html (add `?state=key-by-hand`, `?state=confirm`, `?state=wrong`, `?state=save-codes`, `?state=codes-saved`, `?state=on`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/extra-checks/previews/set-it-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/extra-checks/previews/set-it-up-phone.jpg)
 
 ## Anatomy
 
@@ -93,10 +93,10 @@ Nobody can scan their own screen. Step 1 is a full-width button "Open my authent
 
 ## Also consider
 
-- [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
-- Alternative to [Sign-in methods and password](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/sign-in-methods.md) in Profile and account security: One list of every way into the account, and the last one cannot be removed.
-- Alternative to [Recovery codes](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/recovery-codes.md): Ten codes to keep on paper. Each one signs you in once when your phone is gone.
-- Alternative to [Create a passkey after sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/create-a-passkey.md) in Sign-in: Right after signing in, one offer: replace password and code with one touch next time.
+- [Passkey sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
+- Alternative to [Sign-in methods and password](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/sign-in-methods.md) in Profile and account security: One list of every way into the account, and the last one cannot be removed.
+- Alternative to [Recovery codes](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/recovery-codes.md): Ten codes to keep on paper. Each one signs you in once when your phone is gone.
+- Alternative to [Create a passkey after sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/create-a-passkey.md) in Sign-in: Right after signing in, one offer: replace password and code with one touch next time.
 
 ## Tested by agents, not by people
 

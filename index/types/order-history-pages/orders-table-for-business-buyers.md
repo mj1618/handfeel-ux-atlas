@@ -3,7 +3,7 @@
 
 A table with buyer, reference, status, total and invoice, to filter, tick and export.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Companies with several buyers, an accountant, and order numbers of their own
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Sort, filter and add up any set of orders; Matches the books: reference, buyer, invoice, export; Orders over a limit can be approved right above it; 14 orders in view at once
 - Costs: No pictures and no goods until you search, so nobody recognises an order by sight; Buying again needs the order opened first; Reference and place drop out on a phone
 - Seen in: BigCommerce B2B Edition (company orders), Optimizely B2B Commerce (order history)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/orders-table-for-business-buyers.html (add `?state=filtered`, `?state=awaiting-approval`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/previews/orders-table-for-business-buyers.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/previews/orders-table-for-business-buyers-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/order-history-pages/orders-table-for-business-buyers.html (add `?state=filtered`, `?state=awaiting-approval`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-history-pages/previews/orders-table-for-business-buyers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-history-pages/previews/orders-table-for-business-buyers-phone.jpg)
 
 ## Anatomy
 
@@ -79,20 +79,20 @@ Rows turn into three-line entries: number and total, then date and buyer, then s
 
 ## The same job elsewhere
 
-- phone: Two-line rows, and approvals as a notification with Approve and Decline. See [Two-line mobile rows](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/two-line-rows.md) in Tables on small screens: Each row becomes a two-line list item. Press it to see every field.
-- tablet: The table stays, with the order number fixed while the rest scrolls. See [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/fixed-name-column.md) in Tables on small screens: The name column stays in place while the other columns scroll sideways.
+- phone: Two-line rows, and approvals as a notification with Approve and Decline. See [Two-line mobile rows](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/two-line-rows.md) in Tables on small screens: Each row becomes a two-line list item. Press it to see every field.
+- tablet: The table stays, with the order number fixed while the rest scrolls. See [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/fixed-name-column.md) in Tables on small screens: The name column stays in place while the other columns scroll sideways.
 - watch: Only approvals: who, how much, why. Approve or leave it for later.
 - email: A request to approve with sum and reason, and one link that opens it. Never approve from a mail link alone.
 
 ## Also consider
 
-- [Orders by month with totals](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/order-history-by-month-with-totals.md): Months fold open to their orders; each shows a bar and what was spent, refunds off.
-- [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
-- [Simple list with search and filters](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/simple-list-with-search-and-filters.md) in List pages (index pages): A search box, one Filter button and plain rows. Nothing to set up.
-- [Transaction history pages](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages.md): Find a payment, understand what it was, and sort or prove it.
-- [Orders and dispatch](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling.md): Get every order packed, sent and settled on time, and notice the few that need a decision.
-- Alternative to [Receipt-style order page](https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages/order-as-receipt.md) in Order detail pages: The page is the receipt on paper: lines, tax, address. Print, save or email it.
-- Alternative to [Quick order form](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/by-code-and-amount.md) in Product lists and shop filters: Type a code and a quantity per line, paste a list, or load an earlier order.
+- [Orders by month with totals](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages/order-history-by-month-with-totals.md): Months fold open to their orders; each shows a bar and what was spent, refunds off.
+- [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
+- [Simple list with search and filters](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/simple-list-with-search-and-filters.md) in List pages (index pages): A search box, one Filter button and plain rows. Nothing to set up.
+- [Transaction history pages](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages.md): Find a payment, understand what it was, and sort or prove it.
+- [Orders and dispatch](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling.md): Get every order packed, sent and settled on time, and notice the few that need a decision.
+- Alternative to [Receipt-style order page](https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages/order-as-receipt.md) in Order detail pages: The page is the receipt on paper: lines, tax, address. Print, save or email it.
+- Alternative to [Quick order form](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/by-code-and-amount.md) in Product lists and shop filters: Type a code and a quantity per line, paste a list, or load an earlier order.
 
 ## Tested by agents, not by people
 

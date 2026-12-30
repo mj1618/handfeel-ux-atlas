@@ -3,7 +3,7 @@
 
 All open tickets in a table, with each person’s load beside it, to share out the work.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Team leads who check a few times a day what is late and who has too much.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Late tickets and overloaded people are visible in one look; Many tickets move with two presses; The figures on top are also the filters; Work of somebody who is away does not lie there unseen
 - Costs: Answering is one by one, in a panel that covers part of the table; Load counts tickets, not how hard they are; It can feel like being watched. Show the team the same page; On a phone each ticket takes four lines
 - Seen in: Intercom (table layout), HubSpot (help desk, table layout), Gorgias (views with bulk actions)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/ticket-table-for-managers.html (add `?state=late`, `?state=by-person`, `?state=reassigned`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/ticket-table-for-managers.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/ticket-table-for-managers-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/support-inboxes/ticket-table-for-managers.html (add `?state=late`, `?state=by-person`, `?state=reassigned`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/support-inboxes/previews/ticket-table-for-managers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/support-inboxes/previews/ticket-table-for-managers-phone.jpg)
 
 ## Anatomy
 
@@ -87,13 +87,13 @@ The people become a menu at the top right. Rows turn into cards: tick, name, sub
 
 ## Also consider
 
-- [Three-pane support inbox](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/three-pane-support-inbox.md): Waiting tickets at the left, the conversation in the middle, customer and order at the right.
-- [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
-- [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
-- [Swimlane board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/rows-by-person.md) in Kanban boards: Statuses across, people down. Drop a card in another row to give it to them.
-- Alternative to [Support manager dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/support-manager-dashboard.md) in Help desk pages: Who waits too long, what everybody writes about, and who has too much, with a button for each.
-- Alternative to [Linked incident tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/linked-incident-tickets.md): Tickets about the same fault are linked, and one answer goes to all of them.
-- Alternative to [Hand over a conversation](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/hand-over-a-conversation.md): Pass an open chat to a colleague or team, with a note on what is known and what to do.
+- [Three-pane support inbox](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/three-pane-support-inbox.md): Waiting tickets at the left, the conversation in the middle, customer and order at the right.
+- [Data tables](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- [Bulk actions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
+- [Swimlane board](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/rows-by-person.md) in Kanban boards: Statuses across, people down. Drop a card in another row to give it to them.
+- Alternative to [Support manager dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen/support-manager-dashboard.md) in Help desk pages: Who waits too long, what everybody writes about, and who has too much, with a button for each.
+- Alternative to [Linked incident tickets](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/linked-incident-tickets.md): Tickets about the same fault are linked, and one answer goes to all of them.
+- Alternative to [Hand over a conversation](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/hand-over-a-conversation.md): Pass an open chat to a colleague or team, with a note on what is known and what to do.
 
 ## Tested by agents, not by people
 

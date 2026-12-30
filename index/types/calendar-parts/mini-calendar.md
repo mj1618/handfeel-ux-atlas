@@ -3,7 +3,7 @@
 
 A small month at the side: dots show busy days, and a press takes the calendar there.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/calendar-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Calendars with a side column, where people jump weeks ahead or look for a free day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Any day within six weeks in one press; Shows busy and free days before going there; Always says where in the month you are
 - Costs: Takes about 260 px of width; Dots say that there is something, not what
 - Seen in: Google Calendar, MUI X Event Calendar, shadcn/ui
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/mini-calendar.html (add `?state=another-day`, `?state=months`, `?state=week-numbers`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/previews/mini-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/previews/mini-calendar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendar-parts/mini-calendar.html (add `?state=another-day`, `?state=months`, `?state=week-numbers`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendar-parts/previews/mini-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendar-parts/previews/mini-calendar-phone.jpg)
 
 ## Anatomy
 
@@ -74,10 +74,10 @@ It does not stand beside the calendar. It opens from the title of the toolbar as
 
 ## The same job elsewhere
 
-- phone: A sheet from the title, or a strip with the seven days of the week. See [Calendar on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/calendars-on-phone/)
-- tablet: In the sidebar, with larger cells. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/calendars-on-tablet/)
+- phone: A sheet from the title, or a strip with the seven days of the week. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/)
+- tablet: In the sidebar, with larger cells. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/)
 
 ## Also consider
 
-- [Month with day agenda](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/month-with-day-agenda.md) in Calendars: A small month with dots; choose a day and its events are listed beside it.
-- [Calendar toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts/calendar-toolbar.md): One row: before, after, Today, the name of the period, and day, week or month.
+- [Month with day agenda](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/month-with-day-agenda.md) in Calendars: A small month with dots; choose a day and its events are listed beside it.
+- [Calendar toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/calendar-parts/calendar-toolbar.md): One row: before, after, Today, the name of the period, and day, week or month.

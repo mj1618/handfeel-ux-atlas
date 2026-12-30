@@ -3,7 +3,7 @@
 
 The order is the checklist: press All here, and type only what is missing or damaged.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/stock-control.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/stock-control.md
 Rebuild it with the product's own components. 
 
 - Best for: Deliveries from suppliers with an order, from 3 to about 60 lines.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A correct delivery takes one press per line; Missing, damaged and extra goods are told apart; The rest stays open, and the supplier hears about it
 - Costs: Only works if the order was entered before; All here can be pressed without looking; Extra goods and returns add decisions at the end
 - Seen in: Shopify
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/what-arrived.html (add `?state=untouched`, `?state=not-ordered`, `?state=finish`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/previews/what-arrived.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/previews/what-arrived-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/stock-control/what-arrived.html (add `?state=untouched`, `?state=not-ordered`, `?state=finish`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/stock-control/previews/what-arrived.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/stock-control/previews/what-arrived-phone.jpg)
 
 ## Anatomy
 
@@ -76,17 +76,17 @@ Each line is a card: product and ordered amount, then button and field, then dam
 ## The same job elsewhere
 
 - phone: The camera scans boxes at the door, and each line fills up as a card.
-- tablet: At the loading door: codes scanned one after the other add up to counted lines. See [Bulk add line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
+- tablet: At the loading door: codes scanned one after the other add up to counted lines. See [Bulk add line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
 - voice: Hands full: the line is read out, and "thirty-six, one torn" fills it in.
 
 ## Also consider
 
-- [Barcode stocktake](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/count-with-a-scanner.md): Scan item after item along the shelf; only at the end you see which counts differ.
-- [Stock adjustment with reason](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/change-with-a-reason.md): Remove, add or set the count, say why, and see the new number before you save.
-- [Bulk add line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
-- Alternative to [Reorder suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/order-before-it-runs-out.md): See when each product runs out and send a ready-made order to each supplier.
-- Alternative to [Return inspection](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/return-inspection.md) in Returns and refunds: Check each item as it arrives. Its condition sets the refund and the shelf.
-- Alternative to [Dock door schedule](https://mj1618.github.io/handfeel-ui-library/index/types/logistics-screen/dock-door-schedule.md) in Logistics and delivery pages: Doors side by side by the hour, with a list of trucks that wait, are late or come next and one button for each.
+- [Barcode stocktake](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/count-with-a-scanner.md): Scan item after item along the shelf; only at the end you see which counts differ.
+- [Stock adjustment with reason](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/change-with-a-reason.md): Remove, add or set the count, say why, and see the new number before you save.
+- [Bulk add line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
+- Alternative to [Reorder suggestions](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/order-before-it-runs-out.md): See when each product runs out and send a ready-made order to each supplier.
+- Alternative to [Return inspection](https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds/return-inspection.md) in Returns and refunds: Check each item as it arrives. Its condition sets the refund and the shelf.
+- Alternative to [Dock door schedule](https://mj1618.github.io/handfeel-ux-library/index/types/logistics-screen/dock-door-schedule.md) in Logistics and delivery pages: Doors side by side by the hour, with a list of trucks that wait, are late or come next and one button for each.
 
 ## Tested by agents, not by people
 

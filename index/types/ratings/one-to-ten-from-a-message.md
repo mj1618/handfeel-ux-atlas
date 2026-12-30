@@ -3,7 +3,7 @@
 
 Press a number from 0 to 10 in the email. The page that opens already has your answer.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ratings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ratings.md
 Rebuild it with the product's own components. 
 
 - Best for: Asking customers now and then whether they would recommend you, when they are not in your product
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One press answers it, so more people do; The first answer is kept even if the page is closed; The same question over years shows a trend; A low number can lead to a reply from a person
 - Costs: One number for everything: it does not say what to fix; Mail security tools open links, so false answers must be filtered; Eleven targets need two rows on a phone
 - Seen in: GetFeedback by SurveyMonkey, Vitally, Zendesk, with fewer steps
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/one-to-ten-from-a-message.html (add `?state=landed`, `?state=changed`, `?state=sent`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/one-to-ten-from-a-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/one-to-ten-from-a-message-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/ratings/one-to-ten-from-a-message.html (add `?state=landed`, `?state=changed`, `?state=sent`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/ratings/previews/one-to-ten-from-a-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/ratings/previews/one-to-ten-from-a-message-phone.jpg)
 
 ## Anatomy
 
@@ -85,12 +85,12 @@ The boxes stand in two rows, 0 to 5 and 6 to 10, each 48 px high, so no one hits
 
 ## Also consider
 
-- [In-app survey card](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/in-app-survey.md): After a task, a small card in the corner asks one question. You can ignore or close it.
-- [Star rating with follow-up](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/score-then-why.md): Press a star and it is saved. Then a short question appears that fits your score.
-- [Auto-advance choices](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/answer-moves-on.md) in Radio groups and choice cards: Click an answer and the next question appears. No Continue button.
-- Alternative to [Agree or disagree scale](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/agree-or-disagree-scale.md) in Radio groups and choice cards: One statement and a row of points from Strongly disagree to Strongly agree. Press one.
-- Alternative to [Automatic review requests](https://mj1618.github.io/handfeel-ui-library/index/types/review-management/automatic-review-requests.md) in Answering the reviews you receive: Set how many days after a stay or delivery everybody is asked, and see the message.
-- Alternative to [Survey that starts in the email](https://mj1618.github.io/handfeel-ui-library/index/types/surveys/starts-in-the-email.md) in Surveys: Press a number in the email. That answer is saved, and the page offers the rest.
+- [In-app survey card](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/in-app-survey.md): After a task, a small card in the corner asks one question. You can ignore or close it.
+- [Star rating with follow-up](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/score-then-why.md): Press a star and it is saved. Then a short question appears that fits your score.
+- [Auto-advance choices](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/answer-moves-on.md) in Radio groups and choice cards: Click an answer and the next question appears. No Continue button.
+- Alternative to [Agree or disagree scale](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/agree-or-disagree-scale.md) in Radio groups and choice cards: One statement and a row of points from Strongly disagree to Strongly agree. Press one.
+- Alternative to [Automatic review requests](https://mj1618.github.io/handfeel-ux-library/index/types/review-management/automatic-review-requests.md) in Answering the reviews you receive: Set how many days after a stay or delivery everybody is asked, and see the message.
+- Alternative to [Survey that starts in the email](https://mj1618.github.io/handfeel-ux-library/index/types/surveys/starts-in-the-email.md) in Surveys: Press a number in the email. That answer is saved, and the page offers the rest.
 
 ## Tested by agents, not by people
 

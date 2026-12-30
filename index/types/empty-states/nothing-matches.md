@@ -3,7 +3,7 @@
 
 Says what was not found and offers to remove one filter at a time.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/empty-states.md
 Rebuild it with the product's own components. 
 
 - Best for: Lists and tables with search and filters
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows which filter is the cause; One press leads to real results; The number of results is known before the press; Catches spelling mistakes
 - Costs: Needs a count for each filter that is left out; When no single filter is the cause, only clearing everything is left
 - Seen in: Recommended by Nielsen Norman Group for searches without results
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/nothing-matches.html (add `?state=search`, `?state=both`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/nothing-matches.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/nothing-matches-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/empty-states/nothing-matches.html (add `?state=search`, `?state=both`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/empty-states/previews/nothing-matches.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/empty-states/previews/nothing-matches-phone.jpg)
 
 ## Anatomy
 
@@ -76,19 +76,19 @@ Filters wrap below the search. Suggestions are full-width rows, tall enough for 
 
 ## The same job elsewhere
 
-- phone: The filter sheet shows the number of results on its button before it closes. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
+- phone: The filter sheet shows the number of results on its button before it closes. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
 - voice: "No draft jackets in stock. There are three active ones. Do you want those?".
 - tv: Rows below the on-screen keyboard: near spellings first, then popular items.
 - car: Widens the search by itself, for example the distance, and says so.
 
 ## Also consider
 
-- [No results here, found elsewhere](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/found-elsewhere.md): Nothing in this list, but it says where matches are: archive, trash, another account.
-- [Live list filter](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/narrows-the-list.md) in Search and results: The list below gets shorter with every letter you type.
-- [Filter sheet with result count](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
-- [First-use empty state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/first-use-one-step.md): Says nothing is here yet and gives one button to add the first item.
-- Alternative to [404 page with suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/not-found-with-ways-on.md) in Error and no-access pages: Offers the page closest to the address you typed, then a search box.
-- Alternative to [Hidden by filters count](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/hidden-by-filters.md) in Filters: The end of the list says how many rows each filter hides, and one press shows them.
+- [No results here, found elsewhere](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/found-elsewhere.md): Nothing in this list, but it says where matches are: archive, trash, another account.
+- [Live list filter](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/narrows-the-list.md) in Search and results: The list below gets shorter with every letter you type.
+- [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
+- [First-use empty state](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/first-use-one-step.md): Says nothing is here yet and gives one button to add the first item.
+- Alternative to [404 page with suggestions](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/not-found-with-ways-on.md) in Error and no-access pages: Offers the page closest to the address you typed, then a search box.
+- Alternative to [Hidden by filters count](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/hidden-by-filters.md) in Filters: The end of the list says how many rows each filter hides, and one press shows them.
 
 ## Tested by agents, not by people
 

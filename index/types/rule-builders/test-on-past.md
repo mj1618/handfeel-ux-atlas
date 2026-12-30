@@ -3,7 +3,7 @@
 
 Before it goes live, see which past records the rule would have caught, held or missed.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Rules that touch money or customers and where the outcome is known later: fraud, approvals, routing.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows the price of a rule, not only its size; Missed cases say why, so the rule gets better; Two versions can be compared
 - Costs: Needs stored history and known outcomes; The past may not be like the future; A second step after building the rule; A reason is given only for bad orders that were missed, not for any record you name
 - Seen in: Stripe Radar, QuickBooks Online
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/test-on-past.html (add `?state=changed`, `?state=running`, `?state=no-history`, `?state=watching`, `?state=on`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/test-on-past.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/test-on-past-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/rule-builders/test-on-past.html (add `?state=changed`, `?state=running`, `?state=no-history`, `?state=watching`, `?state=on`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/rule-builders/previews/test-on-past.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/rule-builders/previews/test-on-past-phone.jpg)
 
 ## Anatomy
 
@@ -79,17 +79,17 @@ The three figures stay side by side with shorter lines, then the orders, then th
 ## The same job elsewhere
 
 - phone: Three figures and a list, to agree to a rule somebody else built.
-- terminal: A dry run prints what would change and asks before doing it. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ui-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/plan-approval-prompt/)
+- terminal: A dry run prints what would change and asks before doing it. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/)
 - email: After two weeks of watching: what the rule would have done, and a link to turn it on.
 
 ## Also consider
 
-- [Condition rows with live count](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/condition-rows.md): Field, comparison and value in rows, with the number and names that match beside them.
-- [Automation builders](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md): Let someone set up work that then happens by itself, and be sure it does the right thing.
-- [AI approvals and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions.md): Let an AI assistant do work for you, and be asked before it does something that matters.
-- Alternative to [AI assistant builder with test chat](https://mj1618.github.io/handfeel-ui-library/index/types/ai-screen/ai-assistant-builder.md) in AI product pages: Set up a chatbot at the left and talk to it at the right; a wrong answer is corrected on the spot.
-- Alternative to [Approval thresholds](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
-- Alternative to [Automation test run](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/try-it-first.md) in Automation builders: Choose a real person and see every email and task they would get, with nothing sent.
+- [Condition rows with live count](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/condition-rows.md): Field, comparison and value in rows, with the number and names that match beside them.
+- [Automation builders](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders.md): Let someone set up work that then happens by itself, and be sure it does the right thing.
+- [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions.md): Let an AI assistant do work for you, and be asked before it does something that matters.
+- Alternative to [AI assistant builder with test chat](https://mj1618.github.io/handfeel-ux-library/index/types/ai-screen/ai-assistant-builder.md) in AI product pages: Set up a chatbot at the left and talk to it at the right; a wrong answer is corrected on the spot.
+- Alternative to [Approval thresholds](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
+- Alternative to [Automation test run](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/try-it-first.md) in Automation builders: Choose a real person and see every email and task they would get, with nothing sent.
 
 ## Tested by agents, not by people
 

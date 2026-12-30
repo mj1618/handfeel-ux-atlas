@@ -3,7 +3,7 @@
 
 One row per file with its name, type and date. Set a value once for all, and see what is missing.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/uploads.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Files that have to be found again later: media libraries, project papers, product files, contracts, records. About 2 to 50 at once.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Details are filled in while the files upload; One choice fills a whole column; Missing details are counted and one press away
 - Costs: More to do before saving, so ask for three or four details at most; Needs 800 px of width before it turns into cards; A wrong value for all is wrong many times, so Undo has to be close
 - Seen in: Dalet FlexMOVE: details during the upload, for all files or for one, IntelligenceBank: bulk upload with details for all or the selected files, names filled in from the file names, Adobe Experience Manager Assets: one form for the details of several chosen files
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/details-for-each-file.html (add `?state=empty`, `?state=missing`, `?state=ticked`, `?state=ready`, `?state=failed`, `?state=many`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/details-for-each-file.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/details-for-each-file-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/uploads/details-for-each-file.html (add `?state=empty`, `?state=missing`, `?state=ticked`, `?state=ready`, `?state=failed`, `?state=many`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/uploads/previews/details-for-each-file.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/uploads/previews/details-for-each-file-phone.jpg)
 
 ## Anatomy
 
@@ -90,8 +90,8 @@ Each file is a card: picture and file name, then Name in full width, Type and Da
 
 ## Also consider
 
-- [Dropzone with file list](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
-- [Bulk upload sorted into a checklist](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/bulk-upload-sorted-into-checklist.md): Drop all papers at once; each goes to its place on the list, and a doubtful one asks.
-- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
-- [Imports and exports](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
-- Alternative to [Photo list with captions](https://mj1618.github.io/handfeel-ui-library/index/types/picture-fields/photos-with-captions.md) in Profile picture and photo fields: One photo after another, each with a line of text beside it, in the order you choose.
+- [Dropzone with file list](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
+- [Bulk upload sorted into a checklist](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/bulk-upload-sorted-into-checklist.md): Drop all papers at once; each goes to its place on the list, and a doubtful one asks.
+- [Editable tables](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- [Imports and exports](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
+- Alternative to [Photo list with captions](https://mj1618.github.io/handfeel-ux-library/index/types/picture-fields/photos-with-captions.md) in Profile picture and photo fields: One photo after another, each with a line of text beside it, in the order you choose.

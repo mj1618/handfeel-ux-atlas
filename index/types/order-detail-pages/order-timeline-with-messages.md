@@ -3,7 +3,7 @@
 
 Parcels, payments, refunds and messages on one dated list, with a box to write.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Made to order goods, furniture, marketplaces, and business orders that run for weeks.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers "what happened with this?" for buyer and shop alike; What was agreed stands beside the parcel it is about; What comes next is on the same list, with the last day to return
 - Costs: The arrival day is one line among many; Somebody has to answer the messages; Every event must be stored with its time
 - Seen in: Etsy, BigCommerce B2B Edition
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/order-detail-pages/order-timeline-with-messages.html (add `?state=just-placed`, `?state=late`, `?state=returned`, `?state=cancelled`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-detail-pages/previews/order-timeline-with-messages.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-detail-pages/previews/order-timeline-with-messages-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/order-timeline-with-messages.html (add `?state=just-placed`, `?state=late`, `?state=returned`, `?state=cancelled`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/previews/order-timeline-with-messages.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/previews/order-timeline-with-messages-phone.jpg)
 
 ## Anatomy
 
@@ -79,6 +79,6 @@ The items fold to one line with the total. The filter fills the width. The box s
 
 ## Also consider
 
-- [Activity timeline with notes](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
-- [Timeline with upcoming events](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
-- [Status-first order page](https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages/status-first-order.md): The arrival day is the page title, with the steps under it. Items and sums come below.
+- [Activity timeline with notes](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
+- [Timeline with upcoming events](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
+- [Status-first order page](https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages/status-first-order.md): The arrival day is the page title, with the steps under it. Items and sums come below.

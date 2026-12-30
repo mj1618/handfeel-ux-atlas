@@ -3,7 +3,7 @@
 
 Share out the money you have into named envelopes; cover one that is over from another.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Households, clubs, small teams and sole traders who want to decide what each dollar is for
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Plans only with money that is there; Going over is settled at once, not explained later; Saving for something big happens in the same list
 - Costs: Has to be tended every week; The idea takes a month to get used to; Says nothing about the months ahead
 - Seen in: YNAB
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/budgets-forecasts/envelope-budgeting.html (add `?state=cover-open`, `?state=covered`, `?state=all-shared`, `?state=too-much-shared`, `?state=new-month`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/budgets-forecasts/previews/envelope-budgeting.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/budgets-forecasts/previews/envelope-budgeting-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/budgets-forecasts/envelope-budgeting.html (add `?state=cover-open`, `?state=covered`, `?state=all-shared`, `?state=too-much-shared`, `?state=new-month`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/budgets-forecasts/previews/envelope-budgeting.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/budgets-forecasts/previews/envelope-budgeting-phone.jpg)
 
 ## Anatomy
 
@@ -78,12 +78,12 @@ Name and Left on the first line, Put in under it, Spent is left out unless it is
 
 ## The same job elsewhere
 
-- phone: Cover an overspent pocket by sliding money out of others. See [Cover Overspending Sheet](https://mj1618.github.io/handfeel-ui-library/components/phone/cover-overspending-sheet/component.json): Fix a budget pocket that went negative by sliding money out of others until the hole is sewn shut. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/cover-overspending-sheet/)
+- phone: Cover an overspent pocket by sliding money out of others. See [Cover Overspending Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/cover-overspending-sheet/component.json): Fix a budget pocket that went negative by sliding money out of others until the hole is sewn shut. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/cover-overspending-sheet/)
 - watch: What is left in the envelope you are about to spend from.
 - voice: "How much is left for packaging?".
 
 ## Also consider
 
-- [Cover Overspending Sheet](https://mj1618.github.io/handfeel-ui-library/components/phone/cover-overspending-sheet/component.json): Fix a budget pocket that went negative by sliding money out of others until the hole is sewn shut. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/cover-overspending-sheet/)
-- [Budget cards with spending limits](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/spending-limits.md): One card per budget: who looks after it, what is left, and a button to ask for more.
-- [Monthly budget grid](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/monthly-budget-grid.md): Type the budget month by month like a spreadsheet; totals and profit follow at once.
+- [Cover Overspending Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/cover-overspending-sheet/component.json): Fix a budget pocket that went negative by sliding money out of others until the hole is sewn shut. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/cover-overspending-sheet/)
+- [Budget cards with spending limits](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/spending-limits.md): One card per budget: who looks after it, what is left, and a button to ask for more.
+- [Monthly budget grid](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/monthly-budget-grid.md): Type the budget month by month like a spreadsheet; totals and profit follow at once.

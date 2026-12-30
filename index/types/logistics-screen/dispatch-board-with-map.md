@@ -3,7 +3,7 @@
 
 All rounds and a live map, with the van that will be late on top and one answer that saves the promise.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/logistics-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/logistics-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: A dispatcher with 5 to 40 vans that are on the road and may still swap orders
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Says who will be late before it happens, and for whom; The effect of a change is visible on the map before it is sent; Answers a caller: a name gives the van and the arrival time; You see whether the driver has read the change
 - Costs: Needs live positions and good arrival times; One trouble at a time stands on top, the others are rows; Beyond about 40 vans it needs filters or areas
 - Seen in: Route4Me, Onfleet, ServiceM8
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/logistics-screen/dispatch-board-with-map.html (add `?state=other-vans`, `?state=moved`, `?state=on-time`, `?state=rush-order`, `?state=no-signal`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/logistics-screen/previews/dispatch-board-with-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/logistics-screen/previews/dispatch-board-with-map-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/logistics-screen/dispatch-board-with-map.html (add `?state=other-vans`, `?state=moved`, `?state=on-time`, `?state=rush-order`, `?state=no-signal`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/logistics-screen/previews/dispatch-board-with-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/logistics-screen/previews/dispatch-board-with-map-phone.jpg)
 
 ## Anatomy
 
@@ -84,19 +84,19 @@ A switch between Rounds and Map, the search below it. Rounds has the trouble wit
 
 ## The same job elsewhere
 
-- tv: The map and the late vans on the wall of the office, without actions. See [Dashboards on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/dashboards-on-tv/component.json): Three dashboards take turns on the wall; the remote turns back or stops one, and an alarm stays on all of them. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/dashboards-on-tv/)
-- watch: Only the van that will be late, with Accept the proposal and Call. See [Task list on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/task-lists-on-watch/)
-- tablet: Rounds at the left, the map with the open round at the right. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/)
+- tv: The map and the late vans on the wall of the office, without actions. See [Dashboards on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/dashboards-on-tv/component.json): Three dashboards take turns on the wall; the remote turns back or stops one, and an alarm stays on all of them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/dashboards-on-tv/)
+- watch: Only the van that will be late, with Accept the proposal and Call. See [Task list on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/)
+- tablet: Rounds at the left, the map with the open round at the right. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/)
 
 ## Also consider
 
-- [Delivery exception queue](https://mj1618.github.io/handfeel-ui-library/index/types/logistics-screen/delivery-exception-queue.md): Every failed or late delivery as a row, sorted by how long a decision still helps, with the best answer as a button.
-- [Live team map](https://mj1618.github.io/handfeel-ui-library/index/types/maps/live-fleet.md) in Maps and locations: Vans move on the map as they drive. Type an address to see who is closest in minutes.
-- [Route planner with stops](https://mj1618.github.io/handfeel-ui-library/index/types/maps/stops-in-order.md) in Maps and locations: Stops are a numbered list. Move one, and the line on the map and every time follow.
-- [Dispatch map with routes](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/map-and-rounds.md) in Team and resource planners: Each van’s visits as a numbered line on a map, with its list beside it. New work shows its extra driving.
-- [Staff day timeline](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/people-across-the-day.md) in Team and resource planners: A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
-- [Next best action cards](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/do-this-next.md) in To-do cards and insights: Each card names one thing to do, why, and a button that does it.
-- Alternative to [Maintenance request board](https://mj1618.github.io/handfeel-ui-library/index/types/property-screen/maintenance-request-board.md) in Property: homes, rents and repairs: Repair requests as cards in four columns, from new to done. Moving one asks who comes.
+- [Delivery exception queue](https://mj1618.github.io/handfeel-ux-library/index/types/logistics-screen/delivery-exception-queue.md): Every failed or late delivery as a row, sorted by how long a decision still helps, with the best answer as a button.
+- [Live team map](https://mj1618.github.io/handfeel-ux-library/index/types/maps/live-fleet.md) in Maps and locations: Vans move on the map as they drive. Type an address to see who is closest in minutes.
+- [Route planner with stops](https://mj1618.github.io/handfeel-ux-library/index/types/maps/stops-in-order.md) in Maps and locations: Stops are a numbered list. Move one, and the line on the map and every time follow.
+- [Dispatch map with routes](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/map-and-rounds.md) in Team and resource planners: Each van’s visits as a numbered line on a map, with its list beside it. New work shows its extra driving.
+- [Staff day timeline](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/people-across-the-day.md) in Team and resource planners: A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
+- [Next best action cards](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/do-this-next.md) in To-do cards and insights: Each card names one thing to do, why, and a button that does it.
+- Alternative to [Maintenance request board](https://mj1618.github.io/handfeel-ux-library/index/types/property-screen/maintenance-request-board.md) in Property: homes, rents and repairs: Repair requests as cards in four columns, from new to done. Moving one asks who comes.
 
 ## Tested by agents, not by people
 

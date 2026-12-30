@@ -3,7 +3,7 @@
 
 Rest on a link to a record and a small card shows its main facts.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips.md
 Rebuild it with the product's own components. 
 
 - Best for: Notes, comments and tables full of links to invoices, orders, tickets or customers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers the question without leaving the page; Keeps the text short; Costs nothing for people who do not use it
 - Costs: Nobody is told that it is there; Opens by accident if the wait is too short; On touch it adds a step before the record
 - Seen in: Wikipedia, as Page Previews
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/preview-the-link.html (add `?state=rest`, `?state=loading`, `?state=restricted`, `?state=deleted`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/previews/preview-the-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/previews/preview-the-link-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/popovers-tooltips/preview-the-link.html (add `?state=rest`, `?state=loading`, `?state=restricted`, `?state=deleted`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/popovers-tooltips/previews/preview-the-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/popovers-tooltips/previews/preview-the-link-phone.jpg)
 
 ## Anatomy
 
@@ -75,18 +75,18 @@ A tap on the link opens the card as a bottom sheet with two buttons, Close and O
 
 ## The same job elsewhere
 
-- phone: A tap opens the facts in a sheet, with a button to the record. See [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
-- tablet: A tap opens the record in a panel at the side, and the list stays. See [Table with side peek](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
-- terminal: The preview is a pane at the side and follows the cursor. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/)
+- phone: A tap opens the facts in a sheet, with a button to the record. See [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
+- tablet: A tap opens the record in a panel at the side, and the list stays. See [Table with side peek](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
+- terminal: The preview is a pane at the side and follows the cursor. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
 - spatial: Looking at a link and holding a pinch lifts the card out of the page.
 
 ## Also consider
 
-- [Profile hover card](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/card-on-hover-or-press.md) in People and avatars: Hover or press a name to see a small card with role, local time and contact buttons.
-- [Table with side peek](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
-- [Wizard dialog with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/preview-then-act.md) in Dialogs: A large window with a few steps on the left and the result on the right.
-- Alternative to [Inline text link](https://mj1618.github.io/handfeel-ui-library/index/types/text-links/link-in-a-sentence.md) in Links: Underlined words inside a sentence that say where they lead.
-- Alternative to [External link](https://mj1618.github.io/handfeel-ui-library/index/types/text-links/external-link.md) in Links: A small arrow and the words "opens in new tab" say that you leave this site.
+- [Profile hover card](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/card-on-hover-or-press.md) in People and avatars: Hover or press a name to see a small card with role, local time and contact buttons.
+- [Table with side peek](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
+- [Wizard dialog with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs/preview-then-act.md) in Dialogs: A large window with a few steps on the left and the result on the right.
+- Alternative to [Inline text link](https://mj1618.github.io/handfeel-ux-library/index/types/text-links/link-in-a-sentence.md) in Links: Underlined words inside a sentence that say where they lead.
+- Alternative to [External link](https://mj1618.github.io/handfeel-ux-library/index/types/text-links/external-link.md) in Links: A small arrow and the words "opens in new tab" say that you leave this site.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Say when you are free and see only the events you can reach and be back from in time.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Parents, shift workers, travellers with a gap: a certain day, a certain window, several towns
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Does the sum everybody does by hand: start, end, the way there and back; Says when to leave the house and when you are back; Shows what nearly fits and what it would take; Come-and-go events show how long you could stay
 - Costs: Needs end times and a fair guess for travel; a wrong one breaks trust; Asks something before it shows its worth, so it needs a good first guess; Only one day at a time; Little inspiration: no pictures
 - Seen in: Wyndow (search by when you are free), WhatNow (events that fit the time you have)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-discovery-pages/search-by-free-time.html (add `?state=evening`, `?state=by-bus`, `?state=nothing-fits`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-discovery-pages/previews/search-by-free-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-discovery-pages/previews/search-by-free-time-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-discovery-pages/search-by-free-time.html (add `?state=evening`, `?state=by-bus`, `?state=nothing-fits`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-discovery-pages/previews/search-by-free-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-discovery-pages/previews/search-by-free-time-phone.jpg)
 
 ## Anatomy
 
@@ -91,17 +91,17 @@ The sentence becomes a small form of three lines. The hour line spans the full w
 
 ## The same job elsewhere
 
-- phone: Two handles and small bar lines; “free now” takes the hour and position. See [Travel-time search](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/travel-time-search.md) in Map and list search pages: Say where you need to be and how fast. The map shows every place that works.
+- phone: Two handles and small bar lines; “free now” takes the hour and position. See [Travel-time search](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/travel-time-search.md) in Map and list search pages: Say where you need to be and how fast. The map shows every place that works.
 - watch: “Free until?” Turn to set the hour; three events within reach.
 - voice: “I have two hours, what can I do?” Two answers with when to leave.
 - car: On a stop: what is on within ten minutes of the route, spoken.
 
 ## Also consider
 
-- [Event list by day](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/events-list-by-day.md): A row of days with counts, and under it every event of each day in order of time.
-- [Events map with a list](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/events-map-with-list.md): A map with the number of events at each place, and beside it a list of what the map shows.
-- [Travel-time search](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/travel-time-search.md) in Map and list search pages: Say where you need to be and how fast. The map shows every place that works.
-- [Next available slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
+- [Event list by day](https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages/events-list-by-day.md): A row of days with counts, and under it every event of each day in order of time.
+- [Events map with a list](https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages/events-map-with-list.md): A map with the number of events at each place, and beside it a list of what the map shows.
+- [Travel-time search](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/travel-time-search.md) in Map and list search pages: Say where you need to be and how fast. The map shows every place that works.
+- [Next available slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
 
 ## Tested by agents, not by people
 

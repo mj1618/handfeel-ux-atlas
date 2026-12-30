@@ -3,7 +3,7 @@
 
 Your messages on the right, theirs on the left, like on a phone.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-threads.md
 Rebuild it with the product's own components. 
 
 - Best for: Short messages between two to about five people: colleagues, a customer and a shop, a guest and a host.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody has to learn it; Your own words and theirs are apart without reading a name; Same form on phone and computer
 - Costs: Uses about three quarters of the width at most, so it holds less than rows; With many people the left side becomes a pile of names; Several matters mix in one stream
 - Seen in: Salesforce (chat component with two sides), MUI X Chat (message list with own and other messages)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/chat-bubbles.html (add `?state=failed`, `?state=typing`, `?state=offline`, `?state=group`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/chat-bubbles.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/chat-bubbles-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-threads/chat-bubbles.html (add `?state=failed`, `?state=typing`, `?state=offline`, `?state=group`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-threads/previews/chat-bubbles.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-threads/previews/chat-bubbles-phone.jpg)
 
 ## Anatomy
 
@@ -78,19 +78,19 @@ The same screen. Bubbles up to 88% wide. Three dots beside every bubble open its
 
 ## The same job elsewhere
 
-- phone: The same bubbles; hold the microphone to send a voice message. See [Hold, Slide, Lock Voice Recorder](https://mj1618.github.io/handfeel-ui-library/components/phone/hold-slide-lock-voice-note/component.json): Hold the mic to talk and let go to send, slide left to bin it, or slide up to lock and keep both hands free. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/hold-slide-lock-voice-note/)
-- watch: The last message, and ready answers or speech. See [Inbox on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/)
-- car: New messages are read aloud and answered by voice. See [Inbox in a car](https://mj1618.github.io/handfeel-ui-library/components/car/mail-inbox-on-car/component.json): Shows who wrote, never what. The car reads messages aloud, and you answer by voice with one glance or none. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/mail-inbox-on-car/)
-- terminal: Lines with a name in front, no sides. See [Inbox in a terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/mail-inbox-on-terminal/component.json): Limit the list with a few letters, tag what is left, and archive all of it with one key. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/mail-inbox-on-terminal/)
+- phone: The same bubbles; hold the microphone to send a voice message. See [Hold, Slide, Lock Voice Recorder](https://mj1618.github.io/handfeel-ux-library/components/phone/hold-slide-lock-voice-note/component.json): Hold the mic to talk and let go to send, slide left to bin it, or slide up to lock and keep both hands free. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/hold-slide-lock-voice-note/)
+- watch: The last message, and ready answers or speech. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/)
+- car: New messages are read aloud and answered by voice. See [Inbox in a car](https://mj1618.github.io/handfeel-ux-library/components/car/mail-inbox-on-car/component.json): Shows who wrote, never what. The car reads messages aloud, and you answer by voice with one glance or none. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/mail-inbox-on-car/)
+- terminal: Lines with a name in front, no sides. See [Inbox in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/mail-inbox-on-terminal/component.json): Limit the list with a few letters, tag what is left, and archive all of it with one key. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/mail-inbox-on-terminal/)
 
 ## Also consider
 
-- [Channel message list](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/channel-message-list.md): One row per message, all on the left, with name and time.
-- [Conversation inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/chat-style.md) in Inbox pages: People on the left, one running chat with each person on the right.
-- [AI chat answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/chat-answer.md) in AI answers and sources: Your question, then a written answer you can stop, retry, copy or ask differently.
-- Alternative to [Chat message with files and photos](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/with-attachments.md) in Message composers: Photos and files stand above the text while they upload, and show in the conversation once sent.
-- Alternative to [One chat list, latest first](https://mj1618.github.io/handfeel-ui-library/index/types/chat-home-pages/one-chat-list.md) in Team chat home pages: Channels and people mixed in one list, newest on top, with the last line of each.
-- Alternative to [New message: choose people, then write](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/start-a-conversation.md) in Message composers: Pick one or more people by name at the top. If you talked before, that conversation comes up.
+- [Channel message list](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/channel-message-list.md): One row per message, all on the left, with name and time.
+- [Conversation inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/chat-style.md) in Inbox pages: People on the left, one running chat with each person on the right.
+- [AI chat answer](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/chat-answer.md) in AI answers and sources: Your question, then a written answer you can stop, retry, copy or ask differently.
+- Alternative to [Chat message with files and photos](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/with-attachments.md) in Message composers: Photos and files stand above the text while they upload, and show in the conversation once sent.
+- Alternative to [One chat list, latest first](https://mj1618.github.io/handfeel-ux-library/index/types/chat-home-pages/one-chat-list.md) in Team chat home pages: Channels and people mixed in one list, newest on top, with the last line of each.
+- Alternative to [New message: choose people, then write](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/start-a-conversation.md) in Message composers: Pick one or more people by name at the top. If you talked before, that conversation comes up.
 
 ## Tested by agents, not by people
 

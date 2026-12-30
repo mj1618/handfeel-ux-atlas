@@ -3,7 +3,7 @@
 
 Pick a week and see what to do before class, in class and after. It opens on this week.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/course-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Classes that move together and meet on fixed days, online or in a room.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One press answers "what do I do before that class?"; Shows what to bring and when the group rests; Everybody talks about the same week
 - Costs: Somebody who is behind lands on a week they cannot do yet; On a phone only about three weeks fit in the strip at once; Dates must be right for every group
 - Seen in: Moodle
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/week-by-week-course-plan.html (add `?state=behind`, `?state=joined-late`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/previews/week-by-week-course-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/previews/week-by-week-course-plan-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/course-home-pages/week-by-week-course-plan.html (add `?state=behind`, `?state=joined-late`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/course-home-pages/previews/week-by-week-course-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/course-home-pages/previews/week-by-week-course-plan-phone.jpg)
 
 ## Anatomy
 
@@ -77,17 +77,17 @@ Up to 860 px one line stands under the course name on every tab: "13 of 29 lesso
 - phone: A strip of weeks on top and one week below. Swiping is an extra, the arrows stay.
 - email: A message every Monday with the three parts of the week.
 - paper: One page with ten rows, to hang on the fridge.
-- watch: Tomorrow’s class: time, room and what to bring. See [List on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/)
+- watch: Tomorrow’s class: time, room and what to bring. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
 
 ## Also consider
 
-- [Course modules list](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/course-modules-list.md): All modules in order; the current one is open and every lesson shows done, next or locked.
-- [Assignments and due dates page](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/assignments-and-due-dates-page.md): Work to hand in, by date: late, due, marked. Each task lists the lessons it needs.
-- [Agenda list](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
-- [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
-- Alternative to [Drip schedule and prerequisites](https://mj1618.github.io/handfeel-ui-library/index/types/course-builders/drip-schedule.md) in Course builders: Each section opens at once, on a date, after some days, or after the one before it.
-- Alternative to [Class announcements stream](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/class-announcements-stream.md): The newest message from the teacher comes first, with its lessons and questions attached.
-- Alternative to [Care plan with daily tasks](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/care-plan-page.md) in Health record and test result pages: Today's tasks to tick off, what the clinic does and when, and how close the goals are.
+- [Course modules list](https://mj1618.github.io/handfeel-ux-library/index/types/course-home-pages/course-modules-list.md): All modules in order; the current one is open and every lesson shows done, next or locked.
+- [Assignments and due dates page](https://mj1618.github.io/handfeel-ux-library/index/types/course-home-pages/assignments-and-due-dates-page.md): Work to hand in, by date: late, due, marked. Each task lists the lessons it needs.
+- [Agenda list](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
+- [Activity and timelines](https://mj1618.github.io/handfeel-ux-library/index/types/timelines.md): Show what has happened to something, and what comes next.
+- Alternative to [Drip schedule and prerequisites](https://mj1618.github.io/handfeel-ux-library/index/types/course-builders/drip-schedule.md) in Course builders: Each section opens at once, on a date, after some days, or after the one before it.
+- Alternative to [Class announcements stream](https://mj1618.github.io/handfeel-ux-library/index/types/course-home-pages/class-announcements-stream.md): The newest message from the teacher comes first, with its lessons and questions attached.
+- Alternative to [Care plan with daily tasks](https://mj1618.github.io/handfeel-ux-library/index/types/health-record-pages/care-plan-page.md) in Health record and test result pages: Today's tasks to tick off, what the clinic does and when, and how close the goals are.
 
 ## Tested by agents, not by people
 

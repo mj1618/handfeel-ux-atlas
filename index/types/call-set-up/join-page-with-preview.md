@@ -3,7 +3,7 @@
 
 See yourself, write your name, press Join. No account needed.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/call-set-up.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/call-set-up.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Guests from a link: customers, patients, applicants, parents.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One field and one button; Picture and sound are checked on the way; Shows who is already there
 - Costs: One page more for people who join daily; Needs the camera permission before the first press
 - Seen in: Google Meet, Microsoft Teams
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/call-set-up/join-page-with-preview.html (add `?state=name-missing`, `?state=camera-blocked`, `?state=waiting`, `?state=nobody-there-yet`, `?state=old-link`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/call-set-up/previews/join-page-with-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/call-set-up/previews/join-page-with-preview-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/call-set-up/join-page-with-preview.html (add `?state=name-missing`, `?state=camera-blocked`, `?state=waiting`, `?state=nobody-there-yet`, `?state=old-link`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/call-set-up/previews/join-page-with-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/call-set-up/previews/join-page-with-preview-phone.jpg)
 
 ## Anatomy
 
@@ -74,13 +74,13 @@ Picture on top at 4 to 3, at most 40 percent of the height, then title, who is t
 ## The same job elsewhere
 
 - phone: The link opens the page in the browser; the app only when it is installed.
-- tv: A code or a QR code on the screen, the phone does the rest. See [Video call on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/message-threads-on-tv/component.json): Whoever talks fills the TV and your phone is the camera. Any press brings five buttons, and Back never ends the call. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/message-threads-on-tv/)
-- kiosk: One button, no name: the place is the name. See [Talk to a person at a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/message-threads-on-kiosk/component.json): A help button in the same place on every screen calls somebody who sees your problem. Speak or write, and stay unseen if you like. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/message-threads-on-kiosk/)
+- tv: A code or a QR code on the screen, the phone does the rest. See [Video call on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/message-threads-on-tv/component.json): Whoever talks fills the TV and your phone is the camera. Any press brings five buttons, and Back never ends the call. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/message-threads-on-tv/)
+- kiosk: One button, no name: the place is the name. See [Talk to a person at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/message-threads-on-kiosk/component.json): A help button in the same place on every screen calls somebody who sees your problem. Speak or write, and stay unseen if you like. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/message-threads-on-kiosk/)
 - tablet: In a meeting room: the next call of the room with one button.
 
 ## Also consider
 
-- [Choose app, browser or phone](https://mj1618.github.io/handfeel-ui-library/index/types/call-set-up/app-browser-or-phone.md): Three ways in, one below the other: this browser, the app, or a phone call.
-- [Pre-call device check](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/pre-call-device-check.md) in Device permission prompts: A page before the call shows your picture and sound level, and names what does not work.
-- [Video call](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/video-call.md) in Conversations and threads: Check sound and picture, join, then keep the call in a small window.
-- Alternative to [Video visit: device check and waiting room](https://mj1618.github.io/handfeel-ui-library/index/types/patient-forms/video-visit-waiting-room.md) in Patient registration and requests: Check camera and sound, wait and see how late it is, then the call opens.
+- [Choose app, browser or phone](https://mj1618.github.io/handfeel-ux-library/index/types/call-set-up/app-browser-or-phone.md): Three ways in, one below the other: this browser, the app, or a phone call.
+- [Pre-call device check](https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts/pre-call-device-check.md) in Device permission prompts: A page before the call shows your picture and sound level, and names what does not work.
+- [Video call](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/video-call.md) in Conversations and threads: Check sound and picture, join, then keep the call in a small window.
+- Alternative to [Video visit: device check and waiting room](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/video-visit-waiting-room.md) in Patient registration and requests: Check camera and sound, wait and see how late it is, then the call opens.

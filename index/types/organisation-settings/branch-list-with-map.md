@@ -3,7 +3,7 @@
 
 All branches in a table beside a map. Press one to edit or close it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/organisation-settings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/organisation-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, clinics, depots and offices: 2 to 100 places with their own address, hours and manager.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Find a branch by name, by manager or by where it is; Closing asks where open orders go, so nothing is stranded; Missing managers and coming openings stand out
 - Costs: A map needs a map service and coordinates; The same change in ten branches is ten visits; The map takes a third of the width
 - Seen in: Shopify (locations), Square (locations), Google Business Profile (many places in one account)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/organisation-settings/branch-list-with-map.html (add `?state=edit`, `?state=add`, `?state=closing`, `?state=closed`, `?state=no-results`, `?state=one-branch`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/organisation-settings/previews/branch-list-with-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/organisation-settings/previews/branch-list-with-map-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/organisation-settings/branch-list-with-map.html (add `?state=edit`, `?state=add`, `?state=closing`, `?state=closed`, `?state=no-results`, `?state=one-branch`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/organisation-settings/previews/branch-list-with-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/organisation-settings/previews/branch-list-with-map-phone.jpg)
 
 ## Anatomy
 
@@ -76,13 +76,13 @@ A switch List or Map; the list comes first. Rows become cards with name, address
 
 ## The same job elsewhere
 
-- phone: List first, map behind a switch, and Navigate as an extra action. See [Map and list search pages](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages.md): Choose a place to rent, visit or collect from, by where it is and what it offers.
+- phone: List first, map behind a switch, and Navigate as an extra action. See [Map and list search pages](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages.md): Choose a place to rent, visit or collect from, by where it is and what it offers.
 - tablet: List and map side by side in landscape.
-- web page: The public list of the same branches for customers. See [Office locations page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
+- web page: The public list of the same branches for customers. See [Office locations page](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
 - voice: “When does Geelong close today?” answered from the same hours.
 
 ## Also consider
 
-- [Office locations page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
-- [Map and list search pages](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages.md): Choose a place to rent, visit or collect from, by where it is and what it offers.
-- [Address autocomplete](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/search-then-check.md) in Address and place fields: Start typing the street, pick a suggestion, and all the fields fill in.
+- [Office locations page](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
+- [Map and list search pages](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages.md): Choose a place to rent, visit or collect from, by where it is and what it offers.
+- [Address autocomplete](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/search-then-check.md) in Address and place fields: Start typing the street, pick a suggestion, and all the fields fill in.

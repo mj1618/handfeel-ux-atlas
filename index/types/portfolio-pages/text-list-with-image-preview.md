@@ -3,7 +3,7 @@
 
 A sortable list of project names; the picture beside it follows the row you are on.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Long careers, practices with 20 to 200 projects, writers and directors, and projects without pictures.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The whole record on one page; Cost, size and time of any project by pointing, without a press; Sort by kind, place or year, and compare the facts; Projects without a picture do not look broken
 - Costs: Pictures come second, and one at a time; Names mean little to people who do not know the work; The idea depends on a pointer; a phone needs another form
 - Seen in: OMA (projects by name), Snøhetta (list as one of three views), Squarespace sites (titles with hover images)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/text-list-with-image-preview.html (add `?state=previewed`, `?state=sorted-by-kind`, `?state=project-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/text-list-with-image-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/text-list-with-image-preview-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-pages/text-list-with-image-preview.html (add `?state=previewed`, `?state=sorted-by-kind`, `?state=project-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-pages/previews/text-list-with-image-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-pages/previews/text-list-with-image-preview-phone.jpg)
 
 ## Anatomy
 
@@ -78,16 +78,16 @@ Nobody can point, so the picture moves into the row: 96 by 72 px at the left, th
 
 ## The same job elsewhere
 
-- phone: Rows with a small picture. The large picture waits on the project page. See [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
-- tv: Names on the left, and the picture of the row in focus fills the right side. See [List on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/stacked-lists-on-tv/)
-- terminal: Type to narrow the names; the pane beside them shows the facts. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/)
-- desktop: The same idea inside an application, for records in place of projects. See [Table with side preview](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-with-side-preview.md) in List pages (index pages): Click a row to see the record beside the table; arrow keys go to the next one.
+- phone: Rows with a small picture. The large picture waits on the project page. See [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- tv: Names on the left, and the picture of the row in focus fills the right side. See [List on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/)
+- terminal: Type to narrow the names; the pane beside them shows the facts. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
+- desktop: The same idea inside an application, for records in place of projects. See [Table with side preview](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/table-with-side-preview.md) in List pages (index pages): Click a row to see the record beside the table; arrow keys go to the next one.
 
 ## Also consider
 
-- [Project thumbnail grid](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/project-thumbnail-grid.md): All projects as pictures of one size, each opening its own page.
-- [Table with side preview](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-with-side-preview.md) in List pages (index pages): Click a row to see the record beside the table; arrow keys go to the next one.
-- [Blog list by year](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/dated-text-list.md) in Blog and news front pages: All posts as plain dated rows under their year, with no pictures.
+- [Project thumbnail grid](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages/project-thumbnail-grid.md): All projects as pictures of one size, each opening its own page.
+- [Table with side preview](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/table-with-side-preview.md) in List pages (index pages): Click a row to see the record beside the table; arrow keys go to the next one.
+- [Blog list by year](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages/dated-text-list.md) in Blog and news front pages: All posts as plain dated rows under their year, with no pictures.
 
 ## Tested by agents, not by people
 

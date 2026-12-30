@@ -3,7 +3,7 @@
 
 Opening a section replaces the whole menu with its pages, with a way back on top.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sidebars.md
 Rebuild it with the product's own components. 
 
 - Best for: Settings, and single things with their own set of pages: one category, one shop, one project.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Each menu is short and only about one thing; Settings can grow to thirty pages without anybody else noticing; The same on a phone as on a wide screen
 - Costs: The other sections are out of sight while you are inside; Going across means two steps: out to the main menu, then in again; Comparing two sections means going in and out
 - Seen in: ICDS side navigation (drill-down item)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/drill-in.html (add `?state=inside`, `?state=deeper`, `?state=search`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/drill-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/drill-in-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/sidebars/drill-in.html (add `?state=inside`, `?state=deeper`, `?state=search`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/sidebars/previews/drill-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/sidebars/previews/drill-in-phone.jpg)
 
 ## Anatomy
 
@@ -74,19 +74,19 @@ The same thing in a drawer with rows of 44 px. Going into a section and back kee
 
 ## The same job elsewhere
 
-- phone: The lists are screens of their own: a list, then the list inside it, then the page. See [Menu as the home screen](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/one-list-then-in.md) in Phone navigation: The first screen is a list of all places. Each one opens full screen, with Back.
-- phone: A swipe from the edge shows the level above before you let go. See [Predictive Back Peek](https://mj1618.github.io/handfeel-ui-library/components/phone/predictive-back-peek/component.json): Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/predictive-back-peek/)
+- phone: The lists are screens of their own: a list, then the list inside it, then the page. See [Menu as the home screen](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/one-list-then-in.md) in Phone navigation: The first screen is a list of all places. Each one opens full screen, with Back.
+- phone: A swipe from the edge shows the level above before you let go. See [Predictive Back Peek](https://mj1618.github.io/handfeel-ux-library/components/phone/predictive-back-peek/component.json): Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/predictive-back-peek/)
 - watch: The only form that fits: one short list per screen, a swipe to go back.
 - tv: Right goes in, left goes back; the level above stays visible as a narrow strip.
-- Equivalent to [Mega menu](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/wide-panel.md) in Navbars: Click Products and a wide panel shows every product group in columns.
-- Equivalent to [Tree view](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/folders-that-open.md) in Trees and reordering: Folders inside folders. The arrow opens one; pressing the name chooses it.
-- Equivalent to [Three-column docs](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/three-column-docs.md) in Documentation pages: All pages on the left, the text in the middle, this page's contents on the right.
+- Equivalent to [Mega menu](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/wide-panel.md) in Navbars: Click Products and a wide panel shows every product group in columns.
+- Equivalent to [Tree view](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/folders-that-open.md) in Trees and reordering: Folders inside folders. The arrow opens one; pressing the name chooses it.
+- Equivalent to [Three-column docs](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages/three-column-docs.md) in Documentation pages: All pages on the left, the text in the middle, this page's contents on the right.
 
 ## Also consider
 
-- [Expandable tree sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folding-tree.md): Sections open in place to show the pages inside them, up to three levels deep.
-- [Icon rail with second panel](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/rail-and-panel.md): A narrow strip picks the area, and a second column lists its pages.
-- [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
+- [Expandable tree sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/folding-tree.md): Sections open in place to show the pages inside them, up to three levels deep.
+- [Icon rail with second panel](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/rail-and-panel.md): A narrow strip picks the area, and a second column lists its pages.
+- [Settings with side menu](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
 
 ## Tested by agents, not by people
 

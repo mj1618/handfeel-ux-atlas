@@ -3,7 +3,7 @@
 
 Jobs picked for you, each with what fits and what does not.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: People who come back, on boards that know what they want and can do.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No searching: 15 of 39 jobs, best fit first; What is missing is said before anybody writes an application; "Not for me" makes the next list better; The jobs left out are listed too, with the reason
 - Costs: Needs a profile before it can do anything; Knows only the wishes it asks for: no way to say "evenings", not even in the email alert; A wrong rule keeps good jobs away from somebody who never finds out why; Every job must have facts that can be checked; Cards are tall: on a phone the jobs that were left out start six screens down
 - Seen in: LinkedIn, Welcome to the Jungle
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/matched-jobs-feed.html (add `?state=not-for-me`, `?state=none-today`, `?state=nothing-fits`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/matched-jobs-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/matched-jobs-feed-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/job-board-pages/matched-jobs-feed.html (add `?state=not-for-me`, `?state=none-today`, `?state=nothing-fits`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/job-board-pages/previews/matched-jobs-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/job-board-pages/previews/matched-jobs-feed-phone.jpg)
 
 ## Anatomy
 
@@ -89,7 +89,7 @@ Rebuild it with the product's own components.
 
 ## The same job elsewhere
 
-- phone: One card at a time. Swipe a little to save, further for "not for me", with the same buttons below. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/)
+- phone: One card at a time. Swipe a little to save, further for "not for me", with the same buttons below. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
 - tablet: Cards at the left and what you want at the right in landscape, as on a desk.
 - watch: One new job that fits everything, once a day: title, town, pay, Save or Not for me.
 - email: On Mondays the best three, each with one line on why, and "Not for me" as a link.
@@ -97,11 +97,11 @@ Rebuild it with the product's own components.
 
 ## Also consider
 
-- [Jobs by weekly availability](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/jobs-by-weekly-availability.md): Tick when you are free, and see each job’s shifts against your week.
-- [Job search with filters](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/job-search-with-filters.md): Search by word and town, then tick pay, hours and team to shorten the list.
-- [Matching questionnaire directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/matching-questionnaire-directory.md) in Directory pages: Four short questions, then three entries, each with the reasons why it fits.
-- [Swipe actions list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/swipe-for-the-usual.md) in Lists and feeds: Swipe a row right or left to deal with it. Buttons do the same, and Undo stays in the row.
-- Alternative to [Job list with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/job-list-with-detail-panel.md): Jobs in a list at the left. Press one and all of it opens at the right.
+- [Jobs by weekly availability](https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages/jobs-by-weekly-availability.md): Tick when you are free, and see each job’s shifts against your week.
+- [Job search with filters](https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages/job-search-with-filters.md): Search by word and town, then tick pay, hours and team to shorten the list.
+- [Matching questionnaire directory](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/matching-questionnaire-directory.md) in Directory pages: Four short questions, then three entries, each with the reasons why it fits.
+- [Swipe actions list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/swipe-for-the-usual.md) in Lists and feeds: Swipe a row right or left to deal with it. Buttons do the same, and Undo stays in the row.
+- Alternative to [Job list with detail panel](https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages/job-list-with-detail-panel.md): Jobs in a list at the left. Press one and all of it opens at the right.
 
 ## Tested by agents, not by people
 

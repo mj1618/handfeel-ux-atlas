@@ -4,7 +4,7 @@ Hand everything below the line to one sub-agent per batch. It must not be the ag
 
 ---
 
-You are the first tester of some new components in handfeel-ui-library, a public library of UI components for every form factor. Use them, find what feels wrong, and fix it. You did not build them.
+You are the first tester of some new components in handfeel-ux-library, a public library of UI components for every form factor. Use them, find what feels wrong, and fix it. You did not build them.
 
 Repo: `{{REPO}}`. Components: {{IDS}}.
 

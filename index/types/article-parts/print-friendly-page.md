@@ -3,7 +3,7 @@
 
 On paper only the text remains, with link addresses, boxes to tick and where it came from.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/article-parts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/article-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Instructions, checklists, recipes, tickets, policies: anything used away from the screen
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No menu, no advert, no cut lines; Can print only the part that is needed
 - Costs: A second layout to test; Paper goes out of date
 - Seen in: GOV.UK has a part called Print this page, a link with an icon that opens the print window, GOV.UK guides can be printed as one page instead of one page per part
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/article-parts/print-friendly-page.html (add `?state=only-the-list`, `?state=text-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-parts/previews/print-friendly-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-parts/previews/print-friendly-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/article-parts/print-friendly-page.html (add `?state=only-the-list`, `?state=text-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-parts/previews/print-friendly-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-parts/previews/print-friendly-page-phone.jpg)
 
 ## Anatomy
 
@@ -75,5 +75,5 @@ The button opens the system’s sheet for printing and saving as PDF. Page and p
 
 ## Also consider
 
-- [Invoice PDF](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/invoice-pdf.md) in Printed documents and PDFs: Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
-- [Batch print](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/batch-print.md) in Printed documents and PDFs: Tick orders and documents, see every page in the order it leaves the printer, then print all at once.
+- [Invoice PDF](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/invoice-pdf.md) in Printed documents and PDFs: Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
+- [Batch print](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/batch-print.md) in Printed documents and PDFs: Tick orders and documents, see every page in the order it leaves the printer, then print all at once.

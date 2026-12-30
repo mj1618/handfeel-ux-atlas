@@ -3,7 +3,7 @@
 
 The story on the left. Goal, total so far and the Give button stay beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ways-to-give.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ways-to-give.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One cause with a sum and an end: a roof, a machine, a storm, a person.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People see that their gift moves the total; Story, cost list and button are on one screen; Names and words of others make it easier to join
 - Costs: Looks sad on the first day, with nothing in it; Needs news, a true total and a clear end; Brings single gifts, few monthly ones
 - Seen in: GoFundMe Pro: campaign pages with a goal and a bar, Blackbaud: a goal bar on the donation form
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/ways-to-give/fundraising-appeal-page.html (add `?state=first-day`, `?state=given`, `?state=goal-reached`, `?state=ended`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/ways-to-give/previews/fundraising-appeal-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/ways-to-give/previews/fundraising-appeal-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/ways-to-give/fundraising-appeal-page.html (add `?state=first-day`, `?state=given`, `?state=goal-reached`, `?state=ended`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/ways-to-give/previews/fundraising-appeal-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/ways-to-give/previews/fundraising-appeal-page-phone.jpg)
 
 ## Anatomy
 
@@ -73,11 +73,11 @@ Title, picture, total and amounts, then the story. A bar with the total and "Giv
 ## The same job elsewhere
 
 - phone: Total and Give in a bar at the bottom, story above.
-- tv: A screen in the hall: total, bar, newest names, and a code to scan. See [Trend chart on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/trend-charts-on-tv/component.json): See from across the room how far ahead or behind the year is, with two climbing lines and one sentence. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/trend-charts-on-tv/)
+- tv: A screen in the hall: total, bar, newest names, and a code to scan. See [Trend chart on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/trend-charts-on-tv/component.json): See from across the room how far ahead or behind the year is, with two climbing lines and one sentence. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/trend-charts-on-tv/)
 - eink: A poster with the total of this morning and a code.
 
 ## Also consider
 
-- [Donation form with amounts](https://mj1618.github.io/handfeel-ui-library/index/types/ways-to-give/donation-form.md): Pick an amount and see what it does, then your details and card, all on one page.
-- [Meters and gauges](https://mj1618.github.io/handfeel-ui-library/index/types/meters-gauges.md): Show how full, how far or how healthy something is against a limit or a goal.
-- [Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md): Tell a visitor what this is, who it is for and what to do next.
+- [Donation form with amounts](https://mj1618.github.io/handfeel-ux-library/index/types/ways-to-give/donation-form.md): Pick an amount and see what it does, then your details and card, all on one page.
+- [Meters and gauges](https://mj1618.github.io/handfeel-ux-library/index/types/meters-gauges.md): Show how full, how far or how healthy something is against a limit or a goal.
+- [Landing pages](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages.md): Tell a visitor what this is, who it is for and what to do next.

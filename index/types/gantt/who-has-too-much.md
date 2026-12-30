@@ -3,7 +3,7 @@
 
 People down, weeks across, hours in each square. Press a red one and give work to somebody with room.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/gantt.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/gantt.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A lead who shares out work between five to fifty people over the next weeks and wants to stop overload before it happens.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Overload is seen weeks before it hurts; Each choice shows its result before you take it; Part-time and days off count by themselves
 - Costs: Only as true as the hours people wrote down; Can feel like being watched: show it to everybody; Says how much, not whether the work is right for the person
 - Seen in: Resource Guru, Microsoft Project, Asana
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/gantt/who-has-too-much.html (add `?state=too-much`, `?state=shared-out`, `?state=away`, `?state=no-hours`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/gantt/previews/who-has-too-much.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/gantt/previews/who-has-too-much-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/gantt/who-has-too-much.html (add `?state=too-much`, `?state=shared-out`, `?state=away`, `?state=no-hours`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/gantt/previews/who-has-too-much.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/gantt/previews/who-has-too-much-phone.jpg)
 
 ## Anatomy
 
@@ -78,16 +78,16 @@ Name above, six weeks below it as squares of 44 px, with Earlier and Later. "+8"
 ## The same job elsewhere
 
 - phone: Six weeks at a time with the name above its squares, and a sheet to move work.
-- tablet: The same table with the panel at the side, squares pressed by finger. See [Dashboard on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/dashboards-on-tablet/component.json): Touch a card and it opens beside the dashboard, which folds into one column and stays in view. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/dashboards-on-tablet/)
+- tablet: The same table with the panel at the side, squares pressed by finger. See [Dashboard on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/dashboards-on-tablet/component.json): Touch a card and it opens beside the dashboard, which folds into one column and stays in view. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/dashboards-on-tablet/)
 - tv: Next two weeks for the Monday meeting: names and too much, no tasks.
 - voice: "Who has room next week?" answered with two names and their free hours.
-- Equivalent to [Billable hours by person against a target](https://mj1618.github.io/handfeel-ui-library/index/types/hours-reports/billable-share.md) in Hours reports and unbilled work: Each person as a bar of working hours: billable, not billable and not logged, with a target.
+- Equivalent to [Billable hours by person against a target](https://mj1618.github.io/handfeel-ux-library/index/types/hours-reports/billable-share.md) in Hours reports and unbilled work: Each person as a bar of working hours: billable, not billable and not logged, with a target.
 
 ## Also consider
 
-- [Team workload by week](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/team-workload-by-week.md) in Project management pages: People down, weeks across: planned hours against the hours each person has.
-- [Week capacity grid](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/week-capacity.md) in Team and resource planners: People by days, and each cell says how many hours are left. No start times, only what still fits.
-- [Swimlane board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/rows-by-person.md) in Kanban boards: Statuses across, people down. Drop a card in another row to give it to them.
-- [Sprint planning from backlog](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/what-fits-in.md) in Task lists and task pages: Move tasks from the backlog into the next two weeks until the days are full.
-- [Team absence calendar](https://mj1618.github.io/handfeel-ui-library/index/types/leave/team-absence-calendar.md) in Leave and absence: A row per person across four weeks, with a bar when they are away. Or a list by day.
-- Alternative to [Heat map by hour and weekday](https://mj1618.github.io/handfeel-ui-library/index/types/pattern-charts/hour-weekday-heatmap.md) in Heat maps, scatter plots and histograms: Seven rows of 24 hours, darker for more; press a cell for the orders behind it.
+- [Team workload by week](https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen/team-workload-by-week.md) in Project management pages: People down, weeks across: planned hours against the hours each person has.
+- [Week capacity grid](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/week-capacity.md) in Team and resource planners: People by days, and each cell says how many hours are left. No start times, only what still fits.
+- [Swimlane board](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/rows-by-person.md) in Kanban boards: Statuses across, people down. Drop a card in another row to give it to them.
+- [Sprint planning from backlog](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/what-fits-in.md) in Task lists and task pages: Move tasks from the backlog into the next two weeks until the days are full.
+- [Team absence calendar](https://mj1618.github.io/handfeel-ux-library/index/types/leave/team-absence-calendar.md) in Leave and absence: A row per person across four weeks, with a bar when they are away. Or a list by day.
+- Alternative to [Heat map by hour and weekday](https://mj1618.github.io/handfeel-ux-library/index/types/pattern-charts/hour-weekday-heatmap.md) in Heat maps, scatter plots and histograms: Seven rows of 24 hours, darker for more; press a cell for the orders behind it.

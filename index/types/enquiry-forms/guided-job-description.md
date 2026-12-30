@@ -3,7 +3,7 @@
 
 One question per step with sizes and photos, then the whole text to check before it goes.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/enquiry-forms.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/enquiry-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Painters, movers, builders, printers of one-off jobs: clients who have never described one
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Complete answers, so fewer calls back; Nobody sees a long form; The final text shows misunderstandings
 - Costs: Slower for people who know what they want; You cannot see what is still to come; Six steps are six chances to leave
 - Seen in: GOV.UK (one question per page, then check answers), ServiceM8 (photos with an enquiry)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/enquiry-forms/guided-job-description.html (add `?state=sizes`, `?state=photos`, `?state=check`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/enquiry-forms/previews/guided-job-description.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/enquiry-forms/previews/guided-job-description-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/enquiry-forms/guided-job-description.html (add `?state=sizes`, `?state=photos`, `?state=check`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/enquiry-forms/previews/guided-job-description.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/enquiry-forms/previews/guided-job-description-phone.jpg)
 
 ## Anatomy
 
@@ -83,6 +83,6 @@ The form this was made for: one question fills the screen, the photo button open
 
 ## Also consider
 
-- [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
-- [Review and submit step](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
-- [Quote request form on one page](https://mj1618.github.io/handfeel-ui-library/index/types/enquiry-forms/quote-request-form.md): All details on one page, and beside it what you get back for them: questions, a range or a price.
+- [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- [Review and submit step](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
+- [Quote request form on one page](https://mj1618.github.io/handfeel-ux-library/index/types/enquiry-forms/quote-request-form.md): All details on one page, and beside it what you get back for them: questions, a range or a price.

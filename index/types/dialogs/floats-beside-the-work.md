@@ -3,7 +3,7 @@
 
 A small window you can move and minimise while you keep using the page.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dialogs.md
 Rebuild it with the product's own components. 
 
 - Best for: Writing a message, notes, find and replace, or a chat while looking at the page.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The page can be scrolled, read and clicked; A click on the page can fill the window; People put it where it suits them
 - Costs: It always covers something; Two places to be, and F6 between them has to be known; More to build: moving, edges, minimising
 - Seen in: Google Mail (writing a message), Microsoft Fluent (non-modal dialog)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/floats-beside-the-work.html (add `?state=moved`, `?state=minimised`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/floats-beside-the-work.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/floats-beside-the-work-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/dialogs/floats-beside-the-work.html (add `?state=moved`, `?state=minimised`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/dialogs/previews/floats-beside-the-work.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/dialogs/previews/floats-beside-the-work-phone.jpg)
 
 ## Anatomy
 
@@ -84,18 +84,18 @@ Nothing floats. It is a panel at the bottom edge that takes less than half the s
 
 ## The same job elsewhere
 
-- phone: A sheet that rests at three heights over a page that stays usable. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/)
+- phone: A sheet that rests at three heights over a page that stays usable. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/)
 - tablet: A window over the app that can be pushed to the side, or two apps side by side.
 - tv: Picture in picture: a small window in a corner and a button on the remote to swap.
 - spatial: A second window beside the main one, where it covers nothing.
-- Equivalent to [Chat bubble with messenger window](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/launcher-messenger.md) in Chat widgets and live chat: A round button in the corner opens a small chat that stays open as you browse.
+- Equivalent to [Chat bubble with messenger window](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/launcher-messenger.md) in Chat widgets and live chat: A round button in the corner opens a small chat that stays open as you browse.
 
 ## Also consider
 
-- [Push side panel](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
-- [Small form dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-short-job.md): A small window with a few fields and one button that saves.
-- Alternative to [Pop-up booking widget](https://mj1618.github.io/handfeel-ui-library/index/types/booking-forms/widget-from-a-button.md) in Booking details forms and widgets: A button, floating or in the text, opens the booking over the page you are reading.
-- Alternative to [Email compose window](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/email-compose-window.md) in Message composers: A window in the corner with To, Subject and text, while the page behind stays usable.
+- [Push side panel](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
+- [Small form dialog](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs/one-short-job.md): A small window with a few fields and one button that saves.
+- Alternative to [Pop-up booking widget](https://mj1618.github.io/handfeel-ux-library/index/types/booking-forms/widget-from-a-button.md) in Booking details forms and widgets: A button, floating or in the text, opens the booking over the page you are reading.
+- Alternative to [Email compose window](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/email-compose-window.md) in Message composers: A window in the corner with To, Subject and text, while the page behind stays usable.
 
 ## Tested by agents, not by people
 

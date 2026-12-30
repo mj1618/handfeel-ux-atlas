@@ -3,7 +3,7 @@
 
 Set the lines and the rhythm once, and see the real dates and amounts, sent and to come.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Rent, retainers, support plans and lessons: the same customer, about the same amount, every week or month.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Invoices nobody has to remember; Real dates show a wrong rule at once; One month can differ without breaking the rule
 - Costs: A mistake repeats until somebody notices; Prices go out of date quietly; No price or account changes for many schedules at once
 - Seen in: QuickBooks, Xero
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/by-itself-every-month.html (add `?state=changed`, `?state=last-day`, `?state=paused`, `?state=ended`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/by-itself-every-month.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/invoice-editors/previews/by-itself-every-month-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/invoice-editors/by-itself-every-month.html (add `?state=changed`, `?state=last-day`, `?state=paused`, `?state=ended`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/invoice-editors/previews/by-itself-every-month.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/invoice-editors/previews/by-itself-every-month-phone.jpg)
 
 ## Anatomy
 
@@ -82,10 +82,10 @@ The form first, then the dates below it. The bar at the bottom says when the fir
 
 ## Also consider
 
-- [Batch invoicing](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/many-in-one-go.md): Bill all customers together: look at the few odd ones first, then send the rest.
-- [Billing overview](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/next-charge-on-top.md) in Billing, payment methods and cancelling: Your next payment in large type, who pays and how beside it, and all invoices below.
-- [Full-page invoice form](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/full-page-form.md): Fill in customer, dates and a wide table of lines on one page, then review and send.
-- Alternative to [Recurrence editor with date preview](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/repeats-as-dates.md) in Event forms and repeats: Set how often it repeats and see every real date beside it. Fix the odd one right there.
+- [Batch invoicing](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/many-in-one-go.md): Bill all customers together: look at the few odd ones first, then send the rest.
+- [Billing overview](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/next-charge-on-top.md) in Billing, payment methods and cancelling: Your next payment in large type, who pays and how beside it, and all invoices below.
+- [Full-page invoice form](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/full-page-form.md): Fill in customer, dates and a wide table of lines on one page, then review and send.
+- Alternative to [Recurrence editor with date preview](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/repeats-as-dates.md) in Event forms and repeats: Set how often it repeats and see every real date beside it. Fix the odd one right there.
 
 ## Tested by agents, not by people
 

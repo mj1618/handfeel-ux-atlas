@@ -3,7 +3,7 @@
 
 The corner button greets you, asks who you need, then which chat app to use.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Firms with two to five people who each answer their own questions, and customers with different chat apps
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The question lands with the right person; You see before writing who is there; Everybody can use the app they have
 - Costs: One or two more presses; Names and absences must be kept up to date; The greeting can annoy
 - Seen in: Chat widgets with several contacts (Elfsight)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/quick-contact-marks/choose-person-or-chat-app.html (add `?state=greeting`, `?state=choose-app`, `?state=remembered`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/quick-contact-marks/previews/choose-person-or-chat-app.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/quick-contact-marks/previews/choose-person-or-chat-app-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/quick-contact-marks/choose-person-or-chat-app.html (add `?state=greeting`, `?state=choose-app`, `?state=remembered`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/quick-contact-marks/previews/choose-person-or-chat-app.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/quick-contact-marks/previews/choose-person-or-chat-app-phone.jpg)
 
 ## Anatomy
 
@@ -73,6 +73,6 @@ The panel is as wide as the screen less 12 px at each side, above the round butt
 
 ## Also consider
 
-- [Message us button](https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks/message-us-button.md): Press it and your own chat app opens with the first sentence already written.
-- [Chat bubble with messenger window](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/launcher-messenger.md) in Chat widgets and live chat: A round button in the corner opens a small chat that stays open as you browse.
-- [Contact by topic](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
+- [Message us button](https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks/message-us-button.md): Press it and your own chat app opens with the first sentence already written.
+- [Chat bubble with messenger window](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/launcher-messenger.md) in Chat widgets and live chat: A round button in the corner opens a small chat that stays open as you browse.
+- [Contact by topic](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.

@@ -3,7 +3,7 @@
 
 Photos and files stand above the text while they upload, and show in the conversation once sent.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-composers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Chats with customers and colleagues where people show things: damage, rooms, plans, invoices, receipts
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People see the right photo before it goes out, and can take one back; Uploading starts at once, so most files are there before the text is written; Sent photos are looked at in the conversation, one after another, without downloading
 - Costs: The box grows, and pushes the conversation up; Uploads that stop, files that are too big and too many files each need an answer; Storage, scanning for viruses and small previews on the server
 - Seen in: Slack (up to ten files with a message, previews above the text), Google Chat (files up to 200 MB, from the computer, the phone or Drive), Microsoft Teams
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/with-attachments.html (add `?state=too-big`, `?state=upload-failed`, `?state=dropping`, `?state=many-photos`, `?state=viewer`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/with-attachments.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/with-attachments-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-composers/with-attachments.html (add `?state=too-big`, `?state=upload-failed`, `?state=dropping`, `?state=many-photos`, `?state=viewer`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-composers/previews/with-attachments.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-composers/previews/with-attachments-phone.jpg)
 
 ## Anatomy
 
@@ -83,17 +83,17 @@ The paperclip opens a sheet from the bottom with camera, photos and files. The t
 ## The same job elsewhere
 
 - phone: Camera first: take a photo inside the chat, add a line, send.
-- watch: Look at a photo that came in. Sending files stays on the phone. See [Inbox on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/)
+- watch: Look at a photo that came in. Sending files stays on the phone. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/)
 - desktop: Drag from a folder window onto the conversation, or paste a screenshot.
 - car: “Dana sent two photos.” Shown when the car is parked.
 - tv: A photo from the chat is sent to the large screen, and the phone turns the pages.
 
 ## Also consider
 
-- [Auto-growing chat input](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/line-that-grows.md): One line that grows as you type. Enter sends, Shift+Enter starts a new line.
-- [Dropzone with file list](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/dropzone-with-file-list.md) in File uploads: Drop files on one area or press it; each file gets its own row below.
-- [Image lightbox](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/picture-in-full.md) in File viewers, galleries and players: Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
-- [Chat bubbles](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/chat-bubbles.md) in Conversations and threads: Your messages on the right, theirs on the left, like on a phone.
-- [Email compose window](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/email-compose-window.md): A window in the corner with To, Subject and text, while the page behind stays usable.
-- Alternative to [Attachment strip](https://mj1618.github.io/handfeel-ui-library/index/types/file-lists/attachment-strip.md) in File and document lists: Small chips under a message or record; the rest waits behind +5.
-- Alternative to [Video message in the chat](https://mj1618.github.io/handfeel-ui-library/index/types/message-kinds/video-message.md) in Special messages in a chat: Record yourself or the screen in the chat, look at it, send it; it plays in place.
+- [Auto-growing chat input](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/line-that-grows.md): One line that grows as you type. Enter sends, Shift+Enter starts a new line.
+- [Dropzone with file list](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/dropzone-with-file-list.md) in File uploads: Drop files on one area or press it; each file gets its own row below.
+- [Image lightbox](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/picture-in-full.md) in File viewers, galleries and players: Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
+- [Chat bubbles](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/chat-bubbles.md) in Conversations and threads: Your messages on the right, theirs on the left, like on a phone.
+- [Email compose window](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/email-compose-window.md): A window in the corner with To, Subject and text, while the page behind stays usable.
+- Alternative to [Attachment strip](https://mj1618.github.io/handfeel-ux-library/index/types/file-lists/attachment-strip.md) in File and document lists: Small chips under a message or record; the rest waits behind +5.
+- Alternative to [Video message in the chat](https://mj1618.github.io/handfeel-ux-library/index/types/message-kinds/video-message.md) in Special messages in a chat: Record yourself or the screen in the chat, look at it, send it; it plays in place.

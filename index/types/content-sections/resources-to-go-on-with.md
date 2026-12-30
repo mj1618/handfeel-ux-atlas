@@ -3,7 +3,7 @@
 
 Three to eight guides, films and files, each with its kind, length and one press.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/content-sections.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The lower part of product and services pages, for people who are not ready to decide
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A useful next step for people who are still looking; Shows that you know the subject; Says the cost in time or size before the press
 - Costs: Leads away from the main button; Old guides and dead links weigh on you; Pictures must be made for each kind
 - Seen in: Canonical Vanilla (resources pattern), Slack (resources library)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/resources-to-go-on-with.html (add `?state=plain-list`, `?state=one-guide`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/previews/resources-to-go-on-with.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/previews/resources-to-go-on-with-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/resources-to-go-on-with.html (add `?state=plain-list`, `?state=one-guide`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/previews/resources-to-go-on-with.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/previews/resources-to-go-on-with-phone.jpg)
 
 ## Anatomy
 
@@ -71,7 +71,7 @@ Cards become rows with the picture at the left, 104 px wide. In the list, length
 
 ## Also consider
 
-- [Resource library with filters](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/library-with-filters.md) in Blog and news front pages: Search and tick boxes at the side narrow a long list of posts.
-- [Featured item](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/featured-item.md): One story, event or product stands large with a picture, one line and one link.
-- [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
-- [Videos inside a page](https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages.md): Watch a short video about something without losing the page.
+- [Resource library with filters](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages/library-with-filters.md) in Blog and news front pages: Search and tick boxes at the side narrow a long list of posts.
+- [Featured item](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/featured-item.md): One story, event or product stands large with a picture, one line and one link.
+- [Card grids](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
+- [Videos inside a page](https://mj1618.github.io/handfeel-ux-library/index/types/videos-in-pages.md): Watch a short video about something without losing the page.

@@ -3,7 +3,7 @@
 
 The end of the list says how many rows each filter hides, and one press shows them.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/table-filters.md
 Rebuild it with the product's own components. 
 
 - Best for: Shared lists where a missing row leads to a wrong step: orders, invoices, contacts, stock, tickets
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A list that is not complete says so, in the place where people stop reading; A search by name tells "hidden by a filter" from "not here at all", so nothing is entered twice; Hidden rows can be looked at in one press and put back in one, without losing the filters; A new row that does not match the filters does not vanish without a word
 - Costs: It does not set filters. That takes as many presses as in the bar, chips or sheet beside it; With three or more filters most rows miss several, and that number says little: 1,774 of 1,896 in the demo; On a long list the line is far down. The link beside the count has to lead to it; One more count for each filter after every change
 - Seen in: Linear (count of hidden items at the end of project lists), Raystack Apsara data table ("items hidden by filters" with a clear button), Chrome DevTools console (number of hidden messages in the toolbar), Firefox console (hidden messages counted on each filter button)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/hidden-by-filters.html (add `?state=shown`, `?state=found-hidden`, `?state=created`, `?state=not-here`, `?state=no-match`, `?state=total-only`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/hidden-by-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/hidden-by-filters-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/table-filters/hidden-by-filters.html (add `?state=shown`, `?state=found-hidden`, `?state=created`, `?state=not-here`, `?state=no-match`, `?state=total-only`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/table-filters/previews/hidden-by-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/table-filters/previews/hidden-by-filters-phone.jpg)
 
 ## Anatomy
 
@@ -89,7 +89,7 @@ The block is the last item of the list and as wide as the screen, with lines 48 
 
 ## The same job elsewhere
 
-- phone: The same lines as the last item of the list. The filters themselves are in the sheet. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/sheet-with-a-count.md): One button opens all filters in a sheet; "Show 34 companies" applies them.
+- phone: The same lines as the last item of the list. The filters themselves are in the sheet. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/sheet-with-a-count.md): One button opens all filters in a sheet; "Show 34 companies" applies them.
 - tablet: The same block, across the full width of the list.
 - voice: "Four customers in Leeds. Oakley Stores is there too, but it is a lead.".
 - watch: One last row, "2 more are hidden". A tap shows them, with no reasons.
@@ -97,13 +97,13 @@ The block is the last item of the list and as wide as the screen, with lines 48 
 
 ## Also consider
 
-- [No results state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/nothing-matches.md) in Empty states: Says what was not found and offers to remove one filter at a time.
-- [Filter dropdown bar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/row-of-dropdowns.md): The usual filters sit in a row above the list; each button shows what is chosen.
-- [Quick filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/one-press-chips.md): Ready filters as chips, like "Owned by me"; press to turn on, press again to turn off.
-- [No results here, found elsewhere](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/found-elsewhere.md) in Empty states: Nothing in this list, but it says where matches are: archive, trash, another account.
-- [Saved views and columns](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md): Come back to the same way of looking at a list, with only the columns you need.
-- Alternative to [Result count line with filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/list-toolbars/result-count-line.md) in Toolbars over tables and lists: "37 of 310 invoices" above the list, with a chip for each filter and Clear filters.
-- Alternative to [Near matches below exact results](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/near-matches-below-exact-results.md) in Search results pages: After the exact results come those that miss by one thing, grouped by what you give up.
+- [No results state](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/nothing-matches.md) in Empty states: Says what was not found and offers to remove one filter at a time.
+- [Filter dropdown bar](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/row-of-dropdowns.md): The usual filters sit in a row above the list; each button shows what is chosen.
+- [Quick filter chips](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/one-press-chips.md): Ready filters as chips, like "Owned by me"; press to turn on, press again to turn off.
+- [No results here, found elsewhere](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/found-elsewhere.md) in Empty states: Nothing in this list, but it says where matches are: archive, trash, another account.
+- [Saved views and columns](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views.md): Come back to the same way of looking at a list, with only the columns you need.
+- Alternative to [Result count line with filter chips](https://mj1618.github.io/handfeel-ux-library/index/types/list-toolbars/result-count-line.md) in Toolbars over tables and lists: "37 of 310 invoices" above the list, with a chip for each filter and Clear filters.
+- Alternative to [Near matches below exact results](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/near-matches-below-exact-results.md) in Search results pages: After the exact results come those that miss by one thing, grouped by what you give up.
 
 ## Tested by agents, not by people
 

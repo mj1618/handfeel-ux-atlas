@@ -3,7 +3,7 @@
 
 Shows a discount code with one button that puts it on your basket.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: First orders, partners and newsletters, where not everybody should get the discount.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No copying and no typing; Says right away whether it works for this basket; The code can still be copied for later
 - Costs: A code makes others search for one at the checkout; More rules to explain; Needs a memory of who used it
 - Seen in: Shopify discount links that apply themselves, Coupon buttons on marketplaces
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/promotion-sections/promo-code-banner.html (add `?state=applied`, `?state=below-minimum`, `?state=already-used`, `?state=ended`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/promotion-sections/previews/promo-code-banner.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/promotion-sections/previews/promo-code-banner-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/promotion-sections/promo-code-banner.html (add `?state=applied`, `?state=below-minimum`, `?state=already-used`, `?state=ended`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/promotion-sections/previews/promo-code-banner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/promotion-sections/previews/promo-code-banner-phone.jpg)
 
 ## Anatomy
 
@@ -75,8 +75,8 @@ Text, then the card. The button is as wide as the card. The effect stands right 
 
 ## Also consider
 
-- [Bulk code generator](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/bulk-codes.md) in Discounts and gift cards: Make hundreds of codes that work once each, then see who used which.
-- [Sale banner](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/sale-banner.md): One wide band says the offer in a sentence, with a picture and one button.
-- [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md): Pay for an order with as few questions as possible, and be sure it worked.
-- Alternative to [Promotion with an end date](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/promotion-with-an-end.md) in Newsletters and promotion emails: A large headline with the offer, the last day right below it, one button and the terms.
-- Alternative to [Promo code field](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/promo-code-field.md) in Shopping carts: A quiet link opens the field, which says what the code took off or exactly why not.
+- [Bulk code generator](https://mj1618.github.io/handfeel-ux-library/index/types/discounts/bulk-codes.md) in Discounts and gift cards: Make hundreds of codes that work once each, then see who used which.
+- [Sale banner](https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections/sale-banner.md): One wide band says the offer in a sentence, with a picture and one button.
+- [Checkouts](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts.md): Pay for an order with as few questions as possible, and be sure it worked.
+- Alternative to [Promotion with an end date](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/promotion-with-an-end.md) in Newsletters and promotion emails: A large headline with the offer, the last day right below it, one button and the terms.
+- Alternative to [Promo code field](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/promo-code-field.md) in Shopping carts: A quiet link opens the field, which says what the code took off or exactly why not.

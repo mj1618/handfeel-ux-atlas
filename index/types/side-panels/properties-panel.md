@@ -3,7 +3,7 @@
 
 A panel at the side shows the settings of whatever you select.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/side-panels.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/side-panels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Editors and builders where each thing has up to about 15 settings: pages, forms, emails, diagrams, reports.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everything is in sight, nothing to open; The result shows beside it at once; One place for every kind of thing
 - Costs: Takes 320 px from the page; Gets long after about 15 settings; Eyes go back and forth between page and panel
 - Seen in: Figma, WordPress
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/app-shells/side-panels/properties-panel.html (add `?state=card-selected`, `?state=nothing-selected`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/side-panels/previews/properties-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/side-panels/previews/properties-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/app-shells/side-panels/properties-panel.html (add `?state=card-selected`, `?state=nothing-selected`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/app-shells/side-panels/previews/properties-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/app-shells/side-panels/previews/properties-panel-phone.jpg)
 
 ## Anatomy
 
@@ -73,9 +73,9 @@ The page stays on top and the panel is docked under it at half the height, with 
 
 ## Also consider
 
-- [Collapsible groups](https://mj1618.github.io/handfeel-ui-library/index/types/side-panels/folding-groups.md): All settings in one list of groups; a closed group shows its value in one line.
-- [Push side panel](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
-- [Contextual toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/changes-with-selection.md) in Toolbars and menu bars: The row shows only the tools for the thing you selected: text, table or picture.
-- [Inline visual editing](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/inline-editing.md) in Page builders and publishing: Press a text or picture on the finished page and change it right there. The design stays locked.
-- Alternative to [Collapsible side panel](https://mj1618.github.io/handfeel-ui-library/index/types/side-panels/folds-to-a-thin-bar.md): The panel folds to a thin bar of icons; press one to open that part.
-- Alternative to [Several selected: mixed values](https://mj1618.github.io/handfeel-ui-library/index/types/side-panels/several-things-selected.md): Select many things and change them together; what differs says Mixed.
+- [Collapsible groups](https://mj1618.github.io/handfeel-ux-library/index/types/side-panels/folding-groups.md): All settings in one list of groups; a closed group shows its value in one line.
+- [Push side panel](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
+- [Contextual toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars/changes-with-selection.md) in Toolbars and menu bars: The row shows only the tools for the thing you selected: text, table or picture.
+- [Inline visual editing](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/inline-editing.md) in Page builders and publishing: Press a text or picture on the finished page and change it right there. The design stays locked.
+- Alternative to [Collapsible side panel](https://mj1618.github.io/handfeel-ux-library/index/types/side-panels/folds-to-a-thin-bar.md): The panel folds to a thin bar of icons; press one to open that part.
+- Alternative to [Several selected: mixed values](https://mj1618.github.io/handfeel-ux-library/index/types/side-panels/several-things-selected.md): Select many things and change them together; what differs says Mixed.

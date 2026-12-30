@@ -3,7 +3,7 @@
 
 A countdown asks if you are still there before it signs you out.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery.md
 Rebuild it with the product's own components. 
 
 - Best for: Banking, health, government and staff systems, where an open page on a shared computer is a real risk.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: An abandoned page closes itself; One press or Escape to stay; Missing it costs a password, not the work; Meets the accessibility rule on time limits
 - Costs: Interrupts people who read one screen for long; Needs a server draft of everything they type; The warning is easily missed in another tab; Every tab has to agree on the time
 - Seen in: HMRC online services, DWP: Apply for Access to Work, Pension Credit and Carer's Allowance
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/about-to-sign-out.html (add `?state=filling-in`, `?state=signed-out`, `?state=restored`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/about-to-sign-out.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/about-to-sign-out-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/account-recovery/about-to-sign-out.html (add `?state=filling-in`, `?state=signed-out`, `?state=restored`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/account-recovery/previews/about-to-sign-out.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/account-recovery/previews/about-to-sign-out-phone.jpg)
 
 ## Anatomy
 
@@ -83,11 +83,11 @@ A sheet from the bottom with two wide buttons. Phones lock themselves, so many p
 
 ## Also consider
 
-- [Session expired dialog](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/sign-in-again-in-place.md): Your session ended: sign in again in a dialog, and nothing you typed is lost.
-- [Screen lock with PIN](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/quick-lock.md): Lock a shared screen, and unlock it or switch person with four digits.
-- Alternative to [Active sessions list](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
-- Alternative to [Signed out](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages/signed-out.md) in Sign-in messages: link sent, expired, locked, failed: Confirms that you are out, says why, and offers Sign in again.
-- Alternative to [Hold timer](https://mj1618.github.io/handfeel-ui-library/index/types/countdowns/booking-hold-timer.md) in Countdowns and time left: “We hold this time for 7:42 minutes”, with a button for more time before it ends.
+- [Session expired dialog](https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery/sign-in-again-in-place.md): Your session ended: sign in again in a dialog, and nothing you typed is lost.
+- [Screen lock with PIN](https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery/quick-lock.md): Lock a shared screen, and unlock it or switch person with four digits.
+- Alternative to [Active sessions list](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
+- Alternative to [Signed out](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-messages/signed-out.md) in Sign-in messages: link sent, expired, locked, failed: Confirms that you are out, says why, and offers Sign in again.
+- Alternative to [Hold timer](https://mj1618.github.io/handfeel-ux-library/index/types/countdowns/booking-hold-timer.md) in Countdowns and time left: “We hold this time for 7:42 minutes”, with a button for more time before it ends.
 
 ## Tested by agents, not by people
 

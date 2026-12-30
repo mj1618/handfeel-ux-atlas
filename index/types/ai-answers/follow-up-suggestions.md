@@ -3,7 +3,7 @@
 
 Under the answer stand up to three next questions. Press one to ask it, or change it first.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Assistants on data people do not know well, and chat on a phone where typing is slow
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The next step is one press, without typing; Shows what the assistant can answer, at the moment it matters; A way on after “I do not know”
 - Costs: Poor suggestions make the whole answer look poor; They pull people towards the usual questions; Three more rows under every answer
 - Seen in: AI Elements (a press sends the text), Chat assistants described by Nielsen Norman Group (follow-up questions under the answer)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/follow-up-suggestions.html (add `?state=changed-first`, `?state=answering`, `?state=does-not-know`, `?state=hidden`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/follow-up-suggestions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/follow-up-suggestions-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/follow-up-suggestions.html (add `?state=changed-first`, `?state=answering`, `?state=does-not-know`, `?state=hidden`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/previews/follow-up-suggestions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/previews/follow-up-suggestions-phone.jpg)
 
 ## Anatomy
 
@@ -75,7 +75,7 @@ Rows over the full width, at least 44 px high; long questions wrap. The pencil i
 
 ## The same job elsewhere
 
-- phone: By voice it offers one: “Shall I look at the carafe?” Yes or no is enough. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/)
+- phone: By voice it offers one: “Shall I look at the carafe?” Yes or no is enough. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/)
 - watch: The three questions are the reply buttons under the answer; no typing at all.
 - tv: A row of questions to pick with the remote.
 - car: Offers one next question by voice, only while standing.
@@ -83,8 +83,8 @@ Rows over the full width, at least 44 px high; long questions wrap. The pencil i
 
 ## Also consider
 
-- [AI chat answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/chat-answer.md): Your question, then a written answer you can stop, retry, copy or ask differently.
-- [Prompt suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/start-from-examples.md) in Prompt boxes: Real requests under the box. Press one, change the marked word, send.
-- [Ask about selected text](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/ask-about-selected-text.md): Select words in an answer and ask about them beside it. The main chat stays as it is.
-- [Chat widgets and live chat](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md): Let a visitor ask for help from any page and get an answer, now or later.
-- Alternative to [Scheduled task offered in the chat](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-libraries/schedule-in-chat.md) in Prompt libraries and playgrounds: Say “every Monday at 8” in a chat, or accept the offer under an answer, and turn on a card.
+- [AI chat answer](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/chat-answer.md): Your question, then a written answer you can stop, retry, copy or ask differently.
+- [Prompt suggestions](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/start-from-examples.md) in Prompt boxes: Real requests under the box. Press one, change the marked word, send.
+- [Ask about selected text](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/ask-about-selected-text.md): Select words in an answer and ask about them beside it. The main chat stays as it is.
+- [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets.md): Let a visitor ask for help from any page and get an answer, now or later.
+- Alternative to [Scheduled task offered in the chat](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries/schedule-in-chat.md) in Prompt libraries and playgrounds: Say “every Monday at 8” in a chat, or accept the offer under an answer, and turn on a card.

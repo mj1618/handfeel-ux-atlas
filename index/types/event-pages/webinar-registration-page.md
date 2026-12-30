@@ -3,7 +3,7 @@
 
 Sign up with name and email; the same page later plays the stream and the recording.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/event-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Free online talks, product demos, trainings and town halls, live or recorded
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Two fields and one press; One address before, during and after: old links never go dead; People abroad see their own hours; The recording goes on bringing sign-ups
 - Costs: Many who register do not come, so reminders are part of the job; People weigh up their email address against the talk; You have to build three pages in one: form, room and recording; Two people are two registrations: the whole form again
 - Seen in: GoTo Webinar (form, then a personal join link), Livestorm (the replay opens in the same event)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/webinar-registration-page.html (add `?state=registered`, `?state=live`, `?state=recording`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/webinar-registration-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/webinar-registration-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-pages/webinar-registration-page.html (add `?state=registered`, `?state=live`, `?state=recording`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-pages/previews/webinar-registration-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-pages/previews/webinar-registration-page-phone.jpg)
 
 ## Anatomy
 
@@ -95,13 +95,13 @@ Title, date and city first, then the form; the still picture is left out, becaus
 
 ## Also consider
 
-- [Event details with ticket box](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/event-details-with-ticket-box.md): Read about the event on the left; date, price and button stay in a box on the right.
-- [Live class page](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/live-class-page.md) in Lesson pages: The teacher’s screen large, questions and people beside it, the recording there later.
-- [Lead capture page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
-- [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
-- Alternative to [Event invitation email](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/event-invitation-email.md) in Newsletters and promotion emails: What, when and where, with Yes, Maybe and No in the email. A yes goes in your calendar.
-- Alternative to [Event invitation page](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/event-invitation-page.md): Somebody invites you by name; answer Yes, Maybe or No with one press.
-- Alternative to [Free ticket in one step](https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details/free-ticket-in-one-step.md) in Traveller details and places: Name, email, one button, and the ticket is there. No basket, no card, no clock.
+- [Event details with ticket box](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/event-details-with-ticket-box.md): Read about the event on the left; date, price and button stay in a box on the right.
+- [Live class page](https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages/live-class-page.md) in Lesson pages: The teacher’s screen large, questions and people beside it, the recording there later.
+- [Lead capture page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
+- [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
+- Alternative to [Event invitation email](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/event-invitation-email.md) in Newsletters and promotion emails: What, when and where, with Yes, Maybe and No in the email. A yes goes in your calendar.
+- Alternative to [Event invitation page](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/event-invitation-page.md): Somebody invites you by name; answer Yes, Maybe or No with one press.
+- Alternative to [Free ticket in one step](https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details/free-ticket-in-one-step.md) in Traveller details and places: Name, email, one button, and the ticket is there. No basket, no card, no clock.
 
 ## Tested by agents, not by people
 

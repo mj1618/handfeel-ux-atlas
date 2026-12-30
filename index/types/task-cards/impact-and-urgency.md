@@ -3,7 +3,7 @@
 
 Answer how many are affected and how long it can wait; the priority follows from a grid.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-cards.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/task-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Help desks, IT and bug reports, where many people file requests for one team.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The same problem gets the same priority from everyone; Whoever asks sees why it is not urgent; Changes by hand carry a reason
 - Costs: Two answers instead of one; The team has to agree on the grid first; People learn which answers give Urgent
 - Seen in: Jira Service Management
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/task-cards/impact-and-urgency.html (add `?state=nothing-answered`, `?state=changed-by-hand`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/task-cards/previews/impact-and-urgency.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/task-cards/previews/impact-and-urgency-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/impact-and-urgency.html (add `?state=nothing-answered`, `?state=changed-by-hand`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/previews/impact-and-urgency.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/previews/impact-and-urgency-phone.jpg)
 
 ## Anatomy
 
@@ -71,6 +71,6 @@ Questions first, then the result, then the grid with the word under the mark.
 
 ## Also consider
 
-- [Priority picker](https://mj1618.github.io/handfeel-ui-library/index/types/task-cards/priority-picker.md): Press the mark in the row, or a key from 1 to 4, and choose Urgent, High, Medium or Low.
-- [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
-- [Rule and condition builders](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
+- [Priority picker](https://mj1618.github.io/handfeel-ux-library/index/types/task-cards/priority-picker.md): Press the mark in the row, or a key from 1 to 4, and choose Urgent, High, Medium or Low.
+- [Work queues and triage](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- [Rule and condition builders](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.

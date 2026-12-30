@@ -3,7 +3,7 @@
 
 One menu per option; each line shows its stock and price.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-option-pickers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-option-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long lists and three or more options: lengths, capacities, parts, voltages.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Takes one line per option; Room for stock, date and price on each line; Works for 50 values
 - Costs: What is sold out is hidden until opened; Two presses per choice; Easily overlooked
 - Seen in: WooCommerce, as it comes
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/product-option-pickers/option-dropdowns.html (add `?state=sizes-open`, `?state=colours-open`, `?state=chosen`, `?state=sold-out`, `?state=no-size-chosen`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-option-pickers/previews/option-dropdowns.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-option-pickers/previews/option-dropdowns-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-option-pickers/option-dropdowns.html (add `?state=sizes-open`, `?state=colours-open`, `?state=chosen`, `?state=sold-out`, `?state=no-size-chosen`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-option-pickers/previews/option-dropdowns.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-option-pickers/previews/option-dropdowns-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ Full width, lines 44 px high. The own menu of the phone is a good choice when pr
 
 ## Also consider
 
-- [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md): Let someone pick one thing, or a few, from a list.
-- [Size buttons and colour swatches](https://mj1618.github.io/handfeel-ui-library/index/types/product-option-pickers/size-buttons-and-swatches.md): One button per size and one dot per colour, all in view; sold-out ones are crossed out.
-- Alternative to [List of versions](https://mj1618.github.io/handfeel-ui-library/index/types/product-option-pickers/list-of-versions.md): Each line is one whole version with its stock and price; choose one line.
+- [Selects](https://mj1618.github.io/handfeel-ux-library/index/types/selects.md): Let someone pick one thing, or a few, from a list.
+- [Size buttons and colour swatches](https://mj1618.github.io/handfeel-ux-library/index/types/product-option-pickers/size-buttons-and-swatches.md): One button per size and one dot per colour, all in view; sold-out ones are crossed out.
+- Alternative to [List of versions](https://mj1618.github.io/handfeel-ux-library/index/types/product-option-pickers/list-of-versions.md): Each line is one whole version with its stock and price; choose one line.

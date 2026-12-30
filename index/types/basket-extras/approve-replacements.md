@@ -3,7 +3,7 @@
 
 The packer suggests something else in a chat, and you press yes, another one, or leave it out.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/basket-extras.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Same-day orders packed by a person while the customer has the phone at hand
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One real question instead of many possible ones; Old and new stand side by side with the price; A rule applies when nobody answers
 - Costs: Customers must be reachable for an hour; Packers wait or come back to the shelf; Needs a chat that somebody reads
 - Seen in: Instacart, Shipt
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/basket-extras/approve-replacements.html (add `?state=something-else`, `?state=approved`, `?state=left-out`, `?state=no-answer`, `?state=nothing-missing`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/basket-extras/previews/approve-replacements.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/basket-extras/previews/approve-replacements-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/approve-replacements.html (add `?state=something-else`, `?state=approved`, `?state=left-out`, `?state=no-answer`, `?state=nothing-missing`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/approve-replacements.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/basket-extras/previews/approve-replacements-phone.jpg)
 
 ## Anatomy
 
@@ -75,12 +75,12 @@ Made for it. Buttons below each other at full width. The notification itself off
 
 ## The same job elsewhere
 
-- phone: A notification with Yes and Leave it out, no app to open. See [Chat on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/message-threads-on-phone/component.json): Swipe a message to the right to answer it. Hold it to react, copy or delete. Push the chat left to see the times. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/message-threads-on-phone/)
-- watch: Old and new name, the difference, Yes or No. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
+- phone: A notification with Yes and Leave it out, no app to open. See [Chat on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/message-threads-on-phone/component.json): Swipe a message to the right to answer it. Hold it to react, copy or delete. Push the chat left to see the times. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/message-threads-on-phone/)
+- watch: Old and new name, the difference, Yes or No. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
 - voice: “Mia asks: almond milk instead of oat milk, 1 dollar 20 less?”.
 
 ## Also consider
 
-- [Substitution preferences](https://mj1618.github.io/handfeel-ui-library/index/types/basket-extras/substitution-preferences.md): One rule for the whole order, and a second choice only for items that often run out.
-- [Conversations and threads](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
-- [Order detail pages](https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages.md): Look up one past order: where it is, what it cost, and what can still be done.
+- [Substitution preferences](https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras/substitution-preferences.md): One rule for the whole order, and a second choice only for items that often run out.
+- [Conversations and threads](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
+- [Order detail pages](https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages.md): Look up one past order: where it is, what it cost, and what can still be done.

@@ -3,7 +3,7 @@
 
 The setting as it is now in large text, with Change to edit it in place.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/action-panels.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/action-panels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Plan, payment card, sender address, bank feed, sign-in method.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers the question before anything is pressed; Hard to change by accident; Shows waiting, broken and expiring as well as fine
 - Costs: One more press than an open field; The panel grows when it is edited
 - Seen in: GOV.UK summary lists
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/action-panels/panel-with-current-value.html (add `?state=editing`, `?state=waiting`, `?state=broken`, `?state=not-set`, `?state=no-permission`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/action-panels/previews/panel-with-current-value.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/action-panels/previews/panel-with-current-value-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/action-panels/panel-with-current-value.html (add `?state=editing`, `?state=waiting`, `?state=broken`, `?state=not-set`, `?state=no-permission`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/action-panels/previews/panel-with-current-value.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/action-panels/previews/panel-with-current-value-phone.jpg)
 
 ## Anatomy
 
@@ -71,15 +71,15 @@ Change goes under the text at full width. Long addresses wrap. The form uses the
 
 ## The same job elsewhere
 
-- phone: A row with the title and the value under it. It opens a page to edit. See [Settings in a phone app](https://mj1618.github.io/handfeel-ui-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/settings-pages-on-phone/)
-- watch: The value alone. It is changed on the phone. See [Settings on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/settings-pages-on-watch/component.json): Four settings that matter on the wrist: read the value in the list, open one, turn the crown, done. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/settings-pages-on-watch/)
-- tv: A row with the value at the right. OK opens the choices. See [Settings on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/settings-pages-on-tv/component.json): A panel at the right; the picture beside it already shows the choice you are pointing at. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/settings-pages-on-tv/)
+- phone: A row with the title and the value under it. It opens a page to edit. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/)
+- watch: The value alone. It is changed on the phone. See [Settings on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/settings-pages-on-watch/component.json): Four settings that matter on the wrist: read the value in the list, open one, turn the crown, done. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/settings-pages-on-watch/)
+- tv: A row with the value at the right. OK opens the choices. See [Settings on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/settings-pages-on-tv/component.json): A panel at the right; the picture beside it already shows the choice you are pointing at. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/settings-pages-on-tv/)
 
 ## Also consider
 
-- [Settings list with current values](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
-- [Click-to-edit values](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/press-a-value.md) in Details and inline editing: Click a value to edit it in place. It saves by itself, with Undo in the row.
-- [Email code verification](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/email-code.md) in Connecting and verifying domains, banks and email: We email a 6-digit code to the address, and you type it here.
-- Alternative to [Action panel with a button](https://mj1618.github.io/handfeel-ui-library/index/types/action-panels/panel-with-button.md): A title, one line on what will happen, and the button that does it.
-- Alternative to [Action panel with a field and button](https://mj1618.github.io/handfeel-ui-library/index/types/action-panels/panel-with-field.md): One field with its own Save button, and a line that shows the result.
-- Alternative to [Change the workspace address](https://mj1618.github.io/handfeel-ui-library/index/types/organisation-settings/change-the-address.md) in Organisation and branch settings: Type a new web address, see if it is free, what follows by itself and what you must change.
+- [Settings list with current values](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
+- [Click-to-edit values](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/press-a-value.md) in Details and inline editing: Click a value to edit it in place. It saves by itself, with Undo in the row.
+- [Email code verification](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/email-code.md) in Connecting and verifying domains, banks and email: We email a 6-digit code to the address, and you type it here.
+- Alternative to [Action panel with a button](https://mj1618.github.io/handfeel-ux-library/index/types/action-panels/panel-with-button.md): A title, one line on what will happen, and the button that does it.
+- Alternative to [Action panel with a field and button](https://mj1618.github.io/handfeel-ux-library/index/types/action-panels/panel-with-field.md): One field with its own Save button, and a line that shows the result.
+- Alternative to [Change the workspace address](https://mj1618.github.io/handfeel-ux-library/index/types/organisation-settings/change-the-address.md) in Organisation and branch settings: Type a new web address, see if it is free, what follows by itself and what you must change.

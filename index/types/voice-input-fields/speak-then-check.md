@@ -3,7 +3,7 @@
 
 Tell it once in your own words. The fields fill in, and you check them before saving.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/voice-input-fields.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Visit reports, call logs, expenses and job sheets filled in on the way to the next one.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One minute of talking fills the whole form; People tell it in their own order; A correction can be spoken too
 - Costs: Everything has to be checked; Missing answers show only afterwards; Needs a language model behind it
 - Seen in: Nutshell: activity from a spoken note, Phocas CRM: recording to suggested activities, Fulcrum Audio FastFill
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/voice-input-fields/speak-then-check.html (add `?state=ready`, `?state=listening`, `?state=corrected-by-voice`, `?state=blocked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/voice-input-fields/previews/speak-then-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/voice-input-fields/previews/speak-then-check-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/voice-input-fields/speak-then-check.html (add `?state=ready`, `?state=listening`, `?state=corrected-by-voice`, `?state=blocked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/voice-input-fields/previews/speak-then-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/voice-input-fields/previews/speak-then-check-phone.jpg)
 
 ## Anatomy
 
@@ -87,8 +87,8 @@ The main form. The recording button is as wide as the screen; the fields follow 
 
 ## Also consider
 
-- [Smart paste button](https://mj1618.github.io/handfeel-ui-library/index/types/paste-to-fill/smart-paste-button.md) in Paste text and fill the form: Copy an email, press one button, and the empty fields fill in. Undo takes it back.
-- [Hands-free form, one question at a time](https://mj1618.github.io/handfeel-ui-library/index/types/voice-input-fields/hands-free-form.md): It reads each question aloud, hears your answer, says it back and moves on.
-- [Voice note with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/voice-input-fields/voice-note.md): The recording is kept, with the words beside it. Press a sentence to hear it.
-- [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
-- Alternative to [Text field with microphone button](https://mj1618.github.io/handfeel-ui-library/index/types/voice-input-fields/microphone-in-field.md): A normal field with a microphone in it. Press, say it, and the words are filled in.
+- [Smart paste button](https://mj1618.github.io/handfeel-ux-library/index/types/paste-to-fill/smart-paste-button.md) in Paste text and fill the form: Copy an email, press one button, and the empty fields fill in. Undo takes it back.
+- [Hands-free form, one question at a time](https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields/hands-free-form.md): It reads each question aloud, hears your answer, says it back and moves on.
+- [Voice note with transcript](https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields/voice-note.md): The recording is kept, with the words beside it. Press a sentence to hear it.
+- [Activity and timelines](https://mj1618.github.io/handfeel-ux-library/index/types/timelines.md): Show what has happened to something, and what comes next.
+- Alternative to [Text field with microphone button](https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields/microphone-in-field.md): A normal field with a microphone in it. Press, say it, and the words are filled in.

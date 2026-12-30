@@ -3,7 +3,7 @@
 
 Type the total first, then share it over lines until “Left to place” is $0.00.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/line-items.md
 Rebuild it with the product's own components. 
 
 - Best for: Supplier bills, receipts, card payments and shared costs, where the total is on paper and the lines are up to you
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody works out the remainder on a calculator; A sum that disagrees with the paper shows at once and cannot be posted; Amounts and percentages mix in one list
 - Costs: “Put the rest here” makes the sum agree even when another line is wrong; People must know whether tax is inside the total; No quantity, unit price or tax per line, only what it is for and how much
 - Seen in: Expensify, Counta, Tiller, Quicken
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/split-a-total.html (add `?state=start`, `?state=even`, `?state=too-much`, `?state=all-placed`, `?state=many`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/split-a-total.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/split-a-total-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/line-items/split-a-total.html (add `?state=start`, `?state=even`, `?state=too-much`, `?state=all-placed`, `?state=many`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/line-items/previews/split-a-total.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/line-items/previews/split-a-total-phone.jpg)
 
 ## Anatomy
 
@@ -99,10 +99,10 @@ Each line takes two rows: purpose and Remove, then amount, share and “Put the 
 
 ## Also consider
 
-- [Line item grid](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md): A table you type straight into; Enter starts the next line.
-- [Repeating field group](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/add-another-block.md): The same small form repeats for each item; “Add another” adds the next.
-- [Currency input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/typed-money.md) in Number, money and slider fields: Type or paste an amount any way; it is formatted as money when you leave.
-- Alternative to [Journal entry form](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/journal-entry-form.md) in Financial reports and ledgers: Lines with debit and credit that must come out equal; what is missing is always shown.
+- [Line item grid](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/keyboard-grid.md): A table you type straight into; Enter starts the next line.
+- [Repeating field group](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/add-another-block.md): The same small form repeats for each item; “Add another” adds the next.
+- [Currency input](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/typed-money.md) in Number, money and slider fields: Type or paste an amount any way; it is formatted as money when you leave.
+- Alternative to [Journal entry form](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/journal-entry-form.md) in Financial reports and ledgers: Lines with debit and credit that must come out equal; what is missing is always shown.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Goals as boxes joined by lines, company on top; drag a loose goal onto the one it helps.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/goals-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Planning meetings and all-hands talks, for up to about 20 goals.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows how everything hangs together in one picture; A company goal with little below it stands out; Connecting is one drag or two presses
 - Costs: Few goals fit on a screen; Costly to build well: layout, folding, dragging; On a phone it becomes a list
 - Seen in: Cascade, ALLO, Digital.ai
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/goals-pages/goal-map.html (add `?state=chosen`, `?state=connecting`, `?state=folded`, `?state=all-connected`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/goals-pages/previews/goal-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/goals-pages/previews/goal-map-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/goal-map.html (add `?state=chosen`, `?state=connecting`, `?state=folded`, `?state=all-connected`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/previews/goal-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/previews/goal-map-phone.jpg)
 
 ## Anatomy
 
@@ -74,5 +74,5 @@ Two buttons choose the company goal. Below, the boxes stand under each other, mo
 
 ## Also consider
 
-- [Goal tree from company to person](https://mj1618.github.io/handfeel-ui-library/index/types/goals-pages/goal-tree.md): Goals as an indented table: open a company goal to see the teams and people below it.
-- [Org chart](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/tree-of-teams.md) in Staff directories and org charts: Boxes joined by lines from the top down; press a number to open one team at a time.
+- [Goal tree from company to person](https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages/goal-tree.md): Goals as an indented table: open a company goal to see the teams and people below it.
+- [Org chart](https://mj1618.github.io/handfeel-ux-library/index/types/people-directories/tree-of-teams.md) in Staff directories and org charts: Boxes joined by lines from the top down; press a number to open one team at a time.

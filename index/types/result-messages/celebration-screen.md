@@ -3,7 +3,7 @@
 
 The whole screen celebrates a first time or a goal, then offers one next step.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/result-messages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/result-messages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The first invoice, sale, lesson or publication, and a goal of the year
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People remember it; The one moment when a next step is read
 - Costs: Interrupts; Needs a good picture and a careful choice of moments; Annoying when it comes twice
 - Seen in: Language and fitness apps (end of a lesson or a goal), Accounting and shop software (first invoice, first sale)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/result-messages/celebration-screen.html (add `?state=goal`, `?state=page`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/result-messages/previews/celebration-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/result-messages/previews/celebration-screen-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/result-messages/celebration-screen.html (add `?state=goal`, `?state=page`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/result-messages/previews/celebration-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/result-messages/previews/celebration-screen-phone.jpg)
 
 ## Anatomy
 
@@ -76,7 +76,7 @@ The same. The picture and the text stand at the top, the two buttons at the bott
 
 ## Also consider
 
-- [Confetti burst](https://mj1618.github.io/handfeel-ui-library/index/types/result-messages/confetti-burst.md): A short burst of confetti from the box you just ticked. Then it is gone.
-- [Milestone card to share](https://mj1618.github.io/handfeel-ui-library/index/types/result-messages/milestone-card.md): A card on the overview with the number you reached. Share it, or hide it.
-- [Large result panel](https://mj1618.github.io/handfeel-ui-library/index/types/result-messages/result-panel.md): A big coloured box on top of the page says how it ended, with a reference number.
-- [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- [Confetti burst](https://mj1618.github.io/handfeel-ux-library/index/types/result-messages/confetti-burst.md): A short burst of confetti from the box you just ticked. Then it is gone.
+- [Milestone card to share](https://mj1618.github.io/handfeel-ux-library/index/types/result-messages/milestone-card.md): A card on the overview with the number you reached. Share it, or hide it.
+- [Large result panel](https://mj1618.github.io/handfeel-ux-library/index/types/result-messages/result-panel.md): A big coloured box on top of the page says how it ended, with a reference number.
+- [Setup checklists](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.

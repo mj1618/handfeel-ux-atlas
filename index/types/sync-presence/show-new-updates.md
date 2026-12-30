@@ -3,7 +3,7 @@
 
 The list stays still. “Show 7 updates” brings in what others changed, and marks it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Task lists, orders, tickets and feeds that others change while you work in them.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing moves under the pointer; You see exactly what is new and who did it; Your place in the list is kept
 - Costs: What you see can be minutes old; You have to hold changes back and count them; One more press before the list is current
 - Seen in: Mastodon: slow mode with a count above the column
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/sync-presence/show-new-updates.html (add `?state=shown`, `?state=one`, `?state=up-to-date`, `?state=not-live`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/sync-presence/previews/show-new-updates.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/sync-presence/previews/show-new-updates-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/sync-presence/show-new-updates.html (add `?state=shown`, `?state=one`, `?state=up-to-date`, `?state=not-live`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/sync-presence/previews/show-new-updates.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/sync-presence/previews/show-new-updates-phone.jpg)
 
 ## Anatomy
 
@@ -73,15 +73,15 @@ The same strip, full width. The button is 44 px high. Who did what wraps under t
 
 ## The same job elsewhere
 
-- phone: Pull down to load, or a small button at the top with the number of new items. See [Feed pages](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md): See what the people and groups I follow have posted, answer, and know when I am up to date.
+- phone: Pull down to load, or a small button at the top with the number of new items. See [Feed pages](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds.md): See what the people and groups I follow have posted, answer, and know when I am up to date.
 - watch: No button. The list is loaded new each time the wrist is raised.
 - tv: A wall screen changes by itself, because nobody presses there, and marks new rows for a minute.
-- eink: The page changes only when somebody turns it, with the time of the last data at the edge. See [List on e-paper](https://mj1618.github.io/handfeel-ui-library/components/eink/stacked-lists-on-eink/component.json): A list in whole pages that never scrolls, with days as tabs on the edge and boxes you tick with a pen. [Demo](https://mj1618.github.io/handfeel-ui-library/components/eink/stacked-lists-on-eink/)
+- eink: The page changes only when somebody turns it, with the time of the last data at the edge. See [List on e-paper](https://mj1618.github.io/handfeel-ux-library/components/eink/stacked-lists-on-eink/component.json): A list in whole pages that never scrolls, with days as tabs on the edge and boxes you tick with a pen. [Demo](https://mj1618.github.io/handfeel-ux-library/components/eink/stacked-lists-on-eink/)
 
 ## Also consider
 
-- [Stale content while refreshing](https://mj1618.github.io/handfeel-ui-library/index/types/loading/keep-the-old.md) in Loading states: The old rows stay on screen, greyed out, until the new rows replace them.
-- [New version available prompt](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/newer-version-waiting.md): A small card says a new version is ready; you reload when it suits you.
-- [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md): Find out who changed what and when, see the old value, and go back if needed.
-- [While you were away summary](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
-- Alternative to [Changes since you last opened the view](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/changes-since-last-opened.md) in Saved views and columns: A line says what is new, changed or gone since your last visit, and marks each row.
+- [Stale content while refreshing](https://mj1618.github.io/handfeel-ux-library/index/types/loading/keep-the-old.md) in Loading states: The old rows stay on screen, greyed out, until the new rows replace them.
+- [New version available prompt](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence/newer-version-waiting.md): A small card says a new version is ready; you reload when it suits you.
+- [Change history and audit logs](https://mj1618.github.io/handfeel-ux-library/index/types/change-history.md): Find out who changed what and when, see the old value, and go back if needed.
+- [While you were away summary](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
+- Alternative to [Changes since you last opened the view](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/changes-since-last-opened.md) in Saved views and columns: A line says what is new, changed or gone since your last visit, and marks each row.

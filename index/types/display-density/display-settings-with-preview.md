@@ -3,7 +3,7 @@
 
 A settings page where a sample list shows each change before you save.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/display-density.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/display-density.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products used by people with different eyes and screens, with text size, spacing and lines to set.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Text size and spacing are tried together; Nothing changes until Save; Says how many rows will fit on the screen
 - Costs: Away from the page people wanted to change; The sample is never quite the real page; Few people open settings unasked
 - Seen in: Windows, iPhone
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/display-density/display-settings-with-preview.html (add `?state=changed`, `?state=large-text`, `?state=save-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/display-density/previews/display-settings-with-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/display-density/previews/display-settings-with-preview-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/display-settings-with-preview.html (add `?state=changed`, `?state=large-text`, `?state=save-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/previews/display-settings-with-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/previews/display-settings-with-preview-phone.jpg)
 
 ## Anatomy
 
@@ -67,15 +67,15 @@ The preview stays at the top, about 230 px high, while the settings scroll under
 
 ## The same job elsewhere
 
-- phone: The phone’s own text size does it. Offer spacing at most. See [Settings in a phone app](https://mj1618.github.io/handfeel-ui-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/settings-pages-on-phone/)
-- tv: Text size only, shown on the real screen. See [Settings on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/settings-pages-on-tv/component.json): A panel at the right; the picture beside it already shows the choice you are pointing at. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/settings-pages-on-tv/)
-- eink: Text size, line spacing and margins with a sample page. See [Settings on an e-reader](https://mj1618.github.io/handfeel-ui-library/components/eink/settings-pages-on-eink/component.json): Try text size, font and spacing on a small sample; the page is redrawn once, when you are done. [Demo](https://mj1618.github.io/handfeel-ui-library/components/eink/settings-pages-on-eink/)
+- phone: The phone’s own text size does it. Offer spacing at most. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/)
+- tv: Text size only, shown on the real screen. See [Settings on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/settings-pages-on-tv/component.json): A panel at the right; the picture beside it already shows the choice you are pointing at. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/settings-pages-on-tv/)
+- eink: Text size, line spacing and margins with a sample page. See [Settings on an e-reader](https://mj1618.github.io/handfeel-ux-library/components/eink/settings-pages-on-eink/component.json): Try text size, font and spacing on a small sample; the page is redrawn once, when you are done. [Demo](https://mj1618.github.io/handfeel-ux-library/components/eink/settings-pages-on-eink/)
 - car: None while driving. The text size of the car applies.
 
 ## Also consider
 
-- [Appearance settings with previews](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/look-by-eye.md) in Profile and account security: Choose theme, text size and row height from small pictures of the product.
-- [Swatch picker with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
-- [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md): Save what someone changed, and show that it is saved.
-- [Density for the whole product](https://mj1618.github.io/handfeel-ui-library/index/types/display-density/density-for-the-whole-product.md): Choose it once in the account menu, and every page, form and list follows.
-- Alternative to [Accessibility settings](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/accessibility-settings.md) in Settings pages: Text size, contrast, motion and captions, starting from your device, with a live example.
+- [Appearance settings with previews](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/look-by-eye.md) in Profile and account security: Choose theme, text size and row height from small pictures of the product.
+- [Swatch picker with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
+- [Saving changes](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes.md): Save what someone changed, and show that it is saved.
+- [Density for the whole product](https://mj1618.github.io/handfeel-ux-library/index/types/display-density/density-for-the-whole-product.md): Choose it once in the account menu, and every page, form and list follows.
+- Alternative to [Accessibility settings](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/accessibility-settings.md) in Settings pages: Text size, contrast, motion and captions, starting from your device, with a live example.

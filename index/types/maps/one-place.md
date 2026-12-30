@@ -3,7 +3,7 @@
 
 Address, opening hours and the way in as text, with one place on a map beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/maps.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/maps.md
 Rebuild it with the product's own components. 
 
 - Best for: Contact pages, booking confirmations, event pages, branch pages and pick-up emails.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers “where, when and which door” without touching the map; Still works when the map does not load; Cheap: one place, no search
 - Costs: No help in choosing between places; The way in has to be written by somebody who knows the building; Turn-by-turn directions happen in another app
 - Seen in: Salesforce, Company and branch pages in the NN/g study
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/one-place.html (add `?state=closed-today`, `?state=copied`, `?state=no-map`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/previews/one-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/previews/one-place-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/maps/one-place.html (add `?state=closed-today`, `?state=copied`, `?state=no-map`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/maps/previews/one-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/maps/previews/one-place-phone.jpg)
 
 ## Anatomy
 
@@ -84,12 +84,12 @@ One column: name, address, entrance and the two buttons fill the first screen. T
 
 ## Also consider
 
-- [Split list and map](https://mj1618.github.io/handfeel-ui-library/index/types/maps/list-with-map.md): The same places as a list and as pins. Point at one and it lights up in the other.
-- [Map pin picker](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/point-on-the-map.md) in Address and place fields: Drag the map under a pin to show the exact gate or door.
-- [Contact pages](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md): Reach the right person and know when they will answer.
-- [Small business website pages](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages.md): See whether a local business does what you need, what it costs and when it is open, then book or go there.
-- Alternative to [Opening hours and address first](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/visit-information-first.md) in Small business website pages: The headline says open or closed. Address, directions and phone are right under it.
-- Alternative to [Map controls](https://mj1618.github.io/handfeel-ui-library/index/types/map-parts/map-controls.md) in Markers, pop-ups and map controls: Buttons on the map to zoom, find yourself, turn north up and pick layers.
+- [Split list and map](https://mj1618.github.io/handfeel-ux-library/index/types/maps/list-with-map.md): The same places as a list and as pins. Point at one and it lights up in the other.
+- [Map pin picker](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/point-on-the-map.md) in Address and place fields: Drag the map under a pin to show the exact gate or door.
+- [Contact pages](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages.md): Reach the right person and know when they will answer.
+- [Small business website pages](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages.md): See whether a local business does what you need, what it costs and when it is open, then book or go there.
+- Alternative to [Opening hours and address first](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/visit-information-first.md) in Small business website pages: The headline says open or closed. Address, directions and phone are right under it.
+- Alternative to [Map controls](https://mj1618.github.io/handfeel-ux-library/index/types/map-parts/map-controls.md) in Markers, pop-ups and map controls: Buttons on the map to zoom, find yourself, turn north up and pick layers.
 
 ## Tested by agents, not by people
 

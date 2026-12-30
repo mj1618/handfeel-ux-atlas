@@ -3,7 +3,7 @@
 
 Companies give an order number instead of a card, and a manager approves.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/checkouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Selling to companies, schools and councils that are invoiced and have rules on who may spend what.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The invoice arrives with the number the accounts team needs; The buyer knows before sending whether somebody must approve; Credit and due date are plain at the moment of ordering
 - Costs: Needs accounts, limits, roles and approval rules behind it; An order can wait for days on one person; Two more pages to build: waiting, and what the approver sees
 - Seen in: Adobe Commerce, SparkLayer, Shopify B2B (payment terms)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/on-account.html (add `?state=no-approval`, `?state=number-used`, `?state=over-credit`, `?state=waiting`, `?state=approved`, `?state=declined`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/on-account.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/on-account-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/checkouts/on-account.html (add `?state=no-approval`, `?state=number-used`, `?state=over-credit`, `?state=waiting`, `?state=approved`, `?state=declined`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/checkouts/previews/on-account.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/checkouts/previews/on-account-phone.jpg)
 
 ## Anatomy
 
@@ -85,13 +85,13 @@ One column. The order folds to a line with the total; open it to change quantiti
 
 ## Also consider
 
-- [Payment pending page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/payment-pending-page.md) in Order confirmation and thank-you pages: Says it is not paid yet, how to pay or what we wait for, and until when.
-- [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md): Price a job for a customer, and let them ask, choose, accept and sign.
-- [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
-- [Payments in and reminders](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid.md): Let a business see who owes it money, record what came in, and ask for the rest.
-- Alternative to [Invoice with payment panel](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/invoice-with-pay-panel.md) in Pay an invoice online: The whole invoice on the left, the amount and the ways to pay on the right.
-- Alternative to [Pay in full, a deposit, or later](https://mj1618.github.io/handfeel-ui-library/index/types/booking-extras/full-deposit-or-later.md) in Booking payment, extras and rules: Three rows say what you pay today and what is left for the day. Choose one and book.
-- Alternative to [Price with or without tax](https://mj1618.github.io/handfeel-ui-library/index/types/price-displays/with-or-without-tax.md) in Prices and sale badges: One switch in the header decides which price is large on every page.
+- [Payment pending page](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/payment-pending-page.md) in Order confirmation and thank-you pages: Says it is not paid yet, how to pay or what we wait for, and until when.
+- [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-library/index/types/quotes.md): Price a job for a customer, and let them ask, choose, accept and sign.
+- [Approvals](https://mj1618.github.io/handfeel-ux-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- [Payments in and reminders](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid.md): Let a business see who owes it money, record what came in, and ask for the rest.
+- Alternative to [Invoice with payment panel](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/invoice-with-pay-panel.md) in Pay an invoice online: The whole invoice on the left, the amount and the ways to pay on the right.
+- Alternative to [Pay in full, a deposit, or later](https://mj1618.github.io/handfeel-ux-library/index/types/booking-extras/full-deposit-or-later.md) in Booking payment, extras and rules: Three rows say what you pay today and what is left for the day. Choose one and book.
+- Alternative to [Price with or without tax](https://mj1618.github.io/handfeel-ux-library/index/types/price-displays/with-or-without-tax.md) in Prices and sale badges: One switch in the header decides which price is large on every page.
 
 ## Tested by agents, not by people
 

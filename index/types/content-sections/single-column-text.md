@@ -3,7 +3,7 @@
 
 One readable column down the middle of the page, with headings and a picture where it helps.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/content-sections.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any explanation meant to be read from start to end: why we exist, how it works, what we promise
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Easiest to read and to write for; Needs no picture and no layout work; The same on every screen
 - Costs: Tall, with empty space at both sides on a wide page; Looks plain, so the first two lines have to carry it; Skimmers get only the headings
 - Seen in: Basecamp (about page)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/single-column-text.html (add `?state=text-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/previews/single-column-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/previews/single-column-text-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/single-column-text.html (add `?state=text-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/previews/single-column-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/previews/single-column-text-phone.jpg)
 
 ## Anatomy
 
@@ -74,9 +74,9 @@ Text at 16 px with 26 px lines, 16 px at the edges. The picture takes the width 
 
 ## Also consider
 
-- [Text with headings at the side](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/text-with-side-headings.md): Headings stand in a column at the left, each with its text at the right.
-- [Short text with "read more"](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/text-with-read-more.md): The short version is complete on its own. One press opens the rest in place.
-- [Article and blog post pages](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
-- Alternative to [Long reading text](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles/long-reading-text.md) in Text styles and lists: Larger text, more space between lines and a narrow column for reading.
-- Alternative to [Text with a sticky picture](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/sticky-picture-beside-text.md): The text scrolls while one picture stays beside it. Numbers link the two.
-- Alternative to [Problem and solution section](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/problem-then-answer.md): What goes wrong on the left, what happens instead on the right, row by row.
+- [Text with headings at the side](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/text-with-side-headings.md): Headings stand in a column at the left, each with its text at the right.
+- [Short text with "read more"](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/text-with-read-more.md): The short version is complete on its own. One press opens the rest in place.
+- [Article and blog post pages](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
+- Alternative to [Long reading text](https://mj1618.github.io/handfeel-ux-library/index/types/text-styles/long-reading-text.md) in Text styles and lists: Larger text, more space between lines and a narrow column for reading.
+- Alternative to [Text with a sticky picture](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/sticky-picture-beside-text.md): The text scrolls while one picture stays beside it. Numbers link the two.
+- Alternative to [Problem and solution section](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/problem-then-answer.md): What goes wrong on the left, what happens instead on the right, row by row.

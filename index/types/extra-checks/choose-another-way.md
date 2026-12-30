@@ -3,7 +3,7 @@
 
 A list of every way to sign in, with what you need and how long each takes.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks.md
 Rebuild it with the product's own components. 
 
 - Best for: Everybody with more than one method, and the day the phone is gone
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People pick by what they have in their hand; A failed method leaves the others in sight; The slow way is honest about its length, so nobody waits by the phone; Fewer calls that staff cannot solve anyway
 - Costs: One more screen when the usual method would have worked; Every row is also a door for an attacker, and the weakest sets the level; The slow way needs messages, a waiting period and rules for staff
 - Seen in: GitHub (more options, recovery that takes days), Notion (named methods and backup codes)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/choose-another-way.html (add `?state=printed-code`, `?state=branch`, `?state=no-access`, `?state=support`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/choose-another-way.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/choose-another-way-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/extra-checks/choose-another-way.html (add `?state=printed-code`, `?state=branch`, `?state=no-access`, `?state=support`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/extra-checks/previews/choose-another-way.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/extra-checks/previews/choose-another-way-phone.jpg)
 
 ## Anatomy
 
@@ -91,12 +91,12 @@ The same rows across the full width, at least 68 px high, with the field under t
 
 ## Also consider
 
-- [One-time code input](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/one-code-field.md): Type or paste the 6 digits we texted you, and you are signed in.
-- [Password reset and session timeout](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md): Get back in after forgetting your password or being signed out.
-- [Account chooser](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/pick-your-account.md) in Sign-in: Pick your name from the accounts on this device, then enter your password or PIN.
-- Alternative to [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
-- Alternative to [Recovery codes](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/recovery-codes.md): Ten codes to keep on paper. Each one signs you in once when your phone is gone.
-- Alternative to [Account locked (too many tries)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages/account-locked.md) in Sign-in messages: link sent, expired, locked, failed: Says until when it is locked, and offers a link by email instead of waiting.
+- [One-time code input](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/one-code-field.md): Type or paste the 6 digits we texted you, and you are signed in.
+- [Password reset and session timeout](https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery.md): Get back in after forgetting your password or being signed out.
+- [Account chooser](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/pick-your-account.md) in Sign-in: Pick your name from the accounts on this device, then enter your password or PIN.
+- Alternative to [Passkey sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
+- Alternative to [Recovery codes](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/recovery-codes.md): Ten codes to keep on paper. Each one signs you in once when your phone is gone.
+- Alternative to [Account locked (too many tries)](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-messages/account-locked.md) in Sign-in messages: link sent, expired, locked, failed: Says until when it is locked, and offers a link by email instead of waiting.
 
 ## Tested by agents, not by people
 

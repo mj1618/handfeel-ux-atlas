@@ -3,7 +3,7 @@
 
 All payouts in one table with status and bank reference; search by the amount you see.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/payouts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/payouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Matching payouts to bank statement lines, and finding one that is late or came back.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: An amount from the bank statement finds its payout at once; The bank reference is there to copy; Failed and repeated payouts stay visible
 - Costs: Does not say what is held back; Needs a reference from your payment service for every payout
 - Seen in: Shopify, Stripe, eBay
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/payouts/payout-history-list.html (add `?state=payout-open`, `?state=failed-only`, `?state=no-match`, `?state=empty`, `?state=loading`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/payouts/previews/payout-history-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/payouts/previews/payout-history-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/payouts/payout-history-list.html (add `?state=payout-open`, `?state=failed-only`, `?state=no-match`, `?state=empty`, `?state=loading`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/payouts/previews/payout-history-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/payouts/previews/payout-history-list-phone.jpg)
 
 ## Anatomy
 
@@ -77,8 +77,8 @@ Each row is a card: day and amount, then arrival day and reference, then status.
 
 ## Also consider
 
-- [Payout breakdown](https://mj1618.github.io/handfeel-ui-library/index/types/payouts/payout-breakdown.md): One payout opened as a sum: sales, minus refunds and fees, equals what the bank gets.
-- [Suggested matches side by side](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/suggested-matches.md) in Bank reconciliation: Each bank line sits beside its likely match, and one press on OK accepts it.
-- [Transaction list with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transaction-list-with-detail-panel.md) in Transaction history pages: A list at the left; the chosen payment with receipt, category and note at the right.
-- Alternative to [Payouts overview page](https://mj1618.github.io/handfeel-ui-library/index/types/payouts/payouts-overview-page.md): The payout on its way, with amount and arrival day, then what is still held and why.
-- Alternative to [Failed payout repair page](https://mj1618.github.io/handfeel-ui-library/index/types/payouts/failed-payout-fix.md): Says why the bank sent the money back, where it is now, and asks only for what is wrong.
+- [Payout breakdown](https://mj1618.github.io/handfeel-ux-library/index/types/payouts/payout-breakdown.md): One payout opened as a sum: sales, minus refunds and fees, equals what the bank gets.
+- [Suggested matches side by side](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/suggested-matches.md) in Bank reconciliation: Each bank line sits beside its likely match, and one press on OK accepts it.
+- [Transaction list with detail panel](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages/transaction-list-with-detail-panel.md) in Transaction history pages: A list at the left; the chosen payment with receipt, category and note at the right.
+- Alternative to [Payouts overview page](https://mj1618.github.io/handfeel-ux-library/index/types/payouts/payouts-overview-page.md): The payout on its way, with amount and arrival day, then what is still held and why.
+- Alternative to [Failed payout repair page](https://mj1618.github.io/handfeel-ux-library/index/types/payouts/failed-payout-fix.md): Says why the bank sent the money back, where it is now, and asks only for what is wrong.

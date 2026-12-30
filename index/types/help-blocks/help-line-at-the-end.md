@@ -3,7 +3,7 @@
 
 One or two sentences at the end of a page with phone, hours and email.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/help-blocks.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/help-blocks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every page and form of a service, a shop or a public site. Start here.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Built in an hour, works everywhere, also printed; People see at once when somebody answers; The same place on every page, so it is found the second time without looking
 - Costs: Comes after the form, so somebody stuck in the middle has to scroll; Everything lands with the same team; Says nothing about the question itself
 - Seen in: GOV.UK services
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-blocks/help-line-at-the-end.html (add `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-blocks/previews/help-line-at-the-end.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-blocks/previews/help-line-at-the-end-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-blocks/help-line-at-the-end.html (add `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-blocks/previews/help-line-at-the-end.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-blocks/previews/help-line-at-the-end-phone.jpg)
 
 ## Anatomy
 
@@ -73,7 +73,7 @@ The same text, full width. The number is a link of at least 24px in height with 
 
 ## Also consider
 
-- [Help card at the side](https://mj1618.github.io/handfeel-ui-library/index/types/help-blocks/help-card-at-the-side.md): A card beside the form with the ways to ask and how long each takes.
-- [Book a call](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/talk-to-someone.md) in Calls to action, newsletter and contact: The next free times with a named person as buttons: press one, leave a number, done.
-- [Contact form with details beside](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-form-with-details-beside.md) in Contact pages: A short form on one side, with phone, email, hours and addresses beside it.
-- [Footers](https://mj1618.github.io/handfeel-ui-library/index/types/footers.md): At the end of a page, find contact details, main links and the small print.
+- [Help card at the side](https://mj1618.github.io/handfeel-ux-library/index/types/help-blocks/help-card-at-the-side.md): A card beside the form with the ways to ask and how long each takes.
+- [Book a call](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/talk-to-someone.md) in Calls to action, newsletter and contact: The next free times with a named person as buttons: press one, leave a number, done.
+- [Contact form with details beside](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-form-with-details-beside.md) in Contact pages: A short form on one side, with phone, email, hours and addresses beside it.
+- [Footers](https://mj1618.github.io/handfeel-ux-library/index/types/footers.md): At the end of a page, find contact details, main links and the small print.

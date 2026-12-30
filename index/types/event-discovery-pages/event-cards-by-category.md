@@ -3,7 +3,7 @@
 
 Pictures in rows, one row for each kind of event, with tiles to open a whole kind.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Ticket sites and city guides with many events, good pictures and visitors who only know they want to go out
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Works for people without a plan; Shows the whole range in one page; A category page is a good address to link and to find in search; Room for one row you choose yourself, such as most saved
 - Costs: Few events for the space: about four in the first screen; Dates jump from card to card and are not in order of time, so comparing one evening is slow; Lives from pictures; a bad one hides a good event
 - Seen in: Meetup (popular, weekend, then rows with See all), Luma (category tiles with counts), City of Sydney What’s On (cards, day choices)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-discovery-pages/event-cards-by-category.html (add `?state=category`, `?state=this-weekend`, `?state=sold-out`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-discovery-pages/previews/event-cards-by-category.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-discovery-pages/previews/event-cards-by-category-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-discovery-pages/event-cards-by-category.html (add `?state=category`, `?state=this-weekend`, `?state=sold-out`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-discovery-pages/previews/event-cards-by-category.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-discovery-pages/previews/event-cards-by-category-phone.jpg)
 
 ## Anatomy
 
@@ -83,18 +83,18 @@ Days, tiles and each row swipe sideways with the next one showing at the edge; �
 
 ## The same job elsewhere
 
-- phone: Rows swipe sideways; a category page is one column. See [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
+- phone: Rows swipe sideways; a category page is one column. See [Uniform card grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
 - tv: Rows of large pictures moved with the arrows; a code to buy on the phone.
 - tablet: The same with three cards in a row.
 - kiosk: In a tourist office: eight large tiles first, then cards; the ticket goes to the phone by code.
 
 ## Also consider
 
-- [Editor’s weekend picks](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/editor-s-weekend-picks.md): Ten events chosen by a named person, each with a reason to go, new every week.
-- [Event list by day](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/events-list-by-day.md): A row of days with counts, and under it every event of each day in order of time.
-- [Category directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/category-directory.md) in Directory pages: Shows every category with its count. Pick one to see the entries.
-- [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
-- Alternative to [Upcoming events section](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/upcoming-events-section.md): The next three events as rows on your home page, with place, ticket button and a link to all.
+- [Editor’s weekend picks](https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages/editor-s-weekend-picks.md): Ten events chosen by a named person, each with a reason to go, new every week.
+- [Event list by day](https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages/events-list-by-day.md): A row of days with counts, and under it every event of each day in order of time.
+- [Category directory](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/category-directory.md) in Directory pages: Shows every category with its count. Pick one to see the entries.
+- [Uniform card grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
+- Alternative to [Upcoming events section](https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages/upcoming-events-section.md): The next three events as rows on your home page, with place, ticket button and a link to all.
 
 ## Tested by agents, not by people
 

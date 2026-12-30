@@ -3,7 +3,7 @@
 
 A panel at the bottom asks about cookies, with equal buttons for yes and no.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/banners.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/banners.md
 Rebuild it with the product's own components. 
 
 - Best for: Public sites and shops that count visits, personalise or advertise.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The page can be read and used before answering; Refusing takes one press, like accepting; Can be changed at any time
 - Costs: Covers the lower part of the screen on the first visit; Visits of people who refuse are not counted
 - Seen in: GOV.UK
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/consent-choices.html (add `?state=choices`, `?state=saved`, `?state=reopen`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/consent-choices.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/consent-choices-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/banners/consent-choices.html (add `?state=choices`, `?state=saved`, `?state=reopen`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/banners/previews/consent-choices.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/banners/previews/consent-choices-phone.jpg)
 
 ## Anatomy
 
@@ -80,11 +80,11 @@ The two equal buttons share one row, Choose is below them. With the choices open
 
 ## Also consider
 
-- [Layered policy page](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/layered-policy-page.md) in Legal and policy pages: Six key points that open to more, then to the exact clauses, then the full text.
-- [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md): View or edit one record without leaving the page.
-- [Consent settings page](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/consent-settings-page.md) in Privacy settings and data requests: Each use of your data has a Yes and a No, with what is stored and for how long.
-- Alternative to [Separate consent for each purpose](https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent/one-choice-per-purpose.md) in Terms and consent checkboxes: Needed terms come first. News, calls and sharing are separate boxes you may leave empty.
-- Alternative to [Cookies page](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/cookies-page.md) in Legal and policy pages: Names every cookie by kind, with a Yes or No beside each kind and one Save button.
+- [Layered policy page](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages/layered-policy-page.md) in Legal and policy pages: Six key points that open to more, then to the exact clauses, then the full text.
+- [Drawers and sheets](https://mj1618.github.io/handfeel-ux-library/index/types/drawers.md): View or edit one record without leaving the page.
+- [Consent settings page](https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices/consent-settings-page.md) in Privacy settings and data requests: Each use of your data has a Yes and a No, with what is stored and for how long.
+- Alternative to [Separate consent for each purpose](https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent/one-choice-per-purpose.md) in Terms and consent checkboxes: Needed terms come first. News, calls and sharing are separate boxes you may leave empty.
+- Alternative to [Cookies page](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages/cookies-page.md) in Legal and policy pages: Names every cookie by kind, with a Yes or No beside each kind and one Save button.
 
 ## Tested by agents, not by people
 

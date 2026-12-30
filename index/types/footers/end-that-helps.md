@@ -3,7 +3,7 @@
 
 Asks whether the page helped, offers the next page, then a person to ask.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/footers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/footers.md
 Rebuild it with the product's own components. 
 
 - Best for: Help articles, documentation, guides and public information.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The reader always has a next step; Shows which pages do not work, and why; Contact is offered when it is needed, with the waiting time
 - Costs: Few people answer, and mostly the unhappy ones; Next steps need choosing for every page, and any other question takes a detour; Somebody must read and act every week
 - Seen in: GitHub Docs, Stripe Docs, GOV.UK, Docusaurus
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/end-that-helps.html (add `?state=answered-yes`, `?state=answered-no`, `?state=not-sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/previews/end-that-helps.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/previews/end-that-helps-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/footers/end-that-helps.html (add `?state=answered-yes`, `?state=answered-no`, `?state=not-sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/footers/previews/end-that-helps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/footers/previews/end-that-helps-phone.jpg)
 
 ## Anatomy
 
@@ -81,10 +81,10 @@ One column in the same order. Yes and No share the width, 48 px high, next steps
 
 ## Also consider
 
-- [Contact by topic](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
-- [Multi-column footer](https://mj1618.github.io/handfeel-ui-library/index/types/footers/named-columns.md): Contact details first, then three to five groups of links under plain headings.
-- [Footer with quick answers](https://mj1618.github.io/handfeel-ui-library/index/types/footers/quick-answers.md): Shows delivery cost, return time and phone as answers. Press one for the details.
-- Alternative to [Contact form with details beside](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-form-with-details-beside.md) in Contact pages: A short form on one side, with phone, email, hours and addresses beside it.
+- [Contact by topic](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
+- [Multi-column footer](https://mj1618.github.io/handfeel-ux-library/index/types/footers/named-columns.md): Contact details first, then three to five groups of links under plain headings.
+- [Footer with quick answers](https://mj1618.github.io/handfeel-ux-library/index/types/footers/quick-answers.md): Shows delivery cost, return time and phone as answers. Press one for the details.
+- Alternative to [Contact form with details beside](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-form-with-details-beside.md) in Contact pages: A short form on one side, with phone, email, hours and addresses beside it.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 A button opens a list of periods, such as Last 30 days, beside a two-month calendar.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges.md
 Rebuild it with the product's own components. 
 
 - Best for: Reports, dashboards and lists where most people want a usual period and a few want odd dates.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A usual period takes two presses; The button always shows the name and the real dates; Odd dates are in the same place, typed or picked
 - Costs: Needs a panel of about 740 px on a desktop; The list has to be kept short, or nobody reads it; Two ways of finishing: a period applies at once, own dates need Apply; To change one end, people must press its box first; a day alone starts again
 - Seen in: Grafana, Kibana, MUI X
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/presets-then-calendar.html (add `?state=closed`, `?state=choosing-the-end`, `?state=custom`, `?state=end-before-start`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/previews/presets-then-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/previews/presets-then-calendar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/date-ranges/presets-then-calendar.html (add `?state=closed`, `?state=choosing-the-end`, `?state=custom`, `?state=end-before-start`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-ranges/previews/presets-then-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-ranges/previews/presets-then-calendar-phone.jpg)
 
 ## Anatomy
 
@@ -92,13 +92,13 @@ The button takes the full width with the name over the dates. It opens a bottom 
 
 ## Also consider
 
-- [Previous and next period stepper](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/step-through-periods.md): The period stands between two arrows, so last week is one press away.
-- [Start and end date fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/start-and-end-fields.md): Two date fields side by side, typed or filled one after the other from one calendar.
-- [Relative date range](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/moving-window.md): A rule, such as the last 14 days, that moves forward by itself every day.
-- [Date input with calendar](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/type-or-pick.md) in Date and time fields: A text field you can type a date into, with a button that opens a calendar.
-- [Line chart with range zoom](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/zoom-into-a-stretch.md) in Line charts and trends: A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
-- Alternative to [Month, quarter or year picker](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/month-or-quarter.md) in Date and time fields: Twelve months under a year; switch to quarters or whole years, or type q1 2027.
-- Alternative to [Period comparison picker](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/against-another-period.md): Two pickers side by side: the period, and the one it is compared with.
+- [Previous and next period stepper](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/step-through-periods.md): The period stands between two arrows, so last week is one press away.
+- [Start and end date fields](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/start-and-end-fields.md): Two date fields side by side, typed or filled one after the other from one calendar.
+- [Relative date range](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/moving-window.md): A rule, such as the last 14 days, that moves forward by itself every day.
+- [Date input with calendar](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/type-or-pick.md) in Date and time fields: A text field you can type a date into, with a button that opens a calendar.
+- [Line chart with range zoom](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/zoom-into-a-stretch.md) in Line charts and trends: A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
+- Alternative to [Month, quarter or year picker](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/month-or-quarter.md) in Date and time fields: Twelve months under a year; switch to quarters or whole years, or type q1 2027.
+- Alternative to [Period comparison picker](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/against-another-period.md): Two pickers side by side: the period, and the one it is compared with.
 
 ## Tested by agents, not by people
 

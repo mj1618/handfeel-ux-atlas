@@ -3,7 +3,7 @@
 
 After a rule changes, see every older record it got wrong, before and after, and correct them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/automation-runs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A rule that was wrong for weeks, or a new one that should also count for records that exist already.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Finds the wrong ones, so nobody searches by hand; Old and new value side by side before anything changes; Asks before a customer is written to a second time
 - Costs: The rule has to be worked out again for every old record; Rarely used, so it has to explain itself; Emails that went out cannot be taken back
 - Seen in: MESA (Time Travel), Loops (guide for late starts), Ramp (reviewed corrections of booked entries)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/automation-runs/backfill.html (add `?state=email-them-too`, `?state=changing`, `?state=corrected`, `?state=none-in-period`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-runs/previews/backfill.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-runs/previews/backfill-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/automation-runs/backfill.html (add `?state=email-them-too`, `?state=changing`, `?state=corrected`, `?state=none-in-period`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/automation-runs/previews/backfill.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/automation-runs/previews/backfill-phone.jpg)
 
 ## Anatomy
 
@@ -90,8 +90,8 @@ One column. Each invoice is a card with the box at the left and old and new date
 
 ## Also consider
 
-- [Rate change preview on past orders](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/preview-on-past-orders.md) in Shipping zones and tax rates: Type a new price and see what last month's orders would have paid, before anyone else does.
-- [Undo an import or bulk change](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/undo-bulk-change.md) in Change history and audit logs: Choose a past import, see what each record goes back to, and put hundreds back at once.
-- [Bulk edit form](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
-- [Fix and replay failed runs](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/fix-and-replay.md): Repair the shared cause once, then all runs it stopped go on from the step they had reached.
-- [Automation test run](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/try-it-first.md) in Automation builders: Choose a real person and see every email and task they would get, with nothing sent.
+- [Rate change preview on past orders](https://mj1618.github.io/handfeel-ux-library/index/types/rates-zones/preview-on-past-orders.md) in Shipping zones and tax rates: Type a new price and see what last month's orders would have paid, before anyone else does.
+- [Undo an import or bulk change](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/undo-bulk-change.md) in Change history and audit logs: Choose a past import, see what each record goes back to, and put hundreds back at once.
+- [Bulk edit form](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
+- [Fix and replay failed runs](https://mj1618.github.io/handfeel-ux-library/index/types/automation-runs/fix-and-replay.md): Repair the shared cause once, then all runs it stopped go on from the step they had reached.
+- [Automation test run](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/try-it-first.md) in Automation builders: Choose a real person and see every email and task they would get, with nothing sent.

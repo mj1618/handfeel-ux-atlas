@@ -3,7 +3,7 @@
 
 A list of topics stays beside the questions; press one to jump to its group.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Twenty-five to a hundred questions in five to twelve topics that people would name the same way.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Six words to read before any question: most of the page is ruled out; The topics stay in view, so the next question is never a scroll to the top away; Everything is still one page: scroll on if the topic was the wrong one; Grows to a hundred questions without a new design
 - Costs: Usually two presses: the topic, then the question; Topics overlap: "When do I get my refund?" is about returns and about payment; Takes 300 px at the side for six words; On a phone the topics cost most of the first screen
 - Seen in: U.S. Web Design System (in-page navigation)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/faq-with-topic-sidebar.html (add `?state=topic`, `?state=long-answer`, `?state=old-link`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/previews/faq-with-topic-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/previews/faq-with-topic-sidebar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/faq-pages/faq-with-topic-sidebar.html (add `?state=topic`, `?state=long-answer`, `?state=old-link`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/faq-pages/previews/faq-with-topic-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/faq-pages/previews/faq-with-topic-sidebar-phone.jpg)
 
 ## Anatomy
 
@@ -75,18 +75,18 @@ The topics stand as six lines of 48 px between the title and the first question,
 
 ## The same job elsewhere
 
-- phone: Topics as lines on top, later a bar that opens them in a sheet. See [Sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
-- tablet: Topics at the left as a list, one topic at the right. See [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- phone: Topics as lines on top, later a bar that opens them in a sheet. See [Sticky table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
+- tablet: Topics at the left as a list, one topic at the right. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - kiosk: Six large tiles for the topics first, then one screen for each topic with a way back.
 - tv: Topics at the left, moved through with the arrows; the questions follow at once at the right.
 
 ## Also consider
 
-- [FAQ accordion](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-accordion.md): Questions are closed lines; press one and its answer opens right below.
-- [Searchable FAQ](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/searchable-faq.md): A search field on top narrows the questions as you type and marks the words.
-- [Help topics grid](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/help-topics-grid.md) in Help centres, articles and portals: Eight topics as cards, each with the three articles people read most.
-- [Vertical tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/down-the-side.md) in Tabs: Section names in a list on the left, with groups and a tick when complete.
-- Alternative to [Contact by topic](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
+- [FAQ accordion](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages/faq-accordion.md): Questions are closed lines; press one and its answer opens right below.
+- [Searchable FAQ](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages/searchable-faq.md): A search field on top narrows the questions as you type and marks the words.
+- [Help topics grid](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/help-topics-grid.md) in Help centres, articles and portals: Eight topics as cards, each with the three articles people read most.
+- [Vertical tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/down-the-side.md) in Tabs: Section names in a list on the left, with groups and a tick when complete.
+- Alternative to [Contact by topic](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
 
 ## Tested by agents, not by people
 

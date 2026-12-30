@@ -3,7 +3,7 @@
 
 All open invoices with tick boxes. Pay one, some or all of them in one payment.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Regular customers with several open invoices: wholesale, trades, agencies, schools, property.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One payment, one receipt, for many invoices; Pays a part of one invoice and all of another; Shows what is late without opening anything
 - Costs: The person has to decide what to pay; The sender must split one payment over many invoices; Needs a guard: everybody with the link sees all invoices
 - Seen in: Zoho Books customer portal, Versapay
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/statement-pick-invoices.html (add `?state=all-ticked`, `?state=part-amount`, `?state=bank-transfer`, `?state=many`, `?state=card-refused`, `?state=paid`, `?state=nothing-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/previews/statement-pick-invoices.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/previews/statement-pick-invoices-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/pay-invoice-pages/statement-pick-invoices.html (add `?state=all-ticked`, `?state=part-amount`, `?state=bank-transfer`, `?state=many`, `?state=card-refused`, `?state=paid`, `?state=nothing-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/pay-invoice-pages/previews/statement-pick-invoices.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/pay-invoice-pages/previews/statement-pick-invoices-phone.jpg)
 
 ## Anatomy
 
@@ -82,16 +82,16 @@ Each row becomes a card: tick and number, what for, due, what is left, and the a
 - phone: Cards with ticks and a bar with the sum at the bottom, as described above.
 - tablet: Upright the list with the bar, sideways the list with the panel.
 - paper: A statement with a slip: the list, the sum, the account and one reference.
-- desktop: The other side of the same work: a table where the customer pays all bills of the week, to many suppliers. See [Batch bill payment](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/batch-bill-payment.md) in Bills, receipts and expense claims: Tick the bills to pay and see what is left in the account before you send.
-- Equivalent to [Account statement](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/account-statement.md) in Printed documents and PDFs: Opening balance, every invoice and payment, closing balance, and a slip to cut off and pay with.
+- desktop: The other side of the same work: a table where the customer pays all bills of the week, to many suppliers. See [Batch bill payment](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/batch-bill-payment.md) in Bills, receipts and expense claims: Tick the bills to pay and see what is left in the account before you send.
+- Equivalent to [Account statement](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/account-statement.md) in Printed documents and PDFs: Opening balance, every invoice and payment, closing balance, and a slip to cut off and pay with.
 
 ## Also consider
 
-- [Invoice with payment panel](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/invoice-with-pay-panel.md): The whole invoice on the left, the amount and the ways to pay on the right.
-- [Account statement](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/several-to-pay.md) in Billing, payment methods and cancelling: All open invoices to tick and pay together, and a running balance of everything below.
-- [Quotes and invoices to approve and pay](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/approve-and-pay-portal.md) in Client portal pages: Open quotes and invoices with their lines, total and button on one page.
-- [Batch bill payment](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/batch-bill-payment.md) in Bills, receipts and expense claims: Tick the bills to pay and see what is left in the account before you send.
-- Alternative to [Allocate a payment to invoices](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/allocate-payment-to-invoices.md) in Payments in and reminders: One payment is spread over open invoices, oldest first. You correct the amounts.
+- [Invoice with payment panel](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/invoice-with-pay-panel.md): The whole invoice on the left, the amount and the ways to pay on the right.
+- [Account statement](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/several-to-pay.md) in Billing, payment methods and cancelling: All open invoices to tick and pay together, and a running balance of everything below.
+- [Quotes and invoices to approve and pay](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages/approve-and-pay-portal.md) in Client portal pages: Open quotes and invoices with their lines, total and button on one page.
+- [Batch bill payment](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/batch-bill-payment.md) in Bills, receipts and expense claims: Tick the bills to pay and see what is left in the account before you send.
+- Alternative to [Allocate a payment to invoices](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/allocate-payment-to-invoices.md) in Payments in and reminders: One payment is spread over open invoices, oldest first. You correct the amounts.
 
 ## Tested by agents, not by people
 

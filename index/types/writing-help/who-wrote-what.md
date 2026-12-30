@@ -3,7 +3,7 @@
 
 Marks which passages you typed, AI wrote or you pasted, and which nobody has checked.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/writing-help.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/writing-help.md
 Rebuild it with the product's own components. 
 
 - Best for: Text somebody answers for: articles, reports, course work, health and legal notes.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Unchecked passages cannot hide; Readers and editors know what to look at; Records as you write, so there is no guessing afterwards
 - Costs: Can feel like being watched; Text from outside is only known as pasted; A share in percent says nothing about quality
 - Seen in: Grammarly Authorship
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/who-wrote-what.html (add `?state=passage-open`, `?state=checked`, `?state=only-yours`, `?state=marks-off`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/previews/who-wrote-what.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/previews/who-wrote-what-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/writing-help/who-wrote-what.html (add `?state=passage-open`, `?state=checked`, `?state=only-yours`, `?state=marks-off`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/writing-help/previews/who-wrote-what.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/writing-help/previews/who-wrote-what-phone.jpg)
 
 ## Anatomy
 
@@ -74,18 +74,18 @@ Shares and list stand under the text. The card stands at the bottom edge, and th
 
 ## The same job elsewhere
 
-- desktop: Meeting notes with your words in black and AI words in grey, each with its source. See [Ink Authorship Notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/ink-authorship-notes/component.json): Meeting notes that keep your words in dark ink and AI words in grey, with a lens on each line to see its source. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/ink-authorship-notes/)
+- desktop: Meeting notes with your words in black and AI words in grey, each with its source. See [Ink Authorship Notes](https://mj1618.github.io/handfeel-ux-library/components/desktop/ink-authorship-notes/component.json): Meeting notes that keep your words in dark ink and AI words in grey, with a lens on each line to see its source. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/ink-authorship-notes/)
 - phone: The list of passages under the text, one card at a time at the bottom edge.
 - paper: A closing line: 37% typed by the author, 40% AI, 23% quoted, all passages checked, with name and date.
 
 ## Also consider
 
-- [Record history panel](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/record-history-panel.md) in Change history and audit logs: A panel beside the record lists each save: who, when, and every old and new value.
-- [Version history](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/version-history.md) in Versions and suggested changes: Pick an earlier version from a list, see what changed, and restore all or one paragraph.
-- [Answer with citations](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
-- Alternative to [Made with AI label](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/made-with-ai-label.md) in AI answers and sources: A small label says what AI made. Press it for what it used, when, and who checked it.
-- Alternative to [Review and share the recap](https://mj1618.github.io/handfeel-ui-library/index/types/meeting-notes/review-and-share.md) in Meeting notes and action items: The host answers a few questions, keeps private lines out and chooses who gets it.
-- Alternative to [AI visit note review](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen/ai-visit-note-review.md) in Health app screens: An AI drafts the note from the recording; press a sentence to see the words it came from.
+- [Record history panel](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/record-history-panel.md) in Change history and audit logs: A panel beside the record lists each save: who, when, and every old and new value.
+- [Version history](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/version-history.md) in Versions and suggested changes: Pick an earlier version from a list, see what changed, and restore all or one paragraph.
+- [Answer with citations](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
+- Alternative to [Made with AI label](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/made-with-ai-label.md) in AI answers and sources: A small label says what AI made. Press it for what it used, when, and who checked it.
+- Alternative to [Review and share the recap](https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes/review-and-share.md) in Meeting notes and action items: The host answers a few questions, keeps private lines out and chooses who gets it.
+- Alternative to [AI visit note review](https://mj1618.github.io/handfeel-ux-library/index/types/health-screen/ai-visit-note-review.md) in Health app screens: An AI drafts the note from the recording; press a sentence to see the words it came from.
 
 ## Tested by agents, not by people
 

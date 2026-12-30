@@ -3,7 +3,7 @@
 
 Rows of whole pictures, as large as you like. Press one to see it big.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/file-managers.md
 Rebuild it with the product's own components. 
 
 - Best for: Folders that are mostly pictures, where people choose by eye: product photos, artwork, building sites
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People recognise a picture faster than they read its name; Pictures are not cut, so what you see is what you use; Missing descriptions can be written one after another
 - Costs: Names, dates and sizes are hidden until you press or point; Needs small versions of every picture, and their sizes, before the page can be drawn; Rows are uneven, so there is no column to run down with the eye
 - Seen in: Shopify, WordPress
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/pictures-first.html (add `?state=filtered`, `?state=selected`, `?state=one-large`, `?state=no-description`, `?state=describing`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/pictures-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/pictures-first-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/file-managers/pictures-first.html (add `?state=filtered`, `?state=selected`, `?state=one-large`, `?state=no-description`, `?state=describing`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/file-managers/previews/pictures-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/file-managers/previews/pictures-first-phone.jpg)
 
 ## Anatomy
 
@@ -88,11 +88,11 @@ One to three pictures in a row, 4 px apart, and no slider. A Select button turns
 
 ## Also consider
 
-- [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/thumbnail-grid-with-details-panel.md) in Media library pages: Pictures on the left; press one and the panel on the right says all about it.
-- [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
-- [Folder tree with file table](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/folders-and-table.md): Folders on the left, the files of the open folder in a table on the right.
-- Alternative to [File cards with a preview](https://mj1618.github.io/handfeel-ui-library/index/types/file-lists/file-cards-with-preview.md) in File and document lists: A small picture of the first page or photo, with the name below.
-- Alternative to [Folder and file grid](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/folders-as-icons.md): Folders and files as large icons in a grid. Two presses open, dragging moves.
+- [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ux-library/index/types/media-library-pages/thumbnail-grid-with-details-panel.md) in Media library pages: Pictures on the left; press one and the panel on the right says all about it.
+- [Card grids](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
+- [Folder tree with file table](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/folders-and-table.md): Folders on the left, the files of the open folder in a table on the right.
+- Alternative to [File cards with a preview](https://mj1618.github.io/handfeel-ux-library/index/types/file-lists/file-cards-with-preview.md) in File and document lists: A small picture of the first page or photo, with the name below.
+- Alternative to [Folder and file grid](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/folders-as-icons.md): Folders and files as large icons in a grid. Two presses open, dragging moves.
 
 ## Tested by agents, not by people
 

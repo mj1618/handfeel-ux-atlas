@@ -3,7 +3,7 @@
 
 Type a new price and see what last month's orders would have paid, before anyone else does.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/rates-zones.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Rate settings let you change a price and test one basket, not see what the change is worth. This runs the new price over real past orders first. Closest: Stripe Radar runs a new fraud rule over past payments, and a WooCommerce tester checks typed baskets. We found no shipping settings that use past orders. It fails with few orders, and when people read it as a forecast: a higher price also changes who orders.
@@ -12,8 +12,8 @@ A new idea of this library, not seen in a product yet. Rate settings let you cha
 - Avoid when: The shop is new, or the rate is set by law: there is nothing to learn or to decide.
 - Gains: The effect is in dollars, not in guesses; Shows who pays more and who pays less, order by order; Nothing changes until it is used
 - Costs: Needs past orders, and the cost of each parcel for the full picture; Cannot know that fewer people would order; Only the standard price and free limit of one zone are tried at a time
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/preview-on-past-orders.html (add `?state=no-change`, `?state=lower-threshold`, `?state=few-orders`, `?state=no-orders`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/previews/preview-on-past-orders.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/previews/preview-on-past-orders-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/rates-zones/preview-on-past-orders.html (add `?state=no-change`, `?state=lower-threshold`, `?state=few-orders`, `?state=no-orders`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/rates-zones/previews/preview-on-past-orders.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/rates-zones/previews/preview-on-past-orders-phone.jpg)
 
 ## Anatomy
 
@@ -83,10 +83,10 @@ One column: form, result, chart, figures, orders as cards with the change at the
 
 ## Also consider
 
-- [Rate tester](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/try-one-case.md): Type one order and see what it costs, which rule decided, and why the others did not.
-- [Effective-dated rates](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/from-a-date.md): Every rate is a line in time: plan the next one now, and old orders keep theirs.
-- [Draft and publish](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
-- Alternative to [Backfill past records](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/backfill.md) in Automation overviews and runs: After a rule changes, see every older record it got wrong, before and after, and correct them.
+- [Rate tester](https://mj1618.github.io/handfeel-ux-library/index/types/rates-zones/try-one-case.md): Type one order and see what it costs, which rule decided, and why the others did not.
+- [Effective-dated rates](https://mj1618.github.io/handfeel-ux-library/index/types/rates-zones/from-a-date.md): Every rate is a line in time: plan the next one now, and old orders keep theirs.
+- [Draft and publish](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
+- Alternative to [Backfill past records](https://mj1618.github.io/handfeel-ux-library/index/types/automation-runs/backfill.md) in Automation overviews and runs: After a rule changes, see every older record it got wrong, before and after, and correct them.
 
 ## Tested by agents, not by people
 

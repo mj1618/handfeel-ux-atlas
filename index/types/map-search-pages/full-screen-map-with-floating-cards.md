@@ -3,7 +3,7 @@
 
 The map is the page. Press a price and one home opens as a card beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Looking around a neighbourhood, and anything where the location is the main attraction
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The most map, and the most prices visible at once; "Next nearby" goes from home to home without aiming at small pins; Heart and "Next nearby" stay under the pointer, so saving several is quick
 - Costs: One home at a time: comparing means remembering; Nothing works without the map, so a complete list is still needed; Controls float over streets that somebody may want to see; The cheapest or nearest result is only easy to find in the list, two presses further away
 - Seen in: Zillow app (map as the main screen), Airbnb app (cards over the map)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/full-screen-map-with-floating-cards.html (add `?state=nothing-chosen`, `?state=filtered`, `?state=none-here`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/full-screen-map-with-floating-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/full-screen-map-with-floating-cards-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/map-search-pages/full-screen-map-with-floating-cards.html (add `?state=nothing-chosen`, `?state=filtered`, `?state=none-here`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/map-search-pages/previews/full-screen-map-with-floating-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/map-search-pages/previews/full-screen-map-with-floating-cards-phone.jpg)
 
 ## Anatomy
 
@@ -80,15 +80,15 @@ The card docks at the bottom over the full width. Swipe it left for the next nea
 
 - phone: The same map with a card at the bottom that is swiped.
 - tablet: The best place for it: a large map to move with fingers, card beside the pin.
-- desktop: A map that is itself the tool, here for meeting half way. See [Transit Reach and Meet-up Map](https://mj1618.github.io/handfeel-ui-library/components/desktop/transit-reach-meetup-map/component.json): Drag a pin and a minutes slider to light up everywhere transit can take you, then overlap two people. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/transit-reach-meetup-map/)
+- desktop: A map that is itself the tool, here for meeting half way. See [Transit Reach and Meet-up Map](https://mj1618.github.io/handfeel-ux-library/components/desktop/transit-reach-meetup-map/component.json): Drag a pin and a minutes slider to light up everywhere transit can take you, then overlap two people. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/transit-reach-meetup-map/)
 - kiosk: "You are here", categories as large buttons, and the card shows the way on foot.
 
 ## Also consider
 
-- [Split map and list](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/split-map-and-list.md): List on the left, map on the right. Point at a home and its pin lights up.
-- [Map with bottom sheet](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/map-with-bottom-sheet.md): The map fills the screen. Pull a sheet up from the bottom for the list.
-- [Maps and locations](https://mj1618.github.io/handfeel-ui-library/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
-- Alternative to [Price pins](https://mj1618.github.io/handfeel-ui-library/index/types/map-parts/price-pins.md) in Markers, pop-ups and map controls: Each pin is a label with its price, so people compare without opening.
+- [Split map and list](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/split-map-and-list.md): List on the left, map on the right. Point at a home and its pin lights up.
+- [Map with bottom sheet](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/map-with-bottom-sheet.md): The map fills the screen. Pull a sheet up from the bottom for the list.
+- [Maps and locations](https://mj1618.github.io/handfeel-ux-library/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
+- Alternative to [Price pins](https://mj1618.github.io/handfeel-ux-library/index/types/map-parts/price-pins.md) in Markers, pop-ups and map controls: Each pin is a label with its price, so people compare without opening.
 
 ## Tested by agents, not by people
 

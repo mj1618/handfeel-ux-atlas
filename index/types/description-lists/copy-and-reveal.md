@@ -3,7 +3,7 @@
 
 Each value has a Copy button. Secrets stay hidden until you press Show.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/description-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Bank details, API keys, tracking numbers, invoice references, passwords.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No digit lost, no space too many; A secret can be copied without showing it; Everybody can see who viewed a key last
 - Costs: A button on every row; A copied secret can be pasted anywhere; Browsers can block copying, so it needs a second way
 - Seen in: PatternFly (clipboard copy inside description lists), Stripe (keys copied with a press; live secret keys seen only once)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/copy-and-reveal.html (add `?state=shown`, `?state=copied`, `?state=blocked`, `?state=not-shown`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/copy-and-reveal.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/copy-and-reveal-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/description-lists/copy-and-reveal.html (add `?state=shown`, `?state=copied`, `?state=blocked`, `?state=not-shown`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/description-lists/previews/copy-and-reveal.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/description-lists/previews/copy-and-reveal-phone.jpg)
 
 ## Anatomy
 
@@ -76,19 +76,19 @@ Label above value. Copy is a 44 px icon button at the right edge, Show stands le
 
 - phone: The same with larger buttons. A long press offers the system copy menu.
 - watch: Shows the code large for ten seconds, without copying.
-- desktop: A shortcut copies from the selected row, as in password managers. See [Command palette with action panel](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/action-panel.md) in Launchers and command menus: Find a record, then press Cmd+K again to see everything you can do to it.
+- desktop: A shortcut copies from the selected row, as in password managers. See [Command palette with action panel](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/action-panel.md) in Launchers and command menus: Find a record, then press Cmd+K again to see everything you can do to it.
 - terminal: A command that puts the value in the clipboard without printing it.
 - email: No secrets. Reference numbers stand alone on a line so they select cleanly.
 
 ## Also consider
 
-- [Grouped description list](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/facts-in-groups.md): Labels and values in titled groups. One Edit button opens a form.
-- [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md): Let someone type text, with help and clear errors.
-- [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md): Connect other systems, see that they work, and repair them when they do not.
-- [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md): Prove it is really you, with something besides a password.
-- Alternative to [Values as plain text](https://mj1618.github.io/handfeel-ui-library/index/types/read-only-forms/values-as-text.md) in Read-only and disabled forms: No boxes at all: each label with its value as text, and a copy button.
-- Alternative to [Card with an inset panel](https://mj1618.github.io/handfeel-ui-library/index/types/cards/inset-well.md) in Cards and containers: A quiet tinted area inside a card for details that support it.
-- Alternative to [Hidden values](https://mj1618.github.io/handfeel-ui-library/index/types/key-value-editors/hidden-values.md) in Key and value editors: Values are dots. Show one for 30 seconds, copy it, or replace it without seeing it.
+- [Grouped description list](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/facts-in-groups.md): Labels and values in titled groups. One Edit button opens a form.
+- [Text fields](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields.md): Let someone type text, with help and clear errors.
+- [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-library/index/types/integrations.md): Connect other systems, see that they work, and repair them when they do not.
+- [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks.md): Prove it is really you, with something besides a password.
+- Alternative to [Values as plain text](https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms/values-as-text.md) in Read-only and disabled forms: No boxes at all: each label with its value as text, and a copy button.
+- Alternative to [Card with an inset panel](https://mj1618.github.io/handfeel-ux-library/index/types/cards/inset-well.md) in Cards and containers: A quiet tinted area inside a card for details that support it.
+- Alternative to [Hidden values](https://mj1618.github.io/handfeel-ux-library/index/types/key-value-editors/hidden-values.md) in Key and value editors: Values are dots. Show one for 30 seconds, copy it, or replace it without seeing it.
 
 ## Tested by agents, not by people
 

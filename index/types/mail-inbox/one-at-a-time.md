@@ -3,7 +3,7 @@
 
 Shows one new message with four large buttons, then the next.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox.md
 Rebuild it with the product's own components. 
 
 - Best for: Clearing 5 to 30 new messages in one go, as a mode started from an ordinary inbox.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No choosing what to open next; You see how much is left, and when you are finished; Large buttons in one place, good for a thumb
 - Costs: No overview: the urgent one was seventh, with nothing to mark it; Taking one out of turn costs 2 extra presses; Mail you have read before is out of reach, except by search; Needs an ordinary list beside it
 - Seen in: HEY (Focus & Reply)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/one-at-a-time.html (add `?state=pile`, `?state=finished`, `?state=empty`, `?state=loading`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/one-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/one-at-a-time-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-inbox/one-at-a-time.html (add `?state=pile`, `?state=finished`, `?state=empty`, `?state=loading`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-inbox/previews/one-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-inbox/previews/one-at-a-time-phone.jpg)
 
 ## Anatomy
 
@@ -77,18 +77,18 @@ Its best form. Four buttons with icon and word along the bottom, under the thumb
 
 ## The same job elsewhere
 
-- phone: One message with large actions, from the lock screen. See [Peek and Drag Lock Screen](https://mj1618.github.io/handfeel-ui-library/components/phone/peek-hold-notifications/component.json): Hold a glowing icon on a sleeping screen to read the message, then drag it to reply, archive, open or dismiss. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/peek-hold-notifications/)
+- phone: One message with large actions, from the lock screen. See [Peek and Drag Lock Screen](https://mj1618.github.io/handfeel-ux-library/components/phone/peek-hold-notifications/component.json): Hold a glowing icon on a sleeping screen to read the message, then drag it to reply, archive, open or dismiss. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/peek-hold-notifications/)
 - watch: One message for each screen, two buttons.
 - car: Reads one, asks "Reply, later or next?".
 
 ## Also consider
 
-- [Full-width list](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/full-width-list.md): One line per message across the page; a message opens as its own page.
-- [AI summary inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/summary-first.md): A page of things to do and to know, each linked to its message.
-- [Swipe actions list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/swipe-for-the-usual.md) in Lists and feeds: Swipe a row right or left to deal with it. Buttons do the same, and Undo stays in the row.
-- Alternative to [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
-- Alternative to [Catch up one by one](https://mj1618.github.io/handfeel-ui-library/index/types/chat-home-pages/catch-up-one-by-one.md) in Team chat home pages: Unread conversations come one after another: mark as read, or keep for later.
-- Alternative to [Review inbox](https://mj1618.github.io/handfeel-ui-library/index/types/review-management/review-inbox.md) in Answering the reviews you receive: Reviews in a list, low and unanswered first; open one, see the booking, answer.
+- [Full-width list](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/full-width-list.md): One line per message across the page; a message opens as its own page.
+- [AI summary inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/summary-first.md): A page of things to do and to know, each linked to its message.
+- [Swipe actions list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/swipe-for-the-usual.md) in Lists and feeds: Swipe a row right or left to deal with it. Buttons do the same, and Undo stays in the row.
+- Alternative to [One-at-a-time review](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- Alternative to [Catch up one by one](https://mj1618.github.io/handfeel-ux-library/index/types/chat-home-pages/catch-up-one-by-one.md) in Team chat home pages: Unread conversations come one after another: mark as read, or keep for later.
+- Alternative to [Review inbox](https://mj1618.github.io/handfeel-ux-library/index/types/review-management/review-inbox.md) in Answering the reviews you receive: Reviews in a list, low and unanswered first; open one, see the booking, answer.
 
 ## Tested by agents, not by people
 

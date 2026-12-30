@@ -3,7 +3,7 @@
 
 Pick a ready set-up for your trade, look inside first, or start empty.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/first-run.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/first-run.md
 Rebuild it with the product's own components. 
 
 - Best for: Products where accounts of one kind need the same things: services, stages, checklists, messages
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A full, working account after one choice; People see how others in their trade work; Easy to build: a list and some good content
 - Costs: Needs somebody who knows each trade to write them; What is not needed stays around as clutter; Two trades take two rounds: confirm the first set, then take the second
 - Seen in: Housecall Pro, QuoteIQ, Notion
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/choose-a-template.html (add `?state=inside`, `?state=mine`, `?state=none`, `?state=used`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/choose-a-template.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/choose-a-template-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/first-run/choose-a-template.html (add `?state=inside`, `?state=mine`, `?state=none`, `?state=used`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/first-run/previews/choose-a-template.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/first-run/previews/choose-a-template-phone.jpg)
 
 ## Anatomy
 
@@ -87,13 +87,13 @@ One card per row, “Start empty” as a flat row on top. The inside fills the s
 
 ## Also consider
 
-- [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/questions-that-change-it.md): Answer three short questions; a preview of your workspace changes with every answer.
-- [Template grid with filters](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-grid-with-filters.md) in Template gallery pages: A grid of filled-in previews, with search, filters and sorting on top.
-- [Template preview and use](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-preview-and-use.md) in Template gallery pages: Names at the left, a large live preview at the right that takes your name and dates.
-- [Empty state with starting options](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/pick-a-way-to-start.md) in Empty states: Offers three cards: import a file, use a template, or start from scratch.
-- Alternative to [Create first project wizard](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/first-project-with-help.md): Name your first project, get a starting list of tasks, invite people; it opens ready to work in.
-- Alternative to [Duplicate a workspace](https://mj1618.github.io/handfeel-ui-library/index/types/workspace-setup/duplicate-workspace.md) in Create a workspace or company account: Tick what to take from an existing workspace; its records stay behind.
-- Alternative to [Set up from your first entries](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/set-up-from-first-entries.md): Type your next few jobs, one per line; clients, services and team come from them.
+- [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/questions-that-change-it.md): Answer three short questions; a preview of your workspace changes with every answer.
+- [Template grid with filters](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/template-grid-with-filters.md) in Template gallery pages: A grid of filled-in previews, with search, filters and sorting on top.
+- [Template preview and use](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/template-preview-and-use.md) in Template gallery pages: Names at the left, a large live preview at the right that takes your name and dates.
+- [Empty state with starting options](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/pick-a-way-to-start.md) in Empty states: Offers three cards: import a file, use a template, or start from scratch.
+- Alternative to [Create first project wizard](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/first-project-with-help.md): Name your first project, get a starting list of tasks, invite people; it opens ready to work in.
+- Alternative to [Duplicate a workspace](https://mj1618.github.io/handfeel-ux-library/index/types/workspace-setup/duplicate-workspace.md) in Create a workspace or company account: Tick what to take from an existing workspace; its records stay behind.
+- Alternative to [Set up from your first entries](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/set-up-from-first-entries.md): Type your next few jobs, one per line; clients, services and team come from them.
 
 ## Tested by agents, not by people
 

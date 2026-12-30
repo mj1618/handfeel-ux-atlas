@@ -3,7 +3,7 @@
 
 All fields on one page, with the balance after and the arrival time beside them.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who move money every week, between own accounts too, and plan or repeat payments
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everything can be seen and changed until the press; Shows both balances before and after; Repeats and planned payments are on the same page
 - Costs: Eight fields at once look like work; A warning at the side is easier to miss than a step of its own; Long on a phone, with the sum below the fields
 - Seen in: George (Erste Bank und Sparkassen), Bank of America
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/banking-screen/one-page-transfer-form.html (add `?state=empty`, `?state=repeating`, `?state=name-differs`, `?state=not-enough`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/banking-screen/previews/one-page-transfer-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/banking-screen/previews/one-page-transfer-form-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/banking-screen/one-page-transfer-form.html (add `?state=empty`, `?state=repeating`, `?state=name-differs`, `?state=not-enough`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/banking-screen/previews/one-page-transfer-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/banking-screen/previews/one-page-transfer-form-phone.jpg)
 
 ## Anatomy
 
@@ -80,14 +80,14 @@ One column: fields, then the sum with warnings, then Planned. The button stays i
 ## The same job elsewhere
 
 - phone: From and to as two cards with a swap button between them, then the amount. Everything else behind "More".
-- tablet: Fields and sum side by side in landscape, the sum in a bar in portrait. See [Form with live summary](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
+- tablet: Fields and sum side by side in landscape, the sum in a bar in portrait. See [Form with live summary](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
 - watch: Leave it out: only a notice that a planned payment goes tomorrow, with Skip.
 
 ## Also consider
 
-- [Send a payment, step by step](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen/send-a-payment.md): Who, how much, then a last look that names what is unusual before you pay.
-- [Form with live summary](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
-- [Batch bill payment](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/batch-bill-payment.md) in Bills, receipts and expense claims: Tick the bills to pay and see what is left in the account before you send.
-- [Cash flow planner](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/cash-flow-planner.md) in Accounting screens: Six weeks side by side; drag a bill to a later week and see if the money lasts.
-- Alternative to [Send or request money](https://mj1618.github.io/handfeel-ui-library/index/types/send-money/send-or-request.md) in Sending and asking for money: Amount, person, then two buttons: Send or Request. Open requests stand beside it.
-- Alternative to [Withdraw balance form](https://mj1618.github.io/handfeel-ui-library/index/types/payouts/withdraw-balance.md) in Payouts: Type how much to take out, pick free or instant, and see what you get before you press.
+- [Send a payment, step by step](https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen/send-a-payment.md): Who, how much, then a last look that names what is unusual before you pay.
+- [Form with live summary](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
+- [Batch bill payment](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/batch-bill-payment.md) in Bills, receipts and expense claims: Tick the bills to pay and see what is left in the account before you send.
+- [Cash flow planner](https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen/cash-flow-planner.md) in Accounting screens: Six weeks side by side; drag a bill to a later week and see if the money lasts.
+- Alternative to [Send or request money](https://mj1618.github.io/handfeel-ux-library/index/types/send-money/send-or-request.md) in Sending and asking for money: Amount, person, then two buttons: Send or Request. Open requests stand beside it.
+- Alternative to [Withdraw balance form](https://mj1618.github.io/handfeel-ux-library/index/types/payouts/withdraw-balance.md) in Payouts: Type how much to take out, pick free or instant, and see what you get before you press.

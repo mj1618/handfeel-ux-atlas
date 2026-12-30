@@ -3,7 +3,7 @@
 
 Reviews sorted by theme: praise and complaints, what got worse, and the sentences.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/review-management.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/review-management.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: From about 20 reviews with words. Monthly meetings on what to repair.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows what got worse, not only what is loud; The sentences prove it; A repair is marked, so you see whether it helped
 - Costs: Sorting by meaning makes mistakes; Slow to react: weeks, not hours; Says nothing about people who write no review
 - Seen in: Yotpo
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/review-management/review-themes-over-time.html (add `?state=better`, `?state=few`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/review-management/previews/review-themes-over-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/review-management/previews/review-themes-over-time-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/review-management/review-themes-over-time.html (add `?state=better`, `?state=few`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/review-management/previews/review-themes-over-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/review-management/previews/review-themes-over-time-phone.jpg)
 
 ## Anatomy
 
@@ -74,6 +74,6 @@ The table without the earlier numbers. A theme opens as its own page with a way 
 
 ## Also consider
 
-- [To-do cards and insights](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights.md): Tell people the few things worth doing or knowing, and let them act right there.
-- [Analytics report pages](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages.md): See what changed in the numbers and find the reason without asking an analyst.
-- [Reviews with rating breakdown](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/reviews-with-spread.md) in Ratings and reviews: The average, a bar for each star, and the reviews. Press a bar to read only those.
+- [To-do cards and insights](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights.md): Tell people the few things worth doing or knowing, and let them act right there.
+- [Analytics report pages](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages.md): See what changed in the numbers and find the reason without asking an analyst.
+- [Reviews with rating breakdown](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/reviews-with-spread.md) in Ratings and reviews: The average, a bar for each star, and the reviews. Press a bar to read only those.

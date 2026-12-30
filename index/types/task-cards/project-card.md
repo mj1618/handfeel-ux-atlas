@@ -3,7 +3,7 @@
 
 Name, state, the latest update in one sentence, progress, end date and people of one project.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-cards.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/task-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Overviews of 3 to 30 projects for owners, team leads and customers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A person says how it goes, not only a percentage; Shows when the last update is old; Writing an update takes one sentence
 - Costs: Worth nothing when nobody writes updates; About nine fit on a screen; The state is an opinion and can be too hopeful
 - Seen in: Linear, GitHub Projects
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/task-cards/project-card.html (add `?state=finished-and-empty`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/task-cards/previews/project-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/task-cards/previews/project-card-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/project-card.html (add `?state=finished-and-empty`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/previews/project-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/task-cards/previews/project-card-phone.jpg)
 
 ## Anatomy
 
@@ -76,7 +76,7 @@ One card per row. The small card is good for a list on the home screen. The proj
 
 ## Also consider
 
-- [Latest status update first](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/status-update-first.md) in Project home pages: The newest signed update is the page: On track or At risk, one sentence, the reasons.
-- [Status card](https://mj1618.github.io/handfeel-ui-library/index/types/cards/status-card.md) in Cards and containers: The state is the largest text, then what it means, then the one thing to do.
-- [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
-- Alternative to [Progress bar with done, doing and to do](https://mj1618.github.io/handfeel-ui-library/index/types/goals-pages/progress-in-parts.md) in Goals and project progress: One bar split into done, in progress, blocked and to do; press a part to see its tasks.
+- [Latest status update first](https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages/status-update-first.md) in Project home pages: The newest signed update is the page: On track or At risk, one sentence, the reasons.
+- [Status card](https://mj1618.github.io/handfeel-ux-library/index/types/cards/status-card.md) in Cards and containers: The state is the largest text, then what it means, then the one thing to do.
+- [Card grids](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
+- Alternative to [Progress bar with done, doing and to do](https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages/progress-in-parts.md) in Goals and project progress: One bar split into done, in progress, blocked and to do; press a part to see its tasks.

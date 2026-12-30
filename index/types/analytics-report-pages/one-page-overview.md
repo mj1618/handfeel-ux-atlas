@@ -3,7 +3,7 @@
 
 Figures, one chart and four ranked lists. Press a row and the whole page follows.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Owners and small teams who read the numbers themselves, without training
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing to choose before the first answer; One press on a figure or a row, and everything on the page follows; The four lists show at once which part moved
 - Costs: Shallow by choice: one part per list, five figures; On a phone the lists start a full screen below the figures, and the chart is out of sight while you press them; Everybody can filter it, so two people may quote different figures
 - Seen in: Plausible Analytics
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/one-page-overview.html (add `?state=phone-only`, `?state=today`, `?state=new-shop`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/one-page-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/one-page-overview-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/analytics-report-pages/one-page-overview.html (add `?state=phone-only`, `?state=today`, `?state=new-shop`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/analytics-report-pages/previews/one-page-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/analytics-report-pages/previews/one-page-overview-phone.jpg)
 
 ## Anatomy
 
@@ -75,22 +75,22 @@ Sales gets the full width, the other four figures stand two by two. Lists follow
 ## The same job elsewhere
 
 - phone: The same page in one column, with the filter bar stuck to the top.
-- tablet: Draw across the days with a finger and every figure counts just those days. See [Figures on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/stat-tiles-on-tablet/component.json): Draw across the days with a finger, two fingers or a pencil, and every figure counts just those days. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/stat-tiles-on-tablet/)
-- watch: One figure per screen with its change, the crown goes to the next. See [Figures on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/)
-- tv: Only the figures, large, with no lists and nothing to press. See [Figures on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/stat-tiles-on-tv/)
+- tablet: Draw across the days with a finger and every figure counts just those days. See [Figures on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/stat-tiles-on-tablet/component.json): Draw across the days with a finger, two fingers or a pencil, and every figure counts just those days. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/stat-tiles-on-tablet/)
+- watch: One figure per screen with its change, the crown goes to the next. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/)
+- tv: Only the figures, large, with no lists and nothing to press. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/)
 - email: Monday mail with the five figures, their changes and the part that moved most.
 
 ## Also consider
 
-- [Cross-filter dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/press-to-narrow.md) in Dashboards: Press a bar in one chart and all the other charts show only that.
-- [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
-- [Metric explorer](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-explorer.md): Pick a measure, a split and limits at the side. One large chart answers.
-- [Metric tree](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-tree.md): One figure splits into its causes, column by column, the largest first.
-- [Metric tabs over a chart](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/tiles-switch-the-chart.md) in Figures and stat tiles: Press a number and the large chart below switches to it.
-- [Filterable analytics overview](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen/filterable-analytics-overview.md) in Analytics screens: Four figures, one chart and four lists; press any row to narrow the whole page.
-- Alternative to [Report menu with standard reports](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/report-menu.md): A list of named reports at the side. Each one has the same chart and table.
-- Alternative to [Summary by question](https://mj1618.github.io/handfeel-ui-library/index/types/form-responses/question-summary.md) in Form and survey responses: One block per question, in the order of the form, each with a chart and who skipped it.
-- Alternative to [Goals scorecard](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/goals-scorecard.md): One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
+- [Cross-filter dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/press-to-narrow.md) in Dashboards: Press a bar in one chart and all the other charts show only that.
+- [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
+- [Metric explorer](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/metric-explorer.md): Pick a measure, a split and limits at the side. One large chart answers.
+- [Metric tree](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/metric-tree.md): One figure splits into its causes, column by column, the largest first.
+- [Metric tabs over a chart](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/tiles-switch-the-chart.md) in Figures and stat tiles: Press a number and the large chart below switches to it.
+- [Filterable analytics overview](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-screen/filterable-analytics-overview.md) in Analytics screens: Four figures, one chart and four lists; press any row to narrow the whole page.
+- Alternative to [Report menu with standard reports](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/report-menu.md): A list of named reports at the side. Each one has the same chart and table.
+- Alternative to [Summary by question](https://mj1618.github.io/handfeel-ux-library/index/types/form-responses/question-summary.md) in Form and survey responses: One block per question, in the order of the form, each with a chart and who skipped it.
+- Alternative to [Goals scorecard](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/goals-scorecard.md): One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
 
 ## Tested by agents, not by people
 

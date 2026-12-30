@@ -3,7 +3,7 @@
 
 A dated list shows every step after the order, and marks the ones you have to do.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Bookings, applications, made-to-order goods and anything that takes days and has more than one step
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers the questions people phone about, each beside its date; Your own steps stand out from what the shop does; Holds goods and appointments in one list, in the order of time
 - Costs: Every date is a promise that somebody has to keep or correct; Long on a phone: items, total and receipt come after every step; A receipt is only a button at the end
 - Seen in: GOV.UK (what happens next is a required part), Citizens and visa services described by Nielsen Norman Group, Tour and food orders shown by Baymard Institute
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/what-happens-next.html (add `?state=action-needed`, `?state=later`, `?state=slipped`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/what-happens-next.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/what-happens-next-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/order-confirmation-pages/what-happens-next.html (add `?state=action-needed`, `?state=later`, `?state=slipped`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-confirmation-pages/previews/what-happens-next.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-confirmation-pages/previews/what-happens-next-phone.jpg)
 
 ## Anatomy
 
@@ -90,15 +90,15 @@ One column. The date moves above each title, on one line with the time, and the 
 
 ## Also consider
 
-- [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md): The thank-you page later shows packing, shipping and delivery at the same address.
-- [Receipt confirmation page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/receipt-confirmation.md): The page is the receipt: number, items, tax and address on one sheet you can print.
-- [Confirmation with ticket or download](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-with-ticket.md): Your tickets with their codes, or your download, are right on the page.
-- [Thank-you page with add-on offer](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-with-one-next-offer.md): After the order facts comes one extra that you add or decline with one press.
-- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
-- [Timeline with upcoming events](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
-- Alternative to [Page with a reference](https://mj1618.github.io/handfeel-ui-library/index/types/form-sent-pages/page-with-a-reference.md) in Form sent and thank-you pages: A page says it is sent, gives a number to keep, and says what happens by which day.
-- Alternative to [Find one booking by its number](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/find-by-reference.md) in My bookings and trips pages: No account: type the booking number and last name, and that one booking opens.
-- Alternative to [Confirmation with order editing](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-with-order-editing.md): Each part of the order has a Change button until packing starts: size, quantity, address, day.
+- [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md): The thank-you page later shows packing, shipping and delivery at the same address.
+- [Receipt confirmation page](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/receipt-confirmation.md): The page is the receipt: number, items, tax and address on one sheet you can print.
+- [Confirmation with ticket or download](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/confirmation-with-ticket.md): Your tickets with their codes, or your download, are right on the page.
+- [Thank-you page with add-on offer](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/confirmation-with-one-next-offer.md): After the order facts comes one extra that you add or decline with one press.
+- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
+- [Timeline with upcoming events](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
+- Alternative to [Page with a reference](https://mj1618.github.io/handfeel-ux-library/index/types/form-sent-pages/page-with-a-reference.md) in Form sent and thank-you pages: A page says it is sent, gives a number to keep, and says what happens by which day.
+- Alternative to [Find one booking by its number](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/find-by-reference.md) in My bookings and trips pages: No account: type the booking number and last name, and that one booking opens.
+- Alternative to [Confirmation with order editing](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/confirmation-with-order-editing.md): Each part of the order has a Change button until packing starts: size, quantity, address, day.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Says until when, what still works, and opens by itself when it is over.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/error-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Planned work and long overload of the whole service
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People can plan, because there is a time; Nobody sits pressing reload; Looking up and drafting go on during the work
 - Costs: Has to run apart from the thing that is down; Somebody must keep the time and the updates true; The copy on the device has to be prepared before the work begins
 - Seen in: GOV.UK (service unavailable pattern)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/down-for-work.html (add `?state=longer`, `?state=back`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/down-for-work.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/down-for-work-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/error-pages/down-for-work.html (add `?state=longer`, `?state=back`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/error-pages/previews/down-for-work.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/error-pages/previews/down-for-work-phone.jpg)
 
 ## Anatomy
 
@@ -80,19 +80,19 @@ One column, the status box directly under the text with its button at full width
 
 ## The same job elsewhere
 
-- phone: The app stays open with the last copy, a line on top says until when, and new entries wait to be sent. See [Offline queue indicator](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/waiting-to-send.md) in Offline, sync and live presence: “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
-- web: The notice some days before, with the same time and the same words. See [Planned maintenance banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
+- phone: The app stays open with the last copy, a line on top says until when, and new entries wait to be sent. See [Offline queue indicator](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence/waiting-to-send.md) in Offline, sync and live presence: “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
+- web: The notice some days before, with the same time and the same words. See [Planned maintenance banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
 - kiosk: Full screen in large type: what is closed, until when, and the nearest machine that works.
 - tv: "Back at about 2:30 pm" over a still picture; it returns to the programme by itself.
 
 ## Also consider
 
-- [Simple error page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/simple-error-page.md): One heading, one line of help and a button back to the dashboard.
-- [Planned maintenance banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
-- [500 page with retry and saved work](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/broken-try-again.md): Shows your unsaved work, keeps it, and tries again by itself.
-- Alternative to [Coming soon page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/coming-soon-page.md) in Landing pages: Says what is coming and on which day, and offers one email when it opens.
-- Alternative to [Service start page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/service-start-page.md) in Landing pages: Plain text says what it does, time, cost and what you need, then one Start button.
-- Alternative to [Incident timeline page](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/incident-timeline-page.md) in Service status pages: One problem fills the page: the latest news, what still works, and every update by time.
+- [Simple error page](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/simple-error-page.md): One heading, one line of help and a button back to the dashboard.
+- [Planned maintenance banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
+- [500 page with retry and saved work](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/broken-try-again.md): Shows your unsaved work, keeps it, and tries again by itself.
+- Alternative to [Coming soon page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/coming-soon-page.md) in Landing pages: Says what is coming and on which day, and offers one email when it opens.
+- Alternative to [Service start page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/service-start-page.md) in Landing pages: Plain text says what it does, time, cost and what you need, then one Start button.
+- Alternative to [Incident timeline page](https://mj1618.github.io/handfeel-ux-library/index/types/status-pages/incident-timeline-page.md) in Service status pages: One problem fills the page: the latest news, what still works, and every update by time.
 
 ## Tested by agents, not by people
 

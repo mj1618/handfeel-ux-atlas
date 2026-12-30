@@ -3,7 +3,7 @@
 
 One line of text above the heading: "Step 2 of 4". Nothing else.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/step-indicators.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/step-indicators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phones, one question per page, narrow dialogs and sheets, and anything with an honest total.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Fits everywhere and takes one line; Read out as it stands, no extra work; Works for 3 steps and for 30
 - Costs: Says how many, not what is coming; A total that changes looks like a broken promise; Easy to overlook
 - Seen in: GOV.UK Design System: "Question 3 of 9" above the heading, U.S. Web Design System: step and total beside the heading, MUI, mobile stepper with text
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/step-indicators/step-x-of-y.html (add `?state=first`, `?state=problem`, `?state=many-steps`, `?state=last-step`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/step-indicators/previews/step-x-of-y.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/step-indicators/previews/step-x-of-y-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/step-indicators/step-x-of-y.html (add `?state=first`, `?state=problem`, `?state=many-steps`, `?state=last-step`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/step-indicators/previews/step-x-of-y.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/step-indicators/previews/step-x-of-y-phone.jpg)
 
 ## Anatomy
 
@@ -71,14 +71,14 @@ The same. With a top bar, it can stand there as a second line under the name of 
 ## The same job elsewhere
 
 - phone: The same, often in the top bar.
-- desktop: With room, show the names of all steps. See [Numbered stepper](https://mj1618.github.io/handfeel-ui-library/index/types/step-indicators/numbered-steps.md): Numbered circles in a row, joined by a line: done, current and still to come.
+- desktop: With room, show the names of all steps. See [Numbered stepper](https://mj1618.github.io/handfeel-ux-library/index/types/step-indicators/numbered-steps.md): Numbered circles in a row, joined by a line: done, current and still to come.
 - watch: One line, "2 of 4", above the title. A ring around the edge can carry the same share. No row of steps: there is no room.
 - tv: The same line above the title, at 24 px or more.
 - voice: Said at the start of each step: "Second of four: who is your contact?".
 
 ## Also consider
 
-- [Progress bar](https://mj1618.github.io/handfeel-ui-library/index/types/step-indicators/progress-bar-steps.md): A bar that fills as you go, with a percentage or the time that is left.
-- [Numbered stepper](https://mj1618.github.io/handfeel-ui-library/index/types/step-indicators/numbered-steps.md): Numbered circles in a row, joined by a line: done, current and still to come.
-- [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
-- Alternative to [Dots](https://mj1618.github.io/handfeel-ui-library/index/types/step-indicators/dots.md): One dot for each screen, the current one filled. Swipe, or press a dot.
+- [Progress bar](https://mj1618.github.io/handfeel-ux-library/index/types/step-indicators/progress-bar-steps.md): A bar that fills as you go, with a percentage or the time that is left.
+- [Numbered stepper](https://mj1618.github.io/handfeel-ux-library/index/types/step-indicators/numbered-steps.md): Numbered circles in a row, joined by a line: done, current and still to come.
+- [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- Alternative to [Dots](https://mj1618.github.io/handfeel-ux-library/index/types/step-indicators/dots.md): One dot for each screen, the current one filled. Swipe, or press a dot.

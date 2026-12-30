@@ -3,7 +3,7 @@
 
 Tabs pick one column. Each card has a button that sends it to the next.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/kanban.md
 Rebuild it with the product's own components. 
 
 - Best for: Phones and narrow side panels, for people who update a few tasks between other work.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One tap to move a task on; Titles, dates and names are readable without zooming; The tabs still show how much is in each column
 - Costs: Never shows two columns together: finding one person's tasks means opening every tab; Moving back or far ahead takes a menu; A button on every card makes cards tall
 - Seen in: KanbanFlow
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/one-column-at-a-time.html (add `?state=moved`, `?state=empty`, `?state=last-column`, `?state=add-card`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/previews/one-column-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/previews/one-column-at-a-time-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/kanban/one-column-at-a-time.html (add `?state=moved`, `?state=empty`, `?state=last-column`, `?state=add-card`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/kanban/previews/one-column-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/kanban/previews/one-column-at-a-time-phone.jpg)
 
 ## Anatomy
 
@@ -79,22 +79,22 @@ Made for it. Tabs are 48 px high, the send button has a 44 px target, and the no
 
 ## The same job elsewhere
 
-- phone: The native version, with a sheet to choose the column. See [Board on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/kanban-on-phone/component.json): One column fills the screen; hold a card and all four columns rise under your thumb to drop it on. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/kanban-on-phone/)
-- watch: The same button, for the one task you are on. See [Board on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/kanban-on-watch/component.json): Your own cards, one per screen: send each to the next column with one press, or say it is stuck. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/kanban-on-watch/)
-- desktop: All columns side by side once there is room for them. See [Kanban board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/columns-and-cards.md): One column per status, one card per task. Drag a card to move it on.
-- foldable: A second column appears when it is opened. See [Board on a foldable](https://mj1618.github.io/handfeel-ui-library/components/foldable/kanban-on-foldable/component.json): Two columns at a time, one on each side of the crease: a press sends a card across to the other half. [Demo](https://mj1618.github.io/handfeel-ui-library/components/foldable/kanban-on-foldable/)
-- tablet: Several columns at once in landscape. See [Board on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/kanban-on-tablet/)
-- Equivalent to [Table, board and calendar switcher](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-board-and-calendar-switcher.md) in List pages (index pages): Show the same filtered records as a table, a board or a calendar.
-- Equivalent to [Team board with task panel](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/team-board-with-task-panel.md) in Project management pages: Tasks as cards in status columns; the one you press opens beside the board.
+- phone: The native version, with a sheet to choose the column. See [Board on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/kanban-on-phone/component.json): One column fills the screen; hold a card and all four columns rise under your thumb to drop it on. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/kanban-on-phone/)
+- watch: The same button, for the one task you are on. See [Board on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/kanban-on-watch/component.json): Your own cards, one per screen: send each to the next column with one press, or say it is stuck. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/kanban-on-watch/)
+- desktop: All columns side by side once there is room for them. See [Kanban board](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/columns-and-cards.md): One column per status, one card per task. Drag a card to move it on.
+- foldable: A second column appears when it is opened. See [Board on a foldable](https://mj1618.github.io/handfeel-ux-library/components/foldable/kanban-on-foldable/component.json): Two columns at a time, one on each side of the crease: a press sends a card across to the other half. [Demo](https://mj1618.github.io/handfeel-ux-library/components/foldable/kanban-on-foldable/)
+- tablet: Several columns at once in landscape. See [Board on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/)
+- Equivalent to [Table, board and calendar switcher](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/table-board-and-calendar-switcher.md) in List pages (index pages): Show the same filtered records as a table, a board or a calendar.
+- Equivalent to [Team board with task panel](https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen/team-board-with-task-panel.md) in Project management pages: Tasks as cards in status columns; the one you press opens beside the board.
 
 ## Also consider
 
-- [Kanban board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/columns-and-cards.md): One column per status, one card per task. Drag a card to move it on.
-- [Swipe actions list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/swipe-for-the-usual.md) in Lists and feeds: Swipe a row right or left to deal with it. Buttons do the same, and Undo stays in the row.
-- [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
-- [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
-- [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md): Switch between sections of the same page or record.
-- Alternative to [Pipeline board](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/board-by-stage.md) in Sales pipelines: One column per stage with its total. Drag a deal to the next column.
+- [Kanban board](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/columns-and-cards.md): One column per status, one card per task. Drag a card to move it on.
+- [Swipe actions list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/swipe-for-the-usual.md) in Lists and feeds: Swipe a row right or left to deal with it. Buttons do the same, and Undo stays in the row.
+- [Task lists and task pages](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
+- [One-at-a-time review](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- [Tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs.md): Switch between sections of the same page or record.
+- Alternative to [Pipeline board](https://mj1618.github.io/handfeel-ux-library/index/types/pipelines/board-by-stage.md) in Sales pipelines: One column per stage with its total. Drag a deal to the next column.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 A small text box for the lines under your mail, with a shorter one for replies.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/mail-rules.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Personal mail and small teams, where everybody writes their own.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Full freedom, and everybody knows a text box; Different signatures for new mail and replies; Quick to build on the editor you already have
 - Costs: Everybody's looks different; Pasted signatures bring broken formatting and huge pictures; Changes to the phone number are made one person at a time
 - Seen in: Gmail, Outlook
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-rules/signature-editor.html (add `?state=reply`, `?state=empty`, `?state=big-picture`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-rules/previews/signature-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-rules/previews/signature-editor-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/signature-editor.html (add `?state=reply`, `?state=empty`, `?state=big-picture`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/signature-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-rules/previews/signature-editor-phone.jpg)
 
 ## Anatomy
 
@@ -78,5 +78,5 @@ One column: names, box, choices, preview. Bold, italic, link and picture stay in
 
 ## Also consider
 
-- [Company signature builder](https://mj1618.github.io/handfeel-ui-library/index/types/mail-rules/signature-builder.md): Fill in your name and phone; layout, logo and legal line come from the company.
-- [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.
+- [Company signature builder](https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules/signature-builder.md): Fill in your name and phone; layout, logo and legal line come from the company.
+- [Text and block editors](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.

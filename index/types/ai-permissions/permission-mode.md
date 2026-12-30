@@ -3,7 +3,7 @@
 
 A menu in the message box sets the whole chat: only suggest, ask first, or act without asking.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions.md
 Rebuild it with the product's own components. 
 
 - Best for: People who work with an assistant for hours, on jobs with different risk.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One press takes away a series of questions; The mode is always in sight, beside the words you send; Can be changed while the work runs
 - Costs: Coarse: one setting for very different actions; People forget that the fast mode is on; You must sort every action into safe or always asked; In the fast mode nothing can be corrected before it is out
 - Seen in: Claude Code, Claude in Chrome, ChatGPT (per app)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/permission-mode.html (add `?state=asking`, `?state=only-suggest`, `?state=without-asking`, `?state=switched-off`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/permission-mode.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/permission-mode-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-permissions/permission-mode.html (add `?state=asking`, `?state=only-suggest`, `?state=without-asking`, `?state=switched-off`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-permissions/previews/permission-mode.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-permissions/previews/permission-mode-phone.jpg)
 
 ## Anatomy
 
@@ -80,20 +80,20 @@ The menu comes up from the bottom with rows at least 56 px high. In the steps, S
 
 ## The same job elsewhere
 
-- terminal: Read the plan, then choose how much freedom it gets to carry it out. There a key cycles the modes. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ui-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/plan-approval-prompt/)
-- phone: One line through a list of doubts: above it the assistant asks, below it goes ahead. See [Ask-or-Guess Line](https://mj1618.github.io/handfeel-ui-library/components/phone/ask-or-guess-line/component.json): Slide a line through an assistant's doubts: above it, it must ask you; below it, it may guess. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/ask-or-guess-line/)
+- terminal: Read the plan, then choose how much freedom it gets to carry it out. There a key cycles the modes. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/)
+- phone: One line through a list of doubts: above it the assistant asks, below it goes ahead. See [Ask-or-Guess Line](https://mj1618.github.io/handfeel-ux-library/components/phone/ask-or-guess-line/component.json): Slide a line through an assistant's doubts: above it, it must ask you; below it, it may guess. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/ask-or-guess-line/)
 - voice: “For the next ten minutes, do not ask me about emails.” It repeats the rule and the end time.
 - car: Always Only suggest while driving. The rest waits until the car is parked.
 
 ## Also consider
 
-- [Allow once or always](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/allow-once-or-always.md): A small question in the chat: allow this action once, always, or not at all.
-- [Autonomy level per task](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/autonomy-per-task.md) in Roles and permissions: Choose per task whether the assistant acts alone, tells you, asks first or never does it.
-- [Prompt box](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/standard-prompt-box.md) in Prompt boxes: A box that grows as you type, takes files, and swaps Send for Stop while it works.
-- [Approve a whole plan](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-to-the-whole-plan.md) in Approvals: A list of steps gets one yes. Untick what you do not want; final steps are marked.
-- Alternative to [Model picker](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/model-picker.md) in Prompt boxes: A small menu in the box: Automatic, Fast, Balanced or Thorough, each with what it is good for.
-- Alternative to [Settings with a test chat](https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup/settings-with-test-chat.md) in AI assistant setup: Settings on the left, a chat on the right that already uses them.
-- Alternative to [AI access by team](https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings/ai-access-by-team.md) in AI settings: A table of functions and teams: a company rule for all, or a switch for each team.
+- [Allow once or always](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/allow-once-or-always.md): A small question in the chat: allow this action once, always, or not at all.
+- [Autonomy level per task](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/autonomy-per-task.md) in Roles and permissions: Choose per task whether the assistant acts alone, tells you, asks first or never does it.
+- [Prompt box](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/standard-prompt-box.md) in Prompt boxes: A box that grows as you type, takes files, and swaps Send for Stop while it works.
+- [Approve a whole plan](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-to-the-whole-plan.md) in Approvals: A list of steps gets one yes. Untick what you do not want; final steps are marked.
+- Alternative to [Model picker](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/model-picker.md) in Prompt boxes: A small menu in the box: Automatic, Fast, Balanced or Thorough, each with what it is good for.
+- Alternative to [Settings with a test chat](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/settings-with-test-chat.md) in AI assistant setup: Settings on the left, a chat on the right that already uses them.
+- Alternative to [AI access by team](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/ai-access-by-team.md) in AI settings: A table of functions and teams: a company rule for all, or a switch for each team.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Levels side by side. Each card says what it adds to the one before.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ticket-pickers.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ticket-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Festivals, conferences, tours and shows where some people pay more for more.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: What more money buys is clear at a glance; The higher levels get real attention; One choice for the whole group
 - Costs: Everybody in the order gets the same level; Much text, and three tall cards on a phone; Works for two to four levels only
 - Seen in: Evey
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/ticket-pickers/ticket-levels-as-cards.html (add `?state=chosen`, `?state=vip-sold-out`, `?state=not-enough-left`, `?state=held`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/ticket-pickers/previews/ticket-levels-as-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/ticket-pickers/previews/ticket-levels-as-cards-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/ticket-pickers/ticket-levels-as-cards.html (add `?state=chosen`, `?state=vip-sold-out`, `?state=not-enough-left`, `?state=held`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/ticket-pickers/previews/ticket-levels-as-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/ticket-pickers/previews/ticket-levels-as-cards-phone.jpg)
 
 ## Anatomy
 
@@ -74,6 +74,6 @@ Cards under each other, cheapest first, with less space inside. Total and button
 
 ## Also consider
 
-- [Pricing and plan pickers](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md): Let someone compare plans, see the full price and choose or change one.
-- [Ticket types with quantity buttons](https://mj1618.github.io/handfeel-ui-library/index/types/ticket-pickers/rows-with-counters.md): One row for each kind: who it is for, the price, and minus and plus. The total follows.
-- Alternative to [Area first, then seats](https://mj1618.github.io/handfeel-ui-library/index/types/seat-maps/area-then-seats.md) in Seat, desk and room finders: Pick a part of the venue by price and view, then seats or a table in it.
+- [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers.md): Let someone compare plans, see the full price and choose or change one.
+- [Ticket types with quantity buttons](https://mj1618.github.io/handfeel-ux-library/index/types/ticket-pickers/rows-with-counters.md): One row for each kind: who it is for, the price, and minus and plus. The total follows.
+- Alternative to [Area first, then seats](https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps/area-then-seats.md) in Seat, desk and room finders: Pick a part of the venue by price and view, then seats or a table in it.

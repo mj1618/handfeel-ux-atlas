@@ -3,7 +3,7 @@
 
 One email field that says what comes and how often, and confirms in the same place.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action.md
 Rebuild it with the product's own components. 
 
 - Best for: News, dates, new articles and waiting lists, for people who are not ready to buy
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One field, and nothing else is asked; People can read an issue before they give an address; Wrong addresses and robots never get onto the list
 - Costs: The link in the inbox is an extra step, and some never press it; It only pays off if somebody writes the issues; Draws people away from the main button when both stand side by side
 - Seen in: Mailchimp (link to confirm), HyperUI (newsletter block), Shopify (one email field at the end of the pricing page)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/mail-field.html (add `?state=wrong`, `?state=not-sent`, `?state=sent`, `?state=already`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/previews/mail-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/previews/mail-field-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/calls-to-action/mail-field.html (add `?state=wrong`, `?state=not-sent`, `?state=sent`, `?state=already`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/calls-to-action/previews/mail-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/calls-to-action/previews/mail-field-phone.jpg)
 
 ## Anatomy
 
@@ -81,14 +81,14 @@ One column: words, field, button at full width, then the small print. The error 
 
 ## Also consider
 
-- [Slide-in newsletter sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/slide-in-sign-up.md): A small card slides into the corner once you have read most of the page. Reading goes on.
-- [Remind me later](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/remind-me-later.md): Beside the main button, "Not today?" sends one reminder on the day you pick, then forgets you.
-- [Lead capture page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
-- [Newsletter archive with sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/newsletter-archive-with-sign-up.md) in Blog and news front pages: Read the latest issue in full beside the sign-up form, with past issues below.
-- [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md): Let someone type text, with help and clear errors.
-- Alternative to [Coming soon page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/coming-soon-page.md) in Landing pages: Says what is coming and on which day, and offers one email when it opens.
-- Alternative to [Pop-up builder with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/journey-builders/popup-builder.md) in Customer journey builders: Choose a shape, write the words in the pop-up itself, and see it on a page for computer and phone.
-- Alternative to [Swap contact details both ways](https://mj1618.github.io/handfeel-ui-library/index/types/staff-profile-pages/swap-contact-details.md) in Staff profile pages: Their card on the left, yours on the right; one press sends both.
+- [Slide-in newsletter sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/slide-in-sign-up.md): A small card slides into the corner once you have read most of the page. Reading goes on.
+- [Remind me later](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/remind-me-later.md): Beside the main button, "Not today?" sends one reminder on the day you pick, then forgets you.
+- [Lead capture page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
+- [Newsletter archive with sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages/newsletter-archive-with-sign-up.md) in Blog and news front pages: Read the latest issue in full beside the sign-up form, with past issues below.
+- [Text fields](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields.md): Let someone type text, with help and clear errors.
+- Alternative to [Coming soon page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/coming-soon-page.md) in Landing pages: Says what is coming and on which day, and offers one email when it opens.
+- Alternative to [Pop-up builder with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/journey-builders/popup-builder.md) in Customer journey builders: Choose a shape, write the words in the pop-up itself, and see it on a page for computer and phone.
+- Alternative to [Swap contact details both ways](https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages/swap-contact-details.md) in Staff profile pages: Their card on the left, yours on the right; one press sends both.
 
 ## Tested by agents, not by people
 

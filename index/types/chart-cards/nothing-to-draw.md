@@ -3,7 +3,7 @@
 
 Where the chart would be, the card says why there is none and what to do.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/chart-cards.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every chart card: new accounts, quiet periods, missing rights, broken connections
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody takes a failure for zero sales; Each case has its own way on; Nothing jumps when the chart arrives
 - Costs: Six cases to write and to test; The product has to know which case it is; Several empty cards on one page look like a fault
 - Seen in: Supabase
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/chart-cards/nothing-to-draw.html (add `?state=loading`, `?state=recovered`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/chart-cards/previews/nothing-to-draw.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/chart-cards/previews/nothing-to-draw-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/chart-cards/nothing-to-draw.html (add `?state=loading`, `?state=recovered`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-cards/previews/nothing-to-draw.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-cards/previews/nothing-to-draw-phone.jpg)
 
 ## Anatomy
 
@@ -71,12 +71,12 @@ The same cards below each other, in the same height as a chart card has there.
 ## The same job elsewhere
 
 - phone: The same words, button at full width.
-- tv: Nobody presses: the last figures stay with their time, and a line says that it keeps trying. See [Wall display dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
+- tv: Nobody presses: the last figures stay with their time, and a line says that it keeps trying. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 - watch: The last value with its age: "2 h ago".
 
 ## Also consider
 
-- [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md): Tell people why nothing is here, and what to do next.
-- [Stale content while refreshing](https://mj1618.github.io/handfeel-ui-library/index/types/loading/keep-the-old.md) in Loading states: The old rows stay on screen, greyed out, until the new rows replace them.
-- [Skeleton screen](https://mj1618.github.io/handfeel-ui-library/index/types/loading/shape-of-the-page.md) in Loading states: Grey bars in the shape of the content, until the content takes their place.
-- Alternative to [Gap for missing data](https://mj1618.github.io/handfeel-ui-library/index/types/chart-parts/missing-data.md) in Chart axes, gaps, limits and marked periods: The line stops where nothing is known; press the hatched gap to see why and fetch the days.
+- [Empty states](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states.md): Tell people why nothing is here, and what to do next.
+- [Stale content while refreshing](https://mj1618.github.io/handfeel-ux-library/index/types/loading/keep-the-old.md) in Loading states: The old rows stay on screen, greyed out, until the new rows replace them.
+- [Skeleton screen](https://mj1618.github.io/handfeel-ux-library/index/types/loading/shape-of-the-page.md) in Loading states: Grey bars in the shape of the content, until the content takes their place.
+- Alternative to [Gap for missing data](https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts/missing-data.md) in Chart axes, gaps, limits and marked periods: The line stops where nothing is known; press the hatched gap to see why and fetch the days.

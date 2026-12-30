@@ -3,7 +3,7 @@
 
 Choose an area first: each has a sentence, usual rent and travel time to the centre.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: People new to a city or region, and visitors who arrive from a web search for an area
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers "where should I look", which a map of pins does not; Every area is a page with its own address, to share and to be found by; Quiet and simple on a phone: links and one still map
 - Costs: One step more before the first home; Somebody has to write the areas and keep them true; Borders are arguable, and a home across the street belongs to another page; Comparing across areas needs a separate list of everything; On a phone the map is small and still: good for the overview, not for finding the home next door
 - Seen in: Trulia Neighborhoods, Marshall White suburb profiles
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/browse-by-area-page.html (add `?state=area-open`, `?state=empty-area`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/browse-by-area-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/browse-by-area-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/map-search-pages/browse-by-area-page.html (add `?state=area-open`, `?state=empty-area`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/map-search-pages/previews/browse-by-area-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/map-search-pages/previews/browse-by-area-page-phone.jpg)
 
 ## Anatomy
 
@@ -80,9 +80,9 @@ One column: title, still map of 270 px that only reacts to taps, key, cards. The
 
 ## Also consider
 
-- [Category directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/category-directory.md) in Directory pages: Shows every category with its count. Pick one to see the entries.
-- [Split map and list](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/split-map-and-list.md): List on the left, map on the right. Point at a home and its pin lights up.
-- [Travel-time search](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/travel-time-search.md): Say where you need to be and how fast. The map shows every place that works.
+- [Category directory](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/category-directory.md) in Directory pages: Shows every category with its count. Pick one to see the entries.
+- [Split map and list](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/split-map-and-list.md): List on the left, map on the right. Point at a home and its pin lights up.
+- [Travel-time search](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/travel-time-search.md): Say where you need to be and how fast. The map shows every place that works.
 
 ## Tested by agents, not by people
 

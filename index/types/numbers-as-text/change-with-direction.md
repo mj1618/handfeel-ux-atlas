@@ -3,7 +3,7 @@
 
 An arrow says up or down, then by how much and from what. Colour only marks what needs a look.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/numbers-as-text.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/numbers-as-text.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Figures people follow over time: sales, visits, costs, waiting times.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers "better or worse?" without a chart; The arrow works without colour, in print and for colour-blind people; Fits in a table column
 - Costs: A percentage hides the size: 14% of refunds is less money than 1% of sales; Somebody has to say for each figure whether more is good; One comparison can mislead: December against November
 - Seen in: Metabase (trend against the period before, a goal or another value)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/numbers-as-text/change-with-direction.html (add `?state=against-last-year`, `?state=in-dollars`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/numbers-as-text/previews/change-with-direction.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/numbers-as-text/previews/change-with-direction-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/numbers-as-text/change-with-direction.html (add `?state=against-last-year`, `?state=in-dollars`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/numbers-as-text/previews/change-with-direction.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/numbers-as-text/previews/change-with-direction-phone.jpg)
 
 ## Anatomy
 
@@ -78,6 +78,6 @@ The earlier figures leave the table. The comparison stays readable in the switch
 
 ## Also consider
 
-- [Stat with comparison](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
-- [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
-- [Stat with sparkline](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-with-its-shape.md) in Figures and stat tiles: A number with a small line chart of how it changed. Point at it to read a day.
+- [Stat with comparison](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
+- [Comparisons](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
+- [Stat with sparkline](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-with-its-shape.md) in Figures and stat tiles: A number with a small line chart of how it changed. Point at it to read a day.

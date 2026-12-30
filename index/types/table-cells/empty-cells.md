@@ -3,7 +3,7 @@
 
 A dash, "Not yet", "n/a", "No access" or an Add button says why there is no value.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/table-cells.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/table-cells.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tables with gaps for different reasons, above all where somebody has to fill or chase them.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody chases a value that is simply not due yet; A gap can be filled where it is noticed; Zero stays a real number
 - Costs: Somebody must know the reason for each gap, also in the data; Words and buttons in empty cells draw more attention than blanks
 - Seen in: Cloudscape uses a hyphen, Primer leaves the cell blank or says why
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/table-cells/empty-cells.html (add `?state=read-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-cells/previews/empty-cells.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/table-cells/previews/empty-cells-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/table-cells/empty-cells.html (add `?state=read-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/table-cells/previews/empty-cells.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/table-cells/previews/empty-cells-phone.jpg)
 
 ## Anatomy
 
@@ -70,12 +70,12 @@ The same words at the right of each label. Add, No access and the field are at l
 
 ## The same job elsewhere
 
-- phone: Leave rows without a value out of a record page; keep them only when they can be filled in. See [Tables on small screens](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
-- watch: Leave the line out. See [List on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/)
+- phone: Leave rows without a value out of a record page; keep them only when they can be filled in. See [Tables on small screens](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
+- watch: Leave the line out. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
 - voice: Say the reason in words: "not signed off yet".
 
 ## Also consider
 
-- [Inline cell editing](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
-- [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md): Tell people why nothing is here, and what to do next.
-- [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md): Show the details of one record, and let people correct them.
+- [Inline cell editing](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
+- [Empty states](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states.md): Tell people why nothing is here, and what to do next.
+- [Details and inline editing](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists.md): Show the details of one record, and let people correct them.

@@ -3,7 +3,7 @@
 
 Tick rows, and the header turns into a bar of actions for everything you selected.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md
 Rebuild it with the product's own components. 
 
 - Best for: Orders to ship, invoices to send, products to discount: the same step for many records
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Forty records in one go, across pages and searches; No action buttons in the way until something is ticked; Undo instead of a question before every action
 - Costs: A column of checkboxes on every row, all the time; Nobody finds the Shift range without being told; Every action needs an answer for records it does not fit; A selection made before a search is easy to forget, so the bar has to say what is out of sight; It answers nothing about the most or the total; add sorting by column when people ask that
 - Seen in: Shopify admin (Polaris index table), IBM Carbon data table
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/tick-and-act.html (add `?state=none`, `?state=all-on-page`, `?state=all-matching`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/tick-and-act.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/tick-and-act-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/tick-and-act.html (add `?state=none`, `?state=all-on-page`, `?state=all-matching`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/previews/tick-and-act.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/previews/tick-and-act-phone.jpg)
 
 ## Anatomy
 
@@ -85,19 +85,19 @@ Checkboxes stay on every row and a line 'All 25 on this page' stands above the l
 
 ## The same job elsewhere
 
-- phone: Press and hold a row or press Select to start choosing; the actions sit at the thumb. See [Bulk action bar with select all](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
+- phone: Press and hold a row or press Select to start choosing; the actions sit at the thumb. See [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
 - tablet: Drag two fingers down the list to choose a run, bar at the bottom.
 - tv: Avoid it. Offer the action for the whole list as one button.
 
 ## Also consider
 
-- [Simple table with clickable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/read-and-open.md): A plain table with few columns. Click anywhere in a row to open that record.
-- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
-- [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
-- [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
-- Alternative to [Full-width list](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/full-width-list.md) in Inbox pages: One line per message across the page; a message opens as its own page.
-- Alternative to [Selectable cards](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/select-several.md) in Card grids: Tick several cards, then use one bar to change them all.
-- Alternative to [Orders table for business buyers](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/orders-table-for-business-buyers.md) in Order history pages: A table with buyer, reference, status, total and invoice, to filter, tick and export.
+- [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/read-and-open.md): A plain table with few columns. Click anywhere in a row to open that record.
+- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
+- [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
+- [One-at-a-time review](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- Alternative to [Full-width list](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/full-width-list.md) in Inbox pages: One line per message across the page; a message opens as its own page.
+- Alternative to [Selectable cards](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/select-several.md) in Card grids: Tick several cards, then use one bar to change them all.
+- Alternative to [Orders table for business buyers](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages/orders-table-for-business-buyers.md) in Order history pages: A table with buyer, reference, status, total and invoice, to filter, tick and export.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Find a record, then press Cmd+K again to see everything you can do to it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/launchers.md
 Rebuild it with the product's own components. 
 
 - Best for: People who handle many records an hour and do different things to each: check in, call, move, remind.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Acts on a record without opening its page; The first list stays short, because actions are kept apart; Every action shows its key, so people grow faster
 - Costs: Two layers to understand; Each kind of record needs its own ordered list of actions; Many shortcuts to keep free of clashes
 - Seen in: Raycast
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/action-panel.html (add `?state=list`, `?state=move-to`, `?state=nothing-found`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/action-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/action-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/launchers/action-panel.html (add `?state=list`, `?state=move-to`, `?state=nothing-found`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/launchers/previews/action-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/launchers/previews/action-panel-phone.jpg)
 
 ## Anatomy
 
@@ -79,19 +79,19 @@ The launcher fills the screen. Each row has a dots button and the foot has a lar
 
 ## The same job elsewhere
 
-- desktop: The original form, as a launcher for the whole computer. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/)
-- phone: A long press on a person opens the same actions in a sheet. See [Quick actions sheet](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/phone-quick-actions.md): On a phone, one button opens a sheet with the most likely actions.
-- spatial: A few actions beside the hand, for the thing being looked at. See [Palm-Up Hand Menu](https://mj1618.github.io/handfeel-ui-library/components/spatial/palm-up-hand-menu/component.json): Turn your palm toward you for a three-button menu beside your hand, then pull it off to pin it in the air. [Demo](https://mj1618.github.io/handfeel-ui-library/components/spatial/palm-up-hand-menu/)
-- console: Hold a button, flick to the action, let go. See [Slow-Time Radial Wheel](https://mj1618.github.io/handfeel-ui-library/components/console/slow-time-radial-wheel/component.json): Hold a shoulder button to slow the world, flick to one of eight slots, cycle inside it, and release to equip. [Demo](https://mj1618.github.io/handfeel-ui-library/components/console/slow-time-radial-wheel/)
-- Equivalent to [Copy and reveal fields](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/copy-and-reveal.md) in Details and inline editing: Each value has a Copy button. Secrets stay hidden until you press Show.
+- desktop: The original form, as a launcher for the whole computer. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/)
+- phone: A long press on a person opens the same actions in a sheet. See [Quick actions sheet](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/phone-quick-actions.md): On a phone, one button opens a sheet with the most likely actions.
+- spatial: A few actions beside the hand, for the thing being looked at. See [Palm-Up Hand Menu](https://mj1618.github.io/handfeel-ux-library/components/spatial/palm-up-hand-menu/component.json): Turn your palm toward you for a three-button menu beside your hand, then pull it off to pin it in the air. [Demo](https://mj1618.github.io/handfeel-ux-library/components/spatial/palm-up-hand-menu/)
+- console: Hold a button, flick to the action, let go. See [Slow-Time Radial Wheel](https://mj1618.github.io/handfeel-ux-library/components/console/slow-time-radial-wheel/component.json): Hold a shoulder button to slow the world, flick to one of eight slots, cycle inside it, and release to equip. [Demo](https://mj1618.github.io/handfeel-ux-library/components/console/slow-time-radial-wheel/)
+- Equivalent to [Copy and reveal fields](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/copy-and-reveal.md) in Details and inline editing: Each value has a Copy button. Secrets stay hidden until you press Show.
 
 ## Also consider
 
-- [Command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md): Press Cmd+K, type a few letters, and open a page or start an action.
-- [Searchable menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/with-search-inside.md) in Menus: A search field on top of the menu. Type a few letters, press Enter.
-- [Row action with overflow menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/actions-on-the-row.md) in Menus: Each row shows its main action as a button, with the rest behind three dots.
-- Alternative to [Dropdown menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
-- Alternative to [Move-to dialog](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/pick-a-new-place.md) in Trees and reordering: Choose the new folder in a dialog, with recent ones first and the full path shown.
+- [Command palette](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/command-palette.md): Press Cmd+K, type a few letters, and open a page or start an action.
+- [Searchable menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/with-search-inside.md) in Menus: A search field on top of the menu. Type a few letters, press Enter.
+- [Row action with overflow menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/actions-on-the-row.md) in Menus: Each row shows its main action as a button, with the rest behind three dots.
+- Alternative to [Dropdown menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
+- Alternative to [Move-to dialog](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/pick-a-new-place.md) in Trees and reordering: Choose the new folder in a dialog, with recent ones first and the full path shown.
 
 ## Tested by agents, not by people
 

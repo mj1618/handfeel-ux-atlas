@@ -3,7 +3,7 @@
 
 Tabs that do not fit go into a More menu at the end of the row.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/tabs.md
 Rebuild it with the product's own components. 
 
 - Best for: Seven or more parts, or a width that changes, such as a page with a side panel
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Any number of parts on one line, at any width; The row settles on the parts a person really uses; The most used names are always in the same place
 - Costs: What is under More is seen by few and forgotten by many; Two presses for a hidden part the first time; The last place in the row changes, so it cannot be learned by position
 - Seen in: GitHub, Workday
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/rest-under-more.html (add `?state=all-fit`, `?state=picked-from-more`, `?state=problem-in-more`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/rest-under-more.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/rest-under-more-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/tabs/rest-under-more.html (add `?state=all-fit`, `?state=picked-from-more`, `?state=problem-in-more`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/tabs/previews/rest-under-more.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/tabs/previews/rest-under-more-phone.jpg)
 
 ## Anatomy
 
@@ -75,21 +75,21 @@ The same rule leaves three or four names and More at 390 px. The menu has 44 px 
 
 ## The same job elsewhere
 
-- phone: With ten parts or more, the plain list of names is easier on a phone than a menu. See [Vertical tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/down-the-side.md): Section names in a list on the left, with groups and a tick when complete.
+- phone: With ten parts or more, the plain list of names is easier on a phone than a menu. See [Vertical tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/down-the-side.md): Section names in a list on the left, with groups and a tick when complete.
 - tablet: Same rule. Upright shows fewer names than lying down, and turning keeps the open one in the row.
-- phone: The bottom bar version of the same idea, for the main areas of an app. See [Bottom tab bar with More](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bar-with-more.md) in Phone navigation: Four places in the bar, the rest in a sheet under More. You choose which four.
+- phone: The bottom bar version of the same idea, for the main areas of an app. See [Bottom tab bar with More](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/bar-with-more.md) in Phone navigation: Four places in the bar, the rest in a sheet under More. You choose which four.
 - tv: Do not hide any: the row scrolls with the focus.
-- desktop: The same folding for buttons. See [Overflow toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/folds-into-more.md) in Toolbars and menu bars: When the row gets narrow, the least used tools move into a More menu.
+- desktop: The same folding for buttons. See [Overflow toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars/folds-into-more.md) in Toolbars and menu bars: When the row gets narrow, the least used tools move into a More menu.
 
 ## Also consider
 
-- [Horizontal tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/in-one-row.md): Section names in one row; press one to show its content below.
-- [Vertical tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/down-the-side.md): Section names in a list on the left, with groups and a tick when complete.
-- [Overflow toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/folds-into-more.md) in Toolbars and menu bars: When the row gets narrow, the least used tools move into a More menu.
-- [Bottom tab bar with More](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bar-with-more.md) in Phone navigation: Four places in the bar, the rest in a sheet under More. You choose which four.
-- Alternative to [Saved view tabs](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-as-tabs.md) in Saved views and columns: Saved views stand as tabs above the table. A dot marks one you changed.
-- Alternative to [Priority-plus navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/keeps-the-important.md) in Navbars: Links that do not fit move into a More menu, least used first.
-- Alternative to [Segmented control that becomes a dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/folds-to-a-menu.md) in Segmented controls and toggles: A row of choices when there is room; one dropdown button when there is not.
+- [Horizontal tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/in-one-row.md): Section names in one row; press one to show its content below.
+- [Vertical tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/down-the-side.md): Section names in a list on the left, with groups and a tick when complete.
+- [Overflow toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars/folds-into-more.md) in Toolbars and menu bars: When the row gets narrow, the least used tools move into a More menu.
+- [Bottom tab bar with More](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/bar-with-more.md) in Phone navigation: Four places in the bar, the rest in a sheet under More. You choose which four.
+- Alternative to [Saved view tabs](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/views-as-tabs.md) in Saved views and columns: Saved views stand as tabs above the table. A dot marks one you changed.
+- Alternative to [Priority-plus navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/keeps-the-important.md) in Navbars: Links that do not fit move into a More menu, least used first.
+- Alternative to [Segmented control that becomes a dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls/folds-to-a-menu.md) in Segmented controls and toggles: A row of choices when there is room; one dropdown button when there is not.
 
 ## Tested by agents, not by people
 

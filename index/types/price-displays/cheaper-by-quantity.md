@@ -3,7 +3,7 @@
 
 A small table of prices by quantity; your step is marked, the next one is named.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/price-displays.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/price-displays.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Office supplies, packaging, print, parts, wholesale, licences by the seat
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: All steps are in view before choosing; Warns when buying more costs less; One press to the next step
 - Costs: Takes the room of four or five lines; Too much for a product card; Can push people to buy what they do not need
 - Seen in: Adobe Commerce
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/price-displays/cheaper-by-quantity.html (add `?state=more-costs-less`, `?state=lowest-price`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/price-displays/previews/cheaper-by-quantity.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/price-displays/previews/cheaper-by-quantity-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/price-displays/cheaper-by-quantity.html (add `?state=more-costs-less`, `?state=lowest-price`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/price-displays/previews/cheaper-by-quantity.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/price-displays/previews/cheaper-by-quantity-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ The table keeps its three columns, with lines of 46 px. The next step stands rig
 
 ## Also consider
 
-- [Quick order form](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/by-code-and-amount.md) in Product lists and shop filters: Type a code and a quantity per line, paste a list, or load an earlier order.
-- [Spend and save progress bar](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/spend-and-save.md) in Promotion and sale sections: A bar shows how much more to spend for the next reward, with products that get you there.
-- [Pricing calculator](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/say-how-much-you-use.md) in Pricing and plan pickers: Enter your team size and see the cheapest plan and its full price.
+- [Quick order form](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/by-code-and-amount.md) in Product lists and shop filters: Type a code and a quantity per line, paste a list, or load an earlier order.
+- [Spend and save progress bar](https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections/spend-and-save.md) in Promotion and sale sections: A bar shows how much more to spend for the next reward, with products that get you there.
+- [Pricing calculator](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/say-how-much-you-use.md) in Pricing and plan pickers: Enter your team size and see the cheapest plan and its full price.

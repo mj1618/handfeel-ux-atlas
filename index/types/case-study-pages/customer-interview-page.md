@@ -3,7 +3,7 @@
 
 Questions and answers in the customer’s words, with a film that follows the text.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Services where people buy trust: advice, care, teaching, agencies, and customers who speak well
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The most believable: a face, a name and an own voice; The questions work as headings, so people jump to theirs; Can say what went wrong without sounding staged; One talk gives film, text and quotes
 - Costs: Long, and the result stands in the middle; Depends on one person who speaks well; Film needs captions, cutting and approval; Ages when the person leaves the company
 - Seen in: HubSpot (customer spotlight as seven questions), Attio (film beside the written story), Linear (films and written stories side by side)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/case-study-pages/customer-interview-page.html (add `?state=playing`, `?state=no-film`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/case-study-pages/previews/customer-interview-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/case-study-pages/previews/customer-interview-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/case-study-pages/customer-interview-page.html (add `?state=playing`, `?state=no-film`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/case-study-pages/previews/customer-interview-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/case-study-pages/previews/customer-interview-page-phone.jpg)
 
 ## Anatomy
 
@@ -85,12 +85,12 @@ Title, film, person, three picks, then the questions. As soon as the film has sc
 
 ## Also consider
 
-- [Problem, solution, result case study](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/problem-solution-result-story.md): Tells one customer’s story in three parts, with a box of facts at the side.
-- [Player with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-transcript.md) in Video and audio pages: Everything that is said stands beside the video. Search it, press a sentence, hear it.
-- [Founder letter page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/founder-letter-page.md) in About pages: A signed letter in one column says why the company exists; plain facts follow.
-- [Single-column article](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
-- Alternative to [Video testimonial](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/customer-video.md) in Testimonials and social proof: A customer says it on film. The quote beside it, parts to jump to, and short tall clips below.
-- Alternative to [Text broken up by a quote](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/text-with-quote.md) in Text and content sections on marketing pages: A large quote interrupts long text halfway, with the name of who said it.
+- [Problem, solution, result case study](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages/problem-solution-result-story.md): Tells one customer’s story in three parts, with a box of facts at the side.
+- [Player with transcript](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/player-with-transcript.md) in Video and audio pages: Everything that is said stands beside the video. Search it, press a sentence, hear it.
+- [Founder letter page](https://mj1618.github.io/handfeel-ux-library/index/types/about-pages/founder-letter-page.md) in About pages: A signed letter in one column says why the company exists; plain facts follow.
+- [Single-column article](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
+- Alternative to [Video testimonial](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/customer-video.md) in Testimonials and social proof: A customer says it on film. The quote beside it, parts to jump to, and short tall clips below.
+- Alternative to [Text broken up by a quote](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/text-with-quote.md) in Text and content sections on marketing pages: A large quote interrupts long text halfway, with the name of who said it.
 
 ## Tested by agents, not by people
 

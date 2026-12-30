@@ -3,7 +3,7 @@
 
 The workshop and how things are made come first, with products in the story.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/seller-shop-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Handmade goods, food and small series, where the way it is made explains the price.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Gives a reason for the price; Buyers see a person before they see a shop; Each step shows a thing that is made this way, with Add; Hard to copy for a seller who makes nothing
 - Costs: The longest page, and the goods come after the story; Needs real pictures and somebody who can write; People who come back meet the same story again; The rating is a small line, and the reviews come last
 - Seen in: Amazon Handmade: maker profiles with inspiration, way of working and products, Etsy: the About part of a shop, with story, pictures and team
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/maker-story-page.html (add `?state=away`, `?state=sold-out`, `?state=new`, `?state=closed`, `?state=renamed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/maker-story-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/maker-story-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/seller-shop-pages/maker-story-page.html (add `?state=away`, `?state=sold-out`, `?state=new`, `?state=closed`, `?state=renamed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/seller-shop-pages/previews/maker-story-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/seller-shop-pages/previews/maker-story-page-phone.jpg)
 
 ## Anatomy
 
@@ -88,9 +88,9 @@ Picture of 216 px on top, taller on a tablet so that the maker is never cut off,
 
 ## Also consider
 
-- [Single-product home page](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/few-products-brand-story.md) in Shop home pages: One product you can buy at the top, then the reasons to buy it below.
-- [About pages](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages.md): Find out who is behind a company, and whether to trust them.
-- [Storefront with product grid](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/seller-storefront-with-product-grid.md): A slim header with the seller, then all their products with kinds beside them.
+- [Single-product home page](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/few-products-brand-story.md) in Shop home pages: One product you can buy at the top, then the reasons to buy it below.
+- [About pages](https://mj1618.github.io/handfeel-ux-library/index/types/about-pages.md): Find out who is behind a company, and whether to trust them.
+- [Storefront with product grid](https://mj1618.github.io/handfeel-ux-library/index/types/seller-shop-pages/seller-storefront-with-product-grid.md): A slim header with the seller, then all their products with kinds beside them.
 
 ## Tested by agents, not by people
 

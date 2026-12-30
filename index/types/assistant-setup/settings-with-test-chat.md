@@ -3,7 +3,7 @@
 
 Settings on the left, a chat on the right that already uses them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The main page of any assistant that a team sets up itself.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Every setting has one known place; A change can be tried within seconds; People see which source an answer came from
 - Costs: Three good answers in a chat prove little; An empty instructions box is hard for beginners; The page grows long: sources need their own page at about ten
 - Seen in: ChatGPT, Microsoft Copilot Studio
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/settings-with-test-chat.html (add `?state=changed`, `?state=new`, `?state=published`, `?state=handed-over`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/previews/settings-with-test-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/previews/settings-with-test-chat-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/settings-with-test-chat.html (add `?state=changed`, `?state=new`, `?state=published`, `?state=handed-over`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/previews/settings-with-test-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/previews/settings-with-test-chat-phone.jpg)
 
 ## Anatomy
 
@@ -74,15 +74,15 @@ Two tabs under the head, Settings and Test chat. The chat fills the height. A so
 ## The same job elsewhere
 
 - phone: The same page with two tabs. Good for a quick correction, long instructions are better written on a computer.
-- tablet: Settings in two columns, with the test chat as a sheet from the side. See [Settings on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/settings-pages-on-tablet/component.json): Topics with their values at the left, the page at the right, choices beside the row, hours set by dragging. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/settings-pages-on-tablet/)
-- terminal: A settings file with a command that asks one question against it. See [Settings in a terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/settings-pages-on-terminal/component.json): Filter all settings as you type, see which file each value comes from, and change it for here or everywhere. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/settings-pages-on-terminal/)
+- tablet: Settings in two columns, with the test chat as a sheet from the side. See [Settings on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/settings-pages-on-tablet/component.json): Topics with their values at the left, the page at the right, choices beside the row, hours set by dragging. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/settings-pages-on-tablet/)
+- terminal: A settings file with a command that asks one question against it. See [Settings in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/settings-pages-on-terminal/component.json): Filter all settings as you type, see which file each value comes from, and change it for here or everywhere. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/settings-pages-on-terminal/)
 
 ## Also consider
 
-- [Conversational builder](https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup/conversational-builder.md): Say what it should do. It drafts every part, and you accept or correct each one.
-- [Knowledge source library](https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup/knowledge-source-library.md): A table of everything the assistant reads, and the questions it could not answer.
-- [Permission mode switch](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/permission-mode.md) in AI approvals and permissions: A menu in the message box sets the whole chat: only suggest, ask first, or act without asking.
-- [Vertical step builder](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/steps-downwards.md) in Automation builders: Steps in one line from top to bottom; press a plus to add one, press a step to change it.
-- Alternative to [Custom instructions](https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings/custom-instructions.md) in AI settings: Two text fields, about you and how to answer, with an example that shows the difference.
-- Alternative to [Batch test with past questions](https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup/batch-test.md): Run old customer questions, mark each answer good or poor, change, run again.
-- Alternative to [Prompt playground](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-libraries/prompt-playground.md) in Prompt libraries and playgrounds: Write a prompt, fill its blanks, set the model and run it; every run is kept.
+- [Conversational builder](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/conversational-builder.md): Say what it should do. It drafts every part, and you accept or correct each one.
+- [Knowledge source library](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/knowledge-source-library.md): A table of everything the assistant reads, and the questions it could not answer.
+- [Permission mode switch](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/permission-mode.md) in AI approvals and permissions: A menu in the message box sets the whole chat: only suggest, ask first, or act without asking.
+- [Vertical step builder](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/steps-downwards.md) in Automation builders: Steps in one line from top to bottom; press a plus to add one, press a step to change it.
+- Alternative to [Custom instructions](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/custom-instructions.md) in AI settings: Two text fields, about you and how to answer, with an example that shows the difference.
+- Alternative to [Batch test with past questions](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/batch-test.md): Run old customer questions, mark each answer good or poor, change, run again.
+- Alternative to [Prompt playground](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries/prompt-playground.md) in Prompt libraries and playgrounds: Write a prompt, fill its blanks, set the model and run it; every run is kept.

@@ -3,7 +3,7 @@
 
 Type plain text with symbols such as ## on the left, and see the page on the right.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Developers and technical writers, and text that is stored in files and compared line by line.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Hands never leave the keys; Plain text goes anywhere and compares well; What you see is all there is: no hidden formatting
 - Costs: Symbols have to be learned; Two copies of the text share the screen; Tables and links are hard to read as symbols
 - Seen in: Visual Studio Code, GitHub
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/markdown-with-preview.html (add `?state=write`, `?state=preview`, `?state=signs`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/markdown-with-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/markdown-with-preview-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/text-editors/markdown-with-preview.html (add `?state=write`, `?state=preview`, `?state=signs`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/text-editors/previews/markdown-with-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/text-editors/previews/markdown-with-preview-phone.jpg)
 
 ## Anatomy
 
@@ -78,12 +78,12 @@ One side at a time: Write or Preview. The buttons sit at the bottom above the ke
 
 ## Also consider
 
-- [Block editor](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/block-editor.md): Every paragraph, list point and picture is a block you can add with /, move or change.
-- [Basic rich text field](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/rich-text-field.md): A text box with five buttons on top: bold, italic, two lists and link.
-- [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
-- Alternative to [Rich text styles for editor content](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles/styled-editor-content.md) in Text styles and lists: One container that makes plain HTML from an editor look right, without classes.
-- Alternative to [Content fields with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen/fields-beside-live-preview.md) in Content management pages: Fill in fields at the left and see the real page change at the right; click the page to find a field.
-- Alternative to [HTML template editor](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates/html-template-editor.md) in Message and email templates: Write HTML with variables and conditions, with the finished email beside it and errors by line.
+- [Block editor](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/block-editor.md): Every paragraph, list point and picture is a block you can add with /, move or change.
+- [Basic rich text field](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/rich-text-field.md): A text box with five buttons on top: bold, italic, two lists and link.
+- [Documentation pages](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
+- Alternative to [Rich text styles for editor content](https://mj1618.github.io/handfeel-ux-library/index/types/text-styles/styled-editor-content.md) in Text styles and lists: One container that makes plain HTML from an editor look right, without classes.
+- Alternative to [Content fields with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/content-screen/fields-beside-live-preview.md) in Content management pages: Fill in fields at the left and see the real page change at the right; click the page to find a field.
+- Alternative to [HTML template editor](https://mj1618.github.io/handfeel-ux-library/index/types/message-templates/html-template-editor.md) in Message and email templates: Write HTML with variables and conditions, with the finished email beside it and errors by line.
 
 ## Tested by agents, not by people
 

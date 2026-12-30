@@ -3,7 +3,7 @@
 
 The programme by time and room fills the page; mark the talks you want.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/event-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Conferences, festivals, open days and trade fairs with things running side by side
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The reason to go is the first thing you see; What overlaps is visible at a glance; The plan tells people which ticket they need; The same page is of use on the day itself; A ticket is still only two presses away, without marking anything
 - Costs: Says little to people who do not know the event; A grid does not fit a phone: it needs a second form, a list by time; More than about five rooms no longer fit side by side; The programme must be finished, and be kept right
 - Seen in: PyCon US (days, start times and rooms), FOSDEM (days, rooms and what is on now), pretalx (starred talks, own calendar file), EventMobi (warning when two sessions overlap)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/schedule-first-event-page.html (add `?state=marked`, `?state=clash`, `?state=friday`, `?state=now`, `?state=sold-out`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/schedule-first-event-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/schedule-first-event-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-pages/schedule-first-event-page.html (add `?state=marked`, `?state=clash`, `?state=friday`, `?state=now`, `?state=sold-out`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-pages/previews/schedule-first-event-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-pages/previews/schedule-first-event-page-phone.jpg)
 
 ## Anatomy
 
@@ -99,11 +99,11 @@ No grid. A list by start time, with the time staying on top: title, speaker, roo
 
 ## Also consider
 
-- [Event details with ticket box](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/event-details-with-ticket-box.md): Read about the event on the left; date, price and button stay in a box on the right.
-- [Team and resource planners](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
-- [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md): See what is on which day, find a gap, and move things.
-- [Trip itinerary by day](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/trip-itinerary-by-day.md) in My bookings and trips pages: One trip, day by day and hour by hour, with the ways between and the free time.
-- Alternative to [Speakers section](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/people-on-stage.md) in Text and content sections on marketing pages: Everybody who speaks, with face, name and subject. Press one for their sessions.
+- [Event details with ticket box](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/event-details-with-ticket-box.md): Read about the event on the left; date, price and button stay in a box on the right.
+- [Team and resource planners](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
+- [Calendars](https://mj1618.github.io/handfeel-ux-library/index/types/calendars.md): See what is on which day, find a gap, and move things.
+- [Trip itinerary by day](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/trip-itinerary-by-day.md) in My bookings and trips pages: One trip, day by day and hour by hour, with the ways between and the free time.
+- Alternative to [Speakers section](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/people-on-stage.md) in Text and content sections on marketing pages: Everybody who speaks, with face, name and subject. Press one for their sessions.
 
 ## Tested by agents, not by people
 

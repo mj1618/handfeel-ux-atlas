@@ -3,7 +3,7 @@
 
 Channels and people mixed in one list, newest on top, with the last line of each.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/chat-home-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chat-home-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small teams, chats with customers, and anything mostly used on a phone.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing to set up or tidy; The last line often answers the question; The same on a phone and at a desk
 - Costs: Rows change their place all the time; Busy channels push people down; About ten rows on a screen
 - Seen in: Microsoft Teams
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/chat-home-pages/one-chat-list.html (add `?state=all-read`, `?state=many`, `?state=empty`, `?state=offline`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/chat-home-pages/previews/one-chat-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/chat-home-pages/previews/one-chat-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/chat-home-pages/one-chat-list.html (add `?state=all-read`, `?state=many`, `?state=empty`, `?state=offline`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/chat-home-pages/previews/one-chat-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/chat-home-pages/previews/one-chat-list-phone.jpg)
 
 ## Anatomy
 
@@ -77,14 +77,14 @@ This is the phone form. The list fills the screen, and a conversation opens over
 
 ## The same job elsewhere
 
-- phone: The same list, then the conversation over it. See [Chat on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/message-threads-on-phone/component.json): Swipe a message to the right to answer it. Hold it to react, copy or delete. Push the chat left to see the times. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/message-threads-on-phone/)
-- watch: The last five, newest first. See [Chat on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/message-threads-on-watch/component.json): Opens at the first new message. Turn the crown to read, then answer with a ready phrase, your voice or a thumbs up. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/message-threads-on-watch/)
+- phone: The same list, then the conversation over it. See [Chat on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/message-threads-on-phone/component.json): Swipe a message to the right to answer it. Hold it to react, copy or delete. Push the chat left to see the times. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/message-threads-on-phone/)
+- watch: The last five, newest first. See [Chat on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/message-threads-on-watch/component.json): Opens at the first new message. Turn the crown to read, then answer with a ready phrase, your voice or a thumbs up. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/message-threads-on-watch/)
 - car: New messages are read out one by one; answer by voice.
-- tablet: List and conversation side by side. See [Chat on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/message-threads-on-tablet/component.json): Open a photo from the chat, draw on it with the pen or a finger, and send it back while the chat stays beside it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/message-threads-on-tablet/)
+- tablet: List and conversation side by side. See [Chat on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/message-threads-on-tablet/component.json): Open a photo from the chat, draw on it with the pen or a finger, and send it back while the chat stays beside it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/message-threads-on-tablet/)
 
 ## Also consider
 
-- [Channel sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/chat-home-pages/rooms-at-the-side.md): Channels and people in groups at the left, the open conversation beside them.
-- [Conversation inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/chat-style.md) in Inbox pages: People on the left, one running chat with each person on the right.
-- [Chat bubbles](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/chat-bubbles.md) in Conversations and threads: Your messages on the right, theirs on the left, like on a phone.
-- Alternative to [Workspace rail](https://mj1618.github.io/handfeel-ui-library/index/types/chat-home-pages/workspace-rail.md): A thin column of companies or teams at the far left, each with its own channels.
+- [Channel sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/chat-home-pages/rooms-at-the-side.md): Channels and people in groups at the left, the open conversation beside them.
+- [Conversation inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/chat-style.md) in Inbox pages: People on the left, one running chat with each person on the right.
+- [Chat bubbles](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/chat-bubbles.md) in Conversations and threads: Your messages on the right, theirs on the left, like on a phone.
+- Alternative to [Workspace rail](https://mj1618.github.io/handfeel-ux-library/index/types/chat-home-pages/workspace-rail.md): A thin column of companies or teams at the far left, each with its own channels.

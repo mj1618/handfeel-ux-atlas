@@ -3,7 +3,7 @@
 
 A small number on an icon or button says how many are waiting.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/count-badges.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/count-badges.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Inboxes, carts, filters, approvals and notifications
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Read in passing, on every page; Says how much, not only that; Reaching zero feels like being done
 - Costs: Pulls people away from what they are doing; Must be right on every screen and every device
 - Seen in: MUI and Ant Design stop at 99+ and show nothing at zero, GitHub puts quiet counts in navigation and buttons, Slack keeps numbers for messages that are meant for you
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/count-badges/number-badge.html (add `?state=open`, `?state=many`, `?state=zero`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/count-badges/previews/number-badge.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/count-badges/previews/number-badge-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/count-badges/number-badge.html (add `?state=open`, `?state=many`, `?state=zero`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/count-badges/previews/number-badge.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/count-badges/previews/number-badge-phone.jpg)
 
 ## Anatomy
 
@@ -73,15 +73,15 @@ The badge sits on the icon in the tab bar at the bottom, for at most two of the 
 
 ## The same job elsewhere
 
-- phone: Badge on the tab bar and on the app icon. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/)
-- watch: A dot at the top of the watch face, no number. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/notification-centres-on-watch/)
+- phone: Badge on the tab bar and on the app icon. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/)
+- watch: A dot at the top of the watch face, no number. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/)
 - tv: Leave it out, or a word in the menu: nobody works through messages on a TV.
-- panel: Number of active alarms, always visible, with colour and shape for the worst. See [Alarm list on a machine panel](https://mj1618.github.io/handfeel-ui-library/components/panel/notification-centres-on-panel/component.json): Alarms sorted by not seen and priority. Say you have seen one, pause it with a reason, and see what to do. [Demo](https://mj1618.github.io/handfeel-ui-library/components/panel/notification-centres-on-panel/)
+- panel: Number of active alarms, always visible, with colour and shape for the worst. See [Alarm list on a machine panel](https://mj1618.github.io/handfeel-ux-library/components/panel/notification-centres-on-panel/component.json): Alarms sorted by not seen and priority. Say you have seen one, pause it with a reason, and see what to do. [Demo](https://mj1618.github.io/handfeel-ux-library/components/panel/notification-centres-on-panel/)
 
 ## Also consider
 
-- [Unread dot](https://mj1618.github.io/handfeel-ui-library/index/types/count-badges/unread-dot.md): A plain dot: something is new here, no number and no hurry.
-- [Counts in a menu](https://mj1618.github.io/handfeel-ui-library/index/types/count-badges/counts-in-a-menu.md): Each menu entry shows its number: filled if it waits for you, grey if not.
-- [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md): Show people what is new, and take them to it.
-- [Count in the browser tab](https://mj1618.github.io/handfeel-ui-library/index/types/count-badges/count-in-the-browser-tab.md): The page title starts with the number, and the icon gets a dot.
-- Alternative to [Cart icon with count](https://mj1618.github.io/handfeel-ui-library/index/types/cart-pay-buttons/cart-icon-with-count.md) in Add to cart, buy now and pay buttons: The number on the icon says how much is inside. Press it for a short look.
+- [Unread dot](https://mj1618.github.io/handfeel-ux-library/index/types/count-badges/unread-dot.md): A plain dot: something is new here, no number and no hurry.
+- [Counts in a menu](https://mj1618.github.io/handfeel-ux-library/index/types/count-badges/counts-in-a-menu.md): Each menu entry shows its number: filled if it waits for you, grey if not.
+- [Notification centres](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres.md): Show people what is new, and take them to it.
+- [Count in the browser tab](https://mj1618.github.io/handfeel-ux-library/index/types/count-badges/count-in-the-browser-tab.md): The page title starts with the number, and the icon gets a dot.
+- Alternative to [Cart icon with count](https://mj1618.github.io/handfeel-ux-library/index/types/cart-pay-buttons/cart-icon-with-count.md) in Add to cart, buy now and pay buttons: The number on the icon says how much is inside. Press it for a short look.

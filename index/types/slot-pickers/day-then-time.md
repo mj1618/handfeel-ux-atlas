@@ -3,7 +3,7 @@
 
 Pick a day in a calendar; that day’s free times appear beside it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Most booking pages: one service, and people who have a day in mind.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everybody has used one before; Days without a time are visible before pressing; Holds two months of times in a small space
 - Costs: Shows the times of one day only; Finding an evening or a lunch time means opening day after day; Two choices where the next free time needs one
 - Seen in: Calendly, Cal.com, Jobber
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/day-then-time.html (add `?state=none-that-day`, `?state=taken-meanwhile`, `?state=details`, `?state=booked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/previews/day-then-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/previews/day-then-time-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/slot-pickers/day-then-time.html (add `?state=none-that-day`, `?state=taken-meanwhile`, `?state=details`, `?state=booked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/slot-pickers/previews/day-then-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/slot-pickers/previews/day-then-time-phone.jpg)
 
 ## Anatomy
 
@@ -77,22 +77,22 @@ Calendar on top with 48 px days, times below in three columns. After a press on 
 
 ## The same job elsewhere
 
-- phone: The day opens in place, then the times below it, both within reach of the thumb. See [Date and time on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/date-time-fields-on-phone/component.json): Tap a date or time in the form and it opens in place: a month for the day, wheels for the time. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/date-time-fields-on-phone/)
+- phone: The day opens in place, then the times below it, both within reach of the thumb. See [Date and time on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/date-time-fields-on-phone/component.json): Tap a date or time in the form and it opens in place: a month for the day, wheels for the time. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/date-time-fields-on-phone/)
 - kiosk: Today and the next six days as large tiles, then the times as large tiles, one step per screen.
 - voice: Ask for the day, then offer at most three times of it.
 - email: Three suggested times as links, and one link to the full calendar.
-- Equivalent to [Booking calendar on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/booking-first-page.md) in Small business website pages: The next free times are on the first screen. Press one, add name and mobile, done.
+- Equivalent to [Booking calendar on the home page](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/booking-first-page.md) in Small business website pages: The next free times are on the first screen. Press one, add name and mobile, done.
 
 ## Also consider
 
-- [Next available slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/first-free.md): The next few free times as large buttons, with no calendar to search.
-- [Preferred time calendar](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/nearest-time-calendar.md): Set the time that suits you; every day shows its free time closest to it.
-- [Service, staff, then time](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/what-who-when.md): Choose the service, then the person, then a time that fits both.
-- [Week availability grid](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/week-in-columns.md): Seven days side by side with all free times, so the whole week is seen at once.
-- [Arrival window picker](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/arrival-windows.md): Pick a two-hour window for a visit or delivery, with the price of each one.
-- [Inline calendar with availability](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/days-explained.md) in Date and time fields: An always open month where each day shows seats left, Full or Closed.
-- Alternative to [Booking details form with the time held](https://mj1618.github.io/handfeel-ui-library/index/types/booking-forms/details-with-time-held.md) in Booking details forms and widgets: Name, contact and a few questions beside the chosen time, with how long it is kept for you.
-- Alternative to [Time picker with durations](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/times-that-make-sense.md) in Date and time fields: Start and end times, where each end time in the list shows how long it makes it.
+- [Next available slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/first-free.md): The next few free times as large buttons, with no calendar to search.
+- [Preferred time calendar](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/nearest-time-calendar.md): Set the time that suits you; every day shows its free time closest to it.
+- [Service, staff, then time](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/what-who-when.md): Choose the service, then the person, then a time that fits both.
+- [Week availability grid](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/week-in-columns.md): Seven days side by side with all free times, so the whole week is seen at once.
+- [Arrival window picker](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/arrival-windows.md): Pick a two-hour window for a visit or delivery, with the price of each one.
+- [Inline calendar with availability](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/days-explained.md) in Date and time fields: An always open month where each day shows seats left, Full or Closed.
+- Alternative to [Booking details form with the time held](https://mj1618.github.io/handfeel-ux-library/index/types/booking-forms/details-with-time-held.md) in Booking details forms and widgets: Name, contact and a few questions beside the chosen time, with how long it is kept for you.
+- Alternative to [Time picker with durations](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/times-that-make-sense.md) in Date and time fields: Start and end times, where each end time in the list shows how long it makes it.
 
 ## Tested by agents, not by people
 

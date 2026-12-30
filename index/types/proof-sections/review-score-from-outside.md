@@ -3,7 +3,7 @@
 
 Your stars on other review sites, side by side; press one to read reviews. Awards below.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Anything people look up before they buy: software, shops, trades, clinics, hotels. As a small badge it fits under any main button
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Visitors trust a site you do not own more than quotes you picked; A score and a number are read in a second; The critical review is in sight, which makes the good ones believable; Works small, under a button, and large, as a section
 - Costs: You cannot choose what is written; The score has to be kept up to date, by feed or by hand; Links lead visitors away from your page; Awards mean little when nobody knows who gives them
 - Seen in: Google Customer Reviews badge (score, stars, link to the store’s ratings page), Elfsight and Common Ninja review widgets (badge, several sources in one), Glide and Superlist home pages (review-site badges, laurels with rank)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/review-score-from-outside.html (add `?state=reviews-open`, `?state=small-badge`, `?state=side-badge`, `?state=awards-by-year`, `?state=no-score`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/review-score-from-outside.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/review-score-from-outside-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/proof-sections/review-score-from-outside.html (add `?state=reviews-open`, `?state=small-badge`, `?state=side-badge`, `?state=awards-by-year`, `?state=no-score`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/proof-sections/previews/review-score-from-outside.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/proof-sections/previews/review-score-from-outside-phone.jpg)
 
 ## Anatomy
 
@@ -89,8 +89,8 @@ Cards below each other; the reviews open directly under their own card. Awards o
 
 ## Also consider
 
-- [Reviews with rating breakdown](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/reviews-with-spread.md) in Ratings and reviews: The average, a bar for each star, and the reviews. Press a bar to read only those.
-- [Testimonial wall with topic filter](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/many-voices.md): Many short quotes in columns; press a topic to read only those, problems included.
-- [Avatar stack with count](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/faces-and-a-number.md): A few overlapping faces and one number: others already use this. Press to see who they are.
-- [As seen in: press mentions strip](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/as-seen-in.md): A row of newspaper and podcast names, each opening its article. Two quotes and a dated list below.
-- Alternative to [Reviews-first profile](https://mj1618.github.io/handfeel-ui-library/index/types/staff-profile-pages/reviews-first-profile.md) in Staff profile pages: Score, how it was made and what clients wrote; filter to cases like yours, then book.
+- [Reviews with rating breakdown](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/reviews-with-spread.md) in Ratings and reviews: The average, a bar for each star, and the reviews. Press a bar to read only those.
+- [Testimonial wall with topic filter](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/many-voices.md): Many short quotes in columns; press a topic to read only those, problems included.
+- [Avatar stack with count](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/faces-and-a-number.md): A few overlapping faces and one number: others already use this. Press to see who they are.
+- [As seen in: press mentions strip](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/as-seen-in.md): A row of newspaper and podcast names, each opening its article. Two quotes and a dated list below.
+- Alternative to [Reviews-first profile](https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages/reviews-first-profile.md) in Staff profile pages: Score, how it was made and what clients wrote; filter to cases like yours, then book.

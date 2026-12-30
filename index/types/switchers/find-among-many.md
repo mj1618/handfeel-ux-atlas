@@ -3,7 +3,7 @@
 
 Type two letters to find one of many companies, or pick a starred or recent one.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/switchers.md
 Rebuild it with the product's own components. 
 
 - Best for: Accountants, agencies, support teams and groups with more than about ten workspaces.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Same speed with 12 or 1,200; Starred and recent cover most changes without typing; The overview shows where work is waiting
 - Costs: You need part of the name or the town. It finds companies, not customers or invoices; Counts must be fetched for many workspaces; Enter without typing opens the first starred one, not the last one
 - Seen in: Shopify, with recent stores, then View all and a search, Xero, with the five last used organisations and a search, QuickBooks Online Accountant, with a client list
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/find-among-many.html (add `?state=searching`, `?state=no-access`, `?state=none`, `?state=all-companies`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/find-among-many.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/find-among-many-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/switchers/find-among-many.html (add `?state=searching`, `?state=no-access`, `?state=none`, `?state=all-companies`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/switchers/previews/find-among-many.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/switchers/previews/find-among-many-phone.jpg)
 
 ## Anatomy
 
@@ -76,17 +76,17 @@ The panel is a sheet over most of the screen, with the field on top and rows of 
 ## The same job elsewhere
 
 - phone: The company name opens a full page with search on top and starred ones first.
-- desktop: The companies as results in the launcher, for people who live on the keyboard. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/)
-- terminal: Filter the names by letters, with what waits there in a preview. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/)
+- desktop: The companies as results in the launcher, for people who live on the keyboard. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/)
+- terminal: Filter the names by letters, with what waits there in a preview. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
 - voice: Say the name. Two with the same name are read out with their towns.
 
 ## Also consider
 
-- [Workspace dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/short-list.md): Press the company name, pick another, and stay on the same page.
-- [Workspace picker page](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/picker-page.md): After sign-in, a full page asks which company to open.
-- [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
-- [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
-- [Switcher with All workspaces](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/all-or-one.md): Start with all companies in one list, or pick one to narrow the same page.
+- [Workspace dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/switchers/short-list.md): Press the company name, pick another, and stay on the same page.
+- [Workspace picker page](https://mj1618.github.io/handfeel-ux-library/index/types/switchers/picker-page.md): After sign-in, a full page asks which company to open.
+- [Global search in the top bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
+- [Search and pick fields](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
+- [Switcher with All workspaces](https://mj1618.github.io/handfeel-ux-library/index/types/switchers/all-or-one.md): Start with all companies in one list, or pick one to narrow the same page.
 
 ## Tested by agents, not by people
 

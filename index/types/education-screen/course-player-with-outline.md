@@ -3,7 +3,7 @@
 
 The course at the left, one step in the middle, and one button that finishes it and opens the next.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/education-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/education-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Courses that mix reading, videos, quizzes and assignments, for students who work alone
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Lesson, quiz, assignment and mark all open in the same place; Nobody has to look for what comes next; Advice from the last mark stands beside the next task
 - Costs: The outline takes 312 px that a wide exercise could use; Shows one course only, so other due dates stay out of sight; Four kinds of step have to be built
 - Seen in: Moodle, Coursera, Canvas
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/education-screen/course-player-with-outline.html (add `?state=quiz`, `?state=quiz-result`, `?state=assignment`, `?state=waiting-for-marks`, `?state=feedback`, `?state=behind`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/education-screen/previews/course-player-with-outline.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/education-screen/previews/course-player-with-outline-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/education-screen/course-player-with-outline.html (add `?state=quiz`, `?state=quiz-result`, `?state=assignment`, `?state=waiting-for-marks`, `?state=feedback`, `?state=behind`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/education-screen/previews/course-player-with-outline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/education-screen/previews/course-player-with-outline-phone.jpg)
 
 ## Anatomy
 
@@ -80,14 +80,14 @@ The outline becomes a sheet behind the button "Outline" at the bottom left. The 
 
 ## The same job elsewhere
 
-- phone: One step fills the screen, the outline is the list behind it. See [List and detail on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/list-and-detail-on-phone/)
-- tablet: Outline and lesson side by side in landscape. The pen writes in the exercise. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/)
-- tv: Only the videos, one after the other. Quizzes and assignments wait for the phone. See [Trick-Play Filmstrip](https://mj1618.github.io/handfeel-ui-library/components/tv/trick-play-filmstrip/component.json): Pause, step or speed through a film by its preview frames, then play from the new spot or back out to where you were. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/trick-play-filmstrip/)
-- eink: Readings as pages to turn, with your place kept while you look something up. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/)
+- phone: One step fills the screen, the outline is the list behind it. See [List and detail on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/)
+- tablet: Outline and lesson side by side in landscape. The pen writes in the exercise. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/)
+- tv: Only the videos, one after the other. Quizzes and assignments wait for the phone. See [Trick-Play Filmstrip](https://mj1618.github.io/handfeel-ux-library/components/tv/trick-play-filmstrip/component.json): Pause, step or speed through a film by its preview frames, then play from the new spot or back out to where you were. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/trick-play-filmstrip/)
+- eink: Readings as pages to turn, with your place kept while you look something up. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ux-library/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/eink/eink-page-flip-pin/)
 
 ## Also consider
 
-- [Video lesson with outline](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/video-lesson-with-outline.md) in Lesson pages: The video on top, its transcript, practice and notes in tabs, all lessons beside it.
-- [Card-by-card lesson](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/card-by-card-lesson.md) in Lesson pages: One small step fills the screen; press Continue, and answer a question now and then.
-- [Course modules list](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/course-modules-list.md) in Course home pages: All modules in order; the current one is open and every lesson shows done, next or locked.
-- [Student home with week planner](https://mj1618.github.io/handfeel-ui-library/index/types/education-screen/student-home-with-week-planner.md): All courses in one week. Drag each task to the day you will do it; due dates stay put.
+- [Video lesson with outline](https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages/video-lesson-with-outline.md) in Lesson pages: The video on top, its transcript, practice and notes in tabs, all lessons beside it.
+- [Card-by-card lesson](https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages/card-by-card-lesson.md) in Lesson pages: One small step fills the screen; press Continue, and answer a question now and then.
+- [Course modules list](https://mj1618.github.io/handfeel-ux-library/index/types/course-home-pages/course-modules-list.md) in Course home pages: All modules in order; the current one is open and every lesson shows done, next or locked.
+- [Student home with week planner](https://mj1618.github.io/handfeel-ux-library/index/types/education-screen/student-home-with-week-planner.md): All courses in one week. Drag each task to the day you will do it; due dates stay put.

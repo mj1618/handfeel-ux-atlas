@@ -3,7 +3,7 @@
 
 Type “Lunch with Priya tomorrow 12:30” and watch it turn into an event below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-editors.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/event-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: People who live on the keyboard, a quick-add shortcut, and phones with dictation.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The fastest way for somebody who types well; All facts in one line, in any order; Doubtful words are marked and asked about
 - Costs: An empty line does not say what it understands; Cannot change an event that exists: “move the class” makes a new one; Never says when the people invited are busy; Each language has to be taught; A wrong guess can go unseen, so the result must be shown
 - Seen in: Fantastical
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/type-a-sentence.html (add `?state=empty`, `?state=two-meanings`, `?state=no-day`, `?state=repeating`, `?state=added`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/previews/type-a-sentence.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-editors/previews/type-a-sentence-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-editors/type-a-sentence.html (add `?state=empty`, `?state=two-meanings`, `?state=no-day`, `?state=repeating`, `?state=added`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-editors/previews/type-a-sentence.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-editors/previews/type-a-sentence-phone.jpg)
 
 ## Anatomy
 
@@ -86,16 +86,16 @@ The same page in one column. The box wraps to several lines, and the microphone 
 - phone: Dictate the sentence. The read-back needs one press.
 - watch: The best way in on a watch: speak, look, confirm.
 - voice: The same grammar. It reads back day, time and people before adding.
-- desktop: A shortcut opens the line over any program. See [AI command bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
+- desktop: A shortcut opens the line over any program. See [AI command bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
 - email: Dates found in a message become a ready sentence to add.
 
 ## Also consider
 
-- [Quick event popover](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/name-it-in-place.md): Click or drag in the calendar, type a title in the small box beside it, and press Enter.
-- [AI command bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
-- [Relative date](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/relative-date.md) in Date and time fields: Set 3 days before Launch, and the date moves when Launch moves.
-- [AI rule builder](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/describe-in-words.md) in Rule and condition builders: Type the rule in your own words and check how each phrase was understood.
-- Alternative to [Repeat typed in words](https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules/type-it-in-words.md) in Repeat and weekday pickers: Type “every last friday” and see what was understood, with the next dates.
+- [Quick event popover](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/name-it-in-place.md): Click or drag in the calendar, type a title in the small box beside it, and press Enter.
+- [AI command bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
+- [Relative date](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/relative-date.md) in Date and time fields: Set 3 days before Launch, and the date moves when Launch moves.
+- [AI rule builder](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/describe-in-words.md) in Rule and condition builders: Type the rule in your own words and check how each phrase was understood.
+- Alternative to [Repeat typed in words](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/type-it-in-words.md) in Repeat and weekday pickers: Type “every last friday” and see what was understood, with the next dates.
 
 ## Tested by agents, not by people
 

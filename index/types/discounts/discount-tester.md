@@ -3,7 +3,7 @@
 
 Fill a test basket and see which discounts count, and why the others do not.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/discounts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/discounts.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops with several offers at once, and support teams that explain them.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Each offer that does not count gives its reason in words; Offers that have not started can be tried for any day; The button under a reason changes the test, so the next question takes one press
 - Costs: You have to think of the right basket; It has to use the same engine as the checkout, or it lies; Shows one basket, not the cost of the whole sale
 - Seen in: VTEX, NewStore, Antavo
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/discount-tester.html (add `?state=not-yet`, `?state=clash`, `?state=below-cost`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/previews/discount-tester.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/discounts/previews/discount-tester-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/discounts/discount-tester.html (add `?state=not-yet`, `?state=clash`, `?state=below-cost`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/discounts/previews/discount-tester.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/discounts/previews/discount-tester-phone.jpg)
 
 ## Anatomy
 
@@ -82,11 +82,11 @@ Basket first, result below. A bar at the bottom always shows the total and "1 of
 
 ## Also consider
 
-- [Discount check on past orders](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/past-order-check.md): Move a slider and see what the discount would have cost on your own past orders.
-- [Discount form with summary](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/discount-form.md): Fill in the rule on the left; one sentence on the right says what shoppers get.
-- [Rule test on past records](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
-- [Shopping carts](https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md): See what you are buying and what it costs, change it, and go on to pay.
-- Alternative to [Loyalty program setup with a cost preview](https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals/program-setup.md) in Loyalty points and referrals: Set points and rewards; beside them, what last month's orders would have cost you.
+- [Discount check on past orders](https://mj1618.github.io/handfeel-ux-library/index/types/discounts/past-order-check.md): Move a slider and see what the discount would have cost on your own past orders.
+- [Discount form with summary](https://mj1618.github.io/handfeel-ux-library/index/types/discounts/discount-form.md): Fill in the rule on the left; one sentence on the right says what shoppers get.
+- [Rule test on past records](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
+- [Shopping carts](https://mj1618.github.io/handfeel-ux-library/index/types/baskets.md): See what you are buying and what it costs, change it, and go on to pay.
+- Alternative to [Loyalty program setup with a cost preview](https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals/program-setup.md) in Loyalty points and referrals: Set points and rewards; beside them, what last month's orders would have cost you.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 A chosen picture with a play button and the length; press it and it plays right there.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/videos-in-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Landing, product and help pages with one film that people may or may not watch.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Understood by everybody; Nothing loads and nothing moves before the press; The page stays as it is while it plays
 - Costs: Takes a large part of the screen even for people who do not watch; Scroll on, and it is out of view; A weak picture gets few presses
 - Seen in: YouTube embeds, Vimeo and Wistia embeds, Most product and help pages
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/videos-in-pages/still-with-play-button.html (add `?state=playing`, `?state=paused`, `?state=ended`, `?state=error`, `?state=read`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/videos-in-pages/previews/still-with-play-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/videos-in-pages/previews/still-with-play-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/videos-in-pages/still-with-play-button.html (add `?state=playing`, `?state=paused`, `?state=ended`, `?state=error`, `?state=read`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/videos-in-pages/previews/still-with-play-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/videos-in-pages/previews/still-with-play-button-phone.jpg)
 
 ## Anatomy
 
@@ -83,9 +83,9 @@ Full width of the text. Controls 44 px, only the time played, no volume slider: 
 
 ## Also consider
 
-- [Video that opens over the page](https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages/opens-over-the-page.md): A button or small picture opens a large player over the page; closing brings you back.
-- [Video with chapters beside it](https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages/video-beside-chapters.md): The parts of the film stand beside it with name and time; press one to start there.
-- [Watch page with up next list](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-up-next-list.md) in Video and audio pages: The player and its facts on the left, a list of what to watch next on the right.
-- Alternative to [Video post](https://mj1618.github.io/handfeel-ui-library/index/types/social-posts/video-post.md) in Social posts and likes: The video plays without sound when it is in view, with captions and the time left.
-- Alternative to [Silent looping video](https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages/silent-loop.md): A few seconds repeat without sound and without a press; one button pauses them.
-- Alternative to [Video player with one control row](https://mj1618.github.io/handfeel-ui-library/index/types/media-players/video-controls-bar.md) in Audio and video players: One row over the bottom of the video: play, time line, sound, captions, full screen.
+- [Video that opens over the page](https://mj1618.github.io/handfeel-ux-library/index/types/videos-in-pages/opens-over-the-page.md): A button or small picture opens a large player over the page; closing brings you back.
+- [Video with chapters beside it](https://mj1618.github.io/handfeel-ux-library/index/types/videos-in-pages/video-beside-chapters.md): The parts of the film stand beside it with name and time; press one to start there.
+- [Watch page with up next list](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/player-with-up-next-list.md) in Video and audio pages: The player and its facts on the left, a list of what to watch next on the right.
+- Alternative to [Video post](https://mj1618.github.io/handfeel-ux-library/index/types/social-posts/video-post.md) in Social posts and likes: The video plays without sound when it is in view, with captions and the time left.
+- Alternative to [Silent looping video](https://mj1618.github.io/handfeel-ux-library/index/types/videos-in-pages/silent-loop.md): A few seconds repeat without sound and without a press; one button pauses them.
+- Alternative to [Video player with one control row](https://mj1618.github.io/handfeel-ux-library/index/types/media-players/video-controls-bar.md) in Audio and video players: One row over the bottom of the video: play, time line, sound, captions, full screen.

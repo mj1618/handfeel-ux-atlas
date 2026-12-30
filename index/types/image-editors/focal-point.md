@@ -3,7 +3,7 @@
 
 Put one point on what matters. Every shape of the photo is shown beside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/image-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/image-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Photos that appear in a grid, a banner and on phones: shops, news, property
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One drag instead of five crops; People see what each place will cut off; Works for shapes that are added later
 - Costs: Not exact: the edges are left to the system; Very wide places can never hold a tall product; Needs the page to use the point
 - Seen in: Shopify, Storyblok
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/image-editors/focal-point.html (add `?state=middle`, `?state=adjusted`, `?state=adjust`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/image-editors/previews/focal-point.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/image-editors/previews/focal-point-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/image-editors/focal-point.html (add `?state=middle`, `?state=adjusted`, `?state=adjust`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/image-editors/previews/focal-point.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/image-editors/previews/focal-point-phone.jpg)
 
 ## Anatomy
 
@@ -75,8 +75,8 @@ The photo stays at the top in a small size while the places scroll below it, so 
 
 ## Also consider
 
-- [Crop, rotate and resize](https://mj1618.github.io/handfeel-ui-library/index/types/image-editors/crop-rotate-resize.md): Drag a frame over the photo, turn it straight, and save it at the size you need.
-- [Image slots with crop](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/image-slots-with-crop.md) in File uploads: Named places show which photos you need; crop, swap or replace each in place.
-- Alternative to [Image with a fixed aspect ratio](https://mj1618.github.io/handfeel-ui-library/index/types/images/image-in-a-fixed-shape.md) in Images and captions: The picture is cut to a set shape and keeps its place while it loads or fails.
-- Alternative to [Image frame with drag to reposition](https://mj1618.github.io/handfeel-ui-library/index/types/picture-fields/drag-to-reposition-frame.md) in Profile picture and photo fields: The empty frame has the real shape; drop a picture in and drag it until it sits right.
-- Alternative to [Different crop per screen](https://mj1618.github.io/handfeel-ui-library/index/types/images/crop-per-screen.md) in Images and captions: Wide on a computer, close-up on a phone, so the main thing stays large.
+- [Crop, rotate and resize](https://mj1618.github.io/handfeel-ux-library/index/types/image-editors/crop-rotate-resize.md): Drag a frame over the photo, turn it straight, and save it at the size you need.
+- [Image slots with crop](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/image-slots-with-crop.md) in File uploads: Named places show which photos you need; crop, swap or replace each in place.
+- Alternative to [Image with a fixed aspect ratio](https://mj1618.github.io/handfeel-ux-library/index/types/images/image-in-a-fixed-shape.md) in Images and captions: The picture is cut to a set shape and keeps its place while it loads or fails.
+- Alternative to [Image frame with drag to reposition](https://mj1618.github.io/handfeel-ux-library/index/types/picture-fields/drag-to-reposition-frame.md) in Profile picture and photo fields: The empty frame has the real shape; drop a picture in and drag it until it sits right.
+- Alternative to [Different crop per screen](https://mj1618.github.io/handfeel-ux-library/index/types/images/crop-per-screen.md) in Images and captions: Wide on a computer, close-up on a phone, so the main thing stays large.

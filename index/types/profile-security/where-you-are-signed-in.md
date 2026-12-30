@@ -3,7 +3,7 @@
 
 See every device you are signed in on, and sign out any of them with one press.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/profile-security.md
 Rebuild it with the product's own components. 
 
 - Best for: Any account with customer, money or private data, and people who also use shared computers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A lost phone or a forgotten shop computer is one press; A stranger is noticed, and what to do comes at once; Safe to use: the worst mistake is signing in again
 - Costs: Signing out alone does not keep out somebody who has the password; Places from an internet address are rough and can frighten people; Needs sessions that can really be ended on the server; Two sessions on one device look like two devices
 - Seen in: GitHub (sessions), Google Account (your devices), HubSpot (session management)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/where-you-are-signed-in.html (add `?state=unknown`, `?state=not-me`, `?state=signed-out`, `?state=details`, `?state=offline`, `?state=only-this-one`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/previews/where-you-are-signed-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/previews/where-you-are-signed-in-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/profile-security/where-you-are-signed-in.html (add `?state=unknown`, `?state=not-me`, `?state=signed-out`, `?state=details`, `?state=offline`, `?state=only-this-one`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/profile-security/previews/where-you-are-signed-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/profile-security/previews/where-you-are-signed-in-phone.jpg)
 
 ## Anatomy
 
@@ -88,15 +88,15 @@ Name, place and time over two or three lines, Sign out and the arrow at the righ
 - phone: A notification asks “Was this you?” with both answers on it; the list is a settings screen.
 - watch: The question about a new sign-in, with yes and no. No list.
 - tv: A sign-out button on the device itself, for a hotel or a holiday home.
-- Equivalent to [Keep me signed in on this device](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/remember-this-device.md) in Sign-in: After sign-in it asks: stay signed in here for 30 days, or only this time?
+- Equivalent to [Keep me signed in on this device](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/remember-this-device.md) in Sign-in: After sign-in it asks: stay signed in here for 30 days, or only this time?
 
 ## Also consider
 
-- [Sign-in methods and password](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/sign-in-methods.md): One list of every way into the account, and the last one cannot be removed.
-- [Session timeout warning](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/about-to-sign-out.md) in Password reset and session timeout: A countdown asks if you are still there before it signs you out.
-- [Screen lock with PIN](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/quick-lock.md) in Password reset and session timeout: Lock a shared screen, and unlock it or switch person with four digits.
-- Alternative to [API key manager](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/keys-shown-once.md) in Integrations, API keys and webhooks: Create a named key with limits, copy it once, and replace it without a gap.
-- Alternative to [Connected apps list](https://mj1618.github.io/handfeel-ui-library/index/types/connected-app-access/connected-apps-list.md) in Apps and people with access: Every app that can use my account: what it sees and changes, its last use, and Remove access.
+- [Sign-in methods and password](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/sign-in-methods.md): One list of every way into the account, and the last one cannot be removed.
+- [Session timeout warning](https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery/about-to-sign-out.md) in Password reset and session timeout: A countdown asks if you are still there before it signs you out.
+- [Screen lock with PIN](https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery/quick-lock.md) in Password reset and session timeout: Lock a shared screen, and unlock it or switch person with four digits.
+- Alternative to [API key manager](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/keys-shown-once.md) in Integrations, API keys and webhooks: Create a named key with limits, copy it once, and replace it without a gap.
+- Alternative to [Connected apps list](https://mj1618.github.io/handfeel-ux-library/index/types/connected-app-access/connected-apps-list.md) in Apps and people with access: Every app that can use my account: what it sees and changes, its last use, and Remove access.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 No box at all: a heading, and more space above it than below it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/cards.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pages with one column, records, articles, settings and forms
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The calmest page, and the most room for content; Nothing to nest, so it works at any depth; Works the same on a phone and on paper
 - Costs: Side by side groups blur when gaps are small; Falls apart when somebody makes all gaps equal
 - Seen in: GOV.UK summary lists stand under a plain heading unless there are several of the same kind, Nielsen Norman Group on proximity: space alone unites and separates
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/cards/no-card.html (add `?state=same-in-cards`, `?state=some-empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/cards/previews/no-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/cards/previews/no-card-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/cards/no-card.html (add `?state=same-in-cards`, `?state=some-empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/cards/previews/no-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/cards/previews/no-card-phone.jpg)
 
 ## Anatomy
 
@@ -72,8 +72,8 @@ One column with 32 px between groups. The two columns stand below each other in 
 
 ## Also consider
 
-- [Card](https://mj1618.github.io/handfeel-ui-library/index/types/cards/card.md): A box with a border and padding around a few facts that belong together.
-- [Space only](https://mj1618.github.io/handfeel-ui-library/index/types/dividers/space-only.md) in Dividers and grouping: Groups are far apart, things in a group are close. No line at all.
-- [Grouped description list](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
-- [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.
-- Alternative to [Stack and row (spacing)](https://mj1618.github.io/handfeel-ui-library/index/types/page-layouts/stack-and-row.md) in Page layouts, grids and sections: Parts go down or across with one even gap that the parent sets.
+- [Card](https://mj1618.github.io/handfeel-ux-library/index/types/cards/card.md): A box with a border and padding around a few facts that belong together.
+- [Space only](https://mj1618.github.io/handfeel-ux-library/index/types/dividers/space-only.md) in Dividers and grouping: Groups are far apart, things in a group are close. No line at all.
+- [Grouped description list](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
+- [Single-column form](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.
+- Alternative to [Stack and row (spacing)](https://mj1618.github.io/handfeel-ux-library/index/types/page-layouts/stack-and-row.md) in Page layouts, grids and sections: Parts go down or across with one even gap that the parent sets.

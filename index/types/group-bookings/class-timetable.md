@@ -3,7 +3,7 @@
 
 A week of days on top, the classes of one day below, each with places left and one button.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/group-bookings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Studios, gyms, pools, schools and libraries with fixed classes that people book one by one.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press books, and Undo takes it back; Full, booked and finished classes stay in their place; A late cancel is explained before it costs anything
 - Costs: One day at a time: the week is not seen in one look; Several bookings take several visits
 - Seen in: Mindbody, ABC Glofox
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/group-bookings/class-timetable.html (add `?state=booked`, `?state=late-cancel`, `?state=no-classes`, `?state=no-credits`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/group-bookings/previews/class-timetable.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/group-bookings/previews/class-timetable-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/class-timetable.html (add `?state=booked`, `?state=late-cancel`, `?state=no-classes`, `?state=no-credits`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/class-timetable.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/class-timetable-phone.jpg)
 
 ## Anatomy
 
@@ -79,7 +79,7 @@ Seven days fit across. Places left go under the teacher, the button stays at the
 
 ## Also consider
 
-- [Book several classes with a class pack](https://mj1618.github.io/handfeel-ui-library/index/types/group-bookings/class-pack-credits.md): Credits left as a bar on top. Tick the classes you want and book them together.
-- [Waiting list that moves up](https://mj1618.github.io/handfeel-ui-library/index/types/group-bookings/waiting-list-place.md): Shows your place in line, and lets you choose: book me in, or ask me first.
-- [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
-- [Dates list for a repeating event](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/dates-list-for-a-repeating-event.md) in Event pages: One description and a row for every date, each with places left and its own button.
+- [Book several classes with a class pack](https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings/class-pack-credits.md): Credits left as a bar on top. Tick the classes you want and book them together.
+- [Waiting list that moves up](https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings/waiting-list-place.md): Shows your place in line, and lets you choose: book me in, or ask me first.
+- [Calendar then time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
+- [Dates list for a repeating event](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/dates-list-for-a-repeating-event.md) in Event pages: One description and a row for every date, each with places left and its own button.

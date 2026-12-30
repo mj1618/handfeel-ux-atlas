@@ -3,7 +3,7 @@
 
 One trip, day by day and hour by hour, with the ways between and the free time.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Travel, events and site visits with several bookings that depend on each other
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One page in place of seven confirmation mails; Shows what a list cannot: the way to the next thing, free hours, where you sleep; A delay moves what comes after it; Good on paper
 - Costs: Long: five days are two screens and more; Things booked elsewhere are missing until somebody adds them; Bookings outside a trip need their own place; Ways and durations must come from somewhere and be kept right
 - Seen in: TripIt, Airbnb (trip itinerary)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/trip-itinerary-by-day.html (add `?state=today`, `?state=late`, `?state=added`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/trip-itinerary-by-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/trip-itinerary-by-day-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/my-bookings-pages/trip-itinerary-by-day.html (add `?state=today`, `?state=late`, `?state=added`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/my-bookings-pages/previews/trip-itinerary-by-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/my-bookings-pages/previews/trip-itinerary-by-day-phone.jpg)
 
 ## Anatomy
 
@@ -86,19 +86,19 @@ The trips are a row to swipe, and the open one is brought into view. The days be
 ## The same job elsewhere
 
 - phone: One day at a time, today first, swipe for the next. Saved for use without a signal.
-- tablet: Hours at the left, map of the day at the right with the same numbers. See [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
-- watch: The next thing and when to leave for it. Turn for the one after. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ui-library/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/past-future-button-timeline/)
+- tablet: Hours at the left, map of the day at the right with the same numbers. See [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
+- watch: The next thing and when to leave for it. Turn for the one after. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ux-library/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/past-future-button-timeline/)
 - print: One sheet per day or two, with addresses, numbers and door codes written out.
 
 ## Also consider
 
-- [Upcoming and past list](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/upcoming-and-past-list.md): Tabs for coming up, past and cancelled. One row per booking, grouped by date.
-- [Bookings on a calendar](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/bookings-calendar.md): Five weeks as a calendar with your bookings in it. Press a day to see them beside it.
-- [Agenda list](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
-- [Timeline with upcoming events](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
-- Alternative to [Event list by day](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/events-list-by-day.md) in Event listing pages: A row of days with counts, and under it every event of each day in order of time.
-- Alternative to [Departure list with ticket panel](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/departure-list-with-ticket-panel.md) in Travel and availability results pages: Departures in time order, earlier and later; the chosen one’s tickets stay beside it.
-- Alternative to [Schedule-first event page](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/schedule-first-event-page.md) in Event pages: The programme by time and room fills the page; mark the talks you want.
+- [Upcoming and past list](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/upcoming-and-past-list.md): Tabs for coming up, past and cancelled. One row per booking, grouped by date.
+- [Bookings on a calendar](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/bookings-calendar.md): Five weeks as a calendar with your bookings in it. Press a day to see them beside it.
+- [Agenda list](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
+- [Timeline with upcoming events](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
+- Alternative to [Event list by day](https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages/events-list-by-day.md) in Event listing pages: A row of days with counts, and under it every event of each day in order of time.
+- Alternative to [Departure list with ticket panel](https://mj1618.github.io/handfeel-ux-library/index/types/availability-results-pages/departure-list-with-ticket-panel.md) in Travel and availability results pages: Departures in time order, earlier and later; the chosen one’s tickets stay beside it.
+- Alternative to [Schedule-first event page](https://mj1618.github.io/handfeel-ux-library/index/types/event-pages/schedule-first-event-page.md) in Event pages: The programme by time and room fills the page; mark the talks you want.
 
 ## Tested by agents, not by people
 

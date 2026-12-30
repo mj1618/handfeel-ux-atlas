@@ -3,7 +3,7 @@
 
 The most urgent request is open on the page, ready to answer. The rest waits below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Clients who visit a few times, from an email, to do one thing: trades, accountants, lawyers, agencies, clinics.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No press between arriving and answering; One thing at a time, so little is overlooked; Says plainly when there is nothing to do
 - Costs: Files and invoices are one page further away; You need a rule for what comes first; A client who came for something else has to look at the side
 - Seen in: Smokeball, GOV.UK task lists
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/next-step-first-portal.html (add `?state=nothing-to-do`, `?state=overdue`, `?state=finished`, `?state=staff-view`, `?state=link-expired`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/previews/next-step-first-portal.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/previews/next-step-first-portal-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/client-portal-pages/next-step-first-portal.html (add `?state=nothing-to-do`, `?state=overdue`, `?state=finished`, `?state=staff-view`, `?state=link-expired`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/client-portal-pages/previews/next-step-first-portal.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/client-portal-pages/previews/next-step-first-portal-phone.jpg)
 
 ## Anatomy
 
@@ -89,13 +89,13 @@ One column: title, next step, after that, what we are doing, links, contact. The
 
 ## Also consider
 
-- [Quotes and invoices to approve and pay](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/approve-and-pay-portal.md): Open quotes and invoices with their lines, total and button on one page.
-- [Portal with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/portal-with-tabs.md): An overview lists what is waiting. Each kind of thing has its own tab with a count.
-- [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
-- [Task-first dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
-- Alternative to [Next booking first](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
-- Alternative to [Shared files with document requests](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/shared-files-portal.md): Missing documents on top, each with its own upload box. Shared folders below.
-- Alternative to [Message thread with requests](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/message-thread-portal.md): One conversation with your contact. Requests and files appear in it as cards.
+- [Quotes and invoices to approve and pay](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages/approve-and-pay-portal.md): Open quotes and invoices with their lines, total and button on one page.
+- [Portal with tabs](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages/portal-with-tabs.md): An overview lists what is waiting. Each kind of thing has its own tab with a count.
+- [Setup checklists](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- [Task-first dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
+- Alternative to [Next booking first](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
+- Alternative to [Shared files with document requests](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages/shared-files-portal.md): Missing documents on top, each with its own upload box. Shared folders below.
+- Alternative to [Message thread with requests](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages/message-thread-portal.md): One conversation with your contact. Requests and files appear in it as cards.
 
 ## Tested by agents, not by people
 

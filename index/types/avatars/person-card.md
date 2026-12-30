@@ -3,7 +3,7 @@
 
 Picture, name, role and every way to reach one person, always in view.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/avatars.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: “Your contact” beside a customer, order or project, contact pages and team pages
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing to open: the number and the address can be read, pressed and copied; Works the same with mouse, finger, keyboard and on paper; Says who to ask when somebody is away or has left
 - Costs: Takes as much room as a small form, for one person; Wrong within weeks if nobody keeps the details up to date; Many cards side by side are slower to search than a list
 - Seen in: Microsoft Graph Toolkit
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/person-card.html (add `?state=writing`, `?state=sent`, `?state=team`, `?state=loading`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/person-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/person-card-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/avatars/person-card.html (add `?state=writing`, `?state=sent`, `?state=team`, `?state=loading`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/avatars/previews/person-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/avatars/previews/person-card-phone.jpg)
 
 ## Anatomy
 
@@ -84,9 +84,9 @@ The card has the full width and its rows are 52 px high, so the number can be pr
 
 ## Also consider
 
-- [Profile hover card](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/card-on-hover-or-press.md): Hover or press a name to see a small card with role, local time and contact buttons.
-- [Avatar with name and detail](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/person-line.md): A picture or initials, the name beside it, and one detail under it.
-- [Staff directories and org charts](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories.md): Find out who somebody is, what they do, who they report to and how to reach them.
-- [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md): Know who a customer is and what is going on with them, before you answer.
-- [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md): Show the details of one record, and let people correct them.
-- Alternative to [Author box](https://mj1618.github.io/handfeel-ui-library/index/types/article-parts/author-box.md) in Parts of an article: Picture, name, two sentences on why they know, and more from them, after the text.
+- [Profile hover card](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/card-on-hover-or-press.md): Hover or press a name to see a small card with role, local time and contact buttons.
+- [Avatar with name and detail](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/person-line.md): A picture or initials, the name beside it, and one detail under it.
+- [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-library/index/types/people-directories.md): Find out who somebody is, what they do, who they report to and how to reach them.
+- [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles.md): Know who a customer is and what is going on with them, before you answer.
+- [Details and inline editing](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists.md): Show the details of one record, and let people correct them.
+- Alternative to [Author box](https://mj1618.github.io/handfeel-ux-library/index/types/article-parts/author-box.md) in Parts of an article: Picture, name, two sentences on why they know, and more from them, after the text.

@@ -3,7 +3,7 @@
 
 One link that returns to the list you came from, with its filter and scroll place.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding.md
 Rebuild it with the product's own components. 
 
 - Best for: Records opened from a filtered list or a search: invoices, orders, tickets, customers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Back means back: same filter, same place, the row you left marked; Says where it goes before you press; The same on every screen size
 - Costs: Does not say where the record belongs in the product; Has nothing to remember when somebody opens a shared link; The list and its scroll place have to be stored; Leads to one list only, not to the record you had open before
 - Seen in: GOV.UK Design System
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/back-link.html (add `?state=list`, `?state=from-search`, `?state=from-a-link`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/back-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/back-link-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/wayfinding/back-link.html (add `?state=list`, `?state=from-search`, `?state=from-a-link`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/wayfinding/previews/back-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/wayfinding/previews/back-link-phone.jpg)
 
 ## Anatomy
 
@@ -71,20 +71,20 @@ The same link, 44 px high, above the title. Rows in the list become two lines.
 ## The same job elsewhere
 
 - phone: The same link in the top left corner.
-- phone: The back gesture shows the list behind the record before you let go. See [Predictive Back Peek](https://mj1618.github.io/handfeel-ui-library/components/phone/predictive-back-peek/component.json): Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/predictive-back-peek/)
+- phone: The back gesture shows the list behind the record before you let go. See [Predictive Back Peek](https://mj1618.github.io/handfeel-ux-library/components/phone/predictive-back-peek/component.json): Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/predictive-back-peek/)
 - tablet: List and record side by side, so no link is needed.
 - watch: Swipe right, or press the title, which names the list.
 - tv: The Back key returns to the list with the same item selected.
 
 ## Also consider
 
-- [Breadcrumbs](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/breadcrumbs.md): One line of links from the top level down to this page.
-- [Previous and next record](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/previous-and-next-record.md) in Pagination and loading more: From an open record, go straight to the next one, with "14 of 48" beside it.
-- [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
-- [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md): Show one customer, order or case, and what to do next.
-- [Recently viewed menu](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/recently-viewed-menu.md): A clock button on every page lists the last ten records you opened.
-- Alternative to [Link with arrow](https://mj1618.github.io/handfeel-ui-library/index/types/text-links/link-with-arrow.md) in Links: A short link on its own line, with an arrow after the last word.
-- Alternative to [Return to draft bar](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/return-to-draft-bar.md): Leave a half-filled form to fix something, and a bar takes you back to it.
+- [Breadcrumbs](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/breadcrumbs.md): One line of links from the top level down to this page.
+- [Previous and next record](https://mj1618.github.io/handfeel-ux-library/index/types/pagination/previous-and-next-record.md) in Pagination and loading more: From an open record, go straight to the next one, with "14 of 48" beside it.
+- [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- [Record pages and their headers](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages.md): Show one customer, order or case, and what to do next.
+- [Recently viewed menu](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/recently-viewed-menu.md): A clock button on every page lists the last ten records you opened.
+- Alternative to [Link with arrow](https://mj1618.github.io/handfeel-ux-library/index/types/text-links/link-with-arrow.md) in Links: A short link on its own line, with an arrow after the last word.
+- Alternative to [Return to draft bar](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/return-to-draft-bar.md): Leave a half-filled form to fix something, and a bar takes you back to it.
 
 ## Tested by agents, not by people
 

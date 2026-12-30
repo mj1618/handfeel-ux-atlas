@@ -3,7 +3,7 @@
 
 One person’s whole form, as they filled it in, with arrows to the next person.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-responses.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-responses.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Applications, orders, incident reports and interviews, where the answers of one person belong together
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The whole person, in the order they saw it; Prints and forwards well; Fits every kind of question
 - Costs: Slow for many answers; You compare from memory
 - Seen in: Google Forms, tab Individual, SurveyMonkey, single response view
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/form-responses/single-response.html (add `?state=only-chosen`, `?state=skipped`, `?state=too-fast`, `?state=last`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/form-responses/previews/single-response.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/form-responses/previews/single-response-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/single-response.html (add `?state=only-chosen`, `?state=skipped`, `?state=too-fast`, `?state=last`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/previews/single-response.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/form-responses/previews/single-response-phone.jpg)
 
 ## Anatomy
 
@@ -74,6 +74,6 @@ The person comes first, then the answers. The bar shows “25 of 148” without 
 
 ## Also consider
 
-- [Response inbox with status and owner](https://mj1618.github.io/handfeel-ui-library/index/types/form-responses/response-inbox.md): New answers wait in a list until somebody takes them, replies and marks them as done.
-- [Read-only and disabled forms](https://mj1618.github.io/handfeel-ui-library/index/types/read-only-forms.md): Show a form to someone who may see it but not change it, and say why.
-- [Response table](https://mj1618.github.io/handfeel-ui-library/index/types/form-responses/response-table.md): One row per person and one column per question, to sort, filter and export.
+- [Response inbox with status and owner](https://mj1618.github.io/handfeel-ux-library/index/types/form-responses/response-inbox.md): New answers wait in a list until somebody takes them, replies and marks them as done.
+- [Read-only and disabled forms](https://mj1618.github.io/handfeel-ux-library/index/types/read-only-forms.md): Show a form to someone who may see it but not change it, and say why.
+- [Response table](https://mj1618.github.io/handfeel-ux-library/index/types/form-responses/response-table.md): One row per person and one column per question, to sort, filter and export.

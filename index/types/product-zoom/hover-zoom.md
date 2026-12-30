@@ -3,7 +3,7 @@
 
 Point at the picture and a panel beside it shows that part enlarged.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-zoom.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-zoom.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with many visitors at a desk: tools, electronics, watches, fabrics.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No press, and the whole picture stays visible; Quick for checking many places; Nothing to close
 - Costs: Does not exist on a phone in this form; Covers name and price while it is open; Hard to find without the hint
 - Seen in: Shops with Drift or a magnifier extension, Marketplaces on desktop
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/product-zoom/hover-zoom.html (add `?state=magnified`, `?state=no-large-picture`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-zoom/previews/hover-zoom.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-zoom/previews/hover-zoom-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/hover-zoom.html (add `?state=magnified`, `?state=no-large-picture`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/previews/hover-zoom.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/previews/hover-zoom-phone.jpg)
 
 ## Anatomy
 
@@ -71,5 +71,5 @@ Hold a finger on the picture: a round glass appears above it and follows. A sing
 
 ## Also consider
 
-- [Full-screen zoom](https://mj1618.github.io/handfeel-ui-library/index/types/product-zoom/full-screen-zoom.md): Press the picture and it fills the screen; pinch, scroll or press to go closer.
-- [Image hotspots](https://mj1618.github.io/handfeel-ui-library/index/types/product-zoom/image-hotspots.md): Numbers on the picture; press one to go close and read what is special there.
+- [Full-screen zoom](https://mj1618.github.io/handfeel-ux-library/index/types/product-zoom/full-screen-zoom.md): Press the picture and it fills the screen; pinch, scroll or press to go closer.
+- [Image hotspots](https://mj1618.github.io/handfeel-ux-library/index/types/product-zoom/image-hotspots.md): Numbers on the picture; press one to go close and read what is special there.

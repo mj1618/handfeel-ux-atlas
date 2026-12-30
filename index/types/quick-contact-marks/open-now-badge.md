@@ -3,7 +3,7 @@
 
 One word, open or closed, with the time it changes. Press it to see the week.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, clinics, restaurants and support lines; also people for hire and live streams
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers the most common question without a table; Warns in the last hour before somebody drives there; Same form works for available, busy and live
 - Costs: Wrong on one holiday, and people stop trusting it; Has to be worked out in the browser or refreshed
 - Seen in: Business profiles in search and maps, News themes with a “live now” button
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/quick-contact-marks/open-now-badge.html (add `?state=closing-soon`, `?state=closed`, `?state=holiday`, `?state=week-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/quick-contact-marks/previews/open-now-badge.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/quick-contact-marks/previews/open-now-badge-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/quick-contact-marks/open-now-badge.html (add `?state=closing-soon`, `?state=closed`, `?state=holiday`, `?state=week-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/quick-contact-marks/previews/open-now-badge.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/quick-contact-marks/previews/open-now-badge-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ The same pill beside the name or above the headline. The week unfolds in the pag
 
 ## Also consider
 
-- [Contact and opening hours footer](https://mj1618.github.io/handfeel-ui-library/index/types/footers/contact-and-hours.md) in Footers: Open now or closed, a number to call, this week's hours and a map on every page.
-- [Opening hours and address first](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/visit-information-first.md) in Small business website pages: The headline says open or closed. Address, directions and phone are right under it.
-- [Walk-in page with live wait times](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/walk-in-wait-times-page.md) in Small business website pages: Shows the wait at each branch now, and lets you join the queue from home.
+- [Contact and opening hours footer](https://mj1618.github.io/handfeel-ux-library/index/types/footers/contact-and-hours.md) in Footers: Open now or closed, a number to call, this week's hours and a map on every page.
+- [Opening hours and address first](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/visit-information-first.md) in Small business website pages: The headline says open or closed. Address, directions and phone are right under it.
+- [Walk-in page with live wait times](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/walk-in-wait-times-page.md) in Small business website pages: Shows the wait at each branch now, and lets you join the queue from home.

@@ -3,7 +3,7 @@
 
 A gallery of ready questions, each with a picture of your own data; pick one and adjust it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/report-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/report-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Owners and staff who want an answer and do not think in fields. The front door for everybody else.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No empty page and no field names; The answer comes as a sentence, then as a chart; Shows people which questions they could ask
 - Costs: Ends where the templates end; Somebody has to choose and look after the questions; A long gallery is as hard to search as a menu
 - Seen in: Klaviyo, Attio, Google Analytics
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/start-from-a-question.html (add `?state=opened`, `?state=changed`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/previews/start-from-a-question.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/previews/start-from-a-question-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-builders/start-from-a-question.html (add `?state=opened`, `?state=changed`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-builders/previews/start-from-a-question.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-builders/previews/start-from-a-question-phone.jpg)
 
 ## Anatomy
 
@@ -82,12 +82,12 @@ Cards become rows: a small picture at the left, the question at the right. In th
 
 ## Also consider
 
-- [Metric and dimension report builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/choose-the-parts.md): Pick a measure, a split and filters in a side panel; the chart follows at once.
-- [Natural-language report builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/ask-and-check.md): Ask in your own words; next to the answer you see how each word was understood.
-- [Reports by question](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/reports-by-question.md) in Report library pages: Reports are listed as questions. Press one and the answer opens under it.
-- [Report gallery with previews](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/report-gallery-with-previews.md) in Report library pages: Each report is a card with a small picture of its result, from your own data.
-- Alternative to [Single report explorer](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen/single-report-explorer.md) in Analytics screens: Fill in a sentence to ask a question, then save the chart with what you found.
-- Alternative to [Report rebuilt from your spreadsheet](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/rebuild-from-a-spreadsheet.md): Paste the table you make by hand; its figures show which live report it is.
+- [Metric and dimension report builder](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/choose-the-parts.md): Pick a measure, a split and filters in a side panel; the chart follows at once.
+- [Natural-language report builder](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/ask-and-check.md): Ask in your own words; next to the answer you see how each word was understood.
+- [Reports by question](https://mj1618.github.io/handfeel-ux-library/index/types/report-library-pages/reports-by-question.md) in Report library pages: Reports are listed as questions. Press one and the answer opens under it.
+- [Report gallery with previews](https://mj1618.github.io/handfeel-ux-library/index/types/report-library-pages/report-gallery-with-previews.md) in Report library pages: Each report is a card with a small picture of its result, from your own data.
+- Alternative to [Single report explorer](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-screen/single-report-explorer.md) in Analytics screens: Fill in a sentence to ask a question, then save the chart with what you found.
+- Alternative to [Report rebuilt from your spreadsheet](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/rebuild-from-a-spreadsheet.md): Paste the table you make by hand; its figures show which live report it is.
 
 ## Tested by agents, not by people
 

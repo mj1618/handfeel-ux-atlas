@@ -3,7 +3,7 @@
 
 Bars for a hand scanner, with the number below to type.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/small-marks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/small-marks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products, shelves, parcels, parts, samples and library books
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Every shop scanner reads it; The number works without a scanner; Fast: scan after scan
 - Costs: Holds only a short number; Needs width, and sharp printing
 - Seen in: Tills and stock systems, Parcel labels
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/small-marks/barcode.html (add `?state=shop-number`, `?state=wrong-digit`, `?state=not-allowed`, `?state=empty`, `?state=not-found`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/small-marks/previews/barcode.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/small-marks/previews/barcode-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/small-marks/barcode.html (add `?state=shop-number`, `?state=wrong-digit`, `?state=not-allowed`, `?state=empty`, `?state=not-found`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/small-marks/previews/barcode.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/small-marks/previews/barcode-phone.jpg)
 
 ## Anatomy
 
@@ -69,14 +69,14 @@ Bars over the full width, buttons below. To scan with the phone, a camera button
 
 ## The same job elsewhere
 
-- phone: The camera reads it: a frame, a short buzz, the product below. See [Barcode stocktake](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/count-with-a-scanner.md) in Stock and receiving: Scan item after item along the shelf; only at the end you see which counts differ.
+- phone: The camera reads it: a frame, a short buzz, the product below. See [Barcode stocktake](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/count-with-a-scanner.md) in Stock and receiving: Scan item after item along the shelf; only at the end you see which counts differ.
 - panel: A fixed scanner, and only the answer on the screen: green or red, in large letters.
 - watch: A member card as a full-screen code.
 
 ## Also consider
 
-- [QR code with link](https://mj1618.github.io/handfeel-ui-library/index/types/small-marks/qr-code.md): A square code a phone camera opens, with the same link written below.
-- [Label sheet](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/label-sheet.md) in Printed documents and PDFs: Set how many of each, press the first free label on the sheet, and see where every label lands.
-- [Barcode stocktake](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/count-with-a-scanner.md) in Stock and receiving: Scan item after item along the shelf; only at the end you see which counts differ.
-- [Point of sale and till screens](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale.md): Ring up a sale for the person at the counter, take the money, and close the cash drawer.
-- Alternative to [Ticket or pass QR code](https://mj1618.github.io/handfeel-ui-library/index/types/small-marks/ticket-qr-code.md): A code to show at the door: press it and it fills the screen in white.
+- [QR code with link](https://mj1618.github.io/handfeel-ux-library/index/types/small-marks/qr-code.md): A square code a phone camera opens, with the same link written below.
+- [Label sheet](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/label-sheet.md) in Printed documents and PDFs: Set how many of each, press the first free label on the sheet, and see where every label lands.
+- [Barcode stocktake](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/count-with-a-scanner.md) in Stock and receiving: Scan item after item along the shelf; only at the end you see which counts differ.
+- [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale.md): Ring up a sale for the person at the counter, take the money, and close the cash drawer.
+- Alternative to [Ticket or pass QR code](https://mj1618.github.io/handfeel-ux-library/index/types/small-marks/ticket-qr-code.md): A code to show at the door: press it and it fills the screen in white.

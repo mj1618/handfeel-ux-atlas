@@ -3,7 +3,7 @@
 
 A bar fills towards a limit, words say how much is left, and it changes before it is full.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/meters-gauges.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/meters-gauges.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Storage, seats, budgets, credits and anything else that can run out.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Understood at once, by everybody; Works at 60 px in a table and at full width; Has a clear place for the way out: free up, buy more
 - Costs: Says nothing about what fills it; Says nothing about how fast it fills; Bars with different limits cannot be compared by length
 - Seen in: React Spectrum (labelled bar for storage space, with warning and critical kinds), Google Drive (one storage limit shared by several services), HTML itself (the meter element with low, high and best)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/meters-gauges/bar-with-limit.html (add `?state=near`, `?state=full`, `?state=over`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/meters-gauges/previews/bar-with-limit.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/meters-gauges/previews/bar-with-limit-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/meters-gauges/bar-with-limit.html (add `?state=near`, `?state=full`, `?state=over`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/meters-gauges/previews/bar-with-limit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/meters-gauges/previews/bar-with-limit-phone.jpg)
 
 ## Anatomy
 
@@ -84,10 +84,10 @@ The same at full width. The button moves below the line when both do not fit. In
 
 ## Also consider
 
-- [Segmented bar by kind](https://mj1618.github.io/handfeel-ui-library/index/types/meters-gauges/bar-in-parts.md): One bar is split into what fills it, with free space at the end and a list below.
-- [Usage meters with reset date](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.
-- [Ring with a percentage](https://mj1618.github.io/handfeel-ui-library/index/types/meters-gauges/ring-with-figure.md): A circle fills up around its percentage; small ones stand in front of a name.
-- [Number with a bar (data bar)](https://mj1618.github.io/handfeel-ui-library/index/types/table-cells/number-with-a-bar.md) in Table cells: A bar behind or beside each number shows its size, so the column reads like a chart.
-- Alternative to [Gauge with zones](https://mj1618.github.io/handfeel-ui-library/index/types/meters-gauges/gauge-with-zones.md): A needle points into a named zone such as fast, on target or slow.
-- Alternative to [Counted segments](https://mj1618.github.io/handfeel-ui-library/index/types/meters-gauges/counted-pieces.md): Seven of ten as separate pieces; each is a real thing you can press to see.
-- Alternative to [Level mark](https://mj1618.github.io/handfeel-ui-library/index/types/small-marks/level-mark.md) in QR codes, barcodes, date tiles, icon tiles and level marks: Bars, a battery or a shape shows low, medium or high, with a word beside it.
+- [Segmented bar by kind](https://mj1618.github.io/handfeel-ux-library/index/types/meters-gauges/bar-in-parts.md): One bar is split into what fills it, with free space at the end and a list below.
+- [Usage meters with reset date](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.
+- [Ring with a percentage](https://mj1618.github.io/handfeel-ux-library/index/types/meters-gauges/ring-with-figure.md): A circle fills up around its percentage; small ones stand in front of a name.
+- [Number with a bar (data bar)](https://mj1618.github.io/handfeel-ux-library/index/types/table-cells/number-with-a-bar.md) in Table cells: A bar behind or beside each number shows its size, so the column reads like a chart.
+- Alternative to [Gauge with zones](https://mj1618.github.io/handfeel-ux-library/index/types/meters-gauges/gauge-with-zones.md): A needle points into a named zone such as fast, on target or slow.
+- Alternative to [Counted segments](https://mj1618.github.io/handfeel-ux-library/index/types/meters-gauges/counted-pieces.md): Seven of ten as separate pieces; each is a real thing you can press to see.
+- Alternative to [Level mark](https://mj1618.github.io/handfeel-ux-library/index/types/small-marks/level-mark.md) in QR codes, barcodes, date tiles, icon tiles and level marks: Bars, a battery or a shape shows low, medium or high, with a word beside it.

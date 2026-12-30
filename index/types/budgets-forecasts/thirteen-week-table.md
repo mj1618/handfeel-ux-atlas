@@ -3,7 +3,7 @@
 
 Weeks across, money in and out down the side; press a figure to see or move its payments.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bookkeepers, finance people and lenders who go through the weeks figure by figure
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Adds up from start to end, so it can be checked; Shows which kind of payment makes a week bad; The form that banks ask for
 - Costs: Over 150 figures at once; The end of a week hides a bad day inside it; Needs a wide screen
 - Seen in: QuickBooks Online, Float
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/budgets-forecasts/thirteen-week-table.html (add `?state=figure-open`, `?state=runs-short`, `?state=moved`, `?state=folded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/budgets-forecasts/previews/thirteen-week-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/budgets-forecasts/previews/thirteen-week-table-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/budgets-forecasts/thirteen-week-table.html (add `?state=figure-open`, `?state=runs-short`, `?state=moved`, `?state=folded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/budgets-forecasts/previews/thirteen-week-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/budgets-forecasts/previews/thirteen-week-table-phone.jpg)
 
 ## Anatomy
 
@@ -78,13 +78,13 @@ No table. One row per week with in, out and the balance at the end, and the lowe
 ## The same job elsewhere
 
 - phone: A list of weeks, each opens to its kinds.
-- tablet: Fewer weeks, with the bills as blocks to drag. See [Cash flow planner](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/cash-flow-planner.md) in Accounting screens: Six weeks side by side; drag a bill to a later week and see if the money lasts.
+- tablet: Fewer weeks, with the bills as blocks to drag. See [Cash flow planner](https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen/cash-flow-planner.md) in Accounting screens: Six weeks side by side; drag a bill to a later week and see if the money lasts.
 - print: One page on its side, for the bank.
-- Equivalent to [Cash flow chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/money-in-and-out.md) in Bar and share charts: Two bars a month, money in and money out, with what is left written under them.
+- Equivalent to [Cash flow chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/money-in-and-out.md) in Bar and share charts: Two bars a month, money in and money out, with what is left written under them.
 
 ## Also consider
 
-- [Cash flow forecast](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/cash-flow-forecast.md): The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
-- [Cash flow planner](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/cash-flow-planner.md) in Accounting screens: Six weeks side by side; drag a bill to a later week and see if the money lasts.
-- [Comparative statement](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/comparative-statement.md) in Financial reports and ledgers: The statement with last year, last month or the plan beside it, and large changes marked.
-- [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- [Cash flow forecast](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/cash-flow-forecast.md): The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
+- [Cash flow planner](https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen/cash-flow-planner.md) in Accounting screens: Six weeks side by side; drag a bill to a later week and see if the money lasts.
+- [Comparative statement](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/comparative-statement.md) in Financial reports and ledgers: The statement with last year, last month or the plan beside it, and large changes marked.
+- [Data tables](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.

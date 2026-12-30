@@ -3,7 +3,7 @@
 
 Each card names one thing to do, why, and a button that does it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights.md
 Rebuild it with the product's own components. 
 
 - Best for: Home pages of CRMs, accounting tools, shops and booking systems, where the product can see what is waiting
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: An act takes one or two presses, without opening another page; Reads fast: title, reason, button; A no with a reason makes the next suggestions better
 - Costs: Every kind of card needs its own prepared action; One wrong card costs trust in the others; More than about eight feel like a second inbox
 - Seen in: Pipedrive, HubSpot, Shopify
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/do-this-next.html (add `?state=answered`, `?state=not-needed`, `?state=failed`, `?state=many`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/do-this-next.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/do-this-next-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/attention-insights/do-this-next.html (add `?state=answered`, `?state=not-needed`, `?state=failed`, `?state=many`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/attention-insights/previews/do-this-next.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/attention-insights/previews/do-this-next-phone.jpg)
 
 ## Anatomy
 
@@ -82,21 +82,21 @@ One column. The act, Later and Not needed share one row and wrap when the act is
 
 ## The same job elsewhere
 
-- phone: One row per suggestion: a short swipe does it, a long one puts it off. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/)
+- phone: One row per suggestion: a short swipe does it, a long one puts it off. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
 - watch: Only cards due today, one per screen, with the act and Later. No reasons asked.
 - email: A morning message with at most three cards, each button opening that card signed in.
 - voice: “Three things today. First: call Hollis and Grant.” Answer with call, later or skip.
 
 ## Also consider
 
-- [Task-first dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
-- [Contextual suggestion on a record](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/on-the-record.md): The suggestion sits on the customer’s own page, next to the facts it is based on.
-- [Planned actions you can stop](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/runs-unless-stopped.md): Today’s routine actions run at 5 pm by themselves. You only stop the wrong ones.
-- [Queue with reasons](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
-- [Dismiss with scope](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/no-with-a-scope.md) in Work queues and triage: Press No thanks, then choose how far it goes: this time, until October, or always.
-- Alternative to [Action list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/action-list.md) in Lists and feeds: Each row is a job: what it is for, what is left of it, and an arrow to do it.
-- Alternative to [Sales task list with contact panel](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/task-list-with-contact-panel.md) in CRM screens: Today’s calls, emails and visits on the left; the person, the reason and the form beside them.
-- Alternative to [Recommendations ranked by impact](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/ranked-by-what-it-brings.md): Ideas in order of the money they bring, each ready to accept, with its actual result later.
+- [Task-first dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
+- [Contextual suggestion on a record](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/on-the-record.md): The suggestion sits on the customer’s own page, next to the facts it is based on.
+- [Planned actions you can stop](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/runs-unless-stopped.md): Today’s routine actions run at 5 pm by themselves. You only stop the wrong ones.
+- [Queue with reasons](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
+- [Dismiss with scope](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/no-with-a-scope.md) in Work queues and triage: Press No thanks, then choose how far it goes: this time, until October, or always.
+- Alternative to [Action list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/action-list.md) in Lists and feeds: Each row is a job: what it is for, what is left of it, and an arrow to do it.
+- Alternative to [Sales task list with contact panel](https://mj1618.github.io/handfeel-ux-library/index/types/crm-screen/task-list-with-contact-panel.md) in CRM screens: Today’s calls, emails and visits on the left; the person, the reason and the form beside them.
+- Alternative to [Recommendations ranked by impact](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/ranked-by-what-it-brings.md): Ideas in order of the money they bring, each ready to accept, with its actual result later.
 
 ## Tested by agents, not by people
 

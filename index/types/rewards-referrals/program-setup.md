@@ -3,7 +3,7 @@
 
 Set points and rewards; beside them, what last month's orders would have cost you.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this library, not seen in a product yet. Setup pages ask for points and rewards and leave the owner to guess what they cost. This one runs the rules on the shop's own last month, and shows how long real customers would wait. The closest things are ROI calculators with typed-in averages. It fails when last month was unusual, or when the owner takes the estimate for a promise.
@@ -13,8 +13,8 @@ A new idea of this library, not seen in a product yet. Setup pages ask for point
 - Gains: The cost is known before anything is promised; Shows how long customers wait for a first reward; Warns when it is too generous or too slow
 - Costs: Needs a month of orders to be worth anything; The share of points that get used is a guess at first; It cannot know how many extra orders the program brings
 - Seen in: Square Loyalty: earning rule, up to 15 rewards, expiry, Yotpo: the cost formula it uses
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/program-setup.html (add `?state=too-generous`, `?state=too-slow`, `?state=running`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/previews/program-setup.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/previews/program-setup-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/program-setup.html (add `?state=too-generous`, `?state=too-slow`, `?state=running`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/previews/program-setup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/previews/program-setup-phone.jpg)
 
 ## Anatomy
 
@@ -79,6 +79,6 @@ One column with the form first. A bar at the bottom always shows the cost and it
 
 ## Also consider
 
-- [Discount form with summary](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/discount-form.md) in Discounts and gift cards: Fill in the rule on the left; one sentence on the right says what shoppers get.
-- [Discount tester](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/discount-tester.md) in Discounts and gift cards: Fill a test basket and see which discounts count, and why the others do not.
-- [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
+- [Discount form with summary](https://mj1618.github.io/handfeel-ux-library/index/types/discounts/discount-form.md) in Discounts and gift cards: Fill in the rule on the left; one sentence on the right says what shoppers get.
+- [Discount tester](https://mj1618.github.io/handfeel-ux-library/index/types/discounts/discount-tester.md) in Discounts and gift cards: Fill a test basket and see which discounts count, and why the others do not.
+- [Settings pages](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.

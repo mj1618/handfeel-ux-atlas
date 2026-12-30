@@ -3,7 +3,7 @@
 
 Boxes joined by lines from the top down; press a number to open one team at a time.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/people-directories.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/people-directories.md
 Rebuild it with the product's own components. 
 
 - Best for: Understanding who leads what, finding the right manager, and planning teams with empty places
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows at a glance where a person sits and who decides; Empty places and second managers are visible; The same data as a list works on a phone and with a screen reader
 - Costs: Only as right as the manager field of each person; Wide: more than seven people side by side need scrolling or a smaller view; Says who leads, not who does the work; Who is working today shows only in each person’s card
 - Seen in: Workable, PeopleSoft, Pingboard, Remote
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/people-directories/tree-of-teams.html (add `?state=one-person`, `?state=vacant`, `?state=two-managers`, `?state=list`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/people-directories/previews/tree-of-teams.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/people-directories/previews/tree-of-teams-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/people-directories/tree-of-teams.html (add `?state=one-person`, `?state=vacant`, `?state=two-managers`, `?state=list`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/people-directories/previews/tree-of-teams.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/people-directories/previews/tree-of-teams-phone.jpg)
 
 ## Anatomy
 
@@ -77,19 +77,19 @@ The list is the default: each level a little further in, with a line at the left
 
 ## The same job elsewhere
 
-- phone: Indented list that opens level by level; search jumps to the person. See [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
+- phone: Indented list that opens level by level; search jumps to the person. See [Trees and reordering](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
 - tablet: The chart with pinch to zoom and one finger to move it; the number stays the button.
 - tv: For a meeting room: one team at a time, arrows to go up, down and sideways.
 - print: One department per page, starting from its head, with the date printed below.
-- Equivalent to [Goal tree from company to person](https://mj1618.github.io/handfeel-ui-library/index/types/goals-pages/goal-tree.md) in Goals and project progress: Goals as an indented table: open a company goal to see the teams and people below it.
+- Equivalent to [Goal tree from company to person](https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages/goal-tree.md) in Goals and project progress: Goals as an indented table: open a company goal to see the teams and people below it.
 
 ## Also consider
 
-- [Searchable staff directory](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/search-by-what-they-do.md): One search over all staff by name, job or topic, with who is working today in each row.
-- [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
-- [Tree and pivot tables](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables.md): See a total and what it is made of, as deep as needed.
-- [Relationship map](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/relationship-map.md) in Customer profiles and duplicates: A small chart of the customer’s people: who approves, who orders and who pays.
-- Alternative to [Goal map with lines between goals](https://mj1618.github.io/handfeel-ui-library/index/types/goals-pages/goal-map.md) in Goals and project progress: Goals as boxes joined by lines, company on top; drag a loose goal onto the one it helps.
+- [Searchable staff directory](https://mj1618.github.io/handfeel-ux-library/index/types/people-directories/search-by-what-they-do.md): One search over all staff by name, job or topic, with who is working today in each row.
+- [Trees and reordering](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
+- [Tree and pivot tables](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables.md): See a total and what it is made of, as deep as needed.
+- [Relationship map](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/relationship-map.md) in Customer profiles and duplicates: A small chart of the customer’s people: who approves, who orders and who pays.
+- Alternative to [Goal map with lines between goals](https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages/goal-map.md) in Goals and project progress: Goals as boxes joined by lines, company on top; drag a loose goal onto the one it helps.
 
 ## Tested by agents, not by people
 

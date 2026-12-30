@@ -3,7 +3,7 @@
 
 Asks when you were born, without saying which age is needed.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/entry-gates.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/entry-gates.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sign-ups and shops with an age limit, where a declared age is enough.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Fewer false answers than a yes or no; Works for several limits: 13, 16, 18; Can decide what a person sees later
 - Costs: Eight digits to type; Still easy to lie to; A birth date has to be protected, or not kept
 - Seen in: Game makers, Video services at sign-up, GOV.UK (three fields for a birth date)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/entry-gates/age-by-birth-date.html (add `?state=error`, `?state=refused`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/entry-gates/previews/age-by-birth-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/entry-gates/previews/age-by-birth-date-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/age-by-birth-date.html (add `?state=error`, `?state=refused`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/previews/age-by-birth-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/previews/age-by-birth-date-phone.jpg)
 
 ## Anatomy
 
@@ -76,7 +76,7 @@ The three fields stay in one row, with the number keyboard for day and year.
 
 ## Also consider
 
-- [Over 18? Yes or no](https://mj1618.github.io/handfeel-ui-library/index/types/entry-gates/age-yes-or-no.md): One question and two buttons: yes, I am 18 or older, or no.
-- [Age check by face, ID or wallet](https://mj1618.github.io/handfeel-ui-library/index/types/entry-gates/age-by-face-or-id.md): Prove your age with a look at the camera, a photo of your ID or an ID app.
-- [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.
-- [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md): Let someone create an account and start using the product quickly.
+- [Over 18? Yes or no](https://mj1618.github.io/handfeel-ux-library/index/types/entry-gates/age-yes-or-no.md): One question and two buttons: yes, I am 18 or older, or no.
+- [Age check by face, ID or wallet](https://mj1618.github.io/handfeel-ux-library/index/types/entry-gates/age-by-face-or-id.md): Prove your age with a look at the camera, a photo of your ID or an ID app.
+- [Date and time fields](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.
+- [Sign-up and joining](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up.md): Let someone create an account and start using the product quickly.

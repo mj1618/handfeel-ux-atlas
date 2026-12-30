@@ -3,7 +3,7 @@
 
 One field per part. The country decides which fields there are and what they are called.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/address-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Any form that needs an address, and the fallback behind every other option here
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Works everywhere, for every address, with no service to pay for; The browser can fill it in from the person's own details; Each part is stored in its own field
 - Costs: Four to six fields to type; Typing mistakes go straight into the order; Every country needs its own names, order and rules
 - Seen in: Stripe Address Element, WooCommerce checkout, GOV.UK forms, as the manual way in
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/address-form.html (add `?state=no-postcode`, `?state=other-order`, `?state=saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/address-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/address-form-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/address-fields/address-form.html (add `?state=no-postcode`, `?state=other-order`, `?state=saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/address-fields/previews/address-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/address-fields/previews/address-form-phone.jpg)
 
 ## Anatomy
 
@@ -87,13 +87,13 @@ One column, fields 44 px high with 16 px text. The postcode field stays short. N
 
 ## Also consider
 
-- [Address autocomplete](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/search-then-check.md): Start typing the street, pick a suggestion, and all the fields fill in.
-- [Postcode lookup](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/postcode-lookup.md): Type your postcode, press Find address, and choose your house from the list.
-- [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.
-- [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
-- Alternative to [One-page checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
-- Alternative to [Billing details form](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/billing-details.md) in Billing, payment methods and cancelling: Company, tax number, address and billing emails, with the next invoice beside them.
-- Alternative to [Country, language and currency dialog](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/region-language-currency-dialog.md) in Language and region pickers: Three choices in one dialog, with a real price and delivery date before you save.
+- [Address autocomplete](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/search-then-check.md): Start typing the street, pick a suggestion, and all the fields fill in.
+- [Postcode lookup](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/postcode-lookup.md): Type your postcode, press Find address, and choose your house from the list.
+- [Single-column form](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.
+- [Inline validation on blur](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
+- Alternative to [One-page checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
+- Alternative to [Billing details form](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/billing-details.md) in Billing, payment methods and cancelling: Company, tax number, address and billing emails, with the next invoice beside them.
+- Alternative to [Country, language and currency dialog](https://mj1618.github.io/handfeel-ux-library/index/types/language-region-pickers/region-language-currency-dialog.md) in Language and region pickers: Three choices in one dialog, with a real price and delivery date before you save.
 
 ## Tested by agents, not by people
 

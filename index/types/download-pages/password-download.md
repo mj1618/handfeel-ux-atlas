@@ -3,7 +3,7 @@
 
 The link shows who sent the files; a password opens the list and the Download buttons.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/download-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/download-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accounts, contracts, health letters, payslips: private files for people without an account
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A forwarded link alone gives nothing away; No account for the receiver; Sender and end date are plain to see
 - Costs: The password has to travel another way; Forgotten passwords come back to the sender
 - Seen in: Nextcloud, GOV.UK Notify
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/download-pages/password-download.html (add `?state=unlocked`, `?state=wrong`, `?state=locked`, `?state=expired`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/download-pages/previews/password-download.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/download-pages/previews/password-download-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/password-download.html (add `?state=unlocked`, `?state=wrong`, `?state=locked`, `?state=expired`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/previews/password-download.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/previews/password-download-phone.jpg)
 
 ## Anatomy
 
@@ -78,7 +78,7 @@ The same single column. Buttons are full width and rows keep their Download butt
 
 ## Also consider
 
-- [Password-protected page](https://mj1618.github.io/handfeel-ui-library/index/types/shared-item-pages/password-protected-page.md) in Shared link and password pages: Says what it is and who sent it, then asks for the one password they gave you.
-- [Email and code before opening](https://mj1618.github.io/handfeel-ui-library/index/types/shared-item-pages/email-code-page.md) in Shared link and password pages: Type the address that got the link, then six digits from your inbox. No account.
-- [Expired or removed link page](https://mj1618.github.io/handfeel-ui-library/index/types/shared-item-pages/link-expired-page.md) in Shared link and password pages: Says why the link no longer works and lets you ask the sender for a new one.
-- [Share link with expiry and password](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/link-with-limits.md) in Sharing and access: One link with an end date and a password. See how often it was opened, or turn it off.
+- [Password-protected page](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/password-protected-page.md) in Shared link and password pages: Says what it is and who sent it, then asks for the one password they gave you.
+- [Email and code before opening](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/email-code-page.md) in Shared link and password pages: Type the address that got the link, then six digits from your inbox. No account.
+- [Expired or removed link page](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/link-expired-page.md) in Shared link and password pages: Says why the link no longer works and lets you ask the sender for a new one.
+- [Share link with expiry and password](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/link-with-limits.md) in Sharing and access: One link with an end date and a password. See how often it was opened, or turn it off.

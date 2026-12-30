@@ -3,7 +3,7 @@
 
 Drop a PDF or photo. It fills the form, and shows you only the places it could not read well.
 
-One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/paste-to-fill.md
+One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/paste-to-fill.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Application forms, supplier bills, business cards, delivery notes and anything on paper.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Works for paper and photos; The doubt is shown with the piece of the page; The document stays with the record
 - Costs: People wait some seconds; Needs a wide screen to see page and form; A blurred photo means typing after all
 - Seen in: Dynamics 365 Invoice capture: side-by-side viewer, ABBYY Vantage: fields that need checking, Power Apps: fill a form from a file
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/paste-to-fill/upload-and-check.html (add `?state=drop`, `?state=reading`, `?state=all-checked`, `?state=cannot-read`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/paste-to-fill/previews/upload-and-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/paste-to-fill/previews/upload-and-check-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/paste-to-fill/upload-and-check.html (add `?state=drop`, `?state=reading`, `?state=all-checked`, `?state=cannot-read`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/paste-to-fill/previews/upload-and-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/paste-to-fill/previews/upload-and-check-phone.jpg)
 
 ## Anatomy
 
@@ -85,7 +85,7 @@ The start offers the camera first. The page is a low strip on top that moves to 
 
 ## Also consider
 
-- [Bill capture with document view](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/bill-capture-beside-document.md) in Bills, receipts and expense claims: The bill is on the left, the fields read from it are on the right, ready to check.
-- [Paste box with highlighted source](https://mj1618.github.io/handfeel-ui-library/index/types/paste-to-fill/paste-and-review.md): The pasted text stays on the left; every word that was used is marked with its field.
-- [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
-- Alternative to [Scan the passport to fill the form](https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details/scan-passport-to-fill.md) in Traveller details and places: Take a picture of the passport. The fields fill, and the doubtful sign is shown for you to check.
+- [Bill capture with document view](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/bill-capture-beside-document.md) in Bills, receipts and expense claims: The bill is on the left, the fields read from it are on the right, ready to check.
+- [Paste box with highlighted source](https://mj1618.github.io/handfeel-ux-library/index/types/paste-to-fill/paste-and-review.md): The pasted text stays on the left; every word that was used is marked with its field.
+- [File uploads](https://mj1618.github.io/handfeel-ux-library/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
+- Alternative to [Scan the passport to fill the form](https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details/scan-passport-to-fill.md) in Traveller details and places: Take a picture of the passport. The fields fill, and the doubtful sign is shown for you to check.

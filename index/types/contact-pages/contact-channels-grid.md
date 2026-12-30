@@ -3,7 +3,7 @@
 
 One card for each way to get in touch, with waiting time, hours and one button.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Firms where phone, chat, call back and messages are all staffed
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Ways are compared at a glance by waiting time; Spreads people away from a busy phone line; Closed ways step back and the open ones lead
 - Costs: Each way has to be staffed, and each figure has to be true; Writing happens in a window, not on the page; Six equal cards say little about which team you reach
 - Seen in: Wix (chat, call back and email with separate hours)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/contact-channels-grid.html (add `?state=closed`, `?state=busy`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/contact-channels-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/contact-channels-grid-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/contact-pages/contact-channels-grid.html (add `?state=closed`, `?state=busy`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/contact-pages/previews/contact-channels-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/contact-pages/previews/contact-channels-grid-phone.jpg)
 
 ## Anatomy
 
@@ -83,13 +83,13 @@ Cards become rows with a line between: name at the left, figure at the right, wh
 
 ## Also consider
 
-- [Contact form with details beside](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-form-with-details-beside.md): A short form on one side, with phone, email, hours and addresses beside it.
-- [Contact by topic](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-by-topic.md): Pick what it is about first, then get the right team, a quick answer and a form.
-- [Help widget](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/in-the-corner.md) in Help centres, articles and portals: A Help button in the corner opens answers for this page, and a person if they fail.
-- [Book a call](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/talk-to-someone.md) in Calls to action, newsletter and contact: The next free times with a named person as buttons: press one, leave a number, done.
-- Alternative to [Phone, email and address links](https://mj1618.github.io/handfeel-ui-library/index/types/text-links/phone-email-and-map-links.md) in Links: Press the number to call, the email to write, or get directions. Copy is beside it.
-- Alternative to [Company summary with sections](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/company-summary-with-sections.md) in About pages: Two sentences say what you do; short blocks cover team, history, figures and jobs.
-- Alternative to [Chat bubble with messenger window](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/launcher-messenger.md) in Chat widgets and live chat: A round button in the corner opens a small chat that stays open as you browse.
+- [Contact form with details beside](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-form-with-details-beside.md): A short form on one side, with phone, email, hours and addresses beside it.
+- [Contact by topic](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-by-topic.md): Pick what it is about first, then get the right team, a quick answer and a form.
+- [Help widget](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/in-the-corner.md) in Help centres, articles and portals: A Help button in the corner opens answers for this page, and a person if they fail.
+- [Book a call](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/talk-to-someone.md) in Calls to action, newsletter and contact: The next free times with a named person as buttons: press one, leave a number, done.
+- Alternative to [Phone, email and address links](https://mj1618.github.io/handfeel-ux-library/index/types/text-links/phone-email-and-map-links.md) in Links: Press the number to call, the email to write, or get directions. Copy is beside it.
+- Alternative to [Company summary with sections](https://mj1618.github.io/handfeel-ux-library/index/types/about-pages/company-summary-with-sections.md) in About pages: Two sentences say what you do; short blocks cover team, history, figures and jobs.
+- Alternative to [Chat bubble with messenger window](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/launcher-messenger.md) in Chat widgets and live chat: A round button in the corner opens a small chat that stays open as you browse.
 
 ## Tested by agents, not by people
 

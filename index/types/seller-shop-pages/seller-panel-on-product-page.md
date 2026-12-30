@@ -3,7 +3,7 @@
 
 Press "Sold by" and the seller opens beside the product, not on a new page.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/seller-shop-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Marketplaces where people choose a product first and only want to check who sells it.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The product and its buy button stay on the screen; Shows the reviews of this very thing first; Says what else fits in the same parcel, and what that adds to delivery; Needs no work from the seller; All reviews and everything for sale open in the same panel
 - Costs: No address of its own that a seller can share, so a full page is still needed; 48 things and 37 reviews are a lot for 440 px; On a phone it covers the product
 - Seen in: eBay: score and number of ratings of the seller stand on the product page
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/seller-panel-on-product-page.html (add `?state=away`, `?state=sold-out`, `?state=new`, `?state=closed`, `?state=renamed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/seller-panel-on-product-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/seller-panel-on-product-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/seller-shop-pages/seller-panel-on-product-page.html (add `?state=away`, `?state=sold-out`, `?state=new`, `?state=closed`, `?state=renamed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/seller-shop-pages/previews/seller-panel-on-product-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/seller-shop-pages/previews/seller-panel-on-product-page-phone.jpg)
 
 ## Anatomy
 
@@ -84,16 +84,16 @@ A sheet that comes up from below over the product, with its name and cross alway
 
 ## The same job elsewhere
 
-- phone: A sheet from below with the same order. See [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md): View or edit one record without leaving the page.
+- phone: A sheet from below with the same order. See [Drawers and sheets](https://mj1618.github.io/handfeel-ux-library/index/types/drawers.md): View or edit one record without leaving the page.
 - tablet: In landscape the panel stands beside the product, in portrait it is a sheet.
 - tv: A column at the right that opens from the "Sold by" row. Back closes it.
 
 ## Also consider
 
-- [Storefront with product grid](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/seller-storefront-with-product-grid.md): A slim header with the seller, then all their products with kinds beside them.
-- [Reviews-first seller page](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/reviews-first-seller-page.md): Score, star bars and newest reviews come first; products stand beside them.
-- [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/gallery-with-sticky-buy-box.md) in Product pages: Pictures at the left. Price, choices and button stay in view at the right.
-- [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md): View or edit one record without leaving the page.
+- [Storefront with product grid](https://mj1618.github.io/handfeel-ux-library/index/types/seller-shop-pages/seller-storefront-with-product-grid.md): A slim header with the seller, then all their products with kinds beside them.
+- [Reviews-first seller page](https://mj1618.github.io/handfeel-ux-library/index/types/seller-shop-pages/reviews-first-seller-page.md): Score, star bars and newest reviews come first; products stand beside them.
+- [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/gallery-with-sticky-buy-box.md) in Product pages: Pictures at the left. Price, choices and button stay in view at the right.
+- [Drawers and sheets](https://mj1618.github.io/handfeel-ux-library/index/types/drawers.md): View or edit one record without leaving the page.
 
 ## Tested by agents, not by people
 

@@ -5,7 +5,7 @@ Decide whether another app may use your account, and for what.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 7 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: OAuth consent screen, authorize app, authorise application, app permissions, connect app, grant access, third-party access, scopes, granular consent, device code, device authorization, admin consent, app approval, incremental authorization, Sign in with, install app.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -34,37 +34,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Consent screen: one yes, rights in plain words (`one-yes-with-plain-rights`)
 
 One page says who asks, what it can and cannot do, then Allow or Cancel. Best for: Apps that need two to five rights that belong together. Avoid when: The rights serve separate features, or the data has parts that must stay closed.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/app-authorisation/one-yes-with-plain-rights.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/app-authorisation/previews/one-yes-with-plain-rights.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/app-authorisation/previews/one-yes-with-plain-rights-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/app-authorisation/one-yes-with-plain-rights.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/one-yes-with-plain-rights.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/previews/one-yes-with-plain-rights.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/previews/one-yes-with-plain-rights-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/one-yes-with-plain-rights.html)
 
 ### 2. Granular consent: choose the rights (`choose-the-rights`)
 
 Needed rights are fixed; each extra is a switch that says what stops without it. Best for: Apps with one core job and extras, and products whose users are careful with their data. Avoid when: The app needs all its rights, or people cannot judge the difference.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/app-authorisation/choose-the-rights.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/app-authorisation/previews/choose-the-rights.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/app-authorisation/previews/choose-the-rights-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/app-authorisation/choose-the-rights.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/choose-the-rights.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/previews/choose-the-rights.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/previews/choose-the-rights-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/choose-the-rights.html)
 
 ### 3. Resource picker: choose the projects (`choose-the-records`)
 
 Search and tick the projects, pages or folders the app may touch; the rest stays closed. Best for: Workspaces with many projects, clients, repositories, pages, folders or shops. Avoid when: The app only works with everything, such as a backup or a search.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/app-authorisation/choose-the-records.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/app-authorisation/previews/choose-the-records.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/app-authorisation/previews/choose-the-records-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/app-authorisation/choose-the-records.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/choose-the-records.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/previews/choose-the-records.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/previews/choose-the-records-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/choose-the-records.html)
 
 ### 4. Admin approval: ask an administrator (`admin-must-agree`)
 
 A member sends a request with a reason; an administrator allows or declines it. Best for: Company workspaces where members may not add apps by themselves. Avoid when: People own their data, or the administrators do not answer within a day or two.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/app-authorisation/admin-must-agree.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/app-authorisation/previews/admin-must-agree.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/app-authorisation/previews/admin-must-agree-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/app-authorisation/admin-must-agree.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/admin-must-agree.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/previews/admin-must-agree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/previews/admin-must-agree-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/admin-must-agree.html)
 
 ### 5. Incremental consent: one more right later (`more-rights-later`)
 
 Switch on a feature, and a small window asks only for the one right it needs. Best for: Apps that grow, and first connections that should ask for little. Avoid when: The app is no use without the right. Then ask at the start.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/app-authorisation/more-rights-later.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/app-authorisation/previews/more-rights-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/app-authorisation/previews/more-rights-later-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/app-authorisation/more-rights-later.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/more-rights-later.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/previews/more-rights-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/previews/more-rights-later-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/more-rights-later.html)
 
 ### 6. Consent with a preview of your data (`see-what-it-sees`)
 
 New idea, not seen in a product yet. Beside each right you see your real projects and names that the app would get. Best for: Products with delicate records: HR, health, finance, client work, mail. Avoid when: The app needs little, such as a name and an email address, or the data cannot be shown within a second.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/app-authorisation/see-what-it-sees.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/app-authorisation/previews/see-what-it-sees.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/app-authorisation/previews/see-what-it-sees-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/app-authorisation/see-what-it-sees.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/see-what-it-sees.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/previews/see-what-it-sees.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/previews/see-what-it-sees-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/see-what-it-sees.html)
 
 ### 7. Device code: type a code from a TV or terminal (`code-from-another-device`)
 
 The TV shows a short code; type it here, compare, then allow. Best for: TVs, consoles, printers, command lines, meeting-room screens. Avoid when: The device has a browser and a keyboard. Then send people to the ordinary consent page.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/app-authorisation/code-from-another-device.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/app-authorisation/previews/code-from-another-device.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/app-authorisation/previews/code-from-another-device-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/app-authorisation/code-from-another-device.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/code-from-another-device.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/previews/code-from-another-device.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/previews/code-from-another-device-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/auth/app-authorisation/code-from-another-device.html)
 
 ## Pitfalls
 
@@ -82,6 +82,6 @@ The TV shows a short code; type it here, compare, then allow. Best for: TVs, con
 
 ## Often used with it
 
-[Sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md), [Roles and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [Sign-in messages: link sent, expired, locked, failed](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages.md), [Apps and people with access](https://mj1618.github.io/handfeel-ui-library/index/types/connected-app-access.md)
+[Sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-library/index/types/integrations.md), [Settings pages](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-library/index/types/permissions.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks.md), [Sign-in messages: link sent, expired, locked, failed](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-messages.md), [Apps and people with access](https://mj1618.github.io/handfeel-ux-library/index/types/connected-app-access.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=app-authorisation. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/app-authorisation.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=app-authorisation. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation.json

@@ -3,7 +3,7 @@
 
 Give extra access until a set day or hour. It ends by itself.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/permissions.md
 Rebuild it with the product's own components. 
 
 - Best for: Covering a holiday, outside helpers, busy weeks, and risky rights that are needed for minutes.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody has to remember to take it back; The normal role stays small, and is never lost; Every use has a reason, an end and a list of what was done
 - Costs: Can end in the middle of a job, so unfinished work must be kept; Somebody has to guess the end when they give it; Shows only extra access, not what a role can do
 - Seen in: Microsoft Entra, Coralogix, GitLab, BeyondTrust, Ping Identity
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/temporary-access.html (add `?state=giving`, `?state=empty`, `?state=asked`, `?state=blocked`, `?state=on`, `?state=last-minutes`, `?state=ended`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/temporary-access.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/temporary-access-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/permissions/temporary-access.html (add `?state=giving`, `?state=empty`, `?state=asked`, `?state=blocked`, `?state=on`, `?state=last-minutes`, `?state=ended`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/permissions/previews/temporary-access.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/permissions/previews/temporary-access-phone.jpg)
 
 ## Anatomy
 
@@ -99,21 +99,21 @@ First the lists, with “Give extra access” fixed at the bottom. It opens the 
 
 ## The same job elsewhere
 
-- phone: The list as a page, giving access as a second page. The running time also as a live notification with “I am done”. See [Settings in a phone app](https://mj1618.github.io/handfeel-ui-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/settings-pages-on-phone/)
+- phone: The list as a page, giving access as a second page. The running time also as a live notification with “I am done”. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/)
 - watch: A request with name, right and length, and two buttons: Allow 1 hour, Say no. For the person, the minutes left.
 - terminal: One command asks for a right with a length and a reason, and prints when it ends. The prompt shows the minutes left.
 
 ## Also consider
 
-- [Predefined roles](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/ready-roles.md): Pick a role by reading what it can and cannot do, then give it to someone.
-- [Access review](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/access-review.md): Every few months, keep or remove access, with the odd cases listed first.
-- [Timed switch](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/on-for-a-while.md) in Checkboxes and switches: Choose for how long when you turn it on; it turns itself off again.
-- [Share link with expiry and password](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/link-with-limits.md) in Sharing and access: One link with an end date and a password. See how often it was opened, or turn it off.
-- [Approve, reject or ask](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
-- [No-access page with request](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
-- Alternative to [Guest list with end dates](https://mj1618.github.io/handfeel-ui-library/index/types/connected-app-access/guest-list.md) in Apps and people with access: Guests have their own tab: what each can open, who invited them, and the day access ends.
-- Alternative to [Log in as a user (impersonation)](https://mj1618.github.io/handfeel-ui-library/index/types/admin-panels/log-in-as-user.md) in Admin panels and customer accounts: See the product as that customer sees it, under a bar with a timer and a Stop button.
-- Alternative to [People who can act for me](https://mj1618.github.io/handfeel-ui-library/index/types/connected-app-access/people-who-act-for-me.md) in Apps and people with access: Invite a helper, tick what they may do for you, and set the day it ends.
+- [Predefined roles](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/ready-roles.md): Pick a role by reading what it can and cannot do, then give it to someone.
+- [Access review](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/access-review.md): Every few months, keep or remove access, with the odd cases listed first.
+- [Timed switch](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/on-for-a-while.md) in Checkboxes and switches: Choose for how long when you turn it on; it turns itself off again.
+- [Share link with expiry and password](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/link-with-limits.md) in Sharing and access: One link with an end date and a password. See how often it was opened, or turn it off.
+- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- [No-access page with request](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
+- Alternative to [Guest list with end dates](https://mj1618.github.io/handfeel-ux-library/index/types/connected-app-access/guest-list.md) in Apps and people with access: Guests have their own tab: what each can open, who invited them, and the day access ends.
+- Alternative to [Log in as a user (impersonation)](https://mj1618.github.io/handfeel-ux-library/index/types/admin-panels/log-in-as-user.md) in Admin panels and customer accounts: See the product as that customer sees it, under a bar with a timer and a Stop button.
+- Alternative to [People who can act for me](https://mj1618.github.io/handfeel-ux-library/index/types/connected-app-access/people-who-act-for-me.md) in Apps and people with access: Invite a helper, tick what they may do for you, and set the day it ends.
 
 ## Tested by agents, not by people
 

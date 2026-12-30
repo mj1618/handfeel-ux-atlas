@@ -3,7 +3,7 @@
 
 Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects.md
 Rebuild it with the product's own components. 
 
 - Best for: Filters, settings and form fields where people read through many options
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Same height for 1 or 40 picks; Select all, also for just what a search found; Works for people who do not know the names
 - Costs: The names are hidden until it is opened: two presses to check them; A list of names from an email goes in one by one, and Enter on somebody already in takes them out; Useless for something that is not in the list
 - Seen in: IBM Carbon multiselect, GitHub Primer select panel
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/ticks-with-a-count.html (add `?state=open`, `?state=search`, `?state=selected`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/ticks-with-a-count.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/ticks-with-a-count-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/multi-selects/ticks-with-a-count.html (add `?state=open`, `?state=search`, `?state=selected`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/multi-selects/previews/ticks-with-a-count.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/multi-selects/previews/ticks-with-a-count-phone.jpg)
 
 ## Anatomy
 
@@ -86,19 +86,19 @@ The panel is a sheet from the bottom, 88% high, with a title, rows of 48 px and 
 
 ## The same job elsewhere
 
-- phone: A sheet with search, ticks and Done; or a full page of ticks when the list is long. See [Bottom action sheet](https://mj1618.github.io/handfeel-ui-library/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
+- phone: A sheet with search, ticks and Done; or a full page of ticks when the list is long. See [Bottom action sheet](https://mj1618.github.io/handfeel-ux-library/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
 - tv: A full-height column at the side; OK ticks a row, Back closes, the count stays in the heading. No search box unless there is voice.
 - terminal: A list of ticks: Space ticks, "a" ticks all, Enter confirms, and the choice is left behind as one line of text.
 
 ## Also consider
 
-- [Multi-select with chips](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/chips-in-the-field.md): Every pick becomes a removable chip inside the text field.
-- [Checkbox group with select all](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/ticks-with-select-all.md) in Checkboxes and switches: A box on top ticks the whole group, and shows a dash when only some are ticked.
-- [Filter dropdown bar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
-- [Faceted filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
-- Alternative to [Checkbox](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/plain-checkbox.md) in Checkboxes and switches: Tick as many as you like; nothing changes until you press Save.
-- Alternative to [Checkbox menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/stays-open.md) in Menus: Tick several options in a row. The page updates at once and the menu stays open.
-- Alternative to [Tag list with +3 more](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/tags-that-overflow.md) in Status badges and tags: Tags stay on one line; those that do not fit are counted, and +3 more lists them all.
+- [Multi-select with chips](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/chips-in-the-field.md): Every pick becomes a removable chip inside the text field.
+- [Checkbox group with select all](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/ticks-with-select-all.md) in Checkboxes and switches: A box on top ticks the whole group, and shows a dash when only some are ticked.
+- [Filter dropdown bar](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
+- [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
+- Alternative to [Checkbox](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/plain-checkbox.md) in Checkboxes and switches: Tick as many as you like; nothing changes until you press Save.
+- Alternative to [Checkbox menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/stays-open.md) in Menus: Tick several options in a row. The page updates at once and the menu stays open.
+- Alternative to [Tag list with +3 more](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/tags-that-overflow.md) in Status badges and tags: Tags stay on one line; those that do not fit are counted, and +3 more lists them all.
 
 ## Tested by agents, not by people
 

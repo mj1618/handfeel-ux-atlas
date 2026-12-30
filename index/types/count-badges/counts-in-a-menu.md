@@ -3,7 +3,7 @@
 
 Each menu entry shows its number: filled if it waits for you, grey if not.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/count-badges.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/count-badges.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Inboxes, help desks, task lists and admin menus with queues
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows where the work is before anything is opened; Grey totals stay quiet; Moving work changes the numbers at once
 - Costs: Counts of large views cost the server time; Ten numbers in a row are read by nobody
 - Seen in: Missive shows unread and total counts beside inboxes and tabs, as people choose, Slack makes a channel bold for activity and gives it a number only for mentions, GitHub has a quiet counter and a heavier one for navigation
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/count-badges/counts-in-a-menu.html (add `?state=narrow`, `?state=loading`, `?state=all-done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/count-badges/previews/counts-in-a-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/count-badges/previews/counts-in-a-menu-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/count-badges/counts-in-a-menu.html (add `?state=narrow`, `?state=loading`, `?state=all-done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/count-badges/previews/counts-in-a-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/count-badges/previews/counts-in-a-menu-phone.jpg)
 
 ## Anatomy
 
@@ -70,14 +70,14 @@ The menu is the first screen, full width, rows 44 px high, with the same numbers
 
 ## The same job elsewhere
 
-- phone: The menu is a screen of its own with the same numbers. See [App layout on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/app-shells-on-phone/component.json): Four places at the thumb and the running job above them. Both fold into one line while you read down a page. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/app-shells-on-phone/)
-- tablet: Same menu beside the list. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/mail-inbox-on-tablet/)
-- terminal: Number in brackets behind the name. See [Inbox in a terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/mail-inbox-on-terminal/component.json): Limit the list with a few letters, tag what is left, and archive all of it with one key. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/mail-inbox-on-terminal/)
-- watch: Only the number that waits for you, on the first screen. See [Inbox on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/)
+- phone: The menu is a screen of its own with the same numbers. See [App layout on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/app-shells-on-phone/component.json): Four places at the thumb and the running job above them. Both fold into one line while you read down a page. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/app-shells-on-phone/)
+- tablet: Same menu beside the list. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/)
+- terminal: Number in brackets behind the name. See [Inbox in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/mail-inbox-on-terminal/component.json): Limit the list with a few letters, tag what is left, and archive all of it with one key. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/mail-inbox-on-terminal/)
+- watch: Only the number that waits for you, on the first screen. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/)
 
 ## Also consider
 
-- [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
-- [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md): Switch between sections of the same page or record.
-- [Number badge](https://mj1618.github.io/handfeel-ui-library/index/types/count-badges/number-badge.md): A small number on an icon or button says how many are waiting.
-- [Support inboxes and tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
+- [Sidebars](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
+- [Tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs.md): Switch between sections of the same page or record.
+- [Number badge](https://mj1618.github.io/handfeel-ux-library/index/types/count-badges/number-badge.md): A small number on an icon or button says how many are waiting.
+- [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.

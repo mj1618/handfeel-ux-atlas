@@ -3,7 +3,7 @@
 
 The bell in the chat: every message, only mentions, mute for a time, or leave.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/conversation-tools.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/conversation-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product where people are in more than about five conversations.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Quietens one chat and leaves the rest alone; A mute with an end is not forgotten; Leaving posts no note
 - Costs: Three levels to understand; Things can be missed
 - Seen in: Slack, Zulip
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/conversation-tools/mute-or-leave.html (add `?state=muted`, `?state=mentions-only`, `?state=leaving`, `?state=you-run-it`, `?state=left`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/conversation-tools/previews/mute-or-leave.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/conversation-tools/previews/mute-or-leave-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/conversation-tools/mute-or-leave.html (add `?state=muted`, `?state=mentions-only`, `?state=leaving`, `?state=you-run-it`, `?state=left`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/conversation-tools/previews/mute-or-leave.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/conversation-tools/previews/mute-or-leave-phone.jpg)
 
 ## Anatomy
 
@@ -81,5 +81,5 @@ The panel is a sheet from the bottom. In the list, a long press on a chat may of
 
 ## Also consider
 
-- [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md): Show people what is new, and take them to it.
-- [Mute and block list](https://mj1618.github.io/handfeel-ui-library/index/types/content-moderation/mute-and-block.md) in Reporting and moderating content: Hide words, people or threads for yourself, and see all of it in one list.
+- [Notification centres](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres.md): Show people what is new, and take them to it.
+- [Mute and block list](https://mj1618.github.io/handfeel-ux-library/index/types/content-moderation/mute-and-block.md) in Reporting and moderating content: Hide words, people or threads for yourself, and see all of it in one list.

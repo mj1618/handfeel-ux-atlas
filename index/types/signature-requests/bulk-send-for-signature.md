@@ -3,7 +3,7 @@
 
 Upload a list. Each person gets their own copy, and one page shows who has signed.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/signature-requests.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: New terms for all customers, a policy for all staff, permission slips
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Hundreds of requests in one go; Faulty rows are corrected in place; One figure says how far it is
 - Costs: A mistake in the text goes to everybody; Works only with a template
 - Seen in: Dropbox Sign
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/signature-requests/bulk-send-for-signature.html (add `?state=choose-list`, `?state=all-ready`, `?state=just-sent`, `?state=progress`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/signature-requests/previews/bulk-send-for-signature.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/signature-requests/previews/bulk-send-for-signature-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/bulk-send-for-signature.html (add `?state=choose-list`, `?state=all-ready`, `?state=just-sent`, `?state=progress`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/previews/bulk-send-for-signature.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/previews/bulk-send-for-signature-phone.jpg)
 
 ## Anatomy
 
@@ -78,6 +78,6 @@ Each row is a small form: name and Leave out, then email, company, fee. Only fau
 
 ## Also consider
 
-- [Signature template with roles](https://mj1618.github.io/handfeel-ui-library/index/types/signature-requests/signature-template-with-roles.md): Fields belong to roles such as Customer. Each time you only fill in names and amounts.
-- [Signature status tracker](https://mj1618.github.io/handfeel-ui-library/index/types/signature-requests/signature-status-tracker.md): One row per document: a mark for each person, who it waits for, and Remind.
-- [Bulk upload sorted into a checklist](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/bulk-upload-sorted-into-checklist.md) in File uploads: Drop all papers at once; each goes to its place on the list, and a doubtful one asks.
+- [Signature template with roles](https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests/signature-template-with-roles.md): Fields belong to roles such as Customer. Each time you only fill in names and amounts.
+- [Signature status tracker](https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests/signature-status-tracker.md): One row per document: a mark for each person, who it waits for, and Remind.
+- [Bulk upload sorted into a checklist](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/bulk-upload-sorted-into-checklist.md) in File uploads: Drop all papers at once; each goes to its place on the list, and a doubtful one asks.

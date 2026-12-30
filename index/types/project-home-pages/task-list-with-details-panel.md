@@ -3,7 +3,7 @@
 
 The project opens on its open tasks. A side panel holds purpose, status, plan and files.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams that open the project several times a day to do and update tasks.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No press between opening the project and working; State and purpose stay in view, or close to give the list more room; Only one thing to keep up to date: the tasks
 - Costs: A newcomer meets 28 tasks before learning what it is for; The panel takes 320 px from the list; With a hundred tasks the page needs filters or a board; On a phone the purpose is hidden behind the row with the launch date
 - Seen in: Linear
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/task-list-with-details-panel.html (add `?state=details-closed`, `?state=new-project`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/task-list-with-details-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/task-list-with-details-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/project-home-pages/task-list-with-details-panel.html (add `?state=details-closed`, `?state=new-project`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/project-home-pages/previews/task-list-with-details-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/project-home-pages/previews/task-list-with-details-panel-phone.jpg)
 
 ## Anatomy
 
@@ -81,17 +81,17 @@ The panel is gone. One row under the tabs shows the state and the launch date, a
 - phone: Task list on the whole screen, details in a sheet from below.
 - tablet: In landscape the panel stays beside the list. In portrait it slides over it.
 - watch: Only your own tasks due today, each with one button for done.
-- desktop: The same place filled with a board, when tasks move through columns. See [WIP-Limit Kanban with Split Columns](https://mj1618.github.io/handfeel-ui-library/components/desktop/wip-limit-kanban/component.json): Pull cards across a board whose columns have soft limits and separate Doing from Done, so bottlenecks show themselves. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/wip-limit-kanban/)
+- desktop: The same place filled with a board, when tasks move through columns. See [WIP-Limit Kanban with Split Columns](https://mj1618.github.io/handfeel-ux-library/components/desktop/wip-limit-kanban/component.json): Pull cards across a board whose columns have soft limits and separate Doing from Done, so bottlenecks show themselves. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/wip-limit-kanban/)
 
 ## Also consider
 
-- [Project brief with key links](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/project-brief-with-key-links.md): A written page: why, key links, what counts as done, the plan. Work sits in tabs.
-- [Key figures overview](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/project-figures-overview.md): Four big figures: done, late, launch date, budget. Press one to see what is behind it.
-- [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
-- [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
-- [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
-- [Task list with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/list-with-detail-panel.md) in Task lists and task pages: The list stays on the left; the task you pick opens beside it, ready to edit.
-- Alternative to [Team board with task panel](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/team-board-with-task-panel.md) in Project management pages: Tasks as cards in status columns; the one you press opens beside the board.
+- [Project brief with key links](https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages/project-brief-with-key-links.md): A written page: why, key links, what counts as done, the plan. Work sits in tabs.
+- [Key figures overview](https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages/project-figures-overview.md): Four big figures: done, late, launch date, budget. Press one to see what is behind it.
+- [Task lists and task pages](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
+- [Kanban boards](https://mj1618.github.io/handfeel-ux-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
+- [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- [Task list with detail panel](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/list-with-detail-panel.md) in Task lists and task pages: The list stays on the left; the task you pick opens beside it, ready to edit.
+- Alternative to [Team board with task panel](https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen/team-board-with-task-panel.md) in Project management pages: Tasks as cards in status columns; the one you press opens beside the board.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Amount, person, then two buttons: Send or Request. Open requests stand beside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/send-money.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/send-money.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Money between people who know each other: friends, flatmates, colleagues
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Paying and asking is one form, so nobody has to choose a menu first; The buttons carry the amount, which is read once more before pressing; Requests both ways are in view and settled with one press
 - Costs: Two buttons side by side can be mixed up; Little room for warnings about fraud; Needs a register of people by phone or email
 - Seen in: Cash App, Apple Cash
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/send-money/send-or-request.html (add `?state=filled-in`, `?state=not-enough`, `?state=ask-before-sending`, `?state=sent`, `?state=requested`, `?state=new-person`, `?state=no-open-requests`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/send-money/previews/send-or-request.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/send-money/previews/send-or-request-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/send-or-request.html (add `?state=filled-in`, `?state=not-enough`, `?state=ask-before-sending`, `?state=sent`, `?state=requested`, `?state=new-person`, `?state=no-open-requests`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/previews/send-or-request.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/previews/send-or-request-phone.jpg)
 
 ## Anatomy
 
@@ -77,11 +77,11 @@ One column: amount, person, what for, both buttons, then the requests. The quest
 - watch: Four faces, then an amount with the crown, then Send or Request.
 - voice: "Ask Tom for 45 dollars for dinner": it reads name and amount back and waits for yes.
 - spatial: A small window beside the call with the other person already chosen.
-- chat: Amount in the message field, with Send and Request as actions. See [Payments by person](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen/payments-by-person.md) in Banking: accounts, payments and cards: People on the left; all payments between you as a chat, with Pay and Ask at the bottom.
+- chat: Amount in the message field, with Send and Request as actions. See [Payments by person](https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen/payments-by-person.md) in Banking: accounts, payments and cards: People on the left; all payments between you as a chat, with Pay and Ask at the bottom.
 
 ## Also consider
 
-- [Send a payment, step by step](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen/send-a-payment.md) in Banking: accounts, payments and cards: Who, how much, then a last look that names what is unusual before you pay.
-- [Payments by person](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen/payments-by-person.md) in Banking: accounts, payments and cards: People on the left; all payments between you as a chat, with Pay and Ask at the bottom.
-- [One-page transfer form](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen/one-page-transfer-form.md) in Banking: accounts, payments and cards: All fields on one page, with the balance after and the arrival time beside them.
-- [Payment link page](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/amount-first-payment-link.md) in Pay an invoice online: The amount in large figures, who asks for it, and one button to pay. Details are folded.
+- [Send a payment, step by step](https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen/send-a-payment.md) in Banking: accounts, payments and cards: Who, how much, then a last look that names what is unusual before you pay.
+- [Payments by person](https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen/payments-by-person.md) in Banking: accounts, payments and cards: People on the left; all payments between you as a chat, with Pay and Ask at the bottom.
+- [One-page transfer form](https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen/one-page-transfer-form.md) in Banking: accounts, payments and cards: All fields on one page, with the balance after and the arrival time beside them.
+- [Payment link page](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/amount-first-payment-link.md) in Pay an invoice online: The amount in large figures, who asks for it, and one button to pay. Details are folded.

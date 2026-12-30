@@ -3,7 +3,7 @@
 
 Shows what each thing cost when saved and costs now, and tells you at your price.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Prices and stock that move: travel, used goods, electronics, tickets, large furniture
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: What changed is on top, the rest is quiet; Your own price as the trigger; The page works while nobody looks at it
 - Costs: Teaches people to wait for a lower price; Needs price history, stock events and emails behind it; Dense, and it helps with when to buy, not with which one
 - Seen in: eBay Watchlist, Google Flights tracked prices, Amazon Lists alerts
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/price-and-stock-watch-list.html (add `?state=dropped`, `?state=back-again`, `?state=nothing-changed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/previews/price-and-stock-watch-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/previews/price-and-stock-watch-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/saved-items-pages/price-and-stock-watch-list.html (add `?state=dropped`, `?state=back-again`, `?state=nothing-changed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/saved-items-pages/previews/price-and-stock-watch-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/saved-items-pages/previews/price-and-stock-watch-list-phone.jpg)
 
 ## Anatomy
 
@@ -85,12 +85,12 @@ Each row becomes a block: picture, name and stock, price now and the difference,
 
 ## Also consider
 
-- [Saved list with add to basket](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/saved-list-with-add-to-basket.md): Everything you saved in one list, with today's price and a buy button on each row.
-- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
-- [Stat tiles as filters](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/press-to-filter.md) in Figures and stat tiles: Tiles above a list count its rows. Press one to show only those rows.
-- [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
-- Alternative to [Back in stock alert](https://mj1618.github.io/handfeel-ui-library/index/types/stock-delivery-messages/tell-me-when-back.md) in Stock and delivery date messages: Sold out turns the buy button into a request for one email about this version.
-- Alternative to [Save for later in the cart](https://mj1618.github.io/handfeel-ui-library/index/types/basket-extras/save-for-later.md) in Gifts, tips and other basket choices: Put a line below the cart. It stays there, out of the total, until you want it.
+- [Saved list with add to basket](https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages/saved-list-with-add-to-basket.md): Everything you saved in one list, with today's price and a buy button on each row.
+- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
+- [Stat tiles as filters](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/press-to-filter.md) in Figures and stat tiles: Tiles above a list count its rows. Press one to show only those rows.
+- [Notification preferences](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
+- Alternative to [Back in stock alert](https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages/tell-me-when-back.md) in Stock and delivery date messages: Sold out turns the buy button into a request for one email about this version.
+- Alternative to [Save for later in the cart](https://mj1618.github.io/handfeel-ux-library/index/types/basket-extras/save-for-later.md) in Gifts, tips and other basket choices: Put a line below the cart. It stays there, out of the total, until you want it.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Says that everything is done, and asks for nothing.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/empty-states.md
 Rebuild it with the product's own components. 
 
 - Best for: Inboxes, approvals, tasks and other lists that people want to empty
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People can stop, and know nothing was missed; No decision to make; Says when snoozed items come back
 - Costs: Only honest if everything really is in this list; Nothing to do here for somebody who came to add something; Feels cheap if it celebrates or offers more work
 - Seen in: Superhuman, IBM Carbon
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/all-done.html (add `?state=next-later`, `?state=one-left`, `?state=new-arrives`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/all-done.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/all-done-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/empty-states/all-done.html (add `?state=next-later`, `?state=one-left`, `?state=new-arrives`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/empty-states/previews/all-done.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/empty-states/previews/all-done-phone.jpg)
 
 ## Anatomy
 
@@ -69,17 +69,17 @@ The same. Picture, title and line fit without scrolling.
 
 ## The same job elsewhere
 
-- phone: Swiping empties the list. The same calm screen comes after the last swipe. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/)
+- phone: Swiping empties the list. The same calm screen comes after the last swipe. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
 - watch: "All caught up" and the time of the next thing.
 - voice: "No new messages. Two come back on Thursday.".
 - email: Send nothing. A daily summary with nothing in it is skipped.
 
 ## Also consider
 
-- [Snooze until date or reply](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/later-with-a-date.md) in Work queues and triage: Put a row away until a day you choose. It comes back sooner if the person writes.
-- [Notification inbox page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/inbox-to-work-through.md) in Notification centres: A list with the open item beside it. Mark each one Done or Later.
-- [First-use empty state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/first-use-one-step.md): Says nothing is here yet and gives one button to add the first item.
-- Alternative to [Status headline header](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-answers.md) in Page headers: The heading says what needs doing now, with one button that does it.
+- [Snooze until date or reply](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/later-with-a-date.md) in Work queues and triage: Put a row away until a day you choose. It comes back sooner if the person writes.
+- [Notification inbox page](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/inbox-to-work-through.md) in Notification centres: A list with the open item beside it. Mark each one Done or Later.
+- [First-use empty state](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/first-use-one-step.md): Says nothing is here yet and gives one button to add the first item.
+- Alternative to [Status headline header](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers/title-answers.md) in Page headers: The heading says what needs doing now, with one button that does it.
 
 ## Tested by agents, not by people
 

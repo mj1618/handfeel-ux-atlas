@@ -3,7 +3,7 @@
 
 What is due now and by when, what can wait, and what you can already do.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/selling-forms.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/selling-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marketplaces and payment services where sellers start first and prove it step by step.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Sellers can start today, up to a limit; It says what happens when something is late; Each paper shows a good and a bad photo
 - Costs: People put the later part off; You have to watch limits and dates
 - Seen in: Stripe: what is due now and what is due later, Google: codes by phone or postcard
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/selling-forms/business-verification-checklist.html (add `?state=photo-rejected`, `?state=code-by-post`, `?state=being-checked`, `?state=overdue`, `?state=verified`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/selling-forms/previews/business-verification-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/selling-forms/previews/business-verification-checklist-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/selling-forms/business-verification-checklist.html (add `?state=photo-rejected`, `?state=code-by-post`, `?state=being-checked`, `?state=overdue`, `?state=verified`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/selling-forms/previews/business-verification-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/selling-forms/previews/business-verification-checklist-phone.jpg)
 
 ## Anatomy
 
@@ -76,11 +76,11 @@ The box is one column. The date goes under the name of the row. The camera opens
 ## The same job elsewhere
 
 - phone: The ID is taken here. On a computer offer a code that opens the camera of the phone.
-- watch: A note when a paper is accepted or refused. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/notification-centres-on-watch/)
+- watch: A note when a paper is accepted or refused. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/)
 
 ## Also consider
 
-- [Company lookup, then owners](https://mj1618.github.io/handfeel-ui-library/index/types/selling-forms/company-lookup-and-owners.md): Find the company in the register, check what it says, and add who owns 25% or more.
-- [Required steps, then optional ones](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/musts-then-extras.md) in Setup checklists: Three required steps, then “You can start now”, with the optional ones kept quiet below.
-- [Document checklist](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/document-checklist.md) in File uploads: A list of the documents you need, each with its own upload button and status.
-- [ID rejected, try again](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/id-rejected-retry.md) in Identity verification (ID and selfie): Shows on your own photo what was wrong, what to change, and another way.
+- [Company lookup, then owners](https://mj1618.github.io/handfeel-ux-library/index/types/selling-forms/company-lookup-and-owners.md): Find the company in the register, check what it says, and add who owns 25% or more.
+- [Required steps, then optional ones](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/musts-then-extras.md) in Setup checklists: Three required steps, then “You can start now”, with the optional ones kept quiet below.
+- [Document checklist](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/document-checklist.md) in File uploads: A list of the documents you need, each with its own upload button and status.
+- [ID rejected, try again](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/id-rejected-retry.md) in Identity verification (ID and selfie): Shows on your own photo what was wrong, what to change, and another way.

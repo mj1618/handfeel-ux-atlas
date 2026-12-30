@@ -3,7 +3,7 @@
 
 One person pins up to three things that everybody sees first, each with a reason.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/favourites.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/favourites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams and channels where a few people know what the others should look at this week.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Ends “where was that again?” for the whole team; Says why, not only what; Comes down by itself
 - Costs: Somebody has to look after it; Takes the best place on the page from everyone
 - Seen in: Slack, GitHub
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/favourites/pinned-for-the-team.html (add `?state=reader`, `?state=empty`, `?state=full`, `?state=ended`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/favourites/previews/pinned-for-the-team.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/favourites/previews/pinned-for-the-team-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/pinned-for-the-team.html (add `?state=reader`, `?state=empty`, `?state=full`, `?state=ended`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/previews/pinned-for-the-team.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/previews/pinned-for-the-team-phone.jpg)
 
 ## Anatomy
 
@@ -75,6 +75,6 @@ The cards stand one below the other, one or two lines each. The form is a sheet 
 
 ## Also consider
 
-- [Pinned on top of the list](https://mj1618.github.io/handfeel-ui-library/index/types/favourites/pinned-on-top.md): Pin a row and it stays first in its own list, however the rest is sorted.
-- [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
-- [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md): Sign in and get to today’s work, or back to what you had open.
+- [Pinned on top of the list](https://mj1618.github.io/handfeel-ux-library/index/types/favourites/pinned-on-top.md): Pin a row and it stays first in its own list, however the rest is sorted.
+- [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
+- [App home pages](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages.md): Sign in and get to today’s work, or back to what you had open.

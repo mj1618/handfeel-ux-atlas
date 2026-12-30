@@ -3,7 +3,7 @@
 
 One project fills the window; go on with arrows, keys or a swipe.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Photographers, film makers, interiors and fashion: a few excellent large pictures.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Full force of each picture; One decision at a time: on, or about this one; Works well in a meeting or on a large screen
 - Costs: The later slides are seen by fewer people; No feeling for the range without the overview; Weak pictures have nowhere to hide; Fills a phone only by cutting wide pictures
 - Seen in: Format (Fullscreen and Slideshow layouts)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/full-screen-slideshow-portfolio.html (add `?state=info-open`, `?state=tall-picture`, `?state=all-projects`, `?state=the-end`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/full-screen-slideshow-portfolio.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/full-screen-slideshow-portfolio-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-pages/full-screen-slideshow-portfolio.html (add `?state=info-open`, `?state=tall-picture`, `?state=all-projects`, `?state=the-end`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-pages/previews/full-screen-slideshow-portfolio.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-pages/previews/full-screen-slideshow-portfolio-phone.jpg)
 
 ## Anatomy
 
@@ -87,16 +87,16 @@ The picture fills the screen, cropped around the point you chose for it. The who
 ## The same job elsewhere
 
 - phone: Swipe through full-height pictures, with a sheet for the text.
-- tv: The best place for it: left and right on the remote, name and place in a corner. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/)
+- tv: The best place for it: left and right on the remote, name and place in a corner. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
 - tablet: Handed over in a meeting; swipe, and pinch to look closer.
 - watch: Not for judging work. A watch can only turn the slides on another screen: next and previous.
 
 ## Also consider
 
-- [Project thumbnail grid](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/project-thumbnail-grid.md): All projects as pictures of one size, each opening its own page.
-- [Full-width visual story (scrollytelling)](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/full-width-visual-story.md) in Article and blog post pages: One large picture stays and changes while short texts scroll over it.
-- [Previous and next record](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/previous-and-next-record.md) in Pagination and loading more: From an open record, go straight to the next one, with "14 of 48" beside it.
-- [Photo-led one-page site](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/photo-led-one-page-site.md) in Small business website pages: Large photos of the place and the work, with a booking bar that stays in view.
+- [Project thumbnail grid](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages/project-thumbnail-grid.md): All projects as pictures of one size, each opening its own page.
+- [Full-width visual story (scrollytelling)](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/full-width-visual-story.md) in Article and blog post pages: One large picture stays and changes while short texts scroll over it.
+- [Previous and next record](https://mj1618.github.io/handfeel-ux-library/index/types/pagination/previous-and-next-record.md) in Pagination and loading more: From an open record, go straight to the next one, with "14 of 48" beside it.
+- [Photo-led one-page site](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/photo-led-one-page-site.md) in Small business website pages: Large photos of the place and the work, with a booking bar that stays in view.
 
 ## Tested by agents, not by people
 

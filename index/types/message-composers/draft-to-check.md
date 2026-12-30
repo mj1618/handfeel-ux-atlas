@@ -3,7 +3,7 @@
 
 The reply is already written. You read it, say what to change, and send it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-composers.md
 Rebuild it with the product's own components. 
 
 - Best for: Many written answers that follow from your own records: orders, bookings, invoices
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Reading and correcting takes less effort than starting; Facts are marked and one press shows where they come from; It says what it could not find
 - Costs: A fluent text invites sending it unread; Costs money for each draft, and takes a moment; Replies start to sound alike
 - Seen in: Help Scout (AI drafts with versions and a prompt to change them), HighLevel (labelled draft with insert, regenerate, dismiss)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/draft-to-check.html (add `?state=writing`, `?state=refused`, `?state=again`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/draft-to-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/draft-to-check-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-composers/draft-to-check.html (add `?state=writing`, `?state=refused`, `?state=again`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-composers/previews/draft-to-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-composers/previews/draft-to-check-phone.jpg)
 
 ## Anatomy
 
@@ -80,20 +80,20 @@ The head wraps: label first, versions and “Write it myself” under it. Rewrit
 ## The same job elsewhere
 
 - phone: The same draft at full width; wishes as a row of buttons above the keyboard.
-- watch: Short suggested phrases, not whole letters. See [Inbox on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/)
-- tablet: “Suggest an answer” fills in the reply under the message. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/mail-inbox-on-tablet/)
-- car: Read back in full before it goes, so better kept to one sentence. See [Inbox in a car](https://mj1618.github.io/handfeel-ui-library/components/car/mail-inbox-on-car/component.json): Shows who wrote, never what. The car reads messages aloud, and you answer by voice with one glance or none. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/mail-inbox-on-car/)
-- terminal: The text is shown as a proposal: accept, change by a comment, or refuse. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ui-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/plan-approval-prompt/)
+- watch: Short suggested phrases, not whole letters. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/)
+- tablet: “Suggest an answer” fills in the reply under the message. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/)
+- car: Read back in full before it goes, so better kept to one sentence. See [Inbox in a car](https://mj1618.github.io/handfeel-ux-library/components/car/mail-inbox-on-car/component.json): Shows who wrote, never what. The car reads messages aloud, and you answer by voice with one glance or none. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/mail-inbox-on-car/)
+- terminal: The text is shown as a proposal: accept, change by a comment, or refuse. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/)
 
 ## Also consider
 
-- [Saved replies](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/ready-texts.md): Type / to put in a ready answer, with the name, order and date already filled in.
-- [Prompt box](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/standard-prompt-box.md) in Prompt boxes: A box that grows as you type, takes files, and swaps Send for Stop while it works.
-- [Answer with citations](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
-- [Reply with pre-send checks](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/checks-before-you-send.md): Beside your text: what does not match the order, and which questions are still open.
-- Alternative to [Write with AI button](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/write-with-ai-button.md) in Writing and filling-in help: Press a button in an empty field, give a few words, and get a draft to use or discard.
-- Alternative to [Action preview and approval](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/this-act-this-effect.md) in AI approvals and permissions: You see the finished email or change, edit it in place, then send it or not.
-- Alternative to [AI draft approval queue](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/ai-draft-approval-queue.md) in Help desk pages: The AI has written the answers; you check each one beside its message and sources, then send.
+- [Saved replies](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/ready-texts.md): Type / to put in a ready answer, with the name, order and date already filled in.
+- [Prompt box](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/standard-prompt-box.md) in Prompt boxes: A box that grows as you type, takes files, and swaps Send for Stop while it works.
+- [Answer with citations](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
+- [Reply with pre-send checks](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/checks-before-you-send.md): Beside your text: what does not match the order, and which questions are still open.
+- Alternative to [Write with AI button](https://mj1618.github.io/handfeel-ux-library/index/types/writing-help/write-with-ai-button.md) in Writing and filling-in help: Press a button in an empty field, give a few words, and get a draft to use or discard.
+- Alternative to [Action preview and approval](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/this-act-this-effect.md) in AI approvals and permissions: You see the finished email or change, edit it in place, then send it or not.
+- Alternative to [AI draft approval queue](https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen/ai-draft-approval-queue.md) in Help desk pages: The AI has written the answers; you check each one beside its message and sources, then send.
 
 ## Tested by agents, not by people
 

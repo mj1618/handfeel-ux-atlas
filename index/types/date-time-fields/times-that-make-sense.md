@@ -3,7 +3,7 @@
 
 Start and end times, where each end time in the list shows how long it makes it.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Meetings, appointments, shifts and bookings.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The length is seen before the choice; Ending after midnight just works; Moving the start keeps the length
 - Costs: Two boxes and two lists where one duration might do; A long list on a small screen
 - Seen in: Smart Date for Drupal, Atlassian Design System
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/times-that-make-sense.html (add `?state=ends-next-day`, `?state=typed`, `?state=too-long`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/times-that-make-sense.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/times-that-make-sense-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/times-that-make-sense.html (add `?state=ends-next-day`, `?state=typed`, `?state=too-long`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/previews/times-that-make-sense.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/previews/times-that-make-sense-phone.jpg)
 
 ## Anatomy
 
@@ -74,18 +74,18 @@ The two boxes stay side by side. The list is as wide as its box and at least 224
 ## The same job elsewhere
 
 - phone: A system time wheel for each end, with the length in large type between them.
-- watch: Start is now; the crown sets the length and the end time follows on the face. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/)
+- watch: Start is now; the crown sets the length and the end time follows on the face. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/)
 - voice: From nine thirty for two hours. The answer says the end time, and the day if it is the next one.
-- desktop: In a calendar, drag the lower edge of the block and read the length on it. See [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md): See what is on which day, find a gap, and move things.
+- desktop: In a calendar, drag the lower edge of the block and read the length on it. See [Calendars](https://mj1618.github.io/handfeel-ux-library/index/types/calendars.md): See what is on which day, find a gap, and move things.
 
 ## Also consider
 
-- [Duration field](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/how-long.md): Type 1h 30, 90m or 1.5 and it becomes 1 h 30 min.
-- [Segmented date and time input](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/fixed-parts.md): One box split into day, month, year, hour and minute; type or step each part.
-- [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
-- Alternative to [Start and end date fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/start-and-end-fields.md) in Date ranges and periods: Two date fields side by side, typed or filled one after the other from one calendar.
-- Alternative to [Full event form](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/full-event-form.md) in Event forms and repeats: One page with every field: title, time, repeat, place and notes, with the people beside it.
-- Alternative to [Timer with idle correction](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/timer-that-forgives.md) in Time tracking and timesheets: Press Start and Stop. If it ran too long, it asks when you really stopped.
+- [Duration field](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/how-long.md): Type 1h 30, 90m or 1.5 and it becomes 1 h 30 min.
+- [Segmented date and time input](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/fixed-parts.md): One box split into day, month, year, hour and minute; type or step each part.
+- [Calendar then time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
+- Alternative to [Start and end date fields](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/start-and-end-fields.md) in Date ranges and periods: Two date fields side by side, typed or filled one after the other from one calendar.
+- Alternative to [Full event form](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/full-event-form.md) in Event forms and repeats: One page with every field: title, time, repeat, place and notes, with the people beside it.
+- Alternative to [Timer with idle correction](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/timer-that-forgives.md) in Time tracking and timesheets: Press Start and Stop. If it ran too long, it asks when you really stopped.
 
 ## Tested by agents, not by people
 

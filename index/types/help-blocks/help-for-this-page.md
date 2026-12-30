@@ -3,7 +3,7 @@
 
 A panel opens beside the page with the questions people have there, then a person.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/help-blocks.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/help-blocks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pages where the same few questions come back: bank details, tax settings, imports
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Most people have the answer in one press and stay on the page; You can read and type at the same time; A link at a field opens its own answer
 - Costs: Answers have to be written, checked and kept for every page; On a phone the panel covers the form; Too many links at fields make a form look hard
 - Seen in: AWS consoles (Cloudscape help panel), Microsoft Dynamics 365 Business Central Help pane
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-blocks/help-for-this-page.html (add `?state=panel-closed`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-blocks/previews/help-for-this-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-blocks/previews/help-for-this-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-blocks/help-for-this-page.html (add `?state=panel-closed`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-blocks/previews/help-for-this-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-blocks/previews/help-for-this-page-phone.jpg)
 
 ## Anatomy
 
@@ -70,15 +70,15 @@ The panel is a sheet from the bottom, up to nine tenths of the height. Pulling i
 
 ## The same job elsewhere
 
-- phone: The same questions in a sheet that can stand half open over the form. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/)
-- tablet: A panel at the side that covers part of the page. See [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md): View or edit one record without leaving the page.
+- phone: The same questions in a sheet that can stand half open over the form. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/)
+- tablet: A panel at the side that covers part of the page. See [Drawers and sheets](https://mj1618.github.io/handfeel-ux-library/index/types/drawers.md): View or edit one record without leaving the page.
 - voice: "What is a BSB?" is answered while the form stays open.
 - panel: A ? key beside the screen shows help for the reading in view.
 
 ## Also consider
 
-- [Help behind a question mark](https://mj1618.github.io/handfeel-ui-library/index/types/field-labels/help-behind-a-button.md) in Field labels, help text and required marks: Press ? or “Where do customers see this?” and a short explanation opens.
-- [Guidance beside the field](https://mj1618.github.io/handfeel-ui-library/index/types/field-labels/help-beside-the-field.md) in Field labels, help text and required marks: A note at the side explains the field you are in, with a reason or a live example.
-- [Contextual help on an order](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/contextual-help.md) in Chat widgets and live chat: Press Get help on the order itself, pick the problem and choose a solution there.
-- [Help menu](https://mj1618.github.io/handfeel-ui-library/index/types/help-blocks/help-menu.md): A question mark in the bar opens guides, shortcuts, what is new and contact.
-- Alternative to [Help card at the side](https://mj1618.github.io/handfeel-ui-library/index/types/help-blocks/help-card-at-the-side.md): A card beside the form with the ways to ask and how long each takes.
+- [Help behind a question mark](https://mj1618.github.io/handfeel-ux-library/index/types/field-labels/help-behind-a-button.md) in Field labels, help text and required marks: Press ? or “Where do customers see this?” and a short explanation opens.
+- [Guidance beside the field](https://mj1618.github.io/handfeel-ux-library/index/types/field-labels/help-beside-the-field.md) in Field labels, help text and required marks: A note at the side explains the field you are in, with a reason or a live example.
+- [Contextual help on an order](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/contextual-help.md) in Chat widgets and live chat: Press Get help on the order itself, pick the problem and choose a solution there.
+- [Help menu](https://mj1618.github.io/handfeel-ux-library/index/types/help-blocks/help-menu.md): A question mark in the bar opens guides, shortcuts, what is new and contact.
+- Alternative to [Help card at the side](https://mj1618.github.io/handfeel-ux-library/index/types/help-blocks/help-card-at-the-side.md): A card beside the form with the ways to ask and how long each takes.

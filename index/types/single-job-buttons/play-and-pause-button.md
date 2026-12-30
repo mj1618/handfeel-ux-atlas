@@ -3,7 +3,7 @@
 
 One button in one place starts and stops sound, a film or motion.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/single-job-buttons.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/single-job-buttons.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Recordings, voicemail, short films, carousels, moving logo strips
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Known by everybody; One place for both, no looking for it; Stops motion that distracts
 - Costs: Icon says the action, not the state; A second player must stop the first
 - Seen in: Every player, WCAG asks for a way to pause what moves for over five seconds
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/single-job-buttons/play-and-pause-button.html (add `?state=playing`, `?state=finished`, `?state=playing-film`, `?state=motion-paused`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/single-job-buttons/previews/play-and-pause-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/single-job-buttons/previews/play-and-pause-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/single-job-buttons/play-and-pause-button.html (add `?state=playing`, `?state=finished`, `?state=playing-film`, `?state=motion-paused`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/single-job-buttons/previews/play-and-pause-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/single-job-buttons/previews/play-and-pause-button-phone.jpg)
 
 ## Anatomy
 
@@ -67,14 +67,14 @@ Same, 44 px, 64 on a picture. The bar gets the full width under the name.
 
 ## The same job elsewhere
 
-- phone: Play beside the wave of a voice message; also on the lock screen. See [Hold, Slide, Lock Voice Recorder](https://mj1618.github.io/handfeel-ui-library/components/phone/hold-slide-lock-voice-note/component.json): Hold the mic to talk and let go to send, slide left to bin it, or slide up to lock and keep both hands free. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/hold-slide-lock-voice-note/)
+- phone: Play beside the wave of a voice message; also on the lock screen. See [Hold, Slide, Lock Voice Recorder](https://mj1618.github.io/handfeel-ux-library/components/phone/hold-slide-lock-voice-note/component.json): Hold the mic to talk and let go to send, slide left to bin it, or slide up to lock and keep both hands free. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/hold-slide-lock-voice-note/)
 - watch: One large button in the middle, the crown is the volume.
-- tv: The play key of the remote; the button on the screen only shows the state. See [Trick-Play Filmstrip](https://mj1618.github.io/handfeel-ui-library/components/tv/trick-play-filmstrip/component.json): Pause, step or speed through a film by its preview frames, then play from the new spot or back out to where you were. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/trick-play-filmstrip/)
+- tv: The play key of the remote; the button on the screen only shows the state. See [Trick-Play Filmstrip](https://mj1618.github.io/handfeel-ux-library/components/tv/trick-play-filmstrip/component.json): Pause, step or speed through a film by its preview frames, then play from the new spot or back out to where you were. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/trick-play-filmstrip/)
 - car: On the steering wheel, and one large button.
 
 ## Also consider
 
-- [Video with still picture and play button](https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages/still-with-play-button.md) in Videos inside a page: A chosen picture with a play button and the length; press it and it plays right there.
-- [Silent looping video](https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages/silent-loop.md) in Videos inside a page: A few seconds repeat without sound and without a press; one button pauses them.
-- [Audio player with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.
-- [Carousels and scrolling shelves](https://mj1618.github.io/handfeel-ui-library/index/types/carousels.md): Show several things in the space of one, and make clear that there are more.
+- [Video with still picture and play button](https://mj1618.github.io/handfeel-ux-library/index/types/videos-in-pages/still-with-play-button.md) in Videos inside a page: A chosen picture with a play button and the length; press it and it plays right there.
+- [Silent looping video](https://mj1618.github.io/handfeel-ux-library/index/types/videos-in-pages/silent-loop.md) in Videos inside a page: A few seconds repeat without sound and without a press; one button pauses them.
+- [Audio player with transcript](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.
+- [Carousels and scrolling shelves](https://mj1618.github.io/handfeel-ux-library/index/types/carousels.md): Show several things in the space of one, and make clear that there are more.

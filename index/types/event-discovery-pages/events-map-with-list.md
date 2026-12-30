@@ -3,7 +3,7 @@
 
 A map with the number of events at each place, and beside it a list of what the map shows.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Regions, festivals over a whole city, markets, open studios: when the way there decides
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Near and far are clear without reading addresses; Shows what can be joined in one trip; Moving the map is a filter nobody has to learn; Visitors who do not know the towns can use it
 - Costs: Half the screen goes to the map; Time is only in the list and on single pins; Pins pile up in a town centre; Needs exact places and a map service, which costs money and speed
 - Seen in: Luma (map of nearby events), PamPam (events map, list grouped by date), The Events Calendar (map view)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-discovery-pages/events-map-with-list.html (add `?state=place-chosen`, `?state=nothing-here`, `?state=one-day`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-discovery-pages/previews/events-map-with-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-discovery-pages/previews/events-map-with-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-discovery-pages/events-map-with-list.html (add `?state=place-chosen`, `?state=nothing-here`, `?state=one-day`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-discovery-pages/previews/events-map-with-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/event-discovery-pages/previews/events-map-with-list-phone.jpg)
 
 ## Anatomy
 
@@ -88,17 +88,17 @@ Map on top, 320 px high, list below on the same page. A press on a pin filters t
 
 ## The same job elsewhere
 
-- phone: Full map with a sheet that holds the list. See [Map with bottom sheet](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/map-with-bottom-sheet.md) in Map and list search pages: The map fills the screen. Pull a sheet up from the bottom for the list.
+- phone: Full map with a sheet that holds the list. See [Map with bottom sheet](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/map-with-bottom-sheet.md) in Map and list search pages: The map fills the screen. Pull a sheet up from the bottom for the list.
 - car: Only saved events: name, start time, minutes to get there, “Start route”.
 - kiosk: At the station: a large map with “You are here” and what starts in the next three hours.
 - watch: The next event within a walk, with direction and minutes.
 
 ## Also consider
 
-- [Split map and list](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
-- [Results on a map](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-on-a-map.md) in Search results pages: List at the left, pins at the right; move the map and the list follows.
-- [Event list by day](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/events-list-by-day.md): A row of days with counts, and under it every event of each day in order of time.
-- [Search by free time](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/search-by-free-time.md): Say when you are free and see only the events you can reach and be back from in time.
+- [Split map and list](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
+- [Results on a map](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/results-on-a-map.md) in Search results pages: List at the left, pins at the right; move the map and the list follows.
+- [Event list by day](https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages/events-list-by-day.md): A row of days with counts, and under it every event of each day in order of time.
+- [Search by free time](https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages/search-by-free-time.md): Say when you are free and see only the events you can reach and be back from in time.
 
 ## Tested by agents, not by people
 

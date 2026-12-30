@@ -3,7 +3,7 @@
 
 A short link on its own line, with an arrow after the last word.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-links.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-links.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The next page after a text or a card, or the second choice beside a button
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Seen at once, yet quieter than a button; Easy to hit, as it stands alone; The arrow says that another page follows
 - Costs: Three on one screen compete with each other; The arrow promises a page, so it cannot start an action
 - Seen in: NHS has an action link with an arrow in a circle, IBM Carbon puts an arrow after standalone links, GOV.UK Publishing has an action link component
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/text-links/link-with-arrow.html (add `?state=list`, `?state=right-to-left`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/text-links/previews/link-with-arrow.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/text-links/previews/link-with-arrow-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-links/link-with-arrow.html (add `?state=list`, `?state=right-to-left`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-links/previews/link-with-arrow.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-links/previews/link-with-arrow-phone.jpg)
 
 ## Anatomy
 
@@ -68,7 +68,7 @@ Own line with at least 44 px to press. Beside a button it goes below when both d
 
 ## The same job elsewhere
 
-- phone: A row over the whole width with an arrow at the right end. See [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- phone: A row over the whole width with an arrow at the right end. See [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
 - tablet: The same as on the web.
 - tv: A plain button; the focus shows where you are, no arrow needed.
 - watch: A row at the end of the page.
@@ -76,7 +76,7 @@ Own line with at least 44 px to press. Beside a button it goes below when both d
 
 ## Also consider
 
-- [Inline text link](https://mj1618.github.io/handfeel-ui-library/index/types/text-links/link-in-a-sentence.md): Underlined words inside a sentence that say where they lead.
-- [Primary, secondary and quiet buttons](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/ranked-actions.md) in Buttons: One filled button for the main action, outlined and plain ones for the rest.
-- [Clickable card](https://mj1618.github.io/handfeel-ui-library/index/types/cards/clickable-card.md) in Cards and containers: The whole card is one link; buttons and menus on it still work by themselves.
-- [Back link](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/back-link.md) in Breadcrumbs and page contents: One link that returns to the list you came from, with its filter and scroll place.
+- [Inline text link](https://mj1618.github.io/handfeel-ux-library/index/types/text-links/link-in-a-sentence.md): Underlined words inside a sentence that say where they lead.
+- [Primary, secondary and quiet buttons](https://mj1618.github.io/handfeel-ux-library/index/types/buttons/ranked-actions.md) in Buttons: One filled button for the main action, outlined and plain ones for the rest.
+- [Clickable card](https://mj1618.github.io/handfeel-ux-library/index/types/cards/clickable-card.md) in Cards and containers: The whole card is one link; buttons and menus on it still work by themselves.
+- [Back link](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/back-link.md) in Breadcrumbs and page contents: One link that returns to the list you came from, with its filter and scroll place.

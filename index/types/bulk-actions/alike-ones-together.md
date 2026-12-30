@@ -3,7 +3,7 @@
 
 Similar requests are grouped for one decision; unusual ones are listed separately.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions.md
 Rebuild it with the product's own components. 
 
 - Best for: Queues of small requests that repeat: refunds, expense claims, leave, access requests, matched payments.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: 31 decisions become 3; Time goes to the few that need judgement; The reason for each doubt is written on it; The person sets the limit, so the grouping is theirs
 - Costs: Easy to approve without looking; Needs rules people understand and trust; A wrong rule is wrong many times at once; Too much for ten requests a week. No way to pick a handful of your own
 - Seen in: Workday (keeps critical items out of bulk approval and marks exceptions)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/alike-ones-together.html (add `?state=open`, `?state=odd-ones`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/alike-ones-together.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/alike-ones-together-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/bulk-actions/alike-ones-together.html (add `?state=open`, `?state=odd-ones`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/bulk-actions/previews/alike-ones-together.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/bulk-actions/previews/alike-ones-together-phone.jpg)
 
 ## Anatomy
 
@@ -81,20 +81,20 @@ Each group is a block with a full-width Approve button. Opened, its table become
 
 ## The same job elsewhere
 
-- phone: For the odd ones: a card or row each, swiped to approve or to ask. Groups stay as blocks with a button. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/)
-- watch: Only the group: "19 returns, $1,116.70", scroll the largest, and approve at the end of the list. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/)
+- phone: For the odd ones: a card or row each, swiped to approve or to ask. Groups stay as blocks with a button. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
+- watch: Only the group: "19 returns, $1,116.70", scroll the largest, and approve at the end of the list. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/)
 - email: Daily summary with groups and totals. The link opens the group; nothing is approved from the mail.
 - voice: "Nineteen returns are in order. Refund them?" Odd ones are only announced, never decided by voice.
 
 ## Also consider
 
-- [Batch run (choose the job first)](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/pick-the-action-first.md): Choose a job and get only the records that are ready for it, already ticked.
-- [Approve, reject or ask](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
-- [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
-- [Apply edit to similar rows](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/same-for-similar-rows.md) in Editable tables: Change one price and the table offers the same change for similar rows.
-- Alternative to [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
-- Alternative to [Approvals inbox](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
-- Alternative to [Suggested matches side by side](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/suggested-matches.md) in Bank reconciliation: Each bank line sits beside its likely match, and one press on OK accepts it.
+- [Batch run (choose the job first)](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/pick-the-action-first.md): Choose a job and get only the records that are ready for it, already ticked.
+- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- [One-at-a-time review](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- [Apply edit to similar rows](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/same-for-similar-rows.md) in Editable tables: Change one price and the table offers the same change for similar rows.
+- Alternative to [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
+- Alternative to [Approvals inbox](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
+- Alternative to [Suggested matches side by side](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/suggested-matches.md) in Bank reconciliation: Each bank line sits beside its likely match, and one press on OK accepts it.
 
 ## Tested by agents, not by people
 

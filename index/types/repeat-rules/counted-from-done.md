@@ -3,7 +3,7 @@
 
 Finish the task and it sets its own next date, counted from the day it was done.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tasks that need a pause between them: calls to customers, checks, cleaning, password changes, care.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Late work does not bring the next one too early; One task in the list, never a pile
 - Costs: Dates drift over the year; The difference has to be explained once
 - Seen in: Todoist, Things
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/counted-from-done.html (add `?state=done`, `?state=fixed-dates`, `?state=list`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/previews/counted-from-done.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/previews/counted-from-done-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/counted-from-done.html (add `?state=done`, `?state=fixed-dates`, `?state=list`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/previews/counted-from-done.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/previews/counted-from-done-phone.jpg)
 
 ## Anatomy
 
@@ -71,12 +71,12 @@ The setting opens under the task at full width. The line keeps its four dates.
 
 ## The same job elsewhere
 
-- phone: Swipe the task for done; a notice says the next date, with Undo. See [Task list on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/task-lists-on-phone/component.json): Type a task with its day and press Return for the next. Swipe right for done, left for another day. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/task-lists-on-phone/)
-- watch: Tap the task for done, and see the next date for a moment. See [Task list on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/task-lists-on-watch/)
+- phone: Swipe the task for done; a notice says the next date, with Undo. See [Task list on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/task-lists-on-phone/component.json): Type a task with its day and press Return for the next. Swipe right for done, left for another day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/task-lists-on-phone/)
+- watch: Tap the task for done, and see the next date for a moment. See [Task list on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/)
 - home: A light on the filter or machine, set back by a press when it is done.
 
 ## Also consider
 
-- [Repeat menu with a custom rule](https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules/common-then-custom.md): Pick a common repeat made from the date, such as every Tuesday, or open Custom.
-- [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
-- [Repeat rule as a sentence](https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules/rule-as-a-sentence.md): Read the rule as one sentence and change any part of it.
+- [Repeat menu with a custom rule](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/common-then-custom.md): Pick a common repeat made from the date, such as every Tuesday, or open Custom.
+- [Task lists and task pages](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
+- [Repeat rule as a sentence](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/rule-as-a-sentence.md): Read the rule as one sentence and change any part of it.

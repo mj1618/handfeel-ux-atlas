@@ -3,7 +3,7 @@
 
 One account at a time: every entry in date order, with the balance after it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports.md
 Rebuild it with the product's own components. 
 
 - Best for: Bookkeepers and accountants who look for a wrong, double or missing entry, or answer a question about one
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Every figure in a report can be proved here; A bill entered twice is marked in the row, and removed there; Leads from one account to the other side of the entry
 - Costs: Long lists; Needs some accounting knowledge; Balance and filter do not go together
 - Seen in: Xero, Odoo
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/financial-reports/general-ledger-account-view.html (add `?state=filtered`, `?state=entry`, `?state=closed-month`, `?state=many-entries`, `?state=no-entries`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/financial-reports/previews/general-ledger-account-view.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/financial-reports/previews/general-ledger-account-view-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/financial-reports/general-ledger-account-view.html (add `?state=filtered`, `?state=entry`, `?state=closed-month`, `?state=many-entries`, `?state=no-entries`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/financial-reports/previews/general-ledger-account-view.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/financial-reports/previews/general-ledger-account-view-phone.jpg)
 
 ## Anatomy
 
@@ -90,12 +90,12 @@ Two lines per entry: who and the sum with Dr or Cr, below them the date, the wor
 
 ## Also consider
 
-- [Transaction table with running balance](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transaction-table-with-running-balance.md) in Transaction history pages: One month as a table: date, name, out, in, and the balance after every line.
-- [Expandable financial statement](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/expandable-financial-statement.md): A profit and loss where every line opens in place, down to its entries and the document.
-- [Dense data grid with keyboard control](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/dense-for-experts.md) in Data tables: A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy.
-- [Statement tick-off](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/statement-tick-off.md) in Bank reconciliation: Tick every entry that is on the statement until the difference is 0.00, then close.
-- Alternative to [Drill-down table](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/press-a-figure.md) in Tree and pivot tables: Press a name to split it further, or any figure to see the records behind it. The trail leads back.
-- Alternative to [Journal entry form](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/journal-entry-form.md): Lines with debit and credit that must come out equal; what is missing is always shown.
+- [Transaction table with running balance](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages/transaction-table-with-running-balance.md) in Transaction history pages: One month as a table: date, name, out, in, and the balance after every line.
+- [Expandable financial statement](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/expandable-financial-statement.md): A profit and loss where every line opens in place, down to its entries and the document.
+- [Dense data grid with keyboard control](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/dense-for-experts.md) in Data tables: A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy.
+- [Statement tick-off](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/statement-tick-off.md) in Bank reconciliation: Tick every entry that is on the statement until the difference is 0.00, then close.
+- Alternative to [Drill-down table](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables/press-a-figure.md) in Tree and pivot tables: Press a name to split it further, or any figure to see the records behind it. The trail leads back.
+- Alternative to [Journal entry form](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/journal-entry-form.md): Lines with debit and credit that must come out equal; what is missing is always shown.
 
 ## Tested by agents, not by people
 

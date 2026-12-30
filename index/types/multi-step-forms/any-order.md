@@ -3,7 +3,7 @@
 
 A list of tasks with a status each; do them in any order and come back later.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms.md
 Rebuild it with the product's own components. 
 
 - Best for: Long applications that need papers or other people: business accounts, loans, tenancies, supplier and staff onboarding, grants.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One missing paper does not hold up the rest; Coming back after a week takes seconds: the list says where things stand; Shows what to have ready before a task is opened; Has a place for waiting on somebody else
 - Costs: Every task costs a press in and a press back; People have to decide what to do first, so it needs a suggestion; Eight states and rules for unlocking are more work to build; Looks like a lot when it is short
 - Seen in: GOV.UK services (task list)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/any-order.html (add `?state=not-started`, `?state=blocked`, `?state=ready`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/any-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/any-order-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/multi-step-forms/any-order.html (add `?state=not-started`, `?state=blocked`, `?state=ready`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/multi-step-forms/previews/any-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/multi-step-forms/previews/any-order-phone.jpg)
 
 ## Anatomy
 
@@ -85,15 +85,15 @@ The state goes under the name in its own line, and the main button takes the ful
 - email: The way back in: one email a week with what is left and who it is waiting for, and one link to the list.
 - tablet: List at the left, the open task at the right, so going back costs nothing.
 - watch: Only the news: “The other owner has confirmed. 2 tasks left”, to be opened on the phone.
-- Equivalent to [Clickable stepper with status](https://mj1618.github.io/handfeel-ui-library/index/types/step-indicators/steps-you-can-revisit.md) in Step indicators and steppers: Each step is a button that says done, email missing, or locked. Press it to go there.
+- Equivalent to [Clickable stepper with status](https://mj1618.github.io/handfeel-ux-library/index/types/step-indicators/steps-you-can-revisit.md) in Step indicators and steppers: Each step is a button that says done, email missing, or locked. Press it to go there.
 
 ## Also consider
 
-- [Checklist card on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/card-with-one-open.md) in Setup checklists: All steps in one card on the home page, with the next one open.
-- [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md): Named steps in a line on top; you fill in one step at a time and press Next.
-- [Long form with section navigation](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/long-form-with-contents.md) in Form layouts: One long page with a section menu that shows what is done and what is wrong.
-- Alternative to [Action list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/action-list.md) in Lists and feeds: Each row is a job: what it is for, what is left of it, and an arrow to do it.
-- Alternative to [Save and come back later](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/save-and-come-back.md): Leave with a link by email or a code, and return on any device to a page of what is left.
+- [Checklist card on the home page](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/card-with-one-open.md) in Setup checklists: All steps in one card on the home page, with the next one open.
+- [Stepper wizard](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/numbered-steps.md): Named steps in a line on top; you fill in one step at a time and press Next.
+- [Long form with section navigation](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/long-form-with-contents.md) in Form layouts: One long page with a section menu that shows what is done and what is wrong.
+- Alternative to [Action list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/action-list.md) in Lists and feeds: Each row is a job: what it is for, what is left of it, and an arrow to do it.
+- Alternative to [Save and come back later](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/save-and-come-back.md): Leave with a link by email or a code, and return on any device to a page of what is left.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 A switch at the cart line, or one question after paying, turns this into a repeat.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/buying-choices.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/buying-choices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops where the product page is full, or most people buy once first
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Asked about a thing they have decided to buy; One switch, and off again; The product page stays short
 - Costs: Seen by fewer people; Several lines with switches look busy; The sum for later must be said too
 - Seen in: Shopify apps
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/buying-choices/subscribe-in-cart.html (add `?state=switched-off`, `?state=after-buying`, `?state=set-up`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/buying-choices/previews/subscribe-in-cart.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/buying-choices/previews/subscribe-in-cart-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/subscribe-in-cart.html (add `?state=switched-off`, `?state=after-buying`, `?state=set-up`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/subscribe-in-cart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/subscribe-in-cart-phone.jpg)
 
 ## Anatomy
 
@@ -71,12 +71,12 @@ The box takes the full width of the line. After buying: Yes and No below each ot
 
 ## The same job elsewhere
 
-- phone: The same box. After buying as a card on the thank you page. See [Toasts on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/toasts-on-phone/component.json): One bar above the tabs or the keyboard says what happened. Leave the app, and the system tells you instead. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/toasts-on-phone/)
+- phone: The same box. After buying as a card on the thank you page. See [Toasts on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/toasts-on-phone/component.json): One bar above the tabs or the keyboard says what happened. Leave the app, and the system tells you instead. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/toasts-on-phone/)
 - email: In the delivery mail: “Again in 4 weeks?” with one button.
 - voice: “Shall I order it again every 4 weeks?”.
 
 ## Also consider
 
-- [Subscribe or buy once](https://mj1618.github.io/handfeel-ui-library/index/types/buying-choices/subscribe-or-once.md): Two choices with their prices: only this time, or again by itself for less.
-- [Full cart page](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/page-to-check.md) in Shopping carts: All lines on one page, with delivery, discount code and total beside them.
-- [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md): Know that the order worked, what happens next, and keep proof of it.
+- [Subscribe or buy once](https://mj1618.github.io/handfeel-ux-library/index/types/buying-choices/subscribe-or-once.md): Two choices with their prices: only this time, or again by itself for less.
+- [Full cart page](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/page-to-check.md) in Shopping carts: All lines on one page, with delivery, discount code and total beside them.
+- [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages.md): Know that the order worked, what happens next, and keep proof of it.

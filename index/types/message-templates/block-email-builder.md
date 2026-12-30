@@ -3,7 +3,7 @@
 
 Build the email from a list of blocks: drag them, open one to change it, see it on computer or phone.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-templates.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-templates.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Automatic emails that need more than text: details of a booking or order, a button, a picture, a notice for some customers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The layout stays right whatever people do; Different customers get different blocks from one template; What must be in the email is locked, so nobody loses the day or the address
 - Costs: Much more to build than a text box; Only looks for which there is a block; Conditions need testing with odd customers
 - Seen in: Mailchimp: blocks, styles for computer and phone, preview, Klaviyo: blocks shown or hidden by facts about the customer or the event, Customer.io: rows and blocks with merge tags and conditions
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/message-templates/block-email-builder.html (add `?state=conditional-block`, `?state=booking-details`, `?state=phone-width`, `?state=block-added`, `?state=something-missing`, `?state=locked-block`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/message-templates/previews/block-email-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/message-templates/previews/block-email-builder-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/message-templates/block-email-builder.html (add `?state=conditional-block`, `?state=booking-details`, `?state=phone-width`, `?state=block-added`, `?state=something-missing`, `?state=locked-block`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/message-templates/previews/block-email-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/message-templates/previews/block-email-builder-phone.jpg)
 
 ## Anatomy
 
@@ -92,8 +92,8 @@ Two views with a switch: Blocks, and See it, which is the phone width by itself.
 
 ## Also consider
 
-- [Block email editor](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns/built-in-blocks.md) in Email campaigns and sequences: Build the email from blocks: add, drag and type right in it, with settings at the side.
-- [Live preview with a real customer](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates/edit-beside-a-real-record.md): Write on the left, and see on the right what one chosen customer gets, as you type.
-- [HTML template editor](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates/html-template-editor.md): Write HTML with variables and conditions, with the finished email beside it and errors by line.
-- [Locked layout with editable parts](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates/only-the-changeable-parts.md): Shows the finished email; only the three parts with a dashed line can be typed in.
-- [Block editor](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/block-editor.md) in Text and block editors: Every paragraph, list point and picture is a block you can add with /, move or change.
+- [Block email editor](https://mj1618.github.io/handfeel-ux-library/index/types/campaigns/built-in-blocks.md) in Email campaigns and sequences: Build the email from blocks: add, drag and type right in it, with settings at the side.
+- [Live preview with a real customer](https://mj1618.github.io/handfeel-ux-library/index/types/message-templates/edit-beside-a-real-record.md): Write on the left, and see on the right what one chosen customer gets, as you type.
+- [HTML template editor](https://mj1618.github.io/handfeel-ux-library/index/types/message-templates/html-template-editor.md): Write HTML with variables and conditions, with the finished email beside it and errors by line.
+- [Locked layout with editable parts](https://mj1618.github.io/handfeel-ux-library/index/types/message-templates/only-the-changeable-parts.md): Shows the finished email; only the three parts with a dashed line can be typed in.
+- [Block editor](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/block-editor.md) in Text and block editors: Every paragraph, list point and picture is a block you can add with /, move or change.

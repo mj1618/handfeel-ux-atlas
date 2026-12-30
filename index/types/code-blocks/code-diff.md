@@ -3,7 +3,7 @@
 
 Removed lines in red, added lines in green, in one column or side by side.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/code-blocks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/code-blocks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Code review, history of settings and templates, showing what an update or an AI assistant will change.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The eye goes straight to what changed; The exact word is marked, not only the line; Unchanged parts fold away
 - Costs: Has to be learned: red and green, two sets of numbers; Large moves look like deleting and adding; Side by side needs a wide screen
 - Seen in: GitHub, GitLab
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/code-blocks/code-diff.html (add `?state=split`, `?state=spaces-hidden`, `?state=expanded`, `?state=on-a-change`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/code-blocks/previews/code-diff.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/code-blocks/previews/code-diff-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/code-blocks/code-diff.html (add `?state=split`, `?state=spaces-hidden`, `?state=expanded`, `?state=on-a-change`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/code-blocks/previews/code-diff.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/code-blocks/previews/code-diff-phone.jpg)
 
 ## Anatomy
 
@@ -73,12 +73,12 @@ Always one column with one number: the old one on removed lines, the new one on 
 
 ## The same job elsewhere
 
-- terminal: The same red and green lines, moved through and chosen line by line with the keyboard. See [Line-by-Line Staging Diff](https://mj1618.github.io/handfeel-ui-library/components/terminal/line-staging-diff/component.json): Walk a diff with the keyboard and move whole hunks, or just chosen lines, into the next commit. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/line-staging-diff/)
-- tablet: Two versions side by side, with the unchanged parts squeezed together. See [Squeeze-to-Compare Document](https://mj1618.github.io/handfeel-ui-library/components/tablet/squeeze-document-compare/component.json): Pinch a long document so the middle folds away and two distant passages sit side by side, then pull out quotes. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/squeeze-document-compare/)
+- terminal: The same red and green lines, moved through and chosen line by line with the keyboard. See [Line-by-Line Staging Diff](https://mj1618.github.io/handfeel-ux-library/components/terminal/line-staging-diff/component.json): Walk a diff with the keyboard and move whole hunks, or just chosen lines, into the next commit. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/line-staging-diff/)
+- tablet: Two versions side by side, with the unchanged parts squeezed together. See [Squeeze-to-Compare Document](https://mj1618.github.io/handfeel-ux-library/components/tablet/squeeze-document-compare/component.json): Pinch a long document so the middle folds away and two distant passages sit side by side, then pull out quotes. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/squeeze-document-compare/)
 - phone: One column with wrapped lines; swipe or press to go to the next change.
 
 ## Also consider
 
-- [Side-by-side diff](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/side-by-side-diff.md) in Versions and suggested changes: Old version left, new version right, line by line, with unchanged lines folded away.
-- [Track changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/track-changes.md) in Versions and suggested changes: Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
-- [Compare versions side by side](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/compare-versions.md) in Change history and audit logs: Each version is a column and each field a row, so differences show along the row.
+- [Side-by-side diff](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/side-by-side-diff.md) in Versions and suggested changes: Old version left, new version right, line by line, with unchanged lines folded away.
+- [Track changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/track-changes.md) in Versions and suggested changes: Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
+- [Compare versions side by side](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/compare-versions.md) in Change history and audit logs: Each version is a column and each field a row, so differences show along the row.

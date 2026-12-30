@@ -3,7 +3,7 @@
 
 The period stands between two arrows, so last week is one press away.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges.md
 Rebuild it with the product's own components. 
 
 - Best for: Rosters, timesheets, calendars, statements and reports that are read period by period.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One press for the period before or after; Always whole periods, so figures can be compared; Takes one slim row, with nothing to open
 - Costs: No odd dates; Slow for far away, without the jump list; Every press may load a new page of figures
 - Seen in: FullCalendar, Kibana
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/step-through-periods.html (add `?state=past`, `?state=by-month`, `?state=first-period`, `?state=jump-list`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/previews/step-through-periods.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-ranges/previews/step-through-periods-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/date-ranges/step-through-periods.html (add `?state=past`, `?state=by-month`, `?state=first-period`, `?state=jump-list`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-ranges/previews/step-through-periods.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-ranges/previews/step-through-periods-phone.jpg)
 
 ## Anatomy
 
@@ -83,10 +83,10 @@ The row takes the full width. The arrows are 48 px wide at both edges, under the
 
 ## Also consider
 
-- [Date range picker with presets](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/presets-then-calendar.md): A button opens a list of periods, such as Last 30 days, beside a two-month calendar.
-- [Period comparison picker](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/against-another-period.md): Two pickers side by side: the period, and the one it is compared with.
-- [Title as view switcher](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-is-a-menu.md) in Page headers: Press the title to change the view, press the month to change the period.
-- Alternative to [Month, quarter or year picker](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/month-or-quarter.md) in Date and time fields: Twelve months under a year; switch to quarters or whole years, or type q1 2027.
+- [Date range picker with presets](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/presets-then-calendar.md): A button opens a list of periods, such as Last 30 days, beside a two-month calendar.
+- [Period comparison picker](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/against-another-period.md): Two pickers side by side: the period, and the one it is compared with.
+- [Title as view switcher](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers/title-is-a-menu.md) in Page headers: Press the title to change the view, press the month to change the period.
+- Alternative to [Month, quarter or year picker](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/month-or-quarter.md) in Date and time fields: Twelve months under a year; switch to quarters or whole years, or type q1 2027.
 
 ## Tested by agents, not by people
 

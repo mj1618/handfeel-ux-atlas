@@ -3,7 +3,7 @@
 
 A list of people and apps that opened your record, when and why. Ask, or stop them.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices.md
 Rebuild it with the product's own components. 
 
 - Best for: Health, schools, banks, insurance, HR and government: records that many people may open and few should.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Trust: people can check for themselves; Staff think twice before looking; What has no reason stands out
 - Costs: Every opening must be logged with its reason; Harmless openings worry people when the reason is vague; Questions need somebody who answers them
 - Seen in: MyChart (Who’s Accessed My Record?), Estonia (data tracker)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/access-log.html (add `?state=asking`, `?state=asked`, `?state=answered`, `?state=stopped`, `?state=nobody`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/previews/access-log.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/previews/access-log-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/privacy-choices/access-log.html (add `?state=asking`, `?state=asked`, `?state=answered`, `?state=stopped`, `?state=nobody`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/privacy-choices/previews/access-log.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/privacy-choices/previews/access-log-phone.jpg)
 
 ## Anatomy
 
@@ -83,10 +83,10 @@ A block per opening: name and role with the time at the right, then “Opened: �
 
 ## Also consider
 
-- [Searchable audit log](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/log-for-everyone.md) in Change history and audit logs: One list of everything everybody did, narrowed by name, kind of change and date.
-- [Active sessions list](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
-- [Access review](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/access-review.md) in Roles and permissions: Every few months, keep or remove access, with the odd cases listed first.
-- [Connection status list](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
+- [Searchable audit log](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/log-for-everyone.md) in Change history and audit logs: One list of everything everybody did, narrowed by name, kind of change and date.
+- [Active sessions list](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
+- [Access review](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/access-review.md) in Roles and permissions: Every few months, keep or remove access, with the odd cases listed first.
+- [Connection status list](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
 
 ## Tested by agents, not by people
 

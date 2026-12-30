@@ -3,7 +3,7 @@
 
 Ideas in order of the money they bring, each ready to accept, with its actual result later.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights.md
 Rebuild it with the product's own components. 
 
 - Best for: Prices, plans, costs and settings: improvements for a quiet hour, where the effect can be estimated
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The best use of ten minutes is on top; The sum is open, and the guess in it can be changed; People see later if the advice was any good
 - Costs: Estimates are taken for promises; Each idea needs its change prepared, not only described; Few new ideas after the first months; Saying no takes three presses, because the idea has to be opened first
 - Seen in: Google Ads, Harness, Azure Advisor
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/ranked-by-what-it-brings.html (add `?state=prepared`, `?state=accepted`, `?state=results`, `?state=nothing-new`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/ranked-by-what-it-brings.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/ranked-by-what-it-brings-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/attention-insights/ranked-by-what-it-brings.html (add `?state=prepared`, `?state=accepted`, `?state=results`, `?state=nothing-new`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/attention-insights/previews/ranked-by-what-it-brings.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/attention-insights/previews/ranked-by-what-it-brings-phone.jpg)
 
 ## Anatomy
 
@@ -83,9 +83,9 @@ The amount and the minutes stand on the first line, then the title, the reason a
 
 ## Also consider
 
-- [Next best action cards](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/do-this-next.md): Each card names one thing to do, why, and a button that does it.
-- [Automation suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/work-still-by-hand.md): Shows the hours spent on repeated steps, and a rule for each, tried on last week’s work.
-- [Goals scorecard](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
+- [Next best action cards](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/do-this-next.md): Each card names one thing to do, why, and a button that does it.
+- [Automation suggestions](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/work-still-by-hand.md): Shows the hours spent on repeated steps, and a rule for each, tried on last week’s work.
+- [Goals scorecard](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
 
 ## Tested by agents, not by people
 

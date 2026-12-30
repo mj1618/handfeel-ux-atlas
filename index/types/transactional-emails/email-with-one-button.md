@@ -3,7 +3,7 @@
 
 One sentence says what happened, and one button does the next step.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails.md
 Rebuild it with the product's own components. 
 
 - Best for: Password resets, invitations, address confirmations, shared files, a report that is ready: one thing to do, on a page.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Understood at a glance, also on a phone; One template serves dozens of occasions; A stranger who gets it by mistake learns that nothing happens
 - Costs: Useless offline or on a computer where the person is not signed in; Links are what fake emails use too, so careful people hesitate; Mail scanners open links, so the page needs a press of its own
 - Seen in: Postmark templates for reset, invitation and welcome, Stripe reset email, shown in the Postmark guide
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/email-with-one-button.html (add `?state=invitation`, `?state=confirm-address`, `?state=no-account`, `?state=page`, `?state=link-expired`, `?state=inbox`, `?state=plain-text`, `?state=dark-mode`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/email-with-one-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/email-with-one-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/email-with-one-button.html (add `?state=invitation`, `?state=confirm-address`, `?state=no-account`, `?state=page`, `?state=link-expired`, `?state=inbox`, `?state=plain-text`, `?state=dark-mode`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/previews/email-with-one-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/previews/email-with-one-button-phone.jpg)
 
 ## Anatomy
 
@@ -80,19 +80,19 @@ The sheet fills the width with 20 px at the sides, text stays 16 px, and the but
 
 ## The same job elsewhere
 
-- phone: A notification with the same sentence. Pressing it opens the page in the app, already signed in. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/)
-- watch: Shows who wrote and what about. The button waits for the phone. See [Inbox on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/)
-- web page: The page before and after the reset email. See [Password reset by email link](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/link-in-the-mail.md) in Password reset and session timeout: Give your email, open the link, choose a new password, and you are signed in.
-- Equivalent to [Page with a reference](https://mj1618.github.io/handfeel-ui-library/index/types/form-sent-pages/page-with-a-reference.md) in Form sent and thank-you pages: A page says it is sent, gives a number to keep, and says what happens by which day.
-- Equivalent to [Check your email](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages/check-your-email.md) in Sign-in messages: link sent, expired, locked, failed: Says which address got the link, sends it again, and lets you correct the address.
+- phone: A notification with the same sentence. Pressing it opens the page in the app, already signed in. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/)
+- watch: Shows who wrote and what about. The button waits for the phone. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/)
+- web page: The page before and after the reset email. See [Password reset by email link](https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery/link-in-the-mail.md) in Password reset and session timeout: Give your email, open the link, choose a new password, and you are signed in.
+- Equivalent to [Page with a reference](https://mj1618.github.io/handfeel-ux-library/index/types/form-sent-pages/page-with-a-reference.md) in Form sent and thank-you pages: A page says it is sent, gives a number to keep, and says what happens by which day.
+- Equivalent to [Check your email](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-messages/check-your-email.md) in Sign-in messages: link sent, expired, locked, failed: Says which address got the link, sends it again, and lets you correct the address.
 
 ## Also consider
 
-- [Email with a one-time code](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/one-time-code-email.md): Shows a six-digit code to type in the window you came from. There is no link.
-- [Password reset by email link](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/link-in-the-mail.md) in Password reset and session timeout: Give your email, open the link, choose a new password, and you are signed in.
-- [Invitation sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/by-invitation.md) in Sign-up and joining: Shows who invited you and to what. You only choose a password.
-- [Magic link sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/link-by-email.md) in Sign-in: No password: we email a link and a code that sign you in.
-- Alternative to [Payment failed or expiry warning](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/deadline-warning-email.md): Says what stops and on which day, what keeps working, and the one way to fix it.
+- [Email with a one-time code](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/one-time-code-email.md): Shows a six-digit code to type in the window you came from. There is no link.
+- [Password reset by email link](https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery/link-in-the-mail.md) in Password reset and session timeout: Give your email, open the link, choose a new password, and you are signed in.
+- [Invitation sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/by-invitation.md) in Sign-up and joining: Shows who invited you and to what. You only choose a password.
+- [Magic link sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/link-by-email.md) in Sign-in: No password: we email a link and a code that sign you in.
+- Alternative to [Payment failed or expiry warning](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/deadline-warning-email.md): Says what stops and on which day, what keeps working, and the one way to fix it.
 
 ## Tested by agents, not by people
 

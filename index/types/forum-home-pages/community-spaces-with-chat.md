@@ -3,7 +3,7 @@
 
 A list of rooms at the left; each opens as a running chat, with threads and kept answers.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/forum-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Groups who know each other and come daily: teams, courses, paid memberships, up to a few hundred active people.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Writing costs nothing: no title, no board, no form; Feels alive with very few people; Events, members and room are together on one screen
 - Costs: Questions scroll away, also the ones nobody answered; Catching up means going through every unread room and then every thread with new replies; The same question comes back every week; Every room is one more unread number
 - Seen in: Circle (chat spaces), Discourse (chat beside topics), Slack (channels and threads)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/community-spaces-with-chat.html (add `?state=thread-open`, `?state=quiet-room`, `?state=closed-room`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/previews/community-spaces-with-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/forum-home-pages/previews/community-spaces-with-chat-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/forum-home-pages/community-spaces-with-chat.html (add `?state=thread-open`, `?state=quiet-room`, `?state=closed-room`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/forum-home-pages/previews/community-spaces-with-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/forum-home-pages/previews/community-spaces-with-chat-phone.jpg)
 
 ## Anatomy
 
@@ -77,17 +77,17 @@ Three screens: rooms with their last line, the room, the thread. Each has a way 
 ## The same job elsewhere
 
 - phone: Rooms, room and thread as three screens; hold to talk for a voice message.
-- phone: Record a voice message for the room with one thumb. See [Hold, Slide, Lock Voice Recorder](https://mj1618.github.io/handfeel-ui-library/components/phone/hold-slide-lock-voice-note/component.json): Hold the mic to talk and let go to send, slide left to bin it, or slide up to lock and keep both hands free. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/hold-slide-lock-voice-note/)
-- watch: Read and answer mentions only, never whole rooms. See [Wrist Touch Messages](https://mj1618.github.io/handfeel-ui-library/components/watch/wrist-touch-messages/component.json): Send a tap rhythm, a sketch, a kiss, a heartbeat or a fireball from a blank watch canvas with one or two fingers. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/wrist-touch-messages/)
-- web: The same layout for talks with one person each. See [Conversation inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/chat-style.md) in Inbox pages: People on the left, one running chat with each person on the right.
+- phone: Record a voice message for the room with one thumb. See [Hold, Slide, Lock Voice Recorder](https://mj1618.github.io/handfeel-ux-library/components/phone/hold-slide-lock-voice-note/component.json): Hold the mic to talk and let go to send, slide left to bin it, or slide up to lock and keep both hands free. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/hold-slide-lock-voice-note/)
+- watch: Read and answer mentions only, never whole rooms. See [Wrist Touch Messages](https://mj1618.github.io/handfeel-ux-library/components/watch/wrist-touch-messages/component.json): Send a tap rhythm, a sketch, a kiss, a heartbeat or a fireball from a blank watch canvas with one or two fingers. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/wrist-touch-messages/)
+- web: The same layout for talks with one person each. See [Conversation inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/chat-style.md) in Inbox pages: People on the left, one running chat with each person on the right.
 
 ## Also consider
 
-- [Latest discussions list](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/latest-discussions-list.md): All topics in one table, the last answered on top, with a line at your last visit.
-- [Three-column social layout](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/three-column-social-layout.md) in Feed pages: Groups at the left, the feed in the middle, events and people at the right.
-- [Conversation inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/chat-style.md) in Inbox pages: People on the left, one running chat with each person on the right.
-- [Conversations and threads](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
-- Alternative to [Channel sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/chat-home-pages/rooms-at-the-side.md) in Team chat home pages: Channels and people in groups at the left, the open conversation beside them.
+- [Latest discussions list](https://mj1618.github.io/handfeel-ux-library/index/types/forum-home-pages/latest-discussions-list.md): All topics in one table, the last answered on top, with a line at your last visit.
+- [Three-column social layout](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/three-column-social-layout.md) in Feed pages: Groups at the left, the feed in the middle, events and people at the right.
+- [Conversation inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/chat-style.md) in Inbox pages: People on the left, one running chat with each person on the right.
+- [Conversations and threads](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
+- Alternative to [Channel sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/chat-home-pages/rooms-at-the-side.md) in Team chat home pages: Channels and people in groups at the left, the open conversation beside them.
 
 ## Tested by agents, not by people
 

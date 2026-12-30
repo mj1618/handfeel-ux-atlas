@@ -3,7 +3,7 @@
 
 On a wide screen a card; on a phone it fills the width and loses its sides.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/cards.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pages with rows or tables in cards that are also used on phones
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: About 32 px more for every row; Fewer lines and corners on a small screen; One set of markup for both
 - Costs: Sections look flatter, so the space between them has to do the work; Text edge and card edge must be set apart by hand
 - Seen in: Shopify Polaris cards get their rounded corners only above a chosen breakpoint
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/cards/edge-to-edge-on-phone.html (add `?state=with-margins`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/cards/previews/edge-to-edge-on-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/cards/previews/edge-to-edge-on-phone-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/cards/edge-to-edge-on-phone.html (add `?state=with-margins`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/cards/previews/edge-to-edge-on-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/cards/previews/edge-to-edge-on-phone-phone.jpg)
 
 ## Anatomy
 
@@ -68,7 +68,7 @@ This is the phone form. Leave room for the notch when the phone is turned: the t
 
 ## Also consider
 
-- [Card](https://mj1618.github.io/handfeel-ui-library/index/types/cards/card.md): A box with a border and padding around a few facts that belong together.
-- [One card with rows](https://mj1618.github.io/handfeel-ui-library/index/types/cards/list-in-one-card.md): Many items share one card, with a thin line between the rows.
-- [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
-- [Tables on small screens](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
+- [Card](https://mj1618.github.io/handfeel-ux-library/index/types/cards/card.md): A box with a border and padding around a few facts that belong together.
+- [One card with rows](https://mj1618.github.io/handfeel-ux-library/index/types/cards/list-in-one-card.md): Many items share one card, with a thin line between the rows.
+- [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- [Tables on small screens](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.

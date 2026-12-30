@@ -3,7 +3,7 @@
 
 Four large figures in a row; press "How we count" to see what each one is based on.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: Services that have run for some years, and buyers who have to justify the choice to somebody else
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Size and reliability in one look; A figure with a source survives a critical reader; People can copy it, source included, into a proposal; Low, so it fits between two sections
 - Costs: Nobody speaks: no name, no trade, nothing on how it feels to be a customer; Somebody must count again, at least once a year; Honest figures are less round and less impressive; Small figures work against you
 - Seen in: Slack (four figures with numbered footnotes on method and date), Stripe (four figures, uptime links to the status page), Linear (three figures between stories)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/figures-that-hold.html (add `?state=source-open`, `?state=old-figure`, `?state=new-company`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/figures-that-hold.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/figures-that-hold-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/proof-sections/figures-that-hold.html (add `?state=source-open`, `?state=old-figure`, `?state=new-company`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/proof-sections/previews/figures-that-hold.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/proof-sections/previews/figures-that-hold-phone.jpg)
 
 ## Anatomy
 
@@ -78,13 +78,13 @@ One figure per row with a line between. The explanation opens right below its ow
 
 ## Also consider
 
-- [Results-first case study](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/results-first-case-study.md) in Case study and customer story pages: Three large figures come first; charts and text below explain each one.
-- [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
-- [Uptime history page](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/uptime-history-page.md) in Service status pages: Each service has a row of 90 daily bars; press a day to read what went wrong.
-- [Customer logo strip](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/customer-logo-strip.md): A row of customer logos under one sentence; press a logo to see who they are.
-- Alternative to [Avatar stack with count](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/faces-and-a-number.md): A few overlapping faces and one number: others already use this. Press to see who they are.
-- Alternative to [Security section with certificates](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/security-and-certificates.md): A row of certificate marks; press one to see what it covers. Four short safety answers below.
-- Alternative to [Mission and impact page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/mission-and-impact-page.md) in About pages: One aim on top, then yearly figures against goals, each with how it was counted.
+- [Results-first case study](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages/results-first-case-study.md) in Case study and customer story pages: Three large figures come first; charts and text below explain each one.
+- [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
+- [Uptime history page](https://mj1618.github.io/handfeel-ux-library/index/types/status-pages/uptime-history-page.md) in Service status pages: Each service has a row of 90 daily bars; press a day to read what went wrong.
+- [Customer logo strip](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/customer-logo-strip.md): A row of customer logos under one sentence; press a logo to see who they are.
+- Alternative to [Avatar stack with count](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/faces-and-a-number.md): A few overlapping faces and one number: others already use this. Press to see who they are.
+- Alternative to [Security section with certificates](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/security-and-certificates.md): A row of certificate marks; press one to see what it covers. Four short safety answers below.
+- Alternative to [Mission and impact page](https://mj1618.github.io/handfeel-ux-library/index/types/about-pages/mission-and-impact-page.md) in About pages: One aim on top, then yearly figures against goals, each with how it was counted.
 
 ## Tested by agents, not by people
 

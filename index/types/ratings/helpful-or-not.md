@@ -3,7 +3,7 @@
 
 Yes and No under the content. Only No opens a short question.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ratings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ratings.md
 Rebuild it with the product's own components. 
 
 - Best for: Help pages, documentation, chat and AI answers, search results
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The smallest thing you can ask: one press; Points straight at the page that needs work; Fits under a chat answer as two icons
 - Costs: Few people press it, and unhappy ones press more often; No room for “fairly good”: a pleased person and a lukewarm one both press Yes; Nothing on the screen says that a second press takes the answer back
 - Seen in: GOV.UK, Help centres and documentation sites, AI chat products
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/helpful-or-not.html (add `?state=yes`, `?state=no-reason`, `?state=thanks`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/helpful-or-not.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/helpful-or-not-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/ratings/helpful-or-not.html (add `?state=yes`, `?state=no-reason`, `?state=thanks`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/ratings/previews/helpful-or-not.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/ratings/previews/helpful-or-not-phone.jpg)
 
 ## Anatomy
 
@@ -78,13 +78,13 @@ The question stands above two buttons that share the width, 44 px high. The rest
 
 ## Also consider
 
-- [Star rating](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/star-rating.md): Five stars in a row. Press one to give your score, press another to change it.
-- [In-app survey card](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/in-app-survey.md): After a task, a small card in the corner asks one question. You can ignore or close it.
-- [Chat widgets and live chat](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md): Let a visitor ask for help from any page and get an answer, now or later.
-- [AI chat answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/chat-answer.md) in AI answers and sources: Your question, then a written answer you can stop, retry, copy or ask differently.
-- Alternative to [Feedback button with a small panel](https://mj1618.github.io/handfeel-ui-library/index/types/feedback-forms/feedback-button-with-panel.md) in Feedback widgets and forms: A button on every page opens a small panel with one text field. The page address goes along.
-- Alternative to [Feedback on an answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/rate-the-answer.md) in AI answers and sources: Thumb up or down under the answer. Thumb down asks what was wrong, in one short form.
-- Alternative to [Reactions and quick poll](https://mj1618.github.io/handfeel-ui-library/index/types/comments/quick-voices.md) in Comments and mentions: One press answers: a thumb under a comment, or a vote in a small poll.
+- [Star rating](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/star-rating.md): Five stars in a row. Press one to give your score, press another to change it.
+- [In-app survey card](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/in-app-survey.md): After a task, a small card in the corner asks one question. You can ignore or close it.
+- [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets.md): Let a visitor ask for help from any page and get an answer, now or later.
+- [AI chat answer](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/chat-answer.md) in AI answers and sources: Your question, then a written answer you can stop, retry, copy or ask differently.
+- Alternative to [Feedback button with a small panel](https://mj1618.github.io/handfeel-ux-library/index/types/feedback-forms/feedback-button-with-panel.md) in Feedback widgets and forms: A button on every page opens a small panel with one text field. The page address goes along.
+- Alternative to [Feedback on an answer](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/rate-the-answer.md) in AI answers and sources: Thumb up or down under the answer. Thumb down asks what was wrong, in one short form.
+- Alternative to [Reactions and quick poll](https://mj1618.github.io/handfeel-ux-library/index/types/comments/quick-voices.md) in Comments and mentions: One press answers: a thumb under a comment, or a vote in a small poll.
 
 ## Tested by agents, not by people
 

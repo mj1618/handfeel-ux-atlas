@@ -3,7 +3,7 @@
 
 Type what it should have been next to what was paid. The rest is worked out.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pay-runs.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pay-runs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One person was paid too little or too much, and the pay run has left.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody works out tax on a difference by hand; The old payslip stays, so both sides can check later; The message to the employee is written before the money moves
 - Costs: One person at a time; Rules on taking money back differ by country and contract; Earlier tax years need another way
 - Seen in: Workforce.com
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/pay-runs/pay-correction.html (add `?state=nothing-changed`, `?state=paid-too-much`, `?state=added-to-next-pay`, `?state=waiting-for-yes`, `?state=corrected-before`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/pay-runs/previews/pay-correction.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/pay-runs/previews/pay-correction-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/pay-runs/pay-correction.html (add `?state=nothing-changed`, `?state=paid-too-much`, `?state=added-to-next-pay`, `?state=waiting-for-yes`, `?state=corrected-before`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/pay-runs/previews/pay-correction.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/pay-runs/previews/pay-correction-phone.jpg)
 
 ## Anatomy
 
@@ -86,7 +86,7 @@ Each line takes two rows: name and field, then “Paid 2 h” and the difference
 
 ## Also consider
 
-- [Explained payslip](https://mj1618.github.io/handfeel-ui-library/index/types/pay-runs/explained-payslip.md): The amount in your account, why it differs from last time, and each step from gross to net.
-- [Returns and refunds](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds.md): Take something back and return the right amount of money.
-- [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md): Find out who changed what and when, see the old value, and go back if needed.
-- [Before and after comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
+- [Explained payslip](https://mj1618.github.io/handfeel-ux-library/index/types/pay-runs/explained-payslip.md): The amount in your account, why it differs from last time, and each step from gross to net.
+- [Returns and refunds](https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds.md): Take something back and return the right amount of money.
+- [Change history and audit logs](https://mj1618.github.io/handfeel-ux-library/index/types/change-history.md): Find out who changed what and when, see the old value, and go back if needed.
+- [Before and after comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.

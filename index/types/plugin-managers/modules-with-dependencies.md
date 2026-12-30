@@ -3,7 +3,7 @@
 
 Press a switch and see which other modules must go on or off with it, before it happens.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/plugin-managers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/plugin-managers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: ERP, accounting and shop systems with ten or more modules that build on each other.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No broken half: what is needed is turned on too; The whole price of turning something off is on the screen; One undo for the whole chain
 - Costs: More words per row; Somebody has to keep the rules between modules true
 - Seen in: Odoo, Visual Studio Code
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/plugin-managers/modules-with-dependencies.html (add `?state=turning-off`, `?state=all-off`, `?state=no-permission`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/plugin-managers/previews/modules-with-dependencies.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/plugin-managers/previews/modules-with-dependencies-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/plugin-managers/modules-with-dependencies.html (add `?state=turning-off`, `?state=all-off`, `?state=no-permission`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/plugin-managers/previews/modules-with-dependencies.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/plugin-managers/previews/modules-with-dependencies-phone.jpg)
 
 ## Anatomy
 
@@ -75,6 +75,6 @@ Same list. The mark “Goes off too” moves under the name, and the buttons are
 
 ## Also consider
 
-- [Feature cards with switches](https://mj1618.github.io/handfeel-ui-library/index/types/plugin-managers/feature-switch-cards.md): One card per part of the product with a switch. The menu at the side changes as you press.
-- [Fields that depend on other fields](https://mj1618.github.io/handfeel-ui-library/index/types/dependent-fields.md): Fill or limit one field from the answer in another, so nobody types or picks it twice.
-- [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
+- [Feature cards with switches](https://mj1618.github.io/handfeel-ux-library/index/types/plugin-managers/feature-switch-cards.md): One card per part of the product with a switch. The menu at the side changes as you press.
+- [Fields that depend on other fields](https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields.md): Fill or limit one field from the answer in another, so nobody types or picks it twice.
+- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.

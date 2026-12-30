@@ -3,7 +3,7 @@
 
 Order, delivery and bill are compared; only the line that differs is open.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses.md
 Rebuild it with the product's own components. 
 
 - Best for: Goods bought on purchase orders and booked in on arrival: shops, builders, warehouses.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: You never pay for what did not come; Matching lines need no look; The way out and its cost stand beside the difference
 - Costs: One bill per screen, so a pile needs a list in front; Orders and deliveries must be in the system; Late bookings look like missing goods; Without a tolerance people drown in cents
 - Seen in: ServiceTitan, NetSuite, Microsoft Dynamics 365
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/three-way-match.html (add `?state=price-differs`, `?state=agrees`, `?state=not-delivered`, `?state=approved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/three-way-match.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/three-way-match-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/bills-expenses/three-way-match.html (add `?state=price-differs`, `?state=agrees`, `?state=not-delivered`, `?state=approved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/bills-expenses/previews/three-way-match.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/bills-expenses/previews/three-way-match-phone.jpg)
 
 ## Anatomy
 
@@ -81,9 +81,9 @@ The three papers are rows. Each line is a block with ordered, received and bille
 
 ## Also consider
 
-- [Bill capture with document view](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/bill-capture-beside-document.md): The bill is on the left, the fields read from it are on the right, ready to check.
-- [Bank reconciliation](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation.md): Say what each bank line was, and prove that the books and the bank agree.
-- [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
+- [Bill capture with document view](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/bill-capture-beside-document.md): The bill is on the left, the fields read from it are on the right, ready to check.
+- [Bank reconciliation](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation.md): Say what each bank line was, and prove that the books and the bank agree.
+- [Comparisons](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
 
 ## Tested by agents, not by people
 

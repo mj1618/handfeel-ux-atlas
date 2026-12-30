@@ -3,7 +3,7 @@
 
 Questions come as chat messages with buttons to press. Every answer can be changed.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/surveys.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/surveys.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Surveys inside a chat window or messaging app that people already have open
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Fits where people already chat; Earlier answers stay in view above; Feels light for a few questions
 - Costs: The slowest way for ten questions or more; Some people expect a person and write one a message; A large survey tool is phasing its chat format out
 - Seen in: SurveyMonkey (Conversation, being phased out by 31 January 2027)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/surveys/survey-as-a-chat.html (add `?state=first-question`, `?state=changing`, `?state=last-question`, `?state=ready-to-send`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/surveys/previews/survey-as-a-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/surveys/previews/survey-as-a-chat-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/surveys/survey-as-a-chat.html (add `?state=first-question`, `?state=changing`, `?state=last-question`, `?state=ready-to-send`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/surveys/previews/survey-as-a-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/surveys/previews/survey-as-a-chat-phone.jpg)
 
 ## Anatomy
 
@@ -79,5 +79,5 @@ The same over the full width. Choices wrap onto several lines and the newest que
 
 ## Also consider
 
-- [Chatbot with handover to a person](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/bot-to-human.md) in Chat widgets and live chat: A bot asks short questions, looks things up, then passes it all to a person.
-- [One question at a time](https://mj1618.github.io/handfeel-ui-library/index/types/surveys/one-question-at-a-time.md): One large question fills the screen. Press an answer or its letter and the next one comes.
+- [Chatbot with handover to a person](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/bot-to-human.md) in Chat widgets and live chat: A bot asks short questions, looks things up, then passes it all to a person.
+- [One question at a time](https://mj1618.github.io/handfeel-ux-library/index/types/surveys/one-question-at-a-time.md): One large question fills the screen. Press an answer or its letter and the next one comes.

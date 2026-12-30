@@ -3,7 +3,7 @@
 
 Seven short screens, one question each, from phone number to a working account number.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/send-money.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/send-money.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: New customers on a phone, who do it in one go
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Each screen is easy, with the keyboard that fits; A mistake is said at once, beside the one field; Ends with something real: account number and card
 - Costs: Many screens, and nothing works before the last; Going back to change something takes several presses; Long on a computer, where a page with all fields is faster
 - Seen in: Starling Bank, Monzo
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/send-money/open-account-one-question.html (add `?state=wrong-code`, `?state=birth-date`, `?state=too-young`, `?state=come-back-later`, `?state=id-photo`, `?state=id-blurred`, `?state=selfie`, `?state=checking`, `?state=account-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/send-money/previews/open-account-one-question.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/send-money/previews/open-account-one-question-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/open-account-one-question.html (add `?state=wrong-code`, `?state=birth-date`, `?state=too-young`, `?state=come-back-later`, `?state=id-photo`, `?state=id-blurred`, `?state=selfie`, `?state=checking`, `?state=account-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/previews/open-account-one-question.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/previews/open-account-one-question-phone.jpg)
 
 ## Anatomy
 
@@ -77,12 +77,12 @@ Made for it: the button stands at the bottom above the keyboard, fields are 52 p
 
 - phone: The same screens; fingerprint or face is set up right after the code.
 - tablet: The same column in the middle, with the camera in landscape.
-- desktop: The questions on the computer; the two photos on the phone by a code to scan. See [Continue on your phone (QR code)](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/continue-on-phone.md) in Identity verification (ID and selfie): Scan a code, take the photos on your phone, and the computer carries on by itself.
+- desktop: The questions on the computer; the two photos on the phone by a code to scan. See [Continue on your phone (QR code)](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/continue-on-phone.md) in Identity verification (ID and selfie): Scan a code, take the photos on your phone, and the computer carries on by itself.
 - kiosk: In a branch: a camera for the ID in the desk, staff help with the selfie.
 
 ## Also consider
 
-- [Open an account: checklist](https://mj1618.github.io/handfeel-ui-library/index/types/send-money/open-account-checklist.md): The account works at once, with limits. A list of steps opens the rest, in any order.
-- [ID photo capture](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/id-photo-capture.md) in Identity verification (ID and selfie): Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.
-- [Selfie match with your ID](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/selfie-match.md) in Identity verification (ID and selfie): Look into an oval and turn your head once. It compares you with your ID photo.
-- [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md): Let someone create an account and start using the product quickly.
+- [Open an account: checklist](https://mj1618.github.io/handfeel-ux-library/index/types/send-money/open-account-checklist.md): The account works at once, with limits. A list of steps opens the rest, in any order.
+- [ID photo capture](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/id-photo-capture.md) in Identity verification (ID and selfie): Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.
+- [Selfie match with your ID](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/selfie-match.md) in Identity verification (ID and selfie): Look into an oval and turn your head once. It compares you with your ID photo.
+- [Sign-up and joining](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up.md): Let someone create an account and start using the product quickly.

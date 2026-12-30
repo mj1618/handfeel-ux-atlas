@@ -3,7 +3,7 @@
 
 Say who is coming, their ages and how many days. It finds the cheapest set of tickets.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ticket-pickers.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ticket-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Zoos, pools, fairs, trains and ski lifts with family, group, age and season prices.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody pays too much because of a rule they did not see; Asks what people know, not what your price list is called; Shows a pass when it is worth it
 - Costs: Needs the ages of children; Your rules must be complete, or the promise is wrong; People may want to see the list as well
 - Seen in: TouringPlans
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/ticket-pickers/cheapest-for-your-group.html (add `?state=ages-missing`, `?state=several-days`, `?state=big-group`, `?state=one-person`, `?state=held`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/ticket-pickers/previews/cheapest-for-your-group.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/ticket-pickers/previews/cheapest-for-your-group-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/ticket-pickers/cheapest-for-your-group.html (add `?state=ages-missing`, `?state=several-days`, `?state=big-group`, `?state=one-person`, `?state=held`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/ticket-pickers/previews/cheapest-for-your-group.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/ticket-pickers/previews/cheapest-for-your-group-phone.jpg)
 
 ## Anatomy
 
@@ -74,12 +74,12 @@ Questions first, the answer in a box under them. Ages stand three in a row.
 ## The same job elsewhere
 
 - phone: The same questions, with the answer under them.
-- kiosk: At the gate: large counters, ages as buttons, the set on the right. See [Amount to add at a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/number-fields-on-kiosk/component.json): Touch $20 and pay, or type another amount and see what your card will hold. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/number-fields-on-kiosk/)
+- kiosk: At the gate: large counters, ages as buttons, the set on the right. See [Amount to add at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/number-fields-on-kiosk/component.json): Touch $20 and pay, or type another amount and see what your card will hold. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/number-fields-on-kiosk/)
 - voice: "Two adults, kids of 9 and 6": it answers with the set and the price.
 
 ## Also consider
 
-- [Ticket types with quantity buttons](https://mj1618.github.io/handfeel-ui-library/index/types/ticket-pickers/rows-with-counters.md): One row for each kind: who it is for, the price, and minus and plus. The total follows.
-- [Guest and passenger picker](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/guest-picker.md) in Number, money and slider fields: One field reads "2 adults, 1 child"; press it for a plus and minus per kind.
-- [Checkers and calculators](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators.md): Let someone put in their own facts and get an answer: may I, how much, what if.
-- Alternative to [Best seats together](https://mj1618.github.io/handfeel-ui-library/index/types/seat-maps/best-seats-together.md) in Seat, desk and room finders: Say how many people and what you pay; get three groups of seats to choose from.
+- [Ticket types with quantity buttons](https://mj1618.github.io/handfeel-ux-library/index/types/ticket-pickers/rows-with-counters.md): One row for each kind: who it is for, the price, and minus and plus. The total follows.
+- [Guest and passenger picker](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/guest-picker.md) in Number, money and slider fields: One field reads "2 adults, 1 child"; press it for a plus and minus per kind.
+- [Checkers and calculators](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators.md): Let someone put in their own facts and get an answer: may I, how much, what if.
+- Alternative to [Best seats together](https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps/best-seats-together.md) in Seat, desk and room finders: Say how many people and what you pay; get three groups of seats to choose from.

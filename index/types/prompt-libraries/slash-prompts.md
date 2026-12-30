@@ -3,7 +3,7 @@
 
 Type / in the chat box to put in a saved prompt; fill its blanks and send.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/prompt-libraries.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who chat with the AI many times a day and know what they want.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No page to visit: two or three keys; Blanks are filled where the message is written; A good message becomes a prompt in one step
 - Costs: Has to be discovered: show a button too; Long lists are hard to look through; Names must be short and different
 - Seen in: Open WebUI, Raycast, Android Studio
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/slash-prompts.html (add `?state=searching`, `?state=filling`, `?state=save`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/previews/slash-prompts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/previews/slash-prompts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/slash-prompts.html (add `?state=searching`, `?state=filling`, `?state=save`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/slash-prompts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/slash-prompts-phone.jpg)
 
 ## Anatomy
 
@@ -80,7 +80,7 @@ The Prompts button opens the menu over the keyboard. Blanks stand below each oth
 
 ## Also consider
 
-- [Team prompt library](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-libraries/team-prompt-library.md): A searchable list of saved prompts; open one, fill the blanks and use it in a chat.
-- [Slash menu](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
-- [Saved replies](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.
-- [Prompt suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/start-from-examples.md) in Prompt boxes: Real requests under the box. Press one, change the marked word, send.
+- [Team prompt library](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries/team-prompt-library.md): A searchable list of saved prompts; open one, fill the blanks and use it in a chat.
+- [Slash menu](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
+- [Saved replies](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.
+- [Prompt suggestions](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/start-from-examples.md) in Prompt boxes: Real requests under the box. Press one, change the marked word, send.

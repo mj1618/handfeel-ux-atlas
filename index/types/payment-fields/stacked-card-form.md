@@ -3,7 +3,7 @@
 
 Number, expiry, security code and name, each in its own labelled field.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Almost every product that takes cards: checkouts, subscriptions, adding a card in settings.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everybody knows it, and nothing moves by itself; Each error stands beside its field; Everything stays in view to compare with the card
 - Costs: Four things to type; Takes about 300 px of height; Autofill helps only if the fields are marked up for it
 - Seen in: GOV.UK services, Stripe
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/stacked-card-form.html (add `?state=refused`, `?state=bank-check`, `?state=added`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/previews/stacked-card-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/previews/stacked-card-form-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/payment-fields/stacked-card-form.html (add `?state=refused`, `?state=bank-check`, `?state=added`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/payment-fields/previews/stacked-card-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/payment-fields/previews/stacked-card-form-phone.jpg)
 
 ## Anatomy
 
@@ -83,18 +83,18 @@ Same order, with expiry and code still side by side. Number keypad for the three
 
 ## The same job elsewhere
 
-- phone: One field with a number keypad that stays up from the first digit to the last. See [Single-line card field](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/single-line-card-field.md): Number, expiry and code in one box that moves on by itself.
-- phone: Pick a card from the wallet instead of typing it. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ui-library/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/wallet-card-stack/)
+- phone: One field with a number keypad that stays up from the first digit to the last. See [Single-line card field](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/single-line-card-field.md): Number, expiry and code in one box that moves on by itself.
+- phone: Pick a card from the wallet instead of typing it. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ux-library/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/wallet-card-stack/)
 - kiosk: No typing: tap or insert the card at the reader, with the amount in large type.
 - tv: A code to scan, and the card form opens on the phone.
-- Equivalent to [Expiry date field](https://mj1618.github.io/handfeel-ui-library/index/types/id-number-fields/expiry-date-field.md) in ID, tax, PIN and expiry date fields: Month and year in one box, as printed, read back in words.
+- Equivalent to [Expiry date field](https://mj1618.github.io/handfeel-ux-library/index/types/id-number-fields/expiry-date-field.md) in ID, tax, PIN and expiry date fields: Month and year in one box, as printed, read back in words.
 
 ## Also consider
 
-- [Single-line card field](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/single-line-card-field.md): Number, expiry and code in one box that moves on by itself.
-- [Payment method list](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/payment-method-list.md): Choose card, wallet, bank or invoice; only the chosen one opens.
-- [One-page checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
-- Alternative to [Saved cards with new card option](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/saved-card-picker.md): Pick a card you used before, renew its date, or add a new one.
+- [Single-line card field](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/single-line-card-field.md): Number, expiry and code in one box that moves on by itself.
+- [Payment method list](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/payment-method-list.md): Choose card, wallet, bank or invoice; only the chosen one opens.
+- [One-page checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
+- Alternative to [Saved cards with new card option](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/saved-card-picker.md): Pick a card you used before, renew its date, or add a new one.
 
 ## Tested by agents, not by people
 

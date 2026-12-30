@@ -3,7 +3,7 @@
 
 Day-long events lie in a row above the hours, a red line marks now, closed time is shaded.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/calendar-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every day and week view with hours: team calendars, bookings, staff plans.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Day-long events never cover the hours; The time left today is seen without reading a clock; Nobody books into a closed day by mistake
 - Costs: The row takes room from the hours; Bars across days need a layout of their own; Leaving out closed time can hide events
 - Seen in: FullCalendar, Google Calendar
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/all-day-row-and-now-line.html (add `?state=all-shown`, `?state=not-bookable`, `?state=left-out`, `?state=scrolled-away`, `?state=next-week`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/previews/all-day-row-and-now-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/previews/all-day-row-and-now-line-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendar-parts/all-day-row-and-now-line.html (add `?state=all-shown`, `?state=not-bookable`, `?state=left-out`, `?state=scrolled-away`, `?state=next-week`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendar-parts/previews/all-day-row-and-now-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendar-parts/previews/all-day-row-and-now-line-phone.jpg)
 
 ## Anatomy
 
@@ -89,13 +89,13 @@ Three days instead of seven, and the arrows move by three. Bars are 32 px high. 
 
 ## The same job elsewhere
 
-- phone: One or three days; the all-day row folds to two lines and stays on top. See [Calendar on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/calendars-on-phone/)
-- tablet: The full week, with bars thick enough for a finger. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/calendars-on-tablet/)
+- phone: One or three days; the all-day row folds to two lines and stays on top. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/)
+- tablet: The full week, with bars thick enough for a finger. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/)
 
 ## Also consider
 
-- [Week time grid](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/week-with-hours.md) in Calendars: Days side by side, hours down the side; draw a box to add an event.
-- [Event block](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts/event-block.md): An event as a coloured block: its height is its length, its pattern says if it is certain.
-- [Special hours and holidays](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/days-that-differ.md) in Opening hours and booking rules: A list of single days that differ from the week, with the visits already booked on them.
-- [Room and resource timeline](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/stays-across-weeks.md) in Team and resource planners: Rooms or vehicles as rows and days across. Each booking is a bar from the day it starts to the day it ends.
-- [Calendar toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts/calendar-toolbar.md): One row: before, after, Today, the name of the period, and day, week or month.
+- [Week time grid](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/week-with-hours.md) in Calendars: Days side by side, hours down the side; draw a box to add an event.
+- [Event block](https://mj1618.github.io/handfeel-ux-library/index/types/calendar-parts/event-block.md): An event as a coloured block: its height is its length, its pattern says if it is certain.
+- [Special hours and holidays](https://mj1618.github.io/handfeel-ux-library/index/types/working-hours/days-that-differ.md) in Opening hours and booking rules: A list of single days that differ from the week, with the visits already booked on them.
+- [Room and resource timeline](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/stays-across-weeks.md) in Team and resource planners: Rooms or vehicles as rows and days across. Each booking is a bar from the day it starts to the day it ends.
+- [Calendar toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/calendar-parts/calendar-toolbar.md): One row: before, after, Today, the name of the period, and day, week or month.

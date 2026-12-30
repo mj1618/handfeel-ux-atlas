@@ -3,7 +3,7 @@
 
 One text from top to bottom, with a short check between the parts and practice at the end.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Theory, rules, onboarding and policy training, and everything people look up again or print
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everybody reads at their own speed and skips what they know; Search, links to a part, printing and translation just work; Corrected in minutes, and light on a slow line; Notes stand beside the part they are about
 - Costs: Easily skimmed. The checks are what slows people down; A wall of text without good pictures; The next lesson is a long scroll away; Nobody sees whether it was read or only scrolled
 - Seen in: MDN Web Docs, web.dev Learn, Software Carpentry
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/lesson-pages/reading-lesson-page.html (add `?state=check-wrong`, `?state=finished`, `?state=changed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/lesson-pages/previews/reading-lesson-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/lesson-pages/previews/reading-lesson-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/lesson-pages/reading-lesson-page.html (add `?state=check-wrong`, `?state=finished`, `?state=changed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/lesson-pages/previews/reading-lesson-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/lesson-pages/previews/reading-lesson-page-phone.jpg)
 
 ## Anatomy
 
@@ -84,17 +84,17 @@ One column of 17 px letters. The list of parts moves to the top of the "Contents
 
 ## The same job elsewhere
 
-- phone: The same text in one column, with the checks as large buttons. See [Single-column article](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
-- eink: Pages instead of scrolling. Answers are collected and checked when you are online. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/)
+- phone: The same text in one column, with the checks as large buttons. See [Single-column article](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
+- eink: Pages instead of scrolling. Answers are collected and checked when you are online. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ux-library/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/eink/eink-page-flip-pin/)
 - print: Text, pictures and questions, with the answers on the last page and a code that leads back to the lesson.
 - voice: Reads one part at a time, asks the check aloud, and repeats a part on "again".
 
 ## Also consider
 
-- [Card-by-card lesson](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/card-by-card-lesson.md): One small step fills the screen; press Continue, and answer a question now and then.
-- [Video lesson with outline](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/video-lesson-with-outline.md): The video on top, its transcript, practice and notes in tabs, all lessons beside it.
-- [Article with sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/article-with-sticky-contents.md) in Article and blog post pages: A list of the headings stays beside the text and marks the part you are reading.
-- [Step-by-step tutorial with code pane](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/step-by-step-tutorial-with-code-pane.md) in Documentation pages: Steps on the left, the whole file on the right with the new lines marked.
+- [Card-by-card lesson](https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages/card-by-card-lesson.md): One small step fills the screen; press Continue, and answer a question now and then.
+- [Video lesson with outline](https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages/video-lesson-with-outline.md): The video on top, its transcript, practice and notes in tabs, all lessons beside it.
+- [Article with sticky table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/article-with-sticky-contents.md) in Article and blog post pages: A list of the headings stays beside the text and marks the part you are reading.
+- [Step-by-step tutorial with code pane](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages/step-by-step-tutorial-with-code-pane.md) in Documentation pages: Steps on the left, the whole file on the right with the new lines marked.
 
 ## Tested by agents, not by people
 

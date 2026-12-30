@@ -3,7 +3,7 @@
 
 A small window over the page asks for amount, details and card, one step at a time.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ways-to-give.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ways-to-give.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A Give button on every page of a site, and people on phones.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody leaves the page they were reading; Three or four fields at a time, so it feels short; The monthly question comes once, at the right moment, with two equal answers
 - Costs: The end is not visible at the start; Special gifts have no room and need the long form; It is closed by accident more easily than a page
 - Seen in: Donorbox: pop-up forms in steps, Pencils of Promise, as shown by Donorbox: a pop-up that keeps people on giving
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/ways-to-give/donation-pop-up.html (add `?state=nudge`, `?state=details`, `?state=pay`, `?state=thanks`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/ways-to-give/previews/donation-pop-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/ways-to-give/previews/donation-pop-up-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/ways-to-give/donation-pop-up.html (add `?state=nudge`, `?state=details`, `?state=pay`, `?state=thanks`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/ways-to-give/previews/donation-pop-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/ways-to-give/previews/donation-pop-up-phone.jpg)
 
 ## Anatomy
 
@@ -74,12 +74,12 @@ A sheet from the bottom, as high as its content, pulled down by its handle. The 
 
 ## The same job elsewhere
 
-- phone: The same steps in a sheet from the bottom, with wallet payment in the first one. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/)
+- phone: The same steps in a sheet from the bottom, with wallet payment in the first one. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/)
 - tablet: The same window in the middle.
 - voice: "Give $20 to the community centre." It repeats amount and charity, and waits for a yes.
 
 ## Also consider
 
-- [Donation form with amounts](https://mj1618.github.io/handfeel-ui-library/index/types/ways-to-give/donation-form.md): Pick an amount and see what it does, then your details and card, all on one page.
-- [Add to cart, buy now and pay buttons](https://mj1618.github.io/handfeel-ui-library/index/types/cart-pay-buttons.md): Put a thing in the cart or pay for it, and be sure that it worked.
-- [Wallet buttons above a card form](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/wallet-buttons-first.md) in Payment fields: Press a wallet button and approve, or fill in the card form below it.
+- [Donation form with amounts](https://mj1618.github.io/handfeel-ux-library/index/types/ways-to-give/donation-form.md): Pick an amount and see what it does, then your details and card, all on one page.
+- [Add to cart, buy now and pay buttons](https://mj1618.github.io/handfeel-ux-library/index/types/cart-pay-buttons.md): Put a thing in the cart or pay for it, and be sure that it worked.
+- [Wallet buttons above a card form](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/wallet-buttons-first.md) in Payment fields: Press a wallet button and approve, or fill in the card form below it.

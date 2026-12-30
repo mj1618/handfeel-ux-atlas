@@ -3,7 +3,7 @@
 
 Every pick becomes a removable chip inside the text field.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects.md
 Rebuild it with the product's own components. 
 
 - Best for: Up to about ten picks that people can name from memory
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Fastest for people who know the names; All choices readable without opening anything; Removing one takes one press; Exact names can be pasted as a list
 - Costs: The field grows and pushes the form down, and it is weak for browsing; A whole team is slow: the text empties after each pick, so it is typed again for every person; Chip keys (Backspace, arrows) have to be learned
 - Seen in: Material UI autocomplete
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/chips-in-the-field.html (add `?state=open`, `?state=typing`, `?state=already-added`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/chips-in-the-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/chips-in-the-field-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/multi-selects/chips-in-the-field.html (add `?state=open`, `?state=typing`, `?state=already-added`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/multi-selects/previews/chips-in-the-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/multi-selects/previews/chips-in-the-field-phone.jpg)
 
 ## Anatomy
 
@@ -82,18 +82,18 @@ Same field with taller chips and rows of 48 px. The list opens directly under it
 
 ## The same job elsewhere
 
-- phone: Past about six picks a sheet with ticks is easier than chips and a keyboard on one small screen. See [Checkbox dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/ticks-with-a-count.md): Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
+- phone: Past about six picks a sheet with ticks is easier than chips and a keyboard on one small screen. See [Checkbox dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/ticks-with-a-count.md): Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
 - voice: "Add Emma and Sam Lee." The answer repeats who was added and the total, and "remove Emma" takes one off.
-- Equivalent to [Removable chips](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/removable-chips.md) in Status badges and tags: Each tag has a small cross; press it and the tag is gone, with Undo.
-- Equivalent to [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/invite-many.md) in Team members and invitations: Paste a list of addresses, check who it found, and send all invitations at once.
+- Equivalent to [Removable chips](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/removable-chips.md) in Status badges and tags: Each tag has a small cross; press it and the tag is gone, with Undo.
+- Equivalent to [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/invite-many.md) in Team members and invitations: Paste a list of addresses, check who it found, and send all invitations at once.
 
 ## Also consider
 
-- [Checkbox dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/ticks-with-a-count.md): Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
-- [Search and add to a list](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/rows-under-the-search.md): A search box on top; each pick becomes a row below with its own settings.
-- [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
-- [Search with filter tokens](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/words-become-filters.md) in Search and results: Type status:unpaid and it turns into a filter chip inside the search field.
-- Alternative to [Avatar stack with list](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/stack-that-opens.md) in People and avatars: Overlapping avatars and “+9”; press them to see, add or remove everybody.
+- [Checkbox dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/ticks-with-a-count.md): Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
+- [Search and add to a list](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/rows-under-the-search.md): A search box on top; each pick becomes a row below with its own settings.
+- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
+- [Search with filter tokens](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/words-become-filters.md) in Search and results: Type status:unpaid and it turns into a filter chip inside the search field.
+- Alternative to [Avatar stack with list](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/stack-that-opens.md) in People and avatars: Overlapping avatars and “+9”; press them to see, add or remove everybody.
 
 ## Tested by agents, not by people
 

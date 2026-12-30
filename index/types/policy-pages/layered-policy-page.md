@@ -3,7 +3,7 @@
 
 Six key points that open to more, then to the exact clauses, then the full text.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Privacy notices and consumer terms that are mostly read on phones, just before saying yes
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The main points fit on one screen; Each reader goes only as deep as needed; Titles are answers, so many never open one; The best fit for a phone
 - Costs: What is not among the points is easily missed; Somebody decides what is important, and that can look like hiding; Three presses to copy a clause, two with a contents list; The browser cannot find words in folded parts
 - Seen in: Microsoft (summary, then learn more)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/layered-policy-page.html (add `?state=one-open`, `?state=exact-words`, `?state=full-text`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/layered-policy-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/layered-policy-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/policy-pages/layered-policy-page.html (add `?state=one-open`, `?state=exact-words`, `?state=full-text`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/policy-pages/previews/layered-policy-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/policy-pages/previews/layered-policy-page-phone.jpg)
 
 ## Anatomy
 
@@ -77,19 +77,19 @@ The same column with 16 px at the sides. All six points fit on about one screen.
 
 ## The same job elsewhere
 
-- phone: The same page. As a gesture: pinch the full text and it folds to its main points. See [Pinch to Fold Summary](https://mj1618.github.io/handfeel-ui-library/components/phone/pinch-to-fold-summary/component.json): Pinch an article and it folds up like paper into a short summary; spread to unfold it again. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/pinch-to-fold-summary/)
+- phone: The same page. As a gesture: pinch the full text and it folds to its main points. See [Pinch to Fold Summary](https://mj1618.github.io/handfeel-ux-library/components/phone/pinch-to-fold-summary/component.json): Pinch an article and it folds up like paper into a short summary; spread to unfold it again. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/pinch-to-fold-summary/)
 - watch: Only the title of a new policy and "Read on phone".
 - kiosk: Six points on the screen before the button, the full text as a code to scan.
 - voice: Says the statements one by one; "tell me more" reads the next layer.
 
 ## Also consider
 
-- [Plain summary beside legal text](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/plain-summary-beside-legal-text.md): Each section has a short everyday summary next to the exact words.
-- [Policy with table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/policy-with-table-of-contents.md): The full text in numbered clauses, with a contents list that stays beside it.
-- [Accordion with value summary](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/heading-with-an-answer.md) in Accordions and show more: Each closed row shows its current value; open it to change that value.
-- [FAQ accordion](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-accordion.md) in FAQ pages: Questions are closed lines; press one and its answer opens right below.
-- [Cookie consent banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/consent-choices.md) in Banners and site-wide notices: A panel at the bottom asks about cookies, with equal buttons for yes and no.
-- Alternative to [Consent settings page](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/consent-settings-page.md) in Privacy settings and data requests: Each use of your data has a Yes and a No, with what is stored and for how long.
+- [Plain summary beside legal text](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages/plain-summary-beside-legal-text.md): Each section has a short everyday summary next to the exact words.
+- [Policy with table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages/policy-with-table-of-contents.md): The full text in numbered clauses, with a contents list that stays beside it.
+- [Accordion with value summary](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/heading-with-an-answer.md) in Accordions and show more: Each closed row shows its current value; open it to change that value.
+- [FAQ accordion](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages/faq-accordion.md) in FAQ pages: Questions are closed lines; press one and its answer opens right below.
+- [Cookie consent banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/consent-choices.md) in Banners and site-wide notices: A panel at the bottom asks about cookies, with equal buttons for yes and no.
+- Alternative to [Consent settings page](https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices/consent-settings-page.md) in Privacy settings and data requests: Each use of your data has a Yes and a No, with what is stored and for how long.
 
 ## Tested by agents, not by people
 

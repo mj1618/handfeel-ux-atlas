@@ -3,7 +3,7 @@
 
 Point at a message and a small bar offers react, reply, copy and more. On a phone, hold it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-actions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-actions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Team chat, support inboxes, comments and any conversation where people act on single messages.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The most used actions take one press; No clutter while reading; The same place on every message
 - Costs: Cannot be seen until you point at something; Icons have to be learned; Needs a second form for touch and for keys
 - Seen in: Slack, Zulip
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/message-actions/actions-on-hover.html (add `?state=menu`, `?state=own`, `?state=editing`, `?state=deleted`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-actions/previews/actions-on-hover.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-actions/previews/actions-on-hover-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-actions/actions-on-hover.html (add `?state=menu`, `?state=own`, `?state=editing`, `?state=deleted`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-actions/previews/actions-on-hover.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-actions/previews/actions-on-hover-phone.jpg)
 
 ## Anatomy
 
@@ -76,15 +76,15 @@ No bar. Hold a message for half a second, or press the dots at its right: a shee
 ## The same job elsewhere
 
 - phone: Hold the message: a sheet with reactions and actions.
-- tablet: Hold, or a small bar after a tap. See [Chat on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/message-threads-on-tablet/component.json): Open a photo from the chat, draw on it with the pen or a finger, and send it back while the chat stays beside it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/message-threads-on-tablet/)
-- watch: Press the message: reactions first, then ready answers. See [Chat on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/message-threads-on-watch/component.json): Opens at the first new message. Turn the crown to read, then answer with a ready phrase, your voice or a thumbs up. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/message-threads-on-watch/)
-- tv: Press OK on the marked message for a short list. See [Video call on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/message-threads-on-tv/component.json): Whoever talks fills the TV and your phone is the camera. Any press brings five buttons, and Back never ends the call. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/message-threads-on-tv/)
+- tablet: Hold, or a small bar after a tap. See [Chat on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/message-threads-on-tablet/component.json): Open a photo from the chat, draw on it with the pen or a finger, and send it back while the chat stays beside it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/message-threads-on-tablet/)
+- watch: Press the message: reactions first, then ready answers. See [Chat on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/message-threads-on-watch/component.json): Opens at the first new message. Turn the crown to read, then answer with a ready phrase, your voice or a thumbs up. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/message-threads-on-watch/)
+- tv: Press OK on the marked message for a short list. See [Video call on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/message-threads-on-tv/component.json): Whoever talks fills the TV and your phone is the camera. Any press brings five buttons, and Back never ends the call. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/message-threads-on-tv/)
 - desktop: The same bar, and right-click.
 - voice: "Reply to Malik" or "thumbs up".
 
 ## Also consider
 
-- [Quoted reply](https://mj1618.github.io/handfeel-ui-library/index/types/message-actions/quoted-reply.md): The message you answer stands above your reply. Press it to jump to the original and back.
-- [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md): Let people see what they can do with something, and do it.
-- [Comments and mentions](https://mj1618.github.io/handfeel-ui-library/index/types/comments.md): Say something about one thing, get an answer, and close the matter.
-- Alternative to [Like button with a count](https://mj1618.github.io/handfeel-ui-library/index/types/social-posts/like-button.md) in Social posts and likes: One press to like, one to take it back. The number changes at once.
+- [Quoted reply](https://mj1618.github.io/handfeel-ux-library/index/types/message-actions/quoted-reply.md): The message you answer stands above your reply. Press it to jump to the original and back.
+- [Menus](https://mj1618.github.io/handfeel-ux-library/index/types/menus.md): Let people see what they can do with something, and do it.
+- [Comments and mentions](https://mj1618.github.io/handfeel-ux-library/index/types/comments.md): Say something about one thing, get an answer, and close the matter.
+- Alternative to [Like button with a count](https://mj1618.github.io/handfeel-ux-library/index/types/social-posts/like-button.md) in Social posts and likes: One press to like, one to take it back. The number changes at once.

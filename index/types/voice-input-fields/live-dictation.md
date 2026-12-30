@@ -3,7 +3,7 @@
 
 Talk and watch the text appear. Grey words are still a guess, black ones have settled.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/voice-input-fields.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Visit notes, reports, replies and descriptions of a paragraph or more.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Several times faster than typing on a phone; Mistakes are seen at once; Spoken commands keep the hands free
 - Costs: Watching the words makes some people stumble; Commands have to be learned; Needs a steady connection, or speech on the device
 - Seen in: Windows voice typing, Gboard voice typing on Pixel, iPhone dictation
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/voice-input-fields/live-dictation.html (add `?state=ready`, `?state=words-to-check`, `?state=connection-lost`, `?state=blocked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/voice-input-fields/previews/live-dictation.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/voice-input-fields/previews/live-dictation-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/voice-input-fields/live-dictation.html (add `?state=ready`, `?state=words-to-check`, `?state=connection-lost`, `?state=blocked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/voice-input-fields/previews/live-dictation.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/voice-input-fields/previews/live-dictation-phone.jpg)
 
 ## Anatomy
 
@@ -81,12 +81,12 @@ The text fills the screen above a bar with Cancel and Done, each half as wide. T
 
 - phone: The same with the system dictation; the text above, the microphone under the thumb.
 - desktop: A key held in any program puts the words at the cursor.
-- spatial: Look at the field, pinch and talk; the words float in front of it. See [Inbox in a headset](https://mj1618.github.io/handfeel-ui-library/components/spatial/mail-inbox-on-spatial/component.json): Pull a message out of the list and leave it beside you. Read two together and dictate the reply in front. [Demo](https://mj1618.github.io/handfeel-ui-library/components/spatial/mail-inbox-on-spatial/)
+- spatial: Look at the field, pinch and talk; the words float in front of it. See [Inbox in a headset](https://mj1618.github.io/handfeel-ux-library/components/spatial/mail-inbox-on-spatial/component.json): Pull a message out of the list and leave it beside you. Read two together and dictate the reply in front. [Demo](https://mj1618.github.io/handfeel-ux-library/components/spatial/mail-inbox-on-spatial/)
 
 ## Also consider
 
-- [Voice note with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/voice-input-fields/voice-note.md): The recording is kept, with the words beside it. Press a sentence to hear it.
-- [Voice input](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/talk-to-it.md) in Prompt boxes: Press Speak, see your words appear, fix the doubtful one, then send.
-- [Text field with microphone button](https://mj1618.github.io/handfeel-ui-library/index/types/voice-input-fields/microphone-in-field.md): A normal field with a microphone in it. Press, say it, and the words are filled in.
-- Alternative to [Visit note in sections (SOAP note)](https://mj1618.github.io/handfeel-ui-library/index/types/patient-records/sectioned-visit-note.md) in Patient records and visit notes: Four fixed parts: what the patient says, what you find, what you think, the plan.
-- Alternative to [Live captions](https://mj1618.github.io/handfeel-ui-library/index/types/call-screens/live-captions.md) in Voice and video calls: What people say appears as text under the faces, with the name in front.
+- [Voice note with transcript](https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields/voice-note.md): The recording is kept, with the words beside it. Press a sentence to hear it.
+- [Voice input](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/talk-to-it.md) in Prompt boxes: Press Speak, see your words appear, fix the doubtful one, then send.
+- [Text field with microphone button](https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields/microphone-in-field.md): A normal field with a microphone in it. Press, say it, and the words are filled in.
+- Alternative to [Visit note in sections (SOAP note)](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/sectioned-visit-note.md) in Patient records and visit notes: Four fixed parts: what the patient says, what you find, what you think, the plan.
+- Alternative to [Live captions](https://mj1618.github.io/handfeel-ux-library/index/types/call-screens/live-captions.md) in Voice and video calls: What people say appears as text under the faces, with the name in front.

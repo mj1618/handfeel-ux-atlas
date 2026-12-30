@@ -3,7 +3,7 @@
 
 Tests your connection and puts it beside the service status: is it you or them?.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/status-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Products used behind office firewalls, VPNs or weak networks, where many reports turn out to be local.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers "Is it me?", which no plain status page does; Gives the person at the network something exact to work with; Support gets the results with the report; Useful when everything looks fine and still does not work
 - Costs: A check takes a few seconds; A check that passes does not prove that all is well; Tests must be kept up when the product changes; Can look like blaming the customer
 - Seen in: Microsoft 365 network connectivity test, Slack connection test
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/status-page-with-connection-check.html (add `?state=your-side`, `?state=both-fine`, `?state=checking`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/previews/status-page-with-connection-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/previews/status-page-with-connection-check-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/status-pages/status-page-with-connection-check.html (add `?state=your-side`, `?state=both-fine`, `?state=checking`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/status-pages/previews/status-page-with-connection-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/status-pages/previews/status-page-with-connection-check-phone.jpg)
 
 ## Anatomy
 
@@ -81,9 +81,9 @@ One column. The box with trouble comes first, then the other. Buttons take the f
 
 ## Also consider
 
-- [Overall status with component list](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/overall-status-with-component-list.md): One sentence says how things are; below it, a line for each service with its state.
-- [500 page with retry and saved work](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/broken-try-again.md) in Error and no-access pages: Shows your unsaved work, keeps it, and tries again by itself.
-- [Contact pages](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md): Reach the right person and know when they will answer.
+- [Overall status with component list](https://mj1618.github.io/handfeel-ux-library/index/types/status-pages/overall-status-with-component-list.md): One sentence says how things are; below it, a line for each service with its state.
+- [500 page with retry and saved work](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/broken-try-again.md) in Error and no-access pages: Shows your unsaved work, keeps it, and tries again by itself.
+- [Contact pages](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages.md): Reach the right person and know when they will answer.
 
 ## Tested by agents, not by people
 

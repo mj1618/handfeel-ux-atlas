@@ -3,7 +3,7 @@
 
 Fields start with typical values; the answer beside them changes as you type or drag.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators.md
 Rebuild it with the product's own components. 
 
 - Best for: Public pages for loans, savings, energy, prices and returns, where people try values to get a feel for the answer.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: An answer before the first key press; Sliders teach what matters: people see which input moves the figure; The parts show where the money goes
 - Costs: No memory: the last answer is gone once a figure changes; Does not say how it got there; People may take our estimates for their own figures, so mark them
 - Seen in: NerdWallet, Moneysmart
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/checkers-calculators/calculator-with-live-result.html (add `?state=large-deposit`, `?state=small-deposit`, `?state=missing-figure`, `?state=own-costs`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/checkers-calculators/previews/calculator-with-live-result.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/checkers-calculators/previews/calculator-with-live-result-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/checkers-calculators/calculator-with-live-result.html (add `?state=large-deposit`, `?state=small-deposit`, `?state=missing-figure`, `?state=own-costs`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/checkers-calculators/previews/calculator-with-live-result.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/checkers-calculators/previews/calculator-with-live-result-phone.jpg)
 
 ## Anatomy
 
@@ -80,20 +80,20 @@ One column, inputs first. The figure sits in a bar at the bottom with See detail
 ## The same job elsewhere
 
 - phone: The same page in one column, with the answer in a bar at the bottom.
-- phone: Set each amount with large keys or a wheel under the thumb. See [Amount keypad on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/number-fields-on-phone/component.json): Type an amount on big keys under your thumb and see at once what is left to pay. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/number-fields-on-phone/)
-- tablet: Inputs on the left, answer on the right; an adviser turns it to the customer. See [Counting with a number pad on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/number-fields-on-tablet/component.json): Tap a line, type what arrived on the pad beside it, and Next takes you to the next one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/number-fields-on-tablet/)
-- kiosk: Two or three large inputs with usual amounts to touch, and the answer above them. See [Amount to add at a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/number-fields-on-kiosk/component.json): Touch $20 and pay, or type another amount and see what your card will hold. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/number-fields-on-kiosk/)
+- phone: Set each amount with large keys or a wheel under the thumb. See [Amount keypad on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/number-fields-on-phone/component.json): Type an amount on big keys under your thumb and see at once what is left to pay. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/number-fields-on-phone/)
+- tablet: Inputs on the left, answer on the right; an adviser turns it to the customer. See [Counting with a number pad on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/number-fields-on-tablet/component.json): Tap a line, type what arrived on the pad beside it, and Next takes you to the next one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/number-fields-on-tablet/)
+- kiosk: Two or three large inputs with usual amounts to touch, and the answer above them. See [Amount to add at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/number-fields-on-kiosk/component.json): Touch $20 and pay, or type another amount and see what your card will hold. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/number-fields-on-kiosk/)
 - voice: Ask for price and deposit, assume the rest aloud, say one figure, then "change the deposit".
 
 ## Also consider
 
-- [Pricing calculator](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/say-how-much-you-use.md) in Pricing and plan pickers: Enter your team size and see the cheapest plan and its full price.
-- [Interactive hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/try-it-right-here.md) in Hero sections: A small working tool in the hero: move a slider and your own price changes at once.
-- [Instant quote form](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/instant-quote-form.md) in Quotes and approvals by customers: Answer a few questions and watch a price range get narrower beside them.
-- [Slider with number input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/slider-with-number.md) in Number, money and slider fields: Drag for a rough number or type the exact one; the result updates as you go.
-- Alternative to [Estimate while you answer](https://mj1618.github.io/handfeel-ui-library/index/types/enquiry-forms/estimate-while-you-answer.md) in Enquiry and quote request forms: A price range narrows with each answer. Your email comes last, only to keep it.
-- Alternative to [Calculator page with explanation](https://mj1618.github.io/handfeel-ui-library/index/types/free-tool-pages/calculator-page.md) in Free tool pages: The answer changes as you type; below it stands how it was worked out, with your numbers.
-- Alternative to [Reverse calculator](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/reverse-calculator.md): Type the result you can live with and see which inputs would get you there.
+- [Pricing calculator](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/say-how-much-you-use.md) in Pricing and plan pickers: Enter your team size and see the cheapest plan and its full price.
+- [Interactive hero](https://mj1618.github.io/handfeel-ux-library/index/types/heroes/try-it-right-here.md) in Hero sections: A small working tool in the hero: move a slider and your own price changes at once.
+- [Instant quote form](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/instant-quote-form.md) in Quotes and approvals by customers: Answer a few questions and watch a price range get narrower beside them.
+- [Slider with number input](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/slider-with-number.md) in Number, money and slider fields: Drag for a rough number or type the exact one; the result updates as you go.
+- Alternative to [Estimate while you answer](https://mj1618.github.io/handfeel-ux-library/index/types/enquiry-forms/estimate-while-you-answer.md) in Enquiry and quote request forms: A price range narrows with each answer. Your email comes last, only to keep it.
+- Alternative to [Calculator page with explanation](https://mj1618.github.io/handfeel-ux-library/index/types/free-tool-pages/calculator-page.md) in Free tool pages: The answer changes as you type; below it stands how it was worked out, with your numbers.
+- Alternative to [Reverse calculator](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators/reverse-calculator.md): Type the result you can live with and see which inputs would get you there.
 
 ## Tested by agents, not by people
 

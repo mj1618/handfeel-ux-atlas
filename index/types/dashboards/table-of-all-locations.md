@@ -3,7 +3,7 @@
 
 One row per site or client with the same figures. A press opens its dashboard.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dashboards.md
 Rebuild it with the product's own components. 
 
 - Best for: Chains, agencies, landlords and bookkeepers who look after five or more
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Finds the odd one out in seconds; Grows from 5 to 200 rows without a new design; Every site is judged by the same figures
 - Costs: Dense: needs somebody who comes back to it; Names the site and the day, not the cause: the site page has no split by class; Unfair to small or new sites if totals are compared, so a share is needed too
 - Seen in: Oracle
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/table-of-all-locations.html (add `?state=sorted-worst`, `?state=site-open`, `?state=one-silent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/table-of-all-locations.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/table-of-all-locations-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboards/table-of-all-locations.html (add `?state=sorted-worst`, `?state=site-open`, `?state=one-silent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboards/previews/table-of-all-locations.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboards/previews/table-of-all-locations-phone.jpg)
 
 ## Anatomy
 
@@ -69,19 +69,19 @@ The table becomes a list: name and one figure, then what is wrong in words. The 
 
 ## The same job elsewhere
 
-- phone: Name and one figure on the first line, what is wrong on the second. See [Two-line mobile rows](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/two-line-rows.md) in Tables on small screens: Each row becomes a two-line list item. Press it to see every field.
+- phone: Name and one figure on the first line, what is wrong on the second. See [Two-line mobile rows](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/two-line-rows.md) in Tables on small screens: Each row becomes a two-line list item. Press it to see every field.
 - tablet: List of sites at the left, the open one at the right.
 - voice: "Which studio is emptiest?" Name, figure, then: "Shall I say why?".
 - email: A weekly message with only the sites that need a look.
 
 ## Also consider
 
-- [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md): Four key figures on top, one chart under them, one table at the end.
-- [Cross-filter dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/press-to-narrow.md): Press a bar in one chart and all the other charts show only that.
-- [Ranked bar chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
-- Alternative to [Switcher with All workspaces](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/all-or-one.md) in Account and workspace switchers: Start with all companies in one list, or pick one to narrow the same page.
-- Alternative to [Dense trading-desk look](https://mj1618.github.io/handfeel-ui-library/index/types/dashboard-designs/dense-terminal-dashboard.md) in Dashboard designs: A blue text-mode screen: one letter width, thin frames, everything at once, run by keys.
-- Alternative to [Service status by region](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/service-by-region-grid.md) in Service status pages: A table with services down and regions across; only cells with trouble have colour.
+- [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/figures-then-detail.md): Four key figures on top, one chart under them, one table at the end.
+- [Cross-filter dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/press-to-narrow.md): Press a bar in one chart and all the other charts show only that.
+- [Ranked bar chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
+- Alternative to [Switcher with All workspaces](https://mj1618.github.io/handfeel-ux-library/index/types/switchers/all-or-one.md) in Account and workspace switchers: Start with all companies in one list, or pick one to narrow the same page.
+- Alternative to [Dense trading-desk look](https://mj1618.github.io/handfeel-ux-library/index/types/dashboard-designs/dense-terminal-dashboard.md) in Dashboard designs: A blue text-mode screen: one letter width, thin frames, everything at once, run by keys.
+- Alternative to [Service status by region](https://mj1618.github.io/handfeel-ux-library/index/types/status-pages/service-by-region-grid.md) in Service status pages: A table with services down and regions across; only cells with trouble have colour.
 
 ## Tested by agents, not by people
 

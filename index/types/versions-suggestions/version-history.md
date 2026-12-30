@@ -3,7 +3,7 @@
 
 Pick an earlier version from a list, see what changed, and restore all or one paragraph.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions.md
 Rebuild it with the product's own components. 
 
 - Best for: Documents, pages, designs and templates that people edit over days or weeks.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody is afraid to edit, because every state can come back; Works by itself: people do nothing until they need it; One lost paragraph comes back without losing later work
 - Costs: People must guess the right version from times and names; Every version, or every step, has to be stored; Changes are already in the text, so nobody approves them
 - Seen in: Google Docs version history, Figma version history, Dropbox version history
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/version-history.html (add `?state=compare-with-now`, `?state=current`, `?state=restored`, `?state=one-paragraph-back`, `?state=named-only`, `?state=plan-limit`, `?state=view-only`, `?state=failed`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/previews/version-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/previews/version-history-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/versions-suggestions/version-history.html (add `?state=compare-with-now`, `?state=current`, `?state=restored`, `?state=one-paragraph-back`, `?state=named-only`, `?state=plan-limit`, `?state=view-only`, `?state=failed`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/versions-suggestions/previews/version-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/versions-suggestions/previews/version-history-phone.jpg)
 
 ## Anatomy
 
@@ -89,18 +89,18 @@ The document fills the screen. "Versions" and "Restore this version" stand in a 
 
 - phone: One version fills the screen, the list opens as a sheet, and Restore is at the thumb.
 - tablet: The list stays beside the page in landscape and becomes a sheet in portrait.
-- desktop: For work done by an agent: drag along a strip of its steps to see each state. See [Agent Filmstrip Scrubber](https://mj1618.github.io/handfeel-ui-library/components/desktop/agent-filmstrip-scrubber/component.json): Scrub a filmstrip of what an AI agent did on its computer, then restore it to the moment before it went wrong. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/agent-filmstrip-scrubber/)
+- desktop: For work done by an agent: drag along a strip of its steps to see each state. See [Agent Filmstrip Scrubber](https://mj1618.github.io/handfeel-ux-library/components/desktop/agent-filmstrip-scrubber/component.json): Scrub a filmstrip of what an AI agent did on its computer, then restore it to the moment before it went wrong. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/agent-filmstrip-scrubber/)
 - voice: "Put the agreement back to what we sent on Wednesday." It names the version and asks for a yes.
 
 ## Also consider
 
-- [Restore previous version](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/restore-previous-version.md) in Change history and audit logs: Pick a version from a list, see the record as it was, and restore all or some fields.
-- [Compare versions side by side](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/compare-versions.md) in Change history and audit logs: Each version is a column and each field a row, so differences show along the row.
-- [Side-by-side diff](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/side-by-side-diff.md): Old version left, new version right, line by line, with unchanged lines folded away.
-- [Draft and publish](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
-- Alternative to [Older version notice](https://mj1618.github.io/handfeel-ui-library/index/types/content-freshness/older-version-notice.md) in Last updated and content freshness: A bar that stays in view says this is an old version and takes you to the current one.
-- Alternative to [HTML template editor](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates/html-template-editor.md) in Message and email templates: Write HTML with variables and conditions, with the finished email beside it and errors by line.
-- Alternative to [Staged rollout](https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup/staged-rollout.md) in AI assistant setup: Release to the team, then 10% of chats, then all, with a limit that stops it.
+- [Restore previous version](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/restore-previous-version.md) in Change history and audit logs: Pick a version from a list, see the record as it was, and restore all or some fields.
+- [Compare versions side by side](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/compare-versions.md) in Change history and audit logs: Each version is a column and each field a row, so differences show along the row.
+- [Side-by-side diff](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/side-by-side-diff.md): Old version left, new version right, line by line, with unchanged lines folded away.
+- [Draft and publish](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
+- Alternative to [Older version notice](https://mj1618.github.io/handfeel-ux-library/index/types/content-freshness/older-version-notice.md) in Last updated and content freshness: A bar that stays in view says this is an old version and takes you to the current one.
+- Alternative to [HTML template editor](https://mj1618.github.io/handfeel-ux-library/index/types/message-templates/html-template-editor.md) in Message and email templates: Write HTML with variables and conditions, with the finished email beside it and errors by line.
+- Alternative to [Staged rollout](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/staged-rollout.md) in AI assistant setup: Release to the team, then 10% of chats, then all, with a limit that stops it.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Overlapping avatars and “+9”; press them to see, add or remove everybody.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/avatars.md
 Rebuild it with the product's own components. 
 
 - Best for: Meetings, projects, chats and shared files where a group belongs to one row or card
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Same width for 3 people and for 300; One press target instead of six small ones; Members are read and changed in one place
 - Costs: The list says who, not how to reach them: link names to a profile or a card if people need that; Nobody can tell from the faces who is not in the group; A face says nothing on a phone until the list is open; the name on hover is for a mouse only; Order decides who is seen, and people notice
 - Seen in: Dynatrace, GitHub, Jira
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/stack-that-opens.html (add `?state=closed`, `?state=nobody-matches`, `?state=view-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/stack-that-opens.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/stack-that-opens-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/avatars/stack-that-opens.html (add `?state=closed`, `?state=nobody-matches`, `?state=view-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/avatars/previews/stack-that-opens.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/avatars/previews/stack-that-opens-phone.jpg)
 
 ## Anatomy
 
@@ -76,19 +76,19 @@ The stack goes under the title at the left and holds six faces. The panel is a s
 
 ## The same job elsewhere
 
-- phone: The list is a sheet that starts at part of the height and can be pulled up. See [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
+- phone: The list is a sheet that starts at part of the height and can be pulled up. See [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
 - watch: "14 people" as words; the list on the next screen, who leads it first.
 - tv: Names in a line of text, "Kwame, Josie and 12 more": overlapping faces are too small from a distance.
-- desktop: Where the group is talking right now, faces can stand on a shared floor. See [Proximity Audio Floor](https://mj1618.github.io/handfeel-ui-library/components/desktop/proximity-audio-floor/component.json): Walk a small avatar around a shared floor; people's video and voice fade in as you approach and out as you leave. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/proximity-audio-floor/)
+- desktop: Where the group is talking right now, faces can stand on a shared floor. See [Proximity Audio Floor](https://mj1618.github.io/handfeel-ux-library/components/desktop/proximity-audio-floor/component.json): Walk a small avatar around a shared floor; people's video and voice fade in as you approach and out as you leave. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/proximity-audio-floor/)
 
 ## Also consider
 
-- [Avatar with name and detail](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/person-line.md): A picture or initials, the name beside it, and one detail under it.
-- [Live presence avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/who-is-here-now.md): Shows who has the page open right now; press an avatar to follow them.
-- [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md) in Sharing and access: Add names, choose view, comment or edit, and see everyone who has access.
-- [Multi-select with chips](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/chips-in-the-field.md) in Multi-selects and tag inputs: Every pick becomes a removable chip inside the text field.
-- Alternative to [Tag list with +3 more](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/tags-that-overflow.md) in Status badges and tags: Tags stay on one line; those that do not fit are counted, and +3 more lists them all.
-- Alternative to [Avatar stack with count](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/faces-and-a-number.md) in Testimonials and social proof: A few overlapping faces and one number: others already use this. Press to see who they are.
+- [Avatar with name and detail](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/person-line.md): A picture or initials, the name beside it, and one detail under it.
+- [Live presence avatars](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/who-is-here-now.md): Shows who has the page open right now; press an avatar to follow them.
+- [Invite people with roles](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/people-and-roles.md) in Sharing and access: Add names, choose view, comment or edit, and see everyone who has access.
+- [Multi-select with chips](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/chips-in-the-field.md) in Multi-selects and tag inputs: Every pick becomes a removable chip inside the text field.
+- Alternative to [Tag list with +3 more](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/tags-that-overflow.md) in Status badges and tags: Tags stay on one line; those that do not fit are counted, and +3 more lists them all.
+- Alternative to [Avatar stack with count](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/faces-and-a-number.md) in Testimonials and social proof: A few overlapping faces and one number: others already use this. Press to see who they are.
 
 ## Tested by agents, not by people
 

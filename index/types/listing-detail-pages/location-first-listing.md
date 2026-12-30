@@ -3,7 +3,7 @@
 
 Map and travel times to your own places come first, the rooms after.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Homes for living in, offices and student rooms, where the way to work decides
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers first what no renovation can change; Your places stay with you from listing to listing; Noise, light and distances get their own part
 - Costs: The home itself starts below the first screen; Needs map, travel times and a place search from somebody; Falls flat when the exact address is held back
 - Seen in: Redfin, Realtor.com
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/location-first-listing.html (add `?state=travel-time`, `?state=approximate`, `?state=let`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/previews/location-first-listing.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/previews/location-first-listing-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/listing-detail-pages/location-first-listing.html (add `?state=travel-time`, `?state=approximate`, `?state=let`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/listing-detail-pages/previews/location-first-listing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/listing-detail-pages/previews/location-first-listing-phone.jpg)
 
 ## Anatomy
 
@@ -73,16 +73,16 @@ The map, 280 px high, comes right after the title, and the travel times below it
 
 ## The same job elsewhere
 
-- phone: Map on top, list below. "Directions" hands over to the map app. See [Maps and locations](https://mj1618.github.io/handfeel-ui-library/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
-- tablet: Map fills the screen, the list lies over its left edge. See [Maps and locations](https://mj1618.github.io/handfeel-ui-library/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
+- phone: Map on top, list below. "Directions" hands over to the map app. See [Maps and locations](https://mj1618.github.io/handfeel-ux-library/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
+- tablet: Map fills the screen, the list lies over its left edge. See [Maps and locations](https://mj1618.github.io/handfeel-ux-library/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
 - tv: Map on the right, places at the left, moved through with up and down.
 - voice: "How long to work from there?" is the most natural question of all.
 
 ## Also consider
 
-- [Maps and locations](https://mj1618.github.io/handfeel-ui-library/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
-- [Results on a map](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-on-a-map.md) in Search results pages: List at the left, pins at the right; move the map and the list follows.
-- [Must-have checklist listing](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/must-have-checklist-listing.md): Starts with your own list: what fits, what does not, and what is not stated.
+- [Maps and locations](https://mj1618.github.io/handfeel-ux-library/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
+- [Results on a map](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/results-on-a-map.md) in Search results pages: List at the left, pins at the right; move the map and the list follows.
+- [Must-have checklist listing](https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages/must-have-checklist-listing.md): Starts with your own list: what fits, what does not, and what is not stated.
 
 ## Tested by agents, not by people
 

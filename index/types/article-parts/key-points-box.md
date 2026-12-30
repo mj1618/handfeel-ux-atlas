@@ -3,7 +3,7 @@
 
 Three to five main points in a tinted box above the text, each with a link to its part.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/article-parts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/article-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long guides, reports, policies and help pages that people open to get one answer
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The answer is there in ten seconds; People jump to the part they need
 - Costs: Many read nothing else; Has to be changed with every change of the text
 - Seen in: US Web Design System: a summary box with three to five points of at most 20 words, linking further down the page
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/article-parts/key-points-box.html (add `?state=jumped-to-a-part`, `?state=not-checked-yet`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-parts/previews/key-points-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-parts/previews/key-points-box-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/article-parts/key-points-box.html (add `?state=jumped-to-a-part`, `?state=not-checked-yet`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-parts/previews/key-points-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-parts/previews/key-points-box-phone.jpg)
 
 ## Anatomy
 
@@ -73,7 +73,7 @@ Full width with 16 px inside. Pairs stand under each other: label, then value.
 
 ## Also consider
 
-- [Summary card above the record](https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries/summary-card-on-top.md) in AI summaries: Three lines stand above a long record, each with a button to the sentence it came from.
-- [Plain summary beside legal text](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/plain-summary-beside-legal-text.md) in Legal and policy pages: Each section has a short everyday summary next to the exact words.
-- [Article with sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/article-with-sticky-contents.md) in Article and blog post pages: A list of the headings stays beside the text and marks the part you are reading.
-- Alternative to [Eyebrow and lead paragraph](https://mj1618.github.io/handfeel-ui-library/index/types/names-ids-in-text/eyebrow-and-lead-paragraph.md) in Names, IDs and terms in text: A few words above the title say what it is; a larger first paragraph gives the answer.
+- [Summary card above the record](https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries/summary-card-on-top.md) in AI summaries: Three lines stand above a long record, each with a button to the sentence it came from.
+- [Plain summary beside legal text](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages/plain-summary-beside-legal-text.md) in Legal and policy pages: Each section has a short everyday summary next to the exact words.
+- [Article with sticky table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/article-with-sticky-contents.md) in Article and blog post pages: A list of the headings stays beside the text and marks the part you are reading.
+- Alternative to [Eyebrow and lead paragraph](https://mj1618.github.io/handfeel-ux-library/index/types/names-ids-in-text/eyebrow-and-lead-paragraph.md) in Names, IDs and terms in text: A few words above the title say what it is; a larger first paragraph gives the answer.

@@ -3,7 +3,7 @@
 
 One list of everything waiting. Each row says why it is here and when it is due.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md
 Rebuild it with the product's own components. 
 
 - Best for: One person who gets mixed work from many places: refunds, held orders, bills, messages.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People know what to do before they open a row; Shows the whole amount and what is urgent; A wrong rule can be put right where it hurts
 - Costs: Every rule needs a short, true sentence; People pick the easy rows first; Opening rows is slower than one case after the other; Nothing can be put away for later unless snooze is added
 - Seen in: GitHub, Gmail
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/why-its-here.html (add `?state=corrected`, `?state=many`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/previews/why-its-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/previews/why-its-here-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/triage-queues/why-its-here.html (add `?state=corrected`, `?state=many`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/triage-queues/previews/why-its-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/triage-queues/previews/why-its-here-phone.jpg)
 
 ## Anatomy
 
@@ -79,22 +79,22 @@ The column heads go. The reason sits under the title, the due time at the right 
 ## The same job elsewhere
 
 - phone: The same list with the reason as the second line. A swipe can carry the main answer.
-- watch: One waiting item per screen with its reason, and one or two answers. See [Inbox on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/)
+- watch: One waiting item per screen with its reason, and one or two answers. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/)
 - tablet: The list on the left and the open item on the right, so rows do not move.
 - voice: Says the count and the most urgent item with its reason, then asks for an answer.
 
 ## Also consider
 
-- [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md): One case fills the screen with its proof and three answers. Then the next one comes.
-- [Queue with a stop line](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/safe-to-stop.md): Say when you are back. A line in the list shows how far you must get before you can stop.
-- [Task-first dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
-- [Live-updating table](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/live-rows.md) in Data tables: Figures change by themselves and are marked; rows only move when you press Sort again.
-- [My work today](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
-- [Notification inbox page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/inbox-to-work-through.md) in Notification centres: A list with the open item beside it. Mark each one Done or Later.
-- [Order list by next action](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/by-next-step.md) in Orders and dispatch: Orders are sorted by what they need next, with one button per row for that step.
-- Alternative to [Next best action cards](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/do-this-next.md) in To-do cards and insights: Each card names one thing to do, why, and a button that does it.
-- Alternative to [Shared queue with claim](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/take-the-next.md): A team works from one list. Take one, and your name on it tells the others.
-- Alternative to [Snooze until date or reply](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/later-with-a-date.md): Put a row away until a day you choose. It comes back sooner if the person writes.
+- [One-at-a-time review](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/one-at-a-time.md): One case fills the screen with its proof and three answers. Then the next one comes.
+- [Queue with a stop line](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/safe-to-stop.md): Say when you are back. A line in the list shows how far you must get before you can stop.
+- [Task-first dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
+- [Live-updating table](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/live-rows.md) in Data tables: Figures change by themselves and are marked; rows only move when you press Sort again.
+- [My work today](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
+- [Notification inbox page](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/inbox-to-work-through.md) in Notification centres: A list with the open item beside it. Mark each one Done or Later.
+- [Order list by next action](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/by-next-step.md) in Orders and dispatch: Orders are sorted by what they need next, with one button per row for that step.
+- Alternative to [Next best action cards](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/do-this-next.md) in To-do cards and insights: Each card names one thing to do, why, and a button that does it.
+- Alternative to [Shared queue with claim](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/take-the-next.md): A team works from one list. Take one, and your name on it tells the others.
+- Alternative to [Snooze until date or reply](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/later-with-a-date.md): Put a row away until a day you choose. It comes back sooner if the person writes.
 
 ## Tested by agents, not by people
 

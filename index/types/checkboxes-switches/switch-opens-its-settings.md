@@ -3,7 +3,7 @@
 
 Turn it on and its settings open underneath; turn it off and they fold away.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches.md
 Rebuild it with the product's own components. 
 
 - Best for: Features with two to four settings of their own, such as alerts, reports and reminders
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People who do not need it never see its questions; Works after one press, with ready answers; Turning it off for a week loses nothing
 - Costs: What is below moves when it opens; Settings are out of sight until it is on; Needs ready answers that suit most people
 - Seen in: GOV.UK Design System (conditionally revealed questions, with a tick)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/switch-opens-its-settings.html (add `?state=off`, `?state=off-again`, `?state=all-on`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/switch-opens-its-settings.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/switch-opens-its-settings-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/checkboxes-switches/switch-opens-its-settings.html (add `?state=off`, `?state=off-again`, `?state=all-on`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/checkboxes-switches/previews/switch-opens-its-settings.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/checkboxes-switches/previews/switch-opens-its-settings-phone.jpg)
 
 ## Anatomy
 
@@ -76,11 +76,11 @@ The panel is as wide as the frame, with two short fields still side by side. Sav
 
 ## Also consider
 
-- [Toggle switch](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/switch-saves-itself.md): Slide it on or off; it saves by itself, so there is no Save button.
-- [Timed switch](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/on-for-a-while.md): Choose for how long when you turn it on; it turns itself off again.
-- [Radio with conditional fields](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
-- [Quick-create dialog](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
-- [Settings list with current values](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
+- [Toggle switch](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/switch-saves-itself.md): Slide it on or off; it saves by itself, so there is no Save button.
+- [Timed switch](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches/on-for-a-while.md): Choose for how long when you turn it on; it turns itself off again.
+- [Radio with conditional fields](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
+- [Quick-create dialog](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
+- [Settings list with current values](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
 
 ## Tested by agents, not by people
 

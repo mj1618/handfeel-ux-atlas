@@ -3,7 +3,7 @@
 
 One large slide; arrows, dots or a swipe bring the next, and a count says how many.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/carousels.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/carousels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: 3 to 7 large things of equal weight: featured products, photos, customer quotes.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Known to everybody; Each thing gets the full width; Fits photos, text and cards alike
 - Costs: Few people go past the first slides; A dot does not say what it leads to; Comparing means turning back and forth
 - Seen in: Shopify themes, Most shop and company home pages
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/carousels/one-slide-with-arrows.html (add `?state=last`, `?state=one`, `?state=many`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/carousels/previews/one-slide-with-arrows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/carousels/previews/one-slide-with-arrows-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/carousels/one-slide-with-arrows.html (add `?state=last`, `?state=one`, `?state=many`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/carousels/previews/one-slide-with-arrows.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/carousels/previews/one-slide-with-arrows-phone.jpg)
 
 ## Anatomy
 
@@ -77,14 +77,14 @@ Picture on top, text below. Previous and Next move under the slide, left and rig
 ## The same job elsewhere
 
 - phone: The same slide at full width, turned with the thumb.
-- tv: Move along the row with the remote; the screen fills with the one you are on. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/)
+- tv: Move along the row with the remote; the screen fills with the one you are on. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
 - watch: One thing per screen, turned with the crown, and a mark at the edge for the place.
 - print: All slides one below the other.
 
 ## Also consider
 
-- [Carousel with thumbnails](https://mj1618.github.io/handfeel-ui-library/index/types/carousels/several-with-thumbnails.md): One large slide with a strip of small pictures below; press one to bring it up.
-- [Carousel with named tabs](https://mj1618.github.io/handfeel-ui-library/index/types/carousels/named-slides.md): Words in place of dots: every slide has a name you can read and press.
-- [Image lightbox](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/picture-in-full.md) in File viewers, galleries and players: Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
-- [Testimonials and social proof](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md): Let visitors check that others like them were happy, before they sign up or buy.
-- Alternative to [Autoplay carousel with Stop](https://mj1618.github.io/handfeel-ui-library/index/types/carousels/turns-by-itself.md): The slides turn every 7 seconds until somebody looks, presses or stops them.
+- [Carousel with thumbnails](https://mj1618.github.io/handfeel-ux-library/index/types/carousels/several-with-thumbnails.md): One large slide with a strip of small pictures below; press one to bring it up.
+- [Carousel with named tabs](https://mj1618.github.io/handfeel-ux-library/index/types/carousels/named-slides.md): Words in place of dots: every slide has a name you can read and press.
+- [Image lightbox](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/picture-in-full.md) in File viewers, galleries and players: Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
+- [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections.md): Let visitors check that others like them were happy, before they sign up or buy.
+- Alternative to [Autoplay carousel with Stop](https://mj1618.github.io/handfeel-ux-library/index/types/carousels/turns-by-itself.md): The slides turn every 7 seconds until somebody looks, presses or stops them.

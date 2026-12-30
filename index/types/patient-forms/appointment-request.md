@@ -3,7 +3,7 @@
 
 Say what is wrong and mark every part of a day that suits you. The clinic answers.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/patient-forms.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics and services that place people by need and do not show free times
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Staff keep control of the calendar; Many possible times in a few presses; Urgent cases are sent to the phone
 - Costs: Nobody has a time until the clinic answers; Work for staff with each request
 - Seen in: NHS App
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/patient-forms/appointment-request.html (add `?state=empty`, `?state=today`, `?state=errors`, `?state=sent`, `?state=offered`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/patient-forms/previews/appointment-request.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/patient-forms/previews/appointment-request-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-forms/appointment-request.html (add `?state=empty`, `?state=today`, `?state=errors`, `?state=sent`, `?state=offered`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-forms/previews/appointment-request.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/patient-forms/previews/appointment-request-phone.jpg)
 
 ## Anatomy
 
@@ -74,10 +74,10 @@ The grid fits: four columns, cells 44 px high. The rest is one column.
 ## The same job elsewhere
 
 - phone: Same form; the offered time comes as a text with a link.
-- desktop: Staff see the wanted parts beside their calendar. See [Booking requests on top](https://mj1618.github.io/handfeel-ui-library/index/types/staff-booking-lists/requests-first.md) in Bookings list for staff: Requests as cards on top, with the facts that decide, Accept, Decline and the time left.
+- desktop: Staff see the wanted parts beside their calendar. See [Booking requests on top](https://mj1618.github.io/handfeel-ux-library/index/types/staff-booking-lists/requests-first.md) in Bookings list for staff: Requests as cards on top, with the facts that decide, Accept, Decline and the time left.
 
 ## Also consider
 
-- [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
-- [Booking requests on top](https://mj1618.github.io/handfeel-ui-library/index/types/staff-booking-lists/requests-first.md) in Bookings list for staff: Requests as cards on top, with the facts that decide, Accept, Decline and the time left.
-- [Short form, we call back](https://mj1618.github.io/handfeel-ui-library/index/types/enquiry-forms/short-form-we-call-back.md) in Enquiry and quote request forms: Name, phone, one line and a time that suits. A named person calls you then.
+- [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
+- [Booking requests on top](https://mj1618.github.io/handfeel-ux-library/index/types/staff-booking-lists/requests-first.md) in Bookings list for staff: Requests as cards on top, with the facts that decide, Accept, Decline and the time left.
+- [Short form, we call back](https://mj1618.github.io/handfeel-ux-library/index/types/enquiry-forms/short-form-we-call-back.md) in Enquiry and quote request forms: Name, phone, one line and a time that suits. A named person calls you then.

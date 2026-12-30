@@ -3,7 +3,7 @@
 
 Adding slides the whole cart in from the side, over the page you were on.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/baskets.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops where people add two to ten things in one visit and like to see the sum grow.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody doubts that it worked, or what it costs so far; Numbers can be changed on the spot; Closing it leads back to exactly the same place
 - Costs: Covers the shop after every add, and has to be closed; Little room: no codes, no postcode, and nothing can be put aside for later; Needs careful focus and Back button handling
 - Seen in: Shopify themes (cart type Drawer), WooCommerce Mini-Cart block
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/drawer-after-adding.html (add `?state=closed`, `?state=changed`, `?state=many`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/previews/drawer-after-adding.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/previews/drawer-after-adding-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/baskets/drawer-after-adding.html (add `?state=closed`, `?state=changed`, `?state=many`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/baskets/previews/drawer-after-adding.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/baskets/previews/drawer-after-adding-phone.jpg)
 
 ## Anatomy
 
@@ -75,20 +75,20 @@ Fills the screen. The foot with total and Checkout stays at the thumb. Keep shop
 
 ## The same job elsewhere
 
-- phone: A sheet from the bottom that opens at half height and is pulled up for all lines. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/)
+- phone: A sheet from the bottom that opens at half height and is pulled up for all lines. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/)
 - tablet: Same drawer; on a wide tablet it can stay open beside the products.
 - tv: A column at the right that the arrow keys move into, with Checkout on top.
 
 ## Also consider
 
-- [Added-to-cart popup](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/added-popup.md): A small note under the cart button shows what was added, then goes away.
-- [Full cart page](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/page-to-check.md): All lines on one page, with delivery, discount code and total beside them.
-- [Quick add from the list](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/buy-from-the-list.md) in Product lists and shop filters: Choose version, pack and quantity on the card. The basket stays open beside it.
-- [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md): View or edit one record without leaving the page.
-- [Product listing with cart drawer](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/product-listing-with-cart-drawer.md) in Storefront: finding and buying: Filter a grid of products. Add one, and the basket slides in with the total.
-- Alternative to [Add to cart button](https://mj1618.github.io/handfeel-ui-library/index/types/cart-pay-buttons/add-to-cart-button.md) in Add to cart, buy now and pay buttons: Says Adding, then Added, and the number on the cart goes up.
-- Alternative to [Modal drawer](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/over-the-page.md) in Drawers and sheets: Slides over the dimmed page. Finish or close it to go back.
-- Alternative to [Promises at the cart total](https://mj1618.github.io/handfeel-ui-library/index/types/shop-promises/promises-in-cart.md) in Shop promises: delivery, returns, warranty: What is missing for free delivery above the total, arrival and return days below the button.
+- [Added-to-cart popup](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/added-popup.md): A small note under the cart button shows what was added, then goes away.
+- [Full cart page](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/page-to-check.md): All lines on one page, with delivery, discount code and total beside them.
+- [Quick add from the list](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/buy-from-the-list.md) in Product lists and shop filters: Choose version, pack and quantity on the card. The basket stays open beside it.
+- [Drawers and sheets](https://mj1618.github.io/handfeel-ux-library/index/types/drawers.md): View or edit one record without leaving the page.
+- [Product listing with cart drawer](https://mj1618.github.io/handfeel-ux-library/index/types/storefront-screen/product-listing-with-cart-drawer.md) in Storefront: finding and buying: Filter a grid of products. Add one, and the basket slides in with the total.
+- Alternative to [Add to cart button](https://mj1618.github.io/handfeel-ux-library/index/types/cart-pay-buttons/add-to-cart-button.md) in Add to cart, buy now and pay buttons: Says Adding, then Added, and the number on the cart goes up.
+- Alternative to [Modal drawer](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/over-the-page.md) in Drawers and sheets: Slides over the dimmed page. Finish or close it to go back.
+- Alternative to [Promises at the cart total](https://mj1618.github.io/handfeel-ux-library/index/types/shop-promises/promises-in-cart.md) in Shop promises: delivery, returns, warranty: What is missing for free delivery above the total, arrival and return days below the button.
 
 ## Tested by agents, not by people
 

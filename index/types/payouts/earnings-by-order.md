@@ -3,7 +3,7 @@
 
 Every sale as a row, grouped by the day its money reaches your bank.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/payouts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/payouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marketplaces, rentals and bookings, where people sell few things and ask about one of them.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: "Where is the money for this order?" takes one search; Holds are shown on the sale that causes them; The four steps explain the wait
 - Costs: Payout totals are secondary; You need to know the payout of every sale beforehand
 - Seen in: Etsy, eBay, Airbnb
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/payouts/earnings-by-order.html (add `?state=held`, `?state=one-order`, `?state=no-match`, `?state=empty`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/payouts/previews/earnings-by-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/payouts/previews/earnings-by-order-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/payouts/earnings-by-order.html (add `?state=held`, `?state=one-order`, `?state=no-match`, `?state=empty`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/payouts/previews/earnings-by-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/payouts/previews/earnings-by-order-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ One column. An open row puts the steps first and the sum below.
 
 ## Also consider
 
-- [Payouts overview page](https://mj1618.github.io/handfeel-ui-library/index/types/payouts/payouts-overview-page.md): The payout on its way, with amount and arrival day, then what is still held and why.
-- [Payout breakdown](https://mj1618.github.io/handfeel-ui-library/index/types/payouts/payout-breakdown.md): One payout opened as a sum: sales, minus refunds and fees, equals what the bank gets.
-- [Order detail page](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/order-detail-page.md) in Orders and dispatch: One order on one page, with the next step in a box on top.
+- [Payouts overview page](https://mj1618.github.io/handfeel-ux-library/index/types/payouts/payouts-overview-page.md): The payout on its way, with amount and arrival day, then what is still held and why.
+- [Payout breakdown](https://mj1618.github.io/handfeel-ux-library/index/types/payouts/payout-breakdown.md): One payout opened as a sum: sales, minus refunds and fees, equals what the bank gets.
+- [Order detail page](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/order-detail-page.md) in Orders and dispatch: One order on one page, with the next step in a box on top.

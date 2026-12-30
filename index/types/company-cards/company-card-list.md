@@ -3,7 +3,7 @@
 
 All cards in one table with spent and limit. Pick one to freeze it or change its limit.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/company-cards.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/company-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Whoever runs the cards of a company: owner, office manager, bookkeeper
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows at once who is close to a limit; Freeze, limit and allowed kinds change beside the list; Says which subscriptions break before a card is cancelled
 - Costs: Needs a wide screen for list and card together; Shows cards, not receipts: that is the expense list; Many powers in one panel, so it needs roles
 - Seen in: Ramp, Revolut Business
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/company-cards/company-card-list.html (add `?state=frozen-card`, `?state=change-limit`, `?state=issue-card`, `?state=cancel-card`, `?state=freeze-failed`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/company-cards/previews/company-card-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/company-cards/previews/company-card-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/company-card-list.html (add `?state=frozen-card`, `?state=change-limit`, `?state=issue-card`, `?state=cancel-card`, `?state=freeze-failed`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/previews/company-card-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/previews/company-card-list-phone.jpg)
 
 ## Anatomy
 
@@ -73,14 +73,14 @@ List first, each card as a block with bar and state. A press opens the card on i
 
 ## The same job elsewhere
 
-- phone: Your own cards as a stack. Freeze is the first button under the front one. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ui-library/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/wallet-card-stack/)
+- phone: Your own cards as a stack. Freeze is the first button under the front one. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ux-library/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/wallet-card-stack/)
 - tablet: The same two columns; upright, the card opens over the list from the right.
-- watch: "Tom's card was declined" with two answers: Raise limit, Leave it. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
+- watch: "Tom's card was declined" with two answers: Raise limit, Leave it. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
 - voice: "Freeze Tom's card" works at once and says how to undo it. Limits need the screen.
 
 ## Also consider
 
-- [Card page for the holder](https://mj1618.github.io/handfeel-ui-library/index/types/company-cards/my-card.md): Your own card: what is left, a Freeze button, and the receipts you still owe.
-- [Card request and approval](https://mj1618.github.io/handfeel-ui-library/index/types/company-cards/request-and-approve.md): Staff ask for a card or more money with a reason. The boss approves, changes or declines.
-- [Card controls page](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen/card-controls-page.md) in Banking: accounts, payments and cards: One card with a Freeze button, and switches for online, abroad, tapping and cash.
-- [Budget cards with spending limits](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/spending-limits.md) in Budgets and cash forecasts: One card per budget: who looks after it, what is left, and a button to ask for more.
+- [Card page for the holder](https://mj1618.github.io/handfeel-ux-library/index/types/company-cards/my-card.md): Your own card: what is left, a Freeze button, and the receipts you still owe.
+- [Card request and approval](https://mj1618.github.io/handfeel-ux-library/index/types/company-cards/request-and-approve.md): Staff ask for a card or more money with a reason. The boss approves, changes or declines.
+- [Card controls page](https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen/card-controls-page.md) in Banking: accounts, payments and cards: One card with a Freeze button, and switches for online, abroad, tapping and cash.
+- [Budget cards with spending limits](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/spending-limits.md) in Budgets and cash forecasts: One card per budget: who looks after it, what is left, and a button to ask for more.

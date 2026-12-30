@@ -3,7 +3,7 @@
 
 Folders inside folders. The arrow opens one; pressing the name chooses it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering.md
 Rebuild it with the product's own components. 
 
 - Best for: Categories, files, pages, accounts and places that really sit inside one another, two levels or more
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows where a thing sits, not only that it exists; Two thousand items fit in a narrow column; Very fast by keyboard
 - Costs: Finding something means knowing which branch it is in, so it needs search; Deep levels run out of width; Not a place to edit the order: see the nested list
 - Seen in: GitHub Primer TreeView, IBM Carbon tree view, Notion sidebar
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/folders-that-open.html (add `?state=closed`, `?state=searching`, `?state=loading`, `?state=failed`, `?state=large`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/previews/folders-that-open.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/previews/folders-that-open-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/trees-reordering/folders-that-open.html (add `?state=closed`, `?state=searching`, `?state=loading`, `?state=failed`, `?state=large`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/trees-reordering/previews/folders-that-open.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/trees-reordering/previews/folders-that-open-phone.jpg)
 
 ## Anatomy
 
@@ -86,21 +86,21 @@ The tree fills the screen with rows of 46 px and a 44 px arrow. Choosing opens t
 
 ## The same job elsewhere
 
-- phone: One level per screen, with a way back on top. See [Drill-down sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/drill-in.md) in Sidebars: Opening a section replaces the whole menu with its pages, with a way back on top.
+- phone: One level per screen, with a way back on top. See [Drill-down sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/drill-in.md) in Sidebars: Opening a section replaces the whole menu with its pages, with a way back on top.
 - tablet: The same tree in a side column that slides in, rows of 46 px.
-- tv: One level per column; right goes in, left goes back. See [List on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/stacked-lists-on-tv/)
-- watch: Two levels at most, one list after another; search by voice. See [List on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/)
+- tv: One level per column; right goes in, left goes back. See [List on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/)
+- watch: Two levels at most, one list after another; search by voice. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
 - voice: "Open Lighting" reads the names inside, five at a time.
 
 ## Also consider
 
-- [Column browser](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/column-browser.md) in File managers: Each folder opens as a new column to the right, so the whole way stays in view.
-- [Expandable tree sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folding-tree.md) in Sidebars: Sections open in place to show the pages inside them, up to three levels deep.
-- [Tree select](https://mj1618.github.io/handfeel-ui-library/index/types/selects/tree-in-a-list.md) in Selects: A folder tree inside a dropdown; pick any level, wide or exact.
-- [Nested drag-and-drop list](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/nested-drag.md): Drag up or down to change the order, and right to put a row inside the one above.
-- Alternative to [Folders and labels](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/folders-and-labels.md) in Inbox pages: Put a mail in one folder, give it any number of labels, and find it by either in the side menu.
-- Alternative to [Move-to dialog](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/pick-a-new-place.md): Choose the new folder in a dialog, with recent ones first and the full path shown.
-- Alternative to [Folder tree with file table](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/folders-and-table.md) in File managers: Folders on the left, the files of the open folder in a table on the right.
+- [Column browser](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/column-browser.md) in File managers: Each folder opens as a new column to the right, so the whole way stays in view.
+- [Expandable tree sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/folding-tree.md) in Sidebars: Sections open in place to show the pages inside them, up to three levels deep.
+- [Tree select](https://mj1618.github.io/handfeel-ux-library/index/types/selects/tree-in-a-list.md) in Selects: A folder tree inside a dropdown; pick any level, wide or exact.
+- [Nested drag-and-drop list](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/nested-drag.md): Drag up or down to change the order, and right to put a row inside the one above.
+- Alternative to [Folders and labels](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/folders-and-labels.md) in Inbox pages: Put a mail in one folder, give it any number of labels, and find it by either in the side menu.
+- Alternative to [Move-to dialog](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/pick-a-new-place.md): Choose the new folder in a dialog, with recent ones first and the full path shown.
+- Alternative to [Folder tree with file table](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/folders-and-table.md) in File managers: Folders on the left, the files of the open folder in a table on the right.
 
 ## Tested by agents, not by people
 

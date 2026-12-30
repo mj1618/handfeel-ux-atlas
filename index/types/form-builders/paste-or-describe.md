@@ -3,7 +3,7 @@
 
 Paste your questions, or describe the form, and check the form it makes beside it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Moving from paper, email or an old tool, and getting past the empty page.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A form of ten questions in one paste; Doubtful lines are asked about, not hidden; The text stays the source, so nothing is lost by correcting it
 - Costs: Needs an editor after it; Guesses are sometimes wrong and must be checked; Conditions cannot be written in the text
 - Seen in: Microsoft Forms, Google Forms
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/form-builders/paste-or-describe.html (add `?state=empty`, `?state=describe`, `?state=drafting`, `?state=no-questions`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-builders/previews/paste-or-describe.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-builders/previews/paste-or-describe-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-builders/paste-or-describe.html (add `?state=empty`, `?state=describe`, `?state=drafting`, `?state=no-questions`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-builders/previews/paste-or-describe.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-builders/previews/paste-or-describe-phone.jpg)
 
 ## Anatomy
 
@@ -83,9 +83,9 @@ Text and form take turns behind two buttons; the second one shows the number of 
 
 ## Also consider
 
-- [Paste from spreadsheet](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/paste-it.md) in Imports and exports: Copy cells, paste them into a box, and see them as rows right below.
-- [AI rule builder](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/describe-in-words.md) in Rule and condition builders: Type the rule in your own words and check how each phrase was understood.
-- [AI page generator](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/ai-page-draft.md) in Page builders and publishing: Describe the page, agree on a plan, get a full draft. Facts only you know are marked, not made up.
-- [Document-style form builder](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/document-style-builder.md): Write the form like a page of text; type / to turn a line into a question.
-- Alternative to [Inline question cards](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/inline-question-cards.md): Press a question and it opens as a card where you edit everything about it.
-- Alternative to [Conversational builder](https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup/conversational-builder.md) in AI assistant setup: Say what it should do. It drafts every part, and you accept or correct each one.
+- [Paste from spreadsheet](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/paste-it.md) in Imports and exports: Copy cells, paste them into a box, and see them as rows right below.
+- [AI rule builder](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/describe-in-words.md) in Rule and condition builders: Type the rule in your own words and check how each phrase was understood.
+- [AI page generator](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/ai-page-draft.md) in Page builders and publishing: Describe the page, agree on a plan, get a full draft. Facts only you know are marked, not made up.
+- [Document-style form builder](https://mj1618.github.io/handfeel-ux-library/index/types/form-builders/document-style-builder.md): Write the form like a page of text; type / to turn a line into a question.
+- Alternative to [Inline question cards](https://mj1618.github.io/handfeel-ux-library/index/types/form-builders/inline-question-cards.md): Press a question and it opens as a card where you edit everything about it.
+- Alternative to [Conversational builder](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/conversational-builder.md) in AI assistant setup: Say what it should do. It drafts every part, and you accept or correct each one.

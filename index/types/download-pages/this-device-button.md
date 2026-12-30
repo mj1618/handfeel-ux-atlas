@@ -3,7 +3,7 @@
 
 One big button already names your system; other devices stand below.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/download-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/download-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Desktop apps for everybody
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press for nearly everybody; The page goes on: it shows the steps while the file comes; A phone is led to its store
 - Costs: Detection can be wrong, so the others must stay in sight; Steps and pictures to keep right for every system
 - Seen in: Tailscale, Firefox, Visual Studio Code
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/download-pages/this-device-button.html (add `?state=windows`, `?state=linux`, `?state=phone`, `?state=unknown`, `?state=started`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/download-pages/previews/this-device-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/download-pages/previews/this-device-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/this-device-button.html (add `?state=windows`, `?state=linux`, `?state=phone`, `?state=unknown`, `?state=started`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/previews/this-device-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/download-pages/previews/this-device-button-phone.jpg)
 
 ## Anatomy
 
@@ -71,14 +71,14 @@ Store buttons for the phone first, then a field to email the computer version to
 
 ## The same job elsewhere
 
-- phone: The store button, or the store’s own banner. See [Smart app banner](https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks/smart-app-banner.md) in Call bars, app badges and open-now marks: A strip at the top of the phone page that gets the app, or opens it if you have it.
+- phone: The store button, or the store’s own banner. See [Smart app banner](https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks/smart-app-banner.md) in Call bars, app badges and open-now marks: A strip at the top of the phone page that gets the app, or opens it if you have it.
 - tablet: The same as a phone, with the tablet store.
 - tv: A code to type or scan that opens the store on the phone.
-- terminal: The command instead of a file. See [Install command to copy](https://mj1618.github.io/handfeel-ui-library/index/types/download-pages/install-command.md): One line for your terminal with a Copy button, for each system and package tool.
+- terminal: The command instead of a file. See [Install command to copy](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages/install-command.md): One line for your terminal with a Copy button, for each system and package tool.
 
 ## Also consider
 
-- [Table of all files](https://mj1618.github.io/handfeel-ui-library/index/types/download-pages/all-files-table.md): Every installer in one table with system, kind, size and checksum; pick a version above it.
-- [App store badges](https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks/app-store-badges.md) in Call bars, app badges and open-now marks: Two known buttons lead to the stores; on a computer a QR code brings you to your phone.
-- [Phone on a colour field](https://mj1618.github.io/handfeel-ui-library/index/types/app-download-designs/phone-in-colour-field.md) in App download page designs: One big phone on one flat, loud colour, and the colour changes with what is on the screen.
-- Alternative to [Install box with pictures (PWA)](https://mj1618.github.io/handfeel-ui-library/index/types/download-pages/install-box-with-pictures.md): The browser asks “Install?” with the app’s icon, a line of text and pictures to swipe.
+- [Table of all files](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages/all-files-table.md): Every installer in one table with system, kind, size and checksum; pick a version above it.
+- [App store badges](https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks/app-store-badges.md) in Call bars, app badges and open-now marks: Two known buttons lead to the stores; on a computer a QR code brings you to your phone.
+- [Phone on a colour field](https://mj1618.github.io/handfeel-ux-library/index/types/app-download-designs/phone-in-colour-field.md) in App download page designs: One big phone on one flat, loud colour, and the colour changes with what is on the screen.
+- Alternative to [Install box with pictures (PWA)](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages/install-box-with-pictures.md): The browser asks “Install?” with the app’s icon, a line of text and pictures to swipe.

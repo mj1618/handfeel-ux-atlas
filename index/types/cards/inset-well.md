@@ -3,7 +3,7 @@
 
 A quiet tinted area inside a card for details that support it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/cards.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A breakdown, bank details to copy, a quoted message, or the options of a switch
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Sets details back without a second border; Values to copy stand together; Can be folded away without breaking the card
 - Costs: Grey may look disabled; Takes 32 px of width inside the card
 - Seen in: Shopify Polaris has a subdued section inside a card for secondary content, Bootstrap once had wells and now builds them from cards
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/cards/inset-well.html (add `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/cards/previews/inset-well.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/cards/previews/inset-well-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/cards/inset-well.html (add `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/cards/previews/inset-well.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/cards/previews/inset-well-phone.jpg)
 
 ## Anatomy
 
@@ -75,7 +75,7 @@ Panel padding stays 16 px and the card padding is 16 px. If the values get tight
 
 ## Also consider
 
-- [Card](https://mj1618.github.io/handfeel-ui-library/index/types/cards/card.md): A box with a border and padding around a few facts that belong together.
-- [Show details link](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/details-link.md) in Accordions and show more: One small link in the page; press it and a short explanation opens right below.
-- [Copy and reveal fields](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/copy-and-reveal.md) in Details and inline editing: Each value has a Copy button. Secrets stay hidden until you press Show.
-- [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
+- [Card](https://mj1618.github.io/handfeel-ux-library/index/types/cards/card.md): A box with a border and padding around a few facts that belong together.
+- [Show details link](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/details-link.md) in Accordions and show more: One small link in the page; press it and a short explanation opens right below.
+- [Copy and reveal fields](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/copy-and-reveal.md) in Details and inline editing: Each value has a Copy button. Secrets stay hidden until you press Show.
+- [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.

@@ -3,7 +3,7 @@
 
 One row per test, one column per date. Values outside the usual range say low or high.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/health-record-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: People tested several times a year, and pages that patients and doctors read together.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nearly every value and date on one wide screen; Compares tests with each other, and with what was done; Copies into a letter or a spreadsheet
 - Costs: Numbers come before their meaning; Low and high look alike until the word is read: only the newest harmless one says “high, fine”; Two dates at a time on a phone, the others sideways
 - Seen in: MedicalDirector Clinical (cumulative results), TELUS Health CHR, Rupa Health Trends
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/results-table-by-date.html (add `?state=outside-only`, `?state=first-test`, `?state=child`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/results-table-by-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/results-table-by-date-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-record-pages/results-table-by-date.html (add `?state=outside-only`, `?state=first-test`, `?state=child`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-record-pages/previews/results-table-by-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-record-pages/previews/results-table-by-date-phone.jpg)
 
 ## Anatomy
 
@@ -79,16 +79,16 @@ The names stay fixed at the left, 140 px wide, with unit and usual range under t
 
 ## The same job elsewhere
 
-- phone: Names fixed at the left. Or one card per test with its last three values. See [Tables on small screens](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
-- desktop: For research with hundreds of rows: values as thin bars, real numbers under a lens. See [Table Lens Data Grid](https://mj1618.github.io/handfeel-ui-library/components/desktop/table-lens-grid/component.json): See 240 rows at once as thin bars, and push a lens over them to read the real values in place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/table-lens-grid/)
+- phone: Names fixed at the left. Or one card per test with its last three values. See [Tables on small screens](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
+- desktop: For research with hundreds of rows: values as thin bars, real numbers under a lens. See [Table Lens Data Grid](https://mj1618.github.io/handfeel-ux-library/components/desktop/table-lens-grid/component.json): See 240 rows at once as thin bars, and push a lens over them to read the real values in place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/table-lens-grid/)
 - eink: Printed across the page for a specialist, six dates at most.
 
 ## Also consider
 
-- [One measurement over time](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/single-value-over-time.md): A sentence and a line show where one value is heading, with what was done marked on it.
-- [Test results in plain words](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/results-explained.md): Each result says what it means and what to do. The number and its range come after.
-- [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
-- Alternative to [Test results inbox](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen/test-results-inbox.md) in Health app screens: Results sorted by how unusual they are; none can be signed without saying what happens next.
+- [One measurement over time](https://mj1618.github.io/handfeel-ux-library/index/types/health-record-pages/single-value-over-time.md): A sentence and a line show where one value is heading, with what was done marked on it.
+- [Test results in plain words](https://mj1618.github.io/handfeel-ux-library/index/types/health-record-pages/results-explained.md): Each result says what it means and what to do. The number and its range come after.
+- [Data tables](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- Alternative to [Test results inbox](https://mj1618.github.io/handfeel-ux-library/index/types/health-screen/test-results-inbox.md) in Health app screens: Results sorted by how unusual they are; none can be signed without saying what happens next.
 
 ## Tested by agents, not by people
 

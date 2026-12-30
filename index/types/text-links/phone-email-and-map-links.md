@@ -3,7 +3,7 @@
 
 Press the number to call, the email to write, or get directions. Copy is beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-links.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-links.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Contact pages, footers, customers, suppliers, bookings with a place
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press on a phone starts the call or the route; The number stays readable and can be copied; Address lines in the right order for post and maps
 - Costs: On a computer the wrong app may open, or none; Written-out email addresses get spam
 - Seen in: The U.S. Web Design System asks for phone and email links written out in full, Google Maps addresses open a route in the app or browser, Nielsen Norman Group found that people still expect phone, email and address on a contact page
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/text-links/phone-email-and-map-links.html (add `?state=closed`, `?state=countries`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/text-links/previews/phone-email-and-map-links.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/text-links/previews/phone-email-and-map-links-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-links/phone-email-and-map-links.html (add `?state=closed`, `?state=countries`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-links/previews/phone-email-and-map-links.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/text-links/previews/phone-email-and-map-links-phone.jpg)
 
 ## Anatomy
 
@@ -71,7 +71,7 @@ The same block, each link at least 44 px high. If calling is what most people wa
 
 ## The same job elsewhere
 
-- phone: Two or three large round buttons under the name: Call, Message, Directions. See [Record page on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/record-pages-on-phone/component.json): One job with its next step in a button under the thumb. After a call, one tap says what the customer answered. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/record-pages-on-phone/)
+- phone: Two or three large round buttons under the name: Call, Message, Directions. See [Record page on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/record-pages-on-phone/component.json): One job with its next step in a button under the thumb. After a call, one tap says what the customer answered. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/record-pages-on-phone/)
 - watch: Call as the first button; the address opens the compass or route.
 - car: Call and Navigate only, large, and by voice.
 - tv: Show the number large and a code to scan with the phone.
@@ -80,6 +80,6 @@ The same block, each link at least 44 px high. If calling is what most people wa
 
 ## Also consider
 
-- [Contact channels grid](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-channels-grid.md) in Contact pages: One card for each way to get in touch, with waiting time, hours and one button.
-- [Contact and opening hours footer](https://mj1618.github.io/handfeel-ui-library/index/types/footers/contact-and-hours.md) in Footers: Open now or closed, a number to call, this week's hours and a map on every page.
-- [Inline text link](https://mj1618.github.io/handfeel-ui-library/index/types/text-links/link-in-a-sentence.md): Underlined words inside a sentence that say where they lead.
+- [Contact channels grid](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-channels-grid.md) in Contact pages: One card for each way to get in touch, with waiting time, hours and one button.
+- [Contact and opening hours footer](https://mj1618.github.io/handfeel-ux-library/index/types/footers/contact-and-hours.md) in Footers: Open now or closed, a number to call, this week's hours and a map on every page.
+- [Inline text link](https://mj1618.github.io/handfeel-ux-library/index/types/text-links/link-in-a-sentence.md): Underlined words inside a sentence that say where they lead.

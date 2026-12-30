@@ -3,7 +3,7 @@
 
 Reminders stand on a line around the due date. Press one to change its day and words.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid.md
 Rebuild it with the product's own components. 
 
 - Best for: Anybody with more than about twenty invoices a month.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Asks on time, every time, without anybody thinking of it; The whole sequence is visible, so gaps and repeats show; The same line shows what happened with one invoice
 - Costs: Asks people who have paid when payments are matched late; One tone for everybody, and a promise is set one invoice at a time; Somebody has to handle the replies
 - Seen in: Xero, Zoho Books, QuickBooks Online, Upflow, Chaser, Microsoft Dynamics 365 Business Central
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/getting-paid/payment-reminder-schedule.html (add `?state=one-invoice`, `?state=skipped`, `?state=promised`, `?state=stopped-paid`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/getting-paid/previews/payment-reminder-schedule.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/getting-paid/previews/payment-reminder-schedule-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/getting-paid/payment-reminder-schedule.html (add `?state=one-invoice`, `?state=skipped`, `?state=promised`, `?state=stopped-paid`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/getting-paid/previews/payment-reminder-schedule.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/getting-paid/previews/payment-reminder-schedule-phone.jpg)
 
 ## Anatomy
 
@@ -82,18 +82,18 @@ The line stands upright at the left, one stop below the other. The editor follow
 
 ## The same job elsewhere
 
-- phone: Switch, days and skip one. The words are written on a larger screen. See [Settings in a phone app](https://mj1618.github.io/handfeel-ui-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/settings-pages-on-phone/)
+- phone: Switch, days and skip one. The words are written on a larger screen. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/)
 - tablet: The same line, with the editor under it and the preview behind a button.
 - voice: "Do not remind Old Mill Flats before Monday" sets the pause and reads it back.
 
 ## Also consider
 
-- [Reminder check before sending](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/reminder-check-before-sending.md): Today's reminders in one list. Those to people who seem to have paid are held back, with the proof.
-- [Rule and condition builders](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
-- [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
-- Alternative to [Payment failed or expiry warning](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/deadline-warning-email.md) in Transactional emails: Says what stops and on which day, what keeps working, and the one way to fix it.
-- Alternative to [List of automatic messages](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates/list-by-event.md) in Message and email templates: All messages in the order a customer gets them, each with a switch, last sent and edited.
-- Alternative to [Reminder schedule](https://mj1618.github.io/handfeel-ui-library/index/types/reminders/several-before-a-date.md) in Reminders and appointment reminders: Set once: a week before by email, a day before by text, an hour before in the app.
+- [Reminder check before sending](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/reminder-check-before-sending.md): Today's reminders in one list. Those to people who seem to have paid are held back, with the proof.
+- [Rule and condition builders](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
+- [Notification preferences](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
+- Alternative to [Payment failed or expiry warning](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/deadline-warning-email.md) in Transactional emails: Says what stops and on which day, what keeps working, and the one way to fix it.
+- Alternative to [List of automatic messages](https://mj1618.github.io/handfeel-ux-library/index/types/message-templates/list-by-event.md) in Message and email templates: All messages in the order a customer gets them, each with a switch, last sent and edited.
+- Alternative to [Reminder schedule](https://mj1618.github.io/handfeel-ux-library/index/types/reminders/several-before-a-date.md) in Reminders and appointment reminders: Set once: a week before by email, a day before by text, an hour before in the app.
 
 ## Tested by agents, not by people
 

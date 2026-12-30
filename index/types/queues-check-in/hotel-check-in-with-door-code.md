@@ -3,7 +3,7 @@
 
 A short list of jobs before arrival. When all are done, the room number and door code appear.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/queues-check-in.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hotels, holiday flats, storage and shared offices, where a code or phone opens the door.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No queue at the desk, also at midnight; The jobs can be done in any order, over days; The locked code shows why it is worth it
 - Costs: People do not like sending an ID; A lost code at night needs somebody on the phone
 - Seen in: Canary Technologies
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/queues-check-in/hotel-check-in-with-door-code.html (add `?state=one-left`, `?state=picture-refused`, `?state=ready`, `?state=door-code`, `?state=room-not-ready`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/queues-check-in/previews/hotel-check-in-with-door-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/queues-check-in/previews/hotel-check-in-with-door-code-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/queues-check-in/hotel-check-in-with-door-code.html (add `?state=one-left`, `?state=picture-refused`, `?state=ready`, `?state=door-code`, `?state=room-not-ready`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/queues-check-in/previews/hotel-check-in-with-door-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/queues-check-in/previews/hotel-check-in-with-door-code-phone.jpg)
 
 ## Anatomy
 
@@ -78,6 +78,6 @@ The digits move under the text. The camera opens for the ID.
 
 ## Also consider
 
-- [Online check-in in steps](https://mj1618.github.io/handfeel-ui-library/index/types/queues-check-in/online-check-in-steps.md): Some days before, confirm your details, answer a few questions and sign. You get a code for the door.
-- [Next booking first](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
-- [Scan the passport to fill the form](https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details/scan-passport-to-fill.md) in Traveller details and places: Take a picture of the passport. The fields fill, and the doubtful sign is shown for you to check.
+- [Online check-in in steps](https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in/online-check-in-steps.md): Some days before, confirm your details, answer a few questions and sign. You get a code for the door.
+- [Next booking first](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
+- [Scan the passport to fill the form](https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details/scan-passport-to-fill.md) in Traveller details and places: Take a picture of the passport. The fields fill, and the doubtful sign is shown for you to check.

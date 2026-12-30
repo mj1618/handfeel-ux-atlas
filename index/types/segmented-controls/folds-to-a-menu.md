@@ -3,7 +3,7 @@
 
 A row of choices when there is room; one dropdown button when there is not.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls.md
 Rebuild it with the product's own components. 
 
 - Best for: Longer words, translated products, and panels or cards that change width.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No word is ever cut or wrapped, in any language or width; One click wherever there is room; Works inside a card or side panel, not only by screen size
 - Costs: Two clicks and hidden choices when narrow; Two forms to build, name and test; The control changes its form when somebody resizes
 - Seen in: GitHub
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/folds-to-a-menu.html (add `?state=narrow`, `?state=open`, `?state=long-words`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/folds-to-a-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/folds-to-a-menu-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/segmented-controls/folds-to-a-menu.html (add `?state=narrow`, `?state=open`, `?state=long-words`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/segmented-controls/previews/folds-to-a-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/segmented-controls/previews/folds-to-a-menu-phone.jpg)
 
 ## Anatomy
 
@@ -80,10 +80,10 @@ Go by the width of the words, not by the device. At 390 px two choices like thes
 
 ## Also consider
 
-- [Single-select segmented control](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/choose-one-view.md): All choices sit in one row; click one and the view changes at once.
-- [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md): Let someone pick one thing, or a few, from a list.
-- [Tabs with a More menu](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/rest-under-more.md) in Tabs: Tabs that do not fit go into a More menu at the end of the row.
-- [Toolbars and menu bars](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars.md): Reach the tools for what is on screen, with the most used closest.
+- [Single-select segmented control](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls/choose-one-view.md): All choices sit in one row; click one and the view changes at once.
+- [Selects](https://mj1618.github.io/handfeel-ux-library/index/types/selects.md): Let someone pick one thing, or a few, from a list.
+- [Tabs with a More menu](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/rest-under-more.md) in Tabs: Tabs that do not fit go into a More menu at the end of the row.
+- [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars.md): Reach the tools for what is on screen, with the most used closest.
 
 ## Tested by agents, not by people
 

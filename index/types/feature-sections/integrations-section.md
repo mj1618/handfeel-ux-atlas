@@ -3,7 +3,7 @@
 
 A grid of the other tools it works with, each with one line, and a search for your own.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that have to fit beside other software: accounting, CRM, shops, projects
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers "Does it work with mine?" in seconds; The line under each name says what happens, so the marks are more than decoration; Searches that find nothing tell you what to build next
 - Costs: Marks need permission and have to be kept up to date; Somebody whose tool is missing sees that at once; A large grid of other people’s colours pulls the eye from your own message
 - Seen in: Linear (search and groups, each with a line), Deputy (most used first, then all, by category), Notion (featured first, then the full list), Help Scout (mark, line and details)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/integrations-section.html (add `?state=searching`, `?state=not-found`, `?state=tool-open`, `?state=marks-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/integrations-section.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/integrations-section-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/feature-sections/integrations-section.html (add `?state=searching`, `?state=not-found`, `?state=tool-open`, `?state=marks-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/feature-sections/previews/integrations-section.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/feature-sections/previews/integrations-section-phone.jpg)
 
 ## Anatomy
 
@@ -84,8 +84,8 @@ Six rows with mark, name and line, then "Show all 26". The kinds scroll sideways
 
 ## Also consider
 
-- [Integration directory](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/directory-and-page.md) in Integrations, API keys and webhooks: Browse or search apps, read what each may read and change, then connect.
-- [Customer logo strip](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/customer-logo-strip.md) in Testimonials and social proof: A row of customer logos under one sentence; press a logo to see who they are.
-- [Grouped feature list](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/grouped-feature-list.md): Every feature by name and one line, in groups, with a search box.
-- [Feature grid](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/feature-grid.md): Three to six short features in equal columns: an icon, a title and one line.
-- Alternative to [Partners section with a line each](https://mj1618.github.io/handfeel-ui-library/index/types/partner-pages/partners-section.md) in Partner, sponsor and referral pages: Partner logos, each with one line on what it does for you, and a call to join below.
+- [Integration directory](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/directory-and-page.md) in Integrations, API keys and webhooks: Browse or search apps, read what each may read and change, then connect.
+- [Customer logo strip](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/customer-logo-strip.md) in Testimonials and social proof: A row of customer logos under one sentence; press a logo to see who they are.
+- [Grouped feature list](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/grouped-feature-list.md): Every feature by name and one line, in groups, with a search box.
+- [Feature grid](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/feature-grid.md): Three to six short features in equal columns: an icon, a title and one line.
+- Alternative to [Partners section with a line each](https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages/partners-section.md) in Partner, sponsor and referral pages: Partner logos, each with one line on what it does for you, and a call to join below.

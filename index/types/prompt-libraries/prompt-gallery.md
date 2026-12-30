@@ -3,7 +3,7 @@
 
 Cards show what comes out; press one to see its prompt and try it with your own words.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/prompt-libraries.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The first weeks with an AI tool, and tools that make pictures, texts or tables.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows what is possible without reading prompts; A newcomer gets a good first result; Good examples teach how to write one
 - Costs: Results have to be made and kept up to date; Few fit on a screen; Your result differs from the picture
 - Seen in: Microsoft Copilot
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/prompt-gallery.html (add `?state=opened`, `?state=lists-only`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/previews/prompt-gallery.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/previews/prompt-gallery-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/prompt-gallery.html (add `?state=opened`, `?state=lists-only`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/prompt-gallery.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/prompt-gallery-phone.jpg)
 
 ## Anatomy
 
@@ -72,6 +72,6 @@ Cards in one column. An open one fills the screen with Try it at the bottom.
 
 ## Also consider
 
-- [Team prompt library](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-libraries/team-prompt-library.md): A searchable list of saved prompts; open one, fill the blanks and use it in a chat.
-- [Prompt home with templates](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/prompt-home-with-templates.md) in AI assistant pages: A start page with one large question box and ready-made examples to fill in.
-- [Prompt suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/start-from-examples.md) in Prompt boxes: Real requests under the box. Press one, change the marked word, send.
+- [Team prompt library](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries/team-prompt-library.md): A searchable list of saved prompts; open one, fill the blanks and use it in a chat.
+- [Prompt home with templates](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/prompt-home-with-templates.md) in AI assistant pages: A start page with one large question box and ready-made examples to fill in.
+- [Prompt suggestions](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/start-from-examples.md) in Prompt boxes: Real requests under the box. Press one, change the marked word, send.

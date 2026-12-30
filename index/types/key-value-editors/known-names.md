@@ -3,7 +3,7 @@
 
 Pick a name from a searchable list. The value gets the right control: menu, switch, number.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/key-value-editors.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/key-value-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Custom fields and settings where your product knows what most names mean.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No mistyped names; Each name explains itself in one line; Needed values are always in sight and marked when empty
 - Costs: Someone has to keep the list of names, kinds and explanations; One more press to add a pair
 - Seen in: Shopify
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/key-value-editors/known-names.html (add `?state=only-needed`, `?state=adding`, `?state=missing`, `?state=own-name`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/key-value-editors/previews/known-names.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/key-value-editors/previews/known-names-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/key-value-editors/known-names.html (add `?state=only-needed`, `?state=adding`, `?state=missing`, `?state=own-name`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/key-value-editors/previews/known-names.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/key-value-editors/previews/known-names-phone.jpg)
 
 ## Anatomy
 
@@ -74,8 +74,8 @@ Name and explanation above, the control below at full width. The list opens abov
 
 ## Also consider
 
-- [Key and value rows](https://mj1618.github.io/handfeel-ui-library/index/types/key-value-editors/key-value-rows.md): One row per pair: a box for the name, a box for the value, a cross to remove it.
-- [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
-- [Form and field builders](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders.md): Let someone make a form, or add fields to records, without help and without losing answers.
-- [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
-- Alternative to [key:value tags](https://mj1618.github.io/handfeel-ui-library/index/types/key-value-editors/pairs-as-tags.md): Type name:value and press Enter. Each pair becomes a small tag in the same box.
+- [Key and value rows](https://mj1618.github.io/handfeel-ux-library/index/types/key-value-editors/key-value-rows.md): One row per pair: a box for the name, a box for the value, a cross to remove it.
+- [Search and pick fields](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
+- [Form and field builders](https://mj1618.github.io/handfeel-ux-library/index/types/form-builders.md): Let someone make a form, or add fields to records, without help and without losing answers.
+- [Settings pages](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
+- Alternative to [key:value tags](https://mj1618.github.io/handfeel-ux-library/index/types/key-value-editors/pairs-as-tags.md): Type name:value and press Enter. Each pair becomes a small tag in the same box.

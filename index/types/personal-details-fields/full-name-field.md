@@ -3,7 +3,7 @@
 
 One field takes a name of any shape. A second asks what to call you.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sign-up, profiles, contacts, bookings and orders: nearly every form that asks for a name.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No name is turned away: one word, five words, family name first; One field instead of two, filled in by the browser; People are greeted the way they want
 - Costs: You cannot sort by family name reliably; The guess for “what to call you” is wrong for names that start with the family name; Other systems may still demand two parts
 - Seen in: GOV.UK Design System (single field by default), W3C advice on personal names, Sign-up forms with one name field
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/personal-details-fields/full-name-field.html (add `?state=try-it`, `?state=left-empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/personal-details-fields/previews/full-name-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/personal-details-fields/previews/full-name-field-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/personal-details-fields/full-name-field.html (add `?state=try-it`, `?state=left-empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/personal-details-fields/previews/full-name-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/personal-details-fields/previews/full-name-field-phone.jpg)
 
 ## Anatomy
 
@@ -79,7 +79,7 @@ The same at full width. The keyboard starts each word with a capital and does no
 
 ## Also consider
 
-- [First and last name](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields/first-and-last-name.md): Two or three fields, for a ticket, a law or payroll that needs the parts.
-- [Text field](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/hint-then-error.md) in Text fields: A label, a box and a hint. If the answer is wrong, the error replaces the hint.
-- [Username field](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields/username-field.md): It suggests a username from your name, checks it and offers free ones.
-- Alternative to [Title and pronouns field](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields/title-and-pronouns.md): A short list for title and pronouns, with room for own words and for none.
+- [First and last name](https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields/first-and-last-name.md): Two or three fields, for a ticket, a law or payroll that needs the parts.
+- [Text field](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/hint-then-error.md) in Text fields: A label, a box and a hint. If the answer is wrong, the error replaces the hint.
+- [Username field](https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields/username-field.md): It suggests a username from your name, checks it and offers free ones.
+- Alternative to [Title and pronouns field](https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields/title-and-pronouns.md): A short list for title and pronouns, with room for own words and for none.

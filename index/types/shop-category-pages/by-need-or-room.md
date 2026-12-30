@@ -3,7 +3,7 @@
 
 Entrances such as "Too hot at night" or "Guest room" stand beside the usual groups.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shop-category-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shop-category-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops where one problem or occasion takes several products: home, health, sport, gifts, hardware.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Starts from what people know: their problem; Brings products from several shelves together; Each product says why it is there
 - Costs: Every product needs correct tags; People whose need is missing find nothing there; Two ways in can confuse if they look alike
 - Seen in: IKEA (rooms beside products)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-category-pages/by-need-or-room.html (add `?state=one-need`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-category-pages/previews/by-need-or-room.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-category-pages/previews/by-need-or-room-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/by-need-or-room.html (add `?state=one-need`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/previews/by-need-or-room.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/previews/by-need-or-room-phone.jpg)
 
 ## Anatomy
 
@@ -73,6 +73,6 @@ Needs come first, two across. "By product" beside the title jumps to the list at
 
 ## Also consider
 
-- [Category page with a buying guide](https://mj1618.github.io/handfeel-ui-library/index/types/shop-category-pages/category-with-buying-guide.md): Explains the two or three kinds in plain words, each with a button to its shelf.
-- [Shop the look page](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/shop-the-look-page.md) in Product lists and shop filters: A furnished room with numbers on it. Buy one thing in it, or all of them.
-- [Product finder quiz](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
+- [Category page with a buying guide](https://mj1618.github.io/handfeel-ux-library/index/types/shop-category-pages/category-with-buying-guide.md): Explains the two or three kinds in plain words, each with a button to its shelf.
+- [Shop the look page](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/shop-the-look-page.md) in Product lists and shop filters: A furnished room with numbers on it. Buy one thing in it, or all of them.
+- [Product finder quiz](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.

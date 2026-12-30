@@ -3,7 +3,7 @@
 
 Live articles that may be wrong, most read first, each with the reason and four decisions.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/content-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Blogs, help centres and manuals with more than 50 live pages and facts that change
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows the sentence that is wrong, not only an old date; Starts with what most people read; Each page ends with a decision and a person
 - Costs: Needs reader figures and rules for what is out of date; Some suggestions are wrong: people decide; Boring work, so keep the list short
 - Seen in: HubSpot, ContentCortex
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/content-screen/content-audit-list.html (add `?state=having-it-updated`, `?state=merging`, `?state=taking-down`, `?state=decided`, `?state=all-decided`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/content-screen/previews/content-audit-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/content-screen/previews/content-audit-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/content-screen/content-audit-list.html (add `?state=having-it-updated`, `?state=merging`, `?state=taking-down`, `?state=decided`, `?state=all-decided`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/content-screen/previews/content-audit-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/content-screen/previews/content-audit-list-phone.jpg)
 
 ## Anatomy
 
@@ -77,13 +77,13 @@ The list is the page. A press opens the article over it, with "All articles" at 
 
 ## The same job elsewhere
 
-- phone: One article after another, with the same four decisions. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/)
-- tablet: List and article side by side. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/)
+- phone: One article after another, with the same four decisions. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
+- tablet: List and article side by side. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/)
 - voice: "Which articles need a look?" reads the three most read ones with their reason.
 
 ## Also consider
 
-- [Article list with quick edit](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen/article-list-with-quick-edit.md): All articles in one table by state; change title, day or writer right in the row.
-- [Verified pages with owners](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/verified-knowledge-pages.md) in Team wiki pages: A bar on each page says who checked it and when. Old pages go back to their owner.
-- [Queue with reasons](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
-- [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- [Article list with quick edit](https://mj1618.github.io/handfeel-ux-library/index/types/content-screen/article-list-with-quick-edit.md): All articles in one table by state; change title, day or writer right in the row.
+- [Verified pages with owners](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages/verified-knowledge-pages.md) in Team wiki pages: A bar on each page says who checked it and when. Old pages go back to their owner.
+- [Queue with reasons](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
+- [One-at-a-time review](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.

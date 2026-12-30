@@ -3,7 +3,7 @@
 
 When an upload will not fit, it says so before it starts and offers ways to finish.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits.md
 Rebuild it with the product's own components. 
 
 - Best for: Uploads, imports, sends and invitations: anything where one action can use a lot at once.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing fails halfway; The free way out comes first, so people can finish now; Silent for everybody who is far from a limit
 - Costs: Every place that uses the resource has to check; The size must be known before the action starts; Comes late: it says nothing about the rest of the month
 - Seen in: Notion: ask an admin when uploads are paused, imports list the files that were skipped
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/told-in-time.html (add `?state=just-fits`, `?state=plenty`, `?state=full`, `?state=member`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/previews/told-in-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/previews/told-in-time-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/usage-limits/told-in-time.html (add `?state=just-fits`, `?state=plenty`, `?state=full`, `?state=member`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/usage-limits/previews/told-in-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/usage-limits/previews/told-in-time-phone.jpg)
 
 ## Anatomy
 
@@ -87,13 +87,13 @@ The panel fills the width. Each way on has its text first and a full-width butto
 
 ## Also consider
 
-- [Usage meters with reset date](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/meters-with-a-date.md): One bar per resource: how much is left, when it resets, and whether it lasts until then.
-- [Message beside the button](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/at-the-control.md) in Alerts and inline messages: The result appears next to the button you pressed, with Undo or a fix.
-- [Required action banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
-- [Dropzone with file list](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/dropzone-with-file-list.md) in File uploads: Drop files on one area or press it; each file gets its own row below.
-- Alternative to [Payment failed or expiry warning](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/deadline-warning-email.md) in Transactional emails: Says what stops and on which day, what keeps working, and the one way to fix it.
-- Alternative to [Cost estimate before you run it](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/estimate-before-run.md): Beside the button stands what this run will cost, and it changes with every setting.
-- Alternative to [Locked feature with upgrade](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/locked-but-visible.md): A paid feature stays in its place and shows part of your own data, with a trial or a request.
+- [Usage meters with reset date](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/meters-with-a-date.md): One bar per resource: how much is left, when it resets, and whether it lasts until then.
+- [Message beside the button](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages/at-the-control.md) in Alerts and inline messages: The result appears next to the button you pressed, with Undo or a fix.
+- [Required action banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
+- [Dropzone with file list](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/dropzone-with-file-list.md) in File uploads: Drop files on one area or press it; each file gets its own row below.
+- Alternative to [Payment failed or expiry warning](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/deadline-warning-email.md) in Transactional emails: Says what stops and on which day, what keeps working, and the one way to fix it.
+- Alternative to [Cost estimate before you run it](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/estimate-before-run.md): Beside the button stands what this run will cost, and it changes with every setting.
+- Alternative to [Locked feature with upgrade](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/locked-but-visible.md): A paid feature stays in its place and shows part of your own data, with a trial or a request.
 
 ## Tested by agents, not by people
 

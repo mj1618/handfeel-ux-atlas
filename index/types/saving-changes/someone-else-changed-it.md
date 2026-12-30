@@ -3,7 +3,7 @@
 
 A colleague saved first: see both versions side by side and choose which to keep.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes.md
 Rebuild it with the product's own components. 
 
 - Best for: Any shared record without live editing together: products, customers, bookings, settings, articles.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody is overwritten without knowing; Most clashes solve themselves; Each question is small: this or that; Works on top of any other way of saving
 - Costs: Needs the version the person started from; An extra screen in the middle of the work; Two rewrites of the same sentence still have to be joined by hand; Nobody can leave half way: settle or discard first
 - Seen in: MediaWiki: differing paragraphs in pairs with a choice for each, Business software that refuses the second save and shows the values from the database
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/someone-else-changed-it.html (add `?state=notice`, `?state=found-on-save`, `?state=not-all-chosen`, `?state=saved`, `?state=no-clash`, `?state=deleted`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/someone-else-changed-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/someone-else-changed-it-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/saving-changes/someone-else-changed-it.html (add `?state=notice`, `?state=found-on-save`, `?state=not-all-chosen`, `?state=saved`, `?state=no-clash`, `?state=deleted`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/saving-changes/previews/someone-else-changed-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/saving-changes/previews/someone-else-changed-it-phone.jpg)
 
 ## Anatomy
 
@@ -94,13 +94,13 @@ One difference under the other: name and old value, then the two versions as car
 
 ## Also consider
 
-- [Edit one section at a time](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/section-by-section.md): The page shows plain text. Edit opens one section as a form, with its own Save.
-- [Offline, sync and live presence](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence.md): Know that your work is safe and that nobody else is changing the same thing.
-- [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
-- [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md): Find out who changed what and when, see the old value, and go back if needed.
-- Alternative to [Record page with changes since your last visit](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/changes-since-last-visit.md) in Record pages and their headers: A line says what others changed since you last opened it, and marks each change.
-- Alternative to [Collision warning](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/colleague-is-on-it.md) in Offline, sync and live presence: “Priya is writing a reply” stands above your own reply, before you answer twice.
-- Alternative to [Offline queue indicator](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/waiting-to-send.md) in Offline, sync and live presence: “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
+- [Edit one section at a time](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/section-by-section.md): The page shows plain text. Edit opens one section as a form, with its own Save.
+- [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence.md): Know that your work is safe and that nobody else is changing the same thing.
+- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
+- [Change history and audit logs](https://mj1618.github.io/handfeel-ux-library/index/types/change-history.md): Find out who changed what and when, see the old value, and go back if needed.
+- Alternative to [Record page with changes since your last visit](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/changes-since-last-visit.md) in Record pages and their headers: A line says what others changed since you last opened it, and marks each change.
+- Alternative to [Collision warning](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence/colleague-is-on-it.md) in Offline, sync and live presence: “Priya is writing a reply” stands above your own reply, before you answer twice.
+- Alternative to [Offline queue indicator](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence/waiting-to-send.md) in Offline, sync and live presence: “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
 
 ## Tested by agents, not by people
 

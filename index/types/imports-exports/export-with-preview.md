@@ -3,7 +3,7 @@
 
 The finished picture or page on the left; file type, size and quality beside it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Taking out something that is looked at: charts, reports, designs, certificates, labels, photos.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No surprises: what you see is the file; The size in KB shows before saving; A preset turns five choices into one
 - Costs: Files must be made again at every change; Needs room; on a phone the preview is small; Too many settings for somebody who only wants the picture
 - Seen in: Popcorn Editor, RapidRAW, Xara, Figma
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/export-with-preview.html (add `?state=low-quality`, `?state=print`, `?state=see-through`, `?state=own-preset`, `?state=too-wide`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/export-with-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/export-with-preview-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/imports-exports/export-with-preview.html (add `?state=low-quality`, `?state=print`, `?state=see-through`, `?state=own-preset`, `?state=too-wide`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/imports-exports/previews/export-with-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/imports-exports/previews/export-with-preview-phone.jpg)
 
 ## Anatomy
 
@@ -87,7 +87,7 @@ The dialog fills the screen. The preview keeps the upper quarter while the setti
 
 ## Also consider
 
-- [Export dialog](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/take-it-out.md): Choose which rows, columns and file type, and see the first lines of the file.
-- [Export a chart](https://mj1618.github.io/handfeel-ui-library/index/types/chart-cards/export-the-chart.md) in Chart cards: A dialog shows the picture as it will be saved, with a choice of picture, PDF or data.
-- [Crop, rotate and resize](https://mj1618.github.io/handfeel-ui-library/index/types/image-editors/crop-rotate-resize.md) in Image editors: Drag a frame over the photo, turn it straight, and save it at the size you need.
-- [Scheduled export](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/scheduled-export.md): Set the days, time and people once; the file is sent by itself.
+- [Export dialog](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/take-it-out.md): Choose which rows, columns and file type, and see the first lines of the file.
+- [Export a chart](https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards/export-the-chart.md) in Chart cards: A dialog shows the picture as it will be saved, with a choice of picture, PDF or data.
+- [Crop, rotate and resize](https://mj1618.github.io/handfeel-ux-library/index/types/image-editors/crop-rotate-resize.md) in Image editors: Drag a frame over the photo, turn it straight, and save it at the size you need.
+- [Scheduled export](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/scheduled-export.md): Set the days, time and people once; the file is sent by itself.

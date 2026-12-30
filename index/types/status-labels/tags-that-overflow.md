@@ -3,7 +3,7 @@
 
 Tags stay on one line; those that do not fit are counted, and +3 more lists them all.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/status-labels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tables, lists and cards where things have anything from no tag to twenty
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Every row keeps the same height, whatever hangs on it; The count is honest: nothing is cut off without a word; Uses the room there is: a wider column shows more
 - Costs: What sits behind the count is not seen, and not found with the eye; Two rows with the same tags can show different ones, if their order differs; Widths have to be measured, again on every change of size
 - Seen in: PatternFly, Ant Design, Carbon Design System
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/tags-that-overflow.html (add `?state=closed`, `?state=narrow`, `?state=long-tag`, `?state=forty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/tags-that-overflow.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/tags-that-overflow-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/status-labels/tags-that-overflow.html (add `?state=closed`, `?state=narrow`, `?state=long-tag`, `?state=forty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/status-labels/previews/tags-that-overflow.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/status-labels/previews/tags-that-overflow-phone.jpg)
 
 ## Anatomy
 
@@ -71,7 +71,7 @@ The tags go under the name, on a line of their own over the full width. The list
 
 ## The same job elsewhere
 
-- phone: Tags go on the second line of the row, with the count at the end. See [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- phone: Tags go on the second line of the row, with the count at the end. See [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
 - watch: One tag, the first in the order, and a number. Press the row for the rest.
 - tv: One line; the focused row unfolds to show all its tags.
 - eink: A fixed number of tags and "+5". There is nothing to press, so put all tags on the detail page.
@@ -79,8 +79,8 @@ The tags go under the name, on a line of their own over the full width. The list
 
 ## Also consider
 
-- [Removable chips](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/removable-chips.md): Each tag has a small cross; press it and the tag is gone, with Undo.
-- [Avatar stack with list](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/stack-that-opens.md) in People and avatars: Overlapping avatars and “+9”; press them to see, add or remove everybody.
-- [Status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/quiet-dot-and-word.md): A small coloured label, or a dot and a word, that says what state something is in.
-- [Simple table with clickable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
-- [Checkbox dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
+- [Removable chips](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/removable-chips.md): Each tag has a small cross; press it and the tag is gone, with Undo.
+- [Avatar stack with list](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/stack-that-opens.md) in People and avatars: Overlapping avatars and “+9”; press them to see, add or remove everybody.
+- [Status badge](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/quiet-dot-and-word.md): A small coloured label, or a dot and a word, that says what state something is in.
+- [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
+- [Checkbox dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.

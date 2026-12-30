@@ -3,7 +3,7 @@
 
 A form with one field per fact: words, number, customer, date, amount.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Archives, orders, cases, laws and libraries, for people who know several facts and need the one right record.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows what can be asked, with nothing to learn or remember; Several facts at once, checked before the search; The sentence above the results says what was asked, and each part can be changed
 - Costs: A lot to look at for a simple question; The results are out of sight while the form is open; Many fields to build, check and keep up to date
 - Seen in: eBay (Advanced, beside the search button), legislation.gov.uk (search form), GitHub code search (OR, quotes and qualifiers typed)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/advanced-search-form.html (add `?state=simple`, `?state=results`, `?state=no-match`, `?state=mistake`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/advanced-search-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/advanced-search-form-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/search-boxes/advanced-search-form.html (add `?state=simple`, `?state=results`, `?state=no-match`, `?state=mistake`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/search-boxes/previews/advanced-search-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/search-boxes/previews/advanced-search-form-phone.jpg)
 
 ## Anatomy
 
@@ -77,16 +77,16 @@ One column in the same order. The button with the number stays at the bottom of 
 
 ## The same job elsewhere
 
-- phone: A full-screen sheet with one field under the other and the number on its button. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
-- tablet: The form in a side column with the results beside it. See [Search on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/search-boxes-on-tablet/component.json): Results narrow in the left column while the order you opened stays on the right, with the matching lines marked. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/search-boxes-on-tablet/)
+- phone: A full-screen sheet with one field under the other and the number on its button. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
+- tablet: The form in a side column with the results beside it. See [Search on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/search-boxes-on-tablet/component.json): Results narrow in the left column while the order you opened stays on the right, with the matching lines marked. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/search-boxes-on-tablet/)
 - desktop: A window with rows of conditions: field, is or contains, value.
-- terminal: The same conditions typed as one query. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/)
+- terminal: The same conditions typed as one query. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ux-library/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/log-histogram-time-hop/)
 
 ## Also consider
 
-- [Search with filter tokens](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/words-become-filters.md): Type status:unpaid and it turns into a filter chip inside the search field.
-- [Search results page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/results-page.md): Results get their own page, with filters, sorting and a link to share.
-- [Add-filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/add-a-filter.md) in Filters: One Add filter button offers every field; each condition becomes a chip you can edit.
-- [Sentence filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/a-sentence.md) in Filters: The filter is a readable sentence, and its underlined words are menus.
-- [Query language filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/typed-query.md) in Filters: Type field:value in one line, with suggestions and errors at the exact word.
-- Alternative to [Patient search box](https://mj1618.github.io/handfeel-ui-library/index/types/patient-records/find-patient.md) in Patient records and visit notes: One box takes a name, birth date, phone or number and warns about namesakes.
+- [Search with filter tokens](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/words-become-filters.md): Type status:unpaid and it turns into a filter chip inside the search field.
+- [Search results page](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/results-page.md): Results get their own page, with filters, sorting and a link to share.
+- [Add-filter chips](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/add-a-filter.md) in Filters: One Add filter button offers every field; each condition becomes a chip you can edit.
+- [Sentence filter](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/a-sentence.md) in Filters: The filter is a readable sentence, and its underlined words are menus.
+- [Query language filter](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/typed-query.md) in Filters: Type field:value in one line, with suggestions and errors at the exact word.
+- Alternative to [Patient search box](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/find-patient.md) in Patient records and visit notes: One box takes a name, birth date, phone or number and warns about namesakes.

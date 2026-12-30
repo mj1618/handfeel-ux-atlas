@@ -3,7 +3,7 @@
 
 A switch makes each step ten times the last, so small and large lines can be compared.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/chart-parts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Values from tens to tens of thousands in one chart, and growth rates
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A small source is as readable as a large one; Equal slopes are equal growth in percent
 - Costs: Heights can no longer be compared; Zero has no place on it; Many people read it as an ordinary scale
 - Seen in: Grafana, Highcharts, TradingView
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/chart-parts/log-scale.html (add `?state=linear`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/chart-parts/previews/log-scale.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/chart-parts/previews/log-scale-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/log-scale.html (add `?state=linear`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/previews/log-scale.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/previews/log-scale-phone.jpg)
 
 ## Anatomy
 
@@ -67,10 +67,10 @@ Names and latest values stand in a legend above the chart.
 ## The same job elsewhere
 
 - tablet: The same switch in the menu of the chart.
-- terminal: Powers of ten at the left, one row each. See [Trend chart in a terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/trend-charts-on-terminal/component.json): Draw a line chart in plain characters, move a cursor along it and zoom with single keys. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/trend-charts-on-terminal/)
+- terminal: Powers of ten at the left, one row each. See [Trend chart in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/trend-charts-on-terminal/component.json): Draw a line chart in plain characters, move a cursor along it and zoom with single keys. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/trend-charts-on-terminal/)
 
 ## Also consider
 
-- [Indexed line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/common-start.md) in Line charts and trends: Every line starts at 0% and shows how much it grew since the day you pick.
-- [Small multiples](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/small-multiples.md) in Line charts and trends: One small chart for each thing, in a grid; pointing at one reads the same week in all.
-- [Chart axis with round steps](https://mj1618.github.io/handfeel-ui-library/index/types/chart-parts/chart-axis.md): Round numbers up the side and only as many dates as fit, starting at zero or not.
+- [Indexed line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/common-start.md) in Line charts and trends: Every line starts at 0% and shows how much it grew since the day you pick.
+- [Small multiples](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/small-multiples.md) in Line charts and trends: One small chart for each thing, in a grid; pointing at one reads the same week in all.
+- [Chart axis with round steps](https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts/chart-axis.md): Round numbers up the side and only as many dates as fit, starting at zero or not.

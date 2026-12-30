@@ -3,7 +3,7 @@
 
 This product plus two or three others with tick boxes, one total and one button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/related-products.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/related-products.md
 Rebuild it with the product's own components. 
 
 - Best for: Products that are nearly always bought with the same few things: a tool and its battery, a printer and its ink, a camera and a card.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Several things in the basket with one press; The price of all together is known before deciding; Easy to leave out just one thing
 - Costs: Takes much room for three or four products; Needs order data or a hand-picked list per product; Looks pushy when things are ticked beforehand
 - Seen in: WebToffee Frequently Bought Together for WooCommerce, WooCommerce (Frequently Bought Together extension)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/frequently-bought-together.html (add `?state=all-ticked`, `?state=size-missing`, `?state=sold-out`, `?state=already-in-basket`, `?state=added`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/previews/frequently-bought-together.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/previews/frequently-bought-together-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/related-products/frequently-bought-together.html (add `?state=all-ticked`, `?state=size-missing`, `?state=sold-out`, `?state=already-in-basket`, `?state=added`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/related-products/previews/frequently-bought-together.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/related-products/previews/frequently-bought-together-phone.jpg)
 
 ## Anatomy
 
@@ -83,11 +83,11 @@ One row per product: box, picture 84 px, words, price. The plus signs go. Total 
 
 ## Also consider
 
-- [Required accessory check](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/required-accessory-check.md): Lists what the product cannot run without; for each, add one that fits or say you have it.
-- [Basket add-ons](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/basket-add-ons.md): Up to three small extras under a line in the basket, each added with one press.
-- [Recommendation row](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/recommendation-row.md): A row of product cards under the page, with a heading that says why they are there.
-- [Shop the look page](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/shop-the-look-page.md) in Product lists and shop filters: A furnished room with numbers on it. Buy one thing in it, or all of them.
-- Alternative to [Mix and match bundle](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/mix-and-match-bundle.md) in Promotion and sale sections: Fill three empty places with any products and pay one price for the set.
+- [Required accessory check](https://mj1618.github.io/handfeel-ux-library/index/types/related-products/required-accessory-check.md): Lists what the product cannot run without; for each, add one that fits or say you have it.
+- [Basket add-ons](https://mj1618.github.io/handfeel-ux-library/index/types/related-products/basket-add-ons.md): Up to three small extras under a line in the basket, each added with one press.
+- [Recommendation row](https://mj1618.github.io/handfeel-ux-library/index/types/related-products/recommendation-row.md): A row of product cards under the page, with a heading that says why they are there.
+- [Shop the look page](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/shop-the-look-page.md) in Product lists and shop filters: A furnished room with numbers on it. Buy one thing in it, or all of them.
+- Alternative to [Mix and match bundle](https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections/mix-and-match-bundle.md) in Promotion and sale sections: Fill three empty places with any products and pay one price for the set.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Your question, then a written answer you can stop, retry, copy or ask differently.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers.md
 Rebuild it with the product's own components. 
 
 - Best for: General questions, and as the base for every other option here
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Needs no explaining; Fits any question, also ones you did not plan for; Earlier versions of questions and answers are kept
 - Costs: Nothing shows where a figure comes from; people can only ask for examples; Long chats bury the one useful answer; Every small change writes a whole new answer
 - Seen in: AI Elements (answer versions with previous and next, retry, copy), NotebookLM (Stop, then Keep generating)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/chat-answer.html (add `?state=new`, `?state=answering`, `?state=stopped`, `?state=failed`, `?state=versions`, `?state=long-chat`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/chat-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/chat-answer-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/chat-answer.html (add `?state=new`, `?state=answering`, `?state=stopped`, `?state=failed`, `?state=versions`, `?state=long-chat`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/previews/chat-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/previews/chat-answer-phone.jpg)
 
 ## Anatomy
 
@@ -82,22 +82,22 @@ The chat fills the screen, the box sits at the bottom. Enter makes a new line an
 
 ## The same job elsewhere
 
-- phone: The same talk by voice: you can cut in at any time, and the text is there afterwards. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/)
-- tablet: The same chat at a comfortable width, with earlier chats at the side. See [Chat with a history sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/chat-with-history-sidebar.md) in AI assistant pages: One conversation fills the page. All earlier ones are in a list at the side.
+- phone: The same talk by voice: you can cut in at any time, and the text is there afterwards. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/)
+- tablet: The same chat at a comfortable width, with earlier chats at the side. See [Chat with a history sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/chat-with-history-sidebar.md) in AI assistant pages: One conversation fills the page. All earlier ones are in a list at the side.
 - watch: One spoken question, the bold first sentence as answer, “Open on phone” for the rest.
-- home: No text: a light shows that it listens, and it says the first sentence only. See [Voice Attention Ring](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/component.json): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/)
+- home: No text: a light shows that it listens, and it says the first sentence only. See [Voice Attention Ring](https://mj1618.github.io/handfeel-ux-library/components/home/voice-attention-ring/component.json): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/voice-attention-ring/)
 - terminal: The answer is printed as it comes; Ctrl+C stops it and keeps what is there.
 
 ## Also consider
 
-- [Answer with citations](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/stands-on-its-sources.md): Source names stand in the text. Press one to see the exact words it came from.
-- [Interactive answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/interactive-answer.md): The answer is one sentence and a live table you can filter, sort and act on.
-- [Chat with a history sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/chat-with-history-sidebar.md) in AI assistant pages: One conversation fills the page. All earlier ones are in a list at the side.
-- [Chat beside a document canvas](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/chat-with-document-canvas.md) in AI assistant pages: The text it writes opens beside the chat, and you can edit it there yourself.
-- [Prompt box](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/standard-prompt-box.md) in Prompt boxes: A box that grows as you type, takes files, and swaps Send for Stop while it works.
-- Alternative to [Thinking indicator](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/thinking-indicator.md): While you wait, one moving line says what it is doing, with Stop beside it.
-- Alternative to [Chat bubbles](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/chat-bubbles.md) in Conversations and threads: Your messages on the right, theirs on the left, like on a phone.
-- Alternative to [Feedback on an answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/rate-the-answer.md): Thumb up or down under the answer. Thumb down asks what was wrong, in one short form.
+- [Answer with citations](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/stands-on-its-sources.md): Source names stand in the text. Press one to see the exact words it came from.
+- [Interactive answer](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/interactive-answer.md): The answer is one sentence and a live table you can filter, sort and act on.
+- [Chat with a history sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/chat-with-history-sidebar.md) in AI assistant pages: One conversation fills the page. All earlier ones are in a list at the side.
+- [Chat beside a document canvas](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/chat-with-document-canvas.md) in AI assistant pages: The text it writes opens beside the chat, and you can edit it there yourself.
+- [Prompt box](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/standard-prompt-box.md) in Prompt boxes: A box that grows as you type, takes files, and swaps Send for Stop while it works.
+- Alternative to [Thinking indicator](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/thinking-indicator.md): While you wait, one moving line says what it is doing, with Stop beside it.
+- Alternative to [Chat bubbles](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/chat-bubbles.md) in Conversations and threads: Your messages on the right, theirs on the left, like on a phone.
+- Alternative to [Feedback on an answer](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/rate-the-answer.md): Thumb up or down under the answer. Thumb down asks what was wrong, in one short form.
 
 ## Tested by agents, not by people
 

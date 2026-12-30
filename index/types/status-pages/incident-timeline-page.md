@@ -3,7 +3,7 @@
 
 One problem fills the page: the latest news, what still works, and every update by time.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/status-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: The hours in which something is broken, and the link in every email, banner and support answer about it.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Says what works and what to do, which saves the most calls; The time of the next update stops people from reloading and asking; One address to send to everybody, still right after the end; Five steps show how far the repair is
 - Costs: Somebody must write, also at night; A missed update is plain to see; Covers one problem only; services, plans and the past are one folded line each; Useless on quiet days
 - Seen in: GitHub Status, Statuspage
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/incident-timeline-page.html (add `?state=looking`, `?state=update-late`, `?state=solved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/previews/incident-timeline-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/previews/incident-timeline-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/status-pages/incident-timeline-page.html (add `?state=looking`, `?state=update-late`, `?state=solved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/status-pages/previews/incident-timeline-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/status-pages/previews/incident-timeline-page-phone.jpg)
 
 ## Anatomy
 
@@ -79,7 +79,7 @@ One column in this order: title, steps (only the current one keeps its words), l
 ## The same job elsewhere
 
 - phone: The same page in one column, opened from the message.
-- phone: While you follow a problem: the stage and the next update time stay visible at the top of the screen. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/)
+- phone: While you follow a problem: the stage and the next update time stay visible at the top of the screen. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/)
 - watch: Each new stage as a short message: stage, one sentence, next time.
 - tv: Wall display for the support team: title, stage, latest update, and a clock counting down to the next one.
 - home: "What is the latest on the card payments?" reads the latest update only.
@@ -87,11 +87,11 @@ One column in this order: title, steps (only the current one keeps its words), l
 
 ## Also consider
 
-- [Overall status with component list](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/overall-status-with-component-list.md): One sentence says how things are; below it, a line for each service with its state.
-- [Activity timeline with notes](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
-- [Required action banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
-- [Maintenance page with return time](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/down-for-work.md) in Error and no-access pages: Says until when, what still works, and opens by itself when it is over.
-- Alternative to [Alerts grouped by cause](https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch/grouped-by-cause.md) in Alerts and monitoring: Fourteen alerts become one problem, with its signs listed by time and the first marked.
+- [Overall status with component list](https://mj1618.github.io/handfeel-ux-library/index/types/status-pages/overall-status-with-component-list.md): One sentence says how things are; below it, a line for each service with its state.
+- [Activity timeline with notes](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
+- [Required action banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
+- [Maintenance page with return time](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/down-for-work.md) in Error and no-access pages: Says until when, what still works, and opens by itself when it is over.
+- Alternative to [Alerts grouped by cause](https://mj1618.github.io/handfeel-ux-library/index/types/alert-watch/grouped-by-cause.md) in Alerts and monitoring: Fourteen alerts become one problem, with its signs listed by time and the first marked.
 
 ## Tested by agents, not by people
 

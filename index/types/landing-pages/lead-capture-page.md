@@ -3,7 +3,7 @@
 
 One offer and one email field, with no menu and nothing else to click.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Adverts, guides, waiting lists, webinars and events, where an address is the goal
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One thing to do, visible on the first screen of every device; Easy to measure: visitors against addresses; Built in a day, and one page per advert is affordable
 - Costs: No answers for the careful, who leave; You get addresses, not customers: the next step has to be offered on the thanks and in the mail; A weak offer or a broken promise costs trust that is hard to win back; Not a page that people find by search
 - Seen in: Mailchimp (landing page templates with a sign-up form), Common for guides and webinars in business software
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/lead-capture-page.html (add `?state=invalid`, `?state=sent`, `?state=full`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/lead-capture-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/lead-capture-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-pages/lead-capture-page.html (add `?state=invalid`, `?state=sent`, `?state=full`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-pages/previews/lead-capture-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-pages/previews/lead-capture-page-phone.jpg)
 
 ## Anatomy
 
@@ -86,13 +86,13 @@ Headline, sentence, card with the field, then the three points and the quote. Th
 
 ## Also consider
 
-- [Long scrolling landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/long-scrolling-landing-page.md): Scroll through one page: promise, how it works, features, proof, price, questions.
-- [Interactive demo landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/interactive-demo-landing-page.md): The first screen is a working tool you can use without an account.
-- [Newsletter sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/mail-field.md) in Calls to action, newsletter and contact: One email field that says what comes and how often, and confirms in the same place.
-- [Single-page sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/one-short-form.md) in Sign-up and joining: Email, password and one button. Everything else is asked later.
-- Alternative to [Single service page](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/single-service-page.md) in Services sections and pages: One service in full: cost, what is in it, steps, who does it, with the enquiry beside it.
-- Alternative to [Big type landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
-- Alternative to [Hero with a form](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/form-in-the-hero.md) in Hero sections: The promise on the left, a short form on the right. Sending it is the main action.
+- [Long scrolling landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/long-scrolling-landing-page.md): Scroll through one page: promise, how it works, features, proof, price, questions.
+- [Interactive demo landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/interactive-demo-landing-page.md): The first screen is a working tool you can use without an account.
+- [Newsletter sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/mail-field.md) in Calls to action, newsletter and contact: One email field that says what comes and how often, and confirms in the same place.
+- [Single-page sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/one-short-form.md) in Sign-up and joining: Email, password and one button. Everything else is asked later.
+- Alternative to [Single service page](https://mj1618.github.io/handfeel-ux-library/index/types/services-pages/single-service-page.md) in Services sections and pages: One service in full: cost, what is in it, steps, who does it, with the enquiry beside it.
+- Alternative to [Big type landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
+- Alternative to [Hero with a form](https://mj1618.github.io/handfeel-ux-library/index/types/heroes/form-in-the-hero.md) in Hero sections: The promise on the left, a short form on the right. Sending it is the main action.
 
 ## Tested by agents, not by people
 

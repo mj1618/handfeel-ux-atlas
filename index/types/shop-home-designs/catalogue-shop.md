@@ -3,7 +3,7 @@
 
 A printed parts catalogue: thirty line drawings with numbers and prices, and yellow for what you picked.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-designs.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Large ranges of plain, exact things that people buy again: hardware, parts, stationery, lab, electrical and trade supplies.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Thirty articles with prices and numbers on one plate, no carousel: four rows show at once on a laptop; Regular buyers order by number and never open a product page; Drawings show how a thing works and weigh nothing, so the page is fast
 - Costs: Looks strict and full to somebody who only wants to browse; Every article needs a drawing in the same hand, or cut-out photos in the same light; Falls apart when numbers, sizes and prices are not kept exact
 - Seen in: McMaster-Carr: search by word or number, a long plain list of departments and hardly any marketing, Toolstation: very large trade range with search first and departments always in view, Manufactum: search by article number, many departments and a small picture, name and price for each thing
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/shop-home-designs/catalogue-shop.html (add `?state=no-number`, `?state=errors`, `?state=ordered`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/shop-home-designs/previews/catalogue-shop.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/shop-home-designs/previews/catalogue-shop-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/shop-home-designs/catalogue-shop.html (add `?state=no-number`, `?state=errors`, `?state=ordered`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/shop-home-designs/previews/catalogue-shop.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/shop-home-designs/previews/catalogue-shop-phone.jpg)
 
 ## Anatomy
 
@@ -93,6 +93,6 @@ At 390 px search takes its own line in the bar. Departments stand under each oth
 
 ## Also consider
 
-- [Dark gadget shop](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-designs/gadget-shop.md): A dark bench of machines you can switch on: the only colour on the page is their own light.
-- [Fresh market shop](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-designs/market-stall-shop.md): The first screen is a wall of full crates with hand-painted price tickets; your bag is a scale.
-- [Editorial landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/editorial-landing-page.md) in Landing page designs: Set like a printed magazine or annual report: huge serif headline, columns, rules, footnotes.
+- [Dark gadget shop](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-designs/gadget-shop.md): A dark bench of machines you can switch on: the only colour on the page is their own light.
+- [Fresh market shop](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-designs/market-stall-shop.md): The first screen is a wall of full crates with hand-painted price tickets; your bag is a scale.
+- [Editorial landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/editorial-landing-page.md) in Landing page designs: Set like a printed magazine or annual report: huge serif headline, columns, rules, footnotes.

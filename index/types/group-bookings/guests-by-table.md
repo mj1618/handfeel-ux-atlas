@@ -3,7 +3,7 @@
 
 Parties without a seat on the left, tables with free seats on the right. Press one, then the other.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/group-bookings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Weddings, gala dinners and training days with tables or rooms.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People who come together stay together; Says at once which tables have room; Works without dragging
 - Costs: Slow for hundreds of guests; No picture of the room
 - Seen in: Zola
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/group-bookings/guests-by-table.html (add `?state=party-chosen`, `?state=too-many-for-a-table`, `?state=all-seated`, `?state=nobody-yet`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/group-bookings/previews/guests-by-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/group-bookings/previews/guests-by-table-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/guests-by-table.html (add `?state=party-chosen`, `?state=too-many-for-a-table`, `?state=all-seated`, `?state=nobody-yet`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/guests-by-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/group-bookings/previews/guests-by-table-phone.jpg)
 
 ## Anatomy
 
@@ -78,5 +78,5 @@ No dragging. The line with the chosen party stays on top while you scroll to the
 
 ## Also consider
 
-- [Guest list with RSVP counts](https://mj1618.github.io/handfeel-ui-library/index/types/group-bookings/guest-list-with-counts.md): Large counts for coming, maybe, no answer and not coming. Press one to see and write to them.
-- [Seat map picker](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/place-on-a-plan.md) in Booking pages and time slots: Pick a numbered seat, table or desk on a plan of the room, or from a list.
+- [Guest list with RSVP counts](https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings/guest-list-with-counts.md): Large counts for coming, maybe, no answer and not coming. Press one to see and write to them.
+- [Seat map picker](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/place-on-a-plan.md) in Booking pages and time slots: Pick a numbered seat, table or desk on a plan of the room, or from a list.

@@ -3,7 +3,7 @@
 
 Put a link in a message and see who cannot open it, before you send it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with messages, comments or email in them, where people share by sending a link.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody meets a closed door; Sharing and telling are one step; Only the people who lack access are shown
 - Costs: Has to check rights while you write; Access is given in passing, so the button must say it; Works only for messages sent from your product
 - Seen in: Gmail with Google Drive, Slack with Google Drive
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/check-before-you-send.html (add `?state=everyone-can`, `?state=one-without`, `?state=not-yours`, `?state=no-link`, `?state=failed`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/check-before-you-send.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/check-before-you-send-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/share-dialogs/check-before-you-send.html (add `?state=everyone-can`, `?state=one-without`, `?state=not-yours`, `?state=no-link`, `?state=failed`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/share-dialogs/previews/check-before-you-send.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/share-dialogs/previews/check-before-you-send-phone.jpg)
 
 ## Anatomy
 
@@ -87,8 +87,8 @@ The same card in the message. Address and role stay on one row, the send button 
 
 ## Also consider
 
-- [Request access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/ask-to-get-in.md): Somebody without access asks for it. The owner lets them in or says no.
-- [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md): Add names, choose view, comment or edit, and see everyone who has access.
+- [Request access](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/ask-to-get-in.md): Somebody without access asks for it. The owner lets them in or says no.
+- [Invite people with roles](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/people-and-roles.md): Add names, choose view, comment or edit, and see everyone who has access.
 
 ## Tested by agents, not by people
 

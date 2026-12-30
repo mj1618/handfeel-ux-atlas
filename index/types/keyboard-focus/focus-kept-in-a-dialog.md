@@ -3,7 +3,7 @@
 
 Tab goes round inside the dialog. Closing puts you back on its button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/keyboard-focus.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/keyboard-focus.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dialogs, drawers, sheets, full-screen menus
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody gets lost behind the dialog; After closing people go on where they were; Mostly built into the dialog element
 - Costs: Feels like a trap when Escape does not work; Every way of closing has to give the focus back
 - Seen in: The W3C pattern for dialogs describes the circle and Escape, React Aria keeps the focus inside and has a second target when the button is gone, focus-trap is a small library that only does this
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/keyboard-focus/focus-kept-in-a-dialog.html (add `?state=unsaved`, `?state=closed`, `?state=deleted`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/keyboard-focus/previews/focus-kept-in-a-dialog.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/keyboard-focus/previews/focus-kept-in-a-dialog-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/keyboard-focus/focus-kept-in-a-dialog.html (add `?state=unsaved`, `?state=closed`, `?state=deleted`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/keyboard-focus/previews/focus-kept-in-a-dialog.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/keyboard-focus/previews/focus-kept-in-a-dialog-phone.jpg)
 
 ## Anatomy
 
@@ -69,13 +69,13 @@ A sheet from the bottom, with the same rules. The Back gesture closes it.
 
 ## The same job elsewhere
 
-- phone: Sheet from the bottom, Back closes it. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/confirmations-on-phone/)
-- tv: The remote stays in the question until it is answered. See [Confirm and undo on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/confirmations-on-tv/component.json): Delete a recording and press OK again to undo, or choose how much of a series goes, with the remote only. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/confirmations-on-tv/)
-- terminal: A box that takes all keys until Escape. See [App layout in a terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/app-shells-on-terminal/component.json): Numbered panes at the left, one large pane at the right. Press a number, or type a colon and a name, to be there. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/app-shells-on-terminal/)
+- phone: Sheet from the bottom, Back closes it. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/confirmations-on-phone/)
+- tv: The remote stays in the question until it is answered. See [Confirm and undo on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/confirmations-on-tv/component.json): Delete a recording and press OK again to undo, or choose how much of a series goes, with the remote only. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/confirmations-on-tv/)
+- terminal: A box that takes all keys until Escape. See [App layout in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/app-shells-on-terminal/component.json): Numbered panes at the left, one large pane at the right. Press a number, or type a colon and a name, to be there. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/app-shells-on-terminal/)
 
 ## Also consider
 
-- [Dialogs](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md): Let someone finish one short job without leaving the page.
-- [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md): View or edit one record without leaving the page.
-- [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
-- [Focus after a change](https://mj1618.github.io/handfeel-ui-library/index/types/keyboard-focus/focus-after-a-change.md): After delete, errors, load more or a new page, focus goes to the next thing.
+- [Dialogs](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs.md): Let someone finish one short job without leaving the page.
+- [Drawers and sheets](https://mj1618.github.io/handfeel-ux-library/index/types/drawers.md): View or edit one record without leaving the page.
+- [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
+- [Focus after a change](https://mj1618.github.io/handfeel-ux-library/index/types/keyboard-focus/focus-after-a-change.md): After delete, errors, load more or a new page, focus goes to the next thing.

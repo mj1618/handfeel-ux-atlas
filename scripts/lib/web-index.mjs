@@ -4,7 +4,7 @@ import path from 'node:path';
 import { webkit, listTypes, createRefs } from './web.mjs';
 import { ROOT, devices, usefulness, byUsefulness, USEFUL_BANDS } from './components.mjs';
 
-export const SITE = 'https://mj1618.github.io/handfeel-ui-library/';
+export const SITE = 'https://mj1618.github.io/handfeel-ux-library/';
 // Files may be half written, so nothing is taken for granted.
 const arr = (v) => (Array.isArray(v) ? v : []);
 const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
@@ -208,7 +208,7 @@ ${line(m.job ?? m.summary)}
 
 Read this page, choose, then open "Full behaviour" of the one option you take. ${!r ? 'Not tested yet.' : t.variants.every((v) => v.review) ? 'Tested by agents: results below.' : `Tested by agents: results below. Not tested yet: ${t.variants.filter((v) => !v.review).map((v) => v.id).join(', ')}.`}
 ${count(t.variants.length, 'option')}, most useful first.${usefulness(m) === null ? '' : ` Usefulness ${usefulness(m)} of 100, which is how likely a normal product needs this.`}${strings(m.aka).length ? ` Also called: ${strings(m.aka).map(line).join(', ')}.` : ''}
-Optional, if your user wants more certainty: [blind tests in the product](${SITE}skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](${SITE}skills/handfeel-ux-library/SKILL.md).
 ${block('Choose', decide)}${block('Compare', compare)}
 ## Options
 ${t.variants.map(short).join('')}${block('Pitfalls', bullets(m.pitfalls))}${block('Test results', results)}${block('On other devices', others)}${block('Often used with it', near)}

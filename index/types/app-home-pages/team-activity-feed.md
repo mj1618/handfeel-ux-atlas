@@ -3,7 +3,7 @@
 
 Shows what your colleagues changed since your last visit, by project.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Small teams spread over places and hours that must know each other’s decisions
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Awareness without a meeting; Says what it was before, so many posts need no opening; Questions are answered on the spot
 - Costs: Easy to spend the morning in; Own work is at the side, and on a phone below the whole feed; Only as good as the sentences your product can write
 - Seen in: Linear
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/team-activity-feed.html (add `?state=caught-up`, `?state=back-after-weeks`, `?state=first-day`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/team-activity-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/team-activity-feed-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/app-home-pages/team-activity-feed.html (add `?state=caught-up`, `?state=back-after-weeks`, `?state=first-day`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/app-home-pages/previews/team-activity-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/app-home-pages/previews/team-activity-feed-phone.jpg)
 
 ## Anatomy
 
@@ -77,17 +77,17 @@ One column, the faces stay. In a question the link stands on a line of its own a
 
 ## The same job elsewhere
 
-- phone: The summary after an absence, opened from one notification in the morning. See [While you were away summary](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
+- phone: The summary after an absence, opened from one notification in the morning. See [While you were away summary](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
 - email: The same text as a mail at 7 am, only on days when something changed.
 - voice: Read out as a list of sentences, with "reply" after each.
 
 ## Also consider
 
-- [While you were away summary](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
-- [Feed with new-posts button](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/stream-with-an-end.md) in Lists and feeds: New posts wait behind a button, and the end tells you that you are up to date.
-- [Written daily summary](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/the-day-in-sentences.md) in Dashboards: A few sentences say how the day went. Press a phrase to see the numbers.
-- [Feed pages](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md): See what the people and groups I follow have posted, answer, and know when I am up to date.
-- Alternative to [Three-column social layout](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/three-column-social-layout.md) in Feed pages: Groups at the left, the feed in the middle, events and people at the right.
+- [While you were away summary](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
+- [Feed with new-posts button](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/stream-with-an-end.md) in Lists and feeds: New posts wait behind a button, and the end tells you that you are up to date.
+- [Written daily summary](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/the-day-in-sentences.md) in Dashboards: A few sentences say how the day went. Press a phrase to see the numbers.
+- [Feed pages](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds.md): See what the people and groups I follow have posted, answer, and know when I am up to date.
+- Alternative to [Three-column social layout](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/three-column-social-layout.md) in Feed pages: Groups at the left, the feed in the middle, events and people at the right.
 
 ## Tested by agents, not by people
 

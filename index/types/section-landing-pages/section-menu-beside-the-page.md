@@ -3,7 +3,7 @@
 
 The menu of the area stays at the side; the first page explains how things work here.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/section-landing-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/section-landing-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Areas people read or work through page by page: handbooks, benefits, documentation, accounts
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: From page to page in one press, without going back; You always see where you are and what else there is; The landing page has room for what no single page says: days, rules, who to ask
 - Costs: Takes 230px from every page; The names stand alone, without a line; On a phone the menu is behind a button
 - Seen in: U.S. federal sites (USWDS side navigation)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/section-landing-pages/section-menu-beside-the-page.html (add `?state=page-open`, `?state=limited`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/section-landing-pages/previews/section-menu-beside-the-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/section-landing-pages/previews/section-menu-beside-the-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/section-landing-pages/section-menu-beside-the-page.html (add `?state=page-open`, `?state=limited`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/section-landing-pages/previews/section-menu-beside-the-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/section-landing-pages/previews/section-menu-beside-the-page-phone.jpg)
 
 ## Anatomy
 
@@ -66,14 +66,14 @@ A button across the top of every page, "Finance: all 16 pages" or "Finance: Bill
 
 ## The same job elsewhere
 
-- phone: A button on top opens the list of the area; the page stays full width. See [Hamburger menu](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/menu-drawer.md) in Phone navigation: A Menu button opens a panel from the side with every place in it.
-- tablet: The menu stays in landscape and hides behind a button in portrait. See [Three-pane layout](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/three-panes.md) in List with detail and split views: Folders, then the list, then the item, all side by side.
-- tv: The menu is a rail at the left that opens when it has the focus. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/)
+- phone: A button on top opens the list of the area; the page stays full width. See [Hamburger menu](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/menu-drawer.md) in Phone navigation: A Menu button opens a panel from the side with every place in it.
+- tablet: The menu stays in landscape and hides behind a button in portrait. See [Three-pane layout](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/three-panes.md) in List with detail and split views: Folders, then the list, then the item, all side by side.
+- tv: The menu is a rail at the left that opens when it has the focus. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
 - eink: A table of contents page, with the page number of each part.
 
 ## Also consider
 
-- [Icon rail with second panel](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/rail-and-panel.md) in Sidebars: A narrow strip picks the area, and a second column lists its pages.
-- [Sticky section navigation](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-section-navigation.md) in Breadcrumbs and page contents: A row of section links stays at the top and marks the section in view.
-- [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
-- [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
+- [Icon rail with second panel](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/rail-and-panel.md) in Sidebars: A narrow strip picks the area, and a second column lists its pages.
+- [Sticky section navigation](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/sticky-section-navigation.md) in Breadcrumbs and page contents: A row of section links stays at the top and marks the section in view.
+- [Documentation pages](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
+- [Settings with side menu](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.

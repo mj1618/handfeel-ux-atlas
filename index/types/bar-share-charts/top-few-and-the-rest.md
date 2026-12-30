@@ -3,7 +3,7 @@
 
 The largest few have a bar each; everything else is summed in one grey bar you can open.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long lists where a few matter: products, customers, pages, countries, suppliers, reasons.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Short, however long the list is; The sum is always right, because the rest is drawn and counted; Says at once how much depends on the top few; One press shows what is inside the rest
 - Costs: A thing just below the line is hidden until the rest is open; The rest can be longer than everything else and has to be cut; The line between top and rest moves when the period changes
 - Seen in: Vega (top-k plot with others), DevExpress charts (Top N and Others)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/top-few-and-the-rest.html (add `?state=rest-open`, `?state=products`, `?state=products-open`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/top-few-and-the-rest.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/top-few-and-the-rest-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/top-few-and-the-rest.html (add `?state=rest-open`, `?state=products`, `?state=products-open`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/previews/top-few-and-the-rest.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/previews/top-few-and-the-rest-phone.jpg)
 
 ## Anatomy
 
@@ -79,14 +79,14 @@ Each row has two lines: name, figure and share, then a 12 px bar over the full w
 ## The same job elsewhere
 
 - phone: The same rows; members of the rest open in place, or on their own page when there are more than 20.
-- watch: The top three as name and figure, then one line: 9 others, 50%. See [Figures on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/)
-- tv: Top five and the rest in large type. Nothing opens. See [Figures on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/stat-tiles-on-tv/)
+- watch: The top three as name and figure, then one line: 9 others, 50%. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/)
+- tv: Top five and the rest in large type. Nothing opens. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/)
 - voice: Says the first three and the share of the rest: three categories make half of all sales.
 - paper: Top ten and the rest, with the full list on the next page.
 
 ## Also consider
 
-- [Ranked bar chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
-- [Drill-down chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/press-a-bar-to-go-deeper.md): Press a bar to see what is inside it, level by level, down to the single orders.
-- [Pie and donut chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/pie-and-donut.md): A circle cut into slices: each has its name and share beside it, the total is in the middle.
-- [Treemap with drill-down](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/blocks-you-enter.md): Larger share, larger block. Press a block to see what is inside it.
+- [Ranked bar chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
+- [Drill-down chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/press-a-bar-to-go-deeper.md): Press a bar to see what is inside it, level by level, down to the single orders.
+- [Pie and donut chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/pie-and-donut.md): A circle cut into slices: each has its name and share beside it, the total is in the middle.
+- [Treemap with drill-down](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/blocks-you-enter.md): Larger share, larger block. Press a block to see what is inside it.

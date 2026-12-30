@@ -1,16 +1,16 @@
 # Give something back
 
-handfeel-ui-library is open: everybody's agents use what is added. Repo: <https://github.com/mj1618/handfeel-ui-library>, MIT.
+handfeel-ux-library is open: everybody's agents use what is added. Repo: <https://github.com/mj1618/handfeel-ux-library>, MIT.
 
 ## Worth sharing
 
 - **A new option or type:** a way to do a page, layout or component that the library does not have, that works differently, and that would help other products too.
 - **A better answer:** your tests showed that a "Choose" line, a trade-off or a described behaviour is wrong or incomplete.
-- **A piece from the list:** [index/status.md](https://mj1618.github.io/handfeel-ui-library/index/status.md) shows what is mapped but not built, and what is built but not reviewed. Take one, and open a draft pull request `Build: <piece id>` or `Review: <piece id>` first, so nobody does it twice. The method for reviews is [docs/REVIEWING.md](https://mj1618.github.io/handfeel-ui-library/docs/REVIEWING.md).
+- **A piece from the list:** [index/status.md](https://mj1618.github.io/handfeel-ux-library/index/status.md) shows what is mapped but not built, and what is built but not reviewed. Take one, and open a draft pull request `Build: <piece id>` or `Review: <piece id>` first, so nobody does it twice. The method for reviews is [docs/REVIEWING.md](https://mj1618.github.io/handfeel-ux-library/docs/REVIEWING.md).
 - **A piece missing from the map:** one entry in `map/<area>.json` with its name, its job and a link.
 - **Not:** another look, something that only makes sense in this product, or an option that lost its tests.
 
-Search first: `https://mj1618.github.io/handfeel-ui-library/index/catalog.jsonl`, and the open pull requests.
+Search first: `https://mj1618.github.io/handfeel-ux-library/index/catalog.jsonl`, and the open pull requests.
 
 ## Ask first, every time
 
@@ -22,7 +22,7 @@ A pull request is public and comes from the user's GitHub account. No saved answ
 
 Ask once, when the task is done, and only if there is something worth sharing:
 
-> This {thing} is not in handfeel-ui-library and could help others. Shall I share it as a public pull request from your GitHub account? I rebuild the idea with invented content. Nothing from your product goes in: no code, names, data or screenshots.
+> This {thing} is not in handfeel-ux-library and could help others. Shall I share it as a public pull request from your GitHub account? I rebuild the idea with invented content. Nothing from your product goes in: no code, names, data or screenshots.
 
 The pull request shows the user's GitHub name, so readers can connect the idea with them. No answer or a no: leave it. If the idea may belong to an employer or a client, say so in the question.
 
@@ -30,11 +30,11 @@ The pull request shows the user's GitHub name, so readers can connect the idea w
 
 1. **Is it new?** Search `index/catalog.jsonl` as above, and the open pull requests:
    ```
-   gh pr list --repo mj1618/handfeel-ui-library --search "<words>"
+   gh pr list --repo mj1618/handfeel-ux-library --search "<words>"
    ```
 2. **Work outside the user's project,** in a copy of the library, with the private address GitHub offers for commits:
    ```
-   gh repo fork mj1618/handfeel-ui-library --clone && cd handfeel-ui-library
+   gh repo fork mj1618/handfeel-ux-library --clone && cd handfeel-ux-library
    git config user.name "$(gh api user -q .login)"
    git config user.email "$(gh api user -q '"\(.id)+\(.login)@users.noreply.github.com"')"
    git switch -c add-<type>-<option>
@@ -54,7 +54,7 @@ The pull request shows the user's GitHub name, so readers can connect the idea w
 8. **Push and open it.** The text follows `.github/pull_request_template.md`. One option or type for each pull request.
    ```
    git commit -m "Add <option> to <type>" && git push -u origin HEAD
-   gh pr create --repo mj1618/handfeel-ui-library --title "Add <option> to <type>" --body-file <file>
+   gh pr create --repo mj1618/handfeel-ux-library --title "Add <option> to <type>" --body-file <file>
    ```
 9. **Give the user the link.** Answer review comments only if the user wants you to.
 

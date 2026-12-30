@@ -3,7 +3,7 @@
 
 10% get email A, 10% get B, and the other 80% get the winner a few hours later.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/experiments-rollouts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/experiments-rollouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Newsletters and offers to more than about 5,000 people, where the answer is needed the same day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Most people get the better email; The whole flow is one bar; Runs by itself, and asks when it is too close
 - Costs: The rest get it hours later; A few hours favour people who read at once; A small list ends in a tie
 - Seen in: Mailchimp
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/experiments-rollouts/email-test-winner.html (add `?state=testing`, `?state=winner-sent`, `?state=too-close`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/experiments-rollouts/previews/email-test-winner.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/experiments-rollouts/previews/email-test-winner-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/experiments-rollouts/email-test-winner.html (add `?state=testing`, `?state=winner-sent`, `?state=too-close`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/experiments-rollouts/previews/email-test-winner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/experiments-rollouts/previews/email-test-winner-phone.jpg)
 
 ## Anatomy
 
@@ -78,6 +78,6 @@ The bar stays in proportion, with its three labels in one row below. A bar at th
 
 ## Also consider
 
-- [A/B test setup](https://mj1618.github.io/handfeel-ui-library/index/types/experiments-rollouts/ab-test-setup.md): Set two versions, their shares, what decides and how long, with the test in words beside it.
-- [Campaign checklist setup](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns/who-what-when.md) in Email campaigns and sequences: One page with five parts, To, From, Subject, Email, Send time, each marked ready or missing.
-- [Approve and send](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns/standby-then-go.md) in Email campaigns and sequences: Approve first, then send in a separate step that starts slowly and can be stopped.
+- [A/B test setup](https://mj1618.github.io/handfeel-ux-library/index/types/experiments-rollouts/ab-test-setup.md): Set two versions, their shares, what decides and how long, with the test in words beside it.
+- [Campaign checklist setup](https://mj1618.github.io/handfeel-ux-library/index/types/campaigns/who-what-when.md) in Email campaigns and sequences: One page with five parts, To, From, Subject, Email, Send time, each marked ready or missing.
+- [Approve and send](https://mj1618.github.io/handfeel-ux-library/index/types/campaigns/standby-then-go.md) in Email campaigns and sequences: Approve first, then send in a separate step that starts slowly and can be stopped.

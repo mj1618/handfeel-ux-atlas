@@ -3,7 +3,7 @@
 
 A few words stand on the photo, with a dark fade or a box behind them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/images.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/images.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Category tiles, banners, covers and heroes with a title and one line
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Picture and message are seen as one thing; Takes less room than text below a picture; The whole tile is one large target
 - Costs: Covers part of the photo; Must stay readable on every photo, also a white one; Long titles hide more of the picture
 - Seen in: WordPress has it as the Cover block, with an overlay, NN/g compares overlays, fades, blur and boxes on shop and travel sites
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/images/text-over-image.html (add `?state=bright-photo`, `?state=long-title`, `?state=photo-missing`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/images/previews/text-over-image.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/images/previews/text-over-image-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/images/text-over-image.html (add `?state=bright-photo`, `?state=long-title`, `?state=photo-missing`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/images/previews/text-over-image.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/images/previews/text-over-image-phone.jpg)
 
 ## Anatomy
 
@@ -75,8 +75,8 @@ One tile below the other, 260 px high, title 24 px. Longer text goes below the p
 
 ## Also consider
 
-- [Image with caption and credit](https://mj1618.github.io/handfeel-ui-library/index/types/images/image-with-caption.md): A line below or beside the picture explains it, and a quieter one names who made it.
-- [Text-only hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/words-first.md) in Hero sections: One very large sentence, a line under it and one button. No picture at all.
-- [Soft light and colour hero](https://mj1618.github.io/handfeel-ui-library/index/types/hero-designs/gradient-light-hero.md) in Hero designs: The colours are light from one opening in a wall, and the whole page is lit by it.
-- [Clickable card](https://mj1618.github.io/handfeel-ui-library/index/types/cards/clickable-card.md) in Cards and containers: The whole card is one link; buttons and menus on it still work by themselves.
-- Alternative to [Different crop per screen](https://mj1618.github.io/handfeel-ui-library/index/types/images/crop-per-screen.md): Wide on a computer, close-up on a phone, so the main thing stays large.
+- [Image with caption and credit](https://mj1618.github.io/handfeel-ux-library/index/types/images/image-with-caption.md): A line below or beside the picture explains it, and a quieter one names who made it.
+- [Text-only hero](https://mj1618.github.io/handfeel-ux-library/index/types/heroes/words-first.md) in Hero sections: One very large sentence, a line under it and one button. No picture at all.
+- [Soft light and colour hero](https://mj1618.github.io/handfeel-ux-library/index/types/hero-designs/gradient-light-hero.md) in Hero designs: The colours are light from one opening in a wall, and the whole page is lit by it.
+- [Clickable card](https://mj1618.github.io/handfeel-ux-library/index/types/cards/clickable-card.md) in Cards and containers: The whole card is one link; buttons and menus on it still work by themselves.
+- Alternative to [Different crop per screen](https://mj1618.github.io/handfeel-ux-library/index/types/images/crop-per-screen.md): Wide on a computer, close-up on a phone, so the main thing stays large.

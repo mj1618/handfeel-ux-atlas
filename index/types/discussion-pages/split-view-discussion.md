@@ -3,7 +3,7 @@
 
 All answers in a list on the left; the one you pick is open on the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Courses, reviews and internal discussions at a desk: long answers that are compared, marked or worked through.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: An overview of all answers while you read one; You can look at other answers while you write yours; What is new shows as a count in the list
 - Costs: Half the width goes to the list; Two places that scroll; New posts are spread over the answers: 4 presses for 9; On a phone nothing is left of the idea
 - Seen in: Canvas Discussions (split screen view)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/split-view-discussion.html (add `?state=question`, `?state=answer-open`, `?state=writing`, `?state=closed`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/split-view-discussion.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/split-view-discussion-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/discussion-pages/split-view-discussion.html (add `?state=question`, `?state=answer-open`, `?state=writing`, `?state=closed`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/discussion-pages/previews/split-view-discussion.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/discussion-pages/previews/split-view-discussion-phone.jpg)
 
 ## Anatomy
 
@@ -86,14 +86,14 @@ The list is the page. A press opens an answer as its own page with "All answers"
 
 - phone: A list and a page for each answer.
 - tablet: Lying down as here with a list of 320 px; upright like a phone.
-- foldable: The list on one half, the open answer on the other. See [Inbox on a foldable phone](https://mj1618.github.io/handfeel-ui-library/components/foldable/mail-inbox-on-foldable/component.json): Flat: list and message side by side. Half folded on a table: read on the upper half, act and type on the lower. [Demo](https://mj1618.github.io/handfeel-ui-library/components/foldable/mail-inbox-on-foldable/)
+- foldable: The list on one half, the open answer on the other. See [Inbox on a foldable phone](https://mj1618.github.io/handfeel-ux-library/components/foldable/mail-inbox-on-foldable/component.json): Flat: list and message side by side. Half folded on a table: read on the upper half, act and type on the lower. [Demo](https://mj1618.github.io/handfeel-ux-library/components/foldable/mail-inbox-on-foldable/)
 
 ## Also consider
 
-- [Best answer first (Q&A)](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/best-answer-first.md): The accepted answer comes right under the question, the others follow by votes.
-- [Nested replies](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/nested-replies.md): Each reply is indented under the post it answers, and branches fold away.
-- [Three-pane inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/three-pane.md) in Inbox pages: Folders, message list and the open message sit side by side.
-- Alternative to [Channel with topics](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/topics-in-a-channel.md) in Conversations and threads: Every message belongs to a named topic; read one topic at a time.
+- [Best answer first (Q&A)](https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages/best-answer-first.md): The accepted answer comes right under the question, the others follow by votes.
+- [Nested replies](https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages/nested-replies.md): Each reply is indented under the post it answers, and branches fold away.
+- [Three-pane inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/three-pane.md) in Inbox pages: Folders, message list and the open message sit side by side.
+- Alternative to [Channel with topics](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/topics-in-a-channel.md) in Conversations and threads: Every message belongs to a named topic; read one topic at a time.
 
 ## Tested by agents, not by people
 

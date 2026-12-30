@@ -3,7 +3,7 @@
 
 Shows how each person gets in: added, through the project, or by working here.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs.md
 Rebuild it with the product's own components. 
 
 - Best for: Files and records in folders, projects or teams, where people get access without being invited to the item.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers why can she still see this; Closing one way shows what is left; Check any person by name
 - Costs: More to understand than a list; Needs rights to be worked out on the server; Rarely opened by most people; Closes ways in, but does not change one person’s role
 - Seen in: OneDrive and SharePoint (people, groups and links), Google Drive (access from the folder), Notion (access from the page above)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/where-access-comes-from.html (add `?state=project`, `?state=person`, `?state=still-in`, `?state=closed`, `?state=project-off`, `?state=searching`, `?state=nobody`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/where-access-comes-from.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/where-access-comes-from-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/share-dialogs/where-access-comes-from.html (add `?state=project`, `?state=person`, `?state=still-in`, `?state=closed`, `?state=project-off`, `?state=searching`, `?state=nobody`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/share-dialogs/previews/where-access-comes-from.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/share-dialogs/previews/where-access-comes-from-phone.jpg)
 
 ## Anatomy
 
@@ -89,10 +89,10 @@ A sheet from the bottom that keeps its height while you search. A person opens a
 
 ## Also consider
 
-- [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md): Add names, choose view, comment or edit, and see everyone who has access.
-- [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/directory-groups.md) in Team members and invitations: Give each company directory group a role. People come, change and go with the group.
-- [Member page with access by location](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/member-page.md) in Team members and invitations: Open one person, set what they may do in each location, then save.
-- Alternative to [Access that pauses when unused](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/pauses-when-unused.md): Shows when each person last opened it. After 90 days without use, access pauses.
+- [Invite people with roles](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/people-and-roles.md): Add names, choose view, comment or edit, and see everyone who has access.
+- [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/directory-groups.md) in Team members and invitations: Give each company directory group a role. People come, change and go with the group.
+- [Member page with access by location](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/member-page.md) in Team members and invitations: Open one person, set what they may do in each location, then save.
+- Alternative to [Access that pauses when unused](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/pauses-when-unused.md): Shows when each person last opened it. After 90 days without use, access pauses.
 
 ## Tested by agents, not by people
 

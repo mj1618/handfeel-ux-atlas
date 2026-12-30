@@ -3,7 +3,7 @@
 
 Your problems on top, then what others are on, what recovers by itself, and what is coming up.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/alert-watch.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this library, not seen in a product yet. Alert lists sort by severity and show the owner as a column, so each person reads every row to find out whether it is their turn. Here the owner is the order, and “recovering by itself” and “coming up” are owners too. The closest are the acknowledged state in PagerDuty and saved searches by owner in Opsgenie. It fails if problems are not passed on, or if someone takes a problem and does nothing: that is why each hand-over ends at a time.
@@ -12,8 +12,8 @@ A new idea of this library, not seen in a product yet. Alert lists sort by sever
 - Avoid when: One person handles all alerts, or a rota decides who is called.
 - Gains: Answers “do I have to do something?” in the first line; Each of your problems has the button that solves it; Nothing is forgotten: every hand-over has a time
 - Costs: A severe problem can stand low, because somebody has it; Every kind of alert needs a known next step; People have to pass things on, or the groups are wrong
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/alert-watch/whose-move.html (add `?state=nothing-yours`, `?state=returned`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/alert-watch/previews/whose-move.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/alert-watch/previews/whose-move-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/alert-watch/whose-move.html (add `?state=nothing-yours`, `?state=returned`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/alert-watch/previews/whose-move.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/alert-watch/previews/whose-move-phone.jpg)
 
 ## Anatomy
 
@@ -74,13 +74,13 @@ One column in the same order. The two buttons of your problems share the width. 
 ## The same job elsewhere
 
 - phone: Only your group opens, the others are one line each.
-- watch: Your first problem, with its button and Pass on. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/notification-centres-on-watch/)
+- watch: Your first problem, with its button and Pass on. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/)
 - tv: For a shared office screen: a column for each person.
 
 ## Also consider
 
-- [Alert list with severity](https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch/alert-list.md): A table of open problems, worst first. Acknowledge one, solve it, then resolve it.
-- [Shared queue with claim](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/take-the-next.md) in Work queues and triage: A team works from one list. Take one, and your name on it tells the others.
-- [Task-first dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
-- [Next best action cards](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/do-this-next.md) in To-do cards and insights: Each card names one thing to do, why, and a button that does it.
-- Alternative to [Team notification recipients](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/team-recipients.md) in Notification preferences: Each work event with the people who are really told about it, and a warning when it is nobody.
+- [Alert list with severity](https://mj1618.github.io/handfeel-ux-library/index/types/alert-watch/alert-list.md): A table of open problems, worst first. Acknowledge one, solve it, then resolve it.
+- [Shared queue with claim](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/take-the-next.md) in Work queues and triage: A team works from one list. Take one, and your name on it tells the others.
+- [Task-first dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
+- [Next best action cards](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/do-this-next.md) in To-do cards and insights: Each card names one thing to do, why, and a button that does it.
+- Alternative to [Team notification recipients](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/team-recipients.md) in Notification preferences: Each work event with the people who are really told about it, and a warning when it is nobody.

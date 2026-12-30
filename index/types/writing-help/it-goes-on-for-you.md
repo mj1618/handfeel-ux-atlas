@@ -3,7 +3,7 @@
 
 Grey words finish your sentence; Tab takes them, typing on ignores them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/writing-help.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/writing-help.md
 Rebuild it with the product's own components. 
 
 - Best for: People at a keyboard who write the same kind of text all day: support, sales, listings.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Saves typing without leaving the line; Ignoring it takes no action at all; Nothing to learn but Tab
 - Costs: Easy to take without reading; Pulls everybody towards the same sentences; Tab no longer leaves the field while words are offered
 - Seen in: Gmail, Google Docs, Visual Studio Code
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/it-goes-on-for-you.html (add `?state=one-word-taken`, `?state=taken`, `?state=ignored`, `?state=nothing-known`, `?state=empty`, `?state=off`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/previews/it-goes-on-for-you.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/writing-help/previews/it-goes-on-for-you-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/writing-help/it-goes-on-for-you.html (add `?state=one-word-taken`, `?state=taken`, `?state=ignored`, `?state=nothing-known`, `?state=empty`, `?state=off`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/writing-help/previews/it-goes-on-for-you.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/writing-help/previews/it-goes-on-for-you-phone.jpg)
 
 ## Anatomy
 
@@ -77,15 +77,15 @@ No Tab key there, so Take it and One word are buttons under the text, and a swip
 ## The same job elsewhere
 
 - phone: Buttons under the text or words above the keyboard, because there is no Tab key.
-- desktop: In a table: grey values for the rest of the column, taken with Enter. See [Fill by Example Column](https://mj1618.github.io/handfeel-ui-library/components/desktop/fill-by-example-column/component.json): Type one or two examples of the result you want and the rest of the column appears in grey; press Enter to accept. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/fill-by-example-column/)
+- desktop: In a table: grey values for the rest of the column, taken with Enter. See [Fill by Example Column](https://mj1618.github.io/handfeel-ux-library/components/desktop/fill-by-example-column/component.json): Type one or two examples of the result you want and the rest of the column appears in grey; press Enter to accept. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/fill-by-example-column/)
 - terminal: The rest of an earlier command in grey after the cursor, taken with the right arrow.
 
 ## Also consider
 
-- [Saved replies](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.
-- [Slash menu](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
-- [Write with AI button](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/write-with-ai-button.md): Press a button in an empty field, give a few words, and get a draft to use or discard.
-- Alternative to [Your notes, completed by AI](https://mj1618.github.io/handfeel-ui-library/index/types/meeting-notes/your-notes-completed-by-ai.md) in Meeting notes and action items: You type key words. Afterwards each is filled in from the transcript, in a lighter colour.
+- [Saved replies](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.
+- [Slash menu](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
+- [Write with AI button](https://mj1618.github.io/handfeel-ux-library/index/types/writing-help/write-with-ai-button.md): Press a button in an empty field, give a few words, and get a draft to use or discard.
+- Alternative to [Your notes, completed by AI](https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes/your-notes-completed-by-ai.md) in Meeting notes and action items: You type key words. Afterwards each is filled in from the transcript, in a lighter colour.
 
 ## Tested by agents, not by people
 

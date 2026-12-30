@@ -3,7 +3,7 @@
 
 A bar says who manages the settings. Each fixed one has a lock, a reason and Ask.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/company-defaults.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/company-defaults.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Groups with several companies, schools, and products with rules set by an IT team.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The value stays readable; A reason and a name instead of a dead control; Asking is two lines, sent to the right person
 - Costs: Somebody has to write the reasons; Administrators get requests; Names go out of date
 - Seen in: Chrome: "Managed by your organization" and a list of rules, Android Enterprise, Windows and Zoom: settings locked by an administrator
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/company-defaults/managed-setting-notice.html (add `?state=whole-page`, `?state=asked`, `?state=no-contact`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/company-defaults/previews/managed-setting-notice.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/company-defaults/previews/managed-setting-notice-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/managed-setting-notice.html (add `?state=whole-page`, `?state=asked`, `?state=no-contact`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/previews/managed-setting-notice.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/previews/managed-setting-notice-phone.jpg)
 
 ## Anatomy
 
@@ -75,6 +75,6 @@ Bar with the button under the text. Value, reason and Ask under the name. The di
 
 ## Also consider
 
-- [Inherited settings with overrides](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
-- [Roles and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md): Decide who may see and do what, and check that it is right.
-- [Changed setting with reset](https://mj1618.github.io/handfeel-ui-library/index/types/company-defaults/changed-setting-reset.md): A dot marks what was changed. Under it stands the default, with Reset beside it.
+- [Inherited settings with overrides](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
+- [Roles and permissions](https://mj1618.github.io/handfeel-ux-library/index/types/permissions.md): Decide who may see and do what, and check that it is right.
+- [Changed setting with reset](https://mj1618.github.io/handfeel-ux-library/index/types/company-defaults/changed-setting-reset.md): A dot marks what was changed. Under it stands the default, with Reset beside it.

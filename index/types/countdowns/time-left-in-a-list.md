@@ -3,7 +3,7 @@
 
 Each row says how long is left or how late it is, and the most urgent one is on top.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/countdowns.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/countdowns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Support tickets, orders to pack, approvals, repairs: work with a promised time
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The next thing to do is always the first row; Late ones keep counting instead of vanishing; A pause is fair to the person who waits for the customer
 - Costs: A column of red wears people out if the promises are too tight; Needs rules for pauses and working hours
 - Seen in: Zendesk shows the target that is closest to being missed, and pauses some while the customer has to answer
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/countdowns/time-left-in-a-list.html (add `?state=none-late`, `?state=nothing-left`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/countdowns/previews/time-left-in-a-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/countdowns/previews/time-left-in-a-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/countdowns/time-left-in-a-list.html (add `?state=none-late`, `?state=nothing-left`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/countdowns/previews/time-left-in-a-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/countdowns/previews/time-left-in-a-list-phone.jpg)
 
 ## Anatomy
 
@@ -70,13 +70,13 @@ Each row becomes a card: the ticket on top, the time left below it and the butto
 
 ## The same job elsewhere
 
-- phone: The table as cards, the most urgent first. See [Tables on small screens](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
+- phone: The table as cards, the most urgent first. See [Tables on small screens](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
 - tv: A wall screen: only late and soon, large.
 - watch: A buzz 10 minutes before the next one is late.
 - terminal: A column that sorts by the minutes left.
 
 ## Also consider
 
-- [Deadline as text](https://mj1618.github.io/handfeel-ui-library/index/types/countdowns/deadline-as-text.md): A sentence with the day and the time left: Due Friday 8 January, in 11 days.
-- [Support inboxes and tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
-- [Watch status with review date](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/watching-with-a-plan.md) in Status badges and tags: Says what is watched and until when. Then it changes to Decide now.
+- [Deadline as text](https://mj1618.github.io/handfeel-ux-library/index/types/countdowns/deadline-as-text.md): A sentence with the day and the time left: Due Friday 8 January, in 11 days.
+- [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
+- [Watch status with review date](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/watching-with-a-plan.md) in Status badges and tags: Says what is watched and until when. Then it changes to Decide now.

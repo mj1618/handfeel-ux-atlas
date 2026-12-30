@@ -3,7 +3,7 @@
 
 Press a bar for a menu: see its records, zoom in to days, or break it down.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/chart-controls.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Curious people with an open question: owners, analysts, support leads
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: All next questions in one place; Goes as deep as needed, with a trail back; The normal chart stays clean
 - Costs: One press more than a panel; Nobody sees the menu before they press
 - Seen in: Metabase, Amplitude
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/chart-controls/drill-through-menu.html (add `?state=broken-down`, `?state=three-steps-in`, `?state=records-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/chart-controls/previews/drill-through-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/chart-controls/previews/drill-through-menu-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/drill-through-menu.html (add `?state=broken-down`, `?state=three-steps-in`, `?state=records-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/drill-through-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-controls/previews/drill-through-menu-phone.jpg)
 
 ## Anatomy
 
@@ -77,7 +77,7 @@ The menu comes up from below. The records are a sheet with a card per order. The
 
 ## Also consider
 
-- [Records in a side panel](https://mj1618.github.io/handfeel-ui-library/index/types/chart-controls/records-side-panel.md): Press a bar and its orders open beside the chart, which stays usable.
-- [Drill-down chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/press-a-bar-to-go-deeper.md) in Bar and share charts: Press a bar to see what is inside it, level by level, down to the single orders.
-- [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md): Let people see what they can do with something, and do it.
-- Alternative to [Break down by menu](https://mj1618.github.io/handfeel-ui-library/index/types/chart-controls/break-down-by.md): One menu splits the bars by channel, product, country or device; press a part to look inside.
+- [Records in a side panel](https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls/records-side-panel.md): Press a bar and its orders open beside the chart, which stays usable.
+- [Drill-down chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/press-a-bar-to-go-deeper.md) in Bar and share charts: Press a bar to see what is inside it, level by level, down to the single orders.
+- [Menus](https://mj1618.github.io/handfeel-ux-library/index/types/menus.md): Let people see what they can do with something, and do it.
+- Alternative to [Break down by menu](https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls/break-down-by.md): One menu splits the bars by channel, product, country or device; press a part to look inside.

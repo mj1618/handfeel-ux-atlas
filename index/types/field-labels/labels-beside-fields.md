@@ -3,7 +3,7 @@
 
 Labels stand in a column on the left, the fields in a column on the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/field-labels.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/field-labels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Settings and record forms with many short, known fields that people look over and change on a desktop.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: All labels can be run down in one look; A fifth shorter than labels above with hints, about a third without; Hint and error have the line under the field to themselves
 - Costs: Needs 480 px or more, so a phone gets another layout; Long labels wrap or make the gap wider; Labels on the left can be far from their field; Two looks for each field instead of one
 - Seen in: Ant Design (horizontal is the default form), PatternFly (horizontal form, only when height is short), System settings on desktop computers
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/field-labels/labels-beside-fields.html (add `?state=many-fields`, `?state=with-errors`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/field-labels/previews/labels-beside-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/field-labels/previews/labels-beside-fields-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/field-labels/labels-beside-fields.html (add `?state=many-fields`, `?state=with-errors`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/field-labels/previews/labels-beside-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/field-labels/previews/labels-beside-fields-phone.jpg)
 
 ## Anatomy
 
@@ -67,12 +67,12 @@ Labels go above the fields. There is only one arrangement left, so left or right
 
 ## The same job elsewhere
 
-- phone: Label above the field, or a settings row with the value at the right that opens a page. See [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
+- phone: Label above the field, or a settings row with the value at the right that opens a page. See [Settings pages](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
 - tv: A list of settings with the value at the right end; the field opens on its own.
 
 ## Also consider
 
-- [Label and hint above](https://mj1618.github.io/handfeel-ui-library/index/types/field-labels/label-and-hint-above.md): Label, one line of help, then the field. Both stay visible while you type.
-- [Grouped description list](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
-- [Form with section descriptions](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/explained-sections.md) in Form layouts: Each group has a short explanation on the left and its fields on the right.
-- [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
+- [Label and hint above](https://mj1618.github.io/handfeel-ux-library/index/types/field-labels/label-and-hint-above.md): Label, one line of help, then the field. Both stay visible while you type.
+- [Grouped description list](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
+- [Form with section descriptions](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/explained-sections.md) in Form layouts: Each group has a short explanation on the left and its fields on the right.
+- [Settings pages](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.

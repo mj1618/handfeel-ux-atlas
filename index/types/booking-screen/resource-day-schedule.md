@@ -3,7 +3,7 @@
 
 One column per person or room over the day, with the waiting list beside it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to eight people, rooms, chairs or courts, and somebody who answers the phone and fills gaps
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Free time is as visible as booked time, and says who could take it; A move is checked against person, room, hours and lunch before anybody hears of it; One panel for bookings, gaps, moves and the waiting list
 - Costs: The most work of the five: grid, dragging, clash rules, a way without dragging; More than eight columns get too narrow and need a filter; Names are small, so greeting somebody from it is slow; The longest wait has to be found by comparing small lines, on a phone person by person
 - Seen in: Cliniko calendar (one column per practitioner, wait list), Jobber schedule (day by person, unscheduled drawer), Jane schedule (panel for the chosen appointment)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/resource-day-schedule.html (add `?state=booking`, `?state=gap`, `?state=move`, `?state=clash`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/resource-day-schedule.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/booking-screen/previews/resource-day-schedule-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/booking-screen/resource-day-schedule.html (add `?state=booking`, `?state=gap`, `?state=move`, `?state=clash`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/booking-screen/previews/resource-day-schedule.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/booking-screen/previews/resource-day-schedule-phone.jpg)
 
 ## Anatomy
 
@@ -82,22 +82,22 @@ One person at a time. A row of faces with their free time switches between them.
 
 ## The same job elsewhere
 
-- phone: One person’s day as a column or a list. Moving goes through a list of free times. See [Agenda list](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
-- tablet: All columns in landscape with the panel as a drawer. Press and hold before dragging. See [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
+- phone: One person’s day as a column or a list. Moving goes through a list of free times. See [Agenda list](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
+- tablet: All columns in landscape with the panel as a drawer. Press and hold before dragging. See [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
 - desktop: The same page in a window, open all day beside the phone.
-- watch: For the person who treats: only who is next, and whether they are here. See [List on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/)
-- tv: A screen in the staff room shows the board, not the grid. Names would be too small. See [Visit status board](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/visit-status-board.md): Four columns from Expected to To pay show where everybody is and how long they wait.
+- watch: For the person who treats: only who is next, and whether they are here. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
+- tv: A screen in the staff room shows the board, not the grid. Names would be too small. See [Visit status board](https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen/visit-status-board.md): Four columns from Expected to To pay show where everybody is and how long they wait.
 
 ## Also consider
 
-- [Week time grid](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/week-with-hours.md) in Calendars: Days side by side, hours down the side; draw a box to add an event.
-- [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
-- [Visit status board](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/visit-status-board.md): Four columns from Expected to To pay show where everybody is and how long they wait.
-- [Front desk check-in list](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/front-desk.md): A large list of who comes next, with Here, Form and Paid as buttons in each row.
-- [Staff columns day view](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/staff-columns-day.md) in Team and resource planners: The appointment book: a column per person, hours down the side. Press a free time to book it.
-- Alternative to [Staff day timeline](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/people-across-the-day.md) in Team and resource planners: A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
-- Alternative to [Rooms and hours grid](https://mj1618.github.io/handfeel-ui-library/index/types/seat-maps/rooms-and-hours-grid.md) in Seat, desk and room finders: Rooms down the side, hours across; press or drag in a gap to book it.
-- Alternative to [Next-day confirmation list](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/next-day-confirmation-list.md): Tomorrow’s bookings that are not certain yet, with a call card for each person.
+- [Week time grid](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/week-with-hours.md) in Calendars: Days side by side, hours down the side; draw a box to add an event.
+- [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
+- [Visit status board](https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen/visit-status-board.md): Four columns from Expected to To pay show where everybody is and how long they wait.
+- [Front desk check-in list](https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen/front-desk.md): A large list of who comes next, with Here, Form and Paid as buttons in each row.
+- [Staff columns day view](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/staff-columns-day.md) in Team and resource planners: The appointment book: a column per person, hours down the side. Press a free time to book it.
+- Alternative to [Staff day timeline](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/people-across-the-day.md) in Team and resource planners: A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
+- Alternative to [Rooms and hours grid](https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps/rooms-and-hours-grid.md) in Seat, desk and room finders: Rooms down the side, hours across; press or drag in a gap to book it.
+- Alternative to [Next-day confirmation list](https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen/next-day-confirmation-list.md): Tomorrow’s bookings that are not certain yet, with a call card for each person.
 
 ## Tested by agents, not by people
 

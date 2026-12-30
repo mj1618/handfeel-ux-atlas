@@ -3,7 +3,7 @@
 
 Fill in fields at the left and see the real page change at the right; click the page to find a field.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/content-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Many pages of one kind with a set design: customer stories, landing pages, products, events, staff
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The design cannot be broken; Nobody has to guess which field is which part of the page; The same content can feed the site, the app and an email
 - Costs: Every kind of page needs its fields defined first; The preview must run on your real site; Needs a wide screen, or switching to and fro
 - Seen in: Sanity, Storyblok
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/content-screen/fields-beside-live-preview.html (add `?state=field-chosen`, `?state=phone-preview`, `?state=quote-missing`, `?state=what-changed`, `?state=published`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/content-screen/previews/fields-beside-live-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/content-screen/previews/fields-beside-live-preview-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/content-screen/fields-beside-live-preview.html (add `?state=field-chosen`, `?state=phone-preview`, `?state=quote-missing`, `?state=what-changed`, `?state=published`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/content-screen/previews/fields-beside-live-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/content-screen/previews/fields-beside-live-preview-phone.jpg)
 
 ## Anatomy
 
@@ -84,8 +84,8 @@ Fields and Preview are two pages with a switch at the bottom. A press on the pre
 
 ## Also consider
 
-- [Article editor with comments](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen/article-editor-with-comments.md): The text in the middle, comments and checks beside it, and Schedule at the top.
-- [Section-based page builder](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/section-builder.md) in Page builders and publishing: Build a page from ready sections: a list at the left, the page in the middle, settings at the right.
-- [Inline visual editing](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/inline-editing.md) in Page builders and publishing: Press a text or picture on the finished page and change it right there. The design stays locked.
-- [Guided template editor](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/guided-template.md) in Text and block editors: The headings are there; each asks a question, and your answer becomes the text.
-- [Markdown editor with preview](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/markdown-with-preview.md) in Text and block editors: Type plain text with symbols such as ## on the left, and see the page on the right.
+- [Article editor with comments](https://mj1618.github.io/handfeel-ux-library/index/types/content-screen/article-editor-with-comments.md): The text in the middle, comments and checks beside it, and Schedule at the top.
+- [Section-based page builder](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/section-builder.md) in Page builders and publishing: Build a page from ready sections: a list at the left, the page in the middle, settings at the right.
+- [Inline visual editing](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/inline-editing.md) in Page builders and publishing: Press a text or picture on the finished page and change it right there. The design stays locked.
+- [Guided template editor](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/guided-template.md) in Text and block editors: The headings are there; each asks a question, and your answer becomes the text.
+- [Markdown editor with preview](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/markdown-with-preview.md) in Text and block editors: Type plain text with symbols such as ## on the left, and see the page on the right.

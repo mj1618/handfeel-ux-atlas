@@ -3,7 +3,7 @@
 
 Name a person and a day in a comment; it stays on their list until it is done.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comments.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/comments.md
 Rebuild it with the product's own components. 
 
 - Best for: Reviews with a deadline, handovers, month end: comments that ask for something.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everybody sees at once what waits for them; Whoever asked sees who is late, and can remind them with one press; No second tool, no copying from comment to task
 - Costs: One more list to look at; Small talk gets a due date if the tick is set carelessly; Only one person can have it, so work for two needs two comments
 - Seen in: Google Docs (action items), Asana (feedback on an image becomes a subtask)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/comment-with-a-job.html (add `?state=writing`, `?state=given`, `?state=done`, `?state=all-done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/comment-with-a-job.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/comment-with-a-job-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/comments/comment-with-a-job.html (add `?state=writing`, `?state=given`, `?state=done`, `?state=all-done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/comments/previews/comment-with-a-job.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/comments/previews/comment-with-a-job-phone.jpg)
 
 ## Anatomy
 
@@ -83,13 +83,13 @@ The same list. The day stands above the comment instead of at its right. "Give t
 
 ## Also consider
 
-- [Comment thread](https://mj1618.github.io/handfeel-ui-library/index/types/comments/under-the-record.md): A list of comments under the page, oldest first, with one level of replies.
-- [Chat with open questions on top](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/open-questions.md) in Conversations and threads: Questions to you stay on top of the chat until you answer them.
-- [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
-- [Before and after for each comment](https://mj1618.github.io/handfeel-ui-library/index/types/comments/before-and-after-check.md): A new version comes back: each comment shows its spot before and after. Say right or not yet.
-- Alternative to [Pinned annotations](https://mj1618.github.io/handfeel-ui-library/index/types/comments/on-the-exact-spot.md): Click a spot on a picture or page to leave a numbered pin with a comment.
-- Alternative to [Task assigned to an agent](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/agent-as-assignee.md) in Agents at work: Pick the assistant as the assignee of a task. It reports and asks in the task’s comments.
-- Alternative to [Action items and decisions list](https://mj1618.github.io/handfeel-ui-library/index/types/meeting-notes/action-items-and-decisions.md) in Meeting notes and action items: Two short lists: what was decided, and who does what by when. One press sends the tasks on.
+- [Comment thread](https://mj1618.github.io/handfeel-ux-library/index/types/comments/under-the-record.md): A list of comments under the page, oldest first, with one level of replies.
+- [Chat with open questions on top](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/open-questions.md) in Conversations and threads: Questions to you stay on top of the chat until you answer them.
+- [Task lists and task pages](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
+- [Before and after for each comment](https://mj1618.github.io/handfeel-ux-library/index/types/comments/before-and-after-check.md): A new version comes back: each comment shows its spot before and after. Say right or not yet.
+- Alternative to [Pinned annotations](https://mj1618.github.io/handfeel-ux-library/index/types/comments/on-the-exact-spot.md): Click a spot on a picture or page to leave a numbered pin with a comment.
+- Alternative to [Task assigned to an agent](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work/agent-as-assignee.md) in Agents at work: Pick the assistant as the assignee of a task. It reports and asks in the task’s comments.
+- Alternative to [Action items and decisions list](https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes/action-items-and-decisions.md) in Meeting notes and action items: Two short lists: what was decided, and who does what by when. One press sends the tasks on.
 
 ## Tested by agents, not by people
 

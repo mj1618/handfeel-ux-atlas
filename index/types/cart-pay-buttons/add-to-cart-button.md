@@ -3,7 +3,7 @@
 
 Says Adding, then Added, and the number on the cart goes up.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/cart-pay-buttons.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/cart-pay-buttons.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every shop where people may buy more than one thing
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everybody knows it; Clear that it worked, in two places; A second one is one press away
 - Costs: The whole checkout still comes after it; Five or six labels to write; The cart itself is out of sight
 - Seen in: Shopify themes, NN/g cart examples
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/cart-pay-buttons/add-to-cart-button.html (add `?state=adding`, `?state=in-cart`, `?state=choose-first`, `?state=failed`, `?state=sold-out`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/cart-pay-buttons/previews/add-to-cart-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/cart-pay-buttons/previews/add-to-cart-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/cart-pay-buttons/add-to-cart-button.html (add `?state=adding`, `?state=in-cart`, `?state=choose-first`, `?state=failed`, `?state=sold-out`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/cart-pay-buttons/previews/add-to-cart-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/cart-pay-buttons/previews/add-to-cart-button-phone.jpg)
 
 ## Anatomy
 
@@ -82,7 +82,7 @@ Button over the full width with the line under it. On a long page add the sticky
 
 ## Also consider
 
-- [Cart drawer](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/drawer-after-adding.md) in Shopping carts: Adding slides the whole cart in from the side, over the page you were on.
-- [Added-to-cart popup](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/added-popup.md) in Shopping carts: A small note under the cart button shows what was added, then goes away.
-- [Loading button](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/reports-its-own-progress.md) in Buttons: Shows a spinner while it works, then says it is done or failed.
-- Alternative to [Back in stock alert](https://mj1618.github.io/handfeel-ui-library/index/types/stock-delivery-messages/tell-me-when-back.md) in Stock and delivery date messages: Sold out turns the buy button into a request for one email about this version.
+- [Cart drawer](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/drawer-after-adding.md) in Shopping carts: Adding slides the whole cart in from the side, over the page you were on.
+- [Added-to-cart popup](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/added-popup.md) in Shopping carts: A small note under the cart button shows what was added, then goes away.
+- [Loading button](https://mj1618.github.io/handfeel-ux-library/index/types/buttons/reports-its-own-progress.md) in Buttons: Shows a spinner while it works, then says it is done or failed.
+- Alternative to [Back in stock alert](https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages/tell-me-when-back.md) in Stock and delivery date messages: Sold out turns the buy button into a request for one email about this version.

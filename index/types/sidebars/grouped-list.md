@@ -3,7 +3,7 @@
 
 Every page in a few named groups, always open.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sidebars.md
 Rebuild it with the product's own components. 
 
 - Best for: Most business applications with up to about 18 pages, and people who do not come every day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing to learn, open or remember; Every page is one press away; Pages keep their position, so people find them without reading
 - Costs: 248 pixels are always gone; Every new feature makes it longer for everybody; Past about 18 pages the last group falls below the edge of a normal window
 - Seen in: IBM Carbon left panel, Notion
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/grouped-list.html (add `?state=long-names`, `?state=short-window`, `?state=limited`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/grouped-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/grouped-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/sidebars/grouped-list.html (add `?state=long-names`, `?state=short-window`, `?state=limited`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/sidebars/previews/grouped-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/sidebars/previews/grouped-list-phone.jpg)
 
 ## Anatomy
 
@@ -76,20 +76,20 @@ Below 768 px a 56 px bar holds a menu button and the shop name. The button opens
 
 ## The same job elsewhere
 
-- phone: Up to five places become a bar at the bottom; more go into a drawer behind a menu button. See [Hamburger menu](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/menu-drawer.md) in Phone navigation: A Menu button opens a panel from the side with every place in it.
-- tablet: Lying down it stays open beside the page. Upright it is a drawer that slides over. See [Sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sidebar-and-page.md) in App shells: All places in a list at the left, the page at the right.
-- tv: A short column of words that widens when focus moves left into it. Keep it under seven entries, because every step is a press. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/)
-- voice: No list at all: people say the name of the page. See [AI command bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
-- Equivalent to [Bottom tab bar](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bottom-bar.md) in Phone navigation: Three to five main places in a fixed bar at the bottom, always in view.
+- phone: Up to five places become a bar at the bottom; more go into a drawer behind a menu button. See [Hamburger menu](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/menu-drawer.md) in Phone navigation: A Menu button opens a panel from the side with every place in it.
+- tablet: Lying down it stays open beside the page. Upright it is a drawer that slides over. See [Sidebar layout](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/sidebar-and-page.md) in App shells: All places in a list at the left, the page at the right.
+- tv: A short column of words that widens when focus moves left into it. Keep it under seven entries, because every step is a press. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
+- voice: No list at all: people say the name of the page. See [AI command bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
+- Equivalent to [Bottom tab bar](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/bottom-bar.md) in Phone navigation: Three to five main places in a fixed bar at the bottom, always in view.
 
 ## Also consider
 
-- [Collapsible icon sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folds-to-icons.md): One click shrinks the menu to icons. Hover an icon to see its name.
-- [Expandable tree sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folding-tree.md): Sections open in place to show the pages inside them, up to three levels deep.
-- [Simple navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/links-and-account.md) in Navbars: Logo, a few links with the current one marked, and your account on the right.
-- [Header and sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sections-on-top-pages-at-side.md) in App shells: The top bar picks an area, the sidebar shows the pages of that area.
-- Alternative to [Icon with label](https://mj1618.github.io/handfeel-ui-library/index/types/icons-logos/icon-beside-a-word.md) in Icons, logos and illustrations: The word says it, and the icon beside it helps you find it again.
-- Alternative to [Lists and projects sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/lists-and-projects-sidebar.md) in Task lists and task pages: All your lists down the side with open counts: Today on top, then folders and projects with a colour.
+- [Collapsible icon sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/folds-to-icons.md): One click shrinks the menu to icons. Hover an icon to see its name.
+- [Expandable tree sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/folding-tree.md): Sections open in place to show the pages inside them, up to three levels deep.
+- [Simple navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/links-and-account.md) in Navbars: Logo, a few links with the current one marked, and your account on the right.
+- [Header and sidebar layout](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/sections-on-top-pages-at-side.md) in App shells: The top bar picks an area, the sidebar shows the pages of that area.
+- Alternative to [Icon with label](https://mj1618.github.io/handfeel-ux-library/index/types/icons-logos/icon-beside-a-word.md) in Icons, logos and illustrations: The word says it, and the icon beside it helps you find it again.
+- Alternative to [Lists and projects sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/lists-and-projects-sidebar.md) in Task lists and task pages: All your lists down the side with open counts: Today on top, then folders and projects with a colour.
 
 ## Tested by agents, not by people
 

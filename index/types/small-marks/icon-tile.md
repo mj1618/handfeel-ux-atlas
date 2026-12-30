@@ -3,7 +3,7 @@
 
 An icon on a small coloured shape tells the kind of thing at a glance.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/small-marks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/small-marks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Activity lists, search results, settings, feature lists, file types
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Mixed lists become easy to scan; Same size for every icon; Fills the place of a missing picture
 - Costs: Another thing to look at in every row; A fixed set of kinds and colours to keep
 - Seen in: HashiCorp: icon tile with sizes and a second mark, Untitled UI: featured icons in several looks
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/small-marks/icon-tile.html (add `?state=one-kind`, `?state=unknown-kind`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/small-marks/previews/icon-tile.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/small-marks/previews/icon-tile-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/small-marks/icon-tile.html (add `?state=one-kind`, `?state=unknown-kind`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/small-marks/previews/icon-tile.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/small-marks/previews/icon-tile-phone.jpg)
 
 ## Anatomy
 
@@ -70,7 +70,7 @@ Same size, 40 px in lists. The time stays at the right and the text wraps.
 
 ## Also consider
 
-- [People and avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md): Show who somebody is, and let people get to them.
-- [Icon with label](https://mj1618.github.io/handfeel-ui-library/index/types/icons-logos/icon-beside-a-word.md) in Icons, logos and illustrations: The word says it, and the icon beside it helps you find it again.
-- [Media list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/media-rows.md) in Lists and feeds: Rows led by a picture. Press the picture to play or add, the words to open.
-- [Feature sections](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md): Show visitors what a product does for them, so they can find the part they care about.
+- [People and avatars](https://mj1618.github.io/handfeel-ux-library/index/types/avatars.md): Show who somebody is, and let people get to them.
+- [Icon with label](https://mj1618.github.io/handfeel-ux-library/index/types/icons-logos/icon-beside-a-word.md) in Icons, logos and illustrations: The word says it, and the icon beside it helps you find it again.
+- [Media list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/media-rows.md) in Lists and feeds: Rows led by a picture. Press the picture to play or add, the words to open.
+- [Feature sections](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections.md): Show visitors what a product does for them, so they can find the part they care about.

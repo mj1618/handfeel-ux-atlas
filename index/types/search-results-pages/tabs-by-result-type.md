@@ -3,7 +3,7 @@
 
 One tab per kind of result, each with its own layout and its own count.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Admin tools and team apps where people search for an order, a customer or a message and know which
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Every kind gets its best form: table, pictures, contacts, messages; Filters and sort orders that fit only one kind have a place; Counts in the tabs show where the results are
 - Costs: A better result in another tab is easily missed; The tab that opens first is a guess; One layout per kind to design and keep up
 - Seen in: Slack, Shopify
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/tabs-by-result-type.html (add `?state=orders`, `?state=messages`, `?state=customers`, `?state=empty-kind`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/tabs-by-result-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/search-results-pages/previews/tabs-by-result-type-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/search-results-pages/tabs-by-result-type.html (add `?state=orders`, `?state=messages`, `?state=customers`, `?state=empty-kind`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/search-results-pages/previews/tabs-by-result-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/search-results-pages/previews/tabs-by-result-type-phone.jpg)
 
 ## Anatomy
 
@@ -72,8 +72,8 @@ The tabs scroll sideways and the open one is moved into view. Products are in tw
 
 ## Also consider
 
-- [Grouped results by type](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/grouped-results-by-type.md): The best three or four of every kind on one page, each group with See all.
-- [Results with filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-filter-sidebar.md): Filters with counts stay open beside the list; tick several to narrow it.
+- [Grouped results by type](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/grouped-results-by-type.md): The best three or four of every kind on one page, each group with See all.
+- [Results with filter sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/results-with-filter-sidebar.md): Filters with counts stay open beside the list; tick several to narrow it.
 
 ## Tested by agents, not by people
 

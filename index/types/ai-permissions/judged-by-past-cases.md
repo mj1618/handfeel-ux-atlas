@@ -3,7 +3,7 @@
 
 It asks to take over a task, and shows what it would have done with your last 23 cases.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Assistants offer “always allow” without proof, and tests on past cases sit in an admin tool, rated by hand. Here the offer opens with your own decisions beside the assistant’s, and each difference becomes a rule in one press. A practice week lies between maybe and yes. Closest: Intercom’s batch tests, and “shadow mode” in engineering. It fails when records are thin, or when 21 of 23 is read as safe although the rare case is the expensive one.
@@ -12,8 +12,8 @@ A new idea of this library, not seen in a product yet. Assistants offer “alway
 - Avoid when: There are fewer than about 20 past cases, or every case is new.
 - Gains: Trust comes from your own cases, not from a promise; The differences show rules nobody had written down; A practice week costs nothing and risks nothing
 - Costs: The most to read before a yes, above all on a phone; Needs clean records of what people did, and a way to run without effect; The same as you is not always right; Rare cases do not turn up in 23
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/judged-by-past-cases.html (add `?state=mended`, `?state=practice-week`, `?state=practice-over`, `?state=on`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/judged-by-past-cases.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/judged-by-past-cases-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-permissions/judged-by-past-cases.html (add `?state=mended`, `?state=practice-week`, `?state=practice-over`, `?state=on`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-permissions/previews/judged-by-past-cases.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-permissions/previews/judged-by-past-cases-phone.jpg)
 
 ## Anatomy
 
@@ -82,17 +82,17 @@ You and the assistant stay side by side in each case, under the customer. The an
 
 ## The same job elsewhere
 
-- desktop: Check a few answers and see how many of the rest could still be wrong. See [Spot-Check Until Sure](https://mj1618.github.io/handfeel-ui-library/components/desktop/spot-check-until-sure/component.json): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/spot-check-until-sure/)
+- desktop: Check a few answers and see how many of the rest could still be wrong. See [Spot-Check Until Sure](https://mj1618.github.io/handfeel-ux-library/components/desktop/spot-check-until-sure/component.json): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/spot-check-until-sure/)
 - phone: A message after 20 cases: “21 of 23 the same as you”. The two differences as cards, then Practise.
-- tablet: The same check by touch, one case after the other. See [Spot-Check Until Sure](https://mj1618.github.io/handfeel-ui-library/components/desktop/spot-check-until-sure/component.json): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/spot-check-until-sure/)
+- tablet: The same check by touch, one case after the other. See [Spot-Check Until Sure](https://mj1618.github.io/handfeel-ux-library/components/desktop/spot-check-until-sure/component.json): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/spot-check-until-sure/)
 - voice: Not a place for the comparison. Only the way back: “Ask me about reminders again”.
 
 ## Also consider
 
-- [Autonomy level per task](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/autonomy-per-task.md) in Roles and permissions: Choose per task whether the assistant acts alone, tells you, asks first or never does it.
-- [Permission mode switch](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/permission-mode.md): A menu in the message box sets the whole chat: only suggest, ask first, or act without asking.
-- [Batch approval list](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/batch-approval.md): All planned actions in one list. Odd cases are unticked on top, then one button runs the rest.
-- [Automation builders](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md): Let someone set up work that then happens by itself, and be sure it does the right thing.
+- [Autonomy level per task](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/autonomy-per-task.md) in Roles and permissions: Choose per task whether the assistant acts alone, tells you, asks first or never does it.
+- [Permission mode switch](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/permission-mode.md): A menu in the message box sets the whole chat: only suggest, ask first, or act without asking.
+- [Batch approval list](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/batch-approval.md): All planned actions in one list. Odd cases are unticked on top, then one button runs the rest.
+- [Automation builders](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders.md): Let someone set up work that then happens by itself, and be sure it does the right thing.
 
 ## Tested by agents, not by people
 

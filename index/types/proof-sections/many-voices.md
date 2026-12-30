@@ -3,7 +3,7 @@
 
 Many short quotes in columns; press a topic to read only those, problems included.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with ten or more willing customers who value different things, and a page of its own for customers
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Many voices are harder to doubt than one; Visitors go straight to what worries them; Critical quotes with an answer show how you treat people; Grows without a new design
 - Costs: Takes a lot of height, above all on a phone; Topics sort by subject: finding your own trade means scanning; Most visitors read three quotes at most; Somebody has to collect, sort and renew the quotes; Publishing criticism needs agreement in the company
 - Seen in: Basecamp (several hundred quotes in one list, no filter), Preline (stacked page of quotes)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/many-voices.html (add `?state=filtered`, `?state=had-a-problem`, `?state=few`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/many-voices.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/many-voices-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/proof-sections/many-voices.html (add `?state=filtered`, `?state=had-a-problem`, `?state=few`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/proof-sections/previews/many-voices.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/proof-sections/previews/many-voices-phone.jpg)
 
 ## Anatomy
 
@@ -81,16 +81,16 @@ One column. The topics wrap over three rows and stay in sight; do not let them s
 - tablet: Two columns; topics on one or two rows.
 - tv: One quote at a time in large type in a shop or at a stand, changed every fifteen seconds.
 - voice: "What do people say about missed appointments?" One quote with its name, then "Another one?".
-- Equivalent to [Reviews-first profile](https://mj1618.github.io/handfeel-ui-library/index/types/staff-profile-pages/reviews-first-profile.md) in Staff profile pages: Score, how it was made and what clients wrote; filter to cases like yours, then book.
+- Equivalent to [Reviews-first profile](https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages/reviews-first-profile.md) in Staff profile pages: Score, how it was made and what clients wrote; filter to cases like yours, then book.
 
 ## Also consider
 
-- [Testimonial tabs](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/testimonial-tabs.md): Press the customer most like you; one large quote and one figure change below.
-- [Reviews with rating breakdown](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/reviews-with-spread.md) in Ratings and reviews: The average, a bar for each star, and the reviews. Press a bar to read only those.
-- [Customer story index with filters](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/story-index-with-filters.md) in Case study and customer story pages: Lists all stories as cards; filter by trade, size and use to find one like you.
-- [Masonry grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/masonry-columns.md) in Card grids: Uncropped pictures of any height fill columns without gaps.
-- Alternative to [Outside review score and awards](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/review-score-from-outside.md): Your stars on other review sites, side by side; press one to read reviews. Awards below.
-- Alternative to [As seen in: press mentions strip](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/as-seen-in.md): A row of newspaper and podcast names, each opening its article. Two quotes and a dated list below.
+- [Testimonial tabs](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/testimonial-tabs.md): Press the customer most like you; one large quote and one figure change below.
+- [Reviews with rating breakdown](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/reviews-with-spread.md) in Ratings and reviews: The average, a bar for each star, and the reviews. Press a bar to read only those.
+- [Customer story index with filters](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages/story-index-with-filters.md) in Case study and customer story pages: Lists all stories as cards; filter by trade, size and use to find one like you.
+- [Masonry grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/masonry-columns.md) in Card grids: Uncropped pictures of any height fill columns without gaps.
+- Alternative to [Outside review score and awards](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/review-score-from-outside.md): Your stars on other review sites, side by side; press one to read reviews. Awards below.
+- Alternative to [As seen in: press mentions strip](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/as-seen-in.md): A row of newspaper and podcast names, each opening its article. Two quotes and a dated list below.
 
 ## Tested by agents, not by people
 

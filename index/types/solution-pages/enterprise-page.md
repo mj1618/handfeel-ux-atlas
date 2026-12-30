@@ -3,7 +3,7 @@
 
 What large firms ask, each with its proof, beside a form that names who calls you.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/solution-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/solution-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products bought by firms with an IT department, purchasing and lawyers
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers a security form before it is sent; The form is in view at every point; Small firms are led to the free trial
 - Costs: Every line needs an owner and a date; Dry to read; Promises here end up in contracts
 - Seen in: Stripe, Notion, Shopify, Perplexity Enterprise
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/solution-pages/enterprise-page.html (add `?state=small-firm`, `?state=invalid`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/solution-pages/previews/enterprise-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/solution-pages/previews/enterprise-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/solution-pages/enterprise-page.html (add `?state=small-firm`, `?state=invalid`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/solution-pages/previews/enterprise-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/solution-pages/previews/enterprise-page-phone.jpg)
 
 ## Anatomy
 
@@ -77,7 +77,7 @@ The form stands at the end. A bar with “Talk to sales” leads there and is go
 
 ## Also consider
 
-- [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ui-library/index/types/enquiry-forms.md): Tell a business what you want, once, and know what happens next and when.
-- [Book a call page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/book-a-call-page.md) in Contact pages: Pick a free time with a named person, and they call you.
-- [Testimonials and social proof](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md): Let visitors check that others like them were happy, before they sign up or buy.
-- [Contact form with topic routing](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/contact-that-sorts.md) in Calls to action, newsletter and contact: Pick a topic above the message: it shows a quick answer, the right field and who will reply.
+- [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-library/index/types/enquiry-forms.md): Tell a business what you want, once, and know what happens next and when.
+- [Book a call page](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/book-a-call-page.md) in Contact pages: Pick a free time with a named person, and they call you.
+- [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections.md): Let visitors check that others like them were happy, before they sign up or buy.
+- [Contact form with topic routing](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/contact-that-sorts.md) in Calls to action, newsletter and contact: Pick a topic above the message: it shows a quick answer, the right field and who will reply.

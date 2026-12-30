@@ -3,7 +3,7 @@
 
 A wide search field fills the middle, with only a few links beside it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/navbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Large catalogues, records and help centres, where people know roughly what they want.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One way to find products, orders and help, however many there are; The words stay in the bar, so changing them is quick; Links can stay few
 - Costs: Useless until people know what to type; Only as good as the search behind it: "file", "bill" and "refund" found nothing until synonyms were added; Costs a second row on a phone
 - Seen in: Decathlon, Wikipedia
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/search-in-the-middle.html (add `?state=searching`, `?state=results`, `?state=nothing-found`, `?state=phone`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/search-in-the-middle.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/search-in-the-middle-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/navbars/search-in-the-middle.html (add `?state=searching`, `?state=results`, `?state=nothing-found`, `?state=phone`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/navbars/previews/search-in-the-middle.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/navbars/previews/search-in-the-middle-phone.jpg)
 
 ## Anatomy
 
@@ -80,19 +80,19 @@ Two rows: logo and Menu above, the field on the full width below, always visible
 
 ## The same job elsewhere
 
-- phone: The field opens as a full screen with Cancel beside it. See [Search with autosuggest](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/suggests-as-you-type.md) in Search and results: A panel under the field suggests searches and shows top products as you type.
-- desktop: For people who work here all day: the same search on a key, over any page. See [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
-- desktop: Goes further: finds a record and lists what can be done with it. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/)
+- phone: The field opens as a full screen with Cancel beside it. See [Search with autosuggest](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/suggests-as-you-type.md) in Search and results: A panel under the field suggests searches and shows top products as you type.
+- desktop: For people who work here all day: the same search on a key, over any page. See [Global search in the top bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
+- desktop: Goes further: finds a record and lists what can be done with it. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/action-panel-launcher/)
 - tv: Search is its own page with dictation and a letter grid. Results update beside it.
 - voice: Say what you want and hear the first three with their prices.
 
 ## Also consider
 
-- [Mega menu](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/wide-panel.md): Click Products and a wide panel shows every product group in columns.
-- [Grouped global search](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/everything-by-kind.md) in Search and results: One search over customers, orders, items and suppliers, grouped by kind.
-- [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
-- [Search results page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/results-page.md) in Search and results: Results get their own page, with filters, sorting and a link to share.
-- Alternative to [Expanding search button](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/expanding-search.md) in Search and results: Only a magnifier shows; press it and a search field opens over the bar.
+- [Mega menu](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/wide-panel.md): Click Products and a wide panel shows every product group in columns.
+- [Grouped global search](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/everything-by-kind.md) in Search and results: One search over customers, orders, items and suppliers, grouped by kind.
+- [Global search in the top bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
+- [Search results page](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/results-page.md) in Search and results: Results get their own page, with filters, sorting and a link to share.
+- Alternative to [Expanding search button](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/expanding-search.md) in Search and results: Only a magnifier shows; press it and a search field opens over the bar.
 
 ## Tested by agents, not by people
 

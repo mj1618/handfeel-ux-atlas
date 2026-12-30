@@ -3,7 +3,7 @@
 
 The list below gets shorter with every letter you type.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: One list on one page: items, customers, invoices, users
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The answer is there before you finish typing; Nothing to go back from; Works together with filters and sorting
 - Costs: Finds only what this list holds; Keeps the list order, so a loose match can come first; Needs an answer in under half a second
 - Seen in: Shopify, Figma
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/narrows-the-list.html (add `?state=all`, `?state=no-match`, `?state=misspelt`, `?state=slow`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/narrows-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/narrows-the-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/search-boxes/narrows-the-list.html (add `?state=all`, `?state=no-match`, `?state=misspelt`, `?state=slow`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/search-boxes/previews/narrows-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/search-boxes/previews/narrows-the-list-phone.jpg)
 
 ## Anatomy
 
@@ -81,18 +81,18 @@ The field stays at the top while the list scrolls. The filters share the line be
 ## The same job elsewhere
 
 - phone: Same behaviour; the field slides away with the list and returns on a pull down.
-- terminal: Type to narrow a list, with a preview of the current row. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/)
+- terminal: Type to narrow a list, with a preview of the current row. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
 - desktop: A filter field in the toolbar of a list window, focused with Ctrl F.
 - tablet: The list is the left column and narrows while the opened record stays on the right.
 
 ## Also consider
 
-- [Filter dropdown bar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
-- [Search with filter tokens](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/words-become-filters.md): Type status:unpaid and it turns into a filter chip inside the search field.
-- [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
-- Alternative to [Search field](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/search-field.md): A box with a magnifier: type, press Enter, get results.
-- Alternative to [No results state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/nothing-matches.md) in Empty states: Says what was not found and offers to remove one filter at a time.
-- Alternative to [Full-screen search with recent searches](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/recent-first-full-screen-on-a-phone.md): Press the field and search fills the phone screen, with your last searches ready to press.
+- [Filter dropdown bar](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
+- [Search with filter tokens](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/words-become-filters.md): Type status:unpaid and it turns into a filter chip inside the search field.
+- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
+- Alternative to [Search field](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/search-field.md): A box with a magnifier: type, press Enter, get results.
+- Alternative to [No results state](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/nothing-matches.md) in Empty states: Says what was not found and offers to remove one filter at a time.
+- Alternative to [Full-screen search with recent searches](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/recent-first-full-screen-on-a-phone.md): Press the field and search fills the phone screen, with your last searches ready to press.
 
 ## Tested by agents, not by people
 

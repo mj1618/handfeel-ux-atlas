@@ -3,7 +3,7 @@
 
 Three small boxes for day, month and year, with no calendar.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Dates of birth, issue and expiry dates, anything read off a document.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No format to guess: each box says what it wants; The browser can fill in a birthday; A mistake is marked in one box and explained by name
 - Costs: Three stops instead of one; Nothing to look through: useless for "a week on Thursday"; Each part has to be checked and put together by you
 - Seen in: GOV.UK, IBM Carbon
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/three-parts.html (add `?state=empty`, `?state=error-in-one-part`, `?state=day-and-month-swapped`, `?state=too-young`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/three-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/three-parts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/three-parts.html (add `?state=empty`, `?state=error-in-one-part`, `?state=day-and-month-swapped`, `?state=too-young`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/previews/three-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/previews/three-parts-phone.jpg)
 
 ## Anatomy
 
@@ -81,11 +81,11 @@ The same three boxes in one row. Day and year bring up number keys; the month ke
 
 ## Also consider
 
-- [Segmented date and time input](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/fixed-parts.md): One box split into day, month, year, hour and minute; type or step each part.
-- [Date input with calendar](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/type-or-pick.md): A text field you can type a date into, with a button that opens a calendar.
-- [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
-- Alternative to [Month, quarter or year picker](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/month-or-quarter.md): Twelve months under a year; switch to quarters or whole years, or type q1 2027.
-- Alternative to [Approximate date field](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/as-exact-as-you-know.md): Give a year, or month and year, when the day is unknown; add About, Before or After.
+- [Segmented date and time input](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/fixed-parts.md): One box split into day, month, year, hour and minute; type or step each part.
+- [Date input with calendar](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/type-or-pick.md): A text field you can type a date into, with a button that opens a calendar.
+- [Inline validation on blur](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
+- Alternative to [Month, quarter or year picker](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/month-or-quarter.md): Twelve months under a year; switch to quarters or whole years, or type q1 2027.
+- Alternative to [Approximate date field](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/as-exact-as-you-know.md): Give a year, or month and year, when the day is unknown; add About, Before or After.
 
 ## Tested by agents, not by people
 

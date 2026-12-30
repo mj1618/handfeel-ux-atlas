@@ -3,7 +3,7 @@
 
 Folders as blocks: the larger, the more space. Press one to look inside.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Admins of shared drives and servers with deep folders.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The one huge folder is seen at once; Shade shows what is old as well as large; Same picture at every level
 - Costs: Few people know how to read it, so it needs the list below; Small folders are only slivers; Two sizes that are close are hard to compare by eye
 - Seen in: WinDirStat
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/folder-size-map.html (add `?state=inside-a-folder`, `?state=files`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/previews/folder-size-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/previews/folder-size-map-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/folder-size-map.html (add `?state=inside-a-folder`, `?state=files`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/previews/folder-size-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/previews/folder-size-map-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ A lower map with fewer names, and the list below does the work.
 
 ## Also consider
 
-- [Treemap with drill-down](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/blocks-you-enter.md) in Bar and share charts: Larger share, larger block. Press a block to see what is inside it.
-- [Storage by kind](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/storage-by-kind.md): One bar shows what fills the space. Open a kind to see its largest files first.
-- [Column browser](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/column-browser.md) in File managers: Each folder opens as a new column to the right, so the whole way stays in view.
+- [Treemap with drill-down](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/blocks-you-enter.md) in Bar and share charts: Larger share, larger block. Press a block to see what is inside it.
+- [Storage by kind](https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups/storage-by-kind.md): One bar shows what fills the space. Open a kind to see its largest files first.
+- [Column browser](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/column-browser.md) in File managers: Each folder opens as a new column to the right, so the whole way stays in view.

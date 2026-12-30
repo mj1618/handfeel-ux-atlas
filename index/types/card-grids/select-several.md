@@ -3,7 +3,7 @@
 
 Tick several cards, then use one bar to change them all.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/card-grids.md
 Rebuild it with the product's own components. 
 
 - Best for: Products, photos, files and templates that are sorted out in batches
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Picking by picture is quick and hard to get wrong; One change for many items, with one undo; Works the same with a mouse and a finger
 - Costs: A press means two things: open, or select; While something is selected, a press no longer opens an item; The bar covers the lowest cards; Every card needs a visible box on its picture
 - Seen in: Adobe React Spectrum, PatternFly, Cloudscape
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/select-several.html (add `?state=none`, `?state=all`, `?state=some-hidden`, `?state=discounted`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/select-several.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/select-several-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/card-grids/select-several.html (add `?state=none`, `?state=all`, `?state=some-hidden`, `?state=discounted`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/card-grids/previews/select-several.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/card-grids/previews/select-several-phone.jpg)
 
 ## Anatomy
 
@@ -88,11 +88,11 @@ Two columns with the boxes always visible; holding a card also starts a selectio
 
 ## Also consider
 
-- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
-- [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
-- [Radio cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
-- [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/thumbnail-grid-with-details-panel.md) in Media library pages: Pictures on the left; press one and the panel on the right says all about it.
-- Alternative to [Clickable card](https://mj1618.github.io/handfeel-ui-library/index/types/cards/clickable-card.md) in Cards and containers: The whole card is one link; buttons and menus on it still work by themselves.
+- [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
+- [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
+- [Radio cards](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
+- [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ux-library/index/types/media-library-pages/thumbnail-grid-with-details-panel.md) in Media library pages: Pictures on the left; press one and the panel on the right says all about it.
+- Alternative to [Clickable card](https://mj1618.github.io/handfeel-ux-library/index/types/cards/clickable-card.md) in Cards and containers: The whole card is one link; buttons and menus on it still work by themselves.
 
 ## Tested by agents, not by people
 

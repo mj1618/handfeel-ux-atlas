@@ -3,7 +3,7 @@
 
 A box scrolls by itself; a shadow at its edge says there is more.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/scroll-areas.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/scroll-areas.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long lists in a panel, menus, terms in a form, and columns that each need their own scroll
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The page keeps its shape however long the list is; What stands around the box stays in sight; Works with any content
 - Costs: Two things scroll, and the wheel may catch the wrong one; Only a few rows are visible at a time; Find in page and printing show only a part
 - Seen in: Radix Scroll Area, Terms and conditions boxes in checkouts
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/scroll-areas/scroll-box.html (add `?state=middle`, `?state=loading`, `?state=empty`, `?state=two-hundred`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/scroll-areas/previews/scroll-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/scroll-areas/previews/scroll-box-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/scroll-areas/scroll-box.html (add `?state=middle`, `?state=loading`, `?state=empty`, `?state=two-hundred`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/scroll-areas/previews/scroll-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/scroll-areas/previews/scroll-box-phone.jpg)
 
 ## Anatomy
 
@@ -74,14 +74,14 @@ Avoid it: let the list grow with the page, or show five rows and All 14 people. 
 ## The same job elsewhere
 
 - phone: No box: a short list with a link to all, on its own screen.
-- watch: The whole screen is the scroll box, moved with the crown. See [List on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/)
-- tv: Focus moves row by row and the list follows. See [List on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/stacked-lists-on-tv/)
-- terminal: A pane with its own scroll and "12 of 40" in its border. See [List in a terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/stacked-lists-on-terminal/component.json): One line per record under pinned day headings. Move with j and k, filter with /, open details in place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/stacked-lists-on-terminal/)
-- eink: Pages in place of scrolling. See [List on e-paper](https://mj1618.github.io/handfeel-ui-library/components/eink/stacked-lists-on-eink/component.json): A list in whole pages that never scrolls, with days as tabs on the edge and boxes you tick with a pen. [Demo](https://mj1618.github.io/handfeel-ui-library/components/eink/stacked-lists-on-eink/)
+- watch: The whole screen is the scroll box, moved with the crown. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
+- tv: Focus moves row by row and the list follows. See [List on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/)
+- terminal: A pane with its own scroll and "12 of 40" in its border. See [List in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/stacked-lists-on-terminal/component.json): One line per record under pinned day headings. Move with j and k, filter with /, open details in place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/stacked-lists-on-terminal/)
+- eink: Pages in place of scrolling. See [List on e-paper](https://mj1618.github.io/handfeel-ux-library/components/eink/stacked-lists-on-eink/component.json): A list in whole pages that never scrolls, with days as tabs on the edge and boxes you tick with a pen. [Demo](https://mj1618.github.io/handfeel-ux-library/components/eink/stacked-lists-on-eink/)
 
 ## Also consider
 
-- [Auto-scroll to newest (stick to bottom)](https://mj1618.github.io/handfeel-ui-library/index/types/scroll-areas/stays-at-the-newest-line.md): Follows new lines until you scroll up, then offers a jump back down.
-- [Scrollable dialog with sticky footer](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/long-with-fixed-ends.md) in Dialogs: Long text scrolls in the middle while the title and buttons stay in place.
-- [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
-- [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md): Let someone move through a long list and find their place again.
+- [Auto-scroll to newest (stick to bottom)](https://mj1618.github.io/handfeel-ux-library/index/types/scroll-areas/stays-at-the-newest-line.md): Follows new lines until you scroll up, then offers a jump back down.
+- [Scrollable dialog with sticky footer](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs/long-with-fixed-ends.md) in Dialogs: Long text scrolls in the middle while the title and buttons stay in place.
+- [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- [Pagination and loading more](https://mj1618.github.io/handfeel-ux-library/index/types/pagination.md): Let someone move through a long list and find their place again.

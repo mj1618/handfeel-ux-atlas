@@ -3,7 +3,7 @@
 
 Press a bar to see what is inside it, level by level, down to the single orders.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reports where the next question is "what is in there?": sales, costs, tickets or hours by team, kind and record.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers the next question in the same place, without another report; Every level is a simple bar chart; Ends at the records, so a figure can be checked
 - Costs: The level above is out of sight while you are inside; People only find it if the bars look pressable; Comparing two branches means going up and down; Every level needs its data, and it has to add up
 - Seen in: Power BI (drill mode), Highcharts (drilldown with breadcrumbs)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/press-a-bar-to-go-deeper.html (add `?state=one-level-in`, `?state=products`, `?state=orders`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/press-a-bar-to-go-deeper.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/press-a-bar-to-go-deeper-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/press-a-bar-to-go-deeper.html (add `?state=one-level-in`, `?state=products`, `?state=orders`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/previews/press-a-bar-to-go-deeper.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/previews/press-a-bar-to-go-deeper-phone.jpg)
 
 ## Anatomy
 
@@ -84,9 +84,9 @@ Name and amount on the first line, the bar over the full width below, the arrow 
 
 ## Also consider
 
-- [Treemap with drill-down](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/blocks-you-enter.md): Larger share, larger block. Press a block to see what is inside it.
-- [Ranked bar chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
-- [Waterfall chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/how-it-got-here.md): Steps up and down lead from the old total to the new one.
-- [Tree and pivot tables](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables.md): See a total and what it is made of, as deep as needed.
-- Alternative to [Top N with others](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/top-few-and-the-rest.md): The largest few have a bar each; everything else is summed in one grey bar you can open.
-- Alternative to [Drill-through menu](https://mj1618.github.io/handfeel-ui-library/index/types/chart-controls/drill-through-menu.md) in Chart controls: type, time step, breakdown and records: Press a bar for a menu: see its records, zoom in to days, or break it down.
+- [Treemap with drill-down](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/blocks-you-enter.md): Larger share, larger block. Press a block to see what is inside it.
+- [Ranked bar chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
+- [Waterfall chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/how-it-got-here.md): Steps up and down lead from the old total to the new one.
+- [Tree and pivot tables](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables.md): See a total and what it is made of, as deep as needed.
+- Alternative to [Top N with others](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/top-few-and-the-rest.md): The largest few have a bar each; everything else is summed in one grey bar you can open.
+- Alternative to [Drill-through menu](https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls/drill-through-menu.md) in Chart controls: type, time step, breakdown and records: Press a bar for a menu: see its records, zoom in to days, or break it down.

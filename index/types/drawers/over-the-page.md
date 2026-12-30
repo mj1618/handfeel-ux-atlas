@@ -3,7 +3,7 @@
 
 Slides over the dimmed page. Finish or close it to go back.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/drawers.md
 Rebuild it with the product's own components. 
 
 - Best for: Editing or creating one record from a list, filters with an Apply button, a quick look at details
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One clear task: nothing else can be pressed by mistake; Long forms fit, with Save always in view; Same behaviour from phone to wide screen; The list, its scroll and its filters are untouched underneath
 - Costs: The page behind cannot be used, so looking something up means closing, and a half-made change has to be saved or dropped first; Going through ten records costs twenty presses, and nothing in the list marks where you were; Needs a proper answer for unsaved changes
 - Seen in: Fluent 2 (overlay drawer), Base UI (drawer)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/over-the-page.html (add `?state=loading`, `?state=unsaved`, `?state=view-only`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/over-the-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/over-the-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/drawers/over-the-page.html (add `?state=loading`, `?state=unsaved`, `?state=view-only`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/drawers/previews/over-the-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/drawers/previews/over-the-page-phone.jpg)
 
 ## Anatomy
 
@@ -79,20 +79,20 @@ Fills the screen. Head and footer stay fixed. Status and delivery still share a 
 
 ## The same job elsewhere
 
-- phone: A full-screen sheet with the same fixed head and footer. Swipe back or the cross closes it and asks when there are changes. See [Scrollable dialog with sticky footer](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/long-with-fixed-ends.md) in Dialogs: Long text scrolls in the middle while the title and buttons stay in place.
+- phone: A full-screen sheet with the same fixed head and footer. Swipe back or the cross closes it and asks when there are changes. See [Scrollable dialog with sticky footer](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs/long-with-fixed-ends.md) in Dialogs: Long text scrolls in the middle while the title and buttons stay in place.
 - tablet: The same drawer at about 480 px in landscape; in portrait a centred form sheet does the same job.
 - watch: Not an overlay: the record is the next page, one value per screen, with Back.
 
 ## Also consider
 
-- [Push side panel](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/beside-the-page.md): Pushes the page aside. The list stays usable and the panel follows your clicks.
-- [Scrollable dialog with sticky footer](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/long-with-fixed-ends.md) in Dialogs: Long text scrolls in the middle while the title and buttons stay in place.
-- [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
-- [Filter sheet with result count](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
-- [Cart drawer](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/drawer-after-adding.md) in Shopping carts: Adding slides the whole cart in from the side, over the page you were on.
-- Alternative to [Small form dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-short-job.md) in Dialogs: A small window with a few fields and one button that saves.
-- Alternative to [Dialog that becomes a sheet](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/dialog-or-sheet.md) in Dialogs: The same content opens in the middle on a wide screen and slides up from below on a phone.
-- Alternative to [Table with side peek](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
+- [Push side panel](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/beside-the-page.md): Pushes the page aside. The list stays usable and the panel follows your clicks.
+- [Scrollable dialog with sticky footer](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs/long-with-fixed-ends.md) in Dialogs: Long text scrolls in the middle while the title and buttons stay in place.
+- [Table with expandable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
+- [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
+- [Cart drawer](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/drawer-after-adding.md) in Shopping carts: Adding slides the whole cart in from the side, over the page you were on.
+- Alternative to [Small form dialog](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs/one-short-job.md) in Dialogs: A small window with a few fields and one button that saves.
+- Alternative to [Dialog that becomes a sheet](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs/dialog-or-sheet.md) in Dialogs: The same content opens in the middle on a wide screen and slides up from below on a phone.
+- Alternative to [Table with side peek](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 A needle points into a named zone such as fast, on target or slow.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/meters-gauges.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/meters-gauges.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Values that are judged: reply time, stock on hand, satisfaction, temperature, credit score.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Says whether it is good without knowing the numbers; Works when both too little and too much are bad; Looks familiar from cars and machines
 - Costs: One figure takes 200 px or more; Angles are hard to compare; The borders are a decision somebody must defend
 - Seen in: Grafana (round gauge with threshold bands), Apple Human Interface Guidelines (gauges for a value in a range), HTML itself (low, high and best part of a meter)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/meters-gauges/gauge-with-zones.html (add `?state=fast`, `?state=slow`, `?state=off-the-scale`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/meters-gauges/previews/gauge-with-zones.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/meters-gauges/previews/gauge-with-zones-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/meters-gauges/gauge-with-zones.html (add `?state=fast`, `?state=slow`, `?state=off-the-scale`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/meters-gauges/previews/gauge-with-zones.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/meters-gauges/previews/gauge-with-zones-phone.jpg)
 
 ## Anatomy
 
@@ -76,7 +76,7 @@ The large gauge fills the width. Several gauges stand under each other. From thr
 
 ## Also consider
 
-- [Bullet chart (bar against a target)](https://mj1618.github.io/handfeel-ui-library/index/types/meters-gauges/bar-against-target.md): One line holds the value as a bar, the target as a mark and last year in grey behind it.
-- [Stat with comparison](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
-- [Meter bar with a limit](https://mj1618.github.io/handfeel-ui-library/index/types/meters-gauges/bar-with-limit.md): A bar fills towards a limit, words say how much is left, and it changes before it is full.
-- Alternative to [Ring with a percentage](https://mj1618.github.io/handfeel-ui-library/index/types/meters-gauges/ring-with-figure.md): A circle fills up around its percentage; small ones stand in front of a name.
+- [Bullet chart (bar against a target)](https://mj1618.github.io/handfeel-ux-library/index/types/meters-gauges/bar-against-target.md): One line holds the value as a bar, the target as a mark and last year in grey behind it.
+- [Stat with comparison](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
+- [Meter bar with a limit](https://mj1618.github.io/handfeel-ux-library/index/types/meters-gauges/bar-with-limit.md): A bar fills towards a limit, words say how much is left, and it changes before it is full.
+- Alternative to [Ring with a percentage](https://mj1618.github.io/handfeel-ux-library/index/types/meters-gauges/ring-with-figure.md): A circle fills up around its percentage; small ones stand in front of a name.

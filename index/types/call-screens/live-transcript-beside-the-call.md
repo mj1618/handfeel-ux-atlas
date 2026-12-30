@@ -3,7 +3,7 @@
 
 A scrolling record of everything said, with names, times, search and marks.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/call-screens.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/call-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Meetings and calls whose words matter later: agreements, interviews, support.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing is missed when you join late; Find a word while the call goes on; Mark a line and find it afterwards
 - Costs: Takes a third of the screen; Everybody must know, and somebody must decide how long it is kept
 - Seen in: Google Meet
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/call-screens/live-transcript-beside-the-call.html (add `?state=reading-back`, `?state=search`, `?state=marked-only`, `?state=paused`, `?state=nothing-yet`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/call-screens/previews/live-transcript-beside-the-call.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/call-screens/previews/live-transcript-beside-the-call-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/call-screens/live-transcript-beside-the-call.html (add `?state=reading-back`, `?state=search`, `?state=marked-only`, `?state=paused`, `?state=nothing-yet`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/call-screens/previews/live-transcript-beside-the-call.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/call-screens/previews/live-transcript-beside-the-call-phone.jpg)
 
 ## Anatomy
 
@@ -75,10 +75,10 @@ Faces in one row on top with the buttons, 250 px in all; the transcript fills th
 - phone: The words fill the screen, faces shrink to a row.
 - tablet: Side by side in landscape, below each other in portrait.
 - tv: On a room screen: only the last lines, the record stays with each person.
-- Equivalent to [Video visit with notes beside](https://mj1618.github.io/handfeel-ui-library/index/types/patient-forms/video-visit-with-notes.md) in Patient registration and requests: The patient on the left, your note, the record and messages on the right.
+- Equivalent to [Video visit with notes beside](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/video-visit-with-notes.md) in Patient registration and requests: The patient on the left, your note, the record and messages on the right.
 
 ## Also consider
 
-- [Live captions](https://mj1618.github.io/handfeel-ui-library/index/types/call-screens/live-captions.md): What people say appears as text under the faces, with the name in front.
-- [Meeting summary with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/meeting-notes/summary-with-transcript.md) in Meeting notes and action items: Press any line of the summary and the transcript beside it shows the words behind it.
-- [Player with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-transcript.md) in Video and audio pages: Everything that is said stands beside the video. Search it, press a sentence, hear it.
+- [Live captions](https://mj1618.github.io/handfeel-ux-library/index/types/call-screens/live-captions.md): What people say appears as text under the faces, with the name in front.
+- [Meeting summary with transcript](https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes/summary-with-transcript.md) in Meeting notes and action items: Press any line of the summary and the transcript beside it shows the words behind it.
+- [Player with transcript](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/player-with-transcript.md) in Video and audio pages: Everything that is said stands beside the video. Search it, press a sentence, hear it.

@@ -3,7 +3,7 @@
 
 Sure lines are done for you; you only see the few that need a decision.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation.md
 Rebuild it with the product's own components. 
 
 - Best for: Regular users with many lines, once the suggestions have proved right
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nine decisions instead of 63; Each doubt says what is wrong and shows the figures; Everything done alone can be looked through and taken back
 - Costs: A wrong match can go unseen; Needs very good matching and honest limits; People lose the feeling for their account
 - Seen in: Xero
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/exceptions-only-review.html (add `?state=settled`, `?state=opened`, `?state=undone`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/previews/exceptions-only-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/previews/exceptions-only-review-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-reconciliation/exceptions-only-review.html (add `?state=settled`, `?state=opened`, `?state=undone`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-reconciliation/previews/exceptions-only-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/bank-reconciliation/previews/exceptions-only-review-phone.jpg)
 
 ## Anatomy
 
@@ -82,19 +82,19 @@ The list first. A press opens the question on its own page with "All lines" to g
 
 ## The same job elsewhere
 
-- phone: A notice that a few lines need an answer, which opens them one after the other. See [One transaction at a time](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/one-transaction-at-a-time.md): One payment fills the screen: what was this? Tap an answer and the next one comes.
-- desktop: Check a sample of the automatic ones and see how many of the rest could be wrong. See [Spot-Check Until Sure](https://mj1618.github.io/handfeel-ui-library/components/desktop/spot-check-until-sure/component.json): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/spot-check-until-sure/)
+- phone: A notice that a few lines need an answer, which opens them one after the other. See [One transaction at a time](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/one-transaction-at-a-time.md): One payment fills the screen: what was this? Tap an answer and the next one comes.
+- desktop: Check a sample of the automatic ones and see how many of the rest could be wrong. See [Spot-Check Until Sure](https://mj1618.github.io/handfeel-ux-library/components/desktop/spot-check-until-sure/component.json): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/spot-check-until-sure/)
 - email: A weekly message: how many were done, which need an answer, and a link to each.
 
 ## Also consider
 
-- [Suggested matches side by side](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/suggested-matches.md): Each bank line sits beside its likely match, and one press on OK accepts it.
-- [One transaction at a time](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/one-transaction-at-a-time.md): One payment fills the screen: what was this? Tap an answer and the next one comes.
-- [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
-- Alternative to [Bank reconciliation workspace](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/bank-reconciliation-workspace.md) in Accounting screens: Bank lines and books in one dense table; Enter accepts, and the difference is always in view.
-- Alternative to [Reminder check before sending](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/reminder-check-before-sending.md) in Payments in and reminders: Today's reminders in one list. Those to people who seem to have paid are held back, with the proof.
-- Alternative to [Batch invoicing](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/many-in-one-go.md) in Invoice editors: Bill all customers together: look at the few odd ones first, then send the rest.
+- [Suggested matches side by side](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/suggested-matches.md): Each bank line sits beside its likely match, and one press on OK accepts it.
+- [One transaction at a time](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/one-transaction-at-a-time.md): One payment fills the screen: what was this? Tap an answer and the next one comes.
+- [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
+- Alternative to [Bank reconciliation workspace](https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen/bank-reconciliation-workspace.md) in Accounting screens: Bank lines and books in one dense table; Enter accepts, and the difference is always in view.
+- Alternative to [Reminder check before sending](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/reminder-check-before-sending.md) in Payments in and reminders: Today's reminders in one list. Those to people who seem to have paid are held back, with the proof.
+- Alternative to [Batch invoicing](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/many-in-one-go.md) in Invoice editors: Bill all customers together: look at the few odd ones first, then send the rest.
 
 ## Tested by agents, not by people
 

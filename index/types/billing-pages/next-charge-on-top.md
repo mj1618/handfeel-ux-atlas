@@ -3,7 +3,7 @@
 
 Your next payment in large type, who pays and how beside it, and all invoices below.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Every product with a subscription. It is the page behind "Billing" in settings.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The three usual questions are answered without a press; Bookkeepers get invoices without asking anybody; Change and cancel are equally easy to find
 - Costs: Too much on one page once there are several plans or many cards; An amount that depends on use needs its own page; Problems are only a notice on top. The dates of what happens next need the failed payment page; Removing a card and the cancelling itself are one page further
 - Seen in: Stripe customer portal, Tremor billing blocks
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/next-charge-on-top.html (add `?state=trial`, `?state=paused`, `?state=ended`, `?state=failed`, `?state=member`, `?state=all-invoices`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/next-charge-on-top.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/next-charge-on-top-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/billing-pages/next-charge-on-top.html (add `?state=trial`, `?state=paused`, `?state=ended`, `?state=failed`, `?state=member`, `?state=all-invoices`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/billing-pages/previews/next-charge-on-top.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/billing-pages/previews/next-charge-on-top-phone.jpg)
 
 ## Anatomy
 
@@ -88,13 +88,13 @@ One column: payment, the three rows, invoices as cards with number and amount on
 
 ## Also consider
 
-- [Account statement](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/several-to-pay.md): All open invoices to tick and pay together, and a running balance of everything below.
-- [Itemised usage bill](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/bill-so-far.md): The bill of the running month, item by item, with an estimate of where it will end.
-- [Subscription management page](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/subscription-control-page.md) in My account pages: Opens on the next delivery: swap, skip, reschedule or pause it, and see the price.
-- [Plan change with proration](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/change-with-the-sum.md) in Pricing and plan pickers: Pick another plan and see what you pay today, what you pay next and what you lose.
-- Alternative to [Billing details form](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/billing-details.md): Company, tax number, address and billing emails, with the next invoice beside them.
-- Alternative to [Payment method manager](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/cards-on-file.md): A list of saved cards that says which one is charged next and which one is the backup.
-- Alternative to [Trial timeline](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/trial-as-a-line.md) in Pricing and plan pickers: See the dates of the free days, the reminder and the first charge on one line.
+- [Account statement](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/several-to-pay.md): All open invoices to tick and pay together, and a running balance of everything below.
+- [Itemised usage bill](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/bill-so-far.md): The bill of the running month, item by item, with an estimate of where it will end.
+- [Subscription management page](https://mj1618.github.io/handfeel-ux-library/index/types/customer-account-pages/subscription-control-page.md) in My account pages: Opens on the next delivery: swap, skip, reschedule or pause it, and see the price.
+- [Plan change with proration](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/change-with-the-sum.md) in Pricing and plan pickers: Pick another plan and see what you pay today, what you pay next and what you lose.
+- Alternative to [Billing details form](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/billing-details.md): Company, tax number, address and billing emails, with the next invoice beside them.
+- Alternative to [Payment method manager](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/cards-on-file.md): A list of saved cards that says which one is charged next and which one is the backup.
+- Alternative to [Trial timeline](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/trial-as-a-line.md) in Pricing and plan pickers: See the dates of the free days, the reminder and the first charge on one line.
 
 ## Tested by agents, not by people
 

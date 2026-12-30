@@ -3,7 +3,7 @@
 
 Wide on a computer, close-up on a phone, so the main thing stays large.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/images.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/images.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banners, heroes and wide article photos with one main thing in them
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The main thing is as large on a phone as on a computer; Phones load a smaller file; The words below are seen without scrolling past a sliver
 - Costs: Two or three crops per photo to set and check; People on a phone do not see the surroundings
 - Seen in: MDN describes it as the art direction problem and solves it with the picture element, Sanity and Wagtail make crops around a hotspot or focal point
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/images/crop-per-screen.html (add `?state=change-width`, `?state=this-screen`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/images/previews/crop-per-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/images/previews/crop-per-screen-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/images/crop-per-screen.html (add `?state=change-width`, `?state=this-screen`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/images/previews/crop-per-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/images/previews/crop-per-screen-phone.jpg)
 
 ## Anatomy
 
@@ -70,7 +70,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Also consider
 
-- [Image with a fixed aspect ratio](https://mj1618.github.io/handfeel-ui-library/index/types/images/image-in-a-fixed-shape.md): The picture is cut to a set shape and keeps its place while it loads or fails.
-- [Focal point with previews](https://mj1618.github.io/handfeel-ui-library/index/types/image-editors/focal-point.md) in Image editors: Put one point on what matters. Every shape of the photo is shown beside it.
-- [Text over an image](https://mj1618.github.io/handfeel-ui-library/index/types/images/text-over-image.md): A few words stand on the photo, with a dark fade or a box behind them.
-- [Whole image, never cropped](https://mj1618.github.io/handfeel-ui-library/index/types/images/whole-image.md): The picture gets smaller until all of it fits in the box. Nothing is cut off.
+- [Image with a fixed aspect ratio](https://mj1618.github.io/handfeel-ux-library/index/types/images/image-in-a-fixed-shape.md): The picture is cut to a set shape and keeps its place while it loads or fails.
+- [Focal point with previews](https://mj1618.github.io/handfeel-ux-library/index/types/image-editors/focal-point.md) in Image editors: Put one point on what matters. Every shape of the photo is shown beside it.
+- [Text over an image](https://mj1618.github.io/handfeel-ux-library/index/types/images/text-over-image.md): A few words stand on the photo, with a dark fade or a box behind them.
+- [Whole image, never cropped](https://mj1618.github.io/handfeel-ux-library/index/types/images/whole-image.md): The picture gets smaller until all of it fits in the box. Nothing is cut off.

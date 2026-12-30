@@ -3,7 +3,7 @@
 
 Install command and sample on the first screen, and a request you can send right there.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/solution-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/solution-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: APIs, SDKs and products that developers have to connect
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: From landing to a real answer in one press; Copy and paste, no account; Limits and versions are said before they ask
 - Costs: A public test account has to be run and cleaned; Samples need tests in every language; Says little to the person who pays
 - Seen in: Resend, Vercel, Stripe (developers)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/solution-pages/developers-landing-page.html (add `?state=no-results`, `?state=wrong-key`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/solution-pages/previews/developers-landing-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/solution-pages/previews/developers-landing-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/solution-pages/developers-landing-page.html (add `?state=no-results`, `?state=wrong-key`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/solution-pages/previews/developers-landing-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/solution-pages/previews/developers-landing-page-phone.jpg)
 
 ## Anatomy
 
@@ -73,11 +73,11 @@ One column: words, command, sample, then the form and its answer below it. Code 
 
 - phone: Read and copy; the request form works, the sample scrolls sideways.
 - terminal: The curl line does the same request.
-- desktop: Next step: explanation and example side by side. See [Two-column API reference](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/two-column-api-reference.md) in Documentation pages: The explanation on the left, the matching request and response on the right.
+- desktop: Next step: explanation and example side by side. See [Two-column API reference](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages/two-column-api-reference.md) in Documentation pages: The explanation on the left, the matching request and response on the right.
 
 ## Also consider
 
-- [Two-column API reference](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/two-column-api-reference.md) in Documentation pages: The explanation on the left, the matching request and response on the right.
-- [Step-by-step tutorial with code pane](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/step-by-step-tutorial-with-code-pane.md) in Documentation pages: Steps on the left, the whole file on the right with the new lines marked.
-- [Code blocks and snippets](https://mj1618.github.io/handfeel-ui-library/index/types/code-blocks.md): Let someone read, copy and adapt code.
-- [Technical mono hero](https://mj1618.github.io/handfeel-ui-library/index/types/hero-designs/monospace-technical-hero.md) in Hero designs: One typewriter-width font, ruled lines and an exact drawing with dimensions that people can change.
+- [Two-column API reference](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages/two-column-api-reference.md) in Documentation pages: The explanation on the left, the matching request and response on the right.
+- [Step-by-step tutorial with code pane](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages/step-by-step-tutorial-with-code-pane.md) in Documentation pages: Steps on the left, the whole file on the right with the new lines marked.
+- [Code blocks and snippets](https://mj1618.github.io/handfeel-ux-library/index/types/code-blocks.md): Let someone read, copy and adapt code.
+- [Technical mono hero](https://mj1618.github.io/handfeel-ux-library/index/types/hero-designs/monospace-technical-hero.md) in Hero designs: One typewriter-width font, ruled lines and an exact drawing with dimensions that people can change.

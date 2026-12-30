@@ -3,7 +3,7 @@
 
 Every filter and layout you use is kept by itself. Pick one to go back, or pin it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/saved-views.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. In the products looked at, a view exists only if somebody saved it. Here the list remembers each arrangement by itself, describes it in words, and offers to pin the ones you come back to. Closest: recent searches in log tools (Google Cloud Logging, Datadog), which keep typed queries for experts; this keeps filters, sorting and columns of a business list. It could fail if too many half-finished steps are kept, or if descriptions are too alike to choose from.
@@ -12,8 +12,8 @@ A new idea of this library, not seen in a product yet. In the products looked at
 - Avoid when: A team needs shared, named views: use tabs or a menu, and add this beside them.
 - Gains: Gets back a view nobody thought of saving; No naming, no decision, nothing to tidy; Shows which views are worth keeping
 - Costs: Personal only; Two presses, and reading descriptions; Descriptions made from filters can look alike
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/recent-views.html (add `?state=searching`, `?state=often`, `?state=first-use`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/previews/recent-views.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/previews/recent-views-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/saved-views/recent-views.html (add `?state=searching`, `?state=often`, `?state=first-use`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/saved-views/previews/recent-views.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/saved-views/previews/recent-views-phone.jpg)
 
 ## Anatomy
 
@@ -77,14 +77,14 @@ The menu comes up from the bottom with the search on top. Entries are 56 px high
 ## The same job elsewhere
 
 - phone: The same history as a bottom sheet.
-- watch: The last two or three views, reached by going back in time. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ui-library/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/past-future-button-timeline/)
-- terminal: The history of commands, searched by scattered letters. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/)
+- watch: The last two or three views, reached by going back in time. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ux-library/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/past-future-button-timeline/)
+- terminal: The history of commands, searched by scattered letters. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
 
 ## Also consider
 
-- [Saved view tabs](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-as-tabs.md): Saved views stand as tabs above the table. A dot marks one you changed.
-- [Saved views dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-in-a-menu.md): The page title is a button that opens all views, with search and who made each.
-- [Search with filter tokens](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/words-become-filters.md) in Search and results: Type status:unpaid and it turns into a filter chip inside the search field.
+- [Saved view tabs](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/views-as-tabs.md): Saved views stand as tabs above the table. A dot marks one you changed.
+- [Saved views dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/views-in-a-menu.md): The page title is a button that opens all views, with search and who made each.
+- [Search with filter tokens](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/words-become-filters.md) in Search and results: Type status:unpaid and it turns into a filter chip inside the search field.
 
 ## Tested by agents, not by people
 

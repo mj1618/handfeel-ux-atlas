@@ -3,7 +3,7 @@
 
 Two buttons, Newer and Older, with the dates you are looking at between them.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pagination.md
 Rebuild it with the product's own components. 
 
 - Best for: Transactions, activity, logs, mail and any very large list in time order
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: As fast on the last page as on the first; New rows never move or repeat what you read; A shared link shows the same rows tomorrow; Nothing to learn
 - Costs: Does not show how far it still goes; Far places need a date or a search; People cannot say "page 7"
 - Seen in: GitLab, GOV.UK
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/next-and-previous.html (add `?state=middle`, `?state=oldest`, `?state=new-orders`, `?state=known-total`, `?state=slow`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/next-and-previous.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/next-and-previous-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/pagination/next-and-previous.html (add `?state=middle`, `?state=oldest`, `?state=new-orders`, `?state=known-total`, `?state=slow`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/pagination/previews/next-and-previous.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/pagination/previews/next-and-previous-phone.jpg)
 
 ## Anatomy
 
@@ -75,17 +75,17 @@ The span sits above two buttons that share the width, 48 px high. Newest becomes
 ## The same job elsewhere
 
 - phone: The same two buttons, each half the width, with the dates above them and a small double arrow back to the newest.
-- desktop: For logs: a histogram of the same span, and keys that hop from one error to the next. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/)
-- terminal: Page through the lines by key, and use the histogram to find the busy moment. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/)
+- desktop: For logs: a histogram of the same span, and keys that hop from one error to the next. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ux-library/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/log-histogram-time-hop/)
+- terminal: Page through the lines by key, and use the histogram to find the busy moment. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ux-library/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/log-histogram-time-hop/)
 - voice: "The last three were ... Older ones?" Time is the only position worth saying.
 
 ## Also consider
 
-- [Numbered pages](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/numbered-pages.md): The list is cut into pages, and you press a number or Next.
-- [Infinite scroll with position](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/infinite-scroll.md): Scrolling loads more by itself, and a rail shows the month you are at and lets you jump.
-- [Logs, errors and traces](https://mj1618.github.io/handfeel-ui-library/index/types/log-explorers.md): Find out what went wrong in a system, when it began and whom it hit.
-- [Feed with new-posts button](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/stream-with-an-end.md) in Lists and feeds: New posts wait behind a button, and the end tells you that you are up to date.
-- Alternative to [Record page with previous and next](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/through-the-list.md) in Record pages and their headers: A bar with Previous, Next and "7 of 23" walks through the list you came from.
+- [Numbered pages](https://mj1618.github.io/handfeel-ux-library/index/types/pagination/numbered-pages.md): The list is cut into pages, and you press a number or Next.
+- [Infinite scroll with position](https://mj1618.github.io/handfeel-ux-library/index/types/pagination/infinite-scroll.md): Scrolling loads more by itself, and a rail shows the month you are at and lets you jump.
+- [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers.md): Find out what went wrong in a system, when it began and whom it hit.
+- [Feed with new-posts button](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/stream-with-an-end.md) in Lists and feeds: New posts wait behind a button, and the end tells you that you are up to date.
+- Alternative to [Record page with previous and next](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/through-the-list.md) in Record pages and their headers: A bar with Previous, Next and "7 of 23" walks through the list you came from.
 
 ## Tested by agents, not by people
 

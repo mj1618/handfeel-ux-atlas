@@ -3,7 +3,7 @@
 
 News shows in the app first, then on the phone, then by email, only while you have not seen it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences.md
 Rebuild it with the product's own components. 
 
 - Best for: Products that people have open during the day and that also reach them by phone and email
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The same news does not arrive three times; Nobody has to turn off a channel to get peace, so nothing is lost; Two waits replace a table of boxes, and the example shows their effect at once
 - Costs: Everything depends on knowing what was seen, on every device; The email comes late by design: what is urgent must be on the list of exceptions; One kind cannot go by email only or by phone only, just “everywhere at once” or “only in the app”
 - Seen in: Slack (a wait before the phone is told), Linear (email digest only for what is unread), Notion (email only when the app is not open, or after five minutes unseen), Intercom (phone after 10 seconds, email after 3 minutes, if unread)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/email-if-not-seen.html (add `?state=several`, `?state=phone-blocked`, `?state=no-phone`, `?state=email-copy`, `?state=app-only`, `?state=save-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/email-if-not-seen.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/email-if-not-seen-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/notification-preferences/email-if-not-seen.html (add `?state=several`, `?state=phone-blocked`, `?state=no-phone`, `?state=email-copy`, `?state=app-only`, `?state=save-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/notification-preferences/previews/email-if-not-seen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/notification-preferences/previews/email-if-not-seen-phone.jpg)
 
 ## Anatomy
 
@@ -85,17 +85,17 @@ The same three steps with their line. The sentence and its menu stand under the 
 
 ## The same job elsewhere
 
-- phone: Three stacked rows, each opening the system’s list of waits. The phone itself tells the server when a notification was opened. See [Settings in a phone app](https://mj1618.github.io/handfeel-ui-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/settings-pages-on-phone/)
-- tablet: The same column, with the example at the right of the steps in landscape. See [Settings on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/settings-pages-on-tablet/component.json): Topics with their values at the left, the page at the right, choices beside the row, hours set by dragging. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/settings-pages-on-tablet/)
-- watch: No settings of its own. It buzzes in place of the phone when it is worn, and opening it there counts as seen. See [Settings on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/settings-pages-on-watch/component.json): Four settings that matter on the wrist: read the value in the list, open one, turn the crown, done. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/settings-pages-on-watch/)
+- phone: Three stacked rows, each opening the system’s list of waits. The phone itself tells the server when a notification was opened. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/)
+- tablet: The same column, with the example at the right of the steps in landscape. See [Settings on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/settings-pages-on-tablet/component.json): Topics with their values at the left, the page at the right, choices beside the row, hours set by dragging. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/settings-pages-on-tablet/)
+- watch: No settings of its own. It buzzes in place of the phone when it is worn, and opening it there counts as seen. See [Settings on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/settings-pages-on-watch/component.json): Four settings that matter on the wrist: read the value in the list, open one, turn the crown, done. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/settings-pages-on-watch/)
 
 ## Also consider
 
-- [Notification matrix](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/grid-of-kinds.md): A table: kinds of notifications down, channels across, a box where they meet.
-- [Do not disturb schedule](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/quiet-times.md): Set the days and hours notifications may arrive; the rest waits.
-- [Notification switch list](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/switch-list.md): One switch for each kind of notification, and all go to the same places.
-- [Notification bell dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
-- Alternative to [Notification channels](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/ways-to-reach-me.md): Each way to reach you as a row: whether it works, a test button, and how to repair it.
+- [Notification matrix](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/grid-of-kinds.md): A table: kinds of notifications down, channels across, a box where they meet.
+- [Do not disturb schedule](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/quiet-times.md): Set the days and hours notifications may arrive; the rest waits.
+- [Notification switch list](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/switch-list.md): One switch for each kind of notification, and all go to the same places.
+- [Notification bell dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
+- Alternative to [Notification channels](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/ways-to-reach-me.md): Each way to reach you as a row: whether it works, a test button, and how to repair it.
 
 ## Tested by agents, not by people
 

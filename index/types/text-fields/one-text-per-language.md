@@ -3,7 +3,7 @@
 
 One field keeps a text for each language, and marks what is missing or out of date.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Product names and descriptions, categories, emails and page titles in a shop or site with 2 to 10 languages.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The translation stands where the original is written; Gaps and old translations are seen while editing; What does not change with the language, such as the price, is entered once
 - Costs: Every text field in the form gets heavier; Tabs hide the other languages, a stack makes the form long; Somebody has to decide what visitors see when a text is missing
 - Seen in: Liferay (language button in the field), Sanity (a field for each language in one document)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/one-text-per-language.html (add `?state=missing`, `?state=out-of-date`, `?state=original-changed`, `?state=right-to-left`, `?state=in-a-form`, `?state=saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/one-text-per-language.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/one-text-per-language-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/text-fields/one-text-per-language.html (add `?state=missing`, `?state=out-of-date`, `?state=original-changed`, `?state=right-to-left`, `?state=in-a-form`, `?state=saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/text-fields/previews/one-text-per-language.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/text-fields/previews/one-text-per-language-phone.jpg)
 
 ## Anatomy
 
@@ -82,12 +82,12 @@ Tabs are 44 px high and go on to a second row. Original beside it becomes origin
 ## The same job elsewhere
 
 - phone: The same tabs, or a language menu above the form.
-- tablet: Original and translation side by side. See [Side-by-side translation editor](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/translation-editor.md) in Page builders and publishing: Every text of the page in two columns: the original at the left, the translation at the right.
-- desktop: All texts of a page in two columns, for somebody who translates for an hour. See [Side-by-side translation editor](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/translation-editor.md) in Page builders and publishing: Every text of the page in two columns: the original at the left, the translation at the right.
+- tablet: Original and translation side by side. See [Side-by-side translation editor](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/translation-editor.md) in Page builders and publishing: Every text of the page in two columns: the original at the left, the translation at the right.
+- desktop: All texts of a page in two columns, for somebody who translates for an hour. See [Side-by-side translation editor](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/translation-editor.md) in Page builders and publishing: Every text of the page in two columns: the original at the left, the translation at the right.
 
 ## Also consider
 
-- [Side-by-side translation editor](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/translation-editor.md) in Page builders and publishing: Every text of the page in two columns: the original at the left, the translation at the right.
-- [Template in several languages](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates/several-languages.md) in Message and email templates: Original and translation side by side, with missing and out-of-date languages marked.
-- [Textarea with counter](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/grows-and-counts.md): The box grows as you type and counts. Text over the limit is marked, not cut off.
-- [Input with a button or menu](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/field-with-attached-button.md): A button or a small menu is joined to the box, so both look and work as one thing.
+- [Side-by-side translation editor](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/translation-editor.md) in Page builders and publishing: Every text of the page in two columns: the original at the left, the translation at the right.
+- [Template in several languages](https://mj1618.github.io/handfeel-ux-library/index/types/message-templates/several-languages.md) in Message and email templates: Original and translation side by side, with missing and out-of-date languages marked.
+- [Textarea with counter](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/grows-and-counts.md): The box grows as you type and counts. Text over the limit is marked, not cut off.
+- [Input with a button or menu](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/field-with-attached-button.md): A button or a small menu is joined to the box, so both look and work as one thing.

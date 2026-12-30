@@ -3,7 +3,7 @@
 
 One service in one town: price, next free time, jobs done there and who comes.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/solution-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/solution-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trades, cleaners, clinics and chains that people search with a town name
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers the exact search: this service, here; Jobs on a map are proof nobody can copy; Says at once if you come to a street
 - Costs: A page per service and town, each with its own jobs; Addresses must be left out or blurred; Empty when nobody adds new jobs
 - Seen in: Mr. Rooter (town pages), Molly Maid (locations)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/solution-pages/local-landing-page.html (add `?state=suburb-checked`, `?state=too-far`, `?state=full-today`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/solution-pages/previews/local-landing-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/solution-pages/previews/local-landing-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/solution-pages/local-landing-page.html (add `?state=suburb-checked`, `?state=too-far`, `?state=full-today`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/solution-pages/previews/local-landing-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/solution-pages/previews/local-landing-page-phone.jpg)
 
 ## Anatomy
 
@@ -76,12 +76,12 @@ One column. Call and Book stand in a bar at the bottom, the check comes right af
 
 ## The same job elsewhere
 
-- phone: Call and Book in the bar at the bottom. See [Call and message bar on a phone](https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks/sticky-call-bar.md) in Call bars, app badges and open-now marks: Call, message and directions stay at the bottom of the phone while you scroll.
+- phone: Call and Book in the bar at the bottom. See [Call and message bar on a phone](https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks/sticky-call-bar.md) in Call bars, app badges and open-now marks: Call, message and directions stay at the bottom of the phone while you scroll.
 - car: Place card: open now, call, directions.
 - voice: “They come to Belmont today at two. Shall I call them?”.
 
 ## Also consider
 
-- [Opening hours and address first](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/visit-information-first.md) in Small business website pages: The headline says open or closed. Address, directions and phone are right under it.
-- [Single service page](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/single-service-page.md) in Services sections and pages: One service in full: cost, what is in it, steps, who does it, with the enquiry beside it.
-- [Office locations page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
+- [Opening hours and address first](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/visit-information-first.md) in Small business website pages: The headline says open or closed. Address, directions and phone are right under it.
+- [Single service page](https://mj1618.github.io/handfeel-ux-library/index/types/services-pages/single-service-page.md) in Services sections and pages: One service in full: cost, what is in it, steps, who does it, with the enquiry beside it.
+- [Office locations page](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.

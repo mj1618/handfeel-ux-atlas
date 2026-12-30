@@ -3,7 +3,7 @@
 
 Edits go into a draft. The live page changes only when you press Publish.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes.md
 Rebuild it with the product's own components. 
 
 - Best for: Whatever the public or customers see: web pages, shop products, price lists, help articles, booking rules, automations.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Half-finished work can wait for days; A last look at every difference before anybody else sees it; Can go live at a set time; Writing and publishing can be two different rights
 - Costs: Two versions to keep apart in the head; People forget to publish, so the waiting changes must be in view; Everything has to be stored and shown twice
 - Seen in: Sanity: one draft beside the published document, WordPress: publishing as its own step, with a date
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/draft-and-publish.html (add `?state=review`, `?state=scheduled`, `?state=published`, `?state=first-draft`, `?state=something-missing`, `?state=no-permission`, `?state=offline`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/draft-and-publish.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/draft-and-publish-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/saving-changes/draft-and-publish.html (add `?state=review`, `?state=scheduled`, `?state=published`, `?state=first-draft`, `?state=something-missing`, `?state=no-permission`, `?state=offline`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/saving-changes/previews/draft-and-publish.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/saving-changes/previews/draft-and-publish-phone.jpg)
 
 ## Anatomy
 
@@ -90,14 +90,14 @@ One view at a time with a switch at the top: Edit, Draft, Live now. A bar at the
 
 ## Also consider
 
-- [Unsaved changes bar](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/bar-when-changed.md): A bar comes up with the first change: 3 unsaved changes, Discard, Save.
-- [Autosave with a status line](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/saves-itself.md): No Save button. A line beside the title says Saving, Saved or Not saved.
-- [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
-- [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
-- [Ask what the change applies to](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/ask-what-it-applies-to.md): Save asks how far the change goes: new orders only, existing quotes too, or from a date.
-- Alternative to [Save as draft, required to send](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/save-now-send-later.md) in Validation and errors: Save works with gaps. Fields tagged Needed to send only hold back Send.
-- Alternative to [Restore previous version](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/restore-previous-version.md) in Change history and audit logs: Pick a version from a list, see the record as it was, and restore all or some fields.
-- Alternative to [Version history](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/version-history.md) in Versions and suggested changes: Pick an earlier version from a list, see what changed, and restore all or one paragraph.
+- [Unsaved changes bar](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/bar-when-changed.md): A bar comes up with the first change: 3 unsaved changes, Discard, Save.
+- [Autosave with a status line](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/saves-itself.md): No Save button. A line beside the title says Saving, Saved or Not saved.
+- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
+- [Approvals](https://mj1618.github.io/handfeel-ux-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- [Ask what the change applies to](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/ask-what-it-applies-to.md): Save asks how far the change goes: new orders only, existing quotes too, or from a date.
+- Alternative to [Save as draft, required to send](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/save-now-send-later.md) in Validation and errors: Save works with gaps. Fields tagged Needed to send only hold back Send.
+- Alternative to [Restore previous version](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/restore-previous-version.md) in Change history and audit logs: Pick a version from a list, see the record as it was, and restore all or some fields.
+- Alternative to [Version history](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/version-history.md) in Versions and suggested changes: Pick an earlier version from a list, see what changed, and restore all or one paragraph.
 
 ## Tested by agents, not by people
 

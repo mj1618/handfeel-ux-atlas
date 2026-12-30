@@ -12,7 +12,7 @@ All from 2026-12-28, the first day. The reason settles the cases nobody thought 
 - **Many sub-agents at once are welcome**, no need to ask. Push to `main` as you go.
 - **The skill asks its questions once** and saves the answers in the user's own `AGENTS.md` and `CLAUDE.md`. Effort fits the task; in doubt, what the user asks for.
 - **The yardstick is Tailwind Plus:** the owner used it, liked it and found it far too small. It may be read for missing ideas. Its designs, code, pictures and texts are licensed and never go in here.
-- **The name is handfeel-ui-library**, never plain "Handfeel" in new text. The markers `handfeel:component:*` in the demos and the temporary names in `scripts/lib/live.mjs` still have the old name. Rename them in one go, when no agent is building.
+- **The name is handfeel-ux-library**, never plain "Handfeel" in new text. Until 2026-12-30 it was handfeel-ui-library; the owner changed it because this is a library of UX, not of components to install. The owner had shared the old web address, so it has to keep working: the small repo `mj1618/handfeel-ui-library` only forwards it. Never delete or rename that repo. The markers `handfeel:component:*` in the demos and the temporary names in `scripts/lib/live.mjs` still have the old name. Rename them in one go, when no agent is building.
 
 ## Pieces, mapping and statuses (owner, 2026-12-28)
 

@@ -3,7 +3,7 @@
 
 Ten circles that fill up; when all are stamped, the next one is free.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cafes, car washes, hairdressers, lunch places: often, in person, nearly the same price.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Understood in one second, by everybody; The goal is close, so people come back; No points, no conversion, no small print
 - Costs: Only one reward for everybody; Needs a scan at the till, or people stamp themselves; Says nothing about how much somebody spends
 - Seen in: Pushwoosh: wallet card with 6 of 10 and one scan at the counter, Square Loyalty: a program by visits
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/stamp-card.html (add `?state=reward-ready`, `?state=empty`, `?state=offline`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/previews/stamp-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/previews/stamp-card-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/stamp-card.html (add `?state=reward-ready`, `?state=empty`, `?state=offline`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/previews/stamp-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/previews/stamp-card-phone.jpg)
 
 ## Anatomy
 
@@ -69,10 +69,10 @@ This is a phone screen first. The card fills the width, the code opens as a shee
 ## The same job elsewhere
 
 - watch: One code and "7 of 10", from a turn of the wrist.
-- kiosk: The till's own screen asks for the code and shows the new count. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/sign-in-on-kiosk/)
+- kiosk: The till's own screen asks for the code and shows the new count. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/sign-in-on-kiosk/)
 - phone: A pass in the phone's wallet that shows up near the shop.
 
 ## Also consider
 
-- [Points balance with rewards to claim](https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals/points-balance.md): Your points on top, the next reward and how far it is, then the rewards you can take today.
-- [Bulk code generator](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/bulk-codes.md) in Discounts and gift cards: Make hundreds of codes that work once each, then see who used which.
+- [Points balance with rewards to claim](https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals/points-balance.md): Your points on top, the next reward and how far it is, then the rewards you can take today.
+- [Bulk code generator](https://mj1618.github.io/handfeel-ux-library/index/types/discounts/bulk-codes.md) in Discounts and gift cards: Make hundreds of codes that work once each, then see who used which.

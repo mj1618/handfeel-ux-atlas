@@ -3,7 +3,7 @@
 
 One round or rounded button that floats over the bottom right corner of the list.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/phone-main-actions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/phone-main-actions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lists people add to many times a day: orders, notes, messages, tasks, expenses.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Always there, near the right thumb; Leaves the list its full height; People know it from Android and mail apps
 - Costs: Covers the right end of one or two rows, here the amounts; A plus alone has to be guessed; Only one action
 - Seen in: Android apps built with Material Design, MUI, floating action button
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-main-actions/floating-action-button.html (add `?state=scrolled`, `?state=end`, `?state=order`, `?state=form`, `?state=empty`, `?state=no-permission`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-main-actions/previews/floating-action-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-main-actions/previews/floating-action-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-main-actions/floating-action-button.html (add `?state=scrolled`, `?state=end`, `?state=order`, `?state=form`, `?state=empty`, `?state=no-permission`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-main-actions/previews/floating-action-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/phone-main-actions/previews/floating-action-button-phone.jpg)
 
 ## Anatomy
 
@@ -73,13 +73,13 @@ This is the phone form.
 ## The same job elsewhere
 
 - tablet: The same with words, or a button in the page header.
-- desktop: A normal filled button at the top right of the page header, or at the end of the form. See [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md): Show which page this is, what matters on it, and what you can do here.
-- phone: The plus can be dragged into the list to add at that place. See [Drag-to-Place Add Button](https://mj1618.github.io/handfeel-ui-library/components/phone/drag-to-place-add-button/component.json): Tap plus to add at the end, or drag the plus itself into the list and drop it exactly where the new item belongs. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/drag-to-place-add-button/)
-- watch: A button at the end or at the top of the list. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/)
-- Equivalent to [Split New button that follows the page](https://mj1618.github.io/handfeel-ui-library/index/types/quick-create/split-new-button.md) in New button and create menu: The button creates what the page lists; its arrow offers everything else.
+- desktop: A normal filled button at the top right of the page header, or at the end of the form. See [Page headers](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers.md): Show which page this is, what matters on it, and what you can do here.
+- phone: The plus can be dragged into the list to add at that place. See [Drag-to-Place Add Button](https://mj1618.github.io/handfeel-ux-library/components/phone/drag-to-place-add-button/component.json): Tap plus to add at the end, or drag the plus itself into the list and drop it exactly where the new item belongs. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/drag-to-place-add-button/)
+- watch: A button at the end or at the top of the list. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/)
+- Equivalent to [Split New button that follows the page](https://mj1618.github.io/handfeel-ux-library/index/types/quick-create/split-new-button.md) in New button and create menu: The button creates what the page lists; its arrow offers everything else.
 
 ## Also consider
 
-- [Speed dial (FAB menu)](https://mj1618.github.io/handfeel-ui-library/index/types/phone-main-actions/speed-dial.md): A floating plus that opens three to six named actions above it.
-- [Center button in the tab bar](https://mj1618.github.io/handfeel-ui-library/index/types/phone-main-actions/action-in-tab-bar.md): A filled plus in the middle of the tab bar, the same on every screen.
-- [Sticky bottom bar with the main button](https://mj1618.github.io/handfeel-ui-library/index/types/phone-main-actions/sticky-bottom-bar.md): A bar fixed at the bottom with one wide button, and room for the amount beside it.
+- [Speed dial (FAB menu)](https://mj1618.github.io/handfeel-ux-library/index/types/phone-main-actions/speed-dial.md): A floating plus that opens three to six named actions above it.
+- [Center button in the tab bar](https://mj1618.github.io/handfeel-ux-library/index/types/phone-main-actions/action-in-tab-bar.md): A filled plus in the middle of the tab bar, the same on every screen.
+- [Sticky bottom bar with the main button](https://mj1618.github.io/handfeel-ux-library/index/types/phone-main-actions/sticky-bottom-bar.md): A bar fixed at the bottom with one wide button, and room for the amount beside it.

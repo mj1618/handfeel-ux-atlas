@@ -3,7 +3,7 @@
 
 Names every cookie by kind, with a Yes or No beside each kind and one Save button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every public website that uses more than the cookies it needs. It is where the footer and the cookie banner lead.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Explanation, list and choice stand in one place; Works without an account and without a banner; Somebody can look up a cookie found in the browser by its name
 - Costs: The list goes out of date with every new tool: somebody must check it; Long on a phone, because every cookie is shown; Counts for one browser only
 - Seen in: GOV.UK services: list of cookies by kind, Yes or No, Save cookie settings
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/cookies-page.html (add `?state=chosen-before`, `?state=changed`, `?state=saved`, `?state=browser-says-no`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/cookies-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/cookies-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/policy-pages/cookies-page.html (add `?state=chosen-before`, `?state=changed`, `?state=saved`, `?state=browser-says-no`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/policy-pages/previews/cookies-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/policy-pages/previews/cookies-page-phone.jpg)
 
 ## Anatomy
 
@@ -82,7 +82,7 @@ Yes and No stand under the text of each kind. The table becomes one block per co
 
 ## Also consider
 
-- [Consent settings page](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/consent-settings-page.md) in Privacy settings and data requests: Each use of your data has a Yes and a No, with what is stored and for how long.
-- [Cookie consent banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/consent-choices.md) in Banners and site-wide notices: A panel at the bottom asks about cookies, with equal buttons for yes and no.
-- [Separate consent for each purpose](https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent/one-choice-per-purpose.md) in Terms and consent checkboxes: Needed terms come first. News, calls and sharing are separate boxes you may leave empty.
-- [Policy hub](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/policy-hub.md): One page lists every policy with its purpose, its readers and its date.
+- [Consent settings page](https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices/consent-settings-page.md) in Privacy settings and data requests: Each use of your data has a Yes and a No, with what is stored and for how long.
+- [Cookie consent banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/consent-choices.md) in Banners and site-wide notices: A panel at the bottom asks about cookies, with equal buttons for yes and no.
+- [Separate consent for each purpose](https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent/one-choice-per-purpose.md) in Terms and consent checkboxes: Needed terms come first. News, calls and sharing are separate boxes you may leave empty.
+- [Policy hub](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages/policy-hub.md): One page lists every policy with its purpose, its readers and its date.

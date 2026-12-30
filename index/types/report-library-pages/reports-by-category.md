@@ -3,7 +3,7 @@
 
 Every report is a line of text under a heading such as Sales or Money.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/report-library-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Accounting, shop, HR and booking products with a fixed set of 20 to 80 reports
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One look shows everything that exists, without opening or typing; Each report keeps its place, so people find it again by where it stands; The lightest page to build and the quickest to load: only text
 - Costs: A long page: 58 reports are almost three screens at 1280, more on a phone; Somebody has to choose the headings. Is "Commission" under Sales or Staff?; Says nothing about the figures or, for most reports, who made them. You open one to learn that
 - Seen in: Xero report centre (headings that fold, stars, descriptions that can be hidden), QuickBooks Online standard reports (Business overview, Who owes you, What you owe), Delinea Platform report library (grouped by area)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/reports-by-category.html (add `?state=searched`, `?state=no-match`, `?state=no-access`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/reports-by-category.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/reports-by-category-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-library-pages/reports-by-category.html (add `?state=searched`, `?state=no-match`, `?state=no-access`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-library-pages/previews/reports-by-category.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-library-pages/previews/reports-by-category-phone.jpg)
 
 ## Anatomy
 
@@ -86,11 +86,11 @@ The headings become rows of 52 px with their count and an arrow. Starred is open
 
 ## Also consider
 
-- [Report folders with preview pane](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/report-folders-with-preview-pane.md): Folders at the left, their reports in the middle, the chosen report at the right.
-- [Pinned and recent reports](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/pinned-and-recent-reports.md): The few you use are tiles with their latest figure. The rest is behind search.
-- Alternative to [Links with one line each](https://mj1618.github.io/handfeel-ui-library/index/types/section-landing-pages/links-with-one-line-each.md) in Section landing pages: Every page of the area as a link, with one line that says what is inside.
-- Alternative to [Report menu with standard reports](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/report-menu.md) in Analytics report pages: A list of named reports at the side. Each one has the same chart and table.
-- Alternative to [Aged receivables table](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/who-owes-by-age.md) in Payments in and reminders: One row per customer, one column per age of the debt. Press a figure to see its invoices.
+- [Report folders with preview pane](https://mj1618.github.io/handfeel-ux-library/index/types/report-library-pages/report-folders-with-preview-pane.md): Folders at the left, their reports in the middle, the chosen report at the right.
+- [Pinned and recent reports](https://mj1618.github.io/handfeel-ux-library/index/types/report-library-pages/pinned-and-recent-reports.md): The few you use are tiles with their latest figure. The rest is behind search.
+- Alternative to [Links with one line each](https://mj1618.github.io/handfeel-ux-library/index/types/section-landing-pages/links-with-one-line-each.md) in Section landing pages: Every page of the area as a link, with one line that says what is inside.
+- Alternative to [Report menu with standard reports](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/report-menu.md) in Analytics report pages: A list of named reports at the side. Each one has the same chart and table.
+- Alternative to [Aged receivables table](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/who-owes-by-age.md) in Payments in and reminders: One row per customer, one column per age of the debt. Press a figure to see its invoices.
 
 ## Tested by agents, not by people
 

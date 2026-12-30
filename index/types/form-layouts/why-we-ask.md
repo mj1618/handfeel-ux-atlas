@@ -3,7 +3,7 @@
 
 A line under a field says why you ask. More shows who sees it and how long it is kept.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Public forms that ask for a phone number, a budget, a birth date or an ID: enquiries, checkouts, applications.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Fewer invented phone numbers and fewer people who leave; The answer to “what if I leave it out?” stands beside the field; Writing the reasons shows you which fields you do not need
 - Costs: More text in the form; Every promise has to be true and kept up to date; Somebody has to agree the wording and the dates
 - Seen in: Shop checkouts that explain the phone field, U.S. Web Design System (establish trust)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/why-we-ask.html (add `?state=reason-open`, `?state=filled`, `?state=errors`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/why-we-ask.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/why-we-ask-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/why-we-ask.html (add `?state=reason-open`, `?state=filled`, `?state=errors`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/previews/why-we-ask.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/previews/why-we-ask-phone.jpg)
 
 ## Anatomy
 
@@ -85,7 +85,7 @@ The panel moves below the button, and one sentence at the top gives its main poi
 
 ## Also consider
 
-- [Question as the label](https://mj1618.github.io/handfeel-ui-library/index/types/field-labels/question-as-label.md) in Field labels, help text and required marks: Each field asks a whole question in large type, with the reason under it.
-- [Guidance beside the field](https://mj1618.github.io/handfeel-ui-library/index/types/field-labels/help-beside-the-field.md) in Field labels, help text and required marks: A note at the side explains the field you are in, with a reason or a live example.
-- [Form with section descriptions](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/explained-sections.md): Each group has a short explanation on the left and its fields on the right.
-- [Sensitive personal questions](https://mj1618.github.io/handfeel-ui-library/index/types/surveys/sensitive-question.md) in Surveys: Gender, background or health, each with its reason, own words and “Prefer not to say”.
+- [Question as the label](https://mj1618.github.io/handfeel-ux-library/index/types/field-labels/question-as-label.md) in Field labels, help text and required marks: Each field asks a whole question in large type, with the reason under it.
+- [Guidance beside the field](https://mj1618.github.io/handfeel-ux-library/index/types/field-labels/help-beside-the-field.md) in Field labels, help text and required marks: A note at the side explains the field you are in, with a reason or a live example.
+- [Form with section descriptions](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/explained-sections.md): Each group has a short explanation on the left and its fields on the right.
+- [Sensitive personal questions](https://mj1618.github.io/handfeel-ux-library/index/types/surveys/sensitive-question.md) in Surveys: Gender, background or health, each with its reason, own words and “Prefer not to say”.

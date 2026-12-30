@@ -5,7 +5,7 @@ Get back to the few things you use most.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 6 options, most useful first. Usefulness 65 of 100, which is how likely a normal product needs this. Also called: favorites, favourites, star, starred, bookmarks, pin, pinned items, pin to top, shortcuts, quick links, bookmarks bar, quick access, saved pages, frequently used, recently used.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -32,32 +32,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Star and a Favourites group in the sidebar (`star-to-sidebar`)
 
 Press the star beside a title, and the page stands under Favourites in the sidebar. Best for: Apps with a sidebar, where each person works on a handful of customers, projects or reports. Avoid when: There is no sidebar, or people would mark dozens of things.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/favourites/star-to-sidebar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/favourites/previews/star-to-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/favourites/previews/star-to-sidebar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/favourites/star-to-sidebar.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/favourites/star-to-sidebar.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/previews/star-to-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/previews/star-to-sidebar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/star-to-sidebar.html)
 
 ### 2. Pinned on top of the list (`pinned-on-top`)
 
 Pin a row and it stays first in its own list, however the rest is sorted. Best for: Long lists of projects, chats, notes, customers or views where a few rows are used daily. Avoid when: People need the pinned things from other pages as well.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/favourites/pinned-on-top.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/favourites/previews/pinned-on-top.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/favourites/previews/pinned-on-top-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/favourites/pinned-on-top.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/favourites/pinned-on-top.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/previews/pinned-on-top.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/previews/pinned-on-top-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/pinned-on-top.html)
 
 ### 3. Recent list with pins (`recent-with-pins`)
 
 A list of what you opened last. Press the pin and it stays on top. Best for: People who move between many records and would never think of marking one in advance. Avoid when: What people return to is the same for months: it deserves a place in sight.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/favourites/recent-with-pins.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/favourites/previews/recent-with-pins.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/favourites/previews/recent-with-pins-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/favourites/recent-with-pins.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/favourites/recent-with-pins.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/previews/recent-with-pins.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/previews/recent-with-pins-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/recent-with-pins.html)
 
 ### 4. Shortcut bar (`shortcut-bar`)
 
 Your own links in a row under the top bar, with short names you choose. Best for: Office work with the same five to eight pages all day, on a wide screen. Avoid when: The top of the page already has two rows, or most people use a phone.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/favourites/shortcut-bar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/favourites/previews/shortcut-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/favourites/previews/shortcut-bar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/favourites/shortcut-bar.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/favourites/shortcut-bar.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/previews/shortcut-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/previews/shortcut-bar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/shortcut-bar.html)
 
 ### 5. Pinned for the whole team (`pinned-for-the-team`)
 
 One person pins up to three things that everybody sees first, each with a reason. Best for: Teams and channels where a few people know what the others should look at this week. Avoid when: Everybody has different work, or it is an urgent message: use a banner or a notification.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/favourites/pinned-for-the-team.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/favourites/previews/pinned-for-the-team.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/favourites/previews/pinned-for-the-team-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/favourites/pinned-for-the-team.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/favourites/pinned-for-the-team.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/previews/pinned-for-the-team.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/previews/pinned-for-the-team-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/pinned-for-the-team.html)
 
 ### 6. Favourites menu with folders (`favourite-folders`)
 
 The star saves the page in a folder you choose. A menu shows your folders. Best for: Bookkeepers, account managers and analysts who keep 15 to 100 things for several clients or jobs. Avoid when: People keep fewer than about ten: folders are then only work.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/favourites/favourite-folders.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/favourites/previews/favourite-folders.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/favourites/previews/favourite-folders-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/favourites/favourite-folders.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/favourites/favourite-folders.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/previews/favourite-folders.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/previews/favourite-folders-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/navigation/favourites/favourite-folders.html)
 
 ## Pitfalls
 
@@ -74,6 +74,6 @@ The star saves the page in a folder you choose. A menu shows your folders. Best 
 
 ## Often used with it
 
-[App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md), [Project management pages](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md), [Report library pages](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages.md), [Team wiki pages](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md), [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md), [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md)
+[App shells](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells.md), [App home pages](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages.md), [Project management pages](https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen.md), [Report library pages](https://mj1618.github.io/handfeel-ux-library/index/types/report-library-pages.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages.md), [Sidebars](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars.md), [Navbars](https://mj1618.github.io/handfeel-ux-library/index/types/navbars.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-library/index/types/toasts.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-library/index/types/launchers.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=favourites. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/favourites.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=favourites. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/favourites.json

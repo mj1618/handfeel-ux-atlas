@@ -3,7 +3,7 @@
 
 One New button on every page opens a list of everything you can create.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/quick-create.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/quick-create.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with three to about twelve kinds of things that are made from anywhere.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Same place and same word on every page; Newcomers see what the product can make; New kinds fit in without a redesign
 - Costs: One more press for the usual thing; What follows is a whole form, away from the page
 - Seen in: Google Calendar, Jira
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/quick-create/new-menu.html (add `?state=form`, `?state=created`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/quick-create/previews/new-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/quick-create/previews/new-menu-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/quick-create/new-menu.html (add `?state=form`, `?state=created`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/quick-create/previews/new-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/quick-create/previews/new-menu-phone.jpg)
 
 ## Anatomy
 
@@ -76,15 +76,15 @@ The button stays in the top bar. The menu comes up from the bottom as a sheet wi
 
 ## The same job elsewhere
 
-- phone: A round plus over the page that opens three to six named kinds. See [Speed dial (FAB menu)](https://mj1618.github.io/handfeel-ui-library/index/types/phone-main-actions/speed-dial.md) in Main action on a phone: A floating plus that opens three to six named actions above it.
-- phone: A long press on the app icon with the usual kinds. See [Quick actions sheet](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/phone-quick-actions.md) in Launchers and command menus: On a phone, one button opens a sheet with the most likely actions.
+- phone: A round plus over the page that opens three to six named kinds. See [Speed dial (FAB menu)](https://mj1618.github.io/handfeel-ux-library/index/types/phone-main-actions/speed-dial.md) in Main action on a phone: A floating plus that opens three to six named actions above it.
+- phone: A long press on the app icon with the usual kinds. See [Quick actions sheet](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/phone-quick-actions.md) in Launchers and command menus: On a phone, one button opens a sheet with the most likely actions.
 - tablet: The same menu; keep the button in the top right corner, near the thumb.
-- voice: “Add a task”: the kind is the first word of the sentence. See [Task list on a smart display](https://mj1618.github.io/handfeel-ui-library/components/home/task-lists-on-home/component.json): Say several things in one breath and see them split into separate tasks. One touch joins a wrong split. [Demo](https://mj1618.github.io/handfeel-ui-library/components/home/task-lists-on-home/)
+- voice: “Add a task”: the kind is the first word of the sentence. See [Task list on a smart display](https://mj1618.github.io/handfeel-ux-library/components/home/task-lists-on-home/component.json): Say several things in one breath and see them split into separate tasks. One touch joins a wrong split. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/task-lists-on-home/)
 
 ## Also consider
 
-- [Split New button that follows the page](https://mj1618.github.io/handfeel-ui-library/index/types/quick-create/split-new-button.md): The button creates what the page lists; its arrow offers everything else.
-- [Command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
-- [Dropdown menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
-- [Speed dial (FAB menu)](https://mj1618.github.io/handfeel-ui-library/index/types/phone-main-actions/speed-dial.md) in Main action on a phone: A floating plus that opens three to six named actions above it.
-- Alternative to [Blank draft that saves itself](https://mj1618.github.io/handfeel-ui-library/index/types/quick-create/blank-draft.md): No form at all: an empty page opens and saves itself as you write.
+- [Split New button that follows the page](https://mj1618.github.io/handfeel-ux-library/index/types/quick-create/split-new-button.md): The button creates what the page lists; its arrow offers everything else.
+- [Command palette](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
+- [Dropdown menu](https://mj1618.github.io/handfeel-ux-library/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
+- [Speed dial (FAB menu)](https://mj1618.github.io/handfeel-ux-library/index/types/phone-main-actions/speed-dial.md) in Main action on a phone: A floating plus that opens three to six named actions above it.
+- Alternative to [Blank draft that saves itself](https://mj1618.github.io/handfeel-ux-library/index/types/quick-create/blank-draft.md): No form at all: an empty page opens and saves itself as you write.

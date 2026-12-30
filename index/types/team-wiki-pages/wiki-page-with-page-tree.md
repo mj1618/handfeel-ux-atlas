@@ -3,7 +3,7 @@
 
 All pages in a folding tree at the left, the open page beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams of 5 to 100 people who write the pages themselves and open them every week
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Place and neighbours are always in view; A new page has a place from the start; Tidying up is dragging, and links keep working; Known from every wiki, so nothing to learn
 - Costs: Pages deep in a branch are forgotten; One page has one place, although it may belong in two; The tree mirrors the writers, not the questions of the readers; On a phone the tree is behind a button
 - Seen in: Notion, Confluence, GitLab Handbook
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/wiki-page-with-page-tree.html (add `?state=moved`, `?state=no-access`, `?state=no-owner`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/previews/wiki-page-with-page-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/previews/wiki-page-with-page-tree-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/team-wiki-pages/wiki-page-with-page-tree.html (add `?state=moved`, `?state=no-access`, `?state=no-owner`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/team-wiki-pages/previews/wiki-page-with-page-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/team-wiki-pages/previews/wiki-page-with-page-tree-phone.jpg)
 
 ## Anatomy
 
@@ -88,21 +88,21 @@ One column with the page. The tree is behind the menu button at the top left and
 
 ## The same job elsewhere
 
-- phone: The tree as one list per level, when a drawer with hundreds of pages is too long. See [Drill-down sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/drill-in.md) in Sidebars: Opening a section replaces the whole menu with its pages, with a way back on top.
+- phone: The tree as one list per level, when a drawer with hundreds of pages is too long. See [Drill-down sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/drill-in.md) in Sidebars: Opening a section replaces the whole menu with its pages, with a way back on top.
 - tablet: Tree and page side by side in landscape. In portrait the tree slides over the page.
-- terminal: Type a few letters of a title, see the page beside the list, open it. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/)
-- eink: Read a long procedure page by page, with the page you came from pinned. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/)
+- terminal: Type a few letters of a title, see the page beside the list, open it. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
+- eink: Read a long procedure page by page, with the page you came from pinned. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ux-library/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/eink/eink-page-flip-pin/)
 - kiosk: On a shared screen in a warehouse: only the topics of that place, large rows, no editing, back to the start after two minutes.
 
 ## Also consider
 
-- [Wiki home by topic](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/handbook-home-by-topic.md): A front page with one search field and eight topics, each with its most-read pages.
-- [Three-column docs](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/three-column-docs.md) in Documentation pages: All pages on the left, the text in the middle, this page's contents on the right.
-- [Expandable tree sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folding-tree.md) in Sidebars: Sections open in place to show the pages inside them, up to three levels deep.
-- [File managers](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md): Let people find, look at, sort out and get back the files of a team.
-- Alternative to [Page tree with publish state](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/page-tree.md) in Page builders and publishing: All pages of the site in their order, each marked live, draft or hidden. Drag one to move it.
-- Alternative to [Verified pages with owners](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/verified-knowledge-pages.md): A bar on each page says who checked it and when. Old pages go back to their owner.
-- Alternative to [Shared agenda with live notes](https://mj1618.github.io/handfeel-ui-library/index/types/meeting-notes/shared-agenda.md) in Meeting notes and action items: The agenda is the page. Everybody writes notes, decisions and tasks under the topic at hand.
+- [Wiki home by topic](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages/handbook-home-by-topic.md): A front page with one search field and eight topics, each with its most-read pages.
+- [Three-column docs](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages/three-column-docs.md) in Documentation pages: All pages on the left, the text in the middle, this page's contents on the right.
+- [Expandable tree sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/folding-tree.md) in Sidebars: Sections open in place to show the pages inside them, up to three levels deep.
+- [File managers](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers.md): Let people find, look at, sort out and get back the files of a team.
+- Alternative to [Page tree with publish state](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/page-tree.md) in Page builders and publishing: All pages of the site in their order, each marked live, draft or hidden. Drag one to move it.
+- Alternative to [Verified pages with owners](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages/verified-knowledge-pages.md): A bar on each page says who checked it and when. Old pages go back to their owner.
+- Alternative to [Shared agenda with live notes](https://mj1618.github.io/handfeel-ux-library/index/types/meeting-notes/shared-agenda.md) in Meeting notes and action items: The agenda is the page. Everybody writes notes, decisions and tasks under the topic at hand.
 
 ## Tested by agents, not by people
 

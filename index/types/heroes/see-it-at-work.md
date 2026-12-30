@@ -3,7 +3,7 @@
 
 Headline and button on top, a large picture of the product below that plays on request.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/heroes.md
 Rebuild it with the product's own components. 
 
 - Best for: Software and devices with one screen that explains itself: calendars, editors, dashboards, inboxes
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Visitors judge the real thing, not adjectives; Little text to write and translate; Twenty seconds show the whole process to those who want it
 - Costs: The picture is out of date after every redesign; A wide screen is unreadable on a phone, so you need a second cut; The headline gets less room, and a busy picture competes with the button; People press the picture as if it were the product; the film answers, but it is not a booking
 - Seen in: HubSpot CRM (picture of a contact record), Gusto (product picture beside sign-up and demo buttons)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/see-it-at-work.html (add `?state=playing`, `?state=ended`, `?state=no-picture`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/previews/see-it-at-work.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/previews/see-it-at-work-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/heroes/see-it-at-work.html (add `?state=playing`, `?state=ended`, `?state=no-picture`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/heroes/previews/see-it-at-work.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/heroes/previews/see-it-at-work-phone.jpg)
 
 ## Anatomy
 
@@ -84,10 +84,10 @@ Text is left-aligned, both buttons take the full width. The picture is a second 
 
 ## Also consider
 
-- [Product screenshot landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/product-screenshot-landing-page.md) in Landing pages: A large product picture fills the first screen, and each section shows another part.
-- [Interactive hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/try-it-right-here.md): A small working tool in the hero: move a slider and your own price changes at once.
-- [Text-only hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/words-first.md): One very large sentence, a line under it and one button. No picture at all.
-- Alternative to [Dark product landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/dark-product-landing-page.md) in Landing page designs: A near-black page where the live product is the only light: fine lines, small type, one big headline.
+- [Product screenshot landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/product-screenshot-landing-page.md) in Landing pages: A large product picture fills the first screen, and each section shows another part.
+- [Interactive hero](https://mj1618.github.io/handfeel-ux-library/index/types/heroes/try-it-right-here.md): A small working tool in the hero: move a slider and your own price changes at once.
+- [Text-only hero](https://mj1618.github.io/handfeel-ux-library/index/types/heroes/words-first.md): One very large sentence, a line under it and one button. No picture at all.
+- Alternative to [Dark product landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/dark-product-landing-page.md) in Landing page designs: A near-black page where the live product is the only light: fine lines, small type, one big headline.
 
 ## Tested by agents, not by people
 

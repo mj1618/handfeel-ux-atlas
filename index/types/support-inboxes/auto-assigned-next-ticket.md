@@ -3,7 +3,7 @@
 
 No list to choose from: the most urgent ticket opens by itself, then the next one.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Large teams with many similar tickets, new agents, and shifts with a promised reply time.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody picks the easy ones, so nobody waits because a case is unpleasant; No time goes into choosing; Two people never get the same ticket; The same on a phone as at a desk
 - Costs: No overview: you do not see what is coming; Agents have less say, and some dislike it; The rules for the order have to be right; You cannot open a certain ticket, or leave one half written to help somebody else
 - Seen in: Zendesk (Guided mode and the Play button)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/auto-assigned-next-ticket.html (add `?state=pass-on`, `?state=pause`, `?state=done`, `?state=idle`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/auto-assigned-next-ticket.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/auto-assigned-next-ticket-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/support-inboxes/auto-assigned-next-ticket.html (add `?state=pass-on`, `?state=pause`, `?state=done`, `?state=idle`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/support-inboxes/previews/auto-assigned-next-ticket.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/support-inboxes/previews/auto-assigned-next-ticket-phone.jpg)
 
 ## Anatomy
 
@@ -74,18 +74,18 @@ Its best form next to the desk: one ticket fills the screen, the reason stands o
 
 ## The same job elsewhere
 
-- phone: The same, with the actions along the bottom. See [One message at a time](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/one-at-a-time.md) in Inbox pages: Shows one new message with four large buttons, then the next.
-- watch: One short message with ready answers. See [Inbox on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/)
+- phone: The same, with the actions along the bottom. See [One message at a time](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/one-at-a-time.md) in Inbox pages: Shows one new message with four large buttons, then the next.
+- watch: One short message with ready answers. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/)
 - voice: Phone queue: the next call comes in, with the customer’s record on the screen.
 
 ## Also consider
 
-- [Three-pane support inbox](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/three-pane-support-inbox.md): Waiting tickets at the left, the conversation in the middle, customer and order at the right.
-- [One message at a time](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/one-at-a-time.md) in Inbox pages: Shows one new message with four large buttons, then the next.
-- [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
-- Alternative to [Three-pane agent workspace](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/three-pane-agent-workspace.md) in Help desk pages: Queue, conversation and order side by side; an exchange or refund goes out with the reply.
-- Alternative to [Record page with previous and next](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/through-the-list.md) in Record pages and their headers: A bar with Previous, Next and "7 of 23" walks through the list you came from.
-- Alternative to [Hand over a conversation](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/hand-over-a-conversation.md): Pass an open chat to a colleague or team, with a note on what is known and what to do.
+- [Three-pane support inbox](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/three-pane-support-inbox.md): Waiting tickets at the left, the conversation in the middle, customer and order at the right.
+- [One message at a time](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/one-at-a-time.md) in Inbox pages: Shows one new message with four large buttons, then the next.
+- [Work queues and triage](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- Alternative to [Three-pane agent workspace](https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen/three-pane-agent-workspace.md) in Help desk pages: Queue, conversation and order side by side; an exchange or refund goes out with the reply.
+- Alternative to [Record page with previous and next](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/through-the-list.md) in Record pages and their headers: A bar with Previous, Next and "7 of 23" walks through the list you came from.
+- Alternative to [Hand over a conversation](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/hand-over-a-conversation.md): Pass an open chat to a colleague or team, with a note on what is known and what to do.
 
 ## Tested by agents, not by people
 

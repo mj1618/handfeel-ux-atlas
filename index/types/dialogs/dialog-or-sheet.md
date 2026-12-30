@@ -3,7 +3,7 @@
 
 The same content opens in the middle on a wide screen and slides up from below on a phone.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dialogs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Short choices and edits in a product that is used on both computers and phones: change a status, assign, filter, share.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One content and one set of rules for every screen; On a phone the choices and buttons are near the thumb; Part of the page stays in sight above the sheet
 - Costs: Two ways to look and to close, so both must be tested; Pulling down can lose changes unless it asks; Too low for long forms once the phone keyboard is open
 - Seen in: shadcn/ui (Dialog on a desktop, Drawer on a phone)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/dialog-or-sheet.html (add `?state=open`, `?state=unsaved`, `?state=saved`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/dialog-or-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/dialog-or-sheet-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/dialogs/dialog-or-sheet.html (add `?state=open`, `?state=unsaved`, `?state=saved`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/dialogs/previews/dialog-or-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/dialogs/previews/dialog-or-sheet-phone.jpg)
 
 ## Anatomy
 
@@ -72,7 +72,7 @@ The sheet: full width, radio buttons in one column with 44 px each, two equal bu
 
 ## The same job elsewhere
 
-- phone: The sheet. Give it several heights when the page behind must stay in use. See [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
+- phone: The sheet. Give it several heights when the page behind must stay in use. See [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
 - tablet: The dialog in the middle when held wide; in a narrow split view the sheet.
 - foldable: The sheet on the outer screen, the dialog when it is opened. The content is kept.
 - watch: A full screen with one question at a time.
@@ -80,8 +80,8 @@ The sheet: full width, radio buttons in one column with 44 px each, two equal bu
 
 ## Also consider
 
-- [Small form dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-short-job.md): A small window with a few fields and one button that saves.
-- [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
-- [Modal drawer](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/over-the-page.md) in Drawers and sheets: Slides over the dimmed page. Finish or close it to go back.
-- [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md): Let people see what they can do with something, and do it.
-- Alternative to [Dish options in a sheet](https://mj1618.github.io/handfeel-ui-library/index/types/food-menus/dish-options-sheet.md) in Restaurant menus and dish options: Size, side, sauce and extras in groups; what is required comes first, and the total is on the button.
+- [Small form dialog](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs/one-short-job.md): A small window with a few fields and one button that saves.
+- [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
+- [Modal drawer](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/over-the-page.md) in Drawers and sheets: Slides over the dimmed page. Finish or close it to go back.
+- [Menus](https://mj1618.github.io/handfeel-ux-library/index/types/menus.md): Let people see what they can do with something, and do it.
+- Alternative to [Dish options in a sheet](https://mj1618.github.io/handfeel-ux-library/index/types/food-menus/dish-options-sheet.md) in Restaurant menus and dish options: Size, side, sauce and extras in groups; what is required comes first, and the total is on the button.

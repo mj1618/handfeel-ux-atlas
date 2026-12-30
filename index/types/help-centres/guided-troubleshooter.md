@@ -3,7 +3,7 @@
 
 One question at a time leads to the likely cause and its cure, or to a person.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/help-centres.md
 Rebuild it with the product's own components. 
 
 - Best for: A fault with 5 to 15 known causes that people cannot tell apart by themselves.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing to read and nothing to know: only look and answer; Everybody gets the cures in the best order; Support receives the answers and what was tried
 - Costs: Every path has to be written, tested and kept right; Slow for people who already know the cause; One wrong answer leads down the wrong path, so answers must be easy to change; Helps with one fault only: a return or a plain task has no path in it
 - Seen in: GOV.UK visa check, Stonly guides
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/guided-troubleshooter.html (add `?state=third-question`, `?state=cure`, `?state=to-person`, `?state=fixed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/guided-troubleshooter.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/guided-troubleshooter-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-centres/guided-troubleshooter.html (add `?state=third-question`, `?state=cure`, `?state=to-person`, `?state=fixed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-centres/previews/guided-troubleshooter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-centres/previews/guided-troubleshooter-phone.jpg)
 
 ## Anatomy
 
@@ -84,13 +84,13 @@ One column with answers of 56 px. “Your answers” stands below the question, 
 
 ## Also consider
 
-- [Step-by-step help article](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/steps-to-follow.md): Every step has a picture; the current one is marked and a bar takes you to the next.
-- [Search-first help centre](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/ask-first.md): One large search field on top; the best answer appears in full while you type.
-- [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
-- [Contact pages](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md): Reach the right person and know when they will answer.
-- Alternative to [Contact by topic](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
-- Alternative to [Eligibility checker](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/eligibility-checker.md) in Checkers and calculators: Answer one question per page, then read yes or no, why, and what to do now.
-- Alternative to [Grouped by solution](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/grouped-by-solution.md) in Discussion and question pages: Each suggestion once, with how many tried it and how many it worked for.
+- [Step-by-step help article](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/steps-to-follow.md): Every step has a picture; the current one is marked and a bar takes you to the next.
+- [Search-first help centre](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/ask-first.md): One large search field on top; the best answer appears in full while you type.
+- [Multi-step forms](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+- [Contact pages](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages.md): Reach the right person and know when they will answer.
+- Alternative to [Contact by topic](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
+- Alternative to [Eligibility checker](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators/eligibility-checker.md) in Checkers and calculators: Answer one question per page, then read yes or no, why, and what to do now.
+- Alternative to [Grouped by solution](https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages/grouped-by-solution.md) in Discussion and question pages: Each suggestion once, with how many tried it and how many it worked for.
 
 ## Tested by agents, not by people
 

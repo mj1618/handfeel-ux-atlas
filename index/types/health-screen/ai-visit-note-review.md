@@ -3,7 +3,7 @@
 
 An AI drafts the note from the recording; press a sentence to see the words it came from.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/health-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/health-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinicians who record visits with an AI scribe. Also interviews, advice and inspections that end in a signed report
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Points at the few sentences that need a look; Every sentence can be proved in one press; Finds what was said and left out
 - Costs: Mistakes that nobody flags are easy to miss; Needs consent, a microphone and a safe place for the sound; No facts from the record beside the note
 - Seen in: Abridge, Heidi
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-screen/ai-visit-note-review.html (add `?state=writing`, `?state=nobody-said-it`, `?state=all-checked`, `?state=signed`, `?state=no-consent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-screen/previews/ai-visit-note-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-screen/previews/ai-visit-note-review-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-screen/ai-visit-note-review.html (add `?state=writing`, `?state=nobody-said-it`, `?state=all-checked`, `?state=signed`, `?state=no-consent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-screen/previews/ai-visit-note-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/health-screen/previews/ai-visit-note-review-phone.jpg)
 
 ## Anatomy
 
@@ -92,10 +92,10 @@ The note fills the screen. “What was said” opens the talk as a sheet over th
 
 ## Also consider
 
-- [Clinical visit workspace](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen/clinical-visit-workspace.md): Patient facts on the left, today’s note in the middle, tests and next visits on the right.
-- [AI answer review](https://mj1618.github.io/handfeel-ui-library/index/types/ai-screen/ai-answer-review.md) in AI product pages: What the chatbot could not answer last week, by topic; write the answer once and try it on those questions.
-- [Answer with citations](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
-- [AI text attribution](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/who-wrote-what.md) in Writing and filling-in help: Marks which passages you typed, AI wrote or you pasted, and which nobody has checked.
-- [AI draft approval queue](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/ai-draft-approval-queue.md) in Help desk pages: The AI has written the answers; you check each one beside its message and sources, then send.
-- Alternative to [Visit note in sections (SOAP note)](https://mj1618.github.io/handfeel-ui-library/index/types/patient-records/sectioned-visit-note.md) in Patient records and visit notes: Four fixed parts: what the patient says, what you find, what you think, the plan.
-- Alternative to [Free text note with shortcuts](https://mj1618.github.io/handfeel-ui-library/index/types/patient-records/note-with-shortcuts.md) in Patient records and visit notes: Type .back and a paragraph appears. Tab jumps from blank to blank.
+- [Clinical visit workspace](https://mj1618.github.io/handfeel-ux-library/index/types/health-screen/clinical-visit-workspace.md): Patient facts on the left, today’s note in the middle, tests and next visits on the right.
+- [AI answer review](https://mj1618.github.io/handfeel-ux-library/index/types/ai-screen/ai-answer-review.md) in AI product pages: What the chatbot could not answer last week, by topic; write the answer once and try it on those questions.
+- [Answer with citations](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
+- [AI text attribution](https://mj1618.github.io/handfeel-ux-library/index/types/writing-help/who-wrote-what.md) in Writing and filling-in help: Marks which passages you typed, AI wrote or you pasted, and which nobody has checked.
+- [AI draft approval queue](https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen/ai-draft-approval-queue.md) in Help desk pages: The AI has written the answers; you check each one beside its message and sources, then send.
+- Alternative to [Visit note in sections (SOAP note)](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/sectioned-visit-note.md) in Patient records and visit notes: Four fixed parts: what the patient says, what you find, what you think, the plan.
+- Alternative to [Free text note with shortcuts](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/note-with-shortcuts.md) in Patient records and visit notes: Type .back and a paragraph appears. Tab jumps from blank to blank.

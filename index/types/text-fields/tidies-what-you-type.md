@@ -3,7 +3,7 @@
 
 Type or paste it any way you like. When you leave the box, it is written neatly.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Phone numbers, invoice, tax and bank numbers, web addresses: a known shape that people write in ten ways.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Every way of writing it is accepted, also from a letter or an email signature; Reading it back catches a wrong country or a missing digit; What is stored is clean, so search and dialling work
 - Costs: Text that changes by itself can worry people, so it must be explained and be reversible; Each kind of number needs its own rules, kept up to date; Real but unusual numbers must still get through; A phone number typed without + is always read as a home number
 - Seen in: intl-tel-input (formats international numbers as they are typed), GOV.UK advises to accept any format, and warns that a country code added by the form confused people
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/tidies-what-you-type.html (add `?state=as-typed`, `?state=cannot-be-read`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/tidies-what-you-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/tidies-what-you-type-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/text-fields/tidies-what-you-type.html (add `?state=as-typed`, `?state=cannot-be-read`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/text-fields/previews/tidies-what-you-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/text-fields/previews/tidies-what-you-type-phone.jpg)
 
 ## Anatomy
 
@@ -76,19 +76,19 @@ Telephone keyboard for the number. The result takes the place of the hint under 
 ## The same job elsewhere
 
 - phone: The same, with the number keyboard; better still, offer the number of this phone through autofill.
-- phone: Card numbers have a fixed length, so there the grouping can happen while typing. See [Single-Line Card Field](https://mj1618.github.io/handfeel-ui-library/components/phone/single-line-card-field/component.json): Enter card number, expiry, security code and postcode in one field that slides on as each part checks out. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/single-line-card-field/)
+- phone: Card numbers have a fixed length, so there the grouping can happen while typing. See [Single-Line Card Field](https://mj1618.github.io/handfeel-ux-library/components/phone/single-line-card-field/component.json): Enter card number, expiry, security code and postcode in one field that slides on as each part checks out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/single-line-card-field/)
 - voice: Reads the number back in groups and asks "Is that right?".
 
 ## Also consider
 
-- [Text field](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/hint-then-error.md): A label, a box and a hint. If the answer is wrong, the error replaces the hint.
-- [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
-- [Address and place fields](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md): Let someone give a correct address with little typing.
-- [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
-- [Phone field with country code](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/phone-with-country-code.md): A country menu with its dial code sits in front of the number. Typing + changes it.
-- Alternative to [Currency input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/typed-money.md) in Number, money and slider fields: Type or paste an amount any way; it is formatted as money when you leave.
-- Alternative to [Web address field](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields/web-address-field.md) in Name, title, email, username and web address fields: Type or paste a link in any form. It adds https:// and shows the page it found.
-- Alternative to [Measurement with its unit](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/measure-with-its-unit.md) in Number, money and slider fields: A number with a unit menu that converts. Or type 5 ft 3 and get 160 cm.
+- [Text field](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/hint-then-error.md): A label, a box and a hint. If the answer is wrong, the error replaces the hint.
+- [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
+- [Address and place fields](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields.md): Let someone give a correct address with little typing.
+- [Search and pick fields](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
+- [Phone field with country code](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/phone-with-country-code.md): A country menu with its dial code sits in front of the number. Typing + changes it.
+- Alternative to [Currency input](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/typed-money.md) in Number, money and slider fields: Type or paste an amount any way; it is formatted as money when you leave.
+- Alternative to [Web address field](https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields/web-address-field.md) in Name, title, email, username and web address fields: Type or paste a link in any form. It adds https:// and shows the page it found.
+- Alternative to [Measurement with its unit](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/measure-with-its-unit.md) in Number, money and slider fields: A number with a unit menu that converts. Or type 5 ft 3 and get 160 cm.
 
 ## Tested by agents, not by people
 

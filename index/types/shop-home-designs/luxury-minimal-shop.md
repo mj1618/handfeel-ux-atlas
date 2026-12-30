@@ -3,7 +3,7 @@
 
 A few objects on one long table, in soft daylight, with very little text and no boxes.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-designs.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with a small range and high prices, where people buy the object: silver, ceramics, furniture, jewellery, watches, scent.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The object looks worth its price before anybody reads a word; The whole range fits on one shelf, at true scale; Few words and one typeface: easy to keep consistent
 - Costs: Needs pictures in one light and one perspective; one bad photo breaks it; Offers, filters and large ranges have no place here; Long and slow for somebody who already knows what they want
 - Seen in: Puiforcat: silver on a table against one warm wall, one serif, a short sentence before the picture, Lemaire: almost empty header in small type over one large picture, with the caption at its lower edge, The Row: one picture fills the first screen, navigation in one small size
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/shop-home-designs/luxury-minimal-shop.html (add `?state=order-error`, `?state=ordered`, `?state=sold-out`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/shop-home-designs/previews/luxury-minimal-shop.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/shop-home-designs/previews/luxury-minimal-shop-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/shop-home-designs/luxury-minimal-shop.html (add `?state=order-error`, `?state=ordered`, `?state=sold-out`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/shop-home-designs/previews/luxury-minimal-shop.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/shop-home-designs/previews/luxury-minimal-shop-phone.jpg)
 
 ## Anatomy
 
@@ -90,6 +90,6 @@ At 390 px headline, still life, words and button follow each other. The range st
 
 ## Also consider
 
-- [Handmade craft shop](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-designs/craft-shop.md): The page is one woven blanket: threads at the top, cloth, colour stripes, and fringe at the end.
-- [Bold streetwear shop](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-designs/bold-streetwear-shop.md): A clothing drop floats in a swimming pool; loud signs, tile letters, and sizes you press to buy.
-- [Editorial landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/editorial-landing-page.md) in Landing page designs: Set like a printed magazine or annual report: huge serif headline, columns, rules, footnotes.
+- [Handmade craft shop](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-designs/craft-shop.md): The page is one woven blanket: threads at the top, cloth, colour stripes, and fringe at the end.
+- [Bold streetwear shop](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-designs/bold-streetwear-shop.md): A clothing drop floats in a swimming pool; loud signs, tile letters, and sizes you press to buy.
+- [Editorial landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/editorial-landing-page.md) in Landing page designs: Set like a printed magazine or annual report: huge serif headline, columns, rules, footnotes.

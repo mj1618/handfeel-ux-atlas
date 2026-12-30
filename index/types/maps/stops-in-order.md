@@ -3,7 +3,7 @@
 
 Stops are a numbered list. Move one, and the line on the map and every time follow.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/maps.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/maps.md
 Rebuild it with the product's own components. 
 
 - Best for: Deliveries, home visits, repairs, inspections and sales rounds of 3 to about 40 stops.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The cost of a change is visible before it is sent; People keep the last word over the computed order; Late stops show at once, in the list and on the map
 - Costs: Needs travel times between all stops; One route at a time, not a plan for ten vans; Long lists are tiring to drag; Moving one early stop shifts nearly every customer after it
 - Seen in: Spoke Route Planner, Upper, EasyRoutes
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/stops-in-order.html (add `?state=moved`, `?state=late`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/previews/stops-in-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/previews/stops-in-order-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/maps/stops-in-order.html (add `?state=moved`, `?state=late`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/maps/previews/stops-in-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/maps/previews/stops-in-order-phone.jpg)
 
 ## Anatomy
 
@@ -86,14 +86,14 @@ Heading, a map 240 px high, the strip that sticks to the top while you scroll, t
 
 ## Also consider
 
-- [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/drag-or-move.md) in Trees and reordering: Drag a row by its handle, or press the arrows to move it up or down.
-- [Live team map](https://mj1618.github.io/handfeel-ui-library/index/types/maps/live-fleet.md): Vans move on the map as they drive. Type an address to see who is closest in minutes.
-- [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md): See what is on which day, find a gap, and move things.
-- [Live delivery map](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
-- [Dispatch map with routes](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/map-and-rounds.md) in Team and resource planners: Each van’s visits as a numbered line on a map, with its list beside it. New work shows its extra driving.
-- Alternative to [Dispatch board with map](https://mj1618.github.io/handfeel-ui-library/index/types/logistics-screen/dispatch-board-with-map.md) in Logistics and delivery pages: All rounds and a live map, with the van that will be late on top and one answer that saves the promise.
-- Alternative to [Driver stop-by-stop view](https://mj1618.github.io/handfeel-ui-library/index/types/logistics-screen/driver-stop-by-stop.md) in Logistics and delivery pages: One stop fills the screen: where to go in, what to take, then the proof. The next stop follows by itself.
-- Alternative to [Load planning by vehicle](https://mj1618.github.io/handfeel-ui-library/index/types/logistics-screen/load-planning-by-vehicle.md) in Logistics and delivery pages: Orders without a van at the left, every van drawn with its pallets at the right. Choose an order and see where it fits.
+- [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/drag-or-move.md) in Trees and reordering: Drag a row by its handle, or press the arrows to move it up or down.
+- [Live team map](https://mj1618.github.io/handfeel-ux-library/index/types/maps/live-fleet.md): Vans move on the map as they drive. Type an address to see who is closest in minutes.
+- [Calendars](https://mj1618.github.io/handfeel-ux-library/index/types/calendars.md): See what is on which day, find a gap, and move things.
+- [Live delivery map](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
+- [Dispatch map with routes](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/map-and-rounds.md) in Team and resource planners: Each van’s visits as a numbered line on a map, with its list beside it. New work shows its extra driving.
+- Alternative to [Dispatch board with map](https://mj1618.github.io/handfeel-ux-library/index/types/logistics-screen/dispatch-board-with-map.md) in Logistics and delivery pages: All rounds and a live map, with the van that will be late on top and one answer that saves the promise.
+- Alternative to [Driver stop-by-stop view](https://mj1618.github.io/handfeel-ux-library/index/types/logistics-screen/driver-stop-by-stop.md) in Logistics and delivery pages: One stop fills the screen: where to go in, what to take, then the proof. The next stop follows by itself.
+- Alternative to [Load planning by vehicle](https://mj1618.github.io/handfeel-ux-library/index/types/logistics-screen/load-planning-by-vehicle.md) in Logistics and delivery pages: Orders without a van at the left, every van drawn with its pallets at the right. Choose an order and see where it fits.
 
 ## Tested by agents, not by people
 

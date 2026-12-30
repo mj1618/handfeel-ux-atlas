@@ -3,7 +3,7 @@
 
 Scroll through one page: promise, how it works, features, proof, price, questions.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: A product or service that visitors have not heard of and compare with doing nothing
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Every question has a place, and a link that leads straight to it; One address for search, adverts and sales; The careful read on, the quick press the button on the first screen; Easy to test and to change section by section
 - Costs: The middle gets skimmed: most looking happens in the first two screens; Needs good writing and true numbers, or it is only long; On a phone it is about six screens; Prices and facts stand in several places and have to be changed together
 - Seen in: Basecamp (tour, examples, letter, customers, figures), Deputy (one part per piece of the product), Datawrapper
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/long-scrolling-landing-page.html (add `?state=from-advert`, `?state=customer`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/long-scrolling-landing-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/long-scrolling-landing-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-pages/long-scrolling-landing-page.html (add `?state=from-advert`, `?state=customer`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-pages/previews/long-scrolling-landing-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-pages/previews/long-scrolling-landing-page-phone.jpg)
 
 ## Anatomy
 
@@ -91,14 +91,14 @@ One column. The header keeps the name, Sign in and a menu with the four links. H
 
 ## Also consider
 
-- [Product screenshot landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/product-screenshot-landing-page.md): A large product picture fills the first screen, and each section shows another part.
-- [Service start page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/service-start-page.md): Plain text says what it does, time, cost and what you need, then one Start button.
-- [Founder letter page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/founder-letter-page.md) in About pages: A signed letter in one column says why the company exists; plain facts follow.
-- [Us versus them page](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/us-versus-them-page.md) in Comparisons: Your product against one named rival, also where the rival is better.
-- [Scrolling story product page](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/scrolling-story-product-page.md) in Product pages: Scroll through one reason at a time. The price and buy button stay on top.
-- Alternative to [Warm local business page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/warm-local-landing-page.md) in Landing page designs: Warm paper colours, soft serifs and cut-paper pictures; hours, address and phone come first.
-- Alternative to [Lead capture page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/lead-capture-page.md): One offer and one email field, with no menu and nothing else to click.
-- Alternative to [Full-width sections (bands)](https://mj1618.github.io/handfeel-ui-library/index/types/page-layouts/full-width-sections.md) in Page layouts, grids and sections: Bands with their own background run edge to edge, the content keeps one width.
+- [Product screenshot landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/product-screenshot-landing-page.md): A large product picture fills the first screen, and each section shows another part.
+- [Service start page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/service-start-page.md): Plain text says what it does, time, cost and what you need, then one Start button.
+- [Founder letter page](https://mj1618.github.io/handfeel-ux-library/index/types/about-pages/founder-letter-page.md) in About pages: A signed letter in one column says why the company exists; plain facts follow.
+- [Us versus them page](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/us-versus-them-page.md) in Comparisons: Your product against one named rival, also where the rival is better.
+- [Scrolling story product page](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/scrolling-story-product-page.md) in Product pages: Scroll through one reason at a time. The price and buy button stay on top.
+- Alternative to [Warm local business page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/warm-local-landing-page.md) in Landing page designs: Warm paper colours, soft serifs and cut-paper pictures; hours, address and phone come first.
+- Alternative to [Lead capture page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/lead-capture-page.md): One offer and one email field, with no menu and nothing else to click.
+- Alternative to [Full-width sections (bands)](https://mj1618.github.io/handfeel-ux-library/index/types/page-layouts/full-width-sections.md) in Page layouts, grids and sections: Bands with their own background run edge to edge, the content keeps one width.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 After sign-in it asks: stay signed in here for 30 days, or only this time?.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every product people open often on their own laptop or phone, above all when sign-in has a second step.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No password and no code for 30 days on this device; People decide when they know they are in, and read one question instead of a small tick; The last day is named, so the next full sign-in is no surprise; Can be taken back from the menu or the list of devices
 - Costs: Whoever holds the unlocked device is in; One more press at the first sign-in on each device; People say yes without reading, also on a shared computer; You must keep a list of remembered devices, and be able to end each one
 - Seen in: Microsoft ("Stay signed in?" after sign-in), Google (a tick beside the code of the second step)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/remember-this-device.html (add `?state=tick`, `?state=code-tick`, `?state=kept`, `?state=only-once`, `?state=ended`, `?state=new-place`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/remember-this-device.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/remember-this-device-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/remember-this-device.html (add `?state=tick`, `?state=code-tick`, `?state=kept`, `?state=only-once`, `?state=ended`, `?state=new-place`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/previews/remember-this-device.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/previews/remember-this-device-phone.jpg)
 
 ## Anatomy
 
@@ -85,16 +85,16 @@ Rebuild it with the product's own components. Not tested yet.
 ## The same job elsewhere
 
 - phone: An app stays signed in, and asks for the phone's own lock instead.
-- tv: Always remembered. The list of devices on the phone is where it ends. See [QR code sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/scan-with-your-phone.md): Scan a code with a phone that is already signed in, and confirm there.
+- tv: Always remembered. The list of devices on the phone is where it ends. See [QR code sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/scan-with-your-phone.md): Scan a code with a phone that is already signed in, and confirm there.
 - kiosk: Never offered. The session ends after a minute without a touch.
-- desktop: The list where each remembered device can be signed out. See [Active sessions list](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
+- desktop: The list where each remembered device can be signed out. See [Active sessions list](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
 
 ## Also consider
 
-- [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md): One button, then your fingerprint, face or screen lock.
-- [Account chooser](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/pick-your-account.md): Pick your name from the accounts on this device, then enter your password or PIN.
-- [Active sessions list](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
-- [One-time code input](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
-- [Create a passkey after sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/create-a-passkey.md): Right after signing in, one offer: replace password and code with one touch next time.
-- Alternative to [Signed out](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages/signed-out.md) in Sign-in messages: link sent, expired, locked, failed: Confirms that you are out, says why, and offers Sign in again.
-- Alternative to [One-tap sign-in card](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/one-tap-card.md): A small card on any page offers the account your browser already has. One press.
+- [Passkey sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/passkey-first.md): One button, then your fingerprint, face or screen lock.
+- [Account chooser](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/pick-your-account.md): Pick your name from the accounts on this device, then enter your password or PIN.
+- [Active sessions list](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
+- [One-time code input](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
+- [Create a passkey after sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/create-a-passkey.md): Right after signing in, one offer: replace password and code with one touch next time.
+- Alternative to [Signed out](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-messages/signed-out.md) in Sign-in messages: link sent, expired, locked, failed: Confirms that you are out, says why, and offers Sign in again.
+- Alternative to [One-tap sign-in card](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/one-tap-card.md): A small card on any page offers the account your browser already has. One press.

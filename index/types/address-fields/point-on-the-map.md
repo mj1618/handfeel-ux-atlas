@@ -3,7 +3,7 @@
 
 Drag the map under a pin to show the exact gate or door.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/address-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Building sites, farms, events, campuses and back entrances
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Works where no address exists; Shows the driver the right door, not the middle of the plot; You can check your delivery area on the spot
 - Costs: Slower than typing, and hard on a small screen; People misjudge where they are on a map; Needs a map service, and a typed way for people who cannot use the map; A flat number has no field of its own, only the note
 - Seen in: Curri
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/point-on-the-map.html (add `?state=moved`, `?state=outside-area`, `?state=location-off`, `?state=saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/point-on-the-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/point-on-the-map-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/address-fields/point-on-the-map.html (add `?state=moved`, `?state=outside-area`, `?state=location-off`, `?state=saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/address-fields/previews/point-on-the-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/address-fields/previews/point-on-the-map-phone.jpg)
 
 ## Anatomy
 
@@ -82,20 +82,20 @@ Search on top, then the map at 340 px so there is page left to scroll with, then
 
 ## The same job elsewhere
 
-- phone: A full-screen map with the answer in a sheet from the bottom that can be pulled up for the note. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/)
-- phone: The same gesture, a map moved under a fixed mark, used for reading the weather at a point. See [Crosshair Forecast Map](https://mj1618.github.io/handfeel-ui-library/components/phone/crosshair-forecast-map/component.json): Slide a weather map under a fixed crosshair and the reading and forecast strip follow the spot beneath. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/crosshair-forecast-map/)
+- phone: A full-screen map with the answer in a sheet from the bottom that can be pulled up for the note. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/)
+- phone: The same gesture, a map moved under a fixed mark, used for reading the weather at a point. See [Crosshair Forecast Map](https://mj1618.github.io/handfeel-ux-library/components/phone/crosshair-forecast-map/component.json): Slide a weather map under a fixed crosshair and the reading and forecast strip follow the spot beneath. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/crosshair-forecast-map/)
 - tablet: Map and answer side by side.
 - watch: Only sends the current position: Meet me here, with a small map to check.
 - car: Not for picking. The driver gets the pin, the last metres and the note.
 
 ## Also consider
 
-- [Address autocomplete](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/search-then-check.md): Start typing the street, pick a suggestion, and all the fields fill in.
-- [Zones with rates](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/places-with-rates.md) in Shipping zones and tax rates: Countries are grouped into zones, each with its prices; places in no zone are listed last.
-- [Split map and list](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
-- Alternative to [Use my location](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/use-my-location.md): Press one button and the address where you are is filled in. Or see the nearest stores.
-- Alternative to [Location card with directions](https://mj1618.github.io/handfeel-ui-library/index/types/maps/one-place.md) in Maps and locations: Address, opening hours and the way in as text, with one place on a map beside it.
-- Alternative to [Service area editor](https://mj1618.github.io/handfeel-ui-library/index/types/maps/service-area.md) in Maps and locations: Set where you deliver by distance, by district or by drawing, and test an address.
+- [Address autocomplete](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/search-then-check.md): Start typing the street, pick a suggestion, and all the fields fill in.
+- [Zones with rates](https://mj1618.github.io/handfeel-ux-library/index/types/rates-zones/places-with-rates.md) in Shipping zones and tax rates: Countries are grouped into zones, each with its prices; places in no zone are listed last.
+- [Split map and list](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
+- Alternative to [Use my location](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/use-my-location.md): Press one button and the address where you are is filled in. Or see the nearest stores.
+- Alternative to [Location card with directions](https://mj1618.github.io/handfeel-ux-library/index/types/maps/one-place.md) in Maps and locations: Address, opening hours and the way in as text, with one place on a map beside it.
+- Alternative to [Service area editor](https://mj1618.github.io/handfeel-ux-library/index/types/maps/service-area.md) in Maps and locations: Set where you deliver by distance, by district or by drawing, and test an address.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Copy your last project and get a list of what still belongs to the old customer.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Copying in work tools moves dates and leaves the rest to a checklist. This copy is compared with the fields of the record it came from, and each old name, contact, link, typed date, old price or person who left is listed with Change and Keep. Closest: a preflight add-on that checks one document without knowing its source, and our own product-editors/copy-and-change for a single product. It fails when it misses a nickname or text in a picture and people trust the empty list.
@@ -12,8 +12,8 @@ A new idea of this library, not seen in a product yet. Copying in work tools mov
 - Avoid when: Records hold little text, or people start something they have never done: then a template is cleaner than a copy
 - Gains: Old names, dates and prices are found before the customer sees them; Starts from work that proved itself, with real texts and prices; Names, contacts and dates change with one press
 - Costs: Finds words, not meaning: nicknames, she or her, and text in pictures slip through; Slower than a template when nothing is reused but the tasks; Needs customers, prices and people as records to compare with; Each leftover wants an answer: eight took nine presses
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/duplicate-with-leftover-check.html (add `?state=just-copied`, `?state=send-early`, `?state=nothing-open`, `?state=nothing-found`, `?state=first-run`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/previews/duplicate-with-leftover-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/previews/duplicate-with-leftover-check-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/template-gallery-pages/duplicate-with-leftover-check.html (add `?state=just-copied`, `?state=send-early`, `?state=nothing-open`, `?state=nothing-found`, `?state=first-run`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/template-gallery-pages/previews/duplicate-with-leftover-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/template-gallery-pages/previews/duplicate-with-leftover-check-phone.jpg)
 
 ## Anatomy
 
@@ -91,16 +91,16 @@ The project takes the full width. A bar at the bottom shows one leftover at a ti
 
 - phone: One leftover at a time in a bar at the bottom, with the page scrolled to it.
 - tablet: Lying: project and list side by side. Upright: the bar at the bottom.
-- email: Before a copied message goes out, a line names what still belongs to the last customer. See [Reply with pre-send checks](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/checks-before-you-send.md) in Message composers: Beside your text: what does not match the order, and which questions are still open.
+- email: Before a copied message goes out, a line names what still belongs to the last customer. See [Reply with pre-send checks](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/checks-before-you-send.md) in Message composers: Beside your text: what does not match the order, and which questions are still open.
 - voice: "Like Vale Clinic, for Marlow Dental, from Monday"; it then reads out what still names the old one.
 
 ## Also consider
 
-- [Template strip above recent files](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-strip-above-recent-files.md): One row of starters above your recent projects; a press asks for a name, and it is made.
-- [Template preview and use](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-preview-and-use.md): Names at the left, a large live preview at the right that takes your name and dates.
-- [Duplicate and edit the differences](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/copy-and-change.md) in Product and variant editors: Copy a similar product, then see what must differ and what still fits the old one.
-- [Reply with pre-send checks](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/checks-before-you-send.md) in Message composers: Beside your text: what does not match the order, and which questions are still open.
-- Alternative to [Make a copy page](https://mj1618.github.io/handfeel-ui-library/index/types/shared-item-pages/make-a-copy-page.md) in Shared link and password pages: Read the original, then put your own copy in your account and change that.
+- [Template strip above recent files](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/template-strip-above-recent-files.md): One row of starters above your recent projects; a press asks for a name, and it is made.
+- [Template preview and use](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/template-preview-and-use.md): Names at the left, a large live preview at the right that takes your name and dates.
+- [Duplicate and edit the differences](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors/copy-and-change.md) in Product and variant editors: Copy a similar product, then see what must differ and what still fits the old one.
+- [Reply with pre-send checks](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/checks-before-you-send.md) in Message composers: Beside your text: what does not match the order, and which questions are still open.
+- Alternative to [Make a copy page](https://mj1618.github.io/handfeel-ux-library/index/types/shared-item-pages/make-a-copy-page.md) in Shared link and password pages: Read the original, then put your own copy in your account and change that.
 
 ## Tested by agents, not by people
 

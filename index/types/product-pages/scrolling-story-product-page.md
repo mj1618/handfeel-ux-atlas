@@ -3,7 +3,7 @@
 
 Scroll through one reason at a time. The price and buy button stay on top.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: One to five products that are new, costly or hard to understand from a picture.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Explains something people have not seen before; Each reason has room for one picture and one idea; A bar with chapters and price lets people skip the rest
 - Costs: Each product needs its own words and pictures; Slow for somebody who has already decided; Heavy pictures and movement can make it stutter
 - Seen in: Apple, Therabody
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/scrolling-story-product-page.html (add `?state=middle`, `?state=end`, `?state=buying`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/scrolling-story-product-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/scrolling-story-product-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-pages/scrolling-story-product-page.html (add `?state=middle`, `?state=end`, `?state=buying`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-pages/previews/scrolling-story-product-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-pages/previews/scrolling-story-product-page-phone.jpg)
 
 ## Anatomy
 
@@ -84,12 +84,12 @@ The bar keeps name, price and button; the chapters are left out. The moving pict
 
 ## Also consider
 
-- [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/gallery-with-sticky-buy-box.md): Pictures at the left. Price, choices and button stay in view at the right.
-- [Long scrolling landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
-- [Single-product home page](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/few-products-brand-story.md) in Shop home pages: One product you can buy at the top, then the reasons to buy it below.
-- Alternative to [Product description and details](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/description-and-details.md): Five short points on top, then folded parts for size, materials, box, delivery and guarantee.
-- Alternative to [Product detail page](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/product-detail-page.md) in Storefront: finding and buying: One product in full: pictures and choices first, then every question answered in order.
-- Alternative to [Image hotspots](https://mj1618.github.io/handfeel-ui-library/index/types/product-zoom/image-hotspots.md) in Product image zoom and size views: Numbers on the picture; press one to go close and read what is special there.
+- [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/gallery-with-sticky-buy-box.md): Pictures at the left. Price, choices and button stay in view at the right.
+- [Long scrolling landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
+- [Single-product home page](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/few-products-brand-story.md) in Shop home pages: One product you can buy at the top, then the reasons to buy it below.
+- Alternative to [Product description and details](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/description-and-details.md): Five short points on top, then folded parts for size, materials, box, delivery and guarantee.
+- Alternative to [Product detail page](https://mj1618.github.io/handfeel-ux-library/index/types/storefront-screen/product-detail-page.md) in Storefront: finding and buying: One product in full: pictures and choices first, then every question answered in order.
+- Alternative to [Image hotspots](https://mj1618.github.io/handfeel-ux-library/index/types/product-zoom/image-hotspots.md) in Product image zoom and size views: Numbers on the picture; press one to go close and read what is special there.
 
 ## Tested by agents, not by people
 

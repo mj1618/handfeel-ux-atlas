@@ -3,7 +3,7 @@
 
 Type what you miss and see who asked before. Vote for it, or post it as a new idea.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/feedback-forms.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/feedback-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with many customers who ask for the same things, and a team that answers in public
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One vote instead of the tenth copy of an idea; People see the answer and the plan without asking; The team sees what is wanted most, and by whom
 - Costs: The loudest wishes are not always the best ones; Everybody reads along, competitors too; Old ideas pile up if nobody closes them
 - Seen in: Canny, FeatureOS, Sleekplan
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/feedback-forms/feature-request-board.html (add `?state=similar-found`, `?state=nothing-like-it`, `?state=new-idea`, `?state=voted`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/feedback-forms/previews/feature-request-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/feedback-forms/previews/feature-request-board-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/feedback-forms/feature-request-board.html (add `?state=similar-found`, `?state=nothing-like-it`, `?state=new-idea`, `?state=voted`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/feedback-forms/previews/feature-request-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/feedback-forms/previews/feature-request-board-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ The same list in one column, vote buttons 64 px wide on the left where the row s
 
 ## Also consider
 
-- [Public roadmap with shipped items](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/public-roadmap-with-shipped-items.md) in Changelog and release pages: Ideas, plans, current work and shipped items stand side by side, and people vote.
-- [My feedback, with status and replies](https://mj1618.github.io/handfeel-ui-library/index/types/feedback-forms/my-feedback-list.md): A list of all you sent, each with Received, Planned, Done or Not now and the answer.
-- [Reactions and quick poll](https://mj1618.github.io/handfeel-ui-library/index/types/comments/quick-voices.md) in Comments and mentions: One press answers: a thumb under a comment, or a vote in a small poll.
+- [Public roadmap with shipped items](https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages/public-roadmap-with-shipped-items.md) in Changelog and release pages: Ideas, plans, current work and shipped items stand side by side, and people vote.
+- [My feedback, with status and replies](https://mj1618.github.io/handfeel-ux-library/index/types/feedback-forms/my-feedback-list.md): A list of all you sent, each with Received, Planned, Done or Not now and the answer.
+- [Reactions and quick poll](https://mj1618.github.io/handfeel-ux-library/index/types/comments/quick-voices.md) in Comments and mentions: One press answers: a thumb under a comment, or a vote in a small poll.

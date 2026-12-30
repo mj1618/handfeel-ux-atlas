@@ -3,7 +3,7 @@
 
 A list of branches with hours, phone and distance, next to a map.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, branches and clinics that people visit
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Which one, how far and open now are answered in one look; Hours for every place, holidays included, without a further page; Tells people when the nearest place is closed and which one is open
 - Costs: Hours of every place have to be kept true; Long page once there are more than about six places; People who only want to write have to go further down
 - Seen in: Banks and retail chains (tested by Nielsen Norman Group)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/office-locations-page.html (add `?state=nearest`, `?state=holiday-hours`, `?state=outside-area`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/office-locations-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/office-locations-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/contact-pages/office-locations-page.html (add `?state=nearest`, `?state=holiday-hours`, `?state=outside-area`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/contact-pages/previews/office-locations-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/contact-pages/previews/office-locations-page-phone.jpg)
 
 ## Anatomy
 
@@ -79,21 +79,21 @@ The list alone, with Show the map above it. The map opens in place, square, with
 
 ## The same job elsewhere
 
-- phone: In an app: map behind, places in a sheet that is dragged up. See [Map with bottom sheet](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/map-with-bottom-sheet.md) in Map and list search pages: The map fills the screen. Pull a sheet up from the bottom for the list.
-- phone: The sheet over a live map, with three heights. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/)
+- phone: In an app: map behind, places in a sheet that is dragged up. See [Map with bottom sheet](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/map-with-bottom-sheet.md) in Map and list search pages: The map fills the screen. Pull a sheet up from the bottom for the list.
+- phone: The sheet over a live map, with three heights. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/detent-place-sheet/)
 - car: The nearest open place as one suggestion with Start and Call.
 - watch: The nearest open place with distance, opening time and a call button.
 - voice: "Kelderby is open until 4, twelve miles away. Shall I call them?".
-- Equivalent to [Branch list with map](https://mj1618.github.io/handfeel-ui-library/index/types/organisation-settings/branch-list-with-map.md) in Organisation and branch settings: All branches in a table beside a map. Press one to edit or close it.
+- Equivalent to [Branch list with map](https://mj1618.github.io/handfeel-ux-library/index/types/organisation-settings/branch-list-with-map.md) in Organisation and branch settings: All branches in a table beside a map. Press one to edit or close it.
 
 ## Also consider
 
-- [Split list and map](https://mj1618.github.io/handfeel-ui-library/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
-- [Split map and list](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
-- [Opening hours and address first](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/visit-information-first.md) in Small business website pages: The headline says open or closed. Address, directions and phone are right under it.
-- [Contact form with details beside](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-form-with-details-beside.md): A short form on one side, with phone, email, hours and addresses beside it.
-- Alternative to [List first with map toggle](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/list-first-with-map-toggle.md) in Map and list search pages: A full-width list sorted by distance. One button swaps it for the map.
-- Alternative to [Use my location](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/use-my-location.md) in Address and place fields: Press one button and the address where you are is filled in. Or see the nearest stores.
+- [Split list and map](https://mj1618.github.io/handfeel-ux-library/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
+- [Split map and list](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
+- [Opening hours and address first](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/visit-information-first.md) in Small business website pages: The headline says open or closed. Address, directions and phone are right under it.
+- [Contact form with details beside](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-form-with-details-beside.md): A short form on one side, with phone, email, hours and addresses beside it.
+- Alternative to [List first with map toggle](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/list-first-with-map-toggle.md) in Map and list search pages: A full-width list sorted by distance. One button swaps it for the map.
+- Alternative to [Use my location](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/use-my-location.md) in Address and place fields: Press one button and the address where you are is filled in. Or see the nearest stores.
 
 ## Tested by agents, not by people
 

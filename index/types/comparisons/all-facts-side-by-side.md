@@ -3,7 +3,7 @@
 
 Each thing is a column, each fact is a line; a switch hides what is the same.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/comparisons.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to four products, plans or suppliers with ten to forty facts, for people who want to check for themselves
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everything can be checked in one place; Reads across and down; The switch leaves only what matters; Easy to print and send
 - Costs: Gives no advice: the reader has to weigh the lines; Needs the same facts for everything; Slides sideways on a phone; Long tables tire people
 - Seen in: Apple (iPhone compare), GSMArena (compare specs)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/all-facts-side-by-side.html (add `?state=differences-only`, `?state=two-and-a-slot`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/all-facts-side-by-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/all-facts-side-by-side-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/comparisons/all-facts-side-by-side.html (add `?state=differences-only`, `?state=two-and-a-slot`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/comparisons/previews/all-facts-side-by-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/comparisons/previews/all-facts-side-by-side-phone.jpg)
 
 ## Anatomy
 
@@ -77,21 +77,21 @@ The name of each fact stands above its values and keeps its place at the left. C
 
 ## The same job elsewhere
 
-- phone: Two at a time with a swap on each side, instead of a table that slides. See [Two-item comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/two-with-a-swipe.md): Two stay on screen; swipe or press a name to change either one.
-- tablet: Upright: names of the facts pinned, columns slide. Flat: the full table with three columns. See [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/fixed-name-column.md) in Tables on small screens: The name column stays in place while the other columns scroll sideways.
+- phone: Two at a time with a swap on each side, instead of a table that slides. See [Two-item comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/two-with-a-swipe.md): Two stay on screen; swipe or press a name to change either one.
+- tablet: Upright: names of the facts pinned, columns slide. Flat: the full table with three columns. See [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/fixed-name-column.md) in Tables on small screens: The name column stays in place while the other columns scroll sideways.
 - print: One landscape page without pictures and buttons, all lines, with the date in the foot.
 - tv: Two things, five facts in large type, and a code to open the full table on the phone.
 
 ## Also consider
 
-- [Two-item comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/two-with-a-swipe.md): Two stay on screen; swipe or press a name to change either one.
-- [Verdict-first comparison page](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/verdict-first-comparison-page.md): Says which one is best for whom at the top; table and reasons follow.
-- [Weighted scoring comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/weighted-scoring.md): Say how much each point matters, and the list sorts itself by score.
-- [Feature comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/everything-compared.md) in Pricing and plan pickers: Every feature on its own row, with plan names and buttons that stay on top.
-- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
-- Alternative to [Plain table](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/plain-table.md) in Data tables: A few rows of facts under headings, with lines, stripes or borders. Nothing to press.
-- Alternative to [Pricing cards](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
-- Alternative to [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
+- [Two-item comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/two-with-a-swipe.md): Two stay on screen; swipe or press a name to change either one.
+- [Verdict-first comparison page](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/verdict-first-comparison-page.md): Says which one is best for whom at the top; table and reasons follow.
+- [Weighted scoring comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/weighted-scoring.md): Say how much each point matters, and the list sorts itself by score.
+- [Feature comparison table](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/everything-compared.md) in Pricing and plan pickers: Every feature on its own row, with plan names and buttons that stay on top.
+- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
+- Alternative to [Plain table](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/plain-table.md) in Data tables: A few rows of facts under headings, with lines, stripes or borders. Nothing to press.
+- Alternative to [Pricing cards](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
+- Alternative to [Table with expandable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
 
 ## Tested by agents, not by people
 

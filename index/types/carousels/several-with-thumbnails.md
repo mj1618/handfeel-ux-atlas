@@ -3,7 +3,7 @@
 
 One large slide with a strip of small pictures below; press one to bring it up.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/carousels.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/carousels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: 5 to 20 things that can be told apart by their picture: products, rooms, templates, screens.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: You see what is there before you turn; Any slide is one press away; Shows what has been looked at
 - Costs: Takes about 100 px more height; Small pictures of similar things do not help; Two things that scroll sideways
 - Seen in: Most product pages in online shops, Photo and listing sites
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/carousels/several-with-thumbnails.html (add `?state=last`, `?state=few`, `?state=no-picture`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/carousels/previews/several-with-thumbnails.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/carousels/previews/several-with-thumbnails-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/carousels/several-with-thumbnails.html (add `?state=last`, `?state=few`, `?state=no-picture`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/carousels/previews/several-with-thumbnails.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/carousels/previews/several-with-thumbnails-phone.jpg)
 
 ## Anatomy
 
@@ -66,11 +66,11 @@ Large picture and text at full width. The strip shows three and a bit, and scrol
 
 - phone: Large picture with a strip of three below it.
 - tablet: The strip can stand at the left when the tablet is held sideways.
-- tv: Move along the row with the remote; the screen fills with the one you are on. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/)
+- tv: Move along the row with the remote; the screen fills with the one you are on. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
 - desktop: The same, with the strip at the left on wide windows.
 
 ## Also consider
 
-- [Image gallery with thumbnails](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/image-gallery-with-thumbnails.md) in File viewers, galleries and players: One large picture in the page with small ones below it; press a small one to swap.
-- [Product picture galleries](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries.md): See a product from all sides before buying it.
-- [Carousel with arrows and dots](https://mj1618.github.io/handfeel-ui-library/index/types/carousels/one-slide-with-arrows.md): One large slide; arrows, dots or a swipe bring the next, and a count says how many.
+- [Image gallery with thumbnails](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/image-gallery-with-thumbnails.md) in File viewers, galleries and players: One large picture in the page with small ones below it; press a small one to swap.
+- [Product picture galleries](https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries.md): See a product from all sides before buying it.
+- [Carousel with arrows and dots](https://mj1618.github.io/handfeel-ux-library/index/types/carousels/one-slide-with-arrows.md): One large slide; arrows, dots or a swipe bring the next, and a count says how many.

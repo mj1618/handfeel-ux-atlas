@@ -3,7 +3,7 @@
 
 Folders, message list and the open message sit side by side.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox.md
 Rebuild it with the product's own components. 
 
 - Best for: Mixed mail read at a desk all day, where people compare messages and jump between them.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The list stays in sight, so you never lose your place; One press opens a message, and none are needed to go back; Several can be ticked and cleared without leaving the open message; Everybody who has used a mail program knows it
 - Costs: The message gets about half the width; Each row needs three lines: 7 messages in view, against 16 with one line; Nothing shows which message is urgent; Moving down the list marks messages read unless you add a delay
 - Seen in: Outlook (reading pane at the right), Gmail (reading pane right of the inbox)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/three-pane.html (add `?state=empty`, `?state=loading`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/three-pane.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/three-pane-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-inbox/three-pane.html (add `?state=empty`, `?state=loading`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-inbox/previews/three-pane.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/mail-inbox/previews/three-pane-phone.jpg)
 
 ## Anatomy
 
@@ -80,19 +80,19 @@ One pane at a time. The list is first, folders are a menu on the title, "Select"
 
 ## The same job elsewhere
 
-- phone: The list alone, with a swipe on the row for archive and later. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/)
+- phone: The list alone, with a swipe on the row for archive and later. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
 - tablet: Two panes lying down, one pane standing up.
 - watch: Newest messages one by one, with short ready answers.
 
 ## Also consider
 
-- [Full-width list](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/full-width-list.md): One line per message across the page; a message opens as its own page.
-- [Split inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/split-by-kind.md): Tabs for People, Updates, Receipts and Reading, each shown its own way.
-- [Record page with previous and next](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/through-the-list.md) in Record pages and their headers: A bar with Previous, Next and "7 of 23" walks through the list you came from.
-- [Three-pane layout](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/three-panes.md) in List with detail and split views: Folders, then the list, then the item, all side by side.
-- Alternative to [Three-pane support inbox](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/three-pane-support-inbox.md) in Support inboxes and tickets: Waiting tickets at the left, the conversation in the middle, customer and order at the right.
-- Alternative to [Conversation inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/chat-style.md): People on the left, one running chat with each person on the right.
-- Alternative to [Folders and labels](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/folders-and-labels.md): Put a mail in one folder, give it any number of labels, and find it by either in the side menu.
+- [Full-width list](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/full-width-list.md): One line per message across the page; a message opens as its own page.
+- [Split inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/split-by-kind.md): Tabs for People, Updates, Receipts and Reading, each shown its own way.
+- [Record page with previous and next](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/through-the-list.md) in Record pages and their headers: A bar with Previous, Next and "7 of 23" walks through the list you came from.
+- [Three-pane layout](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/three-panes.md) in List with detail and split views: Folders, then the list, then the item, all side by side.
+- Alternative to [Three-pane support inbox](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/three-pane-support-inbox.md) in Support inboxes and tickets: Waiting tickets at the left, the conversation in the middle, customer and order at the right.
+- Alternative to [Conversation inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/chat-style.md): People on the left, one running chat with each person on the right.
+- Alternative to [Folders and labels](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/folders-and-labels.md): Put a mail in one folder, give it any number of labels, and find it by either in the side menu.
 
 ## Tested by agents, not by people
 

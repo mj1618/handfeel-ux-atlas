@@ -3,7 +3,7 @@
 
 Click Products and a wide panel shows every product group in columns.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/navbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops and large sites with 15 to sixty groups that people browse.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The whole range is visible at once and easy to compare; Any group is two clicks away; A group can be listed in more than one way: by kind and by room
 - Costs: Covers part of the page while it is open; Needs a different form on a phone, where a group takes four taps instead of two clicks; Grows into a dumping ground unless somebody owns it
 - Seen in: Stripe (Products), MDN
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/wide-panel.html (add `?state=closed`, `?state=phone`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/wide-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/wide-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/navbars/wide-panel.html (add `?state=closed`, `?state=phone`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/navbars/previews/wide-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/navbars/previews/wide-panel-phone.jpg)
 
 ## Anatomy
 
@@ -77,21 +77,21 @@ Menu opens a panel under the bar that shows one level at a time. First: Products
 
 ## The same job elsewhere
 
-- phone: One level at a time, with the way back on top. See [Drill-down sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/drill-in.md) in Sidebars: Opening a section replaces the whole menu with its pages, with a way back on top.
+- phone: One level at a time, with the way back on top. See [Drill-down sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/drill-in.md) in Sidebars: Opening a section replaces the whole menu with its pages, with a way back on top.
 - tablet: The same panel opened by a tap. In portrait three columns and no picture.
 - kiosk: The groups become large picture buttons on the first screen.
 - voice: "What kinds of furniture are there?" reads the links of one heading.
 
 ## Also consider
 
-- [Navbar with dropdown menus](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/dropdown-menus.md): A few links on top. Those with an arrow open a short menu right under them.
-- [Search-centred navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/search-in-the-middle.md): A wide search field fills the middle, with only a few links beside it.
-- [Expandable tree sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folding-tree.md) in Sidebars: Sections open in place to show the pages inside them, up to three levels deep.
-- [Product grid with filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
-- [Nested submenus](https://mj1618.github.io/handfeel-ui-library/index/types/menus/submenus-you-can-reach.md) in Menus: Some rows open a second menu to the side, such as Move to or Export as.
-- Alternative to [Multi-column footer](https://mj1618.github.io/handfeel-ui-library/index/types/footers/named-columns.md) in Footers: Contact details first, then three to five groups of links under plain headings.
-- Alternative to [Shop by category tiles](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/category-tiles-first.md) in Shop home pages: A picture tile for each category, with links to its subcategories.
-- Alternative to [Category menu with side panel](https://mj1618.github.io/handfeel-ui-library/index/types/shop-category-pages/category-menu-panel.md) in Shop categories: menu and pages: One button opens all departments at the left and everything in them at the right.
+- [Navbar with dropdown menus](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/dropdown-menus.md): A few links on top. Those with an arrow open a short menu right under them.
+- [Search-centred navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/search-in-the-middle.md): A wide search field fills the middle, with only a few links beside it.
+- [Expandable tree sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/folding-tree.md) in Sidebars: Sections open in place to show the pages inside them, up to three levels deep.
+- [Product grid with filters](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
+- [Nested submenus](https://mj1618.github.io/handfeel-ux-library/index/types/menus/submenus-you-can-reach.md) in Menus: Some rows open a second menu to the side, such as Move to or Export as.
+- Alternative to [Multi-column footer](https://mj1618.github.io/handfeel-ux-library/index/types/footers/named-columns.md) in Footers: Contact details first, then three to five groups of links under plain headings.
+- Alternative to [Shop by category tiles](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/category-tiles-first.md) in Shop home pages: A picture tile for each category, with links to its subcategories.
+- Alternative to [Category menu with side panel](https://mj1618.github.io/handfeel-ux-library/index/types/shop-category-pages/category-menu-panel.md) in Shop categories: menu and pages: One button opens all departments at the left and everything in them at the right.
 
 ## Tested by agents, not by people
 

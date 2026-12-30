@@ -3,7 +3,7 @@
 
 Beside your text: what does not match the order, and which questions are still open.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-composers.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Reply boxes look for a missing file or an empty placeholder, and only once you press Send. Here the draft is compared with the order while you write, and each question of the customer ticks itself off with the words that answer it. Closest: Outlook asks about missing attachments on sending; ResQ, a research tool, asks you the questions first and writes the reply. It fails if ordinary wording is marked as wrong, or a question is ticked that was not really answered.
@@ -12,8 +12,8 @@ A new idea of this library, not seen in a product yet. Reply boxes look for a mi
 - Avoid when: Chat of one sentence, or no records to compare with: the list would be empty or wrong
 - Gains: Catches the wrong date or amount before the customer does; No question of a long message is forgotten; A question you cannot answer yet becomes a promise with a reminder
 - Costs: A false alarm or two, and people stop looking at the list; Needs structured records and a reliable reading of questions; Takes a third of the width, or a long scroll on a phone
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/checks-before-you-send.html (add `?state=asks-once`, `?state=all-answered`, `?state=checks-off`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/checks-before-you-send.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/checks-before-you-send-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-composers/checks-before-you-send.html (add `?state=asks-once`, `?state=all-answered`, `?state=checks-off`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-composers/previews/checks-before-you-send.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-composers/previews/checks-before-you-send-phone.jpg)
 
 ## Anatomy
 
@@ -88,16 +88,16 @@ The list stands under the box at full width. “2 open” next to Send is what y
 - tablet: The same two columns in landscape, the list below in portrait.
 - car: When the reply is read back, a wrong date is named: “The order says Wednesday”.
 - watch: No list. A ready phrase takes its date from the order, so there is nothing to check.
-- Equivalent to [Duplicate with leftover check](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/duplicate-with-leftover-check.md) in Template gallery pages: Copy your last project and get a list of what still belongs to the old customer.
-- Equivalent to [Underlined corrections](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/underlined-corrections.md) in Writing and filling-in help: Mistakes are underlined as you write; press one to see the fix and change or ignore it.
+- Equivalent to [Duplicate with leftover check](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/duplicate-with-leftover-check.md) in Template gallery pages: Copy your last project and get a list of what still belongs to the old customer.
+- Equivalent to [Underlined corrections](https://mj1618.github.io/handfeel-ux-library/index/types/writing-help/underlined-corrections.md) in Writing and filling-in help: Mistakes are underlined as you write; press one to see the fix and change or ignore it.
 
 ## Also consider
 
-- [Warning you may ignore (non-blocking)](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/warn-but-allow.md) in Validation and errors: An unusual value gets a warning with two buttons: change it or keep it.
-- [AI-drafted reply](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/draft-to-check.md): The reply is already written. You read it, say what to change, and send it.
-- [Saved replies](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/ready-texts.md): Type / to put in a ready answer, with the name, order and date already filled in.
-- [Email compose window](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/email-compose-window.md): A window in the corner with To, Subject and text, while the page behind stays usable.
-- Alternative to [Live preview with a real customer](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates/edit-beside-a-real-record.md) in Message and email templates: Write on the left, and see on the right what one chosen customer gets, as you type.
+- [Warning you may ignore (non-blocking)](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/warn-but-allow.md) in Validation and errors: An unusual value gets a warning with two buttons: change it or keep it.
+- [AI-drafted reply](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/draft-to-check.md): The reply is already written. You read it, say what to change, and send it.
+- [Saved replies](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/ready-texts.md): Type / to put in a ready answer, with the name, order and date already filled in.
+- [Email compose window](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/email-compose-window.md): A window in the corner with To, Subject and text, while the page behind stays usable.
+- Alternative to [Live preview with a real customer](https://mj1618.github.io/handfeel-ux-library/index/types/message-templates/edit-beside-a-real-record.md) in Message and email templates: Write on the left, and see on the right what one chosen customer gets, as you type.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Questions down the side, the same answers across the top, one mark per row.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Surveys, reviews, health and intake forms: four to eight short statements on one scale of words
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The answers are read once, not once per question; One click per question, and all answers can be compared in one look; Gaps are easy to see
 - Costs: Looks like a lot of work before the first click; Tired people choose the same column in every row; Needs a second form on a phone; No room to explain an answer
 - Seen in: Google Forms, Qualtrics, SurveyMonkey
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/question-grid.html (add `?state=empty`, `?state=missing`, `?state=answered`, `?state=saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/question-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/question-grid-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/choice-lists/question-grid.html (add `?state=empty`, `?state=missing`, `?state=answered`, `?state=saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/choice-lists/previews/question-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/choice-lists/previews/question-grid-phone.jpg)
 
 ## Anatomy
 
@@ -79,19 +79,19 @@ Under 760 px there is no grid and nothing scrolls sideways. Each statement is a 
 
 ## The same job elsewhere
 
-- phone: One question to a screen when there are more than eight, otherwise the folded list described above. See [Auto-advance choices](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/answer-moves-on.md): Click an answer and the next question appears. No Continue button.
+- phone: One question to a screen when there are more than eight, otherwise the folded list described above. See [Auto-advance choices](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/answer-moves-on.md): Click an answer and the next question appears. No Continue button.
 - tablet: The full grid in landscape with rows of 56 px, the folded list in portrait.
 - kiosk: One statement to a screen with the same four large answers in the same place each time.
 - voice: Say the answers once, then only the statements: It arrives on the promised day? Repeat the answers when a reply is not understood.
 
 ## Also consider
 
-- [Auto-advance choices](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/answer-moves-on.md): Click an answer and the next question appears. No Continue button.
-- [Radio button list](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/plain-list.md): Labels under a question, one line each. Click a line to select it.
-- [Ranking question](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/rank-the-answers.md): Click answers in the order you like them, or drag them. A number shows the place.
-- [Multi-criteria rating](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/several-qualities.md) in Ratings and reviews: A short table: rate each named quality from 1 to 5, or say you are not sure.
-- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
-- Alternative to [Agree or disagree scale](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/agree-or-disagree-scale.md): One statement and a row of points from Strongly disagree to Strongly agree. Press one.
+- [Auto-advance choices](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/answer-moves-on.md): Click an answer and the next question appears. No Continue button.
+- [Radio button list](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/plain-list.md): Labels under a question, one line each. Click a line to select it.
+- [Ranking question](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/rank-the-answers.md): Click answers in the order you like them, or drag them. A number shows the place.
+- [Multi-criteria rating](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/several-qualities.md) in Ratings and reviews: A short table: rate each named quality from 1 to 5, or say you are not sure.
+- [Editable tables](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- Alternative to [Agree or disagree scale](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/agree-or-disagree-scale.md): One statement and a row of points from Strongly disagree to Strongly agree. Press one.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Save asks how far the change goes: new orders only, existing quotes too, or from a date.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes.md
 Rebuild it with the product's own components. 
 
 - Best for: Prices, rates, pay, opening hours and rules that other records use, and one date in a repeating series of bookings, shifts or deliveries.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Says before saving what will change and what will not; No need to correct quotes or dates one by one; A change can be prepared today for a later day; One Undo takes back all of it
 - Costs: One more press for every change that reaches other records; The numbers must be right and quick, which is real work on the server; People have to know what an open quote or a series is; A planned change can be forgotten if the record does not show it
 - Seen in: Google Calendar: this event, this and following events, all events, splose: new appointments only, or existing ones from a date, IntakeQ: a tick box to update upcoming appointments, Toast Payroll: a pay change with the date it starts
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/ask-what-it-applies-to.html (add `?state=with-quotes`, `?state=from-a-date`, `?state=planned`, `?state=saved`, `?state=repeating`, `?state=no-question`, `?state=counting`, `?state=count-failed`, `?state=failed`, `?state=accepted-meanwhile`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/ask-what-it-applies-to.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/ask-what-it-applies-to-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/saving-changes/ask-what-it-applies-to.html (add `?state=with-quotes`, `?state=from-a-date`, `?state=planned`, `?state=saved`, `?state=repeating`, `?state=no-question`, `?state=counting`, `?state=count-failed`, `?state=failed`, `?state=accepted-meanwhile`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/saving-changes/previews/ask-what-it-applies-to.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/saving-changes/previews/ask-what-it-applies-to-phone.jpg)
 
 ## Anatomy
 
@@ -106,11 +106,11 @@ The panel is a sheet from the bottom with the same order. Back and the button sh
 
 ## Also consider
 
-- [Save and Cancel buttons](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/save-button.md): Save and Cancel stand under the form. The result appears right beside them.
-- [Draft and publish](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/draft-and-publish.md): Edits go into a draft. The live page changes only when you press Publish.
-- [Apply edit to similar rows](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/same-for-similar-rows.md) in Editable tables: Change one price and the table offers the same change for similar rows.
-- [Inherited settings with overrides](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
-- Alternative to [Effective-dated rates](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/from-a-date.md) in Shipping zones and tax rates: Every rate is a line in time: plan the next one now, and old orders keep theirs.
+- [Save and Cancel buttons](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/save-button.md): Save and Cancel stand under the form. The result appears right beside them.
+- [Draft and publish](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/draft-and-publish.md): Edits go into a draft. The live page changes only when you press Publish.
+- [Apply edit to similar rows](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/same-for-similar-rows.md) in Editable tables: Change one price and the table offers the same change for similar rows.
+- [Inherited settings with overrides](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
+- Alternative to [Effective-dated rates](https://mj1618.github.io/handfeel-ux-library/index/types/rates-zones/from-a-date.md) in Shipping zones and tax rates: Every rate is a line in time: plan the next one now, and old orders keep theirs.
 
 ## Tested by agents, not by people
 

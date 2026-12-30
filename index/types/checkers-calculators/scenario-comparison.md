@@ -3,7 +3,7 @@
 
 Keep one case, change something in the other, and read the difference between them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators.md
 Rebuild it with the product's own components. 
 
 - Best for: Two offers, two terms, rent or buy, now or later: choices with a price on both sides.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody has to remember the earlier answer; The difference is worked out and said in a sentence; Changed inputs stand out, so it is clear what caused it
 - Costs: Twice the fields, so more to look at; On a phone each figure takes two lines; Shows that it differs, not when: see the projection; No good for hitting an amount: that is trial and error
 - Seen in: Mortgage News Daily, HSH.com, Microsoft Excel
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/checkers-calculators/scenario-comparison.html (add `?state=same`, `?state=several-changes`, `?state=one-loan`, `?state=wrong-figure`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/checkers-calculators/previews/scenario-comparison.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/checkers-calculators/previews/scenario-comparison-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/checkers-calculators/scenario-comparison.html (add `?state=same`, `?state=several-changes`, `?state=one-loan`, `?state=wrong-figure`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/checkers-calculators/previews/scenario-comparison.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/checkers-calculators/previews/scenario-comparison-phone.jpg)
 
 ## Anatomy
 
@@ -74,19 +74,19 @@ The table becomes one block per figure: label, A and B side by side, and the dif
 ## The same job elsewhere
 
 - phone: The same page, one block per figure with the difference below.
-- phone: Swipe between two cards that keep the same rows in the same place. See [Two-item comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/two-with-a-swipe.md) in Comparisons: Two stay on screen; swipe or press a name to change either one.
+- phone: Swipe between two cards that keep the same rows in the same place. See [Two-item comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/two-with-a-swipe.md) in Comparisons: Two stay on screen; swipe or press a name to change either one.
 - tablet: Two columns side by side, with the field keys at the bottom.
 - spatial: Two panels at arm’s length with the difference between them.
 - voice: Says only the difference: "251 more a month, 130 thousand less in interest".
 
 ## Also consider
 
-- [Two-item comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/two-with-a-swipe.md) in Comparisons: Two stay on screen; swipe or press a name to change either one.
-- [Comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
-- [Plan change with proration](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/change-with-the-sum.md) in Pricing and plan pickers: Pick another plan and see what you pay today, what you pay next and what you lose.
-- [Cash flow forecast](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/cash-flow-forecast.md) in Budgets and cash forecasts: The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
-- Alternative to [Ask several firms at once](https://mj1618.github.io/handfeel-ui-library/index/types/enquiry-forms/ask-several-firms.md) in Enquiry and quote request forms: Describe the job once, choose up to three firms and compare their answers side by side.
-- Alternative to [Reverse calculator](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/reverse-calculator.md): Type the result you can live with and see which inputs would get you there.
+- [Two-item comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/two-with-a-swipe.md) in Comparisons: Two stay on screen; swipe or press a name to change either one.
+- [Comparison table](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
+- [Plan change with proration](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/change-with-the-sum.md) in Pricing and plan pickers: Pick another plan and see what you pay today, what you pay next and what you lose.
+- [Cash flow forecast](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/cash-flow-forecast.md) in Budgets and cash forecasts: The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
+- Alternative to [Ask several firms at once](https://mj1618.github.io/handfeel-ux-library/index/types/enquiry-forms/ask-several-firms.md) in Enquiry and quote request forms: Describe the job once, choose up to three firms and compare their answers side by side.
+- Alternative to [Reverse calculator](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators/reverse-calculator.md): Type the result you can live with and see which inputs would get you there.
 
 ## Tested by agents, not by people
 

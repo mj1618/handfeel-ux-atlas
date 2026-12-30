@@ -3,7 +3,7 @@
 
 The day as a printed report: a headline with the finding, one huge figure, a drawn chart.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dashboard-designs.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dashboard-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A morning or weekly look shared by a whole team: culture, tourism, councils, charities, media, owners who read rather than watch.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Says what happened and what to do before any number is read; People remember it and pass it on; it prints and mails well; The chart explains itself with words at the right places
 - Costs: Long page: the list and the action are further down; Needs a true new headline every day, by a person or by careful rules; Slow for looking up one figure
 - Seen in: Our World in Data: serif titles over charts, authors and text around the figures, Datawrapper blog: a finding as the headline, chart picture large, one accent, Stripe annual letter: a yearly report set as a letter to read
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboard-designs/editorial-dashboard.html (add `?state=posted`, `?state=taken`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboard-designs/previews/editorial-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboard-designs/previews/editorial-dashboard-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboard-designs/editorial-dashboard.html (add `?state=posted`, `?state=taken`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboard-designs/previews/editorial-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboard-designs/previews/editorial-dashboard-phone.jpg)
 
 ## Anatomy
 
@@ -86,6 +86,6 @@ At 390 px the drawing comes first and shorter, then headline, advice and button,
 
 ## Also consider
 
-- [Written daily summary](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/the-day-in-sentences.md) in Dashboards: A few sentences say how the day went. Press a phrase to see the numbers.
-- [Soft cards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboard-designs/soft-card-dashboard.md): Pale rounded cards in soft light, with drawn objects such as towels and bags as the data.
-- [Black and white lines](https://mj1618.github.io/handfeel-ui-library/index/types/dashboard-designs/mono-line-dashboard.md): Only black lines of one width on white: figures, buildings, chart and form are all drawn.
+- [Written daily summary](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/the-day-in-sentences.md) in Dashboards: A few sentences say how the day went. Press a phrase to see the numbers.
+- [Soft cards](https://mj1618.github.io/handfeel-ux-library/index/types/dashboard-designs/soft-card-dashboard.md): Pale rounded cards in soft light, with drawn objects such as towels and bags as the data.
+- [Black and white lines](https://mj1618.github.io/handfeel-ux-library/index/types/dashboard-designs/mono-line-dashboard.md): Only black lines of one width on white: figures, buildings, chart and form are all drawn.

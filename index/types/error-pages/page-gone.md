@@ -3,7 +3,7 @@
 
 Says what was here, who removed it, when and why, and opens what replaced it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/error-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products where people share links to records, files and posts that somebody can delete, and sites that withdraw pages.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody doubts the link or searches for something that is gone; The person who deleted it by mistake gets it back on the spot; Search engines drop the address sooner than with a 404
 - Costs: You must keep a record of what was deleted, by whom and why; Can tell strangers more than they may know; Links to the replacement must be kept right
 - Seen in: GOV.UK: a removed page with an explanation and the page to use instead, Google Drive and Notion: what was deleted stays in the trash for 30 days
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/page-gone.html (add `?state=replaced`, `?state=in-trash`, `?state=gone-for-good`, `?state=no-details`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/page-gone.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/page-gone-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/error-pages/page-gone.html (add `?state=replaced`, `?state=in-trash`, `?state=gone-for-good`, `?state=no-details`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/error-pages/previews/page-gone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/error-pages/previews/page-gone-phone.jpg)
 
 ## Anatomy
 
@@ -78,7 +78,7 @@ The facts stand under their labels. Buttons full width, the main one first.
 
 ## Also consider
 
-- [404 page with suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/not-found-with-ways-on.md): Offers the page closest to the address you typed, then a search box.
-- [No-access page with request](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/not-allowed-ask.md): Shows who can let you in, and lets you ask or switch account right there.
-- [Trash with restore](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/bin-with-days.md) in File managers: A list of deleted files with the days left, and Put back on every row.
-- [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md): Show people where they are, and take them a level up, back, or to a part of the page.
+- [404 page with suggestions](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/not-found-with-ways-on.md): Offers the page closest to the address you typed, then a search box.
+- [No-access page with request](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/not-allowed-ask.md): Shows who can let you in, and lets you ask or switch account right there.
+- [Trash with restore](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/bin-with-days.md) in File managers: A list of deleted files with the days left, and Put back on every row.
+- [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding.md): Show people where they are, and take them a level up, back, or to a part of the page.

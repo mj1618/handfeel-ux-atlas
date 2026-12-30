@@ -3,7 +3,7 @@
 
 A few sentences say how the day went. Press a phrase to see the numbers.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dashboards.md
 Rebuild it with the product's own components. 
 
 - Best for: Busy owners who read it once, often on a phone, and do not like charts
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Short enough to read in one go, by anybody; Says what was unusual and leaves the rest out; Works the same in an email or read aloud
 - Costs: Covers one day: a problem that built up over a week is not mentioned, and "fuller than usual" can still be less than last Monday; One wrong sentence costs all trust; Rules, or a careful writer, are needed for every sentence
 - Seen in: Power BI, Tableau
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/the-day-in-sentences.html (add `?state=quiet-day`, `?state=proof-open`, `?state=part-missing`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/the-day-in-sentences.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/the-day-in-sentences-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboards/the-day-in-sentences.html (add `?state=quiet-day`, `?state=proof-open`, `?state=part-missing`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboards/previews/the-day-in-sentences.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/dashboards/previews/the-day-in-sentences-phone.jpg)
 
 ## Anatomy
 
@@ -79,13 +79,13 @@ The same text at 18 px. The proof opens under the paragraph in full width, so th
 
 ## Also consider
 
-- [Task-first dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/what-needs-you.md): A short list of things to do, each with its button. Figures come after.
-- [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md): Four key figures on top, one chart under them, one table at the end.
-- [Anomaly insight card](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/speaks-when-it-shifts.md) in To-do cards and insights: Silent while figures are normal. When one shifts, a card shows how much, since when and why.
-- [Scheduled reports and alerts](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/sent-by-itself.md) in Report builders: A saved report goes out by email every week or month, or only when a figure crosses a limit.
-- Alternative to [Stat with comparison](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
-- Alternative to [Editorial report look](https://mj1618.github.io/handfeel-ui-library/index/types/dashboard-designs/editorial-dashboard.md) in Dashboard designs: The day as a printed report: a headline with the finding, one huge figure, a drawn chart.
-- Alternative to [Chart with a headline finding](https://mj1618.github.io/handfeel-ui-library/index/types/chart-cards/finding-as-title.md) in Chart cards: The title says what the chart shows, and the bar it talks about has the colour.
+- [Task-first dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/what-needs-you.md): A short list of things to do, each with its button. Figures come after.
+- [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/figures-then-detail.md): Four key figures on top, one chart under them, one table at the end.
+- [Anomaly insight card](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/speaks-when-it-shifts.md) in To-do cards and insights: Silent while figures are normal. When one shifts, a card shows how much, since when and why.
+- [Scheduled reports and alerts](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/sent-by-itself.md) in Report builders: A saved report goes out by email every week or month, or only when a figure crosses a limit.
+- Alternative to [Stat with comparison](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
+- Alternative to [Editorial report look](https://mj1618.github.io/handfeel-ux-library/index/types/dashboard-designs/editorial-dashboard.md) in Dashboard designs: The day as a printed report: a headline with the finding, one huge figure, a drawn chart.
+- Alternative to [Chart with a headline finding](https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards/finding-as-title.md) in Chart cards: The title says what the chart shows, and the bar it talks about has the colour.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 One big piece of news in the middle of the screen, with a picture and one button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-tours.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-tours.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The two or three changes a year that nearly everybody will use or notice.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody misses it; Room for a picture that explains; One press from reading to trying
 - Costs: Stops everybody, also those who do not care; Often closed unread; Loses its force when used often
 - Seen in: Klaviyo, Salesforce, Feefo
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/product-tours/announcement-dialog.html (add `?state=waits-for-your-work`, `?state=trying-it`, `?state=not-now`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/product-tours/previews/announcement-dialog.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/product-tours/previews/announcement-dialog-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/product-tours/announcement-dialog.html (add `?state=waits-for-your-work`, `?state=trying-it`, `?state=not-now`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/product-tours/previews/announcement-dialog.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/product-tours/previews/announcement-dialog-phone.jpg)
 
 ## Anatomy
 
@@ -74,9 +74,9 @@ A card with 12 px at the sides, picture on top, the buttons side by side. If bot
 
 ## Also consider
 
-- [What’s new panel](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/what-is-new.md): A count in the top bar opens a short dated list of changes, each with Try it.
-- [Hotspots on new features](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/hotspot.md): A small dot marks something new; press the dot to read what it does.
-- [Dismissible announcement bar](https://mj1618.github.io/handfeel-ui-library/index/types/banners/news-you-can-skip.md) in Banners and site-wide notices: A slim dark strip with one piece of news and a link. Close it once and it never returns.
-- [Alert dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-thing-to-know.md) in Dialogs: One important message in the middle, with a button to answer it.
-- [Release story page](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/release-story-page.md) in Changelog and release pages: One big release gets its own page: why it changed, pictures, and parts you can try.
-- Alternative to [Intro carousel](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/swipe-through-intro.md) in First-run questions and templates: Swipe through three pages that show what the app does, or skip them at any time.
+- [What’s new panel](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/what-is-new.md): A count in the top bar opens a short dated list of changes, each with Try it.
+- [Hotspots on new features](https://mj1618.github.io/handfeel-ux-library/index/types/product-tours/hotspot.md): A small dot marks something new; press the dot to read what it does.
+- [Dismissible announcement bar](https://mj1618.github.io/handfeel-ux-library/index/types/banners/news-you-can-skip.md) in Banners and site-wide notices: A slim dark strip with one piece of news and a link. Close it once and it never returns.
+- [Alert dialog](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs/one-thing-to-know.md) in Dialogs: One important message in the middle, with a button to answer it.
+- [Release story page](https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages/release-story-page.md) in Changelog and release pages: One big release gets its own page: why it changed, pictures, and parts you can try.
+- Alternative to [Intro carousel](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/swipe-through-intro.md) in First-run questions and templates: Swipe through three pages that show what the app does, or skip them at any time.

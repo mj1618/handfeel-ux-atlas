@@ -3,7 +3,7 @@
 
 One row: before, after, Today, the name of the period, and day, week or month.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/calendar-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every calendar with more than one period: planners, booking books, leave, content plans.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Known to everybody, no learning; The period is always named; Fast with single letters
 - Costs: Takes a row above the calendar; Far dates need the title or a mini calendar
 - Seen in: Google Calendar, FullCalendar, MUI X Event Calendar
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/calendar-toolbar.html (add `?state=month`, `?state=day`, `?state=other-period`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/previews/calendar-toolbar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/previews/calendar-toolbar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendar-parts/calendar-toolbar.html (add `?state=month`, `?state=day`, `?state=other-period`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendar-parts/previews/calendar-toolbar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendar-parts/previews/calendar-toolbar-phone.jpg)
 
 ## Anatomy
 
@@ -74,12 +74,12 @@ Two rows: the title alone on top, then arrows and Today on the left and the view
 
 ## The same job elsewhere
 
-- phone: Title on top, swipe sideways for before and after, Today in the corner. See [Calendar on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/calendars-on-phone/)
-- tablet: The same row; swiping works beside the arrows. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/calendars-on-tablet/)
-- watch: No toolbar: the crown moves through the days, a press goes back to now. See [Calendar on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/calendars-on-watch/component.json): Opens at your next event, with the free time around it. The crown goes event by event, today and on. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/calendars-on-watch/)
+- phone: Title on top, swipe sideways for before and after, Today in the corner. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/)
+- tablet: The same row; swiping works beside the arrows. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/)
+- watch: No toolbar: the crown moves through the days, a press goes back to now. See [Calendar on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/calendars-on-watch/component.json): Opens at your next event, with the free time around it. The crown goes event by event, today and on. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/calendars-on-watch/)
 
 ## Also consider
 
-- [Mini calendar](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts/mini-calendar.md): A small month at the side: dots show busy days, and a press takes the calendar there.
-- [Agenda list](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
-- Alternative to [All-day row, now line and closed hours](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts/all-day-row-and-now-line.md): Day-long events lie in a row above the hours, a red line marks now, closed time is shaded.
+- [Mini calendar](https://mj1618.github.io/handfeel-ux-library/index/types/calendar-parts/mini-calendar.md): A small month at the side: dots show busy days, and a press takes the calendar there.
+- [Agenda list](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
+- Alternative to [All-day row, now line and closed hours](https://mj1618.github.io/handfeel-ux-library/index/types/calendar-parts/all-day-row-and-now-line.md): Day-long events lie in a row above the hours, a red line marks now, closed time is shaded.

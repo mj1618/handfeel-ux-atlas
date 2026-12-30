@@ -3,7 +3,7 @@
 
 Nothing is asked until you press the button that needs it, such as Use my location.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts.md
 Rebuild it with the product's own components. 
 
 - Best for: Features whose button already says why: find me, scan, record, take a photo.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No extra step and nothing extra to read; Only people who use the feature are asked; One question at a time, each beside its reason
 - Costs: The first answer counts: a no is hard to take back; You learn of a no only when it has happened; The button has to explain itself in three or four words
 - Seen in: "Use my location" beside a form field, the example on web.dev, ScanApp: Use camera
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/device-permission-prompts/permission-on-click.html (add `?state=before-pressing`, `?state=allowed`, `?state=camera-open`, `?state=blocked`, `?state=no-position`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/device-permission-prompts/previews/permission-on-click.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/device-permission-prompts/previews/permission-on-click-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/device-permission-prompts/permission-on-click.html (add `?state=before-pressing`, `?state=allowed`, `?state=camera-open`, `?state=blocked`, `?state=no-position`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/device-permission-prompts/previews/permission-on-click.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/device-permission-prompts/previews/permission-on-click-phone.jpg)
 
 ## Anatomy
 
@@ -80,14 +80,14 @@ Rows stack and buttons fill the width at 48 px. The browser’s question stands 
 - phone: The same rule in an app: ask on the press. The reason goes into the system question itself (the purpose text on iOS).
 - watch: Ask on the phone during set-up; the watch only says "Allow this on your phone".
 - kiosk: No question: the camera or scanner belongs to the machine. Say when it is on.
-- Equivalent to [Incremental consent: one more right later](https://mj1618.github.io/handfeel-ui-library/index/types/app-authorisation/more-rights-later.md) in Allow an app to use your account (OAuth consent): Switch on a feature, and a small window asks only for the one right it needs.
+- Equivalent to [Incremental consent: one more right later](https://mj1618.github.io/handfeel-ux-library/index/types/app-authorisation/more-rights-later.md) in Allow an app to use your account (OAuth consent): Switch on a feature, and a small window asks only for the one right it needs.
 
 ## Also consider
 
-- [Pre-permission prompt](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/pre-permission-prompt.md): Your own panel says what for, with Not now. Only a yes brings the browser’s question.
-- [Manual option alongside](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/manual-option-alongside.md): The way without permission stands next to the button: type it, choose a file, get an email.
-- [Allow once or always](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/allow-once-or-always.md) in AI approvals and permissions: A small question in the chat: allow this action once, always, or not at all.
-- Alternative to [Permission asked at first use](https://mj1618.github.io/handfeel-ui-library/index/types/connected-app-access/ask-at-first-use.md) in Apps and people with access: The add-on asks at the moment it needs something: only this time, always, or not.
+- [Pre-permission prompt](https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts/pre-permission-prompt.md): Your own panel says what for, with Not now. Only a yes brings the browser’s question.
+- [Manual option alongside](https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts/manual-option-alongside.md): The way without permission stands next to the button: type it, choose a file, get an email.
+- [Allow once or always](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/allow-once-or-always.md) in AI approvals and permissions: A small question in the chat: allow this action once, always, or not at all.
+- Alternative to [Permission asked at first use](https://mj1618.github.io/handfeel-ux-library/index/types/connected-app-access/ask-at-first-use.md) in Apps and people with access: The add-on asks at the moment it needs something: only this time, always, or not.
 
 ## Tested by agents, not by people
 

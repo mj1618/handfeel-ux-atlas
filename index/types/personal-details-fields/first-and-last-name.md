@@ -3,7 +3,7 @@
 
 Two or three fields, for a ticket, a law or payroll that needs the parts.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Travel, payroll, health, identity checks, and systems you pass the name on to in parts.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The family name is certain, so sorting and matching work; Everybody knows the two fields; The preview shows a slip before it is on a ticket
 - Costs: Names with one part, or in another order, need a way round; People paste or fill the whole name into the first field; Two fields and more choices for a thing people know by heart
 - Seen in: GOV.UK Design System (first and last, or given and family), Airline and hotel booking, Payroll and HR software
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/personal-details-fields/first-and-last-name.html (add `?state=try-it`, `?state=one-name`, `?state=with-errors`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/personal-details-fields/previews/first-and-last-name.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/personal-details-fields/previews/first-and-last-name-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/personal-details-fields/first-and-last-name.html (add `?state=try-it`, `?state=one-name`, `?state=with-errors`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/personal-details-fields/previews/first-and-last-name.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/personal-details-fields/previews/first-and-last-name-phone.jpg)
 
 ## Anatomy
 
@@ -77,7 +77,7 @@ Side by side down to 420 px, then one above the other. On the phone the first fi
 
 ## Also consider
 
-- [Full name field](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields/full-name-field.md): One field takes a name of any shape. A second asks what to call you.
-- [Text field](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/hint-then-error.md) in Text fields: A label, a box and a hint. If the answer is wrong, the error replaces the hint.
-- [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks.md): Let someone prove who they are, know what happens to their data, and carry on.
-- Alternative to [Title and pronouns field](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields/title-and-pronouns.md): A short list for title and pronouns, with room for own words and for none.
+- [Full name field](https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields/full-name-field.md): One field takes a name of any shape. A second asks what to call you.
+- [Text field](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/hint-then-error.md) in Text fields: A label, a box and a hint. If the answer is wrong, the error replaces the hint.
+- [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks.md): Let someone prove who they are, know what happens to their data, and carry on.
+- Alternative to [Title and pronouns field](https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields/title-and-pronouns.md): A short list for title and pronouns, with room for own words and for none.

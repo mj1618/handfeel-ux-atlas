@@ -3,7 +3,7 @@
 
 Title and number, with every action behind one three-dot button.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/section-headings.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/section-headings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Overview and record pages with three to twelve small cards.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Quiet: ten cards do not mean ten buttons; The number is read first; Room for sorting, export and hiding
 - Costs: Every action takes two presses; People do not see what can be done
 - Seen in: Red Hat console cards
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/section-headings/heading-with-count-and-menu.html (add `?state=menu-open`, `?state=empty`, `?state=loading`, `?state=error`, `?state=section-hidden`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/section-headings/previews/heading-with-count-and-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/section-headings/previews/heading-with-count-and-menu-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-headers/section-headings/heading-with-count-and-menu.html (add `?state=menu-open`, `?state=empty`, `?state=loading`, `?state=error`, `?state=section-hidden`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-headers/section-headings/previews/heading-with-count-and-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-headers/section-headings/previews/heading-with-count-and-menu-phone.jpg)
 
 ## Anatomy
 
@@ -72,5 +72,5 @@ Cards stand below each other. The dots are 44 px to a finger and the menu comes 
 
 ## Also consider
 
-- [Section heading with action](https://mj1618.github.io/handfeel-ui-library/index/types/section-headings/heading-with-action.md): The name of the section on the left, one button for it on the right.
-- [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md): Let people see what they can do with something, and do it.
+- [Section heading with action](https://mj1618.github.io/handfeel-ux-library/index/types/section-headings/heading-with-action.md): The name of the section on the left, one button for it on the right.
+- [Menus](https://mj1618.github.io/handfeel-ux-library/index/types/menus.md): Let people see what they can do with something, and do it.

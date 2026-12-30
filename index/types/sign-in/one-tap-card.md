@@ -3,7 +3,7 @@
 
 A small card on any page offers the account your browser already has. One press.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, news, templates and tools that people meet through a search, long before they look for a sign-in page.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press, and the page stays where it was; New people get an account without a form; Shows which account was used last time
 - Costs: Shows nothing without a session at the provider; Closed once, it stays away for hours, then days; The browser decides how it looks and when; Covers a corner of the page
 - Seen in: Google Identity Services (One Tap), Browsers with a sign-in dialog of their own (FedCM)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/one-tap-card.html (add `?state=new-here`, `?state=several`, `?state=by-itself`, `?state=ended`, `?state=closed`, `?state=signed-in`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/one-tap-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/one-tap-card-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/one-tap-card.html (add `?state=new-here`, `?state=several`, `?state=by-itself`, `?state=ended`, `?state=closed`, `?state=signed-in`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/previews/one-tap-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/previews/one-tap-card-phone.jpg)
 
 ## Anatomy
 
@@ -81,13 +81,13 @@ A sheet from below with the same parts, full width, button at the thumb. No shad
 
 ## The same job elsewhere
 
-- phone: The system offers saved passkeys and accounts in a sheet of its own when the app opens. See [Sign-in on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/sign-in-on-phone/component.json): Saved accounts rise in a sheet over the app: choose one, hold your finger on the sensor, and you are in. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/sign-in-on-phone/)
-- tv: The people of this TV are shown, and one press on the remote chooses. See [Sign-in on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/sign-in-on-tv/component.json): Scan the code from the sofa, say yes on your phone, and the TV moves on by itself. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/sign-in-on-tv/)
+- phone: The system offers saved passkeys and accounts in a sheet of its own when the app opens. See [Sign-in on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/sign-in-on-phone/component.json): Saved accounts rise in a sheet over the app: choose one, hold your finger on the sensor, and you are in. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/sign-in-on-phone/)
+- tv: The people of this TV are shown, and one press on the remote chooses. See [Sign-in on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/sign-in-on-tv/component.json): Scan the code from the sofa, say yes on your phone, and the TV moves on by itself. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/sign-in-on-tv/)
 - desktop: An app opens the browser, and the account chosen there comes back.
 
 ## Also consider
 
-- [Social sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/providers-first.md): Buttons to continue with an account you already have, with the last used one marked.
-- [Account chooser](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/pick-your-account.md): Pick your name from the accounts on this device, then enter your password or PIN.
-- [Sign-in dialog](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls/sign-in-dialog.md) in Sign in to continue and guest access: A dialog over the page. Sign in, and the button you pressed does its work.
-- [Keep me signed in on this device](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/remember-this-device.md): After sign-in it asks: stay signed in here for 30 days, or only this time?
+- [Social sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/providers-first.md): Buttons to continue with an account you already have, with the last used one marked.
+- [Account chooser](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/pick-your-account.md): Pick your name from the accounts on this device, then enter your password or PIN.
+- [Sign-in dialog](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls/sign-in-dialog.md) in Sign in to continue and guest access: A dialog over the page. Sign in, and the button you pressed does its work.
+- [Keep me signed in on this device](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/remember-this-device.md): After sign-in it asks: stay signed in here for 30 days, or only this time?

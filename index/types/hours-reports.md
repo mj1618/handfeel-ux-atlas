@@ -5,7 +5,7 @@ See where the time went, correct it, and turn it into an invoice.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 7 options, most useful first. Usefulness 45 of 100, which is how likely a normal product needs this. Also called: time log, time entries, tracked hours, work log, hours report, time report, work report, utilisation report, billable hours, unbilled work, time to invoice, client billing by project, WIP, write down, write off, time and materials.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -34,37 +34,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Time log by day (`time-log-by-day`)
 
 All entries under their day with a total; change text, project or time right in the row. Best for: Anybody who tracks time and looks over the week before it is approved or billed. Avoid when: People only fill in totals per job and day: a weekly timesheet is faster.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/hours-reports/time-log-by-day.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/previews/time-log-by-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/previews/time-log-by-day-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/time-log-by-day.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/hours-reports/time-log-by-day.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/previews/time-log-by-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/previews/time-log-by-day-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/time-log-by-day.html)
 
 ### 2. Hours report by client, project and person (`grouped-hours-report`)
 
 Group hours by client, project or person, then open a row to see what is in it. Best for: Monthly look back, a talk with a customer, or a question such as "how much time went into Okafor?". Avoid when: One fixed question is asked every time: show the answer and leave the choices out.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/hours-reports/grouped-hours-report.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/previews/grouped-hours-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/previews/grouped-hours-report-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/grouped-hours-report.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/hours-reports/grouped-hours-report.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/previews/grouped-hours-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/previews/grouped-hours-report-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/grouped-hours-report.html)
 
 ### 3. Unbilled work by client (`unbilled-work-by-client`)
 
 Tick finished hours and costs for each client and watch the invoice build up beside it. Best for: Agencies, trades, IT and advisers who bill for time and costs once or twice a month. Avoid when: Every job has a fixed price paid up front, or a card is charged automatically.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/hours-reports/unbilled-work-by-client.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/previews/unbilled-work-by-client.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/previews/unbilled-work-by-client-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/unbilled-work-by-client.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/hours-reports/unbilled-work-by-client.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/previews/unbilled-work-by-client.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/previews/unbilled-work-by-client-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/unbilled-work-by-client.html)
 
 ### 4. Hours against the estimate (`hours-against-estimate`)
 
 Logged hours plus hours still needed, on one bar with a line at the estimate. Best for: Agencies and trades that sell projects on an estimate or a fixed price. Avoid when: Work without an estimate, such as support by the hour.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/hours-reports/hours-against-estimate.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/previews/hours-against-estimate.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/previews/hours-against-estimate-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/hours-against-estimate.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/hours-reports/hours-against-estimate.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/previews/hours-against-estimate.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/previews/hours-against-estimate-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/hours-against-estimate.html)
 
 ### 5. Timeline with gaps and overlaps marked (`timeline-with-gaps`)
 
 Each day is a strip of time; missing and double hours are marked and fixed with one press. Best for: People who are paid or billed by the hour and log with a start and an end. Avoid when: Only lengths are logged, without a time of day.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/hours-reports/timeline-with-gaps.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/previews/timeline-with-gaps.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/previews/timeline-with-gaps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/timeline-with-gaps.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/hours-reports/timeline-with-gaps.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/previews/timeline-with-gaps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/previews/timeline-with-gaps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/timeline-with-gaps.html)
 
 ### 6. Billable hours by person against a target (`billable-share`)
 
 Each person as a bar of working hours: billable, not billable and not logged, with a target. Best for: Owners and team leads of firms that live from billed hours, once a month. Avoid when: Billing by the hour is not how you earn, or the figure would be used to rank people.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/hours-reports/billable-share.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/previews/billable-share.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/previews/billable-share-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/billable-share.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/hours-reports/billable-share.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/previews/billable-share.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/previews/billable-share-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/billable-share.html)
 
 ### 7. Write hours down or up before billing (`adjust-before-billing`)
 
 Change the hours a customer pays for, line by line, with a reason; the log stays as it was. Best for: Law, accounting, design and advice, where a partner looks at every invoice before it goes out. Avoid when: Customers pay exactly what was logged, or prices are fixed.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/hours-reports/adjust-before-billing.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/previews/adjust-before-billing.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/previews/adjust-before-billing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/adjust-before-billing.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/hours-reports/adjust-before-billing.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/previews/adjust-before-billing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/previews/adjust-before-billing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/adjust-before-billing.html)
 
 ## Pitfalls
 
@@ -82,6 +82,6 @@ Change the hours a customer pays for, line by line, with a reason; the log stays
 
 ## Often used with it
 
-[Project home pages](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages.md), [Project management pages](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking.md), [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid.md), [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md), [Report builders](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders.md)
+[Project home pages](https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages.md), [Project management pages](https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-library/index/types/accounting-screen.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid.md), [Approvals](https://mj1618.github.io/handfeel-ux-library/index/types/approvals.md), [Report builders](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=hours-reports. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/hours-reports.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=hours-reports. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/hours-reports.json

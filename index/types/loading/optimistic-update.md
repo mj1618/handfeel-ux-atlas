@@ -3,7 +3,7 @@
 
 Your change shows at once, with a small mark if saving takes a while.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/loading.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/loading.md
 Rebuild it with the product's own components. 
 
 - Best for: Small, frequent changes that almost always work: adding a row or a comment, ticking a task, changing a status
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No wait: the next item can be typed straight away; A failure keeps what was typed, on the row it belongs to; Nothing moves when it is saved
 - Costs: For a moment the screen shows something that is not saved yet; People can miss a failure when they have scrolled on or left, so a count has to follow them; Every action needs its own way back, also when it was added by mistake
 - Seen in: Stream Chat (messages and reactions), Trello (indicator on cards and comments that are not sent yet)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/optimistic-update.html (add `?state=not-saved`, `?state=several`, `?state=saved`, `?state=elsewhere`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/optimistic-update.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/optimistic-update-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/loading/optimistic-update.html (add `?state=not-saved`, `?state=several`, `?state=saved`, `?state=elsewhere`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/loading/previews/optimistic-update.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/loading/previews/optimistic-update-phone.jpg)
 
 ## Anatomy
 
@@ -92,14 +92,14 @@ Each row is a card: customer and total, then number and status, then Packed. The
 
 ## Also consider
 
-- [Stale content while refreshing](https://mj1618.github.io/handfeel-ui-library/index/types/loading/keep-the-old.md): The old rows stay on screen, greyed out, until the new rows replace them.
-- [Spinner](https://mj1618.github.io/handfeel-ui-library/index/types/loading/spinner.md): A small turning circle where the content or the result will appear.
-- [Loading button](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/reports-its-own-progress.md) in Buttons: Shows a spinner while it works, then says it is done or failed.
-- [Inline confirmation](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/inline-confirmation.md) in Toasts and undo messages: No toast: the row or button you pressed says it worked, with Undo beside it.
-- [Persistent error toast](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/persistent-error-toast.md) in Toasts and undo messages: An error stays until you retry or close it, and is kept in a Messages list.
-- [Autosave with a status line](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
-- Alternative to [Offline queue indicator](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/waiting-to-send.md) in Offline, sync and live presence: “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
-- Alternative to [Loading overlay on one part](https://mj1618.github.io/handfeel-ui-library/index/types/result-messages/loading-overlay.md) in Results, celebrations and error details: A veil covers only the form or card that is being saved. The rest of the page works on.
+- [Stale content while refreshing](https://mj1618.github.io/handfeel-ux-library/index/types/loading/keep-the-old.md): The old rows stay on screen, greyed out, until the new rows replace them.
+- [Spinner](https://mj1618.github.io/handfeel-ux-library/index/types/loading/spinner.md): A small turning circle where the content or the result will appear.
+- [Loading button](https://mj1618.github.io/handfeel-ux-library/index/types/buttons/reports-its-own-progress.md) in Buttons: Shows a spinner while it works, then says it is done or failed.
+- [Inline confirmation](https://mj1618.github.io/handfeel-ux-library/index/types/toasts/inline-confirmation.md) in Toasts and undo messages: No toast: the row or button you pressed says it worked, with Undo beside it.
+- [Persistent error toast](https://mj1618.github.io/handfeel-ux-library/index/types/toasts/persistent-error-toast.md) in Toasts and undo messages: An error stays until you retry or close it, and is kept in a Messages list.
+- [Autosave with a status line](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
+- Alternative to [Offline queue indicator](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence/waiting-to-send.md) in Offline, sync and live presence: “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
+- Alternative to [Loading overlay on one part](https://mj1618.github.io/handfeel-ux-library/index/types/result-messages/loading-overlay.md) in Results, celebrations and error details: A veil covers only the form or card that is being saved. The rest of the page works on.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 A small working tool in the hero: move a slider and your own price changes at once.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/heroes.md
 Rebuild it with the product's own components. 
 
 - Best for: Prices, savings, loans, sizes, conversions: questions with a personal answer from few inputs
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers the first question of most visitors: what would it cost me; Everything entered goes along to the next page; People believe a sum they can follow
 - Costs: Has to be right, tested and kept up to date like the product; Says less about what the product is; On a phone inputs and result do not fit one screen; A high figure ends the visit early
 - Seen in: Airbnb (nights slider with estimated earnings for hosts), Wise (amount, rate, fee and arrival day)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/try-it-right-here.html (add `?state=all-day-weekly`, `?state=too-large`, `?state=free-times`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/previews/try-it-right-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/previews/try-it-right-here-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/heroes/try-it-right-here.html (add `?state=all-day-weekly`, `?state=too-large`, `?state=free-times`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/heroes/previews/try-it-right-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/heroes/previews/try-it-right-here-phone.jpg)
 
 ## Anatomy
 
@@ -79,13 +79,13 @@ The inputs come first and the result below them. A bar with the price and the bu
 
 ## Also consider
 
-- [Interactive demo landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/interactive-demo-landing-page.md) in Landing pages: The first screen is a working tool you can use without an account.
-- [Search hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/search-hero.md): A large search bar under the headline; its button says how many results are waiting.
-- [Pricing and plan pickers](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md): Let someone compare plans, see the full price and choose or change one.
-- [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
-- Alternative to [Hero with product screenshot](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/see-it-at-work.md): Headline and button on top, a large picture of the product below that plays on request.
-- Alternative to [Calculator with live result](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/calculator-with-live-result.md) in Checkers and calculators: Fields start with typical values; the answer beside them changes as you type or drag.
-- Alternative to [AI product website](https://mj1618.github.io/handfeel-ui-library/index/types/solution-pages/ai-product-website.md) in Solution pages: Try the AI on the first screen, then see examples, what it gets wrong, tests and prices.
+- [Interactive demo landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/interactive-demo-landing-page.md) in Landing pages: The first screen is a working tool you can use without an account.
+- [Search hero](https://mj1618.github.io/handfeel-ux-library/index/types/heroes/search-hero.md): A large search bar under the headline; its button says how many results are waiting.
+- [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers.md): Let someone compare plans, see the full price and choose or change one.
+- [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
+- Alternative to [Hero with product screenshot](https://mj1618.github.io/handfeel-ux-library/index/types/heroes/see-it-at-work.md): Headline and button on top, a large picture of the product below that plays on request.
+- Alternative to [Calculator with live result](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators/calculator-with-live-result.md) in Checkers and calculators: Fields start with typical values; the answer beside them changes as you type or drag.
+- Alternative to [AI product website](https://mj1618.github.io/handfeel-ux-library/index/types/solution-pages/ai-product-website.md) in Solution pages: Try the AI on the first screen, then see examples, what it gets wrong, tests and prices.
 
 ## Tested by agents, not by people
 

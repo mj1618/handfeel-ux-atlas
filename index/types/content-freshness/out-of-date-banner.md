@@ -3,7 +3,7 @@
 
 A warning above the text says the page may be wrong, and which part.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/content-freshness.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-freshness.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pages that are late for their check, and pages known to be wrong until they are corrected.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody relies on an old price by accident; Readers can ask or confirm on the spot; The doubtful part is marked where it stands
 - Costs: Makes the whole page look unreliable; Loud, so it must be rare; Needs a check date for each page
 - Seen in: Wikipedia, FreshPage for Confluence, GOV.UK Tech Docs
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/content-freshness/out-of-date-banner.html (add `?state=known-wrong`, `?state=asked`, `?state=checked`, `?state=no-owner`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/content-freshness/previews/out-of-date-banner.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/content-freshness/previews/out-of-date-banner-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/content-freshness/out-of-date-banner.html (add `?state=known-wrong`, `?state=asked`, `?state=checked`, `?state=no-owner`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/content-freshness/previews/out-of-date-banner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/content-freshness/previews/out-of-date-banner-phone.jpg)
 
 ## Anatomy
 
@@ -72,7 +72,7 @@ The buttons stand under the text and wrap. The question comes up from the bottom
 
 ## Also consider
 
-- [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
-- [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
-- [Verified badge with an end date](https://mj1618.github.io/handfeel-ui-library/index/types/content-freshness/verified-badge.md): Someone vouches for the page until a set date, and the badge shows in lists too.
-- [Verified pages with owners](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/verified-knowledge-pages.md) in Team wiki pages: A bar on each page says who checked it and when. Old pages go back to their owner.
+- [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
+- [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
+- [Verified badge with an end date](https://mj1618.github.io/handfeel-ux-library/index/types/content-freshness/verified-badge.md): Someone vouches for the page until a set date, and the badge shows in lists too.
+- [Verified pages with owners](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages/verified-knowledge-pages.md) in Team wiki pages: A bar on each page says who checked it and when. Old pages go back to their owner.

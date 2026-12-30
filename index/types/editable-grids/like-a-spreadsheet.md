@@ -3,7 +3,7 @@
 
 Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md
 Rebuild it with the product's own components. 
 
 - Best for: People who live in spreadsheets and change dozens of values at a desk: price lists, budgets, plans.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Paste from a spreadsheet works, so nobody exports and imports; Fifty equal values are one drag; Sum and average of any block without a formula; Undo and redo for every action, however large
 - Costs: By far the most work to build and to make accessible; Dense, and it frightens occasional users; One wrong drag changes a hundred records; Hard to use with a finger; Pasting goes by position: one missing row puts every later value on the wrong record
 - Seen in: Shopify bulk editor, Google Sheets, Airtable, AG Grid
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/like-a-spreadsheet.html (add `?state=filling`, `?state=pasted`, `?state=five-thousand`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/like-a-spreadsheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/like-a-spreadsheet-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/editable-grids/like-a-spreadsheet.html (add `?state=filling`, `?state=pasted`, `?state=five-thousand`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/editable-grids/previews/like-a-spreadsheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/editable-grids/previews/like-a-spreadsheet-phone.jpg)
 
 ## Anatomy
 
@@ -86,22 +86,22 @@ For small corrections only. Rows are 44 px, number and name stay in view, the re
 
 ## The same job elsewhere
 
-- phone: Do not shrink it. Offer a list with one open column, and leave blocks and pasting to the desk. See [Always-open input column](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/one-column-open.md): One column is a row of open fields: type, Enter, type, Enter, down the list.
+- phone: Do not shrink it. Offer a list with one open column, and leave blocks and pasting to the desk. See [Always-open input column](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/one-column-open.md): One column is a row of open fields: type, Enter, type, Enter, down the list.
 - tablet: Tap to select, drag round handles for the block, a value line on top. Works well with a keyboard attached.
 - desktop: The same in a native window, with a right-click menu for copy, paste and fill.
 - terminal: Open the table as text in the editor, change it there, and see a list of changes before saving.
 
 ## Also consider
 
-- [Always-open input column](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/one-column-open.md): One column is a row of open fields: type, Enter, type, Enter, down the list.
-- [Paste and match by SKU or name](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/paste-and-match.md): Paste codes and new values in any order, and each value finds its own row.
-- [Fill from examples](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/show-it-how.md): Type two values by hand and the rest of the column is suggested in grey.
-- [Dense data grid with keyboard control](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/dense-for-experts.md) in Data tables: A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy.
-- [Line item grid](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
-- [Dense data entry](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/dense-entry.md) in Form layouts: The whole record on one screen, filled with the keyboard only. Enter moves on.
-- Alternative to [Quick add row](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/quick-add-row.md): An empty row waits at the end of the table. Type, press Enter, and the next empty row is ready.
-- Alternative to [Weekly timesheet](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/fill-in-the-week.md) in Time tracking and timesheets: One table for the week: jobs down, days across, type the hours.
-- Alternative to [Spreadsheet coding view](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/spreadsheet-coding.md) in Bank reconciliation: Bank lines as a spreadsheet: type an account once and fill it down.
+- [Always-open input column](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/one-column-open.md): One column is a row of open fields: type, Enter, type, Enter, down the list.
+- [Paste and match by SKU or name](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/paste-and-match.md): Paste codes and new values in any order, and each value finds its own row.
+- [Fill from examples](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/show-it-how.md): Type two values by hand and the rest of the column is suggested in grey.
+- [Dense data grid with keyboard control](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/dense-for-experts.md) in Data tables: A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy.
+- [Line item grid](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
+- [Dense data entry](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/dense-entry.md) in Form layouts: The whole record on one screen, filled with the keyboard only. Enter moves on.
+- Alternative to [Quick add row](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/quick-add-row.md): An empty row waits at the end of the table. Type, press Enter, and the next empty row is ready.
+- Alternative to [Weekly timesheet](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/fill-in-the-week.md) in Time tracking and timesheets: One table for the week: jobs down, days across, type the hours.
+- Alternative to [Spreadsheet coding view](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/spreadsheet-coding.md) in Bank reconciliation: Bank lines as a spreadsheet: type an account once and fill it down.
 
 ## Tested by agents, not by people
 

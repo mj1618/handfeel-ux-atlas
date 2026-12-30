@@ -3,7 +3,7 @@
 
 A list beside the text gives each mistake, the reason and better wordings to choose from.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions.md
 Rebuild it with the product's own components. 
 
 - Best for: Checking spelling, style, house rules or completeness before a text goes out.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Clear mistakes are gone in one press; The reason is there, so people learn and can disagree; One decision fixes the same word in every place
 - Costs: Wrong suggestions wear people out quickly; The list takes a third of the screen; Easy to accept a fix that changes the meaning
 - Seen in: Grammarly editor
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/suggested-corrections-list.html (add `?state=other-choice`, `?state=mistakes-fixed`, `?state=all-done`, `?state=nothing-found`, `?state=checking`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/previews/suggested-corrections-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/previews/suggested-corrections-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/versions-suggestions/suggested-corrections-list.html (add `?state=other-choice`, `?state=mistakes-fixed`, `?state=all-done`, `?state=nothing-found`, `?state=checking`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/versions-suggestions/previews/suggested-corrections-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/versions-suggestions/previews/suggested-corrections-list-phone.jpg)
 
 ## Anatomy
 
@@ -83,15 +83,15 @@ The text stays on top. Below it stands one card with "4 of 8" and arrows. "List"
 
 - phone: One card at a time under the text, and in other apps a strip above the keyboard.
 - tablet: Panel beside the text in landscape, one card at the bottom in portrait.
-- desktop: For hundreds of machine corrections: check samples until you trust the rest. See [Spot-Check Until Sure](https://mj1618.github.io/handfeel-ui-library/components/desktop/spot-check-until-sure/component.json): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/spot-check-until-sure/)
+- desktop: For hundreds of machine corrections: check samples until you trust the rest. See [Spot-Check Until Sure](https://mj1618.github.io/handfeel-ux-library/components/desktop/spot-check-until-sure/component.json): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/spot-check-until-sure/)
 - terminal: Each finding with file, line and reason, and a command that fixes the clear ones.
 
 ## Also consider
 
-- [Select and request a change](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/select-and-request-change.md): Select words, say what should change, and see old and new right there before you use it.
-- [Track changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/track-changes.md): Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
-- [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md): Show people what is wrong in a form and how to fix it.
-- Alternative to [Underlined corrections](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/underlined-corrections.md) in Writing and filling-in help: Mistakes are underlined as you write; press one to see the fix and change or ignore it.
+- [Select and request a change](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/select-and-request-change.md): Select words, say what should change, and see old and new right there before you use it.
+- [Track changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/track-changes.md): Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
+- [Validation and errors](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation.md): Show people what is wrong in a form and how to fix it.
+- Alternative to [Underlined corrections](https://mj1618.github.io/handfeel-ux-library/index/types/writing-help/underlined-corrections.md) in Writing and filling-in help: Mistakes are underlined as you write; press one to see the fix and change or ignore it.
 
 ## Tested by agents, not by people
 

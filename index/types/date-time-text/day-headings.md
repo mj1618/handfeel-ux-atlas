@@ -3,7 +3,7 @@
 
 The list is split by day: Today, Yesterday, Thursday 24 December. Rows show only a time.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/date-time-text.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Payments, chats, activity, calls and logs with several entries a day
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The date is written once, so rows are short; You see at once which day you are in, and how busy it was; Easy to scroll to a certain day
 - Costs: Headings take room when most days have one entry; Only works while the list is in order of time
 - Seen in: Common in chats, bank statements and call lists
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/date-time-text/day-headings.html (add `?state=many`, `?state=past-midnight`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/date-time-text/previews/day-headings.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/date-time-text/previews/day-headings-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/date-time-text/day-headings.html (add `?state=many`, `?state=past-midnight`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/date-time-text/previews/day-headings.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/date-time-text/previews/day-headings-phone.jpg)
 
 ## Anatomy
 
@@ -66,14 +66,14 @@ The same. The time column is 64 px, and the heading sticks under the page’s ow
 ## The same job elsewhere
 
 - phone: The same list, headings stick under the header.
-- tablet: The list is the left pane. See [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- tablet: The list is the left pane. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - watch: Today only.
 - terminal: A line with the date before the first entry of each day.
 
 ## Also consider
 
-- [Relative, then the date](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text/relative-then-exact.md): New things say “3 minutes ago”. After a set age, such as 7 days, they show the date.
-- [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
-- [Transaction history pages](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages.md): Find a payment, understand what it was, and sort or prove it.
-- Alternative to [Exact date and time](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text/exact-date-time.md): The date itself, such as 12 Nov 2026, 9:05 am, written the way the reader’s language does.
-- Alternative to [Date tile](https://mj1618.github.io/handfeel-ui-library/index/types/small-marks/date-tile.md) in QR codes, barcodes, date tiles, icon tiles and level marks: The day large, the month small, in a box like a calendar leaf.
+- [Relative, then the date](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-text/relative-then-exact.md): New things say “3 minutes ago”. After a set age, such as 7 days, they show the date.
+- [Activity and timelines](https://mj1618.github.io/handfeel-ux-library/index/types/timelines.md): Show what has happened to something, and what comes next.
+- [Transaction history pages](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages.md): Find a payment, understand what it was, and sort or prove it.
+- Alternative to [Exact date and time](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-text/exact-date-time.md): The date itself, such as 12 Nov 2026, 9:05 am, written the way the reader’s language does.
+- Alternative to [Date tile](https://mj1618.github.io/handfeel-ux-library/index/types/small-marks/date-tile.md) in QR codes, barcodes, date tiles, icon tiles and level marks: The day large, the month small, in a box like a calendar leaf.

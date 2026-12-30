@@ -3,7 +3,7 @@
 
 One person fills the screen; press a number for the result and the next call starts.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/crm-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Blocks of 10 to 100 similar calls: old quotes, reminders, renewals, new sign-ups
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing to decide between two calls; The result is one key, and sets the next step; Reason, first sentence and last contact are in view
 - Costs: No overview, no free order, and only the last two contacts in view; Pressure: the next call comes by itself; Needs a telephone connection
 - Seen in: Close
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/call-queue.html (add `?state=between-calls`, `?state=call-back`, `?state=paused`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/previews/call-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/previews/call-queue-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/crm-screen/call-queue.html (add `?state=between-calls`, `?state=call-back`, `?state=paused`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/crm-screen/previews/call-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/crm-screen/previews/call-queue-phone.jpg)
 
 ## Anatomy
 
@@ -86,12 +86,12 @@ Order: name, reason and first sentence, the call with note and results, then quo
 
 ## Also consider
 
-- [Sales task list with contact panel](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/task-list-with-contact-panel.md): Today’s calls, emails and visits on the left; the person, the reason and the form beside them.
-- [Full-screen packing mode](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/full-screen-packing-mode.md) in Shop admin order pages: One box fills the screen; press each item as it goes in, print, next box.
-- [Record page with previous and next](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/through-the-list.md) in Record pages and their headers: A bar with Previous, Next and "7 of 23" walks through the list you came from.
-- [Deal list by next activity](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/list-by-next-step.md) in Sales pipelines: Deals listed by what to do next and when: overdue, today, nothing planned, later.
-- Alternative to [Phone support call screen](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/phone-support-call-screen.md) in Help desk pages: Who is calling, why they probably call, what to say, and notes to type while you talk.
-- Alternative to [Rent arrears list](https://mj1618.github.io/handfeel-ui-library/index/types/property-screen/rent-arrears-list.md) in Property: homes, rents and repairs: Who is late, by how many days, and the one step to take today: text, call, letter or notice.
+- [Sales task list with contact panel](https://mj1618.github.io/handfeel-ux-library/index/types/crm-screen/task-list-with-contact-panel.md): Today’s calls, emails and visits on the left; the person, the reason and the form beside them.
+- [Full-screen packing mode](https://mj1618.github.io/handfeel-ux-library/index/types/shop-orders-screen/full-screen-packing-mode.md) in Shop admin order pages: One box fills the screen; press each item as it goes in, print, next box.
+- [Record page with previous and next](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/through-the-list.md) in Record pages and their headers: A bar with Previous, Next and "7 of 23" walks through the list you came from.
+- [Deal list by next activity](https://mj1618.github.io/handfeel-ux-library/index/types/pipelines/list-by-next-step.md) in Sales pipelines: Deals listed by what to do next and when: overdue, today, nothing planned, later.
+- Alternative to [Phone support call screen](https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen/phone-support-call-screen.md) in Help desk pages: Who is calling, why they probably call, what to say, and notes to type while you talk.
+- Alternative to [Rent arrears list](https://mj1618.github.io/handfeel-ux-library/index/types/property-screen/rent-arrears-list.md) in Property: homes, rents and repairs: Who is late, by how many days, and the one step to take today: text, call, letter or notice.
 
 ## Tested by agents, not by people
 

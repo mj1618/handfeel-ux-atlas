@@ -3,7 +3,7 @@
 
 See the dates of the free days, the reminder and the first charge on one line.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Free trials that ask for a card at the start, and introductory prices that go up later.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers "when do I pay?" before the card number is asked; The same picture works on the first day, during the trial and after cancelling; People who stay meant to stay
 - Costs: Shows the charge plainly, so some will not start; Only works if the reminder really goes out; Shows one plan only. It cannot tell whether that plan is the right one or the cheapest
 - Seen in: Blinkist trial page
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/trial-as-a-line.html (add `?state=started`, `?state=midway`, `?state=reminder`, `?state=cancelled`, `?state=refused`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/trial-as-a-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/trial-as-a-line-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/plan-pickers/trial-as-a-line.html (add `?state=started`, `?state=midway`, `?state=reminder`, `?state=cancelled`, `?state=refused`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/plan-pickers/previews/trial-as-a-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/plan-pickers/previews/trial-as-a-line-phone.jpg)
 
 ## Anatomy
 
@@ -83,12 +83,12 @@ The line stands upright with the text to its right. Form below it in one column.
 
 ## Also consider
 
-- [Single-page sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/one-short-form.md) in Sign-up and joining: Email, password and one button. Everything else is asked later.
-- [Billing overview](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/next-charge-on-top.md) in Billing, payment methods and cancelling: Your next payment in large type, who pays and how beside it, and all invoices below.
-- [Pricing cards](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/three-cards.md): Two to four plans side by side, each with price, limits and a button.
-- Alternative to [Start free trial page](https://mj1618.github.io/handfeel-ui-library/index/types/trial-status/start-trial-page.md) in Trial status and trial end: A short form beside the dates: what is free, until when, and what happens on that day.
-- Alternative to [Locked feature with upgrade](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/locked-but-visible.md) in Usage and limits: A paid feature stays in its place and shows part of your own data, with a trial or a request.
-- Alternative to [Year-by-year projection](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/year-by-year-projection.md) in Checkers and calculators: A chart and a table spread the sum over years; pick a year to read where you stand.
+- [Single-page sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/one-short-form.md) in Sign-up and joining: Email, password and one button. Everything else is asked later.
+- [Billing overview](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/next-charge-on-top.md) in Billing, payment methods and cancelling: Your next payment in large type, who pays and how beside it, and all invoices below.
+- [Pricing cards](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/three-cards.md): Two to four plans side by side, each with price, limits and a button.
+- Alternative to [Start free trial page](https://mj1618.github.io/handfeel-ux-library/index/types/trial-status/start-trial-page.md) in Trial status and trial end: A short form beside the dates: what is free, until when, and what happens on that day.
+- Alternative to [Locked feature with upgrade](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/locked-but-visible.md) in Usage and limits: A paid feature stays in its place and shows part of your own data, with a trial or a request.
+- Alternative to [Year-by-year projection](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators/year-by-year-projection.md) in Checkers and calculators: A chart and a table spread the sum over years; pick a year to read where you stand.
 
 ## Tested by agents, not by people
 

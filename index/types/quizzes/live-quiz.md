@@ -3,7 +3,7 @@
 
 A host runs the questions on a big screen, and everybody answers on their own phone.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/quizzes.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/quizzes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Training days, classes, all-hands and team calls, to wake people up and start a conversation
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everybody answers, not only the loud ones; The host sees at once what was not understood; No account: a code and a name; The answers of the group lead to a talk
 - Costs: Needs a host, a time and a shared screen; The clock is hard on slow readers and slow connections; A public ranking can hurt; Only short questions with up to four answers
 - Seen in: Kahoot!, Mentimeter, Slido
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/quizzes/live-quiz.html (add `?state=join`, `?state=answered`, `?state=answer`, `?state=standing`, `?state=finished`, `?state=connection-lost`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/quizzes/previews/live-quiz.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/quizzes/previews/live-quiz-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/quizzes/live-quiz.html (add `?state=join`, `?state=answered`, `?state=answer`, `?state=standing`, `?state=finished`, `?state=connection-lost`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/quizzes/previews/live-quiz.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/quizzes/previews/live-quiz-phone.jpg)
 
 ## Anatomy
 
@@ -88,6 +88,6 @@ People see only their phone: seconds, question, four buttons of 60 px. The host 
 
 ## Also consider
 
-- [Live class page](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/live-class-page.md) in Lesson pages: The teacher’s screen large, questions and people beside it, the recording there later.
-- [Quiz with instant feedback](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes/instant-feedback-quiz.md): One question at a time. Press Check and see at once if you were right, and why.
-- [Quiz on one page](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes/one-page-quiz.md): All questions stand on one page like a form. Hand in once, then see each one marked.
+- [Live class page](https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages/live-class-page.md) in Lesson pages: The teacher’s screen large, questions and people beside it, the recording there later.
+- [Quiz with instant feedback](https://mj1618.github.io/handfeel-ux-library/index/types/quizzes/instant-feedback-quiz.md): One question at a time. Press Check and see at once if you were right, and why.
+- [Quiz on one page](https://mj1618.github.io/handfeel-ux-library/index/types/quizzes/one-page-quiz.md): All questions stand on one page like a form. Hand in once, then see each one marked.

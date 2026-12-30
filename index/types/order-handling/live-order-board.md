@@ -3,7 +3,7 @@
 
 Orders move across four columns as the team packs them, live on every screen.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-handling.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/order-handling.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to eight people packing side by side, shop counters with collection, kitchens and same-day delivery.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody starts an order a colleague has already taken; Shows where work piles up; One tap moves an order on
 - Costs: Few orders fit on a screen; Only true when everybody presses the buttons; Tickets that move by themselves can be missed
 - Seen in: Square Kitchen Display System, Kanbanify, Kanban for WooCommerce, DoorDash
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/live-order-board.html (add `?state=packing`, `?state=quiet`, `?state=offline`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/previews/live-order-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/previews/live-order-board-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-handling/live-order-board.html (add `?state=packing`, `?state=quiet`, `?state=offline`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-handling/previews/live-order-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-handling/previews/live-order-board-phone.jpg)
 
 ## Anatomy
 
@@ -72,18 +72,18 @@ One column at a time, chosen with tabs that show the counts. Tickets fill the wi
 
 ## The same job elsewhere
 
-- tv: The board on a wall in the packing room, to look at from the table. See [Board on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/kanban-on-tv/)
-- tablet: Two or three columns on a tablet at the packing table. See [Board on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/kanban-on-tablet/)
-- phone: One column fills the screen, with a button that sends the ticket on. See [Mobile board, one column at a time](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/one-column-at-a-time.md) in Kanban boards: Tabs pick one column. Each card has a button that sends it to the next.
-- watch: Only your own orders, with one button to send each on. See [Board on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/kanban-on-watch/component.json): Your own cards, one per screen: send each to the next column with one press, or say it is stuck. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/kanban-on-watch/)
-- kiosk: A shared touch screen that people tap in passing. See [Board on a shared wall screen](https://mj1618.github.io/handfeel-ui-library/components/kiosk/kanban-on-kiosk/component.json): A board nobody signs in to: tap an order, tap your name, and it moves with your name on it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/kanban-on-kiosk/)
+- tv: The board on a wall in the packing room, to look at from the table. See [Board on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/kanban-on-tv/)
+- tablet: Two or three columns on a tablet at the packing table. See [Board on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/)
+- phone: One column fills the screen, with a button that sends the ticket on. See [Mobile board, one column at a time](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/one-column-at-a-time.md) in Kanban boards: Tabs pick one column. Each card has a button that sends it to the next.
+- watch: Only your own orders, with one button to send each on. See [Board on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/kanban-on-watch/component.json): Your own cards, one per screen: send each to the next column with one press, or say it is stuck. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/kanban-on-watch/)
+- kiosk: A shared touch screen that people tap in passing. See [Board on a shared wall screen](https://mj1618.github.io/handfeel-ux-library/components/kiosk/kanban-on-kiosk/component.json): A board nobody signs in to: tap an order, tap your name, and it moves with your name on it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/kanban-on-kiosk/)
 
 ## Also consider
 
-- [Order list by next action](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/by-next-step.md): Orders are sorted by what they need next, with one button per row for that step.
-- [Packing queue with cut-off line](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/courier-cut-off-line.md): A line in the packing queue shows which orders will still make today's van.
-- [Kanban board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
-- Alternative to [Table plan with open bills](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/table-plan-with-open-bills.md) in Point of sale and till screens: Start from a plan of the room; press a table to see its bill, add to it, split it or take payment.
+- [Order list by next action](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/by-next-step.md): Orders are sorted by what they need next, with one button per row for that step.
+- [Packing queue with cut-off line](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/courier-cut-off-line.md): A line in the packing queue shows which orders will still make today's van.
+- [Kanban board](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
+- Alternative to [Table plan with open bills](https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale/table-plan-with-open-bills.md) in Point of sale and till screens: Start from a plan of the room; press a table to see its bill, add to it, split it or take payment.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 The word says it, and the icon beside it helps you find it again.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/icons-logos.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/icons-logos.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Menus, main buttons, facts such as phone and address, statuses
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody has to guess; Faster to find the second time; Works for people who do not see the icon
 - Costs: Needs the room for the word; An icon on everything helps nobody
 - Seen in: Atlassian asks for text labels beside icons wherever possible, GitHub uses icons to add to text, not to replace it, NHS puts its arrows beside words
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/icons-logos/icon-beside-a-word.html (add `?state=icons-only`, `?state=words-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/icons-logos/previews/icon-beside-a-word.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/icons-logos/previews/icon-beside-a-word-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/icons-logos/icon-beside-a-word.html (add `?state=icons-only`, `?state=words-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/icons-logos/previews/icon-beside-a-word.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/icons-logos/previews/icon-beside-a-word-phone.jpg)
 
 ## Anatomy
 
@@ -74,8 +74,8 @@ Menu rows 44 px high. In a bar at the bottom the word stands under the icon in 1
 
 ## Also consider
 
-- [Icon-only button](https://mj1618.github.io/handfeel-ui-library/index/types/icons-logos/icon-only.md): An icon without a word; its name appears when you point at it or tab to it.
-- [Status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/quiet-dot-and-word.md) in Status badges and tags: A small coloured label, or a dot and a word, that says what state something is in.
-- [Grouped sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/grouped-list.md) in Sidebars: Every page in a few named groups, always open.
-- Alternative to [Spot illustration and pictogram](https://mj1618.github.io/handfeel-ui-library/index/types/icons-logos/spot-illustration.md): One drawing on an empty page, or a small one for each topic or step.
-- Alternative to [Icon in a tile](https://mj1618.github.io/handfeel-ui-library/index/types/small-marks/icon-tile.md) in QR codes, barcodes, date tiles, icon tiles and level marks: An icon on a small coloured shape tells the kind of thing at a glance.
+- [Icon-only button](https://mj1618.github.io/handfeel-ux-library/index/types/icons-logos/icon-only.md): An icon without a word; its name appears when you point at it or tab to it.
+- [Status badge](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/quiet-dot-and-word.md) in Status badges and tags: A small coloured label, or a dot and a word, that says what state something is in.
+- [Grouped sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/grouped-list.md) in Sidebars: Every page in a few named groups, always open.
+- Alternative to [Spot illustration and pictogram](https://mj1618.github.io/handfeel-ux-library/index/types/icons-logos/spot-illustration.md): One drawing on an empty page, or a small one for each topic or step.
+- Alternative to [Icon in a tile](https://mj1618.github.io/handfeel-ux-library/index/types/small-marks/icon-tile.md) in QR codes, barcodes, date tiles, icon tiles and level marks: An icon on a small coloured shape tells the kind of thing at a glance.

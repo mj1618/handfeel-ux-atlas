@@ -3,7 +3,7 @@
 
 One column is a row of open fields: type, Enter, type, Enter, down the list.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md
 Rebuild it with the product's own components. 
 
 - Best for: One value for every row in one sitting: stock counts, new prices, marks, meter readings, hours.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The fewest presses per value there can be; Nobody has to find out that it can be edited; Shows how many are done and which are left; The old value stays beside the new one
 - Costs: Only one column at a time; A page of boxes is no pleasure to read; Needs its own screen or mode, apart from the normal table; Empty and "the same as before" must be kept apart; A wrong entry on a phone is retyped, there is no Undo button
 - Seen in: Odoo physical inventory
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/one-column-open.html (add `?state=to-check`, `?state=prices`, `?state=all-in`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/one-column-open.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/one-column-open-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/editable-grids/one-column-open.html (add `?state=to-check`, `?state=prices`, `?state=all-in`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/editable-grids/previews/one-column-open.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/editable-grids/previews/one-column-open-phone.jpg)
 
 ## Anatomy
 
@@ -85,16 +85,16 @@ The best option on a phone. Name, SKU and present value on the left, a 48 px fie
 - phone: The same list with a Next button above the keyboard, or one product per screen with a number pad when a scanner gives the order.
 - tablet: List on the left, a large number pad on the right, for a clipboard-style walk along the shelves.
 - voice: It reads the product, you say the number, it repeats it and goes on. Good with both hands full.
-- watch: One product at a time, the number set with the crown, a tap for next. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/)
+- watch: One product at a time, the number set with the crown, a tap for next. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/)
 
 ## Also consider
 
-- [Inline cell editing](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/cell-by-cell.md): Looks like a normal table. Click a value to change it, and it saves itself.
-- [Spreadsheet grid](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/like-a-spreadsheet.md): Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
-- [Bulk add line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
-- Alternative to [Stock by location](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/counts-by-place.md) in Stock and receiving: Every product shows what can be sold; open it to see where it is and what is promised.
-- Alternative to [Barcode stocktake](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/count-with-a-scanner.md) in Stock and receiving: Scan item after item along the shelf; only at the end you see which counts differ.
-- Alternative to [SEO table of all pages](https://mj1618.github.io/handfeel-ui-library/index/types/site-settings/seo-table-all-pages.md) in Website settings and menus: Every page with its title and description in one table. Filter what is missing, type, press Enter.
+- [Inline cell editing](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/cell-by-cell.md): Looks like a normal table. Click a value to change it, and it saves itself.
+- [Spreadsheet grid](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/like-a-spreadsheet.md): Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
+- [Bulk add line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
+- Alternative to [Stock by location](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/counts-by-place.md) in Stock and receiving: Every product shows what can be sold; open it to see where it is and what is promised.
+- Alternative to [Barcode stocktake](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/count-with-a-scanner.md) in Stock and receiving: Scan item after item along the shelf; only at the end you see which counts differ.
+- Alternative to [SEO table of all pages](https://mj1618.github.io/handfeel-ux-library/index/types/site-settings/seo-table-all-pages.md) in Website settings and menus: Every page with its title and description in one table. Filter what is missing, type, press Enter.
 
 ## Tested by agents, not by people
 

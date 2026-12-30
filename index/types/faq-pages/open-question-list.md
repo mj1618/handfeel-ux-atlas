@@ -3,7 +3,7 @@
 
 Every answer is open on one page, with a list of links to jump from on top.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Up to thirty short answers that people read through, print, search in the browser or reach from a web search.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Reading, finding a word and printing need no press and no script; The list on top shows all questions in one screen on a desktop; New customers can simply read it all: 30 answers take about 6 minutes; The simplest to build, to keep up and to get right for screen readers
 - Costs: Looks like a lot of text to somebody with one question; On a phone it is more than twelve screens long, and the list on top folds into its topics: two presses to an answer; After a jump you need a way back up; One long answer makes the page longer for everybody
 - Seen in: Python FAQ, SQLite FAQ, Let’s Encrypt FAQ
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/open-question-list.html (add `?state=jumped`, `?state=print`, `?state=old-link`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/previews/open-question-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/previews/open-question-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/faq-pages/open-question-list.html (add `?state=jumped`, `?state=print`, `?state=old-link`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/faq-pages/previews/open-question-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/faq-pages/previews/open-question-list-phone.jpg)
 
 ## Anatomy
 
@@ -78,18 +78,18 @@ The list on top folds into the six topics with their numbers, 48 px each. A pres
 
 ## The same job elsewhere
 
-- phone: One column with a bar that names the topic you are in and leads back to the list. See [Sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
+- phone: One column with a bar that names the topic you are in and leads back to the list. See [Sticky table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
 - tablet: Two columns of links on top; topic names at the left stay from about 860 px.
-- eink: Its best home: pages to turn, the list pinned, no scrolling. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/)
+- eink: Its best home: pages to turn, the list pinned, no scrolling. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ux-library/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/eink/eink-page-flip-pin/)
 - voice: Read one topic aloud at a time, with "next question" and "stop".
 
 ## Also consider
 
-- [FAQ accordion](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-accordion.md): Questions are closed lines; press one and its answer opens right below.
-- [FAQ links to answer pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-links-to-answer-pages.md): The page lists only questions, and each one links to a page with the full answer.
-- [Sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
-- [Article and blog post pages](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
-- Alternative to [Accordion](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/questions-that-open.md) in Accordions and show more: A stack of headings. Press one to open its text below it; several can be open.
+- [FAQ accordion](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages/faq-accordion.md): Questions are closed lines; press one and its answer opens right below.
+- [FAQ links to answer pages](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages/faq-links-to-answer-pages.md): The page lists only questions, and each one links to a page with the full answer.
+- [Sticky table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
+- [Article and blog post pages](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
+- Alternative to [Accordion](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/questions-that-open.md) in Accordions and show more: A stack of headings. Press one to open its text below it; several can be open.
 
 ## Tested by agents, not by people
 

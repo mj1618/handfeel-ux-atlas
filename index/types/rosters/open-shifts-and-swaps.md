@@ -3,7 +3,7 @@
 
 Staff take open shifts, or swap and give away their own, without calling the planner.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rosters.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/rosters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams with changing shifts and part-time staff who all have the app on their phone.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Gaps are filled without the planner calling around; People see pay, hours and colleagues before they say yes; Rules are checked before anybody asks
 - Costs: The rules must be right, or the wrong shift is given away at once; Quick people get the good shifts unless you limit it; Requests need states, messages and an end
 - Seen in: Microsoft Shifts, When I Work, Workforce.com, Deputy
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/rosters/open-shifts-and-swaps.html (add `?state=choosing-a-swap`, `?state=asked-to-swap`, `?state=swapped`, `?state=waiting-for-the-manager`, `?state=taken-by-somebody-else`, `?state=nothing-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/rosters/previews/open-shifts-and-swaps.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/rosters/previews/open-shifts-and-swaps-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/rosters/open-shifts-and-swaps.html (add `?state=choosing-a-swap`, `?state=asked-to-swap`, `?state=swapped`, `?state=waiting-for-the-manager`, `?state=taken-by-somebody-else`, `?state=nothing-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/rosters/previews/open-shifts-and-swaps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/rosters/previews/open-shifts-and-swaps-phone.jpg)
 
 ## Anatomy
 
@@ -78,14 +78,14 @@ One column: the request, open shifts, your shifts. The dialog comes up as a shee
 
 ## The same job elsewhere
 
-- phone: Shifts as rows: a short swipe takes one, a long one hides it. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/)
-- watch: “Saturday 10 to 4, $193. Take it?” with yes and no. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/notification-centres-on-watch/)
+- phone: Shifts as rows: a short swipe takes one, a long one hides it. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
+- watch: “Saturday 10 to 4, $193. Take it?” with yes and no. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/)
 - voice: “Any open shifts on Saturday?” Reads one at a time with pay, and takes it after a clear yes.
-- kiosk: A shared tablet in the staff room: tap your name, enter a PIN, see what you can take. See [List on a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/stacked-lists-on-kiosk/component.json): Tap your name in a short list with big rows. Pages instead of scrolling, and letters when the list is long. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/stacked-lists-on-kiosk/)
+- kiosk: A shared tablet in the staff room: tap your name, enter a PIN, see what you can take. See [List on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/stacked-lists-on-kiosk/component.json): Tap your name in a short list with big rows. Pages instead of scrolling, and letters when the list is long. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/stacked-lists-on-kiosk/)
 
 ## Also consider
 
-- [Find cover for a shift](https://mj1618.github.io/handfeel-ui-library/index/types/rosters/find-shift-cover.md): Somebody is off sick: pick from people ranked by rest, hours and cost, and ask them.
-- [Approval thresholds](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
-- [Leave request with balance](https://mj1618.github.io/handfeel-ui-library/index/types/leave/leave-request-with-balance.md) in Leave and absence: A short form; beside it the days it costs, what is left, and who else is away.
-- Alternative to [Employee self-service home](https://mj1618.github.io/handfeel-ui-library/index/types/hr-screen/employee-self-service-home.md) in HR screens: Your next shift, what you still have to do, days of leave left and your last pay, on one page.
+- [Find cover for a shift](https://mj1618.github.io/handfeel-ux-library/index/types/rosters/find-shift-cover.md): Somebody is off sick: pick from people ranked by rest, hours and cost, and ask them.
+- [Approval thresholds](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
+- [Leave request with balance](https://mj1618.github.io/handfeel-ux-library/index/types/leave/leave-request-with-balance.md) in Leave and absence: A short form; beside it the days it costs, what is left, and who else is away.
+- Alternative to [Employee self-service home](https://mj1618.github.io/handfeel-ux-library/index/types/hr-screen/employee-self-service-home.md) in HR screens: Your next shift, what you still have to do, days of leave left and your last pay, on one page.

@@ -3,7 +3,7 @@
 
 Each interviewer scores alone; the others’ scores show only after yours is in.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/hiring.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/hiring.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two to six people who interviewed the same candidate and have to decide together.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Quiet people count as much as loud ones; The talk starts with the one point where the scores are apart; A score comes with what was heard, so it can still be checked weeks later; Changing one’s mind is allowed, and visible
 - Costs: Everybody waits for the slowest interviewer; Ten minutes of writing after each interview; Needs criteria and a scale before the first interview
 - Seen in: Greenhouse, Ashby
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/hiring/blind-interview-scorecards.html (add `?state=not-complete`, `?state=one-missing`, `?state=all-in`, `?state=score-changed`, `?state=decided`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/hiring/previews/blind-interview-scorecards.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/hiring/previews/blind-interview-scorecards-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/hiring/blind-interview-scorecards.html (add `?state=not-complete`, `?state=one-missing`, `?state=all-in`, `?state=score-changed`, `?state=decided`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/hiring/previews/blind-interview-scorecards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/hiring/previews/blind-interview-scorecards-phone.jpg)
 
 ## Anatomy
 
@@ -86,8 +86,8 @@ Made for the way back from the interview: the scale in one row, “Did not come 
 
 ## Also consider
 
-- [Weighted scoring comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/weighted-scoring.md) in Comparisons: Say how much each point matters, and the list sorts itself by score.
-- [Multi-criteria rating](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/several-qualities.md) in Ratings and reviews: A short table: rate each named quality from 1 to 5, or say you are not sure.
-- [Approve, reject or ask](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
-- [Two-sided performance review](https://mj1618.github.io/handfeel-ui-library/index/types/hiring/two-sided-performance-review.md): Employee and manager answer the same questions, then see both answers side by side.
-- Alternative to [Anonymous answer review](https://mj1618.github.io/handfeel-ui-library/index/types/hiring/anonymous-answer-review.md): Everyone’s answers to one question under each other, without names, each scored 1 to 5.
+- [Weighted scoring comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/weighted-scoring.md) in Comparisons: Say how much each point matters, and the list sorts itself by score.
+- [Multi-criteria rating](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/several-qualities.md) in Ratings and reviews: A short table: rate each named quality from 1 to 5, or say you are not sure.
+- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- [Two-sided performance review](https://mj1618.github.io/handfeel-ux-library/index/types/hiring/two-sided-performance-review.md): Employee and manager answer the same questions, then see both answers side by side.
+- Alternative to [Anonymous answer review](https://mj1618.github.io/handfeel-ux-library/index/types/hiring/anonymous-answer-review.md): Everyone’s answers to one question under each other, without names, each scored 1 to 5.

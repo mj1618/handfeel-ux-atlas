@@ -3,15 +3,15 @@
 
 Shrinks to a slim title bar as you scroll down, and returns when you scroll up.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/navbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Long articles, guides and product pages, above all on phones.
 - Avoid when: Pages are short, or people jump between pages all the time, as in a work tool. Take page-headers/shrinks-and-stays when the title and button of one page must stay; this one when the menu of the whole site must stay in reach.
 - Gains: Gives 28 px back to the page while reading; The title and the main button stay in reach; A menu button or a short scroll up brings the links back
 - Costs: The links and the account take one more press while you are reading; Movement at the top of the page can distract; Hard to get right: jumps, bouncing, keyboard
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/slims-down.html (add `?state=top`, `?state=scrolled`, `?state=back-up`, `?state=phone`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/slims-down.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/slims-down-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/navbars/slims-down.html (add `?state=top`, `?state=scrolled`, `?state=back-up`, `?state=phone`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/navbars/previews/slims-down.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/navbars/previews/slims-down-phone.jpg)
 
 ## Anatomy
 
@@ -79,16 +79,16 @@ Full bar, 60 px: logo, short name and Menu, which opens the links and the accoun
 
 ## The same job elsewhere
 
-- phone: In apps a large title shrinks into the bar while you scroll. See [Sticky header that shrinks](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/shrinks-and-stays.md) in Page headers: Scroll down and the header stays on top as one slim line with the main button.
+- phone: In apps a large title shrinks into the bar while you scroll. See [Sticky header that shrinks](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers/shrinks-and-stays.md) in Page headers: Scroll down and the header stays on top as one slim line with the main button.
 - tablet: The same, with the table of contents beside the text in landscape.
 - eink: No bar at all while reading. A tap at the top of the page shows it, because every change redraws the screen.
 
 ## Also consider
 
-- [Simple navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/links-and-account.md): Logo, a few links with the current one marked, and your account on the right.
-- [Sticky header that shrinks](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/shrinks-and-stays.md) in Page headers: Scroll down and the header stays on top as one slim line with the main button.
-- [Sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
-- Alternative to [Hide-on-scroll navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/hides-going-down.md): The bar slides away as you scroll down and is back as soon as you scroll up.
+- [Simple navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/links-and-account.md): Logo, a few links with the current one marked, and your account on the right.
+- [Sticky header that shrinks](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers/shrinks-and-stays.md) in Page headers: Scroll down and the header stays on top as one slim line with the main button.
+- [Sticky table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
+- Alternative to [Hide-on-scroll navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/hides-going-down.md): The bar slides away as you scroll down and is back as soon as you scroll up.
 
 ## Tested by agents, not by people
 

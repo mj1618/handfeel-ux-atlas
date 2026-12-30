@@ -3,7 +3,7 @@
 
 Values are dots. Show one for 30 seconds, copy it, or replace it without seeing it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/key-value-editors.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/key-value-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Keys, tokens and passwords that connect to other services.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing to read over a shoulder or on a shared screen; Replacing never leaves a gap: the old value works until the new one is saved; Who set it, and when it was last used, stands beside it
 - Costs: Typing mistakes stay unseen; Values that are never shown again have to be kept elsewhere; Needs encrypted storage, rights and a history
 - Seen in: Vercel, Netlify
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/key-value-editors/hidden-values.html (add `?state=shown`, `?state=replacing`, `?state=adding`, `?state=empty`, `?state=no-permission`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/key-value-editors/previews/hidden-values.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/key-value-editors/previews/hidden-values-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/key-value-editors/hidden-values.html (add `?state=shown`, `?state=replacing`, `?state=adding`, `?state=empty`, `?state=no-permission`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/key-value-editors/previews/hidden-values.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/key-value-editors/previews/hidden-values-phone.jpg)
 
 ## Anatomy
 
@@ -79,6 +79,6 @@ The value stands under the name, the buttons at the right with 44 px targets. Th
 
 ## Also consider
 
-- [Copy and reveal fields](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/copy-and-reveal.md) in Details and inline editing: Each value has a Copy button. Secrets stay hidden until you press Show.
-- [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md): Connect other systems, see that they work, and repair them when they do not.
-- [Key and value rows](https://mj1618.github.io/handfeel-ui-library/index/types/key-value-editors/key-value-rows.md): One row per pair: a box for the name, a box for the value, a cross to remove it.
+- [Copy and reveal fields](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/copy-and-reveal.md) in Details and inline editing: Each value has a Copy button. Secrets stay hidden until you press Show.
+- [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-library/index/types/integrations.md): Connect other systems, see that they work, and repair them when they do not.
+- [Key and value rows](https://mj1618.github.io/handfeel-ux-library/index/types/key-value-editors/key-value-rows.md): One row per pair: a box for the name, a box for the value, a cross to remove it.

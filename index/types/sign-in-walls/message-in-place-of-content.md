@@ -3,7 +3,7 @@
 
 The page says what is behind it and why, with sign in and join beside it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shared links to private things, member areas, order pages and team documents.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Honest: people know what they would get; Room for a reason, for joining and for "no access"; One address: after sign-in the same link opens the content
 - Costs: Nothing to use until you sign in; Strangers from a search or a shared link often turn back; Tells people that the page exists, which private links must not
 - Seen in: LinkedIn, which shows a short summary of a profile and asks to sign in for the rest (Interaction Design Foundation), Rue La La, where an app opened on a wall (Nielsen Norman Group, as a warning)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-walls/message-in-place-of-content.html (add `?state=join`, `?state=wrong-password`, `?state=no-access`, `?state=access-asked`, `?state=open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-walls/previews/message-in-place-of-content.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-walls/previews/message-in-place-of-content-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-walls/message-in-place-of-content.html (add `?state=join`, `?state=wrong-password`, `?state=no-access`, `?state=access-asked`, `?state=open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-walls/previews/message-in-place-of-content.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-walls/previews/message-in-place-of-content-phone.jpg)
 
 ## Anatomy
 
@@ -71,12 +71,12 @@ What is inside comes first, cut to three lines and "and 2 more", then the form. 
 
 ## The same job elsewhere
 
-- phone: In an app the tab stays, with this message where the list would be, and one button that opens the sign-in sheet. See [Sign-in on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/sign-in-on-phone/component.json): Saved accounts rise in a sheet over the app: choose one, hold your finger on the sensor, and you are in. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/sign-in-on-phone/)
-- tv: Title and picture stay, with a code to scan beside them. See [Sign-in on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/sign-in-on-tv/component.json): Scan the code from the sofa, say yes on your phone, and the TV moves on by itself. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/sign-in-on-tv/)
+- phone: In an app the tab stays, with this message where the list would be, and one button that opens the sign-in sheet. See [Sign-in on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/sign-in-on-phone/component.json): Saved accounts rise in a sheet over the app: choose one, hold your finger on the sensor, and you are in. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/sign-in-on-phone/)
+- tv: Title and picture stay, with a code to scan beside them. See [Sign-in on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/sign-in-on-tv/component.json): Scan the code from the sofa, say yes on your phone, and the TV moves on by itself. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/sign-in-on-tv/)
 - tablet: Both halves beside each other when lying, under each other when upright.
 
 ## Also consider
 
-- [No-access page with request](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
-- [Content fades out (soft wall)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls/content-fades-out.md): Read the first part. The text fades into a box, and the rest opens there with your email.
-- [Email and password sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/email-and-password.md) in Sign-in: Type email and password in one form, then sign in.
+- [No-access page with request](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
+- [Content fades out (soft wall)](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls/content-fades-out.md): Read the first part. The text fades into a box, and the rest opens there with your email.
+- [Email and password sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/email-and-password.md) in Sign-in: Type email and password in one form, then sign in.

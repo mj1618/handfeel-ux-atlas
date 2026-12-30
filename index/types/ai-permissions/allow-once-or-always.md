@@ -3,7 +3,7 @@
 
 A small question in the chat: allow this action once, always, or not at all.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions.md
 Rebuild it with the product's own components. 
 
 - Best for: Assistants in a chat that use tools: send, book, look up, update.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Known from other assistants, so nothing to learn; Stays in the chat, two seconds per answer; Routine questions can be switched off one kind at a time
 - Costs: People get used to pressing Allow; The full text is closed at first, so a wrong date is easily missed; The assistant stands still until somebody answers
 - Seen in: ChatGPT, Claude in Chrome, Vercel AI Elements (component)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/allow-once-or-always.html (add `?state=money`, `?state=denied`, `?state=always`, `?state=answered-elsewhere`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/allow-once-or-always.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/allow-once-or-always-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-permissions/allow-once-or-always.html (add `?state=money`, `?state=denied`, `?state=always`, `?state=answered-elsewhere`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-permissions/previews/allow-once-or-always.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-permissions/previews/allow-once-or-always-phone.jpg)
 
 ## Anatomy
 
@@ -84,22 +84,22 @@ The card fills the width and the three buttons stack: Allow once, Always allow, 
 
 ## The same job elsewhere
 
-- phone: Money that cannot come back is sent with a slide the whole way, so a slip of the thumb does nothing. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/confirmations-on-phone/)
-- watch: One full-screen question: who, what, Allow once or Don’t. “Always” stays on the phone. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
-- terminal: Numbered answers under the command: yes, yes and do not ask again, no with a reason. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ui-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/plan-approval-prompt/)
-- voice: It says the act and the name, and waits for a yes. Saying something else counts as no. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/)
-- car: One short question with two large answers. No answer means nothing is sent. See [Confirm in a car](https://mj1618.github.io/handfeel-ui-library/components/car/confirmations-on-car/component.json): One short question with two large answers, by voice, knob or touch; no answer means nothing changes. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/confirmations-on-car/)
-- Equivalent to [Just-in-time consent](https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent/just-in-time-consent.md) in Terms and consent checkboxes: Nothing is asked at sign-up. The question comes when you first use the feature it is for.
+- phone: Money that cannot come back is sent with a slide the whole way, so a slip of the thumb does nothing. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/confirmations-on-phone/)
+- watch: One full-screen question: who, what, Allow once or Don’t. “Always” stays on the phone. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
+- terminal: Numbered answers under the command: yes, yes and do not ask again, no with a reason. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/)
+- voice: It says the act and the name, and waits for a yes. Saying something else counts as no. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/)
+- car: One short question with two large answers. No answer means nothing is sent. See [Confirm in a car](https://mj1618.github.io/handfeel-ux-library/components/car/confirmations-on-car/component.json): One short question with two large answers, by voice, knob or touch; no answer means nothing changes. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/confirmations-on-car/)
+- Equivalent to [Just-in-time consent](https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent/just-in-time-consent.md) in Terms and consent checkboxes: Nothing is asked at sign-up. The question comes when you first use the feature it is for.
 
 ## Also consider
 
-- [Action preview and approval](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/this-act-this-effect.md): You see the finished email or change, edit it in place, then send it or not.
-- [Permission mode switch](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/permission-mode.md): A menu in the message box sets the whole chat: only suggest, ask first, or act without asking.
-- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
-- [Approve, reject or ask](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
-- [Autonomy level per task](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/autonomy-per-task.md) in Roles and permissions: Choose per task whether the assistant acts alone, tells you, asks first or never does it.
-- Alternative to [Permission on click](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/permission-on-click.md) in Device permission prompts: Nothing is asked until you press the button that needs it, such as Use my location.
-- Alternative to [AI connectors list](https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings/ai-connectors-list.md) in AI settings: All apps the assistant may use, each with a switch, its sign-in and what it may do there.
+- [Action preview and approval](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/this-act-this-effect.md): You see the finished email or change, edit it in place, then send it or not.
+- [Permission mode switch](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/permission-mode.md): A menu in the message box sets the whole chat: only suggest, ask first, or act without asking.
+- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
+- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- [Autonomy level per task](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/autonomy-per-task.md) in Roles and permissions: Choose per task whether the assistant acts alone, tells you, asks first or never does it.
+- Alternative to [Permission on click](https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts/permission-on-click.md) in Device permission prompts: Nothing is asked until you press the button that needs it, such as Use my location.
+- Alternative to [AI connectors list](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/ai-connectors-list.md) in AI settings: All apps the assistant may use, each with a switch, its sign-in and what it may do there.
 
 ## Tested by agents, not by people
 

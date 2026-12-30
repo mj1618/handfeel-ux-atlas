@@ -3,7 +3,7 @@
 
 Each reply is indented under the post it answers, and branches fold away.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Large open discussions among strangers, comments on articles and posts.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: You always see who answers whom; A side talk or a quarrel is folded with one press; Several talks can run at once
 - Costs: New replies are spread over the tree: 4 presses for 9 posts, 5 on a phone; Early branches keep the top places; Deep levels get narrow, above all on a phone
 - Seen in: Reddit, Hacker News
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/nested-replies.html (add `?state=folded`, `?state=one-branch`, `?state=closed`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/nested-replies.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/nested-replies-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/discussion-pages/nested-replies.html (add `?state=folded`, `?state=one-branch`, `?state=closed`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/discussion-pages/previews/nested-replies.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/discussion-pages/previews/nested-replies-phone.jpg)
 
 ## Anatomy
 
@@ -85,15 +85,15 @@ Indent of 16 px, and the text uses the full width of its level under the avatar.
 
 ## The same job elsewhere
 
-- phone: Pinch a branch to fold it into one line. See [Pinch to Fold Summary](https://mj1618.github.io/handfeel-ui-library/components/phone/pinch-to-fold-summary/component.json): Pinch an article and it folds up like paper into a short summary; spread to unfold it again. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/pinch-to-fold-summary/)
+- phone: Pinch a branch to fold it into one line. See [Pinch to Fold Summary](https://mj1618.github.io/handfeel-ux-library/components/phone/pinch-to-fold-summary/component.json): Pinch an article and it folds up like paper into a short summary; spread to unfold it again. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/pinch-to-fold-summary/)
 - terminal: An indented list; space folds, n goes to the next new one.
-- tablet: First level at the left, the open branch at the right. See [Split view](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/split-view-discussion.md): All answers in a list on the left; the one you pick is open on the right.
+- tablet: First level at the left, the open branch at the right. See [Split view](https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages/split-view-discussion.md): All answers in a list on the left; the one you pick is open on the right.
 
 ## Also consider
 
-- [Chronological thread](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/chronological-thread.md): All replies in the order they came, with a bar at the side that jumps in time.
-- [Split view](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/split-view-discussion.md): All answers in a list on the left; the one you pick is open on the right.
-- Alternative to [Thread side panel](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/thread-side-panel.md) in Conversations and threads: Replies to one message open beside the channel, not in it.
+- [Chronological thread](https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages/chronological-thread.md): All replies in the order they came, with a bar at the side that jumps in time.
+- [Split view](https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages/split-view-discussion.md): All answers in a list on the left; the one you pick is open on the right.
+- Alternative to [Thread side panel](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/thread-side-panel.md) in Conversations and threads: Replies to one message open beside the channel, not in it.
 
 ## Tested by agents, not by people
 

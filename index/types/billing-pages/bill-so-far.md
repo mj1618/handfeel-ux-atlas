@@ -3,7 +3,7 @@
 
 The bill of the running month, item by item, with an estimate of where it will end.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Prices by use: messages, storage, runs, orders, seats that come and go.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A high bill is seen while it can still be changed; Each amount can be followed to the project that caused it; One page for the running month and for finished ones
 - Costs: Counting must be close to live, and say how old it is; An estimate can be wrong and must look like one; Many figures: too much for people who only want the total
 - Seen in: AWS Bills page
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/bill-so-far.html (add `?state=itemised`, `?state=spike`, `?state=final`, `?state=first-month`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/bill-so-far.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/bill-so-far-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/billing-pages/bill-so-far.html (add `?state=itemised`, `?state=spike`, `?state=final`, `?state=first-month`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/billing-pages/previews/bill-so-far.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/billing-pages/previews/bill-so-far-phone.jpg)
 
 ## Anatomy
 
@@ -82,10 +82,10 @@ Each item is a block: name and amount, then what is included, used and what it w
 
 ## Also consider
 
-- [Usage meters with reset date](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.
-- [Spending limit](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/your-own-ceiling.md) in Usage and limits: You type the most you want to spend a month, when to be told, and what stops at the limit.
-- [Pricing calculator](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/say-how-much-you-use.md) in Pricing and plan pickers: Enter your team size and see the cheapest plan and its full price.
-- [Billing overview](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/next-charge-on-top.md): Your next payment in large type, who pays and how beside it, and all invoices below.
+- [Usage meters with reset date](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.
+- [Spending limit](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/your-own-ceiling.md) in Usage and limits: You type the most you want to spend a month, when to be told, and what stops at the limit.
+- [Pricing calculator](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/say-how-much-you-use.md) in Pricing and plan pickers: Enter your team size and see the cheapest plan and its full price.
+- [Billing overview](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/next-charge-on-top.md): Your next payment in large type, who pays and how beside it, and all invoices below.
 
 ## Tested by agents, not by people
 

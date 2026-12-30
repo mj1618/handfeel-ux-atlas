@@ -3,7 +3,7 @@
 
 Contact, address, delivery and payment on one page, with one Pay button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/checkouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Most shops: guests who send one parcel to one address and pay by card.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everything is in view, so people can judge the effort; The browser can fill in the whole form at once; No loading between parts, and nothing to click but Pay
 - Costs: Long on a phone: a bit over two screens; All mistakes turn up together at the end unless fields are checked as they are left; Delivery prices must update while the address is typed
 - Seen in: Shopify (the standard layout), WooCommerce Checkout block
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/one-page-checkout.html (add `?state=empty`, `?state=errors`, `?state=abroad`, `?state=gift-card`, `?state=refused`, `?state=paid`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/one-page-checkout.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/one-page-checkout-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/checkouts/one-page-checkout.html (add `?state=empty`, `?state=errors`, `?state=abroad`, `?state=gift-card`, `?state=refused`, `?state=paid`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/checkouts/previews/one-page-checkout.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/checkouts/previews/one-page-checkout-phone.jpg)
 
 ## Anatomy
 
@@ -84,21 +84,21 @@ One column. The summary is a folded line under the bar, "Your order, 3 items, $1
 
 ## The same job elsewhere
 
-- phone: Number, expiry and code in one line that moves on by itself; inside an app, offer the wallet first. See [Single-Line Card Field](https://mj1618.github.io/handfeel-ui-library/components/phone/single-line-card-field/component.json): Enter card number, expiry, security code and postcode in one field that slides on as each part checks out. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/single-line-card-field/)
+- phone: Number, expiry and code in one line that moves on by itself; inside an app, offer the wallet first. See [Single-Line Card Field](https://mj1618.github.io/handfeel-ux-library/components/phone/single-line-card-field/component.json): Enter card number, expiry, security code and postcode in one field that slides on as each part checks out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/single-line-card-field/)
 - tablet: The same two columns when held wide. Upright, the summary folds to a line on top.
 - kiosk: No address: choose take away or eat in, then hold the card to the reader, with the total in large figures.
 - tv: Show the total and a QR code, and let people pay on their phone.
 
 ## Also consider
 
-- [Multi-step checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/multi-step-checkout.md): Details, delivery and payment are separate pages, with the steps shown on top.
-- [Accordion checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/accordion-checkout.md): All steps on one page, one open at a time. Finished ones fold to a line.
-- [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
-- [Address form](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/address-form.md) in Address and place fields: One field per part. The country decides which fields there are and what they are called.
-- [One-page shop with checkout](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/one-page-shop-with-checkout.md) in Storefront: finding and buying: Products, delivery day, address and card are on one page. No basket, one Pay button.
-- Alternative to [Full cart page](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/page-to-check.md) in Shopping carts: All lines on one page, with delivery, discount code and total beside them.
-- Alternative to [Card details form](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/stacked-card-form.md) in Payment fields: Number, expiry, security code and name, each in its own labelled field.
-- Alternative to [Reassurance beside checkout fields](https://mj1618.github.io/handfeel-ui-library/index/types/shop-promises/reassurance-at-checkout-fields.md) in Shop promises: delivery, returns, warranty: One short reason under each field: why the phone, who sees the card, what you can undo.
+- [Multi-step checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/multi-step-checkout.md): Details, delivery and payment are separate pages, with the steps shown on top.
+- [Accordion checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/accordion-checkout.md): All steps on one page, one open at a time. Finished ones fold to a line.
+- [Form layouts](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
+- [Address form](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/address-form.md) in Address and place fields: One field per part. The country decides which fields there are and what they are called.
+- [One-page shop with checkout](https://mj1618.github.io/handfeel-ux-library/index/types/storefront-screen/one-page-shop-with-checkout.md) in Storefront: finding and buying: Products, delivery day, address and card are on one page. No basket, one Pay button.
+- Alternative to [Full cart page](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/page-to-check.md) in Shopping carts: All lines on one page, with delivery, discount code and total beside them.
+- Alternative to [Card details form](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/stacked-card-form.md) in Payment fields: Number, expiry, security code and name, each in its own labelled field.
+- Alternative to [Reassurance beside checkout fields](https://mj1618.github.io/handfeel-ux-library/index/types/shop-promises/reassurance-at-checkout-fields.md) in Shop promises: delivery, returns, warranty: One short reason under each field: why the phone, who sees the card, what you can undo.
 
 ## Tested by agents, not by people
 

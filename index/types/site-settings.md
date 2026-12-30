@@ -5,7 +5,7 @@ Set a website's name, look, address, pages, menu and what search shows.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 7 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: site settings, website settings, storefront settings, portal settings, theme settings, menu management, menu builder, navigation editor, navigation builder, SEO settings, meta tags, meta description, search preview, snippet preview, open graph, social preview, link preview card, site pages, pages and routes, URL redirects, site creation wizard.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -34,37 +34,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Search and share preview (`search-and-share-preview`)
 
 Title, description and picture at the left. The search result and share cards at the right. Best for: The settings of one page, product or article, before it is published. Avoid when: Hundreds of pages have to be put right: use a table.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/site-settings/search-and-share-preview.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/previews/search-and-share-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/previews/search-and-share-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/search-and-share-preview.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/site-settings/search-and-share-preview.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/previews/search-and-share-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/previews/search-and-share-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/search-and-share-preview.html)
 
 ### 2. Site settings page (`site-settings-page`)
 
 A list of sections at the left that shows each present value, the fields at the right. Best for: Name, web address, language, home page and who can see a site, shop or customer portal. Avoid when: The choice is about looks: show the page itself.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/site-settings/site-settings-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/previews/site-settings-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/previews/site-settings-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/site-settings-page.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/site-settings/site-settings-page.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/previews/site-settings-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/previews/site-settings-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/site-settings-page.html)
 
 ### 3. Theme settings with live preview (`theme-settings-live-preview`)
 
 Colours, fonts and header at the left, your real website at the right. It changes as you choose. Best for: Shops, booking pages and portals that carry the brand of the customer. Avoid when: Only a logo and one colour can be changed: two fields are enough.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/site-settings/theme-settings-live-preview.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/previews/theme-settings-live-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/previews/theme-settings-live-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/theme-settings-live-preview.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/site-settings/theme-settings-live-preview.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/previews/theme-settings-live-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/previews/theme-settings-live-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/theme-settings-live-preview.html)
 
 ### 4. Drag and nest menu editor (`drag-and-nest-menu-editor`)
 
 Tick pages to add them. Drag links up or down, and to the right to put one under another. Best for: Main menus with two or three levels, footers, shops with many collections. Avoid when: The menu is one row of five links.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/site-settings/drag-and-nest-menu-editor.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/previews/drag-and-nest-menu-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/previews/drag-and-nest-menu-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/drag-and-nest-menu-editor.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/site-settings/drag-and-nest-menu-editor.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/previews/drag-and-nest-menu-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/previews/drag-and-nest-menu-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/drag-and-nest-menu-editor.html)
 
 ### 5. Pages list with addresses (`pages-list`)
 
 All pages with address and state. A panel changes the address and keeps old links working. Best for: Sites where somebody looks after addresses: shops, help centres, company sites. Avoid when: The order of the pages matters more than their address: use a tree.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/site-settings/pages-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/previews/pages-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/previews/pages-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/pages-list.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/site-settings/pages-list.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/previews/pages-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/previews/pages-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/pages-list.html)
 
 ### 6. SEO table of all pages (`seo-table-all-pages`)
 
 Every page with its title and description in one table. Filter what is missing, type, press Enter. Best for: Sites of 20 pages and more, after a move or when somebody takes over. Avoid when: There are fewer than ten pages, or each page has an author who does it.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/site-settings/seo-table-all-pages.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/previews/seo-table-all-pages.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/previews/seo-table-all-pages-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/seo-table-all-pages.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/site-settings/seo-table-all-pages.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/previews/seo-table-all-pages.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/previews/seo-table-all-pages-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/seo-table-all-pages.html)
 
 ### 7. Edit the menu on the website (`edit-menu-in-place`)
 
 Press a link in the real header to change its words, target or place. A plus adds one. Best for: Small sites whose owners change a link a few times a year. Avoid when: Menus with three levels, or menus that appear in several places.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/site-settings/edit-menu-in-place.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/previews/edit-menu-in-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/previews/edit-menu-in-place-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/edit-menu-in-place.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/site-settings/edit-menu-in-place.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/previews/edit-menu-in-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/previews/edit-menu-in-place-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/edit-menu-in-place.html)
 
 ## Pitfalls
 
@@ -81,6 +81,6 @@ Press a link in the real header to change its words, target or place. A plus add
 
 ## Often used with it
 
-[Page builders and publishing](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Draft previews and checks](https://mj1618.github.io/handfeel-ui-library/index/types/draft-previews.md), [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md), [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md)
+[Page builders and publishing](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders.md), [Settings pages](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md), [Draft previews and checks](https://mj1618.github.io/handfeel-ux-library/index/types/draft-previews.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify.md), [Editable tables](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=site-settings. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/site-settings.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=site-settings. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/site-settings.json

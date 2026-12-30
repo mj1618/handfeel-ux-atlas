@@ -3,7 +3,7 @@
 
 Two known buttons lead to the stores; on a computer a QR code brings you to your phone.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: App sections, footers and the page about your app
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Known at once, no words needed; QR code and text message solve “I am on my computer”; The rating beside them is quick proof
 - Costs: The stores decide how the badges look; Two dark buttons can outweigh your own main action
 - Seen in: Orbit by Kiwi.com (store button), Untitled UI (store buttons, QR codes)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/quick-contact-marks/app-store-badges.html (add `?state=on-an-iphone`, `?state=on-android`, `?state=link-sent`, `?state=wrong-number`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/quick-contact-marks/previews/app-store-badges.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/quick-contact-marks/previews/app-store-badges-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/quick-contact-marks/app-store-badges.html (add `?state=on-an-iphone`, `?state=on-android`, `?state=link-sent`, `?state=wrong-number`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/quick-contact-marks/previews/app-store-badges.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/quick-contact-marks/previews/app-store-badges-phone.jpg)
 
 ## Anatomy
 
@@ -65,13 +65,13 @@ No QR code and no text message. One badge for this phone, full width, 64 px high
 
 ## The same job elsewhere
 
-- phone: One badge for the system of this phone, or the banner at the top. See [Smart app banner](https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks/smart-app-banner.md): A strip at the top of the phone page that gets the app, or opens it if you have it.
+- phone: One badge for the system of this phone, or the banner at the top. See [Smart app banner](https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks/smart-app-banner.md): A strip at the top of the phone page that gets the app, or opens it if you have it.
 - tv: The QR code alone, large, with a short address below it.
 - print: The code on the invoice or at the front desk, with one line on what the app does.
 
 ## Also consider
 
-- [App download page designs](https://mj1618.github.io/handfeel-ui-library/index/types/app-download-designs.md): Give the page for a phone app a look that fits the app and gets it installed.
-- [Smart app banner](https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks/smart-app-banner.md): A strip at the top of the phone page that gets the app, or opens it if you have it.
-- [Icons, logos and illustrations](https://mj1618.github.io/handfeel-ui-library/index/types/icons-logos.md): Use small pictures that people recognise, and that still make sense without the picture.
-- Alternative to [Download button for this device](https://mj1618.github.io/handfeel-ui-library/index/types/download-pages/this-device-button.md) in Download pages: One big button already names your system; other devices stand below.
+- [App download page designs](https://mj1618.github.io/handfeel-ux-library/index/types/app-download-designs.md): Give the page for a phone app a look that fits the app and gets it installed.
+- [Smart app banner](https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks/smart-app-banner.md): A strip at the top of the phone page that gets the app, or opens it if you have it.
+- [Icons, logos and illustrations](https://mj1618.github.io/handfeel-ux-library/index/types/icons-logos.md): Use small pictures that people recognise, and that still make sense without the picture.
+- Alternative to [Download button for this device](https://mj1618.github.io/handfeel-ux-library/index/types/download-pages/this-device-button.md) in Download pages: One big button already names your system; other devices stand below.

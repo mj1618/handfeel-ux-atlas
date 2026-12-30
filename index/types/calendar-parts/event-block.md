@@ -3,7 +3,7 @@
 
 An event as a coloured block: its height is its length, its pattern says if it is certain.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/calendar-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Day, week and month views, and planners with people or rooms as columns.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Length, gaps and overlaps are seen, not read; States are told apart without opening
 - Costs: Under 30 minutes only a few words fit; Patterns have to be learned once; More than three at once do not fit
 - Seen in: MUI X Event Calendar, FullCalendar
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/event-block.html (add `?state=resize`, `?state=crowded`, `?state=month`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/previews/event-block.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/previews/event-block-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendar-parts/event-block.html (add `?state=resize`, `?state=crowded`, `?state=month`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendar-parts/previews/event-block.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendar-parts/previews/event-block-phone.jpg)
 
 ## Anatomy
 
@@ -68,12 +68,12 @@ At two days across a block is about 150 px wide and works as on a desktop. With 
 
 ## The same job elsewhere
 
-- phone: The same block in one to three days, a line with a dot in lists. See [Calendar on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/calendars-on-phone/)
-- watch: A card with title, start and place, one at a time. See [Calendar on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/calendars-on-watch/component.json): Opens at your next event, with the free time around it. The crown goes event by event, today and on. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/calendars-on-watch/)
-- tv: Large blocks for today only, readable from across the room. See [Team calendar on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/calendars-on-tv/component.json): The wall screen of a team: today large, the week beside it. The remote opens another day, then it returns. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/calendars-on-tv/)
+- phone: The same block in one to three days, a line with a dot in lists. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/)
+- watch: A card with title, start and place, one at a time. See [Calendar on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/calendars-on-watch/component.json): Opens at your next event, with the free time around it. The crown goes event by event, today and on. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/calendars-on-watch/)
+- tv: Large blocks for today only, readable from across the room. See [Team calendar on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/calendars-on-tv/component.json): The wall screen of a team: today large, the week beside it. The remote opens another day, then it returns. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/calendars-on-tv/)
 
 ## Also consider
 
-- [Week time grid](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/week-with-hours.md) in Calendars: Days side by side, hours down the side; draw a box to add an event.
-- [Month view](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/month-at-a-glance.md) in Calendars: Four to six weeks as a grid of days, with the names of events in each day.
-- Alternative to [All-day row, now line and closed hours](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts/all-day-row-and-now-line.md): Day-long events lie in a row above the hours, a red line marks now, closed time is shaded.
+- [Week time grid](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/week-with-hours.md) in Calendars: Days side by side, hours down the side; draw a box to add an event.
+- [Month view](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/month-at-a-glance.md) in Calendars: Four to six weeks as a grid of days, with the names of events in each day.
+- Alternative to [All-day row, now line and closed hours](https://mj1618.github.io/handfeel-ux-library/index/types/calendar-parts/all-day-row-and-now-line.md): Day-long events lie in a row above the hours, a red line marks now, closed time is shaded.

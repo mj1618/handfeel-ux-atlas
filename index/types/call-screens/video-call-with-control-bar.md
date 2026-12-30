@@ -3,7 +3,7 @@
 
 Faces above, and one row of labelled buttons at the foot that never moves.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/call-screens.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/call-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Meetings, lessons, appointments and support with two to about nine faces.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Mute, camera, share and leave are always in the same place; Hold the space bar or the Mute button to say one sentence; Raised hands have an order
 - Costs: Takes the whole window; Seven buttons are the limit, on a phone five
 - Seen in: Zoom, Google Meet, Slack huddles
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/call-screens/video-call-with-control-bar.html (add `?state=muted`, `?state=sharing`, `?state=speaker-view`, `?state=raised-hands`, `?state=left`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/call-screens/previews/video-call-with-control-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/call-screens/previews/video-call-with-control-bar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/call-screens/video-call-with-control-bar.html (add `?state=muted`, `?state=sharing`, `?state=speaker-view`, `?state=raised-hands`, `?state=left`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/call-screens/previews/video-call-with-control-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/call-screens/previews/video-call-with-control-bar-phone.jpg)
 
 ## Anatomy
 
@@ -81,15 +81,15 @@ Tiles two by two. The bar keeps Mute, Stop video, Raise hand, More and Leave; sh
 
 ## The same job elsewhere
 
-- tv: Faces on the big screen, a phone or the remote for mute and leave. See [Video call on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/message-threads-on-tv/component.json): Whoever talks fills the TV and your phone is the camera. Any press brings five buttons, and Back never ends the call. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/message-threads-on-tv/)
+- tv: Faces on the big screen, a phone or the remote for mute and leave. See [Video call on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/message-threads-on-tv/component.json): Whoever talks fills the TV and your phone is the camera. Any press brings five buttons, and Back never ends the call. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/message-threads-on-tv/)
 - watch: Sound only: mute, volume with the crown, hang up.
 - car: Sound only while driving: mute and hang up on the wheel, no picture.
-- kiosk: One person on the screen, one large button to end. See [Talk to a person at a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/message-threads-on-kiosk/component.json): A help button in the same place on every screen calls somebody who sees your problem. Speak or write, and stay unseen if you like. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/message-threads-on-kiosk/)
-- Equivalent to [Video visit: device check and waiting room](https://mj1618.github.io/handfeel-ui-library/index/types/patient-forms/video-visit-waiting-room.md) in Patient registration and requests: Check camera and sound, wait and see how late it is, then the call opens.
+- kiosk: One person on the screen, one large button to end. See [Talk to a person at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/message-threads-on-kiosk/component.json): A help button in the same place on every screen calls somebody who sees your problem. Speak or write, and stay unseen if you like. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/message-threads-on-kiosk/)
+- Equivalent to [Video visit: device check and waiting room](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/video-visit-waiting-room.md) in Patient registration and requests: Check camera and sound, wait and see how late it is, then the call opens.
 
 ## Also consider
 
-- [Video call](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/video-call.md) in Conversations and threads: Check sound and picture, join, then keep the call in a small window.
-- [Call card in the corner](https://mj1618.github.io/handfeel-ui-library/index/types/call-screens/call-card-in-the-corner.md): A small card or a bar on top holds the call while you go on working.
-- [Live captions](https://mj1618.github.io/handfeel-ui-library/index/types/call-screens/live-captions.md): What people say appears as text under the faces, with the name in front.
-- Alternative to [Screen sharing picker](https://mj1618.github.io/handfeel-ui-library/index/types/call-set-up/screen-share-picker.md) in Joining a call: Pictures of your tabs, windows and screens; pick one, or draw an area.
+- [Video call](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/video-call.md) in Conversations and threads: Check sound and picture, join, then keep the call in a small window.
+- [Call card in the corner](https://mj1618.github.io/handfeel-ux-library/index/types/call-screens/call-card-in-the-corner.md): A small card or a bar on top holds the call while you go on working.
+- [Live captions](https://mj1618.github.io/handfeel-ux-library/index/types/call-screens/live-captions.md): What people say appears as text under the faces, with the name in front.
+- Alternative to [Screen sharing picker](https://mj1618.github.io/handfeel-ux-library/index/types/call-set-up/screen-share-picker.md) in Joining a call: Pictures of your tabs, windows and screens; pick one, or draw an area.

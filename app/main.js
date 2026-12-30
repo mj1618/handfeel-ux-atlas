@@ -250,7 +250,7 @@ function paintEmpty() {
   offers.sort((a, b) => b[2] - a[2]);
   el.empty.innerHTML = `<h3>No component ${ways.length > 1 ? 'is all of those things' : 'matches that'}.</h3>
     ${offers.length && ways.length > 1 ? `<p>${lead}</p><ul>${offers.map(([, text, n], i) => `<li><button type="button" class="btn" data-drop="${i}">${esc(text)}<b>${n}</b></button></li>`).join('')}</ul>` : ''}
-    <p><button type="button" class="btn" data-clear>Clear all filters</button> <a href="https://github.com/mj1618/handfeel-ui-library/issues">Suggest a component</a></p>`;
+    <p><button type="button" class="btn" data-clear>Clear all filters</button> <a href="https://github.com/mj1618/handfeel-ux-library/issues">Suggest a component</a></p>`;
   el.empty.querySelectorAll('[data-drop]').forEach((b) => { b.onclick = () => { const patch = offers[+b.dataset.drop][0]; if (patch.q === '') el.q.value = ''; commit(patch); el.grid.focus({ preventScroll: true }); }; });
 }
 
@@ -380,7 +380,7 @@ render();
 history.replaceState({ inApp: false }, '', toUrl(state));
 syncDetail();
 /* Back and reload return to the same place. The browser tries too early, while the list is still empty. */
-const spot = () => `handfeel-ui-library:y:${location.pathname}${location.search}`;
+const spot = () => `handfeel-ux-library:y:${location.pathname}${location.search}`;
 if (performance.getEntriesByType('navigation')[0]?.type !== 'navigate') { try { scrollTo({ top: +sessionStorage.getItem(spot()) || 0, behavior: 'instant' }); } catch {} }
 addEventListener('pagehide', () => { try { sessionStorage.setItem(spot(), Math.round(scrollY)); } catch {} });
 document.documentElement.classList.add('ready');

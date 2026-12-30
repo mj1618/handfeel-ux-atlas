@@ -3,7 +3,7 @@
 
 Footnotes stand in the margin, next to the line they belong to.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/article-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Essays, research, law, history and annotated guides with five notes or more
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A note is read with one move of the eye; The text stays short, because the asides are out of it; Captions and small pictures use room that is empty anyway
 - Costs: Needs a window of 1,020 px. Below that it is another design; Notes close together push each other down, away from their lines; The text is no longer in the middle; Long notes do not fit, so somebody has to cut them
 - Seen in: Gwern.net, Tufte CSS, Distill
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/article-with-margin-notes.html (add `?state=note-open`, `?state=notes-hidden`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/article-with-margin-notes.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/article-with-margin-notes-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/article-pages/article-with-margin-notes.html (add `?state=note-open`, `?state=notes-hidden`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-pages/previews/article-with-margin-notes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-pages/previews/article-with-margin-notes-phone.jpg)
 
 ## Anatomy
 
@@ -80,18 +80,18 @@ There is no margin. Numbers have a press area of about 42 px. A press opens the 
 - phone: The note opens under its paragraph, or as a small sheet from below.
 - tablet: Margin in landscape, opening under the paragraph in portrait.
 - eink: Notes at the foot of the same page, as in a printed book.
-- desktop: For comparing two distant passages and not reading an aside: fold the pages between them away. See [Squeeze-to-Compare Document](https://mj1618.github.io/handfeel-ui-library/components/tablet/squeeze-document-compare/component.json): Pinch a long document so the middle folds away and two distant passages sit side by side, then pull out quotes. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/squeeze-document-compare/)
+- desktop: For comparing two distant passages and not reading an aside: fold the pages between them away. See [Squeeze-to-Compare Document](https://mj1618.github.io/handfeel-ux-library/components/tablet/squeeze-document-compare/component.json): Pinch a long document so the middle folds away and two distant passages sit side by side, then pull out quotes. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/squeeze-document-compare/)
 - voice: A short tone at a number. "Read the note" reads it and goes on in the text.
 
 ## Also consider
 
-- [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
-- [Comments and mentions](https://mj1618.github.io/handfeel-ui-library/index/types/comments.md): Say something about one thing, get an answer, and close the matter.
-- [Single-column article](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/single-column-article.md): Title, picture and text in one centred column, with nothing beside them.
-- [Article with sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/article-with-sticky-contents.md): A list of the headings stays beside the text and marks the part you are reading.
-- Alternative to [Highlighted text](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles/highlighted-text.md) in Text styles and lists: Marks the words that match a search, or what a reader selected to keep.
-- Alternative to [Small print and footnotes](https://mj1618.github.io/handfeel-ui-library/index/types/names-ids-in-text/small-print-and-footnotes.md) in Names, IDs and terms in text: Conditions in small text under the button, behind a star, in numbered notes or at the foot.
-- Alternative to [Plain summary beside legal text](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/plain-summary-beside-legal-text.md) in Legal and policy pages: Each section has a short everyday summary next to the exact words.
+- [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
+- [Comments and mentions](https://mj1618.github.io/handfeel-ux-library/index/types/comments.md): Say something about one thing, get an answer, and close the matter.
+- [Single-column article](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/single-column-article.md): Title, picture and text in one centred column, with nothing beside them.
+- [Article with sticky table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/article-with-sticky-contents.md): A list of the headings stays beside the text and marks the part you are reading.
+- Alternative to [Highlighted text](https://mj1618.github.io/handfeel-ux-library/index/types/text-styles/highlighted-text.md) in Text styles and lists: Marks the words that match a search, or what a reader selected to keep.
+- Alternative to [Small print and footnotes](https://mj1618.github.io/handfeel-ux-library/index/types/names-ids-in-text/small-print-and-footnotes.md) in Names, IDs and terms in text: Conditions in small text under the button, behind a star, in numbered notes or at the foot.
+- Alternative to [Plain summary beside legal text](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages/plain-summary-beside-legal-text.md) in Legal and policy pages: Each section has a short everyday summary next to the exact words.
 
 ## Tested by agents, not by people
 

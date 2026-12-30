@@ -3,7 +3,7 @@
 
 The next free times with a named person as buttons: press one, leave a number, done.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action.md
 Rebuild it with the product's own components. 
 
 - Best for: Offers that need a talk: business software, finance, health, property, courses, larger projects
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Ends with a fixed time instead of "we will get back to you"; Two presses and two fields; A face and a name make it less of a sales form
 - Costs: Needs a calendar that is always true; Some people will not phone at all, so a written way must stay; Few times in sight, so picky people press Later days
 - Seen in: Calendly (inline embed)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/talk-to-someone.html (add `?state=chosen`, `?state=just-taken`, `?state=booked`, `?state=no-times`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/previews/talk-to-someone.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/previews/talk-to-someone-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/calls-to-action/talk-to-someone.html (add `?state=chosen`, `?state=just-taken`, `?state=booked`, `?state=no-times`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/calls-to-action/previews/talk-to-someone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/calls-to-action/previews/talk-to-someone-phone.jpg)
 
 ## Anatomy
 
@@ -76,7 +76,7 @@ One column: person first, then the panel. Three times in a row, 44 px high, all 
 
 ## The same job elsewhere
 
-- phone: The same buttons for the next times. For a free choice of day and time, the pickers in the form. See [Date and time on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/date-time-fields-on-phone/component.json): Tap a date or time in the form and it opens in place: a month for the day, wheels for the time. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/date-time-fields-on-phone/)
+- phone: The same buttons for the next times. For a free choice of day and time, the pickers in the form. See [Date and time on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/date-time-fields-on-phone/component.json): Tap a date or time in the form and it opens in place: a month for the day, wheels for the time. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/date-time-fields-on-phone/)
 - watch: A reminder ten minutes before, with Move and Cancel.
 - email: Three times as links in a message. One press books it.
 - voice: "Odile is free tomorrow at twenty past ten. Shall I book it?".
@@ -84,13 +84,13 @@ One column: person first, then the panel. Three times in a row, 44 px high, all 
 
 ## Also consider
 
-- [Book a call page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/book-a-call-page.md) in Contact pages: Pick a free time with a named person, and they call you.
-- [Next available slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
-- [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
-- [Contact form with topic routing](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/contact-that-sorts.md): Pick a topic above the message: it shows a quick answer, the right field and who will reply.
-- Alternative to [Contact channels grid](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-channels-grid.md) in Contact pages: One card for each way to get in touch, with waiting time, hours and one button.
-- Alternative to [Need help line](https://mj1618.github.io/handfeel-ui-library/index/types/help-blocks/help-line-at-the-end.md) in Need help blocks and help menus: One or two sentences at the end of a page with phone, hours and email.
-- Alternative to [Short form, we call back](https://mj1618.github.io/handfeel-ui-library/index/types/enquiry-forms/short-form-we-call-back.md) in Enquiry and quote request forms: Name, phone, one line and a time that suits. A named person calls you then.
+- [Book a call page](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/book-a-call-page.md) in Contact pages: Pick a free time with a named person, and they call you.
+- [Next available slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
+- [Calendar then time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
+- [Contact form with topic routing](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/contact-that-sorts.md): Pick a topic above the message: it shows a quick answer, the right field and who will reply.
+- Alternative to [Contact channels grid](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-channels-grid.md) in Contact pages: One card for each way to get in touch, with waiting time, hours and one button.
+- Alternative to [Need help line](https://mj1618.github.io/handfeel-ux-library/index/types/help-blocks/help-line-at-the-end.md) in Need help blocks and help menus: One or two sentences at the end of a page with phone, hours and email.
+- Alternative to [Short form, we call back](https://mj1618.github.io/handfeel-ux-library/index/types/enquiry-forms/short-form-we-call-back.md) in Enquiry and quote request forms: Name, phone, one line and a time that suits. A named person calls you then.
 
 ## Tested by agents, not by people
 

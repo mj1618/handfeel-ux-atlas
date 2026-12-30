@@ -3,7 +3,7 @@
 
 Every home in one list, the ones that need something on top, and one home open beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/property-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/property-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Property managers with about 10 to 300 homes who answer the phone and do a bit of everything
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Rent, repairs and lease of one home stand together, so nobody chases rent where the hot water is out; The first screen says which homes need something and why; Finds a home by address, tenant or phone number while somebody is on the line
 - Costs: One home at a time: the same task for ten homes takes ten visits; The order depends on your rules, and people must trust them; Needs data from bank, leases and repairs in one place
 - Seen in: Landlord Studio property list (filters: overdue, due soon, vacant), TurboTenant occupancy and lease views per unit
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/property-screen/property-list-with-detail.html (add `?state=empty-home`, `?state=lease-ending`, `?state=nothing-found`, `?state=rent-not-loaded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/property-screen/previews/property-list-with-detail.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/property-screen/previews/property-list-with-detail-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/property-screen/property-list-with-detail.html (add `?state=empty-home`, `?state=lease-ending`, `?state=nothing-found`, `?state=rent-not-loaded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/property-screen/previews/property-list-with-detail.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/property-screen/previews/property-list-with-detail-phone.jpg)
 
 ## Anatomy
 
@@ -84,20 +84,20 @@ The list is the page. A row opens the home as its own page with “Homes” as t
 
 ## The same job elsewhere
 
-- phone: List first, one home as its own page. Ring and photo are the main acts when standing in front of the house. See [List and detail on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/list-and-detail-on-phone/)
-- tablet: List and home side by side in landscape. Used for the condition report on a walk through the rooms. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/)
+- phone: List first, one home as its own page. Ring and photo are the main acts when standing in front of the house. See [List and detail on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/)
+- tablet: List and home side by side in landscape. Used for the condition report on a walk through the rooms. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/)
 - watch: Only the emergency: address, tenant, Ring.
 - email: Every morning: the homes that need something, with the same words and a link to each.
 
 ## Also consider
 
-- [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- [Three-column record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/three-column-record-page.md) in Record pages and their headers: Details at the left, activity in the middle, related records at the right.
-- [Lease and occupancy timeline](https://mj1618.github.io/handfeel-ui-library/index/types/property-screen/lease-occupancy-timeline.md): A row per home across 15 months: who lives there, when it ends, and where it is empty.
-- [Queue with reasons](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
-- [Split map and list](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
-- Alternative to [Maintenance request board](https://mj1618.github.io/handfeel-ui-library/index/types/property-screen/maintenance-request-board.md): Repair requests as cards in four columns, from new to done. Moving one asks who comes.
-- Alternative to [Rent arrears list](https://mj1618.github.io/handfeel-ui-library/index/types/property-screen/rent-arrears-list.md): Who is late, by how many days, and the one step to take today: text, call, letter or notice.
+- [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- [Three-column record page](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/three-column-record-page.md) in Record pages and their headers: Details at the left, activity in the middle, related records at the right.
+- [Lease and occupancy timeline](https://mj1618.github.io/handfeel-ux-library/index/types/property-screen/lease-occupancy-timeline.md): A row per home across 15 months: who lives there, when it ends, and where it is empty.
+- [Queue with reasons](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
+- [Split map and list](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
+- Alternative to [Maintenance request board](https://mj1618.github.io/handfeel-ux-library/index/types/property-screen/maintenance-request-board.md): Repair requests as cards in four columns, from new to done. Moving one asks who comes.
+- Alternative to [Rent arrears list](https://mj1618.github.io/handfeel-ux-library/index/types/property-screen/rent-arrears-list.md): Who is late, by how many days, and the one step to take today: text, call, letter or notice.
 
 ## Tested by agents, not by people
 

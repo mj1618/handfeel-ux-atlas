@@ -3,7 +3,7 @@
 
 Lists your late tasks, today’s tasks and your meetings in the order of the day.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: People who are given tasks with dates by a team or a process
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers "what now?" without visiting other pages; Shows the gaps between meetings, so people see what fits; Most tasks are done or moved on the page itself
 - Costs: Useless when dates are not kept, and nearly empty on the first day; Can greet people with a wall of red; Needs tasks from every module in one shape; What you had open sits at the side, and on a phone below the day
 - Seen in: HubSpot, Adobe Workfront, Notion
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/my-work-today.html (add `?state=overdue`, `?state=quiet-day`, `?state=calendar-down`, `?state=first-day`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/my-work-today.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/my-work-today-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/app-home-pages/my-work-today.html (add `?state=overdue`, `?state=quiet-day`, `?state=calendar-down`, `?state=first-day`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/app-home-pages/previews/my-work-today.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/app-home-pages/previews/my-work-today-phone.jpg)
 
 ## Anatomy
 
@@ -82,20 +82,20 @@ One column. The time column is 68 px, dates lose the weekday, and the line with 
 
 ## The same job elsewhere
 
-- watch: Only the next thing with its time, and forward or back through the day by crown or button. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ui-library/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/past-future-button-timeline/)
+- watch: Only the next thing with its time, and forward or back through the day by crown or button. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ux-library/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/past-future-button-timeline/)
 - voice: "One thing is late, the printing quote. Your first meeting is at eleven.".
-- car: At most the next two entries, read out, with no ticking while driving. See [Driving-State List](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/)
+- car: At most the next two entries, read out, with no ticking while driving. See [Driving-State List](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/)
 
 ## Also consider
 
-- [Task-first dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
-- [Widget home](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/widget-home.md): Shows short blocks for tasks, meetings, updates and recent items that you can rearrange.
-- [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
-- [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
-- [Unfinished work home](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/unfinished-work-home.md): Lists what you started and never finished, and what each thing still needs.
-- Alternative to [Queue with reasons](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
-- Alternative to [Greeting with today’s agenda](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/greeting-and-agenda.md): Says good morning, gives the day in three figures, then your hours and tasks.
-- Alternative to [Tasks grouped by due date](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
+- [Task-first dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
+- [Widget home](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/widget-home.md): Shows short blocks for tasks, meetings, updates and recent items that you can rearrange.
+- [Task lists and task pages](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
+- [Work queues and triage](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- [Unfinished work home](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/unfinished-work-home.md): Lists what you started and never finished, and what each thing still needs.
+- Alternative to [Queue with reasons](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
+- Alternative to [Greeting with today’s agenda](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/greeting-and-agenda.md): Says good morning, gives the day in three figures, then your hours and tasks.
+- Alternative to [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
 
 ## Tested by agents, not by people
 

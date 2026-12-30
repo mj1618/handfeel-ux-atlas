@@ -3,7 +3,7 @@
 
 All offers per product, best on top. Accept, name another price, or let rules answer.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/buying-choices.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/buying-choices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sellers and shops with several offers a week
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Offers for one thing side by side; Low ones never reach you; Undo before the buyer hears it
 - Costs: Rules need care and a check; Not for a long talk about details
 - Seen in: eBay
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/buying-choices/offers-inbox.html (add `?state=countering`, `?state=automatic-answers`, `?state=accepted`, `?state=no-offers`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/buying-choices/previews/offers-inbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/buying-choices/previews/offers-inbox-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/offers-inbox.html (add `?state=countering`, `?state=automatic-answers`, `?state=accepted`, `?state=no-offers`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/offers-inbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/buying-choices/previews/offers-inbox-phone.jpg)
 
 ## Anatomy
 
@@ -73,12 +73,12 @@ Each offer in three parts: name and amount, until when, three buttons across the
 
 ## The same job elsewhere
 
-- phone: Offers one after the other, with Accept, Counter and Decline at the thumb. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/)
-- watch: One offer: amount, percent, Yes or No. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
+- phone: Offers one after the other, with Accept, Counter and Decline at the thumb. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
+- watch: One offer: amount, percent, Yes or No. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
 - email: One mail for each offer with the same three buttons.
 
 ## Also consider
 
-- [Make an offer](https://mj1618.github.io/handfeel-ui-library/index/types/buying-choices/make-an-offer.md): Press an amount below the price, send it, and the seller says yes, no, or names another.
-- [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
-- [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages.md): See whether a seller can be trusted, and what else they sell.
+- [Make an offer](https://mj1618.github.io/handfeel-ux-library/index/types/buying-choices/make-an-offer.md): Press an amount below the price, send it, and the seller says yes, no, or names another.
+- [Approvals](https://mj1618.github.io/handfeel-ux-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-library/index/types/seller-shop-pages.md): See whether a seller can be trusted, and what else they sell.

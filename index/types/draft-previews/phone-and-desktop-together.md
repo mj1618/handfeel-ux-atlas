@@ -3,7 +3,7 @@
 
 The same draft on a phone and a desktop at once. Both scroll together.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/draft-previews.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/draft-previews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that write on a computer for readers on phones
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The phone is never forgotten; Differences are visible at a glance
 - Costs: Both pages are smaller than in reality; Nothing between the two widths
 - Seen in: Newsletter tools (desktop and mobile preview together), Website builders (all breakpoints next to each other)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/phone-and-desktop-together.html (add `?state=cut-off`, `?state=all-fits`, `?state=long-title`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/previews/phone-and-desktop-together.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/previews/phone-and-desktop-together-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/phone-and-desktop-together.html (add `?state=cut-off`, `?state=all-fits`, `?state=long-title`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/previews/phone-and-desktop-together.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/previews/phone-and-desktop-together-phone.jpg)
 
 ## Anatomy
 
@@ -72,5 +72,5 @@ The desktop page as a small picture on top, the phone page below it at 91%. They
 
 ## Also consider
 
-- [Responsive preview switch](https://mj1618.github.io/handfeel-ui-library/index/types/draft-previews/responsive-preview.md): Press Phone, Tablet or Desktop, or drag the edge, to see the page at that width.
-- [Live preview beside the editor](https://mj1618.github.io/handfeel-ui-library/index/types/draft-previews/side-by-side-preview.md): Fields at the left, the page at the right. It changes with every key.
+- [Responsive preview switch](https://mj1618.github.io/handfeel-ux-library/index/types/draft-previews/responsive-preview.md): Press Phone, Tablet or Desktop, or drag the edge, to see the page at that width.
+- [Live preview beside the editor](https://mj1618.github.io/handfeel-ux-library/index/types/draft-previews/side-by-side-preview.md): Fields at the left, the page at the right. It changes with every key.

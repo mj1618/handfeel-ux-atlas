@@ -3,7 +3,7 @@
 
 Each level has a menu, so you can switch customer and stay on the same page.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding.md
 Rebuild it with the product's own components. 
 
 - Best for: Many records with the same pages: customers, projects, companies, shops, sites.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Two presses to the same page of another record; Shows what else exists at each level; Search keeps hundreds of records quick; Can replace a separate customer or project switcher
 - Costs: Two small targets for each level, side by side; Many people will only ever press the names; Every level needs its list loaded; On a phone it takes three presses, not two
 - Seen in: Ant Design
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/breadcrumb-dropdowns.html (add `?state=four-levels`, `?state=missing-page`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/breadcrumb-dropdowns.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/breadcrumb-dropdowns-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/wayfinding/breadcrumb-dropdowns.html (add `?state=four-levels`, `?state=missing-page`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/wayfinding/previews/breadcrumb-dropdowns.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/wayfinding/previews/breadcrumb-dropdowns-phone.jpg)
 
 ## Anatomy
 
@@ -82,11 +82,11 @@ Above the title stands one button, 44 px high: "Customers / Bellbird Foods" and 
 
 ## Also consider
 
-- [Breadcrumbs](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/breadcrumbs.md): One line of links from the top level down to this page.
-- [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
-- [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md): Let someone open any page or record, or start an action, without going through menus.
-- [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md): Show which page this is, what matters on it, and what you can do here.
-- Alternative to [Workspace dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/short-list.md) in Account and workspace switchers: Press the company name, pick another, and stay on the same page.
+- [Breadcrumbs](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/breadcrumbs.md): One line of links from the top level down to this page.
+- [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-library/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
+- [Launchers and command menus](https://mj1618.github.io/handfeel-ux-library/index/types/launchers.md): Let someone open any page or record, or start an action, without going through menus.
+- [Page headers](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers.md): Show which page this is, what matters on it, and what you can do here.
+- Alternative to [Workspace dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/switchers/short-list.md) in Account and workspace switchers: Press the company name, pick another, and stay on the same page.
 
 ## Tested by agents, not by people
 

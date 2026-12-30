@@ -3,7 +3,7 @@
 
 Ask the same question again and see then, now and the difference.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Chats answer a repeated question from scratch in new words, so people compare two texts by eye. Closest: scheduled prompts that keep a list of runs, and metric digests that compare periods, not answers. This keeps the figures behind each answer and shows the difference and any correction. It fails if a different question is matched to the old one, so it names the match and can be told “Not the same”.
@@ -12,8 +12,8 @@ A new idea of this library, not seen in a product yet. Chats answer a repeated q
 - Avoid when: Questions that are asked once, or answers without figures or a fixed list of points
 - Gains: The news is on top, not hidden in a rewritten answer; A changed main reason cannot be missed; Admits when an earlier answer was wrong
 - Costs: Earlier figures have to be stored, not only the text; It may take a new question for an old one; Somebody else who never saw the first answer needs the full one; A main reason has no proof behind it: the messages are not a press away
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/what-changed-since-last-time.html (add `?state=full-answer`, `?state=nothing-changed`, `?state=first-time`, `?state=same-in-other-words`, `?state=answering`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/what-changed-since-last-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/what-changed-since-last-time-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/what-changed-since-last-time.html (add `?state=full-answer`, `?state=nothing-changed`, `?state=first-time`, `?state=same-in-other-words`, `?state=answering`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/previews/what-changed-since-last-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/previews/what-changed-since-last-time-phone.jpg)
 
 ## Anatomy
 
@@ -88,12 +88,12 @@ The same table with narrow number columns; the line about what is behind a chang
 
 ## Also consider
 
-- [AI chat answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/chat-answer.md): Your question, then a written answer you can stop, retry, copy or ask differently.
-- [Interactive answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/interactive-answer.md): The answer is one sentence and a live table you can filter, sort and act on.
-- [Analytics report pages](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages.md): See what changed in the numbers and find the reason without asking an analyst.
-- [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
-- Alternative to [Regenerate and compare answers](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/try-again-and-compare.md): Try again keeps every answer. See two side by side, with the differences marked, and go on from one.
-- Alternative to [What changed since your last visit](https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries/what-changed-summary.md) in AI summaries: Shows only what is new or different since you last looked, with the old value crossed out.
+- [AI chat answer](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/chat-answer.md): Your question, then a written answer you can stop, retry, copy or ask differently.
+- [Interactive answer](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/interactive-answer.md): The answer is one sentence and a live table you can filter, sort and act on.
+- [Analytics report pages](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages.md): See what changed in the numbers and find the reason without asking an analyst.
+- [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
+- Alternative to [Regenerate and compare answers](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/try-again-and-compare.md): Try again keeps every answer. See two side by side, with the differences marked, and go on from one.
+- Alternative to [What changed since your last visit](https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries/what-changed-summary.md) in AI summaries: Shows only what is new or different since you last looked, with the old value crossed out.
 
 ## Tested by agents, not by people
 

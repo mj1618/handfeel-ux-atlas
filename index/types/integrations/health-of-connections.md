@@ -3,7 +3,7 @@
 
 One row per connection: working or not, what waits, and the button that repairs it.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/integrations.md
 Rebuild it with the product's own components. 
 
 - Best for: Products that exchange records with other systems by themselves, day and night.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One look answers whether everything runs; The broken one is on top, with its cause and its repair; Says what waits, so nobody fears that records are lost
 - Costs: Knows about connections, not about single records; A green row can hide records that never came; Needs plain words for every way a connection can break
 - Seen in: Zapier, HubSpot
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/health-of-connections.html (add `?state=all-working`, `?state=sending`, `?state=empty`, `?state=no-permission`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/health-of-connections.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/health-of-connections-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/health-of-connections.html (add `?state=all-working`, `?state=sending`, `?state=empty`, `?state=no-permission`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/previews/health-of-connections.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/previews/health-of-connections-phone.jpg)
 
 ## Anatomy
 
@@ -86,13 +86,13 @@ Each row is a card: name and account with the menu at the right edge, then state
 
 ## Also consider
 
-- [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/sync-errors-by-reason.md): Records that did not arrive, grouped by cause. Fix the cause once and send them all.
-- [Compare both systems](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/compare-both-sides.md): Put both systems side by side and see which records are missing or different.
-- [Cards with actions](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/cards-with-work.md) in Card grids: Each card shows a state and has its own switch, button and menu.
-- [Overall status with component list](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/overall-status-with-component-list.md) in Service status pages: One sentence says how things are; below it, a line for each service with its state.
-- Alternative to [Settings of one connection](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/connection-settings.md): One page per connection: what is synced, which way, how often, and how the last run went.
-- Alternative to [OAuth connection](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/let-them-do-it.md) in Connecting and verifying domains, banks and email: Press Continue, sign in at your bank, tick the accounts to share, and come back connected.
-- Alternative to [Waiting for data state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/waiting-for-data.md) in Empty states: Shows that it is connected, when to expect data, and how to test it.
+- [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/sync-errors-by-reason.md): Records that did not arrive, grouped by cause. Fix the cause once and send them all.
+- [Compare both systems](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/compare-both-sides.md): Put both systems side by side and see which records are missing or different.
+- [Cards with actions](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/cards-with-work.md) in Card grids: Each card shows a state and has its own switch, button and menu.
+- [Overall status with component list](https://mj1618.github.io/handfeel-ux-library/index/types/status-pages/overall-status-with-component-list.md) in Service status pages: One sentence says how things are; below it, a line for each service with its state.
+- Alternative to [Settings of one connection](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/connection-settings.md): One page per connection: what is synced, which way, how often, and how the last run went.
+- Alternative to [OAuth connection](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/let-them-do-it.md) in Connecting and verifying domains, banks and email: Press Continue, sign in at your bank, tick the accounts to share, and come back connected.
+- Alternative to [Waiting for data state](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/waiting-for-data.md) in Empty states: Shows that it is connected, when to expect data, and how to test it.
 
 ## Tested by agents, not by people
 

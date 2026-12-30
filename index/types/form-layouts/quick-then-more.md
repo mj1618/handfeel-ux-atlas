@@ -3,7 +3,7 @@
 
 A small dialog asks for two things. The full form is one press away.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Adding a record in the middle of other work, or several in a row
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A new record in two answers, without leaving the page; What was typed moves along to the full page; Good for a phone call or a passing thought
 - Costs: Leaves half-finished records, so the list has to show them; Two forms to design and keep in step; Rules can only be strict at a later moment, not at creation
 - Seen in: Linear, Carbon Design System (dialog for fewer than five inputs)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/quick-then-more.html (add `?state=expanded`, `?state=created`, `?state=another`, `?state=errors`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/quick-then-more.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/quick-then-more-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/quick-then-more.html (add `?state=expanded`, `?state=created`, `?state=another`, `?state=errors`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/previews/quick-then-more.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-layouts/previews/quick-then-more-phone.jpg)
 
 ## Anatomy
 
@@ -81,20 +81,20 @@ The window is a sheet at the bottom, above the keyboard, with a handle to pull i
 
 ## The same job elsewhere
 
-- phone: A sheet at the bottom with the same two fields, pulled down to put it away. See [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
+- phone: A sheet at the bottom with the same two fields, pulled down to put it away. See [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
 - watch: Dictate the name. The record waits on the desktop marked as missing its details.
 - voice: "New project for Maple Street Dental, website redesign." It reads back the two answers and creates.
-- desktop: The same two fields started from the command menu, wherever the person is. See [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md): Let someone open any page or record, or start an action, without going through menus.
+- desktop: The same two fields started from the command menu, wherever the person is. See [Launchers and command menus](https://mj1618.github.io/handfeel-ux-library/index/types/launchers.md): Let someone open any page or record, or start an action, without going through menus.
 
 ## Also consider
 
-- [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md): All fields stand one below the other, with the button at the end.
-- [Small form dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-short-job.md) in Dialogs: A small window with a few fields and one button that saves.
-- [Quick event popover](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/name-it-in-place.md) in Event forms and repeats: Click or drag in the calendar, type a title in the small box beside it, and press Enter.
-- [Row edit mode](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/one-row-at-a-time.md) in Editable tables: Press Edit and the whole row turns into fields, with Save and Cancel.
-- Alternative to [Quick create dialog](https://mj1618.github.io/handfeel-ui-library/index/types/quick-create/quick-create-dialog.md) in New button and create menu: Two to four fields over the page you are on, then Create, or Create and open.
-- Alternative to [Combobox with create option](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/create-if-missing.md) in Search and pick fields: The last row adds what you typed as a new record, after similar names.
-- Alternative to [Show details link](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/details-link.md) in Accordions and show more: One small link in the page; press it and a short explanation opens right below.
+- [Single-column form](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/one-column.md): All fields stand one below the other, with the button at the end.
+- [Small form dialog](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs/one-short-job.md) in Dialogs: A small window with a few fields and one button that saves.
+- [Quick event popover](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/name-it-in-place.md) in Event forms and repeats: Click or drag in the calendar, type a title in the small box beside it, and press Enter.
+- [Row edit mode](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/one-row-at-a-time.md) in Editable tables: Press Edit and the whole row turns into fields, with Save and Cancel.
+- Alternative to [Quick create dialog](https://mj1618.github.io/handfeel-ux-library/index/types/quick-create/quick-create-dialog.md) in New button and create menu: Two to four fields over the page you are on, then Create, or Create and open.
+- Alternative to [Combobox with create option](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/create-if-missing.md) in Search and pick fields: The last row adds what you typed as a new record, after similar names.
+- Alternative to [Show details link](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/details-link.md) in Accordions and show more: One small link in the page; press it and a short explanation opens right below.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 The next lesson fills the top with one large button. Everything else is short below it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/course-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: People who learn alone, in short sittings and on a phone, and staff training with one clear next step.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing to decide: one lesson, one button; Works in a spare ten minutes, also offline; On a phone the lesson and its button fill the first screen
 - Costs: Shows little of the whole course; Old lessons and later classes need the Lessons tab and a long scroll; A due date can lose against the big lesson
 - Seen in: Open edX
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/continue-where-you-left-off.html (add `?state=first-time`, `?state=offline`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/previews/continue-where-you-left-off.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/previews/continue-where-you-left-off-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/course-home-pages/continue-where-you-left-off.html (add `?state=first-time`, `?state=offline`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/course-home-pages/previews/continue-where-you-left-off.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/course-home-pages/previews/continue-where-you-left-off-phone.jpg)
 
 ## Anatomy
 
@@ -71,15 +71,15 @@ Up to 860 px one line stands under the course name on every tab: "13 of 29 lesso
 ## The same job elsewhere
 
 - phone: The same page. Also a notification or a home screen tile that opens the lesson directly.
-- watch: Title, minutes left and one button that plays the sound of the lesson. See [Figures on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/)
+- watch: Title, minutes left and one button that plays the sound of the lesson. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/)
 - car: Only audio lessons: "Carry on with lesson 14?" and one large button.
 - tv: The lesson as the first tile, already in focus, so that OK plays it.
 
 ## Also consider
 
-- [Course modules list](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/course-modules-list.md): All modules in order; the current one is open and every lesson shows done, next or locked.
-- [Skill path with levels](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/skill-path-with-levels.md): Lessons are stops on one path. Each opens the next, and a check opens the next level.
-- [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md): Sign in and get to today’s work, or back to what you had open.
+- [Course modules list](https://mj1618.github.io/handfeel-ux-library/index/types/course-home-pages/course-modules-list.md): All modules in order; the current one is open and every lesson shows done, next or locked.
+- [Skill path with levels](https://mj1618.github.io/handfeel-ux-library/index/types/course-home-pages/skill-path-with-levels.md): Lessons are stops on one path. Each opens the next, and a check opens the next level.
+- [App home pages](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages.md): Sign in and get to today’s work, or back to what you had open.
 
 ## Tested by agents, not by people
 

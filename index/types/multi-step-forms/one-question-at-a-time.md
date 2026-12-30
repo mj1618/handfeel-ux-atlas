@@ -3,7 +3,7 @@
 
 Each page asks one question, and your answer decides the next one.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms.md
 Rebuild it with the product's own components. 
 
 - Best for: Things people do once and may be unsure about: applications, eligibility, claims, health and money questions, surveys, mostly on phones.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing else on the screen to misread; Room to say why you ask and to accept “I am not sure”; People only meet questions that are for them, and learn early if they cannot go on; The same design works on every screen size
 - Costs: Many pages: 11 to 14 here, where the wizard has 6 or 7; No overview: it needs Your answers to look back; Slow for experts and for copying from a paper; The total is not known at the start, only the most it can be
 - Seen in: GOV.UK services (question pages), Typeform, SurveyMonkey (One Question at a Time)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/one-question-at-a-time.html (add `?state=branch`, `?state=back`, `?state=stopped`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/one-question-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/one-question-at-a-time-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/multi-step-forms/one-question-at-a-time.html (add `?state=branch`, `?state=back`, `?state=stopped`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/multi-step-forms/previews/one-question-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/multi-step-forms/previews/one-question-at-a-time-phone.jpg)
 
 ## Anatomy
 
@@ -88,16 +88,16 @@ Continue sticks to the bottom at full width. The numbers and “or press Enter�
 - kiosk: One question with up to 6 large buttons and a large Back. Choosing moves on here, because people stand and hurry.
 - watch: Only for 1 to 3 questions with 2 or 3 answers each, one per screen. Anything typed is handed over to the phone.
 - tv: One question with a vertical list for the remote. Typed answers move to a phone with a code on the screen.
-- Equivalent to [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.
-- Equivalent to [Step-by-step sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/step-by-step.md) in Sign-up and joining: One question per screen: account, company, then plan, with Back and what is left.
+- Equivalent to [Single-column form](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.
+- Equivalent to [Step-by-step sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/step-by-step.md) in Sign-up and joining: One question per screen: account, company, then plan, with Back and what is left.
 
 ## Also consider
 
-- [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md): Named steps in a line on top; you fill in one step at a time and press Next.
-- [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/questions-that-change-it.md) in First-run questions and templates: Answer three short questions; a preview of your workspace changes with every answer.
-- [Quiz with instant feedback](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes/instant-feedback-quiz.md) in Quizzes and tests: One question at a time. Press Check and see at once if you were right, and why.
-- [Product finder quiz](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
-- Alternative to [Choose the type, then its own form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/pick-the-kind-first.md) in Form layouts: First choose a type from a short page. The next page asks only what that type needs.
+- [Stepper wizard](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/numbered-steps.md): Named steps in a line on top; you fill in one step at a time and press Next.
+- [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/questions-that-change-it.md) in First-run questions and templates: Answer three short questions; a preview of your workspace changes with every answer.
+- [Quiz with instant feedback](https://mj1618.github.io/handfeel-ux-library/index/types/quizzes/instant-feedback-quiz.md) in Quizzes and tests: One question at a time. Press Check and see at once if you were right, and why.
+- [Product finder quiz](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
+- Alternative to [Choose the type, then its own form](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/pick-the-kind-first.md) in Form layouts: First choose a type from a short page. The next page asks only what that type needs.
 
 ## Tested by agents, not by people
 

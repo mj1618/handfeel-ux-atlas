@@ -3,7 +3,7 @@
 
 The thank-you page later shows packing, shipping and delivery at the same address.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Goods that travel, above all when people look several times and order as guests
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One link to keep from the first minute to the parcel at the door; The heading answers "when does it come?" every time; Changes and problems start where people already look
 - Costs: Needs a steady feed from packing and the carrier; a page that stands still worries people; An open link needs a second check before it shows an address; Appointments in the same order fit badly into the stages
 - Seen in: Shopify order status page, Parcel and visa trackers described by Nielsen Norman Group
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/confirmation-that-becomes-tracking.html (add `?state=sent`, `?state=late`, `?state=delivered`, `?state=other-device`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/confirmation-that-becomes-tracking.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/confirmation-that-becomes-tracking-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/order-confirmation-pages/confirmation-that-becomes-tracking.html (add `?state=sent`, `?state=late`, `?state=delivered`, `?state=other-device`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-confirmation-pages/previews/confirmation-that-becomes-tracking.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-confirmation-pages/previews/confirmation-that-becomes-tracking-phone.jpg)
 
 ## Anatomy
 
@@ -84,22 +84,22 @@ The five stages turn into a short upright list with the dates at the right edge,
 
 ## The same job elsewhere
 
-- phone: On the last day a live card on the lock screen with the stage and the time window. See [Live delivery map](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
+- phone: On the last day a live card on the lock screen with the stage and the time window. See [Live delivery map](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
 - watch: The arrival time only, and a tap on the wrist when it is there.
 - tv: A line in a corner for ten seconds: "Your parcel is at the door".
 - voice: "Your mugs come tomorrow between 9 and 1." The newest news, nothing older.
-- Equivalent to [Order cards by date](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/order-cards-by-date.md) in Order history pages: One card per order, newest first, with pictures, arrival day and its next action.
+- Equivalent to [Order cards by date](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages/order-cards-by-date.md) in Order history pages: One card per order, newest first, with pictures, arrival day and its next action.
 
 ## Also consider
 
-- [What happens next page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/what-happens-next.md): A dated list shows every step after the order, and marks the ones you have to do.
-- [Receipt confirmation page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/receipt-confirmation.md): The page is the receipt: number, items, tax and address on one sheet you can print.
-- [Live delivery map](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
-- [Delay notice with choices](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/it-is-late.md) in Progress and status trackers: The new date is on top, with the reason, and you choose to wait, move or cancel.
-- [Open orders first, then past orders](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/open-orders-then-past.md) in Order history pages: Orders on the way are big with their steps; finished ones are short rows below.
-- [Confirmation with order editing](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-with-order-editing.md): Each part of the order has a Change button until packing starts: size, quantity, address, day.
-- Alternative to [Status-first order page](https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages/status-first-order.md) in Order detail pages: The arrival day is the page title, with the steps under it. Items and sums come below.
-- Alternative to [Milestone tracker with dates](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
+- [What happens next page](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/what-happens-next.md): A dated list shows every step after the order, and marks the ones you have to do.
+- [Receipt confirmation page](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/receipt-confirmation.md): The page is the receipt: number, items, tax and address on one sheet you can print.
+- [Live delivery map](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
+- [Delay notice with choices](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/it-is-late.md) in Progress and status trackers: The new date is on top, with the reason, and you choose to wait, move or cancel.
+- [Open orders first, then past orders](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages/open-orders-then-past.md) in Order history pages: Orders on the way are big with their steps; finished ones are short rows below.
+- [Confirmation with order editing](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/confirmation-with-order-editing.md): Each part of the order has a Change button until packing starts: size, quantity, address, day.
+- Alternative to [Status-first order page](https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages/status-first-order.md) in Order detail pages: The arrival day is the page title, with the steps under it. Items and sums come below.
+- Alternative to [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
 
 ## Tested by agents, not by people
 

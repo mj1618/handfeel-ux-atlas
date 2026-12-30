@@ -3,7 +3,7 @@
 
 Coloured bands add up to the total; press a band to put it at the bottom.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to five parts of one total over at least ten or so dates: sales by channel, costs by kind, visits by source, storage by team.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The total and what it is made of in one picture; Amount and share of every part with one point; One press gives any band a straight base, so its shape can be trusted; Shares show how the mix shifts, whatever the total does
 - Costs: Only the lowest band and the total can be followed exactly; A middle band seems to rise when the one below it rises: point at two dates to be sure; Thin bands can hardly be seen, and their names need leads; Useless for parts that do not add up, or that go below zero
 - Seen in: Grafana, Datawrapper
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/stacked-area.html (add `?state=point-read`, `?state=at-the-bottom`, `?state=shares`, `?state=many`, `?state=table`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/stacked-area.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/stacked-area-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/trend-charts/stacked-area.html (add `?state=point-read`, `?state=at-the-bottom`, `?state=shares`, `?state=many`, `?state=table`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/trend-charts/previews/stacked-area.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/trend-charts/previews/stacked-area-phone.jpg)
 
 ## Anatomy
 
@@ -85,17 +85,17 @@ The names stay beside the plot in a 130 px column, 46 px high each, beside a cha
 
 - phone: The total as a plain line with a list of parts below; a tap on a part shades its share under the line.
 - watch: One bar in parts for the current month; the crown moves from month to month.
-- tv: Three or four bands with large names in them and the total written out, nothing to press. See [Wall display dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
+- tv: Three or four bands with large names in them and the total written out, nothing to press. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 - voice: Says the total first, then the two largest parts with their shares.
 - print: Names at the band ends and a dark edge between bands, since tints look alike in black and white.
 
 ## Also consider
 
-- [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/several-named-lines.md): Each line has its name and value at its end; press one to turn the others grey.
-- [Small multiples](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/small-multiples.md): One small chart for each thing, in a grid; pointing at one reads the same week in all.
-- [Grouped and stacked columns](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/parts-of-several-totals.md) in Bar and share charts: One column per total, split into the same few parts, stacked or side by side.
-- [Stacked share bar](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/one-bar-in-parts.md) in Bar and share charts: One long bar is the whole; its coloured parts show the shares, listed below.
-- Alternative to [Year-by-year projection](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/year-by-year-projection.md) in Checkers and calculators: A chart and a table spread the sum over years; pick a year to read where you stand.
+- [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/several-named-lines.md): Each line has its name and value at its end; press one to turn the others grey.
+- [Small multiples](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/small-multiples.md): One small chart for each thing, in a grid; pointing at one reads the same week in all.
+- [Grouped and stacked columns](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/parts-of-several-totals.md) in Bar and share charts: One column per total, split into the same few parts, stacked or side by side.
+- [Stacked share bar](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/one-bar-in-parts.md) in Bar and share charts: One long bar is the whole; its coloured parts show the shares, listed below.
+- Alternative to [Year-by-year projection](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators/year-by-year-projection.md) in Checkers and calculators: A chart and a table spread the sum over years; pick a year to read where you stand.
 
 ## Tested by agents, not by people
 

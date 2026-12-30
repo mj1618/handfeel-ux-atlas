@@ -3,7 +3,7 @@
 
 A list of steps in plain words: done, running now and still to come. Open one to see the work.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/agent-work.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/agent-work.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One job of about 1 to 20 minutes, started by the person who will use the result.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Anybody can follow it without knowing the technology; A wrong path is seen early and can be corrected in words; Stopping keeps the work and says what was kept
 - Costs: Watching it takes time that could be saved; Only as good as the names of the steps; Says what was done, not whether it is right
 - Seen in: GitHub Copilot (session log with follow-ups and stop), Linear (agent activity and plan checklist), Vercel AI Elements (task and plan components)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/agent-work/steps-in-plain-words.html (add `?state=step-open`, `?state=needs-you`, `?state=stuck`, `?state=stopped`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/agent-work/previews/steps-in-plain-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/agent-work/previews/steps-in-plain-words-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/agent-work/steps-in-plain-words.html (add `?state=step-open`, `?state=needs-you`, `?state=stuck`, `?state=stopped`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/agent-work/previews/steps-in-plain-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/agent-work/previews/steps-in-plain-words-phone.jpg)
 
 ## Anatomy
 
@@ -86,19 +86,19 @@ The same list at full width. Steps are at least 44 px high, account names wrap u
 
 ## The same job elsewhere
 
-- phone: The running job at the top of the screen with its count, and a push message when it asks or ends. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/)
-- desktop: For an agent that uses a computer: pictures of each moment to go back through. See [Agent Filmstrip Scrubber](https://mj1618.github.io/handfeel-ui-library/components/desktop/agent-filmstrip-scrubber/component.json): Scrub a filmstrip of what an AI agent did on its computer, then restore it to the moment before it went wrong. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/agent-filmstrip-scrubber/)
+- phone: The running job at the top of the screen with its count, and a push message when it asks or ends. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/)
+- desktop: For an agent that uses a computer: pictures of each moment to go back through. See [Agent Filmstrip Scrubber](https://mj1618.github.io/handfeel-ux-library/components/desktop/agent-filmstrip-scrubber/component.json): Scrub a filmstrip of what an AI agent did on its computer, then restore it to the moment before it went wrong. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/agent-filmstrip-scrubber/)
 - terminal: One line per step that rewrites itself: tick, name, count. Ctrl+C stops and prints what was kept.
 - watch: One line and a ring with the count. A tap on the wrist only for a question or the end.
 - voice: Asked how far it is: "It has read 52 of 84 bills, about 2 minutes left".
 
 ## Also consider
 
-- [Agent task list](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/all-that-is-running.md): All jobs on one page: those that need you on top, then those at work, then the finished ones.
-- [Agent plan you can edit](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/plan-first.md): It shows its steps before it starts. You change, add or remove steps, then press Start.
-- [Staged progress steps](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/stages-with-names.md) in Progress and long jobs: Named steps, one below the other: done, running now, still to come.
-- [Interrupt and redirect](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/steer-while-it-works.md) in Prompt boxes: Type while it works to change what comes next, or stop it and keep what is done.
-- [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
-- Alternative to [Thinking indicator](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/thinking-indicator.md) in AI answers and sources: While you wait, one moving line says what it is doing, with Stop beside it.
-- Alternative to [Reasoning trace](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/how-it-got-there.md) in AI answers and sources: “Thought for 14 seconds” above the answer. Press it to read the steps in between.
-- Alternative to [Agent task dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/ai-screen/agent-task-dashboard.md) in AI product pages: All tasks you handed over in one list, the ones that wait for you on top, with proof beside each question.
+- [Agent task list](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work/all-that-is-running.md): All jobs on one page: those that need you on top, then those at work, then the finished ones.
+- [Agent plan you can edit](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work/plan-first.md): It shows its steps before it starts. You change, add or remove steps, then press Start.
+- [Staged progress steps](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/stages-with-names.md) in Progress and long jobs: Named steps, one below the other: done, running now, still to come.
+- [Interrupt and redirect](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/steer-while-it-works.md) in Prompt boxes: Type while it works to change what comes next, or stop it and keep what is done.
+- [Activity and timelines](https://mj1618.github.io/handfeel-ux-library/index/types/timelines.md): Show what has happened to something, and what comes next.
+- Alternative to [Thinking indicator](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/thinking-indicator.md) in AI answers and sources: While you wait, one moving line says what it is doing, with Stop beside it.
+- Alternative to [Reasoning trace](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/how-it-got-there.md) in AI answers and sources: “Thought for 14 seconds” above the answer. Press it to read the steps in between.
+- Alternative to [Agent task dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/ai-screen/agent-task-dashboard.md) in AI product pages: All tasks you handed over in one list, the ones that wait for you on top, with proof beside each question.

@@ -3,7 +3,7 @@
 
 Paste an address, and it becomes a player, a map, a card or a plain link.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Posts, help pages and wikis that show videos, maps, forms or documents kept on another site
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One paste does it, and nobody has to know what an embed code is; The writer sees the result and can go back to a card or a link; Readers decide when the other site gets to know about their visit
 - Costs: What is shown can change or vanish at any time, without you knowing; Many sites refuse to be shown inside another page; Waiting for a press costs readers one press per video
 - Seen in: Notion, WordPress, CKEditor
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/embed-from-elsewhere.html (add `?state=pasted`, `?state=loading`, `?state=card`, `?state=map`, `?state=refused`, `?state=gone`, `?state=add`, `?state=reader`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/embed-from-elsewhere.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/embed-from-elsewhere-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/text-editors/embed-from-elsewhere.html (add `?state=pasted`, `?state=loading`, `?state=card`, `?state=map`, `?state=refused`, `?state=gone`, `?state=add`, `?state=reader`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/text-editors/previews/embed-from-elsewhere.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/text-editors/previews/embed-from-elsewhere-phone.jpg)
 
 ## Anatomy
 
@@ -91,6 +91,6 @@ Embeds take the full width. The bar stands at the bottom of the screen, and the 
 
 ## Also consider
 
-- [Add or edit a link](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/add-a-link.md): Mark words, then find a page by name or paste an address. A small bubble shows where a link goes.
-- [Video and audio pages](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages.md): Watch or listen to a recording, find a moment in it again, and go on to the next one.
-- [Block editor](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/block-editor.md): Every paragraph, list point and picture is a block you can add with /, move or change.
+- [Add or edit a link](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/add-a-link.md): Mark words, then find a page by name or paste an address. A small bubble shows where a link goes.
+- [Video and audio pages](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages.md): Watch or listen to a recording, find a moment in it again, and go on to the next one.
+- [Block editor](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/block-editor.md): Every paragraph, list point and picture is a block you can add with /, move or change.

@@ -3,7 +3,7 @@
 
 Number, expiry and code in one box that moves on by itself.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Small panels, popovers and inline "update card" rows, for people who know such fields.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Needs the height of one field; Fast: no Tab between the parts; A wrong number is caught before the next part
 - Costs: After a wrong digit, an expiry typed without looking has to be typed again; No visible labels once it is filled in; Focus that moves by itself surprises some people; With little room the full number is hidden after typing
 - Seen in: Square, Stripe
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/single-line-card-field.html (add `?state=refused`, `?state=wrong-code`, `?state=added`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/previews/single-line-card-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/previews/single-line-card-field-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/payment-fields/single-line-card-field.html (add `?state=refused`, `?state=wrong-code`, `?state=added`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/payment-fields/previews/single-line-card-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/payment-fields/previews/single-line-card-field-phone.jpg)
 
 ## Anatomy
 
@@ -83,9 +83,9 @@ Always the folding form, because the box is narrow. The number keypad stays up f
 
 ## Also consider
 
-- [Card details form](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/stacked-card-form.md): Number, expiry, security code and name, each in its own labelled field.
-- [Failed payment recovery](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/payment-failed.md) in Billing, payment methods and cancelling: Says what failed and until when all works, with a box beside it to pay right there.
-- Alternative to [Expiry date field](https://mj1618.github.io/handfeel-ui-library/index/types/id-number-fields/expiry-date-field.md) in ID, tax, PIN and expiry date fields: Month and year in one box, as printed, read back in words.
+- [Card details form](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/stacked-card-form.md): Number, expiry, security code and name, each in its own labelled field.
+- [Failed payment recovery](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/payment-failed.md) in Billing, payment methods and cancelling: Says what failed and until when all works, with a box beside it to pay right there.
+- Alternative to [Expiry date field](https://mj1618.github.io/handfeel-ux-library/index/types/id-number-fields/expiry-date-field.md) in ID, tax, PIN and expiry date fields: Month and year in one box, as printed, read back in words.
 
 ## Tested by agents, not by people
 

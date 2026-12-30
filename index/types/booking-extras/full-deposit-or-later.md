@@ -3,7 +3,7 @@
 
 Three rows say what you pay today and what is left for the day. Choose one and book.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/booking-extras.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/booking-extras.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics, salons, trades, rentals and courses that take money at booking but leave the client a choice.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Today and later are both in view for each way; People without a card can still book; A deposit is refused less often than the full price
 - Costs: Three choices where one might do; The money for "later" may never come
 - Seen in: Acuity Scheduling, Square
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/booking-extras/full-deposit-or-later.html (add `?state=full`, `?state=later`, `?state=deposit-needed`, `?state=card-declined`, `?state=booked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/booking-extras/previews/full-deposit-or-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/booking-extras/previews/full-deposit-or-later-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-extras/full-deposit-or-later.html (add `?state=full`, `?state=later`, `?state=deposit-needed`, `?state=card-declined`, `?state=booked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-extras/previews/full-deposit-or-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-extras/previews/full-deposit-or-later-phone.jpg)
 
 ## Anatomy
 
@@ -78,7 +78,7 @@ One column. Today and the button stay at the bottom of the screen; the lines of 
 
 ## Also consider
 
-- [Card on file, charged only for a no-show](https://mj1618.github.io/handfeel-ui-library/index/types/booking-extras/card-on-file.md): Pay nothing today. A bar with real dates shows what a late cancel costs, then you leave a card.
-- [One-page checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
-- [Purchase order checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/on-account.md) in Checkouts: Companies give an order number instead of a card, and a manager approves.
-- [Payment fields](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields.md): Let someone pay by card or another way, without typing errors or doubt.
+- [Card on file, charged only for a no-show](https://mj1618.github.io/handfeel-ux-library/index/types/booking-extras/card-on-file.md): Pay nothing today. A bar with real dates shows what a late cancel costs, then you leave a card.
+- [One-page checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
+- [Purchase order checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/on-account.md) in Checkouts: Companies give an order number instead of a card, and a manager approves.
+- [Payment fields](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields.md): Let someone pay by card or another way, without typing errors or doubt.

@@ -3,7 +3,7 @@
 
 Says what this browser or screen lacks, how to update, and how to go on elsewhere.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/error-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Web apps that need a recent browser, a camera, a big screen or another feature that not everybody has.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People know that it is the browser and not the product or their data; Only what is missing is closed; The link gets to the computer without typing it
 - Costs: Must run in the very browser that cannot run the rest; Versions to keep up to date; People on a company computer often cannot update
 - Seen in: Gmail: a list of supported browsers and what to do when it says not supported, Figma: lowest version for each browser and feature, GOV.UK: advice to update or switch
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/unsupported-browser.html (add `?state=banner`, `?state=one-feature`, `?state=small-screen`, `?state=link-sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/unsupported-browser.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/unsupported-browser-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/error-pages/unsupported-browser.html (add `?state=banner`, `?state=one-feature`, `?state=small-screen`, `?state=link-sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/error-pages/previews/unsupported-browser.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/error-pages/previews/unsupported-browser-phone.jpg)
 
 ## Anatomy
 
@@ -74,7 +74,7 @@ The block and the page in one column, buttons full width. The banner wraps, its 
 
 ## Also consider
 
-- [Simple error page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/simple-error-page.md): One heading, one line of help and a button back to the dashboard.
-- [Section error with retry](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/one-part-failed.md): Only the failed block shows an error and Try again; the rest still works.
-- [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
-- [New version available prompt](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/newer-version-waiting.md) in Offline, sync and live presence: A small card says a new version is ready; you reload when it suits you.
+- [Simple error page](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/simple-error-page.md): One heading, one line of help and a button back to the dashboard.
+- [Section error with retry](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/one-part-failed.md): Only the failed block shows an error and Try again; the rest still works.
+- [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
+- [New version available prompt](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence/newer-version-waiting.md) in Offline, sync and live presence: A small card says a new version is ready; you reload when it suits you.

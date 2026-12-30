@@ -3,7 +3,7 @@
 
 One lane per team, whole projects as bars. See what runs side by side and where there is a gap.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/gantt.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/gantt.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A lead or owner with five to forty projects who asks what runs when, who is doing too much at once, and where a new project fits.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The whole year of all teams in one picture; Moving to another lane changes the team as well; Rough dates are enough: a bar snaps to weeks
 - Costs: Does not warn when one project depends on another; Lanes grow tall when a team starts everything at once; Bars say when, not how it is going
 - Seen in: Linear, Airtable, GitHub Projects, Notion
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/gantt/bars-by-team.html (add `?state=by-lead`, `?state=late`, `?state=many`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/gantt/previews/bars-by-team.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/gantt/previews/bars-by-team-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/gantt/bars-by-team.html (add `?state=by-lead`, `?state=late`, `?state=many`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/gantt/previews/bars-by-team.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/gantt/previews/bars-by-team-phone.jpg)
 
 ## Anatomy
 
@@ -81,14 +81,14 @@ Lanes under each other as short lists: project name, dates, and a thin bar on on
 - phone: Short lists by team with thin bars on one shared half-year axis.
 - tablet: The same lanes; hold a bar to lift it, two fingers to change from weeks to months.
 - tv: The office screen: this quarter, all teams, today's line, late projects by name.
-- phone: When people only ask what happens in a given week. See [Calendar on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/calendars-on-phone/)
+- phone: When people only ask what happens in a given week. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/)
 
 ## Also consider
 
-- [Gantt chart with dependencies](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/bars-and-links.md): Tasks as bars on a calendar, joined by lines. Move one and see what it does to the end date.
-- [Now, next, later roadmap](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/rough-road-map.md): Three columns say what comes first, without promising dates. Customers see the same page.
-- [Room and resource timeline](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/stays-across-weeks.md) in Team and resource planners: Rooms or vehicles as rows and days across. Each booking is a bar from the day it starts to the day it ends.
-- [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md): See what is on which day, find a gap, and move things.
-- [Project timeline with dependencies](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/project-timeline-with-dependencies.md) in Project management pages: Tasks as bars on a calendar; move one and see what else moves before you save.
-- Alternative to [Progress against time](https://mj1618.github.io/handfeel-ui-library/index/types/goals-pages/progress-against-time.md) in Goals and project progress: A mark for today on every bar shows which projects have less work done than time gone.
-- Alternative to [Lease and occupancy timeline](https://mj1618.github.io/handfeel-ui-library/index/types/property-screen/lease-occupancy-timeline.md) in Property: homes, rents and repairs: A row per home across 15 months: who lives there, when it ends, and where it is empty.
+- [Gantt chart with dependencies](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/bars-and-links.md): Tasks as bars on a calendar, joined by lines. Move one and see what it does to the end date.
+- [Now, next, later roadmap](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/rough-road-map.md): Three columns say what comes first, without promising dates. Customers see the same page.
+- [Room and resource timeline](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/stays-across-weeks.md) in Team and resource planners: Rooms or vehicles as rows and days across. Each booking is a bar from the day it starts to the day it ends.
+- [Calendars](https://mj1618.github.io/handfeel-ux-library/index/types/calendars.md): See what is on which day, find a gap, and move things.
+- [Project timeline with dependencies](https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen/project-timeline-with-dependencies.md) in Project management pages: Tasks as bars on a calendar; move one and see what else moves before you save.
+- Alternative to [Progress against time](https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages/progress-against-time.md) in Goals and project progress: A mark for today on every bar shows which projects have less work done than time gone.
+- Alternative to [Lease and occupancy timeline](https://mj1618.github.io/handfeel-ux-library/index/types/property-screen/lease-occupancy-timeline.md) in Property: homes, rents and repairs: A row per home across 15 months: who lives there, when it ends, and where it is empty.

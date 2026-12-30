@@ -3,7 +3,7 @@
 
 Every few months, keep or remove access, with the odd cases listed first.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/permissions.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams above about 20 people, and firms that must prove who had access.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Takes away access that nobody would think of; Asks only about the odd cases, so it takes minutes; Leaves a record for an auditor
 - Costs: Needs a log of what people use; Lists the odd cases, not everybody who can do a thing; Finds problems late, up to three months after they start
 - Seen in: Microsoft Entra, Okta
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/access-review.html (add `?state=almost`, `?state=finished`, `?state=nothing-flagged`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/access-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/access-review-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/permissions/access-review.html (add `?state=almost`, `?state=finished`, `?state=nothing-flagged`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/permissions/previews/access-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/permissions/previews/access-review-phone.jpg)
 
 ## Anatomy
 
@@ -75,18 +75,18 @@ Reason and evidence stack under the name, with the buttons below across the widt
 
 ## The same job elsewhere
 
-- phone: One person at a time: swipe to keep, or further for more choices. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/)
+- phone: One person at a time: swipe to keep, or further for more choices. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
 - tablet: As on a desktop.
 - watch: Only the reminder that a review is due.
 
 ## Also consider
 
-- [Offboard a member](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/someone-is-leaving.md) in Team members and invitations: Choose who takes over the work and when access ends, then remove the person.
-- [Permission matrix](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/grid-of-rights.md): Permissions down, roles across. Press a cell to change it.
-- [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
-- Alternative to [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
-- Alternative to [Temporary access](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/temporary-access.md): Give extra access until a set day or hour. It ends by itself.
-- Alternative to [App access for the whole company](https://mj1618.github.io/handfeel-ui-library/index/types/connected-app-access/company-app-access.md) in Apps and people with access: All apps people have let in, one row each, with a rule for new ones and requests to approve.
+- [Offboard a member](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/someone-is-leaving.md) in Team members and invitations: Choose who takes over the work and when access ends, then remove the person.
+- [Permission matrix](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/grid-of-rights.md): Permissions down, roles across. Press a cell to change it.
+- [Work queues and triage](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- Alternative to [One-at-a-time review](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- Alternative to [Temporary access](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/temporary-access.md): Give extra access until a set day or hour. It ends by itself.
+- Alternative to [App access for the whole company](https://mj1618.github.io/handfeel-ux-library/index/types/connected-app-access/company-app-access.md) in Apps and people with access: All apps people have let in, one row each, with a rule for new ones and requests to approve.
 
 ## Tested by agents, not by people
 

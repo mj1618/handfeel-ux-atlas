@@ -3,7 +3,7 @@
 
 Look through a finished set-up with your own name in it, then press Use this set-up.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/solution-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/solution-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One clear use that ships as a template: service contracts, onboarding, a content calendar
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows the result, not the way there; The trial starts with something in it; Few words needed
 - Costs: The set-up has to be good; Page and set-up must change together; Hard to do for a use that needs data first
 - Seen in: Asana (ready AI teammates per team), Template pages of work tools
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/solution-pages/ready-set-up-page.html (add `?state=visit-checklist`, `?state=due-list`, `?state=ready`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/solution-pages/previews/ready-set-up-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/solution-pages/previews/ready-set-up-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/solution-pages/ready-set-up-page.html (add `?state=visit-checklist`, `?state=due-list`, `?state=ready`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/solution-pages/previews/ready-set-up-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/solution-pages/previews/ready-set-up-page-phone.jpg)
 
 ## Anatomy
 
@@ -72,10 +72,10 @@ Fields, then the four parts as a list, then the chosen part below. Pressing a pa
 ## The same job elsewhere
 
 - phone: Parts as a list, preview below.
-- desktop: Inside the product: the same set-up in the gallery of templates. See [Template gallery pages](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md): Pick a good starting point instead of an empty page.
+- desktop: Inside the product: the same set-up in the gallery of templates. See [Template gallery pages](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages.md): Pick a good starting point instead of an empty page.
 
 ## Also consider
 
-- [Template gallery pages](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md): Pick a good starting point instead of an empty page.
-- [Industry page](https://mj1618.github.io/handfeel-ui-library/index/types/solution-pages/solution-page.md): One trade in its own words: a normal day before and after, a firm like theirs, their price.
-- [Interactive demo landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/interactive-demo-landing-page.md) in Landing pages: The first screen is a working tool you can use without an account.
+- [Template gallery pages](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages.md): Pick a good starting point instead of an empty page.
+- [Industry page](https://mj1618.github.io/handfeel-ux-library/index/types/solution-pages/solution-page.md): One trade in its own words: a normal day before and after, a firm like theirs, their price.
+- [Interactive demo landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/interactive-demo-landing-page.md) in Landing pages: The first screen is a working tool you can use without an account.

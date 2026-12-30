@@ -3,7 +3,7 @@
 
 What happens right now, minute by minute, with today beside last Monday.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: The first hours of a launch, a sale or a change
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Each device stands beside its usual rate, so a broken checkout shows on the first day; Today is compared with the same weekday until the same minute; New orders arrive in a list, so it is easy to trust
 - Costs: Watched far more than used; Small numbers jump, and people see a story in them; The five figures of today only know last Monday. If that day had the same fault, they look normal; No day, source or filter to look further: the reason needs another page
 - Seen in: Google Analytics, Plausible Analytics, Ghost
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/live-view.html (add `?state=paused`, `?state=stale`, `?state=night`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/live-view.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/live-view-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/analytics-report-pages/live-view.html (add `?state=paused`, `?state=stale`, `?state=night`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/analytics-report-pages/previews/live-view.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/analytics-report-pages/previews/live-view-phone.jpg)
 
 ## Anatomy
 
@@ -71,15 +71,15 @@ The large number, then the bars in full width, then today, devices, orders and s
 ## The same job elsewhere
 
 - phone: The same in one column.
-- tv: A few very large numbers on the wall, nothing to press. See [Wall display dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
-- phone: During a sale: orders and sales so far as a live activity on the lock screen. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/)
-- watch: Visits right now and orders today. See [Figures on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/)
+- tv: A few very large numbers on the wall, nothing to press. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
+- phone: During a sale: orders and sales so far as a live activity on the lock screen. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/)
+- watch: Visits right now and orders today. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/)
 
 ## Also consider
 
-- [Wall display dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
-- [One-page overview](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/one-page-overview.md): Figures, one chart and four ranked lists. Press a row and the whole page follows.
-- [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md): Show that content or a change is on its way, and what to do when it is slow or fails.
+- [Wall display dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
+- [One-page overview](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/one-page-overview.md): Figures, one chart and four ranked lists. Press a row and the whole page follows.
+- [Loading states](https://mj1618.github.io/handfeel-ux-library/index/types/loading.md): Show that content or a change is on its way, and what to do when it is slow or fails.
 
 ## Tested by agents, not by people
 

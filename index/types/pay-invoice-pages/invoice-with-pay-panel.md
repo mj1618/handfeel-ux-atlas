@@ -3,7 +3,7 @@
 
 The whole invoice on the left, the amount and the ways to pay on the right.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Most invoices to businesses. The person can check every line and pay without leaving the page.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The proof is beside the decision; One page for everybody: checker, payer and bookkeeper; The same page later shows the receipt
 - Costs: On a phone the payment is below the invoice, so it needs a bar at the bottom; More to read than a known sum needs; Card fields are in view before anybody decided to use a card; One wrong line holds up the whole sum: there is only a general question
 - Seen in: Stripe hosted invoice page, PayPal invoices, Xero online invoices
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/invoice-with-pay-panel.html (add `?state=bank-transfer`, `?state=overdue`, `?state=card-refused`, `?state=waiting`, `?state=paid`, `?state=already-paid`, `?state=replaced`, `?state=not-for-you`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/previews/invoice-with-pay-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/previews/invoice-with-pay-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/pay-invoice-pages/invoice-with-pay-panel.html (add `?state=bank-transfer`, `?state=overdue`, `?state=card-refused`, `?state=waiting`, `?state=paid`, `?state=already-paid`, `?state=replaced`, `?state=not-for-you`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/pay-invoice-pages/previews/invoice-with-pay-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/pay-invoice-pages/previews/invoice-with-pay-panel-phone.jpg)
 
 ## Anatomy
 
@@ -86,7 +86,7 @@ One column: title, invoice, then payment. A bar at the bottom shows the amount, 
 
 ## The same job elsewhere
 
-- phone: The same page in one column with the amount in a bar at the bottom. When most open it there, use the payment link page. See [Payment link page](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/amount-first-payment-link.md): The amount in large figures, who asks for it, and one button to pay. Details are folded.
+- phone: The same page in one column with the amount in a bar at the bottom. When most open it there, use the payment link page. See [Payment link page](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/amount-first-payment-link.md): The amount in large figures, who asks for it, and one button to pay. Details are folded.
 - tablet: Upright: one column as on a phone. Sideways: invoice and panel beside each other.
 - paper: The printed invoice carries the same amount, account and reference, and a code that opens this page.
 - email: Sender, amount, due day and one button. The PDF is attached for the bookkeeper.
@@ -94,14 +94,14 @@ One column: title, invoice, then payment. A bar at the bottom shows the amount, 
 
 ## Also consider
 
-- [Payment link page](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/amount-first-payment-link.md): The amount in large figures, who asks for it, and one button to pay. Details are folded.
-- [Forward to the person who pays](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/approve-then-pay.md): Check the invoice, add a note, and send it to a colleague who pays.
-- [Quotes and invoices to approve and pay](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/approve-and-pay-portal.md) in Client portal pages: Open quotes and invoices with their lines, total and button on one page.
-- [Purchase order checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/on-account.md) in Checkouts: Companies give an order number instead of a card, and a manager approves.
-- [Dispute a line and pay the rest](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/dispute-line-pay-rest.md): Mark the line that is wrong, say why, and pay the rest now.
-- Alternative to [Record a payment on an invoice](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/record-payment-on-invoice.md) in Payments in and reminders: A short form beside the invoice. The amount left is filled in; change it if they paid less or more.
-- Alternative to [Payment method list](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/payment-method-list.md) in Payment fields: Choose card, wallet, bank or invoice; only the chosen one opens.
-- Alternative to [Invoice PDF](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/invoice-pdf.md) in Printed documents and PDFs: Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
+- [Payment link page](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/amount-first-payment-link.md): The amount in large figures, who asks for it, and one button to pay. Details are folded.
+- [Forward to the person who pays](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/approve-then-pay.md): Check the invoice, add a note, and send it to a colleague who pays.
+- [Quotes and invoices to approve and pay](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages/approve-and-pay-portal.md) in Client portal pages: Open quotes and invoices with their lines, total and button on one page.
+- [Purchase order checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/on-account.md) in Checkouts: Companies give an order number instead of a card, and a manager approves.
+- [Dispute a line and pay the rest](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/dispute-line-pay-rest.md): Mark the line that is wrong, say why, and pay the rest now.
+- Alternative to [Record a payment on an invoice](https://mj1618.github.io/handfeel-ux-library/index/types/getting-paid/record-payment-on-invoice.md) in Payments in and reminders: A short form beside the invoice. The amount left is filled in; change it if they paid less or more.
+- Alternative to [Payment method list](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/payment-method-list.md) in Payment fields: Choose card, wallet, bank or invoice; only the chosen one opens.
+- Alternative to [Invoice PDF](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/invoice-pdf.md) in Printed documents and PDFs: Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
 
 ## Tested by agents, not by people
 

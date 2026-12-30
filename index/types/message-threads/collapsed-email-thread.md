@@ -3,7 +3,7 @@
 
 Older emails fold to one line each; the newest is open to read.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-threads.md
 Rebuild it with the product's own components. 
 
 - Best for: Email with customers and suppliers: long texts, files, copies to others, days between answers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The newest email is what you see; The whole history is one press for each email; Room for long texts, files and signatures
 - Costs: Reading everything takes a press each, or "Open all"; Folded lines hide decisions in the middle; Slower than a chat for short answers; A slip can be put right only in the 10 seconds of Undo
 - Seen in: Gmail (conversation view), Front (shared conversations)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/collapsed-email-thread.html (add `?state=all-open`, `?state=quote-shown`, `?state=long`, `?state=arrived-while-writing`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/collapsed-email-thread.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-threads/previews/collapsed-email-thread-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-threads/collapsed-email-thread.html (add `?state=all-open`, `?state=quote-shown`, `?state=long`, `?state=arrived-while-writing`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-threads/previews/collapsed-email-thread.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-threads/previews/collapsed-email-thread-phone.jpg)
 
 ## Anatomy
 
@@ -77,17 +77,17 @@ One column to the edges. A folded email has two lines: sender with date, then th
 
 ## The same job elsewhere
 
-- phone: The same folded lines; swipe back to the inbox. See [Predictive Back Peek](https://mj1618.github.io/handfeel-ui-library/components/phone/predictive-back-peek/component.json): Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/predictive-back-peek/)
-- tablet: Inbox at the left, the thread at the right. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/mail-inbox-on-tablet/)
-- eink: One email per page, newest first. See [Inbox on an e-ink tablet](https://mj1618.github.io/handfeel-ui-library/components/eink/mail-inbox-on-eink/component.json): Mail as paper: tick to archive, write the reply by hand under the letter, and send it all when you connect. [Demo](https://mj1618.github.io/handfeel-ui-library/components/eink/mail-inbox-on-eink/)
-- watch: Only the newest email, with short answers. See [Inbox on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/)
+- phone: The same folded lines; swipe back to the inbox. See [Predictive Back Peek](https://mj1618.github.io/handfeel-ux-library/components/phone/predictive-back-peek/component.json): Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/predictive-back-peek/)
+- tablet: Inbox at the left, the thread at the right. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/)
+- eink: One email per page, newest first. See [Inbox on an e-ink tablet](https://mj1618.github.io/handfeel-ux-library/components/eink/mail-inbox-on-eink/component.json): Mail as paper: tick to archive, write the reply by hand under the letter, and send it all when you connect. [Demo](https://mj1618.github.io/handfeel-ux-library/components/eink/mail-inbox-on-eink/)
+- watch: Only the newest email, with short answers. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/)
 
 ## Also consider
 
-- [Chat bubbles](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/chat-bubbles.md): Your messages on the right, theirs on the left, like on a phone.
-- [Three-pane inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/three-pane.md) in Inbox pages: Folders, message list and the open message sit side by side.
-- [Three-pane support inbox](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/three-pane-support-inbox.md) in Support inboxes and tickets: Waiting tickets at the left, the conversation in the middle, customer and order at the right.
-- Alternative to [Comment email you can reply to](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/comment-email-with-reply.md) in Transactional emails: Shows the whole comment. Reply from your inbox, and the answer appears in the product.
+- [Chat bubbles](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/chat-bubbles.md): Your messages on the right, theirs on the left, like on a phone.
+- [Three-pane inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/three-pane.md) in Inbox pages: Folders, message list and the open message sit side by side.
+- [Three-pane support inbox](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/three-pane-support-inbox.md) in Support inboxes and tickets: Waiting tickets at the left, the conversation in the middle, customer and order at the right.
+- Alternative to [Comment email you can reply to](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/comment-email-with-reply.md) in Transactional emails: Shows the whole comment. Reply from your inbox, and the answer appears in the product.
 
 ## Tested by agents, not by people
 

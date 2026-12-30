@@ -3,7 +3,7 @@
 
 A table of open problems, worst first. Acknowledge one, solve it, then resolve it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/alert-watch.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product that watches several things and has more than one person to look at them
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everybody has seen one before; Copes with one alert or a hundred; Shows at once what nobody has taken yet
 - Costs: One cause can fill the list with many rows; Severity says how bad, not what to do; Needs people to press Acknowledge and Resolve
 - Seen in: PagerDuty, Datadog, Sentry
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/alert-watch/alert-list.html (add `?state=detail`, `?state=many`, `?state=stale`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/alert-watch/previews/alert-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/alert-watch/previews/alert-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/alert-watch/alert-list.html (add `?state=detail`, `?state=many`, `?state=stale`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/alert-watch/previews/alert-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/alert-watch/previews/alert-list-phone.jpg)
 
 ## Anatomy
 
@@ -76,15 +76,15 @@ Each row becomes a card: severity and who handles it, then title and value, then
 
 ## The same job elsewhere
 
-- phone: The same list as cards, with a push message for critical ones. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/)
-- watch: Only critical alerts: one card with the title, the value and Acknowledge. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/notification-centres-on-watch/)
-- terminal: Numbered lines; the number opens one, a acknowledges it. See [Live dashboard in a terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/dashboards-on-terminal/component.json): Four numbered panes fill the terminal: what needs you, all services, a chart and the log of the one you choose. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/dashboards-on-terminal/)
-- panel: Alarms by priority: say you have seen one, pause it with a reason. See [Alarm list on a machine panel](https://mj1618.github.io/handfeel-ui-library/components/panel/notification-centres-on-panel/component.json): Alarms sorted by not seen and priority. Say you have seen one, pause it with a reason, and see what to do. [Demo](https://mj1618.github.io/handfeel-ui-library/components/panel/notification-centres-on-panel/)
+- phone: The same list as cards, with a push message for critical ones. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/)
+- watch: Only critical alerts: one card with the title, the value and Acknowledge. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/)
+- terminal: Numbered lines; the number opens one, a acknowledges it. See [Live dashboard in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/dashboards-on-terminal/component.json): Four numbered panes fill the terminal: what needs you, all services, a chart and the log of the one you choose. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/dashboards-on-terminal/)
+- panel: Alarms by priority: say you have seen one, pause it with a reason. See [Alarm list on a machine panel](https://mj1618.github.io/handfeel-ux-library/components/panel/notification-centres-on-panel/component.json): Alarms sorted by not seen and priority. Say you have seen one, pause it with a reason, and see what to do. [Demo](https://mj1618.github.io/handfeel-ux-library/components/panel/notification-centres-on-panel/)
 
 ## Also consider
 
-- [Alerts grouped by owner](https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch/whose-move.md): Your problems on top, then what others are on, what recovers by itself, and what is coming up.
-- [Alerts grouped by cause](https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch/grouped-by-cause.md): Fourteen alerts become one problem, with its signs listed by time and the first marked.
-- [Queue with reasons](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
-- [Notification inbox page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/inbox-to-work-through.md) in Notification centres: A list with the open item beside it. Mark each one Done or Later.
-- Alternative to [Missing event alert](https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch/did-not-happen.md): Knows when each thing usually arrives, and tells you when one has not come.
+- [Alerts grouped by owner](https://mj1618.github.io/handfeel-ux-library/index/types/alert-watch/whose-move.md): Your problems on top, then what others are on, what recovers by itself, and what is coming up.
+- [Alerts grouped by cause](https://mj1618.github.io/handfeel-ux-library/index/types/alert-watch/grouped-by-cause.md): Fourteen alerts become one problem, with its signs listed by time and the first marked.
+- [Queue with reasons](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
+- [Notification inbox page](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/inbox-to-work-through.md) in Notification centres: A list with the open item beside it. Mark each one Done or Later.
+- Alternative to [Missing event alert](https://mj1618.github.io/handfeel-ux-library/index/types/alert-watch/did-not-happen.md): Knows when each thing usually arrives, and tells you when one has not come.

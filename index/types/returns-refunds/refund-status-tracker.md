@@ -3,7 +3,7 @@
 
 Shows the amount, the card it goes to, the step it is at and the last day it should arrive.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, travel and bookings that refund to cards, where the money takes days and people write to ask.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers "where is my refund?" without an email to support; Names one last day, so people know how long to wait; After that day they have what their bank needs, ready to copy
 - Costs: Nobody can see the money arrive, so the page ends at a date, not at a result; The payment service must report sent, sent back and the bank reference; The bank reference can come days late, or never; It starts after the decision: nothing can be refunded here
 - Seen in: Airbnb, Razorpay, IRS Where’s My Refund
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/refund-status-tracker.html (add `?state=approved`, `?state=two-cards`, `?state=after-the-last-day`, `?state=no-bank-reference`, `?state=sent-back`, `?state=to-account`, `?state=credit`, `?state=charge-removed`, `?state=staff-view`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/previews/refund-status-tracker.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/previews/refund-status-tracker-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/returns-refunds/refund-status-tracker.html (add `?state=approved`, `?state=two-cards`, `?state=after-the-last-day`, `?state=no-bank-reference`, `?state=sent-back`, `?state=to-account`, `?state=credit`, `?state=charge-removed`, `?state=staff-view`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/returns-refunds/previews/refund-status-tracker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/returns-refunds/previews/refund-status-tracker-phone.jpg)
 
 ## Anatomy
 
@@ -89,10 +89,10 @@ One column: title, steps downwards with their dates, statement, button, then the
 
 ## Also consider
 
-- [Self-service return request](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/self-service-return-request.md): The customer picks items, a reason and what they want, and gets a return code at once.
-- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
-- [Order status email](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/order-status-email.md) in Transactional emails: The same email comes at each stage, with the arrival day on top and all stages below.
-- [Order history pages](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.
+- [Self-service return request](https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds/self-service-return-request.md): The customer picks items, a reason and what they want, and gets a return code at once.
+- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
+- [Order status email](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/order-status-email.md) in Transactional emails: The same email comes at each stage, with the arrival day on top and all stages below.
+- [Order history pages](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.
 
 ## Tested by agents, not by people
 

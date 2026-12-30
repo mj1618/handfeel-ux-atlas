@@ -3,7 +3,7 @@
 
 All replies in the order they came, with a bar at the side that jumps in time.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Talks, announcements, project updates and clubs, where the same people come back.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Reads like a talk, and nothing has to be explained; All new posts with one press, together at the end; Works without votes or anybody who sorts
 - Costs: The result of the advice stands 28 posts below it, a link away; Two talks at once run through each other; A newcomer has to read a lot: 7 screens for 38 posts, 11 on a phone
 - Seen in: Discourse (topic with a timeline), Most forum software
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/chronological-thread.html (add `?state=returning`, `?state=long`, `?state=closed`, `?state=not-sent`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/chronological-thread.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/discussion-pages/previews/chronological-thread-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/discussion-pages/chronological-thread.html (add `?state=returning`, `?state=long`, `?state=closed`, `?state=not-sent`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/discussion-pages/previews/chronological-thread.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/discussion-pages/previews/chronological-thread-phone.jpg)
 
 ## Anatomy
 
@@ -86,17 +86,17 @@ The bar becomes a strip at the bottom: "#12 of 38" and Reply, with a thin line f
 
 - phone: Same page; the bar in time becomes a number at the bottom that opens a sheet.
 - email: Each reply as a mail; an answer to it is posted in the thread.
-- watch: Only replies to you, one at a time, with ready answers. See [Inbox on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/)
+- watch: Only replies to you, one at a time, with ready answers. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/)
 - voice: "Nine new replies." They are read in order; say "next", "again" or "answer".
 
 ## Also consider
 
-- [Nested replies](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/nested-replies.md): Each reply is indented under the post it answers, and branches fold away.
-- [Summary on top](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/summarised-discussion.md): A short summary with links to the posts comes first, the discussion follows.
-- [Channel message list](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/channel-message-list.md) in Conversations and threads: One row per message, all on the left, with name and time.
-- Alternative to [Comment thread](https://mj1618.github.io/handfeel-ui-library/index/types/comments/under-the-record.md) in Comments and mentions: A list of comments under the page, oldest first, with one level of replies.
-- Alternative to [Comment box, for members and guests](https://mj1618.github.io/handfeel-ui-library/index/types/comments/comment-box.md) in Comments and mentions: One line that opens into a text box with Comment and Cancel. Guests add their name below it.
-- Alternative to [Report dialog](https://mj1618.github.io/handfeel-ui-library/index/types/content-moderation/report-dialog.md) in Reporting and moderating content: Report in the post’s menu: choose a reason, send, and hide or block at once.
+- [Nested replies](https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages/nested-replies.md): Each reply is indented under the post it answers, and branches fold away.
+- [Summary on top](https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages/summarised-discussion.md): A short summary with links to the posts comes first, the discussion follows.
+- [Channel message list](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/channel-message-list.md) in Conversations and threads: One row per message, all on the left, with name and time.
+- Alternative to [Comment thread](https://mj1618.github.io/handfeel-ux-library/index/types/comments/under-the-record.md) in Comments and mentions: A list of comments under the page, oldest first, with one level of replies.
+- Alternative to [Comment box, for members and guests](https://mj1618.github.io/handfeel-ux-library/index/types/comments/comment-box.md) in Comments and mentions: One line that opens into a text box with Comment and Cancel. Guests add their name below it.
+- Alternative to [Report dialog](https://mj1618.github.io/handfeel-ux-library/index/types/content-moderation/report-dialog.md) in Reporting and moderating content: Report in the post’s menu: choose a reason, send, and hide or block at once.
 
 ## Tested by agents, not by people
 

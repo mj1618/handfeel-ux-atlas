@@ -3,7 +3,7 @@
 
 Lock a shared screen, and unlock it or switch person with four digits.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery.md
 Rebuild it with the product's own components. 
 
 - Best for: Tills, front desks, wards and workshops, where several people share one signed-in computer.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Back at work in about two seconds; Everybody acts under their own name; Half-done work waits for the person who started it; Quick enough that people do lock
 - Costs: Four digits are weak, so a full sign-in must come first each day; PINs get shared and watched; The app has to keep several people's open work apart; Useless on a personal device
 - Seen in: Shopify POS, Ovation POS
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/quick-lock.html (add `?state=wrong-pin`, `?state=someone-else`, `?state=too-many-tries`, `?state=unlocked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/quick-lock.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/quick-lock-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/account-recovery/quick-lock.html (add `?state=wrong-pin`, `?state=someone-else`, `?state=too-many-tries`, `?state=unlocked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/account-recovery/previews/quick-lock.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/account-recovery/previews/quick-lock-phone.jpg)
 
 ## Anatomy
 
@@ -81,17 +81,17 @@ The clock shrinks to a bar on top, and the pad gets the space, with keys 76 by 5
 ## The same job elsewhere
 
 - tablet: The most common home for it: a till on a stand, with the pad under the thumb and a badge tapped on the back.
-- phone: On a phone a drawn pattern or a fingerprint does the job. There is one owner, so no staff list. See [Pattern Unlock Grid](https://mj1618.github.io/handfeel-ui-library/components/phone/pattern-unlock-grid/component.json): Draw one line through nine dots to open a photo vault, or set a new pattern while the dots you can reach light up. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/pattern-unlock-grid/)
+- phone: On a phone a drawn pattern or a fingerprint does the job. There is one owner, so no staff list. See [Pattern Unlock Grid](https://mj1618.github.io/handfeel-ux-library/components/phone/pattern-unlock-grid/component.json): Draw one line through nine dots to open a photo vault, or set a new pattern while the dots you can reach light up. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/pattern-unlock-grid/)
 - kiosk: A hidden corner press opens the staff PIN, so that customers never see it.
 
 ## Also consider
 
-- [Session timeout warning](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/about-to-sign-out.md): A countdown asks if you are still there before it signs you out.
-- [Account chooser](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/pick-your-account.md) in Sign-in: Pick your name from the accounts on this device, then enter your password or PIN.
-- [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
-- Alternative to [Active sessions list](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
-- Alternative to [Step-up authentication](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/just-before-it-matters.md) in Second factor and extra checks: A dialog asks you to confirm it is you, only when you do something risky.
-- Alternative to [Signed out](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages/signed-out.md) in Sign-in messages: link sent, expired, locked, failed: Confirms that you are out, says why, and offers Sign in again.
+- [Session timeout warning](https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery/about-to-sign-out.md): A countdown asks if you are still there before it signs you out.
+- [Account chooser](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/pick-your-account.md) in Sign-in: Pick your name from the accounts on this device, then enter your password or PIN.
+- [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-library/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
+- Alternative to [Active sessions list](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
+- Alternative to [Step-up authentication](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/just-before-it-matters.md) in Second factor and extra checks: A dialog asks you to confirm it is you, only when you do something risky.
+- Alternative to [Signed out](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-messages/signed-out.md) in Sign-in messages: link sent, expired, locked, failed: Confirms that you are out, says why, and offers Sign in again.
 
 ## Tested by agents, not by people
 

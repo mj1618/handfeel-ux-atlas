@@ -3,7 +3,7 @@
 
 The line changes colour exactly where it goes past a limit, or below zero.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/chart-parts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bank balance, stock, temperature, response time, profit and loss: one line with one clear limit
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Bad stretches stand out before any number is read; Shows how long and how often, not only whether; The filled form shows how much is missing
 - Costs: One line only; Colour needs help from thickness and words
 - Seen in: Grafana, SmoothUI, amCharts
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/chart-parts/threshold-coloured-line.html (add `?state=filled-area`, `?state=profit-and-loss`, `?state=never-below`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/chart-parts/previews/threshold-coloured-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/chart-parts/previews/threshold-coloured-line-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/threshold-coloured-line.html (add `?state=filled-area`, `?state=profit-and-loss`, `?state=never-below`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/previews/threshold-coloured-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/previews/threshold-coloured-line-phone.jpg)
 
 ## Anatomy
 
@@ -69,12 +69,12 @@ The figure, the choice and the limit stand in three rows. Only stretches of 6 da
 
 ## The same job elsewhere
 
-- watch: Red stretch in the small line, the days below as text. See [Trend chart on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/trend-charts-on-watch/component.json): Read ahead or behind in words above a small line, then turn the crown to go from point to point. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/trend-charts-on-watch/)
-- phone: The same line, with a notice when it crosses the limit. See [Trend chart on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/trend-charts-on-phone/component.json): Swipe the chart to go back a week, month or year. Rest a finger on it to read one day in the headline. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/trend-charts-on-phone/)
-- home: Temperature line that turns colour outside the range. See [Trend chart on a home display](https://mj1618.github.io/handfeel-ui-library/components/home/trend-charts-on-home/component.json): See the last 24 hours at home against a comfortable band, and turn the dial back to any time. [Demo](https://mj1618.github.io/handfeel-ui-library/components/home/trend-charts-on-home/)
+- watch: Red stretch in the small line, the days below as text. See [Trend chart on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/trend-charts-on-watch/component.json): Read ahead or behind in words above a small line, then turn the crown to go from point to point. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/trend-charts-on-watch/)
+- phone: The same line, with a notice when it crosses the limit. See [Trend chart on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/trend-charts-on-phone/component.json): Swipe the chart to go back a week, month or year. Rest a finger on it to read one day in the headline. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/trend-charts-on-phone/)
+- home: Temperature line that turns colour outside the range. See [Trend chart on a home display](https://mj1618.github.io/handfeel-ux-library/components/home/trend-charts-on-home/component.json): See the last 24 hours at home against a comfortable band, and turn the dial back to any time. [Demo](https://mj1618.github.io/handfeel-ux-library/components/home/trend-charts-on-home/)
 
 ## Also consider
 
-- [Goal, limit or average line](https://mj1618.github.io/handfeel-ui-library/index/types/chart-legends-tooltips/goal-line.md) in Chart legends, tooltips and goal lines: A named line across the chart shows what reached the goal and what did not.
-- [Meters and gauges](https://mj1618.github.io/handfeel-ui-library/index/types/meters-gauges.md): Show how full, how far or how healthy something is against a limit or a goal.
-- [Shaded periods on a chart](https://mj1618.github.io/handfeel-ui-library/index/types/chart-parts/shaded-periods.md): Named bands behind the line mark sales, outages or weekends; drag to mark one yourself.
+- [Goal, limit or average line](https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips/goal-line.md) in Chart legends, tooltips and goal lines: A named line across the chart shows what reached the goal and what did not.
+- [Meters and gauges](https://mj1618.github.io/handfeel-ux-library/index/types/meters-gauges.md): Show how full, how far or how healthy something is against a limit or a goal.
+- [Shaded periods on a chart](https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts/shaded-periods.md): Named bands behind the line mark sales, outages or weekends; drag to mark one yourself.

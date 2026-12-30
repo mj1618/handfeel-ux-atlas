@@ -3,7 +3,7 @@
 
 Drop photos in. Each becomes a filled-in draft that you correct and put on sale.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Second-hand, handmade and small shops that add many different things and take the photos anyway.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Starts with what people have in their hand; Correcting is quicker than writing; Many products in one round
 - Costs: Suggestions look right even when they are wrong; A photo does not show material, size or fit; Costs money for each photo and needs a way out when it fails
 - Seen in: eBay
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/photo-first.html (add `?state=start`, `?state=reading`, `?state=corrected`, `?state=not-recognised`, `?state=all-done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/previews/photo-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/previews/photo-first-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/product-editors/photo-first.html (add `?state=start`, `?state=reading`, `?state=corrected`, `?state=not-recognised`, `?state=all-done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/product-editors/previews/photo-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/product-editors/previews/photo-first-phone.jpg)
 
 ## Anatomy
 
@@ -80,16 +80,16 @@ The photo on top, small photos in a row that scrolls, the fields below, and the 
 - phone: The natural home: camera, check, next.
 - tablet: On a stand at a photo table, with the form beside the picture.
 - glasses: Look at the thing, say the price, check later at a desk.
-- desktop: The same for receipts and bills. See [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
+- desktop: The same for receipts and bills. See [File uploads](https://mj1618.github.io/handfeel-ux-library/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
 
 ## Also consider
 
-- [Quick add product](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/quick-add-row.md): A row above the product list. Type a name and a price, press Enter, type the next.
-- [Duplicate and edit the differences](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/copy-and-change.md): Copy a similar product, then see what must differ and what still fits the old one.
-- [Step-by-step product form](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/category-first-steps.md): Choose the category first. It decides which details the next steps ask for.
-- [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
-- Alternative to [Photo first, filled in for you](https://mj1618.github.io/handfeel-ui-library/index/types/selling-forms/photo-first-listing.md) in Selling something: Take a photo. Title, category, text and price are written for you to check.
-- Alternative to [Image slots with crop](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/image-slots-with-crop.md) in File uploads: Named places show which photos you need; crop, swap or replace each in place.
+- [Quick add product](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors/quick-add-row.md): A row above the product list. Type a name and a price, press Enter, type the next.
+- [Duplicate and edit the differences](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors/copy-and-change.md): Copy a similar product, then see what must differ and what still fits the old one.
+- [Step-by-step product form](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors/category-first-steps.md): Choose the category first. It decides which details the next steps ask for.
+- [File uploads](https://mj1618.github.io/handfeel-ux-library/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
+- Alternative to [Photo first, filled in for you](https://mj1618.github.io/handfeel-ux-library/index/types/selling-forms/photo-first-listing.md) in Selling something: Take a photo. Title, category, text and price are written for you to check.
+- Alternative to [Image slots with crop](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/image-slots-with-crop.md) in File uploads: Named places show which photos you need; crop, swap or replace each in place.
 
 ## Tested by agents, not by people
 

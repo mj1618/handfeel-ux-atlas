@@ -127,7 +127,7 @@ export function literalColours(html) {
 }
 
 export function checkVariantFile(v, { fail, warn }) {
-  const html = readFileSync(path.join(ROOT, v.file), 'utf8').replace(/<!--(?!\s*handfeel(?:-ui-library)?:)[\s\S]*?-->/g, '');
+  const html = readFileSync(path.join(ROOT, v.file), 'utf8').replace(/<!--(?!\s*handfeel(?:-u[ix]-library)?:)[\s\S]*?-->/g, '');
   const at = NEEDED.map((k) => html.search(new RegExp(`(?:href|src)\\s*=\\s*["']${k.replaceAll('.', '\\.')}["']`)));
   NEEDED.forEach((k, i) => { if (at[i] < 0) fail(`must load ${k}`); });
   if (at[0] >= 0 && at[1] >= 0 && at[2] >= 0 && !(at[0] < at[1] && at[1] < at[2])) fail('kit styles must load in the order tokens.css, themes.css, ui.css');

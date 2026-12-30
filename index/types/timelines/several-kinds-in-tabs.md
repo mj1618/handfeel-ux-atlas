@@ -3,7 +3,7 @@
 
 Tabs show only messages, orders, money or files, and keep your place in time.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/timelines.md
 Rebuild it with the product's own components. 
 
 - Best for: Long customer or patient histories with three to six kinds of events.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One press on Money shows only payments and invoices; Counts show what there is before you press; You stay in July when you change the tab
 - Costs: The bar on top takes 100 px all the time; What was bought and whether it was paid are on two tabs; Keeping the place needs exact scroll handling
 - Seen in: HubSpot records
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/several-kinds-in-tabs.html (add `?state=messages`, `?state=money`, `?state=files`, `?state=no-files`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/several-kinds-in-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/several-kinds-in-tabs-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/timelines/several-kinds-in-tabs.html (add `?state=messages`, `?state=money`, `?state=files`, `?state=no-files`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/timelines/previews/several-kinds-in-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/timelines/previews/several-kinds-in-tabs-phone.jpg)
 
 ## Anatomy
 
@@ -77,12 +77,12 @@ The tabs scroll sideways and the last one is cut off to show it. Date and time s
 
 ## Also consider
 
-- [Activity timeline with notes](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/newest-first-with-notes.md): A box on top adds your note or call to the same line as the system events.
-- [Timeline with collapsed repeats](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/repeats-folded.md): The same event many times in a row becomes one line with a count.
-- [Tabbed record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
-- [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
-- [Horizontal tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
-- Alternative to [Record history panel](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/record-history-panel.md) in Change history and audit logs: A panel beside the record lists each save: who, when, and every old and new value.
+- [Activity timeline with notes](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/newest-first-with-notes.md): A box on top adds your note or call to the same line as the system events.
+- [Timeline with collapsed repeats](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/repeats-folded.md): The same event many times in a row becomes one line with a count.
+- [Tabbed record page](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
+- [Filters](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
+- [Horizontal tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
+- Alternative to [Record history panel](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/record-history-panel.md) in Change history and audit logs: A panel beside the record lists each save: who, when, and every old and new value.
 
 ## Tested by agents, not by people
 

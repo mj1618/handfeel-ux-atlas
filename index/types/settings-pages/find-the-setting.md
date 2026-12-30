@@ -3,7 +3,7 @@
 
 Type a word, see matching settings with their values, and jump to the right row.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: More than about 40 settings, and people who know what they want but not where it is.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No need to know how settings are sorted; Shows the current value without opening anything; Searches without a result tell you which names are wrong
 - Costs: Needs a list of synonyms for every setting: without “send back”, Return window was not found; Every name has to make sense alone; People who do not know that a setting exists still need a list or a menu; Changes count at once, so every field needs its own check
 - Seen in: Visual Studio Code (settings editor), SAP user settings dialog (optional search)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/find-the-setting.html (add `?state=all-settings`, `?state=found`, `?state=none`, `?state=saved`, `?state=save-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/find-the-setting.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/find-the-setting-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/settings-pages/find-the-setting.html (add `?state=all-settings`, `?state=found`, `?state=none`, `?state=saved`, `?state=save-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/settings-pages/previews/find-the-setting.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/settings-pages/previews/find-the-setting-phone.jpg)
 
 ## Anatomy
 
@@ -78,18 +78,18 @@ The box stays under the top bar and does not open the keyboard by itself. The li
 ## The same job elsewhere
 
 - phone: A search field on top of the topic list; the result opens the screen with the row marked.
-- desktop: The same search inside the command menu of the app: type “return window” from anywhere and land on the row. See [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
+- desktop: The same search inside the command menu of the app: type “return window” from anywhere and land on the row. See [Global search in the top bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - voice: “Change how long customers can return things”: the same synonyms lead to the setting; it says the value and asks for the new one.
 - tv: Search by voice, because typing with a remote is slow. Otherwise a short menu serves better.
 
 ## Also consider
 
-- [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md): Topics at the side, one page of fields each, and a save bar when something changed.
-- [Settings list with current values](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/rows-that-show-the-value.md): Each row shows what a setting is set to now. Press it to change that one thing.
-- [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
-- [Search with autosuggest](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/suggests-as-you-type.md) in Search and results: A panel under the field suggests searches and shows top products as you type.
-- [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/click-the-preview.md): See the real invoice or email, and click any part of it to change its settings.
-- Alternative to [Search the settings](https://mj1618.github.io/handfeel-ui-library/index/types/side-panels/search-the-settings.md) in Properties and side panels: Type a word above the list and only the matching settings stay.
+- [Settings with side menu](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/menu-and-page.md): Topics at the side, one page of fields each, and a save bar when something changed.
+- [Settings list with current values](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/rows-that-show-the-value.md): Each row shows what a setting is set to now. Press it to change that one thing.
+- [Global search in the top bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
+- [Search with autosuggest](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes/suggests-as-you-type.md) in Search and results: A panel under the field suggests searches and shows top products as you type.
+- [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/click-the-preview.md): See the real invoice or email, and click any part of it to change its settings.
+- Alternative to [Search the settings](https://mj1618.github.io/handfeel-ux-library/index/types/side-panels/search-the-settings.md) in Properties and side panels: Type a word above the list and only the matching settings stay.
 
 ## Tested by agents, not by people
 

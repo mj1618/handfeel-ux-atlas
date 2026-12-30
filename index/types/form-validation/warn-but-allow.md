@@ -3,7 +3,7 @@
 
 An unusual value gets a warning with two buttons: change it or keep it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-validation.md
 Rebuild it with the product's own components. 
 
 - Best for: Values that are odd but possible: amounts, prices, dates, quantities.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Catches a slipped zero without blocking the rare true case; The yes is written down with a name; No dialog in the way
 - Costs: You need to know what is usual; One more press for people who meant it; Loses its force when it comes too often
 - Seen in: IBM Carbon: a warning state beside the error state, Cloudscape (AWS): warning text on a form field
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/warn-but-allow.html (add `?state=kept`, `?state=two-warnings`, `?state=error`, `?state=clean`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/warn-but-allow.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/warn-but-allow-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-validation/warn-but-allow.html (add `?state=kept`, `?state=two-warnings`, `?state=error`, `?state=clean`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-validation/previews/warn-but-allow.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-validation/previews/warn-but-allow-phone.jpg)
 
 ## Anatomy
 
@@ -78,20 +78,20 @@ The last bills come above the form. The box is as wide as the field and its two 
 
 ## The same job elsewhere
 
-- phone: A dose that differs from the suggested one can be given, after seeing why and confirming it. See [Explained Dose Calculator](https://mj1618.github.io/handfeel-ui-library/components/phone/insulin-dose-calculator/component.json): Enter carbs and glucose, see exactly why a dose is suggested, override it, then confirm, start and cancel delivery. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/insulin-dose-calculator/)
+- phone: A dose that differs from the suggested one can be given, after seeing why and confirming it. See [Explained Dose Calculator](https://mj1618.github.io/handfeel-ux-library/components/phone/insulin-dose-calculator/component.json): Enter carbs and glucose, see exactly why a dose is suggested, override it, then confirm, start and cancel delivery. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/insulin-dose-calculator/)
 - kiosk: One full-screen question with the figure in large type and two equal buttons: 1 ticket, 10 tickets.
 - voice: Say the figure back with the comparison and wait for yes: That is ten times your usual. Shall I?.
 
 ## Also consider
 
-- [Partial submit with held rows](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/hold-only-the-doubtful.md): Good rows are sent; the few that look wrong wait in a list for your answer.
-- [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md): The message appears under a field when you leave it, and goes once it is right.
-- [Cross-field validation](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/rules-between-fields.md): When two fields clash, one message joins both and offers ways to settle it.
-- [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
-- [Duplicate check while creating](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/duplicate-check.md): Existing records that match appear beside the form as you type. Pick one instead.
-- Alternative to [Confirm only when unusual](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/ask-only-when-unusual.md) in Confirmations and undo: Ordinary deletions go at once. It asks only when something is unusual, and shows what.
-- Alternative to [Address verification](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/suggested-correction.md) in Address and place fields: After Continue, the corrected address stands beside yours, with the changes marked.
-- Alternative to [Interruption page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/interruption-page.md) in Confirmations and undo: A full page in another colour says one thing. One button goes on, a link goes back.
+- [Partial submit with held rows](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/hold-only-the-doubtful.md): Good rows are sent; the few that look wrong wait in a list for your answer.
+- [Inline validation on blur](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/beside-each-field.md): The message appears under a field when you leave it, and goes once it is right.
+- [Cross-field validation](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/rules-between-fields.md): When two fields clash, one message joins both and offers ways to settle it.
+- [Confirmations and undo](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations.md): Delete or cancel something without losing the wrong thing.
+- [Duplicate check while creating](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/duplicate-check.md): Existing records that match appear beside the form as you type. Pick one instead.
+- Alternative to [Confirm only when unusual](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/ask-only-when-unusual.md) in Confirmations and undo: Ordinary deletions go at once. It asks only when something is unusual, and shows what.
+- Alternative to [Address verification](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/suggested-correction.md) in Address and place fields: After Continue, the corrected address stands beside yours, with the changes marked.
+- Alternative to [Interruption page](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/interruption-page.md) in Confirmations and undo: A full page in another colour says one thing. One button goes on, a link goes back.
 
 ## Tested by agents, not by people
 

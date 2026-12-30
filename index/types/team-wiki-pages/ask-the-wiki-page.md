@@ -3,7 +3,7 @@
 
 Ask a question. The answer is on the left, the page it comes from is marked on the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Hundreds of pages, people in a hurry, and questions whose answer is spread over two or three pages
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody has to know where something is written; Joins lines from several pages into one answer; The source stands beside it, with the line marked; Questions without an answer show what is missing in the wiki
 - Costs: Only as good as the pages behind it; People stop reading the page, and miss the exception below it; A wait of a second or more, and a cost for each question; You learn nothing about what else is there, and questions about changes get no answer
 - Seen in: Notion, Guru
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/ask-the-wiki-page.html (add `?state=two-pages-disagree`, `?state=nothing-written`, `?state=start`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/previews/ask-the-wiki-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/previews/ask-the-wiki-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/team-wiki-pages/ask-the-wiki-page.html (add `?state=two-pages-disagree`, `?state=nothing-written`, `?state=start`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/team-wiki-pages/previews/ask-the-wiki-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/team-wiki-pages/previews/ask-the-wiki-page-phone.jpg)
 
 ## Anatomy
 
@@ -86,19 +86,19 @@ Only the answer. A number or a source row opens the page over the full width at 
 ## The same job elsewhere
 
 - phone: The same, with the source over the full width. A microphone in the field helps in a warehouse.
-- phone: Asked aloud with full hands. The answer is spoken and can be interrupted. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/)
+- phone: Asked aloud with full hands. The answer is spoken and can be interrupted. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/)
 - watch: One spoken question, one sentence back, "Open on phone" for the page.
-- desktop: Where answers are turned into pages, show which words came from a person and which from a machine. See [Ink Authorship Notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/ink-authorship-notes/component.json): Meeting notes that keep your words in dark ink and AI words in grey, with a lens on each line to see its source. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/ink-authorship-notes/)
+- desktop: Where answers are turned into pages, show which words came from a person and which from a machine. See [Ink Authorship Notes](https://mj1618.github.io/handfeel-ux-library/components/desktop/ink-authorship-notes/component.json): Meeting notes that keep your words in dark ink and AI words in grey, with a lens on each line to see its source. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/ink-authorship-notes/)
 
 ## Also consider
 
-- [Search across documents with AI](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/ask-the-whole-archive.md) in AI answers and sources: One question reads every document and shows how many say what. Press a number to read them.
-- [AI command bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
-- [Search-first help centre](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/ask-first.md) in Help centres, articles and portals: One large search field on top; the best answer appears in full while you type.
-- [AI answer above results](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/answer-above-results.md) in Search results pages: Ask a question: a short written answer with its sources stands above the list.
-- [Wiki home by topic](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/handbook-home-by-topic.md): A front page with one search field and eight topics, each with its most-read pages.
-- Alternative to [Chat with your documents](https://mj1618.github.io/handfeel-ui-library/index/types/ai-screen/chat-with-your-documents.md) in AI product pages: Ask your own files; each answer opens the exact sentence it comes from, on its page, beside it.
-- Alternative to [Who to ask, by topic](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/who-to-ask-by-topic.md) in Staff directories and org charts: A list of everyday questions; each shows the one person to ask today and how.
+- [Search across documents with AI](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/ask-the-whole-archive.md) in AI answers and sources: One question reads every document and shows how many say what. Press a number to read them.
+- [AI command bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
+- [Search-first help centre](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/ask-first.md) in Help centres, articles and portals: One large search field on top; the best answer appears in full while you type.
+- [AI answer above results](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/answer-above-results.md) in Search results pages: Ask a question: a short written answer with its sources stands above the list.
+- [Wiki home by topic](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages/handbook-home-by-topic.md): A front page with one search field and eight topics, each with its most-read pages.
+- Alternative to [Chat with your documents](https://mj1618.github.io/handfeel-ux-library/index/types/ai-screen/chat-with-your-documents.md) in AI product pages: Ask your own files; each answer opens the exact sentence it comes from, on its page, beside it.
+- Alternative to [Who to ask, by topic](https://mj1618.github.io/handfeel-ux-library/index/types/people-directories/who-to-ask-by-topic.md) in Staff directories and org charts: A list of everyday questions; each shows the one person to ask today and how.
 
 ## Tested by agents, not by people
 

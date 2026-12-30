@@ -3,7 +3,7 @@
 
 Each service has a row of 90 daily bars; press a day to read what went wrong.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/status-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Buyers, auditors and customers with a contract who want to know how reliable you are.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows the whole record at one look, which is easier to trust than a claim; Repeated trouble with one service stands out; Fills itself from monitoring; Every bad day explains itself
 - Costs: A problem of 24 minutes looks like a lost day; A percentage needs the rule behind it; On a phone only 30 days fit: anything older needs a second press; Little help to somebody who has trouble now
 - Seen in: GitHub Status, Statuspage, Slack Status (as month calendars)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/uptime-history-page.html (add `?state=day-open`, `?state=thirty-days`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/previews/uptime-history-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/previews/uptime-history-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/status-pages/uptime-history-page.html (add `?state=day-open`, `?state=thirty-days`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/status-pages/previews/uptime-history-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/status-pages/previews/uptime-history-page-phone.jpg)
 
 ## Anatomy
 
@@ -91,11 +91,11 @@ Starts with 30 days. Name and percentage stand above a strip of 44 px. A finger 
 
 ## Also consider
 
-- [Overall status with component list](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/overall-status-with-component-list.md): One sentence says how things are; below it, a line for each service with its state.
-- [Year planner](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/year-planner.md) in Calendars: Twelve months in twelve rows, with a bar for everything that lasts days or weeks.
-- [Basic vertical timeline](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/vertical-timeline.md) in Activity and timelines: Events run down a line, each with what happened and when.
-- Alternative to [Security section with certificates](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/security-and-certificates.md) in Testimonials and social proof: A row of certificate marks; press one to see what it covers. Four short safety answers below.
-- Alternative to [Stats strip with sources](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/figures-that-hold.md) in Testimonials and social proof: Four large figures in a row; press "How we count" to see what each one is based on.
+- [Overall status with component list](https://mj1618.github.io/handfeel-ux-library/index/types/status-pages/overall-status-with-component-list.md): One sentence says how things are; below it, a line for each service with its state.
+- [Year planner](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/year-planner.md) in Calendars: Twelve months in twelve rows, with a bar for everything that lasts days or weeks.
+- [Basic vertical timeline](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/vertical-timeline.md) in Activity and timelines: Events run down a line, each with what happened and when.
+- Alternative to [Security section with certificates](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/security-and-certificates.md) in Testimonials and social proof: A row of certificate marks; press one to see what it covers. Four short safety answers below.
+- Alternative to [Stats strip with sources](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections/figures-that-hold.md) in Testimonials and social proof: Four large figures in a row; press "How we count" to see what each one is based on.
 
 ## Tested by agents, not by people
 

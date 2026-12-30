@@ -3,7 +3,7 @@
 
 Lists what the product cannot run without; for each, add one that fits or say you have it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/related-products.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/related-products.md
 Rebuild it with the product's own components. 
 
 - Best for: Tools without a battery, printers without ink, lights without bulbs, locks, sensors and software that need a base.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No box at home that cannot be used, and fewer returns; People who own the part are not sold a second one; The true price is known before the basket, and one part can be swapped later
 - Costs: Two more questions before buying, five presses for somebody who owns the battery; Needs exact data on what fits what, also for old models; Shows the higher, true price before the basket
 - Seen in: Bechtle (required accessories before adding to basket)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/required-accessory-check.html (add `?state=complete`, `?state=has-one`, `?state=does-not-fit`, `?state=known-from-orders`, `?state=sold-out`, `?state=asked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/previews/required-accessory-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/previews/required-accessory-check-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/related-products/required-accessory-check.html (add `?state=complete`, `?state=has-one`, `?state=does-not-fit`, `?state=known-from-orders`, `?state=sold-out`, `?state=asked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/related-products/previews/required-accessory-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/related-products/previews/required-accessory-check-phone.jpg)
 
 ## Anatomy
 
@@ -89,11 +89,11 @@ Low picture on top, then the needs one below the other. Result, total and button
 
 ## Also consider
 
-- [Frequently bought together](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/frequently-bought-together.md): This product plus two or three others with tick boxes, one total and one button.
-- [Specification-first product page](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/specification-first-product-page.md) in Product pages: Measurements, a fit check and documents come first. The picture is small.
-- [Product configurator](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/product-configurator.md) in Product pages: Build it from parts. The picture and price change with every choice.
-- [Basket add-ons](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/basket-add-ons.md): Up to three small extras under a line in the basket, each added with one press.
-- Alternative to [Shop by what you own](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/shop-by-what-you-own.md) in Product lists and shop filters: Say once which lamp, car or printer you have. Every list then shows what fits it.
+- [Frequently bought together](https://mj1618.github.io/handfeel-ux-library/index/types/related-products/frequently-bought-together.md): This product plus two or three others with tick boxes, one total and one button.
+- [Specification-first product page](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/specification-first-product-page.md) in Product pages: Measurements, a fit check and documents come first. The picture is small.
+- [Product configurator](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/product-configurator.md) in Product pages: Build it from parts. The picture and price change with every choice.
+- [Basket add-ons](https://mj1618.github.io/handfeel-ux-library/index/types/related-products/basket-add-ons.md): Up to three small extras under a line in the basket, each added with one press.
+- Alternative to [Shop by what you own](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/shop-by-what-you-own.md) in Product lists and shop filters: Say once which lamp, car or printer you have. Every list then shows what fits it.
 
 ## Tested by agents, not by people
 

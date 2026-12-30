@@ -5,7 +5,7 @@ Separate groups in a list, form or page without adding noise.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 6 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: divider, separator, horizontal rule, hr, line, section break, rule, spacer, whitespace, or divider, date separator, day divider, unread marker, new messages line, show more divider, insert row line.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -32,32 +32,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Line divider (`line-divider`)
 
 A thin line between two groups, across or upright. Best for: Rows in a list, two groups in a card, groups of buttons in a toolbar. Avoid when: A heading and space already separate the groups.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dividers/line-divider.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/dividers/previews/line-divider.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/dividers/previews/line-divider-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/dividers/line-divider.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/dividers/line-divider.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/previews/line-divider.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/previews/line-divider-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/line-divider.html)
 
 ### 2. Space only (`space-only`)
 
 Groups are far apart, things in a group are close. No line at all. Best for: Forms, settings and pages with a heading for each group. Avoid when: Dense tables and long lists where every pixel counts.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dividers/space-only.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/dividers/previews/space-only.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/dividers/previews/space-only-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/dividers/space-only.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/dividers/space-only.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/previews/space-only.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/previews/space-only-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/space-only.html)
 
 ### 3. Date divider (`date-divider`)
 
 The day stands once on a line between the rows, and stays in view as you scroll. Best for: Messages, payments, activity and visits in time order. Avoid when: Most days have only one row: then put the date in the row.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dividers/date-divider.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/dividers/previews/date-divider.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/dividers/previews/date-divider-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/dividers/date-divider.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/dividers/date-divider.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/previews/date-divider.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/previews/date-divider-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/date-divider.html)
 
 ### 4. Divider with label (`divider-with-label`)
 
 A line with a word on it, such as "or", or the name of the next group. Best for: Two ways to sign in or pay, and lists with two or three named groups. Avoid when: The groups are long or many: use real headings with space.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dividers/divider-with-label.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/dividers/previews/divider-with-label.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/dividers/previews/divider-with-label-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/dividers/divider-with-label.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/dividers/divider-with-label.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/previews/divider-with-label.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/previews/divider-with-label-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/divider-with-label.html)
 
 ### 5. Divider with a button (`divider-with-button`)
 
 A line with a button on it: show the rows left out here, or add one here. Best for: Long histories with a quiet middle, and lists where the order matters. Avoid when: The rest of the list is simply below: use a load more button.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dividers/divider-with-button.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/dividers/previews/divider-with-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/dividers/previews/divider-with-button-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/dividers/divider-with-button.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/dividers/divider-with-button.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/previews/divider-with-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/previews/divider-with-button-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/divider-with-button.html)
 
 ### 6. Unread divider (`unread-line`)
 
 A coloured line above the first new message, and a button that takes you to it. Best for: Conversations, comments and activity that people leave and come back to. Avoid when: The list is a to-do list: mark each row as unread instead.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dividers/unread-line.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/dividers/previews/unread-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/dividers/previews/unread-line-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/dividers/unread-line.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/dividers/unread-line.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/previews/unread-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/previews/unread-line-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/unread-line.html)
 
 ## Pitfalls
 
@@ -72,6 +72,6 @@ A coloured line above the first new message, and a button that takes you to it. 
 
 ## Often used with it
 
-[Conversations and threads](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Transaction history pages](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md), [Cards and containers](https://mj1618.github.io/handfeel-ui-library/index/types/cards.md), [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [Page layouts, grids and sections](https://mj1618.github.io/handfeel-ui-library/index/types/page-layouts.md)
+[Conversations and threads](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads.md), [Form layouts](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts.md), [Settings pages](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md), [Sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages.md), [Transaction history pages](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-library/index/types/change-history.md), [Cards and containers](https://mj1618.github.io/handfeel-ux-library/index/types/cards.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists.md), [Menus](https://mj1618.github.io/handfeel-ux-library/index/types/menus.md), [Page layouts, grids and sections](https://mj1618.github.io/handfeel-ux-library/index/types/page-layouts.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=dividers. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/dividers.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=dividers. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/dividers.json

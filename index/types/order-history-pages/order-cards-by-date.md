@@ -3,7 +3,7 @@
 
 One card per order, newest first, with pictures, arrival day and its next action.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops where people order a few times a year and recognise things by picture
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Recognised by picture and date, without a number; Every order carries its own actions, so nothing has to be opened; Works for one order and for a failed or late one alike
 - Costs: Only two or three orders fit on a screen; An older open order can slip below newer finished ones; One product alone needs the order opened, the button on the card takes them all
 - Seen in: Amazon, Shops in Baymard's collection of order overviews
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/order-cards-by-date.html (add `?state=late`, `?state=none`, `?state=could-not-load`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/previews/order-cards-by-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/previews/order-cards-by-date-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/order-history-pages/order-cards-by-date.html (add `?state=late`, `?state=none`, `?state=could-not-load`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-history-pages/previews/order-cards-by-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-history-pages/previews/order-cards-by-date-phone.jpg)
 
 ## Anatomy
 
@@ -80,20 +80,20 @@ Cards in one column. The total stands beside the date, number and buyer below. T
 
 ## The same job elsewhere
 
-- phone: In an app the cards become rows with one picture and the status. Pull down searches, and the order opens as a page. See [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
-- tablet: Cards at the left, the chosen order open at the right instead of a drawer. See [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
-- email: Each order mail links to that one order, not to the list. See [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md) in Order confirmation and thank-you pages: The thank-you page later shows packing, shipping and delivery at the same address.
+- phone: In an app the cards become rows with one picture and the status. Pull down searches, and the order opens as a page. See [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- tablet: Cards at the left, the chosen order open at the right instead of a drawer. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- email: Each order mail links to that one order, not to the list. See [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md) in Order confirmation and thank-you pages: The thank-you page later shows packing, shipping and delivery at the same address.
 - voice: "Your last order arrives tomorrow between 9 and 1. It has coffee, oat milk and three more things. Do you want an earlier one?".
 
 ## Also consider
 
-- [Open orders first, then past orders](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/open-orders-then-past.md): Orders on the way are big with their steps; finished ones are short rows below.
-- [Purchased items list](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/purchased-items-list.md): Every product you ever bought, once, with how often, your quantity and Buy again.
-- [Latest order first](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/latest-order-first.md) in My account pages: Opens on the current order: delivery date, tracking and items. The rest is below.
-- [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
-- Alternative to [Receipt confirmation page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/receipt-confirmation.md) in Order confirmation and thank-you pages: The page is the receipt: number, items, tax and address on one sheet you can print.
-- Alternative to [Guest order lookup](https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages/guest-order-lookup.md) in Order detail pages: Type order number and email, then a code from the email. The order opens without an account.
-- Alternative to [Order cards by ship-by date](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/order-cards-by-ship-by-date.md) in Shop admin order pages: Each order is a card with pictures, address and label button, sorted by its ship-by date.
+- [Open orders first, then past orders](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages/open-orders-then-past.md): Orders on the way are big with their steps; finished ones are short rows below.
+- [Purchased items list](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages/purchased-items-list.md): Every product you ever bought, once, with how often, your quantity and Buy again.
+- [Latest order first](https://mj1618.github.io/handfeel-ux-library/index/types/customer-account-pages/latest-order-first.md) in My account pages: Opens on the current order: delivery date, tracking and items. The rest is below.
+- [Card grids](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
+- Alternative to [Receipt confirmation page](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/receipt-confirmation.md) in Order confirmation and thank-you pages: The page is the receipt: number, items, tax and address on one sheet you can print.
+- Alternative to [Guest order lookup](https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages/guest-order-lookup.md) in Order detail pages: Type order number and email, then a code from the email. The order opens without an account.
+- Alternative to [Order cards by ship-by date](https://mj1618.github.io/handfeel-ux-library/index/types/shop-orders-screen/order-cards-by-ship-by-date.md) in Shop admin order pages: Each order is a card with pictures, address and label button, sorted by its ship-by date.
 
 ## Tested by agents, not by people
 

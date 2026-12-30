@@ -3,7 +3,7 @@
 
 Two arrows and one score. The score decides the order of the answers.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/social-posts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/social-posts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Questions with several answers, feature requests and link lists, where the best must rise.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The readers do the sorting; Poor answers sink without a moderator; One number to read
 - Costs: Down votes feel personal and can be used against people; The first votes pull the rest after them; Needs protection against many votes by one person
 - Seen in: Lemmy, GitHub Discussions (up only)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/social-posts/up-and-down-votes.html (add `?state=voted`, `?state=closed`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-posts/previews/up-and-down-votes.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-posts/previews/up-and-down-votes-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/up-and-down-votes.html (add `?state=voted`, `?state=closed`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/previews/up-and-down-votes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/previews/up-and-down-votes-phone.jpg)
 
 ## Anatomy
 
@@ -77,7 +77,7 @@ The column stays at the left, with arrows of 44 px. Under a post use the row for
 
 ## Also consider
 
-- [Like button with a count](https://mj1618.github.io/handfeel-ui-library/index/types/social-posts/like-button.md): One press to like, one to take it back. The number changes at once.
-- [Best answer first (Q&A)](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/best-answer-first.md) in Discussion and question pages: The accepted answer comes right under the question, the others follow by votes.
-- [Poll with result bars](https://mj1618.github.io/handfeel-ui-library/index/types/polls/vote-then-bars.md) in Polls and date polls: Press an answer, then see the bars. Press another answer to change your vote.
-- [Ratings and reviews](https://mj1618.github.io/handfeel-ui-library/index/types/ratings.md): Let someone say how good something was, or see what others thought and why.
+- [Like button with a count](https://mj1618.github.io/handfeel-ux-library/index/types/social-posts/like-button.md): One press to like, one to take it back. The number changes at once.
+- [Best answer first (Q&A)](https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages/best-answer-first.md) in Discussion and question pages: The accepted answer comes right under the question, the others follow by votes.
+- [Poll with result bars](https://mj1618.github.io/handfeel-ux-library/index/types/polls/vote-then-bars.md) in Polls and date polls: Press an answer, then see the bars. Press another answer to change your vote.
+- [Ratings and reviews](https://mj1618.github.io/handfeel-ux-library/index/types/ratings.md): Let someone say how good something was, or see what others thought and why.

@@ -3,7 +3,7 @@
 
 The steps of the work across the top, with what the current step still needs.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/record-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Work with a known path: repairs, sales, hiring, claims, permits, onboarding.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Anybody can take over: what is missing is written down; Time spent in a step is visible, so stuck work shows; Moving on without something leaves a reason behind; Past steps can be opened to see who did what; A wrong answer can be changed where it stands, even one step later
 - Costs: Takes the best part of the page, even when nothing is wrong; Needs one agreed path, and exceptions feel like mistakes; Six or more steps do not fit on a phone; Something that belongs to a later step, such as ordering a part, waits until that step starts
 - Seen in: Salesforce
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/stage-on-top.html (add `?state=early`, `?state=late`, `?state=skipped`, `?state=stopped`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/stage-on-top.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/stage-on-top-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-headers/record-pages/stage-on-top.html (add `?state=early`, `?state=late`, `?state=skipped`, `?state=stopped`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-headers/record-pages/previews/stage-on-top.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-headers/record-pages/previews/stage-on-top-phone.jpg)
 
 ## Anatomy
 
@@ -83,18 +83,18 @@ All five steps stay visible as five equal cells with the mark above a 12 px name
 - phone: The same five cells across the top with the open step below, and the way on as a bar at the bottom.
 - watch: A ring with five parts, the name of the step and its first open need with one button.
 - kiosk: On a workshop wall: the steps as columns and the jobs moving through them, see the board.
-- desktop: All records at once: one column per step, and what a step needs is asked when a card is dropped. See [Pipeline board](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/board-by-stage.md) in Sales pipelines: One column per stage with its total. Drag a deal to the next column.
+- desktop: All records at once: one column per step, and what a step needs is asked when a card is dropped. See [Pipeline board](https://mj1618.github.io/handfeel-ux-library/index/types/pipelines/board-by-stage.md) in Sales pipelines: One column per stage with its total. Drag a deal to the next column.
 
 ## Also consider
 
-- [Record page with highlights strip](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/summary-strip.md): Six key details in a strip under the title. Click one to see more or change it.
-- [Main column with details sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md): Activity in the wide column, editable details in a sidebar next to it.
-- [Required fields per stage](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/asks-at-the-door.md) in Sales pipelines: Pick the next stage and fill in only what it needs. Losing a deal asks why.
-- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
-- [Timeline with upcoming events](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
-- [Record page with related documents bar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/related-documents-bar.md): Quote, order, invoice and payment in one row, with the missing one marked.
-- Alternative to [Full ticket page](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/full-ticket-page.md) in Help desk pages: One case fills the page: open tasks on top, then the whole history, with details beside it.
-- Alternative to [Deal page with closing plan](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/deal-page-with-closing-plan.md) in CRM screens: Dated steps to the start, in two columns: what we do and what the customer does.
+- [Record page with highlights strip](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/summary-strip.md): Six key details in a strip under the title. Click one to see more or change it.
+- [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/story-and-facts.md): Activity in the wide column, editable details in a sidebar next to it.
+- [Required fields per stage](https://mj1618.github.io/handfeel-ux-library/index/types/pipelines/asks-at-the-door.md) in Sales pipelines: Pick the next stage and fill in only what it needs. Losing a deal asks why.
+- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
+- [Timeline with upcoming events](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
+- [Record page with related documents bar](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/related-documents-bar.md): Quote, order, invoice and payment in one row, with the missing one marked.
+- Alternative to [Full ticket page](https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen/full-ticket-page.md) in Help desk pages: One case fills the page: open tasks on top, then the whole history, with details beside it.
+- Alternative to [Deal page with closing plan](https://mj1618.github.io/handfeel-ux-library/index/types/crm-screen/deal-page-with-closing-plan.md) in CRM screens: Dated steps to the start, in two columns: what we do and what the customer does.
 
 ## Tested by agents, not by people
 

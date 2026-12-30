@@ -3,7 +3,7 @@
 
 A list of the documents you need, each with its own upload button and status.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/uploads.md
 Rebuild it with the product's own components. 
 
 - Best for: Asking somebody for specific papers: opening an account, a loan, a new supplier or a new employee.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows exactly what is still missing; One wrong paper is sent back alone, with the reason; Can be finished over several visits
 - Costs: Somebody has to define every item and its rule; Each file is a separate step: a pile cannot be dropped at once (the sorted bulk upload can); Needs people or software that check and answer
 - Seen in: Content Snare
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/document-checklist.html (add `?state=start`, `?state=wrong-file`, `?state=sent`, `?state=accepted`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/document-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/document-checklist-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/uploads/document-checklist.html (add `?state=start`, `?state=wrong-file`, `?state=sent`, `?state=accepted`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/uploads/previews/document-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/uploads/previews/document-checklist-phone.jpg)
 
 ## Anatomy
 
@@ -86,13 +86,13 @@ One column. Status goes under the name and Upload fills the width. The camera is
 
 ## Also consider
 
-- [Bulk upload sorted into a checklist](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/bulk-upload-sorted-into-checklist.md): Drop all papers at once; each goes to its place on the list, and a doubtful one asks.
-- [Dropzone with file list](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
-- [Image slots with crop](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/image-slots-with-crop.md): Named places show which photos you need; crop, swap or replace each in place.
-- [Task list form](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
-- [Upload from phone by QR code](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/upload-from-phone-by-qr-code.md): Scan a code with your phone, take a photo there, and it appears in the form on your computer.
-- Alternative to [Business verification checklist](https://mj1618.github.io/handfeel-ui-library/index/types/selling-forms/business-verification-checklist.md) in Selling something: What is due now and by when, what can wait, and what you can already do.
-- Alternative to [ID photo capture](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/id-photo-capture.md) in Identity verification (ID and selfie): Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.
+- [Bulk upload sorted into a checklist](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/bulk-upload-sorted-into-checklist.md): Drop all papers at once; each goes to its place on the list, and a doubtful one asks.
+- [Dropzone with file list](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
+- [Image slots with crop](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/image-slots-with-crop.md): Named places show which photos you need; crop, swap or replace each in place.
+- [Task list form](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
+- [Upload from phone by QR code](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/upload-from-phone-by-qr-code.md): Scan a code with your phone, take a photo there, and it appears in the form on your computer.
+- Alternative to [Business verification checklist](https://mj1618.github.io/handfeel-ux-library/index/types/selling-forms/business-verification-checklist.md) in Selling something: What is due now and by when, what can wait, and what you can already do.
+- Alternative to [ID photo capture](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/id-photo-capture.md) in Identity verification (ID and selfie): Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.
 
 ## Tested by agents, not by people
 

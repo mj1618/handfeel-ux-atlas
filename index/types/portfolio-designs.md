@@ -5,7 +5,7 @@ Give a portfolio a look that fits the work and the person who made it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 5 options, most useful first. Usefulness 52 of 100, which is how likely a normal product needs this. Also called: portfolio website, portfolio design, personal website, designer portfolio, artist website, photographer website, film portfolio, showreel site, studio website, creative portfolio, portfolio template, freelancer website, brutalist website, draggable desk portfolio, online gallery.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -30,27 +30,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Typographic index portfolio (`index-list-portfolio`)
 
 The work is a list of large titles; pointing at one shows it and colours the page. Best for: People with many finished pieces that have names: book and record designers, illustrators, writers, film editors, architects. Avoid when: There are fewer than eight pieces, the pieces have no real titles, or visitors must see all pictures at once.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-designs/index-list-portfolio.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-designs/previews/index-list-portfolio.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-designs/previews/index-list-portfolio-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-designs/index-list-portfolio.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-designs/index-list-portfolio.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-designs/previews/index-list-portfolio.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-designs/previews/index-list-portfolio-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-designs/index-list-portfolio.html)
 
 ### 2. Gallery wall portfolio (`gallery-wall-portfolio`)
 
 Paintings hang at true scale in rooms with floors, visitors and wall labels. Best for: Painters, printmakers, photographers and makers who sell or show single pieces, and small galleries. Avoid when: The work lives on screens, has no real size, or there are hundreds of pieces to look through.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-designs/gallery-wall-portfolio.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-designs/previews/gallery-wall-portfolio.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-designs/previews/gallery-wall-portfolio-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-designs/gallery-wall-portfolio.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-designs/gallery-wall-portfolio.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-designs/previews/gallery-wall-portfolio.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-designs/previews/gallery-wall-portfolio-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-designs/gallery-wall-portfolio.html)
 
 ### 3. Dark cinema portfolio (`dark-cinema-portfolio`)
 
 Wide film stills glow on a black page, and a bar you drag shows each one before and after. Best for: People whose work is a picture on a screen: colourists, cinematographers, directors, retouchers, lighting and visual effects. Avoid when: You have fewer than four strong wide pictures, the work is mostly words or process, or visitors want to scan thirty projects at once.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-designs/dark-cinema-portfolio.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-designs/previews/dark-cinema-portfolio.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-designs/previews/dark-cinema-portfolio-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-designs/dark-cinema-portfolio.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-designs/dark-cinema-portfolio.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-designs/previews/dark-cinema-portfolio.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-designs/previews/dark-cinema-portfolio-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-designs/dark-cinema-portfolio.html)
 
 ### 4. Desk with scattered work (`desk-scatter-portfolio`)
 
 The work lies loose on a cutting mat, seen from above; pick a piece up, or press it to read about it. Best for: People who make things you can hold: packaging, print, illustration, product, jewellery, stationery, toys. Avoid when: The work is screens, services or long case studies, there are more than about nine pieces, or recruiters must compare projects fast.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-designs/desk-scatter-portfolio.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-designs/previews/desk-scatter-portfolio.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-designs/previews/desk-scatter-portfolio-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-designs/desk-scatter-portfolio.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-designs/desk-scatter-portfolio.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-designs/previews/desk-scatter-portfolio.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-designs/previews/desk-scatter-portfolio-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-designs/desk-scatter-portfolio.html)
 
 ### 5. Raw brutalist portfolio (`brutalist-portfolio`)
 
 Giant default type, ruled tables and raw blocks, with drawings to scale as the page edges. Best for: Studios with a strong point of view and physical or technical work: builders, architects, fabricators, stage and sound crews. Avoid when: Visitors are anxious, in a hurry or new to the subject, or the business has to look careful and expensive.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-designs/brutalist-portfolio.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-designs/previews/brutalist-portfolio.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-designs/previews/brutalist-portfolio-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-designs/brutalist-portfolio.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-designs/brutalist-portfolio.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-designs/previews/brutalist-portfolio.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-designs/previews/brutalist-portfolio-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-designs/brutalist-portfolio.html)
 
 ## Pitfalls
 
@@ -63,6 +63,6 @@ Giant default type, ruled tables and raw blocks, with drawings to scale as the p
 
 ## Often used with it
 
-[Portfolio pages](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages.md), [Public profile pages](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md), [Contact pages](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md), [About pages](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages.md), [Landing page designs](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs.md), [Footers](https://mj1618.github.io/handfeel-ui-library/index/types/footers.md)
+[Portfolio pages](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages.md), [Public profile pages](https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages.md), [Contact pages](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages.md), [About pages](https://mj1618.github.io/handfeel-ux-library/index/types/about-pages.md), [Landing page designs](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs.md), [Footers](https://mj1618.github.io/handfeel-ux-library/index/types/footers.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=portfolio-designs. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-designs.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=portfolio-designs. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-designs.json

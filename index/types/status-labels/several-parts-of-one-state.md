@@ -3,7 +3,7 @@
 
 Two statuses in one badge: payment on the left, delivery on the right.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/status-labels.md
 Rebuild it with the product's own components. 
 
 - Best for: Orders and bookings where money and goods move separately
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No made-up words for every combination; Each half turns red only for its own problem; Pairs that contradict each other can be found and named
 - Costs: Takes the width of two badges; People have to learn which half is which: name them in the heading; A step is two presses, so an order that is not yet packed takes four to mark as shipped
 - Seen in: Shopify keeps separate order, payment, fulfilment and return statuses
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/several-parts-of-one-state.html (add `?state=conflict`, `?state=long-text`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/several-parts-of-one-state.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/several-parts-of-one-state-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/status-labels/several-parts-of-one-state.html (add `?state=conflict`, `?state=long-text`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/status-labels/previews/several-parts-of-one-state.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/status-labels/previews/several-parts-of-one-state-phone.jpg)
 
 ## Anatomy
 
@@ -68,17 +68,17 @@ The badge goes under the name across the full width, two equal halves of 44 px. 
 
 ## The same job elsewhere
 
-- phone: The pair takes the line under the name, across the full width. See [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- phone: The pair takes the line under the name, across the full width. See [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
 - tablet: Two narrow columns, one per status, once there is room for headings.
 - receipt: Two printed lines: Paid $64.00. Ready to collect from 5:00 pm.
 - voice: Say both in one sentence, joined with but when they contradict each other.
 
 ## Also consider
 
-- [Combined status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/worst-one-speaks.md): One badge for a whole group: the worst status inside it, and how many have it.
-- [Multi-parcel tracker](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/parts-travel-apart.md) in Progress and status trackers: One order in several parcels: each has its own date, progress and contents.
-- [Order list by next action](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/by-next-step.md) in Orders and dispatch: Orders are sorted by what they need next, with one button per row for that step.
-- Alternative to [Record page with related documents bar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/related-documents-bar.md) in Record pages and their headers: Quote, order, invoice and payment in one row, with the missing one marked.
+- [Combined status badge](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/worst-one-speaks.md): One badge for a whole group: the worst status inside it, and how many have it.
+- [Multi-parcel tracker](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/parts-travel-apart.md) in Progress and status trackers: One order in several parcels: each has its own date, progress and contents.
+- [Order list by next action](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/by-next-step.md) in Orders and dispatch: Orders are sorted by what they need next, with one button per row for that step.
+- Alternative to [Record page with related documents bar](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/related-documents-bar.md) in Record pages and their headers: Quote, order, invoice and payment in one row, with the missing one marked.
 
 ## Tested by agents, not by people
 

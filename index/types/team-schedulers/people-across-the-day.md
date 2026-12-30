@@ -3,7 +3,7 @@
 
 A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dispatchers who give out jobs all day to five to sixty people: repairs, home services, support desks, warehouses.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Every person’s gaps are visible in one look; Works for sixty people as for six; Choosing a job shows where it fits, so nobody searches; Late, sick and overbooked show at once
 - Costs: A one-hour bar holds about 12 letters; Dragging, keys and checks are a lot to build; Shows one day only
 - Seen in: Jobber, ServiceM8, Salesforce Field Service, MUI X
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/team-schedulers/people-across-the-day.html (add `?state=choosing`, `?state=clash`, `?state=not-trained`, `?state=off-sick`, `?state=60-people`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/team-schedulers/previews/people-across-the-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/team-schedulers/previews/people-across-the-day-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/team-schedulers/people-across-the-day.html (add `?state=choosing`, `?state=clash`, `?state=not-trained`, `?state=off-sick`, `?state=60-people`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/team-schedulers/previews/people-across-the-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/team-schedulers/previews/people-across-the-day-phone.jpg)
 
 ## Anatomy
 
@@ -93,17 +93,17 @@ Each person is a row of name, free time and a thin line of the day: busy in blue
 
 ## The same job elsewhere
 
-- phone: For the person who does the work: only their own list, with the next job on top. See [Agenda list](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
-- tablet: Hold a waiting job with one hand and turn the days with the other. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/calendars-on-tablet/)
+- phone: For the person who does the work: only their own list, with the next job on top. See [Agenda list](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
+- tablet: Hold a waiting job with one hand and turn the days with the other. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/)
 - tv: The same rows on the workshop wall, without the strip and without controls; it scrolls by itself when a team is longer than the screen.
-- watch: The next job, and the free time around it. See [Calendar on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/calendars-on-watch/component.json): Opens at your next event, with the free time around it. The crown goes event by event, today and on. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/calendars-on-watch/)
+- watch: The next job, and the free time around it. See [Calendar on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/calendars-on-watch/component.json): Opens at your next event, with the free time around it. The crown goes event by event, today and on. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/calendars-on-watch/)
 
 ## Also consider
 
-- [Staff columns day view](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/staff-columns-day.md): The appointment book: a column per person, hours down the side. Press a free time to book it.
-- [Suggested staff and times](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/suggested-people-and-times.md): Choose a job and get a short ranked list: this person, at this time, for these reasons.
-- [Resource day schedule](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/resource-day-schedule.md) in Appointment booking pages: One column per person or room over the day, with the waiting list beside it.
-- [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
-- Alternative to [Week capacity grid](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/week-capacity.md): People by days, and each cell says how many hours are left. No start times, only what still fits.
-- Alternative to [Room and resource timeline](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/stays-across-weeks.md): Rooms or vehicles as rows and days across. Each booking is a bar from the day it starts to the day it ends.
-- Alternative to [Swimlane board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/rows-by-person.md) in Kanban boards: Statuses across, people down. Drop a card in another row to give it to them.
+- [Staff columns day view](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/staff-columns-day.md): The appointment book: a column per person, hours down the side. Press a free time to book it.
+- [Suggested staff and times](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/suggested-people-and-times.md): Choose a job and get a short ranked list: this person, at this time, for these reasons.
+- [Resource day schedule](https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen/resource-day-schedule.md) in Appointment booking pages: One column per person or room over the day, with the waiting list beside it.
+- [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
+- Alternative to [Week capacity grid](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/week-capacity.md): People by days, and each cell says how many hours are left. No start times, only what still fits.
+- Alternative to [Room and resource timeline](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/stays-across-weeks.md): Rooms or vehicles as rows and days across. Each booking is a bar from the day it starts to the day it ends.
+- Alternative to [Swimlane board](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/rows-by-person.md) in Kanban boards: Statuses across, people down. Drop a card in another row to give it to them.

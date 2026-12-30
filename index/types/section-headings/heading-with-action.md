@@ -3,7 +3,7 @@
 
 The name of the section on the left, one button for it on the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/section-headings.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/section-headings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Nearly every section: contacts, invoices, files, members. Also as the heading of a card.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People find it without looking: name left, action right; Holds a count, a description, a link or a help line without changing shape; The button says in words what it does
 - Costs: Many of them on one page make a lot of buttons; Only room for one or two actions
 - Seen in: AWS console containers, GOV.UK summary cards, Ant Design cards
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/section-headings/heading-with-action.html (add `?state=empty`, `?state=loading`, `?state=error`, `?state=read-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/section-headings/previews/heading-with-action.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/section-headings/previews/heading-with-action-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-headers/section-headings/heading-with-action.html (add `?state=empty`, `?state=loading`, `?state=error`, `?state=read-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-headers/section-headings/previews/heading-with-action.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-headers/section-headings/previews/heading-with-action-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ Same line. The button keeps its words and is at least 40 px high. The descriptio
 
 ## Also consider
 
-- [Card heading with count and menu](https://mj1618.github.io/handfeel-ui-library/index/types/section-headings/heading-with-count-and-menu.md): Title and number, with every action behind one three-dot button.
-- [Title with primary action](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-and-action.md) in Page headers: The page title on the left, one main button on the right, the rest in a menu.
-- Alternative to [Heading beside the content](https://mj1618.github.io/handfeel-ui-library/index/types/section-headings/side-heading.md): Title and explanation on the left, the fields or rows on the right.
+- [Card heading with count and menu](https://mj1618.github.io/handfeel-ux-library/index/types/section-headings/heading-with-count-and-menu.md): Title and number, with every action behind one three-dot button.
+- [Title with primary action](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers/title-and-action.md) in Page headers: The page title on the left, one main button on the right, the rest in a menu.
+- Alternative to [Heading beside the content](https://mj1618.github.io/handfeel-ux-library/index/types/section-headings/side-heading.md): Title and explanation on the left, the fields or rows on the right.

@@ -3,7 +3,7 @@
 
 A text field you can type a date into, with a button that opens a calendar.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Nearly every date in a business form: due, invoice, start and delivery dates.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everybody knows it; Fast for typists: fri and Enter is enough; The full date is read back before it counts
 - Costs: Reading dates in other languages is real work; Now and then it has to ask which day was meant
 - Seen in: Todoist, IBM Carbon
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/type-or-pick.html (add `?state=typed`, `?state=unclear`, `?state=too-far-ahead`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/type-or-pick.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/type-or-pick-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/type-or-pick.html (add `?state=typed`, `?state=unclear`, `?state=too-far-ahead`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/previews/type-or-pick.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/previews/type-or-pick-phone.jpg)
 
 ## Anatomy
 
@@ -80,21 +80,21 @@ Same field, 44 px high with 16 px text. The calendar opens under it with 44 px d
 
 ## The same job elsewhere
 
-- phone: The same field. Offer three or four quick days above the keyboard, because typing costs more there. See [Quick date menu](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/quick-days.md): A short menu of likely days, such as Tomorrow and Next Monday, before any calendar.
+- phone: The same field. Offer three or four quick days above the keyboard, because typing costs more there. See [Quick date menu](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/quick-days.md): A short menu of likely days, such as Tomorrow and Next Monday, before any calendar.
 - voice: Say the day any way you like; the answer repeats weekday and date and asks when two days fit.
 - tablet: The same field; keep the month open beside the form when there is room.
 - terminal: The same words after a flag, such as --due fri, with the full date echoed before anything runs.
-- Equivalent to [Start and end date fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/start-and-end-fields.md) in Date ranges and periods: Two date fields side by side, typed or filled one after the other from one calendar.
+- Equivalent to [Start and end date fields](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/start-and-end-fields.md) in Date ranges and periods: Two date fields side by side, typed or filled one after the other from one calendar.
 
 ## Also consider
 
-- [Quick date menu](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/quick-days.md): A short menu of likely days, such as Tomorrow and Next Monday, before any calendar.
-- [Day, month and year fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/three-parts.md): Three small boxes for day, month and year, with no calendar.
-- [Inline calendar with availability](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/days-explained.md): An always open month where each day shows seats left, Full or Closed.
-- [Date range picker with presets](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/presets-then-calendar.md) in Date ranges and periods: A button opens a list of periods, such as Last 30 days, beside a two-month calendar.
-- [Relative date](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/relative-date.md): Set 3 days before Launch, and the date moves when Launch moves.
-- Alternative to [Exact date and time](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text/exact-date-time.md) in Dates and times as text: The date itself, such as 12 Nov 2026, 9:05 am, written the way the reader’s language does.
-- Alternative to [Due date chip and menu](https://mj1618.github.io/handfeel-ui-library/index/types/task-cards/due-date-chip.md) in Task cards, due dates and priority: A small date button that says Tomorrow, Friday or 5 days late; press it to move the date.
+- [Quick date menu](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/quick-days.md): A short menu of likely days, such as Tomorrow and Next Monday, before any calendar.
+- [Day, month and year fields](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/three-parts.md): Three small boxes for day, month and year, with no calendar.
+- [Inline calendar with availability](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/days-explained.md): An always open month where each day shows seats left, Full or Closed.
+- [Date range picker with presets](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/presets-then-calendar.md) in Date ranges and periods: A button opens a list of periods, such as Last 30 days, beside a two-month calendar.
+- [Relative date](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/relative-date.md): Set 3 days before Launch, and the date moves when Launch moves.
+- Alternative to [Exact date and time](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-text/exact-date-time.md) in Dates and times as text: The date itself, such as 12 Nov 2026, 9:05 am, written the way the reader’s language does.
+- Alternative to [Due date chip and menu](https://mj1618.github.io/handfeel-ux-library/index/types/task-cards/due-date-chip.md) in Task cards, due dates and priority: A small date button that says Tomorrow, Friday or 5 days late; press it to move the date.
 
 ## Tested by agents, not by people
 

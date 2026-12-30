@@ -3,7 +3,7 @@
 
 Quote, order, invoice and payment in one row, with the missing one marked.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/record-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Orders, jobs, purchases and projects that turn into a fixed series of documents, where people keep asking: sent, billed, paid?
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Sent, billed and paid are answered without a press, on every document of the series; What was forgotten shows as a gap, with the button that makes it; Walking from quote to payment is one press each, and the row stays in the same place; A new document starts filled in from the one before
 - Costs: Split deliveries and one invoice for many orders are not a line, so boxes turn into counts with a list; Somebody has to decide per kind when a document counts as missing. Too early, and the mark is ignored; Takes about 100 px under every title, and five or six boxes are the limit. On a phone, day and amount wait behind one press; What to do next is only shown when it is a document
 - Seen in: SAP, as a separate document flow screen, ERPNext, as a connections section, Odoo, as buttons with counts
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/related-documents-bar.html (add `?state=not-invoiced`, `?state=not-paid`, `?state=paid`, `?state=many`, `?state=declined`, `?state=no-permission`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/related-documents-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/related-documents-bar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-headers/record-pages/related-documents-bar.html (add `?state=not-invoiced`, `?state=not-paid`, `?state=paid`, `?state=many`, `?state=declined`, `?state=no-permission`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-headers/record-pages/previews/related-documents-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-headers/record-pages/previews/related-documents-bar-phone.jpg)
 
 ## Anatomy
 
@@ -91,11 +91,11 @@ One line instead of the row: "Picked up, not invoiced", with the gap in bold. Th
 
 ## Also consider
 
-- [Record page with stage path](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/stage-on-top.md): The steps of the work across the top, with what the current step still needs.
-- [Three-column record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/three-column-record-page.md): Details at the left, activity in the middle, related records at the right.
-- [Tabbed record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/tabbed-record.md): The header stays; messages, parts, files and money each get a tab.
-- [Order detail page](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/order-detail-page.md) in Orders and dispatch: One order on one page, with the next step in a box on top.
-- [Two-part status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/several-parts-of-one-state.md) in Status badges and tags: Two statuses in one badge: payment on the left, delivery on the right.
+- [Record page with stage path](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/stage-on-top.md): The steps of the work across the top, with what the current step still needs.
+- [Three-column record page](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/three-column-record-page.md): Details at the left, activity in the middle, related records at the right.
+- [Tabbed record page](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/tabbed-record.md): The header stays; messages, parts, files and money each get a tab.
+- [Order detail page](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/order-detail-page.md) in Orders and dispatch: One order on one page, with the next step in a box on top.
+- [Two-part status badge](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/several-parts-of-one-state.md) in Status badges and tags: Two statuses in one badge: payment on the left, delivery on the right.
 
 ## Tested by agents, not by people
 

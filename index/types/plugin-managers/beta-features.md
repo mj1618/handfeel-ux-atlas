@@ -3,7 +3,7 @@
 
 Unfinished functions with a switch, what is still missing, and a button to give feedback.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/plugin-managers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/plugin-managers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that ship often and want honest answers from people who chose to try.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody is surprised by something unfinished; Feedback comes from inside, with the page attached; An admin can take a whole team along
 - Costs: People who try are not like people who do not; Two versions must be kept working
 - Seen in: GitHub, HubSpot
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/plugin-managers/beta-features.html (add `?state=member`, `?state=on-for-everybody`, `?state=feedback`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/plugin-managers/previews/beta-features.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/plugin-managers/previews/beta-features-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/plugin-managers/beta-features.html (add `?state=member`, `?state=on-for-everybody`, `?state=feedback`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/plugin-managers/previews/beta-features.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/plugin-managers/previews/beta-features-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ One column, the two buttons share the width under the text, windows come up from
 
 ## Also consider
 
-- [Staged rollout](https://mj1618.github.io/handfeel-ui-library/index/types/experiments-rollouts/staged-rollout.md) in A/B tests and feature rollouts: Give a change to 5, 20, 50, then 100% of people, and take it back with one button.
-- [New or Beta label](https://mj1618.github.io/handfeel-ui-library/index/types/count-badges/new-or-beta-label.md) in Count badges, unread and new marks: A small word beside a feature: New, Beta, Updated.
-- [Feedback widgets and forms](https://mj1618.github.io/handfeel-ui-library/index/types/feedback-forms.md): Let people tell the makers what is good, wrong or missing, in a few seconds.
+- [Staged rollout](https://mj1618.github.io/handfeel-ux-library/index/types/experiments-rollouts/staged-rollout.md) in A/B tests and feature rollouts: Give a change to 5, 20, 50, then 100% of people, and take it back with one button.
+- [New or Beta label](https://mj1618.github.io/handfeel-ux-library/index/types/count-badges/new-or-beta-label.md) in Count badges, unread and new marks: A small word beside a feature: New, Beta, Updated.
+- [Feedback widgets and forms](https://mj1618.github.io/handfeel-ux-library/index/types/feedback-forms.md): Let people tell the makers what is good, wrong or missing, in a few seconds.

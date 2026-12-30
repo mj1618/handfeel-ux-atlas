@@ -3,7 +3,7 @@
 
 One press adds 14 days; the new end date shows before and after.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trial-status.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/trial-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tools that need colleagues, data or a month end before anybody can judge them.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Keeps people who are interested but late; No form and no waiting; The answer afterwards tells what they still want to try
 - Costs: Moves the decision, and some never decide; Needs a rule against endless trials; People may wait for it instead of buying
 - Seen in: Flatly, Hirevire
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/trial-status/extend-trial.html (add `?state=added`, `?state=used-up`, `?state=asked`, `?state=ended`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/trial-status/previews/extend-trial.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/trial-status/previews/extend-trial-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/extend-trial.html (add `?state=added`, `?state=used-up`, `?state=asked`, `?state=ended`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/previews/extend-trial.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/trial-status/previews/extend-trial-phone.jpg)
 
 ## Anatomy
 
@@ -72,6 +72,6 @@ The days stand in rows of 7. Buttons side by side below them.
 
 ## Also consider
 
-- [Trial ending notice](https://mj1618.github.io/handfeel-ui-library/index/types/trial-status/trial-ending-notice.md): Three days before the end, one notice says what is charged and when, or that nothing is.
-- [Trial ended page](https://mj1618.github.io/handfeel-ui-library/index/types/trial-status/trial-ended-page.md): Everything stays readable; choose a plan, move to the free one or download your data.
-- [Pricing cards](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
+- [Trial ending notice](https://mj1618.github.io/handfeel-ux-library/index/types/trial-status/trial-ending-notice.md): Three days before the end, one notice says what is charged and when, or that nothing is.
+- [Trial ended page](https://mj1618.github.io/handfeel-ux-library/index/types/trial-status/trial-ended-page.md): Everything stays readable; choose a plan, move to the free one or download your data.
+- [Pricing cards](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.

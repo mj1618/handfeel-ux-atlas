@@ -3,7 +3,7 @@
 
 “4 min read” beside the date, and what is left while you scroll.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/article-parts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/article-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Blogs, courses, newsletters and lists where people choose what fits their time
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Helps to decide now or later; Costs nothing, it is worked out from the text
 - Costs: A guess: people read at very different speeds; A large number can scare people away
 - Seen in: WordPress has a block for the minutes to read, which can also show the number of words, People who write for GOV.UK blogs asked for it, to plan their time
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/article-parts/reading-time.html (add `?state=half-read`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-parts/previews/reading-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-parts/previews/reading-time-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/article-parts/reading-time.html (add `?state=half-read`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-parts/previews/reading-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-parts/previews/reading-time-phone.jpg)
 
 ## Anatomy
 
@@ -75,5 +75,5 @@ Same. In lists the minutes stay at the right, the title wraps. The line with the
 
 ## Also consider
 
-- [Byline and details line](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles/byline-and-details-line.md) in Text styles and lists: Who, when, how long and how big in one quiet line that drops its last facts first.
-- [Article with sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/article-with-sticky-contents.md) in Article and blog post pages: A list of the headings stays beside the text and marks the part you are reading.
+- [Byline and details line](https://mj1618.github.io/handfeel-ux-library/index/types/text-styles/byline-and-details-line.md) in Text styles and lists: Who, when, how long and how big in one quiet line that drops its last facts first.
+- [Article with sticky table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/article-with-sticky-contents.md) in Article and blog post pages: A list of the headings stays beside the text and marks the part you are reading.

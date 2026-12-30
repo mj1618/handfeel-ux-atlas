@@ -3,7 +3,7 @@
 
 Numbered notes stand right beside the lines they explain.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/code-blocks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/code-blocks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One whole example file that people should understand before they change it: tutorials, templates, settings files.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No searching for "the line that does this"; The code stays free of long comments; Warnings stand at the line they are about
 - Costs: Takes twice the width, or twice the length on a phone; Notes must be checked with every change of the code; Slows down people who know it already
 - Seen in: GitHub Docs, Material for MkDocs
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/code-blocks/annotated-code.html (add `?state=code-only`, `?state=note-marked`, `?state=copied`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/code-blocks/previews/annotated-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/code-blocks/previews/annotated-code-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/code-blocks/annotated-code.html (add `?state=code-only`, `?state=note-marked`, `?state=copied`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/code-blocks/previews/annotated-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/code-blocks/previews/annotated-code-phone.jpg)
 
 ## Anatomy
 
@@ -74,6 +74,6 @@ Each note stands above its lines, over the full width, and long lines wrap. "Cod
 
 ## Also consider
 
-- [Step-by-step tutorial with code pane](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/step-by-step-tutorial-with-code-pane.md) in Documentation pages: Steps on the left, the whole file on the right with the new lines marked.
-- [Runnable code example](https://mj1618.github.io/handfeel-ui-library/index/types/code-blocks/runnable-code.md): Change the code on the page, press Run, and see the result beside it.
-- [Comments and mentions](https://mj1618.github.io/handfeel-ui-library/index/types/comments.md): Say something about one thing, get an answer, and close the matter.
+- [Step-by-step tutorial with code pane](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages/step-by-step-tutorial-with-code-pane.md) in Documentation pages: Steps on the left, the whole file on the right with the new lines marked.
+- [Runnable code example](https://mj1618.github.io/handfeel-ux-library/index/types/code-blocks/runnable-code.md): Change the code on the page, press Run, and see the result beside it.
+- [Comments and mentions](https://mj1618.github.io/handfeel-ux-library/index/types/comments.md): Say something about one thing, get an answer, and close the matter.

@@ -3,7 +3,7 @@
 
 Say once which lamp, car or printer you have. Every list then shows what fits it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-listings.md
 Rebuild it with the product's own components. 
 
 - Best for: Car and bike parts, ink, phone cases, filters, batteries, bulbs: anything that has to fit something else.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody has to know a socket, a size or a part number; The same answer in the list, on the product page and in the basket; The next visit starts with the right list
 - Costs: Lives on complete data on what fits what; A wrong "Fits" costs a return and trust; One more question before the first list: two or three presses
 - Seen in: eBay Motors, Cartridge World, GoFitment and Spark Fitment for Shopify
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/shop-by-what-you-own.html (add `?state=first-time`, `?state=choosing`, `?state=everything`, `?state=does-not-fit`, `?state=basket`, `?state=nothing-fits`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/shop-by-what-you-own.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/shop-by-what-you-own-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-listings/shop-by-what-you-own.html (add `?state=first-time`, `?state=choosing`, `?state=everything`, `?state=does-not-fit`, `?state=basket`, `?state=nothing-fits`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-listings/previews/shop-by-what-you-own.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-listings/previews/shop-by-what-you-own-phone.jpg)
 
 ## Anatomy
 
@@ -100,11 +100,11 @@ The bar stands above the list with its two buttons side by side under the text. 
 
 ## Also consider
 
-- [Product grid with filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/grid-with-filters.md): Pictures in a grid. Tick filters at the side and the grid narrows at once.
-- [Product finder quiz](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/help-me-choose.md): Three questions in plain words, then three products, each with its reasons.
-- [Required accessory check](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/required-accessory-check.md) in Related products and add-ons: Lists what the product cannot run without; for each, add one that fits or say you have it.
-- [Specification-first product page](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/specification-first-product-page.md) in Product pages: Measurements, a fit check and documents come first. The picture is small.
-- [Quick add from the list](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/buy-from-the-list.md): Choose version, pack and quantity on the card. The basket stays open beside it.
+- [Product grid with filters](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/grid-with-filters.md): Pictures in a grid. Tick filters at the side and the grid narrows at once.
+- [Product finder quiz](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/help-me-choose.md): Three questions in plain words, then three products, each with its reasons.
+- [Required accessory check](https://mj1618.github.io/handfeel-ux-library/index/types/related-products/required-accessory-check.md) in Related products and add-ons: Lists what the product cannot run without; for each, add one that fits or say you have it.
+- [Specification-first product page](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/specification-first-product-page.md) in Product pages: Measurements, a fit check and documents come first. The picture is small.
+- [Quick add from the list](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/buy-from-the-list.md): Choose version, pack and quantity on the card. The basket stays open beside it.
 
 ## Tested by agents, not by people
 

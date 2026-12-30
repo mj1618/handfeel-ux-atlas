@@ -3,7 +3,7 @@
 
 Ask somebody else for one answer. They reply from a link, and it lands in your form.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms.md
 Rebuild it with the product's own components. 
 
 - Best for: Applications, onboarding and questionnaires that one person fills in, where one or two answers sit with an accountant, partner or colleague.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One missing fact does not stop the form or the person; The other person sees one question and no private answers; Nothing is typed again, and the answer keeps the name of who gave it; “I do not know this” comes back at once, so nobody waits for nothing
 - Costs: The form cannot be sent until they answer, and that may take days; Needs mail, links that expire, reminders and a page for guests; Every question needs a second wording for a reader who is not the owner of the form; Whoever has the link can answer, so it is wrong for identity, consent and signatures; On a phone, going to another part and back takes 5 presses
 - Seen in: Vanta (one question, answered from chat), Conveyor (one question, link to only yours), QuestionPro (one section, by email)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/delegate-a-question.html (add `?state=asking`, `?state=their-page`, `?state=came-back`, `?state=does-not-know`, `?state=check`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/delegate-a-question.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/delegate-a-question-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/multi-step-forms/delegate-a-question.html (add `?state=asking`, `?state=their-page`, `?state=came-back`, `?state=does-not-know`, `?state=check`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/multi-step-forms/previews/delegate-a-question.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/multi-step-forms/previews/delegate-a-question-phone.jpg)
 
 ## Anatomy
 
@@ -94,11 +94,11 @@ The left column becomes one line under the header: “Part 3 of 6 Payments”, �
 
 ## Also consider
 
-- [Task list form](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/any-order.md): A list of tasks with a status each; do them in any order and come back later.
-- [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md): Named steps in a line on top; you fill in one step at a time and press Next.
-- [Approve, reject or ask](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
-- [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md) in Sharing and access: Add names, choose view, comment or edit, and see everyone who has access.
-- Alternative to [A link for each traveller](https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details/link-for-each-traveller.md) in Traveller details and places: Everybody fills in their own passport by link. You see who is done, but not their numbers.
+- [Task list form](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/any-order.md): A list of tasks with a status each; do them in any order and come back later.
+- [Stepper wizard](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/numbered-steps.md): Named steps in a line on top; you fill in one step at a time and press Next.
+- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- [Invite people with roles](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/people-and-roles.md) in Sharing and access: Add names, choose view, comment or edit, and see everyone who has access.
+- Alternative to [A link for each traveller](https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details/link-for-each-traveller.md) in Traveller details and places: Everybody fills in their own passport by link. You see who is done, but not their numbers.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Details stay open at the side with people, files and notes, while you press through events.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/calendar-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Preparing a day, visits with notes and files, and going through events one by one.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing is covered; Room for people, files and your own notes; Next and previous event without aiming
 - Costs: The calendar gets a third narrower; A second place to look at
 - Seen in: BusyCal
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/event-details-drawer.html (add `?state=my-event`, `?state=cancelled`, `?state=private`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/previews/event-details-drawer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/previews/event-details-drawer-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendar-parts/event-details-drawer.html (add `?state=my-event`, `?state=cancelled`, `?state=private`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendar-parts/previews/event-details-drawer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendar-parts/previews/event-details-drawer-phone.jpg)
 
 ## Anatomy
 
@@ -79,11 +79,11 @@ A full page with “Calendar” as the way back, the same order, and the arrows 
 
 ## The same job elsewhere
 
-- tablet: At the side when held sideways, a sheet when upright. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/calendars-on-tablet/)
-- phone: A full page with a way back. See [Calendar on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/calendars-on-phone/)
+- tablet: At the side when held sideways, a sheet when upright. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/)
+- phone: A full page with a way back. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/)
 
 ## Also consider
 
-- [Event details popover](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts/event-details-popover.md): Press an event and a small card opens beside it with the facts, your answer and Edit.
-- [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md): View or edit one record without leaving the page.
-- [Properties and side panels](https://mj1618.github.io/handfeel-ui-library/index/types/side-panels.md): Change the details of what is selected while you see the result.
+- [Event details popover](https://mj1618.github.io/handfeel-ux-library/index/types/calendar-parts/event-details-popover.md): Press an event and a small card opens beside it with the facts, your answer and Edit.
+- [Drawers and sheets](https://mj1618.github.io/handfeel-ux-library/index/types/drawers.md): View or edit one record without leaving the page.
+- [Properties and side panels](https://mj1618.github.io/handfeel-ux-library/index/types/side-panels.md): Change the details of what is selected while you see the result.

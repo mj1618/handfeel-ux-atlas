@@ -3,7 +3,7 @@
 
 Person, time and text, cut after six lines, with like, comment and share below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/social-posts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/social-posts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Team news, communities, questions and tips: anything where the words are the content.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Short: three or four fit on a screen; Easy to write, so people post more; Works with slow connections and screen readers
 - Costs: A long post hides its point behind Show more; A feed of only text looks the same all the way down
 - Seen in: Mastodon, LinkedIn
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/social-posts/text-post.html (add `?state=open`, `?state=comments`, `?state=hidden`, `?state=long-names`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-posts/previews/text-post.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-posts/previews/text-post-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/text-post.html (add `?state=open`, `?state=comments`, `?state=hidden`, `?state=long-names`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/previews/text-post.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/previews/text-post-phone.jpg)
 
 ## Anatomy
 
@@ -82,7 +82,7 @@ The same card at the full width less 16 px at each side. Every action is at leas
 
 ## Also consider
 
-- [Picture post](https://mj1618.github.io/handfeel-ui-library/index/types/social-posts/picture-post.md): The picture fills the width, one or up to four in a grid, with the text below.
-- [Link preview and quoted post](https://mj1618.github.io/handfeel-ui-library/index/types/social-posts/link-or-quoted-post.md): A page, or another person's post, stands as a card inside the post.
-- [Compact headline feed](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/compact-headline-feed.md) in Feed pages: One text line per post with votes and answers, about 22 on a screen.
-- [Comment thread](https://mj1618.github.io/handfeel-ui-library/index/types/comments/under-the-record.md) in Comments and mentions: A list of comments under the page, oldest first, with one level of replies.
+- [Picture post](https://mj1618.github.io/handfeel-ux-library/index/types/social-posts/picture-post.md): The picture fills the width, one or up to four in a grid, with the text below.
+- [Link preview and quoted post](https://mj1618.github.io/handfeel-ux-library/index/types/social-posts/link-or-quoted-post.md): A page, or another person's post, stands as a card inside the post.
+- [Compact headline feed](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/compact-headline-feed.md) in Feed pages: One text line per post with votes and answers, about 22 on a screen.
+- [Comment thread](https://mj1618.github.io/handfeel-ux-library/index/types/comments/under-the-record.md) in Comments and mentions: A list of comments under the page, oldest first, with one level of replies.

@@ -3,7 +3,7 @@
 
 Pick a free desk on the office plan, near your team, or take your last one again.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/seat-maps.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Offices with shared desks and people who come in two or three days a week.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: You see who is in, and where; Same desk as last time in one press; Unused desks come back
 - Costs: The plan must follow every move of furniture; People can see where others sit; Check-in is one more thing to do
 - Seen in: Robin, Skedda, Microsoft Teams
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/seat-maps/desk-floor-plan.html (add `?state=chosen`, `?state=booked`, `?state=list`, `?state=filtered`, `?state=usual-taken`, `?state=check-in`, `?state=released`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/seat-maps/previews/desk-floor-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/seat-maps/previews/desk-floor-plan-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/desk-floor-plan.html (add `?state=chosen`, `?state=booked`, `?state=list`, `?state=filtered`, `?state=usual-taken`, `?state=check-in`, `?state=released`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/previews/desk-floor-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/previews/desk-floor-plan-phone.jpg)
 
 ## Anatomy
 
@@ -80,6 +80,6 @@ The plan scrolls both ways and opens at your team’s area. The suggestion with 
 
 ## Also consider
 
-- [Front desk arrivals list](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/who-is-here.md) in Team and resource planners: Today’s visits by what happens now: waiting, with somebody, expected, done. One button is the next step.
-- [Free room list](https://mj1618.github.io/handfeel-ui-library/index/types/seat-maps/free-room-list.md): Say how many people and how long; see free rooms, nearest first, with one button each.
-- [Seat map](https://mj1618.github.io/handfeel-ui-library/index/types/seat-maps/seat-map.md): All seats on one plan; press the free ones you want.
+- [Front desk arrivals list](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/who-is-here.md) in Team and resource planners: Today’s visits by what happens now: waiting, with somebody, expected, done. One button is the next step.
+- [Free room list](https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps/free-room-list.md): Say how many people and how long; see free rooms, nearest first, with one button each.
+- [Seat map](https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps/seat-map.md): All seats on one plan; press the free ones you want.

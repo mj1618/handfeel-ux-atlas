@@ -3,7 +3,7 @@
 
 Today’s calls, emails and visits on the left; the person, the reason and the form beside them.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/crm-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: People who call, write and visit all day, with 5 to 40 contacts to handle
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No searching: the reason and the last words stand beside the button; Result and next step are one short form; Deals with nothing planned show up by themselves
 - Costs: No totals and no pipeline; Only as good as the tasks and the connected mailbox; Two panes need about 900 px
 - Seen in: HubSpot, Pipedrive
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/task-list-with-contact-panel.html (add `?state=in-call`, `?state=one-done`, `?state=all-done`, `?state=history-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/previews/task-list-with-contact-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/crm-screen/previews/task-list-with-contact-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/crm-screen/task-list-with-contact-panel.html (add `?state=in-call`, `?state=one-done`, `?state=all-done`, `?state=history-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/crm-screen/previews/task-list-with-contact-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/crm-screen/previews/task-list-with-contact-panel-phone.jpg)
 
 ## Anatomy
 
@@ -83,17 +83,17 @@ The list fills the screen. A row opens the contact as its own page with a back a
 ## The same job elsewhere
 
 - phone: List, then contact as a full page. The telephone dials itself, and the form waits when the call ends.
-- watch: The next contact only: who, why, Call, Later. See [List on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/)
+- watch: The next contact only: who, why, Call, Later. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
 - car: Reads out the next contact and the reason, dials on yes, and takes the note as speech when parked.
 - voice: “Who is next?” is answered with name, reason and the last thing they said.
 
 ## Also consider
 
-- [Call queue, one contact at a time](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/call-queue.md): One person fills the screen; press a number for the result and the next call starts.
-- [Deal list by next activity](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/list-by-next-step.md) in Sales pipelines: Deals listed by what to do next and when: overdue, today, nothing planned, later.
-- [My work today](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
-- [Next best action cards](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/do-this-next.md) in To-do cards and insights: Each card names one thing to do, why, and a button that does it.
-- [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- [Call queue, one contact at a time](https://mj1618.github.io/handfeel-ux-library/index/types/crm-screen/call-queue.md): One person fills the screen; press a number for the result and the next call starts.
+- [Deal list by next activity](https://mj1618.github.io/handfeel-ux-library/index/types/pipelines/list-by-next-step.md) in Sales pipelines: Deals listed by what to do next and when: overdue, today, nothing planned, later.
+- [My work today](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
+- [Next best action cards](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights/do-this-next.md) in To-do cards and insights: Each card names one thing to do, why, and a button that does it.
+- [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 
 ## Tested by agents, not by people
 

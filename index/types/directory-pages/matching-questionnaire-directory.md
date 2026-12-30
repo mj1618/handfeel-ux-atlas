@@ -3,7 +3,7 @@
 
 Four short questions, then three entries, each with the reasons why it fits.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Costly or urgent choices by people who make them once and cannot judge a list.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody has to read a list or know the right word; Three names, each with reasons, one drawback and a phone number, so there is no need to open a page; Works very well on a phone; You learn what people need, and where nobody can help
 - Costs: Four presses before the first name, and the first answer can be the wrong one: a ceiling stain is a leak or a roof; People ask why these three, so the reasons must be real; Useless without current free days and prices; Tempting to ask for a phone number, which ends the trust
 - Seen in: HomeAdvisor, Clutch
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/matching-questionnaire-directory.html (add `?state=result`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/matching-questionnaire-directory.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/matching-questionnaire-directory-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/directory-pages/matching-questionnaire-directory.html (add `?state=result`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/directory-pages/previews/matching-questionnaire-directory.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/directory-pages/previews/matching-questionnaire-directory-phone.jpg)
 
 ## Anatomy
 
@@ -81,20 +81,20 @@ One column of answers with at least 52 px each. The panel with answers goes belo
 
 ## The same job elsewhere
 
-- phone: The same questions full screen, one after the other, with answers near the thumb. See [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- phone: The same questions full screen, one after the other, with answers near the thumb. See [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - voice: The four questions by telephone or speaker, then the three names, and "Shall I call the first?".
-- chat: An assistant asks the same questions and shows the three as cards. See [AI assistant pages](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.md): Ask an AI for something, follow the answer, and find it again later.
+- chat: An assistant asks the same questions and shows the three as cards. See [AI assistant pages](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages.md): Ask an AI for something, follow the answer, and find it again later.
 - kiosk: Large answers, one question per screen, and the result printed or sent to a phone.
-- Equivalent to [Project matcher](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/projects-like-yours.md) in Portfolio pages: Say what you plan and the budget; the closest projects come first, with the reason.
+- Equivalent to [Project matcher](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages/projects-like-yours.md) in Portfolio pages: Say what you plan and the budget; the closest projects come first, with the reason.
 
 ## Also consider
 
-- [Filterable directory list](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/filterable-directory-list.md): Every entry in one table, with filters at the side to make it short.
-- [Product finder quiz](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
-- [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
-- [AI assistant pages](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.md): Ask an AI for something, follow the answer, and find it again later.
-- Alternative to [Eligibility checker](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/eligibility-checker.md) in Checkers and calculators: Answer one question per page, then read yes or no, why, and what to do now.
-- Alternative to [Partner application with a check first](https://mj1618.github.io/handfeel-ui-library/index/types/partner-pages/partner-application-page.md) in Partner, sponsor and referral pages: Two questions say at once whether it fits and at which level. Only then come the details.
+- [Filterable directory list](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/filterable-directory-list.md): Every entry in one table, with filters at the side to make it short.
+- [Product finder quiz](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
+- [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- [AI assistant pages](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages.md): Ask an AI for something, follow the answer, and find it again later.
+- Alternative to [Eligibility checker](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators/eligibility-checker.md) in Checkers and calculators: Answer one question per page, then read yes or no, why, and what to do now.
+- Alternative to [Partner application with a check first](https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages/partner-application-page.md) in Partner, sponsor and referral pages: Two questions say at once whether it fits and at which level. Only then come the details.
 
 ## Tested by agents, not by people
 

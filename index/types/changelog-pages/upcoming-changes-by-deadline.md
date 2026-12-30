@@ -3,7 +3,7 @@
 
 Only changes you must act on, sorted by the day they stop working, with a checklist.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Admins and developers who must prepare before something is switched off
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing urgent hides between news; Says what it means for this account, by name; Work can be ticked off and picked up again; Can be put in a calendar
 - Costs: Shows nothing good: people come only when they must; Useful only if you know what each account uses; A second page to keep in step with the changelog; A wrong "does not affect you" is worse than none
 - Seen in: Microsoft 365 admin center, Shopify developer changelog
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/upcoming-changes-by-deadline.html (add `?state=one-half-done`, `?state=every-change`, `?state=all-done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/previews/upcoming-changes-by-deadline.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/changelog-pages/previews/upcoming-changes-by-deadline-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/changelog-pages/upcoming-changes-by-deadline.html (add `?state=one-half-done`, `?state=every-change`, `?state=all-done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/changelog-pages/previews/upcoming-changes-by-deadline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/changelog-pages/previews/upcoming-changes-by-deadline-phone.jpg)
 
 ## Anatomy
 
@@ -79,17 +79,17 @@ The year line goes away, because the list has the same order. Day and days left 
 
 ## The same job elsewhere
 
-- phone: One message 30 days and one 7 days before, which opens the item. See [Peek and Drag Lock Screen](https://mj1618.github.io/handfeel-ui-library/components/phone/peek-hold-notifications/component.json): Hold a glowing icon on a sleeping screen to read the message, then drag it to reply, archive, open or dismiss. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/peek-hold-notifications/)
-- watch: The next day and task, nothing else. See [List on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/)
-- terminal: A warning line when a program still uses what will stop, with the day. See [List in a terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/stacked-lists-on-terminal/component.json): One line per record under pinned day headings. Move with j and k, filter with /, open details in place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/stacked-lists-on-terminal/)
+- phone: One message 30 days and one 7 days before, which opens the item. See [Peek and Drag Lock Screen](https://mj1618.github.io/handfeel-ux-library/components/phone/peek-hold-notifications/component.json): Hold a glowing icon on a sleeping screen to read the message, then drag it to reply, archive, open or dismiss. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/peek-hold-notifications/)
+- watch: The next day and task, nothing else. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
+- terminal: A warning line when a program still uses what will stop, with the day. See [List in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/stacked-lists-on-terminal/component.json): One line per record under pinned day headings. Move with j and k, filter with /, open details in place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/stacked-lists-on-terminal/)
 
 ## Also consider
 
-- [Required action banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
-- [Planned maintenance banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
-- [Upgrade guide between versions](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/upgrade-guide-between-versions.md): Pick the version you have and the one you want, and get one checklist for the jump.
-- [Policy changes page](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/policy-changes-page.md) in Legal and policy pages: Shows only what changed, old wording beside new, and asks you to agree.
-- Alternative to [Product update email](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/product-update-email.md) in Newsletters and promotion emails: Each new feature gets a picture of the screen, two sentences and a link that opens it.
+- [Required action banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
+- [Planned maintenance banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
+- [Upgrade guide between versions](https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages/upgrade-guide-between-versions.md): Pick the version you have and the one you want, and get one checklist for the jump.
+- [Policy changes page](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages/policy-changes-page.md) in Legal and policy pages: Shows only what changed, old wording beside new, and asks you to agree.
+- Alternative to [Product update email](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/product-update-email.md) in Newsletters and promotion emails: Each new feature gets a picture of the screen, two sentences and a link that opens it.
 
 ## Tested by agents, not by people
 

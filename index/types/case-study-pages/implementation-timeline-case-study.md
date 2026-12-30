@@ -3,7 +3,7 @@
 
 Shows the switch week by week: what was done, by whom, and what went wrong.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Products that replace something people use every day, where buyers fear the switch: accounting, scheduling, HR, tills
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers the question that holds up most decisions: how much work is it?; Problems with their solution calm people more than none at all; Becomes the plan for the next customer; Can be published while the work is still going on
 - Costs: Dates and hours have to be written down during setup; The result comes last; Admits effort, which some companies do not dare; The plan is dense on a phone
 - Seen in: BuildOps (start and go-live dates, who did the work, a delayed go-live), Microsoft Dynamics 365 guidance (a go-live told in order, with lessons)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/case-study-pages/implementation-timeline-case-study.html (add `?state=problems`, `?state=still-going`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/case-study-pages/previews/implementation-timeline-case-study.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/case-study-pages/previews/implementation-timeline-case-study-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/case-study-pages/implementation-timeline-case-study.html (add `?state=problems`, `?state=still-going`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/case-study-pages/previews/implementation-timeline-case-study.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/case-study-pages/previews/implementation-timeline-case-study-phone.jpg)
 
 ## Anatomy
 
@@ -82,10 +82,10 @@ The plan keeps six columns with "Week 1" to "Week 6" without dates; the name of 
 
 ## Also consider
 
-- [Problem, solution, result case study](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/problem-solution-result-story.md): Tells one customer’s story in three parts, with a box of facts at the side.
-- [Basic vertical timeline](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/vertical-timeline.md) in Activity and timelines: Events run down a line, each with what happened and when.
-- [Now, next, later roadmap](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/rough-road-map.md) in Gantt charts, roadmaps and goals: Three columns say what comes first, without promising dates. Customers see the same page.
-- [Company history timeline](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/company-history-timeline.md) in About pages: The years run down the page, each with a title, a short text and often a picture.
+- [Problem, solution, result case study](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages/problem-solution-result-story.md): Tells one customer’s story in three parts, with a box of facts at the side.
+- [Basic vertical timeline](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/vertical-timeline.md) in Activity and timelines: Events run down a line, each with what happened and when.
+- [Now, next, later roadmap](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/rough-road-map.md) in Gantt charts, roadmaps and goals: Three columns say what comes first, without promising dates. Customers see the same page.
+- [Company history timeline](https://mj1618.github.io/handfeel-ux-library/index/types/about-pages/company-history-timeline.md) in About pages: The years run down the page, each with a title, a short text and often a picture.
 
 ## Tested by agents, not by people
 

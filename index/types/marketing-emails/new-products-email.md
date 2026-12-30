@@ -3,7 +3,7 @@
 
 Six products in two columns, each with a picture, one line and its price.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with new things every few weeks: arrivals, a season, a theme, or what goes with an earlier order.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Browsing takes seconds: picture and price are enough; Works with any number from one to eight; Made from the catalogue, with little writing
 - Costs: Lives from good pictures; with pictures off it is a price list; Easy to send too often, because it costs nothing to make; No single message people remember
 - Seen in: Product launch and back in stock categories at Really Good Emails, Product carousel for offers in the Promotions tab of Gmail
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/marketing-emails/new-products-email.html (add `?state=matches-an-order`, `?state=back-in-stock`, `?state=product-page`, `?state=unsubscribe`, `?state=pictures-off`, `?state=dark-mode`, `?state=plain-text`, `?state=inbox`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/marketing-emails/previews/new-products-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/marketing-emails/previews/new-products-email-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/marketing-emails/new-products-email.html (add `?state=matches-an-order`, `?state=back-in-stock`, `?state=product-page`, `?state=unsubscribe`, `?state=pictures-off`, `?state=dark-mode`, `?state=plain-text`, `?state=inbox`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/marketing-emails/previews/new-products-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/marketing-emails/previews/new-products-email-phone.jpg)
 
 ## Anatomy
 
@@ -82,12 +82,12 @@ Two columns stay, about 165 px each, so six products take two screens. Names wra
 
 ## The same job elsewhere
 
-- phone: A row of products in the app of the shop. A notification only for things people follow. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/)
-- watch: Not sent there. See [Inbox on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/)
-- web page: The page with all new products. See [Product grid with filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
+- phone: A row of products in the app of the shop. A notification only for things people follow. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/)
+- watch: Not sent there. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/)
+- web page: The page with all new products. See [Product grid with filters](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
 
 ## Also consider
 
-- [Promotion with an end date](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/promotion-with-an-end.md): A large headline with the offer, the last day right below it, one button and the terms.
-- [Newsletter with several stories](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/newsletter-with-stories.md): One large story on top, then three short ones with a small picture and a link each.
-- [Back in stock alert](https://mj1618.github.io/handfeel-ui-library/index/types/stock-delivery-messages/tell-me-when-back.md) in Stock and delivery date messages: Sold out turns the buy button into a request for one email about this version.
+- [Promotion with an end date](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/promotion-with-an-end.md): A large headline with the offer, the last day right below it, one button and the terms.
+- [Newsletter with several stories](https://mj1618.github.io/handfeel-ux-library/index/types/marketing-emails/newsletter-with-stories.md): One large story on top, then three short ones with a small picture and a link each.
+- [Back in stock alert](https://mj1618.github.io/handfeel-ux-library/index/types/stock-delivery-messages/tell-me-when-back.md) in Stock and delivery date messages: Sold out turns the buy button into a request for one email about this version.

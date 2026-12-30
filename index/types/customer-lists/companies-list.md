@@ -3,7 +3,7 @@
 
 Firms grouped by who looks after them, with people, open deals and last contact.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/customer-lists.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/customer-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams of 2 to 50 who sell to firms and share them out
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows who looks after what, and what has nobody; Open deals and last contact in one row; Handing firms over takes three presses
 - Costs: Owners must be kept up to date; Long groups push the next owner far down; A person is found only through the firm
 - Seen in: Attio, HubSpot, Pipedrive
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-lists/companies-list.html (add `?state=only-mine`, `?state=by-city`, `?state=long-ago`, `?state=company-open`, `?state=selected`, `?state=no-results`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-lists/previews/companies-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-lists/previews/companies-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-lists/companies-list.html (add `?state=only-mine`, `?state=by-city`, `?state=long-ago`, `?state=company-open`, `?state=selected`, `?state=no-results`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-lists/previews/companies-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-lists/previews/companies-list-phone.jpg)
 
 ## Anatomy
 
@@ -79,15 +79,15 @@ Groups stay as headings. Each firm is a card with name, kind and city, people, o
 
 ## The same job elsewhere
 
-- phone: One firm at a time with Call at the thumb; the list shows only your own. See [Record page on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/record-pages-on-phone/component.json): One job with its next step in a button under the thumb. After a call, one tap says what the customer answered. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/record-pages-on-phone/)
-- car: The next firm to visit in three lines. See [Record page in a car](https://mj1618.github.io/handfeel-ui-library/components/car/record-pages-on-car/component.json): The next stop in three lines: how far, what to bring, what to collect. Go there, call them, or hear the note. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/record-pages-on-car/)
-- tablet: The list at the left, the firm at the right. See [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- phone: One firm at a time with Call at the thumb; the list shows only your own. See [Record page on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/record-pages-on-phone/component.json): One job with its next step in a button under the thumb. After a call, one tap says what the customer answered. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/record-pages-on-phone/)
+- car: The next firm to visit in three lines. See [Record page in a car](https://mj1618.github.io/handfeel-ux-library/components/car/record-pages-on-car/component.json): The next stop in three lines: how far, what to bring, what to collect. Go there, call them, or hear the note. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/record-pages-on-car/)
+- tablet: The list at the left, the firm at the right. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 
 ## Also consider
 
-- [Customers table](https://mj1618.github.io/handfeel-ui-library/index/types/customer-lists/customers-table.md): Name, contact, orders, spent and last order in one table; a row opens the customer.
-- [Company page with contacts by role](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/company-page-with-contacts.md) in Customer profiles and duplicates: One page per company: who to contact for what, filtered by location.
-- [Deal table by stage](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/table-by-stage.md) in Sales pipelines: Deals as rows under each stage. Change stage, value or date in the row.
-- [Customer accounts list (tenants)](https://mj1618.github.io/handfeel-ui-library/index/types/admin-panels/customer-accounts-list.md) in Admin panels and customer accounts: One row per client firm: plan, state, seats used, monthly price and last activity.
-- [Table with grouped rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
-- Alternative to [Leads by score](https://mj1618.github.io/handfeel-ui-library/index/types/customer-lists/leads-by-score.md): The likeliest buyer on top with the reason, and Call, Later or Not a fit beside it.
+- [Customers table](https://mj1618.github.io/handfeel-ux-library/index/types/customer-lists/customers-table.md): Name, contact, orders, spent and last order in one table; a row opens the customer.
+- [Company page with contacts by role](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/company-page-with-contacts.md) in Customer profiles and duplicates: One page per company: who to contact for what, filtered by location.
+- [Deal table by stage](https://mj1618.github.io/handfeel-ux-library/index/types/pipelines/table-by-stage.md) in Sales pipelines: Deals as rows under each stage. Change stage, value or date in the row.
+- [Customer accounts list (tenants)](https://mj1618.github.io/handfeel-ux-library/index/types/admin-panels/customer-accounts-list.md) in Admin panels and customer accounts: One row per client firm: plan, state, seats used, monthly price and last activity.
+- [Table with grouped rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
+- Alternative to [Leads by score](https://mj1618.github.io/handfeel-ux-library/index/types/customer-lists/leads-by-score.md): The likeliest buyer on top with the reason, and Call, Later or Not a fit beside it.

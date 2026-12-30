@@ -3,7 +3,7 @@
 
 Every run of every automation, newest first, with search, filters and equal failures folded.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/automation-runs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams with hundreds of runs a day, and anybody who has to prove that something was sent and when.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Finds one run among thousands in seconds; Shows what else went wrong at the same hour; One cause is one row, however many it hit
 - Costs: Almost everything in it is fine and never read; It only shows, repairs happen one step further; Search over weeks of runs must be built to be fast
 - Seen in: Zapier (Zap history), Shopify Flow (Recent runs), Pipedrive, GitHub Actions
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/automation-runs/run-log.html (add `?state=only-failed`, `?state=one-customer`, `?state=nothing-found`, `?state=not-loaded`, `?state=no-runs`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-runs/previews/run-log.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-runs/previews/run-log-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/automation-runs/run-log.html (add `?state=only-failed`, `?state=one-customer`, `?state=nothing-found`, `?state=not-loaded`, `?state=no-runs`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/automation-runs/previews/run-log.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/automation-runs/previews/run-log-phone.jpg)
 
 ## Anatomy
 
@@ -85,16 +85,16 @@ Rows become cards: what it was for and the time in the first line, customer, aut
 ## The same job elsewhere
 
 - phone: The same list as cards, opened on Failed when it comes from a notification.
-- terminal: A log that is filtered while typing, with bars over time to jump to the hour it broke. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/)
+- terminal: A log that is filtered while typing, with bars over time to jump to the hour it broke. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ux-library/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/log-histogram-time-hop/)
 - tablet: The list at the left, the steps of the chosen run at the right instead of a drawer.
 
 ## Also consider
 
-- [Automation run history](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/run-history.md) in Automation builders: One row per person, one column per step: see who got what, who is stuck, and carry on.
-- [Webhook delivery log](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/what-was-sent.md) in Integrations, API keys and webhooks: Every message sent to another system: open it, read the answer, send it again.
-- [Searchable audit log](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/log-for-everyone.md) in Change history and audit logs: One list of everything everybody did, narrowed by name, kind of change and date.
-- [Table with grouped rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
-- [Background task tray](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/goes-to-the-tray.md) in Progress and long jobs: A button in the top bar lists every running job, on whichever page you are.
-- Alternative to [Auto-scroll to newest (stick to bottom)](https://mj1618.github.io/handfeel-ui-library/index/types/scroll-areas/stays-at-the-newest-line.md) in Scroll areas, sticky parts and back to top: Follows new lines until you scroll up, then offers a jump back down.
-- Alternative to [Request log with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/log-explorers/request-log.md) in Logs, errors and traces: One line per request. Press one to see beside it what was sent, what came back and why.
-- Alternative to [Journey report with people per step](https://mj1618.github.io/handfeel-ui-library/index/types/journey-builders/journey-people-report.md) in Customer journey builders: A table of steps with who waits, who went on and who left; open a step to see the people.
+- [Automation run history](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/run-history.md) in Automation builders: One row per person, one column per step: see who got what, who is stuck, and carry on.
+- [Webhook delivery log](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/what-was-sent.md) in Integrations, API keys and webhooks: Every message sent to another system: open it, read the answer, send it again.
+- [Searchable audit log](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/log-for-everyone.md) in Change history and audit logs: One list of everything everybody did, narrowed by name, kind of change and date.
+- [Table with grouped rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
+- [Background task tray](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/goes-to-the-tray.md) in Progress and long jobs: A button in the top bar lists every running job, on whichever page you are.
+- Alternative to [Auto-scroll to newest (stick to bottom)](https://mj1618.github.io/handfeel-ux-library/index/types/scroll-areas/stays-at-the-newest-line.md) in Scroll areas, sticky parts and back to top: Follows new lines until you scroll up, then offers a jump back down.
+- Alternative to [Request log with detail panel](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers/request-log.md) in Logs, errors and traces: One line per request. Press one to see beside it what was sent, what came back and why.
+- Alternative to [Journey report with people per step](https://mj1618.github.io/handfeel-ux-library/index/types/journey-builders/journey-people-report.md) in Customer journey builders: A table of steps with who waits, who went on and who left; open a step to see the people.

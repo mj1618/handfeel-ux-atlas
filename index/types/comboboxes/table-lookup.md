@@ -3,7 +3,7 @@
 
 A Browse button opens a searchable table with columns and filters.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Finding by city, date or number, or by several facts at once
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Any fact finds the record, not only the name; Look-alikes are compared column by column; The plain field is still there for the easy cases
 - Costs: Covers the form; More to read and more to build; On a phone only five facts per record are left
 - Seen in: Power Apps advanced lookup, Salesforce Lightning lookups
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/table-lookup.html (add `?state=empty`, `?state=filtered`, `?state=nothing-found`, `?state=chosen`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/table-lookup.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/table-lookup-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/comboboxes/table-lookup.html (add `?state=empty`, `?state=filtered`, `?state=nothing-found`, `?state=chosen`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/comboboxes/previews/table-lookup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/comboboxes/previews/table-lookup-phone.jpg)
 
 ## Anatomy
 
@@ -75,17 +75,17 @@ The dialog is the whole screen. Filters fold behind a button that says how many 
 
 - phone: Whole screen, filters behind a button, two or three facts a row. Built into this option.
 - tablet: The same dialog; the city filter is worth showing as buttons for fingers.
-- terminal: One line per record with the facts in columns, filtered by typing, full record beside it. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/)
+- terminal: One line per record with the facts in columns, filtered by typing, full record beside it. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
 
 ## Also consider
 
-- [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md): Type a few letters and the list narrows; Enter takes the highlighted row.
-- [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
-- [Filter dropdown bar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
-- [Transfer list](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/two-lists.md) in Multi-selects and tag inputs: Available on the left, selected on the right; move items across and put them in order.
-- Alternative to [Select with descriptions](https://mj1618.github.io/handfeel-ui-library/index/types/selects/rich-rows.md) in Selects: Each option shows a second line, a price, or why it is unavailable.
-- Alternative to [Search and add to a list](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/rows-under-the-search.md) in Multi-selects and tag inputs: A search box on top; each pick becomes a row below with its own settings.
-- Alternative to [Product picker](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/pick-from-price-list.md) in Repeating rows and line items: Products on the left, the quote on the right; press Add to put one on it.
+- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/filter-as-you-type.md): Type a few letters and the list narrows; Enter takes the highlighted row.
+- [Data tables](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- [Filter dropdown bar](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
+- [Transfer list](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/two-lists.md) in Multi-selects and tag inputs: Available on the left, selected on the right; move items across and put them in order.
+- Alternative to [Select with descriptions](https://mj1618.github.io/handfeel-ux-library/index/types/selects/rich-rows.md) in Selects: Each option shows a second line, a price, or why it is unavailable.
+- Alternative to [Search and add to a list](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/rows-under-the-search.md) in Multi-selects and tag inputs: A search box on top; each pick becomes a row below with its own settings.
+- Alternative to [Product picker](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/pick-from-price-list.md) in Repeating rows and line items: Products on the left, the quote on the right; press Add to put one on it.
 
 ## Tested by agents, not by people
 

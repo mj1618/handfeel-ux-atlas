@@ -3,7 +3,7 @@
 
 Choose what goes down and what goes across. Each crossing shows the figure for both.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Questions about two things at once: which location spends on what, which product sells in which month.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows how two fields relate at a glance; One table answers many questions; Share of row, column or total without a formula
 - Costs: People have to know what a row and a column field is; Wide with many values; Many figures, and none is pointed out
 - Seen in: Google Sheets, Power BI (matrix), Data Studio
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/tree-tables/two-directions.html (add `?state=swapped`, `?state=subtotals`, `?state=months`, `?state=percent`, `?state=shaded`, `?state=average`, `?state=many-columns`, `?state=bills`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/tree-tables/previews/two-directions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/tree-tables/previews/two-directions-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/tree-tables/two-directions.html (add `?state=swapped`, `?state=subtotals`, `?state=months`, `?state=percent`, `?state=shaded`, `?state=average`, `?state=many-columns`, `?state=bills`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/tree-tables/previews/two-directions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/tree-tables/previews/two-directions-phone.jpg)
 
 ## Anatomy
 
@@ -86,10 +86,10 @@ The dropdowns stand two by two. The table scrolls sideways beside a name column 
 
 ## Also consider
 
-- [Pivot table builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/pivot-table-builder.md) in Report builders: Drag fields into rows, columns, values and filters; the table turns as you move them.
-- [Metric explorer](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-explorer.md) in Analytics report pages: Pick a measure, a split and limits at the side. One large chart answers.
-- [Tree table](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/rows-inside-rows.md): Rows open to show the rows inside them. Figures stay in their columns, and closed rows keep their total.
-- [Decomposition tree](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/decomposition-tree.md): Press a part and it splits into the next column. You choose the field for each split.
-- Alternative to [Matrix table](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/matrix-table.md) in Data tables: One list down, another across, and a number or tick where they cross. Both headings stay in view.
-- Alternative to [Table of figures over months](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/figures-over-months.md) in Data tables: Measures down the side, months across, then the total, the change and a small line for the trend.
-- Alternative to [Table with column groups](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/column-groups.md) in Data tables: One heading spans the columns that belong together. Press it to fold the group to one column.
+- [Pivot table builder](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/pivot-table-builder.md) in Report builders: Drag fields into rows, columns, values and filters; the table turns as you move them.
+- [Metric explorer](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/metric-explorer.md) in Analytics report pages: Pick a measure, a split and limits at the side. One large chart answers.
+- [Tree table](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables/rows-inside-rows.md): Rows open to show the rows inside them. Figures stay in their columns, and closed rows keep their total.
+- [Decomposition tree](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables/decomposition-tree.md): Press a part and it splits into the next column. You choose the field for each split.
+- Alternative to [Matrix table](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/matrix-table.md) in Data tables: One list down, another across, and a number or tick where they cross. Both headings stay in view.
+- Alternative to [Table of figures over months](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/figures-over-months.md) in Data tables: Measures down the side, months across, then the total, the change and a small line for the trend.
+- Alternative to [Table with column groups](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/column-groups.md) in Data tables: One heading spans the columns that belong together. Press it to fold the group to one column.

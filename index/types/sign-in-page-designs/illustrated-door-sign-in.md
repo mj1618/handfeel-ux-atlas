@@ -3,7 +3,7 @@
 
 A drawn house fills the page; each finished field takes a small figure one flight closer to its door.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-page-designs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-page-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products for homes, families, schools, clubs and small teams, where a friendly face matters more than looking exact.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People remember it, and it cannot be taken for another product; Progress and errors are shown as well as written; One drawing gives the product a whole visual language for empty pages, mails and posters
 - Costs: Needs a good illustrator, or it looks like clip art; A joke seen every morning wears thin: keep it short and let people ignore it; On a phone the picture takes the first third of the screen
 - Seen in: Headspace: a drawn sky behind the card, with round characters under the form, PostHog: a playful drawn logo on a pale sky, with small jokes around the form, Basecamp: its painted mountain standing on top of a plain card
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-page-designs/illustrated-door-sign-in.html (add `?state=wrong`, `?state=sent`, `?state=signed-in`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-page-designs/previews/illustrated-door-sign-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-page-designs/previews/illustrated-door-sign-in-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-page-designs/illustrated-door-sign-in.html (add `?state=wrong`, `?state=sent`, `?state=signed-in`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-page-designs/previews/illustrated-door-sign-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-page-designs/previews/illustrated-door-sign-in-phone.jpg)
 
 ## Anatomy
 
@@ -89,7 +89,7 @@ Under 1080 px the house moves to the top, 372 px high and cropped to stair and d
 
 ## Also consider
 
-- [Split with picture](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-page-designs/split-picture-sign-in.md): Form on one half, one large picture of the business on the other, meeting at a shared edge.
-- [Full colour field](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-page-designs/colour-field-sign-in.md): The form is written straight on one strong colour that fills the page, with no card.
-- [Email and password sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/email-and-password.md) in Sign-in: Type email and password in one form, then sign in.
-- [Playful landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/playful-landing-page.md) in Landing page designs: Bright flat colours, big round shapes and drawn characters that react when you press them.
+- [Split with picture](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-page-designs/split-picture-sign-in.md): Form on one half, one large picture of the business on the other, meeting at a shared edge.
+- [Full colour field](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-page-designs/colour-field-sign-in.md): The form is written straight on one strong colour that fills the page, with no card.
+- [Email and password sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/email-and-password.md) in Sign-in: Type email and password in one form, then sign in.
+- [Playful landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/playful-landing-page.md) in Landing page designs: Bright flat colours, big round shapes and drawn characters that react when you press them.

@@ -3,7 +3,7 @@
 
 Settings are split over three tabs: Content, Design and Advanced.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/side-panels.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/side-panels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Website and email builders where writers change words and somebody else the looks.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Three short lists instead of one long one; Same three words for every part; Rare settings are away but findable
 - Costs: One setting may fit two tabs, so people look twice; What was changed on another tab is out of sight; Four or more tabs no longer fit
 - Seen in: Elementor
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/app-shells/side-panels/tabs-in-the-panel.html (add `?state=content`, `?state=advanced`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/side-panels/previews/tabs-in-the-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/side-panels/previews/tabs-in-the-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/app-shells/side-panels/tabs-in-the-panel.html (add `?state=content`, `?state=advanced`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/app-shells/side-panels/previews/tabs-in-the-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/app-shells/side-panels/previews/tabs-in-the-panel-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ The page stays on top and the panel is docked under it at half the height, with 
 
 ## Also consider
 
-- [Collapsible groups](https://mj1618.github.io/handfeel-ui-library/index/types/side-panels/folding-groups.md): All settings in one list of groups; a closed group shows its value in one line.
-- [Horizontal tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
-- [Collapsible side panel](https://mj1618.github.io/handfeel-ui-library/index/types/side-panels/folds-to-a-thin-bar.md): The panel folds to a thin bar of icons; press one to open that part.
+- [Collapsible groups](https://mj1618.github.io/handfeel-ux-library/index/types/side-panels/folding-groups.md): All settings in one list of groups; a closed group shows its value in one line.
+- [Horizontal tabs](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
+- [Collapsible side panel](https://mj1618.github.io/handfeel-ux-library/index/types/side-panels/folds-to-a-thin-bar.md): The panel folds to a thin bar of icons; press one to open that part.

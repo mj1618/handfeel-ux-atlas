@@ -3,7 +3,7 @@
 
 One dot per product, two numbers as its place, and a name for each corner.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pattern-charts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pattern-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Choosing what to change among 10 to 500 products, customers, pages or suppliers
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Odd ones stand out at once; Named corners say what to do; Holds hundreds of things
 - Costs: Two scales have to be read first; Names fit for only some of the dots
 - Seen in: Power BI, scatter and bubble charts, Datawrapper, scatter plots, IBM Carbon, chart types
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/pattern-charts/scatter-plot.html (add `?state=group-open`, `?state=dot-open`, `?state=bubbles`, `?state=many`, `?state=table`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/pattern-charts/previews/scatter-plot.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/pattern-charts/previews/scatter-plot-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/scatter-plot.html (add `?state=group-open`, `?state=dot-open`, `?state=bubbles`, `?state=many`, `?state=table`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/previews/scatter-plot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/pattern-charts/previews/scatter-plot-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ The corners become four buttons below the plot. Five names at most, and a tap ta
 
 ## Also consider
 
-- [Matrix heat map](https://mj1618.github.io/handfeel-ui-library/index/types/pattern-charts/matrix-heatmap.md): One list down, one across, a number in each cell, shaded by how strong the pair is.
-- [Ranked bar chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
-- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
+- [Matrix heat map](https://mj1618.github.io/handfeel-ux-library/index/types/pattern-charts/matrix-heatmap.md): One list down, one across, a number in each cell, shaded by how strong the pair is.
+- [Ranked bar chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
+- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.

@@ -3,7 +3,7 @@
 
 A table or board takes all the room, with title and tools in one slim line.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/page-layouts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/page-layouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long tables, boards, maps, calendars and editors that people work in for hours
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows the most rows and columns at once; Head and tools never scroll away; Grows with a larger screen
 - Costs: Name and figure of a row are far apart on a wide screen; Two scroll bars to handle; Little room to explain anything
 - Seen in: Shopify Polaris has a full-width page setting for lists and tables, GitHub Primer sets the container width to full
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/app-shells/page-layouts/full-width-work-area.html (add `?state=board`, `?state=nothing-found`, `?state=layout-shown`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/page-layouts/previews/full-width-work-area.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/page-layouts/previews/full-width-work-area-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/app-shells/page-layouts/full-width-work-area.html (add `?state=board`, `?state=nothing-found`, `?state=layout-shown`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/app-shells/page-layouts/previews/full-width-work-area.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/app-shells/page-layouts/previews/full-width-work-area-phone.jpg)
 
 ## Anatomy
 
@@ -69,15 +69,15 @@ Title and New order in the first line, search and view switch in the second. The
 
 ## The same job elsewhere
 
-- phone: A list of rows, and one lane of a board at a time. See [List and detail on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/list-and-detail-on-phone/)
+- phone: A list of rows, and one lane of a board at a time. See [List and detail on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/)
 - tablet: The table with fewer columns, or two lanes.
-- kiosk: Large rows, no sideways scrolling. See [List and detail on a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/list-and-detail-on-kiosk/component.json): Tap a department low on the screen and see the way above it. The list stays, so a wrong tap costs one more tap. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/list-and-detail-on-kiosk/)
-- terminal: The whole window is the table, with keys listed in the last line. See [List in a terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/stacked-lists-on-terminal/component.json): One line per record under pinned day headings. Move with j and k, filter with /, open details in place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/stacked-lists-on-terminal/)
-- desktop: A native table with many more rows and its own scroll. See [Table Lens Data Grid](https://mj1618.github.io/handfeel-ui-library/components/desktop/table-lens-grid/component.json): See 240 rows at once as thin bars, and push a lens over them to read the real values in place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/table-lens-grid/)
+- kiosk: Large rows, no sideways scrolling. See [List and detail on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/list-and-detail-on-kiosk/component.json): Tap a department low on the screen and see the way above it. The list stays, so a wrong tap costs one more tap. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/list-and-detail-on-kiosk/)
+- terminal: The whole window is the table, with keys listed in the last line. See [List in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/stacked-lists-on-terminal/component.json): One line per record under pinned day headings. Move with j and k, filter with /, open details in place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/stacked-lists-on-terminal/)
+- desktop: A native table with many more rows and its own scroll. See [Table Lens Data Grid](https://mj1618.github.io/handfeel-ux-library/components/desktop/table-lens-grid/component.json): See 240 rows at once as thin bars, and push a lens over them to read the real values in place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/table-lens-grid/)
 
 ## Also consider
 
-- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
-- [Table with side peek](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
-- [Full-screen editor layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/full-screen-tool.md) in App shells: The document fills the screen, with tools around it that you can hide.
-- [Kanban board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
+- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
+- [Table with side peek](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
+- [Full-screen editor layout](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/full-screen-tool.md) in App shells: The document fills the screen, with tools around it that you can hide.
+- [Kanban board](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.

@@ -3,7 +3,7 @@
 
 Reports are listed as questions. Press one and the answer opens under it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/report-library-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Owners and staff who do not know accounting words, and who come with a question
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No jargon: "Who owes us money?" needs no training; The answer comes first, in one sentence with a small chart. The full report is often not needed; A search that fails tells you what people wanted to know
 - Costs: Somebody has to write a good question and a true sentence for every report; Questions are long and start alike, so they are slow to scan. The topic links help; Six topics with four questions each are shown. Specialists have to unfold the rest or type
 - Seen in: Stripe docs, "How to select a report" (a table from the task to the report), Google Analytics search (questions in plain words, answers beside reports), QuickBooks Online (sections named "Who owes you" and "What you owe")
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/reports-by-question.html (add `?state=answered`, `?state=typed`, `?state=no-match`, `?state=no-access`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/reports-by-question.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/reports-by-question-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-library-pages/reports-by-question.html (add `?state=answered`, `?state=typed`, `?state=no-match`, `?state=no-access`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-library-pages/previews/reports-by-question.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-library-pages/previews/reports-by-question-phone.jpg)
 
 ## Anatomy
 
@@ -80,14 +80,14 @@ The same page, narrower. Questions are 56 px high and wrap to two lines, the top
 
 - phone: Nearly the same page. One question and one answer suit a small screen.
 - voice: The natural form: ask, hear the sentence, "Send me the report".
-- watch: The answer to a starred question as one figure. See [Figures on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/)
+- watch: The answer to a starred question as one figure. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/)
 
 ## Also consider
 
-- [Report templates by question](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/start-from-a-question.md) in Report builders: A gallery of ready questions, each with a picture of your own data; pick one and adjust it.
-- [Written daily summary](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/the-day-in-sentences.md) in Dashboards: A few sentences say how the day went. Press a phrase to see the numbers.
-- [AI command bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
-- Alternative to [Grouped by what people want to do](https://mj1618.github.io/handfeel-ui-library/index/types/section-landing-pages/grouped-by-goal.md) in Section landing pages: Headings are goals such as "Get paid"; the links under them are the tasks.
+- [Report templates by question](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/start-from-a-question.md) in Report builders: A gallery of ready questions, each with a picture of your own data; pick one and adjust it.
+- [Written daily summary](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/the-day-in-sentences.md) in Dashboards: A few sentences say how the day went. Press a phrase to see the numbers.
+- [AI command bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
+- Alternative to [Grouped by what people want to do](https://mj1618.github.io/handfeel-ux-library/index/types/section-landing-pages/grouped-by-goal.md) in Section landing pages: Headings are goals such as "Get paid"; the links under them are the tasks.
 
 ## Tested by agents, not by people
 

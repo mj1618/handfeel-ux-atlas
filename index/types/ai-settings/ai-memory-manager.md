@@ -3,7 +3,7 @@
 
 A list of all it remembers: find, correct or forget one, and a notice in the chat when it learns.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Assistants that keep facts, names and habits from chats.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One wrong fact is found and gone in seconds; The notice shows learning while the chat is still in mind; Project facts stay out of other projects
 - Costs: Few people open the list before something goes wrong; Long lists need search and tabs; Single facts lose the context they came from
 - Seen in: ChatGPT, Claude
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-settings/ai-memory-manager.html (add `?state=one-project`, `?state=editing`, `?state=nothing-found`, `?state=empty`, `?state=paused`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-settings/previews/ai-memory-manager.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-settings/previews/ai-memory-manager-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/ai-memory-manager.html (add `?state=one-project`, `?state=editing`, `?state=nothing-found`, `?state=empty`, `?state=paused`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/ai-memory-manager.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/ai-memory-manager-phone.jpg)
 
 ## Anatomy
 
@@ -82,7 +82,7 @@ One column; tabs scroll sideways, the two icon buttons stay beside each sentence
 
 ## Also consider
 
-- [Memory approval prompt](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/remember-this.md) in AI approvals and permissions: The assistant offers one sentence to remember. You keep it, reword it or refuse it.
-- [Custom instructions](https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings/custom-instructions.md): Two text fields, about you and how to answer, with an example that shows the difference.
-- [AI project workspace](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/ai-project-workspace.md) in AI assistant pages: One page holds the files, instructions and chats of one project.
-- [Private AI chat](https://mj1618.github.io/handfeel-ui-library/index/types/ai-notices/private-ai-chat.md) in AI warnings and limits: Switched on before you start: the page looks different, and the chat is not saved or remembered.
+- [Memory approval prompt](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/remember-this.md) in AI approvals and permissions: The assistant offers one sentence to remember. You keep it, reword it or refuse it.
+- [Custom instructions](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/custom-instructions.md): Two text fields, about you and how to answer, with an example that shows the difference.
+- [AI project workspace](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/ai-project-workspace.md) in AI assistant pages: One page holds the files, instructions and chats of one project.
+- [Private AI chat](https://mj1618.github.io/handfeel-ux-library/index/types/ai-notices/private-ai-chat.md) in AI warnings and limits: Switched on before you start: the page looks different, and the chat is not saved or remembered.

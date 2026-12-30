@@ -3,7 +3,7 @@
 
 Colour marks high, low and odd values: shades along a scale, a limit, an icon or a whole row.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Margins, stock, returns, response times, grades, budgets: figures people scan for what is out of line
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Outliers are found in seconds, without sorting; People set their own limits and see at once how many rows they mark; The numbers stay: colour is added to them, not put in their place
 - Costs: Needs a legend, and somebody who looks after the rules; More than two or three rules turn the table into a patchwork; Colour alone fails for some readers, print and dark screens, so it needs care
 - Seen in: Google Sheets, Excel, Metabase tables
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/shaded-by-value.html (add `?state=rules-open`, `?state=whole-row`, `?state=two-ends`, `?state=no-rules`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/shaded-by-value.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/shaded-by-value-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/shaded-by-value.html (add `?state=rules-open`, `?state=whole-row`, `?state=two-ends`, `?state=no-rules`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/previews/shaded-by-value.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/previews/shaded-by-value-phone.jpg)
 
 ## Anatomy
 
@@ -77,13 +77,13 @@ The legend wraps over two or three lines. Names stay at the left, figures scroll
 
 ## The same job elsewhere
 
-- phone: The marked column first beside the name, the legend above it. See [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/fixed-name-column.md) in Tables on small screens: The name column stays in place while the other columns scroll sideways.
-- desktop: For hundreds of rows at once: values as thin bars, real figures under a lens. See [Table Lens Data Grid](https://mj1618.github.io/handfeel-ui-library/components/desktop/table-lens-grid/component.json): See 240 rows at once as thin bars, and push a lens over them to read the real values in place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/table-lens-grid/)
+- phone: The marked column first beside the name, the legend above it. See [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/fixed-name-column.md) in Tables on small screens: The name column stays in place while the other columns scroll sideways.
+- desktop: For hundreds of rows at once: values as thin bars, real figures under a lens. See [Table Lens Data Grid](https://mj1618.github.io/handfeel-ux-library/components/desktop/table-lens-grid/component.json): See 240 rows at once as thin bars, and push a lens over them to read the real values in place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/table-lens-grid/)
 - voice: Name only the marked ones: “18 products have returns over 8%, the highest is the navy T-shirt”.
 
 ## Also consider
 
-- [Matrix heat map](https://mj1618.github.io/handfeel-ui-library/index/types/pattern-charts/matrix-heatmap.md) in Heat maps, scatter plots and histograms: One list down, one across, a number in each cell, shaded by how strong the pair is.
-- [Number with a bar (data bar)](https://mj1618.github.io/handfeel-ui-library/index/types/table-cells/number-with-a-bar.md) in Table cells: A bar behind or beside each number shows its size, so the column reads like a chart.
-- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/sort-and-compare.md): Click a column header to sort. Header, first column and totals stay in view.
-- [Best match, with the reason](https://mj1618.github.io/handfeel-ui-library/index/types/sorting/best-first-with-reason.md) in Sorting a list: The product puts the best first and each row says why. A plain order is one menu away.
+- [Matrix heat map](https://mj1618.github.io/handfeel-ux-library/index/types/pattern-charts/matrix-heatmap.md) in Heat maps, scatter plots and histograms: One list down, one across, a number in each cell, shaded by how strong the pair is.
+- [Number with a bar (data bar)](https://mj1618.github.io/handfeel-ux-library/index/types/table-cells/number-with-a-bar.md) in Table cells: A bar behind or beside each number shows its size, so the column reads like a chart.
+- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/sort-and-compare.md): Click a column header to sort. Header, first column and totals stay in view.
+- [Best match, with the reason](https://mj1618.github.io/handfeel-ux-library/index/types/sorting/best-first-with-reason.md) in Sorting a list: The product puts the best first and each row says why. A plain order is one menu away.

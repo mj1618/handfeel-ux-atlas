@@ -3,7 +3,7 @@
 
 A switch beside each subscription, with a sentence that says when it renews or ends.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/subscription-changes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/subscription-changes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accounts with a plan, add-ons, domains or licences that renew on different days.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Stopping is one press, and so is changing your mind; Each date and sum in one sentence; Shows what is charged in the next 30 days
 - Costs: Easy to switch off without reading; No moment to offer a pause or a smaller plan; People may think "off" means "ended"
 - Seen in: Wix: turn off auto renewal, the plan runs on, Domain and hosting accounts
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/subscription-changes/auto-renew-switch.html (add `?state=off`, `?state=charging`, `?state=member`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/subscription-changes/previews/auto-renew-switch.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/subscription-changes/previews/auto-renew-switch-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/subscription-changes/auto-renew-switch.html (add `?state=off`, `?state=charging`, `?state=member`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/subscription-changes/previews/auto-renew-switch.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/subscription-changes/previews/auto-renew-switch-phone.jpg)
 
 ## Anatomy
 
@@ -71,7 +71,7 @@ The switch goes under the sentence, with its words beside it.
 
 ## Also consider
 
-- [Renewal reminder](https://mj1618.github.io/handfeel-ui-library/index/types/subscription-changes/renewal-reminder.md): Two weeks before the charge: the day, the sum, the card, and three ways to answer.
-- [Pause a subscription](https://mj1618.github.io/handfeel-ui-library/index/types/subscription-changes/pause-subscription.md): Choose how long to stop paying, and see each date and what still works before you do.
-- [Cancel subscription flow](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/leave-without-a-fight.md) in Billing, payment methods and cancelling: One page with the end date, what changes, a pause as the other choice, and the button.
-- Alternative to [Reactivate a subscription](https://mj1618.github.io/handfeel-ui-library/index/types/subscription-changes/reactivate-subscription.md): Shows what is still there from last time, then what it costs to start again.
+- [Renewal reminder](https://mj1618.github.io/handfeel-ux-library/index/types/subscription-changes/renewal-reminder.md): Two weeks before the charge: the day, the sum, the card, and three ways to answer.
+- [Pause a subscription](https://mj1618.github.io/handfeel-ux-library/index/types/subscription-changes/pause-subscription.md): Choose how long to stop paying, and see each date and what still works before you do.
+- [Cancel subscription flow](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/leave-without-a-fight.md) in Billing, payment methods and cancelling: One page with the end date, what changes, a pause as the other choice, and the button.
+- Alternative to [Reactivate a subscription](https://mj1618.github.io/handfeel-ux-library/index/types/subscription-changes/reactivate-subscription.md): Shows what is still there from last time, then what it costs to start again.

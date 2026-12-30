@@ -3,7 +3,7 @@
 
 Press one of five faces. That counts as an answer, and a comment field opens under it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/feedback-forms.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/feedback-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One new feature or one finished task, when you want many quick answers
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press is a complete answer; Needs almost no reading; The question about why fits the face
 - Costs: Most people press a face and write nothing; Faces mean different things to different people, so each needs a word; Nobody gets a reply
 - Seen in: Canny help centre
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/feedback-forms/faces-then-words.html (add `?state=bad`, `?state=good`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/feedback-forms/previews/faces-then-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/feedback-forms/previews/faces-then-words-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/feedback-forms/faces-then-words.html (add `?state=bad`, `?state=good`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/feedback-forms/previews/faces-then-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/feedback-forms/previews/faces-then-words-phone.jpg)
 
 ## Anatomy
 
@@ -71,6 +71,6 @@ All five faces stay in one row, with the words under them. At 360 px each is abo
 
 ## Also consider
 
-- [Star rating with follow-up](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/score-then-why.md) in Ratings and reviews: Press a star and it is saved. Then a short question appears that fits your score.
-- [Was this helpful](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/helpful-or-not.md) in Ratings and reviews: Yes and No under the content. Only No opens a short question.
-- [Short survey card in the product](https://mj1618.github.io/handfeel-ui-library/index/types/surveys/card-in-the-product.md) in Surveys: A small card in the corner asks three questions, one after another, while people work.
+- [Star rating with follow-up](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/score-then-why.md) in Ratings and reviews: Press a star and it is saved. Then a short question appears that fits your score.
+- [Was this helpful](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/helpful-or-not.md) in Ratings and reviews: Yes and No under the content. Only No opens a short question.
+- [Short survey card in the product](https://mj1618.github.io/handfeel-ux-library/index/types/surveys/card-in-the-product.md) in Surveys: A small card in the corner asks three questions, one after another, while people work.

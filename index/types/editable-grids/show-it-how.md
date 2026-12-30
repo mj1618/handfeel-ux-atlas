@@ -3,7 +3,7 @@
 
 Type two values by hand and the rest of the column is suggested in grey.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md
 Rebuild it with the product's own components. 
 
 - Best for: Building or cleaning a text column from other columns: titles, codes, names, addresses.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No formula and no settings: the examples are the rule; Hundreds of cells for two typed ones; Doubtful rows are held back and named; Correcting one corrects the others like it
 - Costs: Only finds patterns that are really in the other columns; Suggestions look finished, so people skim them; Hard to build well; People do not expect it: it needs a line that explains it; Typed text cannot be checked: a typing slip is saved as it is
 - Seen in: Excel Flash Fill, Google Sheets Smart Fill
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/show-it-how.html (add `?state=start`, `?state=kept`, `?state=no-pattern`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/show-it-how.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/editable-grids/previews/show-it-how-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/editable-grids/show-it-how.html (add `?state=start`, `?state=kept`, `?state=no-pattern`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/editable-grids/previews/show-it-how.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/editable-grids/previews/show-it-how-phone.jpg)
 
 ## Anatomy
 
@@ -78,15 +78,15 @@ Each product is a block with the title in a box under it. Doubtful ones have the
 
 ## The same job elsewhere
 
-- desktop: The same idea in a dense spreadsheet, with the pattern in the formula bar. See [Fill by Example Column](https://mj1618.github.io/handfeel-ui-library/components/desktop/fill-by-example-column/component.json): Type one or two examples of the result you want and the rest of the column appears in grey; press Enter to accept. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/fill-by-example-column/)
+- desktop: The same idea in a dense spreadsheet, with the pattern in the formula bar. See [Fill by Example Column](https://mj1618.github.io/handfeel-ux-library/components/desktop/fill-by-example-column/component.json): Type one or two examples of the result you want and the rest of the column appears in grey; press Enter to accept. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/fill-by-example-column/)
 - phone: Type two, then swipe through the suggestions as cards: keep or change.
 - terminal: Give two lines as examples to a command and get the changed text as a preview.
 
 ## Also consider
 
-- [Spreadsheet grid](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/like-a-spreadsheet.md): Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
-- [Apply edit to similar rows](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/same-for-similar-rows.md): Change one price and the table offers the same change for similar rows.
-- [Bulk edit form](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
+- [Spreadsheet grid](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/like-a-spreadsheet.md): Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
+- [Apply edit to similar rows](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids/same-for-similar-rows.md): Change one price and the table offers the same change for similar rows.
+- [Bulk edit form](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
 
 ## Tested by agents, not by people
 

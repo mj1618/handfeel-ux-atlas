@@ -3,7 +3,7 @@
 
 Drag fields into rows, columns, values and filters; the table turns as you move them.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/report-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/report-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Finance, operations and anybody who already uses pivot tables in a spreadsheet.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Two splits side by side in one table; One move gives a completely different view; Every figure opens the orders it is made of
 - Costs: The four boxes need learning; Wide tables on small screens; Shows everything and points at nothing
 - Seen in: Google Sheets, Splunk, Google Analytics
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/pivot-table-builder.html (add `?state=empty`, `?state=too-wide`, `?state=two-values`, `?state=behind-a-figure`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/previews/pivot-table-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/previews/pivot-table-builder-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-builders/pivot-table-builder.html (add `?state=empty`, `?state=too-wide`, `?state=two-values`, `?state=behind-a-figure`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-builders/previews/pivot-table-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-builders/previews/pivot-table-builder-phone.jpg)
 
 ## Anatomy
 
@@ -79,17 +79,17 @@ The list of fields and dragging go away. The four boxes stand two by two, and th
 - tablet: Fields are dragged with a finger after a short hold; boxes stay above the table.
 - phone: One split at a time: a list with totals, and a press on a row shows its second split.
 - desktop: The same four boxes with keyboard paths, as in a spreadsheet program.
-- Equivalent to [Hours report by client, project and person](https://mj1618.github.io/handfeel-ui-library/index/types/hours-reports/grouped-hours-report.md) in Hours reports and unbilled work: Group hours by client, project or person, then open a row to see what is in it.
+- Equivalent to [Hours report by client, project and person](https://mj1618.github.io/handfeel-ux-library/index/types/hours-reports/grouped-hours-report.md) in Hours reports and unbilled work: Group hours by client, project or person, then open a row to see what is in it.
 
 ## Also consider
 
-- [Metric and dimension report builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/choose-the-parts.md): Pick a measure, a split and filters in a side panel; the chart follows at once.
-- [Column and grouping report builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/column-report-builder.md): Tick the columns you want and group the rows; every record stays visible with subtotals.
-- [Step-by-step query builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/step-by-step-query-builder.md): Stack steps such as keep, summarise and sort; each one shows how many rows are left.
-- [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
-- [Pivot table](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/two-directions.md) in Tree and pivot tables: Choose what goes down and what goes across. Each crossing shows the figure for both.
-- Alternative to [Table of figures over months](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/figures-over-months.md) in Data tables: Measures down the side, months across, then the total, the change and a small line for the trend.
-- Alternative to [Breakdown table with bars](https://mj1618.github.io/handfeel-ui-library/index/types/chart-controls/breakdown-table.md) in Chart controls: type, time step, breakdown and records: A table under the chart lists every part with a bar; unfold it further and tick rows to draw them.
+- [Metric and dimension report builder](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/choose-the-parts.md): Pick a measure, a split and filters in a side panel; the chart follows at once.
+- [Column and grouping report builder](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/column-report-builder.md): Tick the columns you want and group the rows; every record stays visible with subtotals.
+- [Step-by-step query builder](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/step-by-step-query-builder.md): Stack steps such as keep, summarise and sort; each one shows how many rows are left.
+- [Data tables](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- [Pivot table](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables/two-directions.md) in Tree and pivot tables: Choose what goes down and what goes across. Each crossing shows the figure for both.
+- Alternative to [Table of figures over months](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/figures-over-months.md) in Data tables: Measures down the side, months across, then the total, the change and a small line for the trend.
+- Alternative to [Breakdown table with bars](https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls/breakdown-table.md) in Chart controls: type, time step, breakdown and records: A table under the chart lists every part with a bar; unfold it further and tick rows to draw them.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Choose card, wallet, bank or invoice; only the chosen one opens.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to six ways to pay, where different customers prefer different ones.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Every way to pay is visible at once; Fees and waiting times can be compared before choosing; Grows to more ways without a new design
 - Costs: One more decision before paying; The list moves when another way opens; Each way has its own fields, errors and end
 - Seen in: Stripe
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/payment-method-list.html (add `?state=wallet`, `?state=bank`, `?state=invoice`, `?state=refused`, `?state=added`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/previews/payment-method-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/previews/payment-method-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/payment-fields/payment-method-list.html (add `?state=wallet`, `?state=bank`, `?state=invoice`, `?state=refused`, `?state=added`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/payment-fields/previews/payment-method-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/payment-fields/previews/payment-method-list-phone.jpg)
 
 ## Anatomy
 
@@ -75,19 +75,19 @@ The same list at full width. Fields lose their indent, and the button is full wi
 
 ## The same job elsewhere
 
-- phone: Cards to pull from a stack, with the first one as the default. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ui-library/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/wallet-card-stack/)
+- phone: Cards to pull from a stack, with the first one as the default. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ux-library/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/wallet-card-stack/)
 - kiosk: Three or four large tiles: card, phone, cash, voucher.
 - voice: Reads the usual way and asks for a yes. Others only on request.
 
 ## Also consider
 
-- [Wallet buttons above a card form](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/wallet-buttons-first.md): Press a wallet button and approve, or fill in the card form below it.
-- [Saved cards with new card option](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/saved-card-picker.md): Pick a card you used before, renew its date, or add a new one.
-- [Radio with conditional fields](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
-- [Invoice with payment panel](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/invoice-with-pay-panel.md) in Pay an invoice online: The whole invoice on the left, the amount and the ways to pay on the right.
-- Alternative to [Card details form](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/stacked-card-form.md): Number, expiry, security code and name, each in its own labelled field.
-- Alternative to [Bank account and direct debit](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/bank-account-mandate.md): Enter bank details, have the name checked, then allow clearly written terms.
-- Alternative to [Card controls page](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen/card-controls-page.md) in Banking: accounts, payments and cards: One card with a Freeze button, and switches for online, abroad, tapping and cash.
+- [Wallet buttons above a card form](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/wallet-buttons-first.md): Press a wallet button and approve, or fill in the card form below it.
+- [Saved cards with new card option](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/saved-card-picker.md): Pick a card you used before, renew its date, or add a new one.
+- [Radio with conditional fields](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
+- [Invoice with payment panel](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/invoice-with-pay-panel.md) in Pay an invoice online: The whole invoice on the left, the amount and the ways to pay on the right.
+- Alternative to [Card details form](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/stacked-card-form.md): Number, expiry, security code and name, each in its own labelled field.
+- Alternative to [Bank account and direct debit](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/bank-account-mandate.md): Enter bank details, have the name checked, then allow clearly written terms.
+- Alternative to [Card controls page](https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen/card-controls-page.md) in Banking: accounts, payments and cards: One card with a Freeze button, and switches for online, abroad, tapping and cash.
 
 ## Tested by agents, not by people
 

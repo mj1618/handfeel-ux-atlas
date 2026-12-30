@@ -3,7 +3,7 @@
 
 After a task, a small card in the corner asks one question. You can ignore or close it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ratings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ratings.md
 Rebuild it with the product's own components. 
 
 - Best for: Software and accounts people use often, to learn how one task or the whole product feels
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Asks while the memory is fresh; You know who answered and what they had just done; Work goes on: nothing is blocked
 - Costs: An interruption all the same, so it must be rare; Covers a corner, and buttons of the last rows until you scroll. On a phone it takes two fifths of the screen once a number is pressed; Only reaches people who still use the product; A saved score can be changed but not taken back
 - Seen in: Vitally, Customer.io
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/in-app-survey.html (add `?state=waiting`, `?state=score-given`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/in-app-survey.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/ratings/previews/in-app-survey-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/ratings/in-app-survey.html (add `?state=waiting`, `?state=score-given`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/ratings/previews/in-app-survey.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/ratings/previews/in-app-survey-phone.jpg)
 
 ## Anatomy
 
@@ -83,13 +83,13 @@ A strip at the bottom edge, full width, with the same content, not a full sheet.
 
 ## Also consider
 
-- [NPS survey in email](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/one-to-ten-from-a-message.md): Press a number from 0 to 10 in the email. The page that opens already has your answer.
-- [Star rating with follow-up](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/score-then-why.md): Press a star and it is saved. Then a short question appears that fits your score.
-- [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.
-- [Chat widgets and live chat](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md): Let a visitor ask for help from any page and get an answer, now or later.
-- Alternative to [Was this helpful](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/helpful-or-not.md): Yes and No under the content. Only No opens a short question.
-- Alternative to [Agree or disagree scale](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/agree-or-disagree-scale.md) in Radio groups and choice cards: One statement and a row of points from Strongly disagree to Strongly agree. Press one.
-- Alternative to [Short survey card in the product](https://mj1618.github.io/handfeel-ui-library/index/types/surveys/card-in-the-product.md) in Surveys: A small card in the corner asks three questions, one after another, while people work.
+- [NPS survey in email](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/one-to-ten-from-a-message.md): Press a number from 0 to 10 in the email. The page that opens already has your answer.
+- [Star rating with follow-up](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/score-then-why.md): Press a star and it is saved. Then a short question appears that fits your score.
+- [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-library/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.
+- [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets.md): Let a visitor ask for help from any page and get an answer, now or later.
+- Alternative to [Was this helpful](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/helpful-or-not.md): Yes and No under the content. Only No opens a short question.
+- Alternative to [Agree or disagree scale](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/agree-or-disagree-scale.md) in Radio groups and choice cards: One statement and a row of points from Strongly disagree to Strongly agree. Press one.
+- Alternative to [Short survey card in the product](https://mj1618.github.io/handfeel-ux-library/index/types/surveys/card-in-the-product.md) in Surveys: A small card in the corner asks three questions, one after another, while people work.
 
 ## Tested by agents, not by people
 

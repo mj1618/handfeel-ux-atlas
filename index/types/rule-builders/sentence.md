@@ -3,7 +3,7 @@
 
 The rule is one readable sentence; press an underlined word to change it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: People who set up a rule now and then: reminders, alerts, simple order and booking rules.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Reads as exactly what it will do; Nothing to learn, no empty form; Fits on a phone without change
 - Costs: Every phrase has to be written, and again in each language; Hard to scan with many conditions; Slower for people who make many rules; Does not say why one record is left out
 - Seen in: monday.com
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/sentence.html (add `?state=empty`, `?state=on`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/sentence.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/rule-builders/previews/sentence-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/rule-builders/sentence.html (add `?state=empty`, `?state=on`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/rule-builders/previews/sentence.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/rule-builders/previews/sentence-phone.jpg)
 
 ## Anatomy
 
@@ -76,19 +76,19 @@ The same sentence at 20 px with 44 px between lines. The editor opens as a sheet
 
 ## The same job elsewhere
 
-- phone: The same sentence, with a sheet for each word. See [Sentence filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/a-sentence.md) in Filters: The filter is a readable sentence, and its underlined words are menus.
+- phone: The same sentence, with a sheet for each word. See [Sentence filter](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/a-sentence.md) in Filters: The filter is a readable sentence, and its underlined words are menus.
 - voice: Say the sentence, hear it read back with the blanks filled, and say what to change.
 - home: A home routine: "When the door opens after 10 pm, turn on the hall light".
 
 ## Also consider
 
-- [Condition rows with live count](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/condition-rows.md): Field, comparison and value in rows, with the number and names that match beside them.
-- [AI rule builder](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/describe-in-words.md): Type the rule in your own words and check how each phrase was understood.
-- [Automation builders](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md): Let someone set up work that then happens by itself, and be sure it does the right thing.
-- [Sentence filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/a-sentence.md) in Filters: The filter is a readable sentence, and its underlined words are menus.
-- Alternative to [Discount form with summary](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/discount-form.md) in Discounts and gift cards: Fill in the rule on the left; one sentence on the right says what shoppers get.
-- Alternative to [Recurrence editor with date preview](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/repeats-as-dates.md) in Event forms and repeats: Set how often it repeats and see every real date beside it. Fix the odd one right there.
-- Alternative to [Automation templates](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/ready-recipes.md) in Automation builders: Pick a ready-made automation written as a sentence, fill in the blanks and turn it on.
+- [Condition rows with live count](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/condition-rows.md): Field, comparison and value in rows, with the number and names that match beside them.
+- [AI rule builder](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/describe-in-words.md): Type the rule in your own words and check how each phrase was understood.
+- [Automation builders](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders.md): Let someone set up work that then happens by itself, and be sure it does the right thing.
+- [Sentence filter](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/a-sentence.md) in Filters: The filter is a readable sentence, and its underlined words are menus.
+- Alternative to [Discount form with summary](https://mj1618.github.io/handfeel-ux-library/index/types/discounts/discount-form.md) in Discounts and gift cards: Fill in the rule on the left; one sentence on the right says what shoppers get.
+- Alternative to [Recurrence editor with date preview](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/repeats-as-dates.md) in Event forms and repeats: Set how often it repeats and see every real date beside it. Fix the odd one right there.
+- Alternative to [Automation templates](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/ready-recipes.md) in Automation builders: Pick a ready-made automation written as a sentence, fill in the blanks and turn it on.
 
 ## Tested by agents, not by people
 

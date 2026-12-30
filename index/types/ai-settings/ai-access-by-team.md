@@ -3,7 +3,7 @@
 
 A table of functions and teams: a company rule for all, or a switch for each team.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies with several teams, IT or compliance duties, or costs per user.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One look shows who has what; A rule for the whole company cannot be undone in a team by mistake; Shows for one person what counts, and why
 - Costs: A table needs care on a phone; More words to understand: rule, team, person; Exceptions for one person need another place
 - Seen in: GitHub Copilot
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-settings/ai-access-by-team.html (add `?state=changed`, `?state=all-off`, `?state=people-decide`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-settings/previews/ai-access-by-team.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-settings/previews/ai-access-by-team-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/ai-access-by-team.html (add `?state=changed`, `?state=all-off`, `?state=people-decide`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/ai-access-by-team.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-settings/previews/ai-access-by-team-phone.jpg)
 
 ## Anatomy
 
@@ -78,9 +78,9 @@ No table. A select picks the team, below it one row per function with its switch
 
 ## Also consider
 
-- [AI settings page](https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings/ai-settings-page.md): One page: a main switch, a switch per function, the model, and what may be done with your data.
-- [Permission matrix](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/grid-of-rights.md) in Roles and permissions: Permissions down, roles across. Press a cell to change it.
-- [Access level per area](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/access-levels-by-area.md) in Roles and permissions: Set None, View, Edit or Full for each area of the product.
-- [Permission mode switch](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/permission-mode.md) in AI approvals and permissions: A menu in the message box sets the whole chat: only suggest, ask first, or act without asking.
-- Alternative to [AI training consent](https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings/ai-training-consent.md): Asked once, at first use: may your chats improve the AI? Two equal answers, changeable later.
-- Alternative to [AI rules list](https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings/ai-rules-list.md): Standing wishes as single rules, each with a switch and the task it is for.
+- [AI settings page](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/ai-settings-page.md): One page: a main switch, a switch per function, the model, and what may be done with your data.
+- [Permission matrix](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/grid-of-rights.md) in Roles and permissions: Permissions down, roles across. Press a cell to change it.
+- [Access level per area](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/access-levels-by-area.md) in Roles and permissions: Set None, View, Edit or Full for each area of the product.
+- [Permission mode switch](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/permission-mode.md) in AI approvals and permissions: A menu in the message box sets the whole chat: only suggest, ask first, or act without asking.
+- Alternative to [AI training consent](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/ai-training-consent.md): Asked once, at first use: may your chats improve the AI? Two equal answers, changeable later.
+- Alternative to [AI rules list](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/ai-rules-list.md): Standing wishes as single rules, each with a switch and the task it is for.

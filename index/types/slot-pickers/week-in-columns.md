@@ -3,7 +3,7 @@
 
 Seven days side by side with all free times, so the whole week is seen at once.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Flexible people, and meetings that must fit around an own calendar.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Days are compared without pressing anything; Patterns show, such as free evenings on Tuesday and Thursday; The own calendar can be laid over it
 - Costs: Needs a wide screen: a phone shows three days, and a date three weeks away took five presses; About sixty buttons at once in a week with many free times; Empty hours take most of the space
 - Seen in: SavvyCal, Cal.com
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/week-in-columns.html (add `?state=my-calendar`, `?state=full-days`, `?state=details`, `?state=booked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/previews/week-in-columns.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/previews/week-in-columns-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/slot-pickers/week-in-columns.html (add `?state=my-calendar`, `?state=full-days`, `?state=details`, `?state=booked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/slot-pickers/previews/week-in-columns.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/slot-pickers/previews/week-in-columns-phone.jpg)
 
 ## Anatomy
 
@@ -80,20 +80,20 @@ Three days at a time with the same rows, 44 px buttons and arrows. Hour labels s
 
 ## The same job elsewhere
 
-- desktop: The other way round: everybody paints when they are free, and the overlap shows. See [Availability Paint Heatmap](https://mj1618.github.io/handfeel-ui-library/components/desktop/availability-paint-heatmap/component.json): Drag across a week grid to paint when you are free and watch the group's overlap darken beside it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/availability-paint-heatmap/)
-- phone: Three days side by side, or a day and its times when the screen is very narrow. See [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md): Pick a day in a calendar; that day’s free times appear beside it.
+- desktop: The other way round: everybody paints when they are free, and the overlap shows. See [Availability Paint Heatmap](https://mj1618.github.io/handfeel-ux-library/components/desktop/availability-paint-heatmap/component.json): Drag across a week grid to paint when you are free and watch the group's overlap darken beside it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/availability-paint-heatmap/)
+- phone: Three days side by side, or a day and its times when the screen is very narrow. See [Calendar then time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/day-then-time.md): Pick a day in a calendar; that day’s free times appear beside it.
 - tablet: The same grid with a swipe for the next week.
 - voice: Ask for days and part of the day first, then offer two times.
 
 ## Also consider
 
-- [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md): Pick a day in a calendar; that day’s free times appear beside it.
-- [Preferred time calendar](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/nearest-time-calendar.md): Set the time that suits you; every day shows its free time closest to it.
-- [Arrival window picker](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/arrival-windows.md): Pick a two-hour window for a visit or delivery, with the price of each one.
-- [Week time grid](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/week-with-hours.md) in Calendars: Days side by side, hours down the side; draw a box to add an event.
-- Alternative to [Booking calendar on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/booking-first-page.md) in Small business website pages: The next free times are on the first screen. Press one, add name and mobile, done.
-- Alternative to [Book several classes with a class pack](https://mj1618.github.io/handfeel-ui-library/index/types/group-bookings/class-pack-credits.md) in Classes and guest lists: Credits left as a bar on top. Tick the classes you want and book them together.
-- Alternative to [Time with time zone](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/time-and-place.md) in Date and time fields: One row per person with their city and local time; change one and the other follows.
+- [Calendar then time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/day-then-time.md): Pick a day in a calendar; that day’s free times appear beside it.
+- [Preferred time calendar](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/nearest-time-calendar.md): Set the time that suits you; every day shows its free time closest to it.
+- [Arrival window picker](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/arrival-windows.md): Pick a two-hour window for a visit or delivery, with the price of each one.
+- [Week time grid](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/week-with-hours.md) in Calendars: Days side by side, hours down the side; draw a box to add an event.
+- Alternative to [Booking calendar on the home page](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/booking-first-page.md) in Small business website pages: The next free times are on the first screen. Press one, add name and mobile, done.
+- Alternative to [Book several classes with a class pack](https://mj1618.github.io/handfeel-ux-library/index/types/group-bookings/class-pack-credits.md) in Classes and guest lists: Credits left as a bar on top. Tick the classes you want and book them together.
+- Alternative to [Time with time zone](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/time-and-place.md) in Date and time fields: One row per person with their city and local time; change one and the other follows.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Each pin is a label with its price, so people compare without opening.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/map-parts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/map-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Homes, hotel rooms, parking, fuel, workshops: one figure decides.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Dear and cheap areas are seen at once; Fewer places opened and closed; The figure can be changed: rent, size, time
 - Costs: Labels are wide and hide the streets; Needs a rule for labels that collide; Long figures must be cut: $1.2m
 - Seen in: Google Maps
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/map-parts/price-pins.html (add `?state=chosen`, `?state=bedrooms`, `?state=viewings`, `?state=far-out`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/map-parts/previews/price-pins.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/map-parts/previews/price-pins-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/price-pins.html (add `?state=chosen`, `?state=bedrooms`, `?state=viewings`, `?state=far-out`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/previews/price-pins.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/previews/price-pins-phone.jpg)
 
 ## Anatomy
 
@@ -76,8 +76,8 @@ Labels stay the same size. The card lies along the bottom with the picture at th
 
 ## Also consider
 
-- [Map pin](https://mj1618.github.io/handfeel-ui-library/index/types/map-parts/map-pins.md): A pin marks each place, with a dot, number, icon, picture or name.
-- [Split list and map](https://mj1618.github.io/handfeel-ui-library/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
-- [Full-screen map with floating cards](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/full-screen-map-with-floating-cards.md) in Map and list search pages: The map is the page. Press a price and one home opens as a card beside it.
-- Alternative to [Map pop-up](https://mj1618.github.io/handfeel-ui-library/index/types/map-parts/map-popup.md): Press a pin and a small card with the facts stands on it.
-- Alternative to [Marker clusters](https://mj1618.github.io/handfeel-ui-library/index/types/map-parts/marker-clusters.md): Pins close together become one circle with their number; press it to zoom in.
+- [Map pin](https://mj1618.github.io/handfeel-ux-library/index/types/map-parts/map-pins.md): A pin marks each place, with a dot, number, icon, picture or name.
+- [Split list and map](https://mj1618.github.io/handfeel-ux-library/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
+- [Full-screen map with floating cards](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/full-screen-map-with-floating-cards.md) in Map and list search pages: The map is the page. Press a price and one home opens as a card beside it.
+- Alternative to [Map pop-up](https://mj1618.github.io/handfeel-ux-library/index/types/map-parts/map-popup.md): Press a pin and a small card with the facts stands on it.
+- Alternative to [Marker clusters](https://mj1618.github.io/handfeel-ux-library/index/types/map-parts/marker-clusters.md): Pins close together become one circle with their number; press it to zoom in.

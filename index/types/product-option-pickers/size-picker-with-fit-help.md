@@ -3,7 +3,7 @@
 
 Give your height and usual size; one size is marked "For you", with the reason.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-option-pickers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-option-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clothing and shoes that run small or large, and shops with many returns.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One suggestion instead of a table; Says whether it runs small; Shows how sure it is
 - Costs: Needs data from orders and returns; Asks for something personal; Of no use for a gift
 - Seen in: Fit Finder by Fit Analytics, ASOS, Macy's
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/product-option-pickers/size-picker-with-fit-help.html (add `?state=first-visit`, `?state=between-two-sizes`, `?state=suggested-size-sold-out`, `?state=too-few-people`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-option-pickers/previews/size-picker-with-fit-help.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-option-pickers/previews/size-picker-with-fit-help-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-option-pickers/size-picker-with-fit-help.html (add `?state=first-visit`, `?state=between-two-sizes`, `?state=suggested-size-sold-out`, `?state=too-few-people`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-option-pickers/previews/size-picker-with-fit-help.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-option-pickers/previews/size-picker-with-fit-help-phone.jpg)
 
 ## Anatomy
 
@@ -80,5 +80,5 @@ Same order below the picture. Height and usual size side by side, bars 84 px hig
 
 ## Also consider
 
-- [Size guide](https://mj1618.github.io/handfeel-ui-library/index/types/product-option-pickers/size-guide.md): A table in a drawer, in cm or inches; type your measures and your row is marked.
-- [Size comparison](https://mj1618.github.io/handfeel-ui-library/index/types/product-zoom/size-comparison.md) in Product image zoom and size views: Shows the product to scale on a person of your height or beside things you know.
+- [Size guide](https://mj1618.github.io/handfeel-ux-library/index/types/product-option-pickers/size-guide.md): A table in a drawer, in cm or inches; type your measures and your row is marked.
+- [Size comparison](https://mj1618.github.io/handfeel-ux-library/index/types/product-zoom/size-comparison.md) in Product image zoom and size views: Shows the product to scale on a person of your height or beside things you know.

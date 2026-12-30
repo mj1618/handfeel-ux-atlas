@@ -3,7 +3,7 @@
 
 Set the time that suits you; every day shows its free time closest to it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Other calendars mark days that have any free time, so people who need 5:30 open day after day. Filters for morning or evening come closest, but still list times day by day. Here the hour comes first and each day answers with one time. It fails if people miss the slider, or if days are so full that every answer is far off.
@@ -12,8 +12,8 @@ A new idea of this library, not seen in a product yet. Other calendars mark days
 - Avoid when: Few times a day are free, or people have a day in mind and no hour.
 - Gains: Five weeks answer one question without opening a day; Shows at once that evenings exist only on Tuesday and Thursday; Handles "not before" and "done by", which people know better than a start time
 - Costs: New to people: the times in the days need a first look; One more control before the calendar; Hides how many times a day has
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/nearest-time-calendar.html (add `?state=not-before`, `?state=done-by`, `?state=nothing-fits`, `?state=details`, `?state=booked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/previews/nearest-time-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/previews/nearest-time-calendar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/slot-pickers/nearest-time-calendar.html (add `?state=not-before`, `?state=done-by`, `?state=nothing-fits`, `?state=details`, `?state=booked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/slot-pickers/previews/nearest-time-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/slot-pickers/previews/nearest-time-calendar-phone.jpg)
 
 ## Anatomy
 
@@ -89,11 +89,11 @@ Days are 52 px high and show "5:30" without pm. The chosen day sticks to the bot
 
 ## Also consider
 
-- [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md): Pick a day in a calendar; that day’s free times appear beside it.
-- [Week availability grid](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/week-in-columns.md): Seven days side by side with all free times, so the whole week is seen at once.
-- [Next available slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/first-free.md): The next few free times as large buttons, with no calendar to search.
-- [Preferred days and times first](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/your-times-first.md): Tick the days and hours that suit you; only free times that fit are listed, soonest first.
-- Alternative to [Month calendar of events](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/month-calendar-of-events.md) in Event listing pages: A whole month with event names in each day, and the chosen day in full beside it.
+- [Calendar then time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/day-then-time.md): Pick a day in a calendar; that day’s free times appear beside it.
+- [Week availability grid](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/week-in-columns.md): Seven days side by side with all free times, so the whole week is seen at once.
+- [Next available slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/first-free.md): The next few free times as large buttons, with no calendar to search.
+- [Preferred days and times first](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/your-times-first.md): Tick the days and hours that suit you; only free times that fit are listed, soonest first.
+- Alternative to [Month calendar of events](https://mj1618.github.io/handfeel-ux-library/index/types/event-discovery-pages/month-calendar-of-events.md) in Event listing pages: A whole month with event names in each day, and the chosen day in full beside it.
 
 ## Tested by agents, not by people
 

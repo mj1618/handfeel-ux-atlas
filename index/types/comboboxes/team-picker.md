@@ -3,7 +3,7 @@
 
 Choose a whole team: yours first, with its size, and teams inside teams.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Assigning, sharing, approving and routing in a company with departments, where work belongs to a team before it belongs to a person.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Work reaches a team even when one person is away; The number of people is known before anybody is told; Large companies can be browsed when the name is not known
 - Costs: Nobody in particular is responsible until somebody takes it; Teams have to be kept up to date somewhere; Two actions in one row: choose it, or look inside
 - Seen in: Appian (group picker, user and group picker), GitHub (review by a team)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/team-picker.html (add `?state=inside`, `?state=typing`, `?state=chosen`, `?state=no-match`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/team-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/team-picker-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/comboboxes/team-picker.html (add `?state=inside`, `?state=typing`, `?state=chosen`, `?state=no-match`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/comboboxes/previews/team-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/comboboxes/previews/team-picker-phone.jpg)
 
 ## Anatomy
 
@@ -80,14 +80,14 @@ The field opens a full screen with its own text box and the same rows, 60 px hig
 
 ## The same job elsewhere
 
-- phone: Full screen with recent choices first; teams get the square icon and their size. See [Customer picker in a phone app](https://mj1618.github.io/handfeel-ui-library/components/phone/comboboxes-on-phone/component.json): A sheet with your recent customers; search reaches all of them, and your own contacts, one person at a time. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/comboboxes-on-phone/)
-- tablet: A panel beside the form with the levels as columns. See [Finding a customer at a tablet till](https://mj1618.github.io/handfeel-ui-library/components/tablet/comboboxes-on-tablet/component.json): Ask for the last three digits of a phone number, tap them on big keys, and the customer is on the sale. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/comboboxes-on-tablet/)
+- phone: Full screen with recent choices first; teams get the square icon and their size. See [Customer picker in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/comboboxes-on-phone/component.json): A sheet with your recent customers; search reaches all of them, and your own contacts, one person at a time. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/comboboxes-on-phone/)
+- tablet: A panel beside the form with the levels as columns. See [Finding a customer at a tablet till](https://mj1618.github.io/handfeel-ux-library/components/tablet/comboboxes-on-tablet/component.json): Ask for the last three digits of a phone number, tap them on big keys, and the customer is on the sale. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/comboboxes-on-tablet/)
 - watch: Only your own two or three teams, as large rows.
 - voice: Give it to Support. It answers with the number of people and waits for a yes.
 
 ## Also consider
 
-- [Assignee picker with availability](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/who-is-free.md): People listed with status and workload, best choice suggested first.
-- [Assignee picker](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/assignee-picker.md) in People and avatars: Press the avatar to search people and give the task to somebody else.
-- [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md): Let someone pick several things from a list, and see what they picked.
-- [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md): Let someone pick one thing, or a few, from a list.
+- [Assignee picker with availability](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/who-is-free.md): People listed with status and workload, best choice suggested first.
+- [Assignee picker](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/assignee-picker.md) in People and avatars: Press the avatar to search people and give the task to somebody else.
+- [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects.md): Let someone pick several things from a list, and see what they picked.
+- [Selects](https://mj1618.github.io/handfeel-ux-library/index/types/selects.md): Let someone pick one thing, or a few, from a list.

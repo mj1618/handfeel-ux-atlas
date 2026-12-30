@@ -3,7 +3,7 @@
 
 A bot asks short questions, looks things up, then passes it all to a person.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets.md
 Rebuild it with the product's own components. 
 
 - Best for: Hundreds of chats a day, where most are the same few lookups: where is it, how do I return it.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers at once, at any hour, for the common cases; Pressing answers is faster than typing; The person starts with the facts and asks nothing twice
 - Costs: Feels like an obstacle to anybody with an unusual problem; Every path, lookup and wrong answer has to be looked after; Two voices in one chat need clear marking
 - Seen in: Zendesk, Shopify Inbox, Gorgias
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/bot-to-human.html (add `?state=start`, `?state=answer`, `?state=waiting`, `?state=unsure`, `?state=after-hours`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/previews/bot-to-human.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/previews/bot-to-human-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/chat-widgets/bot-to-human.html (add `?state=start`, `?state=answer`, `?state=waiting`, `?state=unsure`, `?state=after-hours`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/chat-widgets/previews/bot-to-human.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/chat-widgets/previews/bot-to-human-phone.jpg)
 
 ## Anatomy
 
@@ -81,18 +81,18 @@ Almost full screen. Answers are at least 44 px high and wrap. They sit right abo
 ## The same job elsewhere
 
 - phone: The same in a messaging app: ready-made replies above the keyboard, a new name in the header after the handover.
-- voice: Speak instead of pressing, cut in at any time, and say "a person" to be connected with the facts. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/)
+- voice: Speak instead of pressing, cut in at any time, and say "a person" to be connected with the facts. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/)
 - kiosk: Three large questions, then a call to staff who see the answers on their own device.
-- Equivalent to [Contact form with topic routing](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/contact-that-sorts.md) in Calls to action, newsletter and contact: Pick a topic above the message: it shows a quick answer, the right field and who will reply.
-- Equivalent to [Live chat console](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/live-chat-console.md) in Help desk pages: Up to four chats side by side, each with its own reply box and a clock for who waits.
+- Equivalent to [Contact form with topic routing](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/contact-that-sorts.md) in Calls to action, newsletter and contact: Pick a topic above the message: it shows a quick answer, the right field and who will reply.
+- Equivalent to [Live chat console](https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen/live-chat-console.md) in Help desk pages: Up to four chats side by side, each with its own reply box and a clock for who waits.
 
 ## Also consider
 
-- [Help widget with search first](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/help-first-widget.md): Opens on a search and articles for this page. A person is one press below.
-- [Contextual help on an order](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/contextual-help.md): Press Get help on the order itself, pick the problem and choose a solution there.
-- [Chat bubble with messenger window](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/launcher-messenger.md): A round button in the corner opens a small chat that stays open as you browse.
-- [Assistant side panel](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/assistant-side-panel.md) in AI assistant pages: A chat panel beside your app knows the open record and can change it.
-- Alternative to [Leave a message when closed](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/offline-message.md): Outside hours the chat becomes a short form that says when the answer comes.
+- [Help widget with search first](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/help-first-widget.md): Opens on a search and articles for this page. A person is one press below.
+- [Contextual help on an order](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/contextual-help.md): Press Get help on the order itself, pick the problem and choose a solution there.
+- [Chat bubble with messenger window](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/launcher-messenger.md): A round button in the corner opens a small chat that stays open as you browse.
+- [Assistant side panel](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/assistant-side-panel.md) in AI assistant pages: A chat panel beside your app knows the open record and can change it.
+- Alternative to [Leave a message when closed](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/offline-message.md): Outside hours the chat becomes a short form that says when the answer comes.
 
 ## Tested by agents, not by people
 

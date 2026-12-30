@@ -3,7 +3,7 @@
 
 Company, tax number, address and billing emails, with the next invoice beside them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that companies buy: they need the right name, tax number and order number on every invoice.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A mistake shows on the invoice before it is printed; The tax number is checked while the person still has the paper in hand; Bookkeepers get the invoices without an account
 - Costs: A page to keep right for every country you sell to; Registers are slow or closed at times, so it needs a state for "not known yet"; Too much for a change of one email address
 - Seen in: Stripe customer portal, Linear
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/billing-details.html (add `?state=first-time`, `?state=name-differs`, `?state=not-found`, `?state=abroad`, `?state=no-permission`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/billing-details.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/billing-details-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/billing-pages/billing-details.html (add `?state=first-time`, `?state=name-differs`, `?state=not-found`, `?state=abroad`, `?state=no-permission`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/billing-pages/previews/billing-details.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/billing-pages/previews/billing-details-phone.jpg)
 
 ## Anatomy
 
@@ -85,7 +85,7 @@ One column: the form, then the invoice below. "See the next invoice" on top jump
 
 ## Also consider
 
-- [Billing overview](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/next-charge-on-top.md): Your next payment in large type, who pays and how beside it, and all invoices below.
-- [Address form](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/address-form.md) in Address and place fields: One field per part. The country decides which fields there are and what they are called.
-- [Address verification](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/suggested-correction.md) in Address and place fields: After Continue, the corrected address stands beside yours, with the changes marked.
-- Alternative to [Business and tax number field](https://mj1618.github.io/handfeel-ui-library/index/types/id-number-fields/tax-number-field.md) in ID, tax, PIN and expiry date fields: Type a company number and the register shows whose it is and fills the name.
+- [Billing overview](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/next-charge-on-top.md): Your next payment in large type, who pays and how beside it, and all invoices below.
+- [Address form](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/address-form.md) in Address and place fields: One field per part. The country decides which fields there are and what they are called.
+- [Address verification](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/suggested-correction.md) in Address and place fields: After Continue, the corrected address stands beside yours, with the changes marked.
+- Alternative to [Business and tax number field](https://mj1618.github.io/handfeel-ux-library/index/types/id-number-fields/tax-number-field.md) in ID, tax, PIN and expiry date fields: Type a company number and the register shows whose it is and fills the name.

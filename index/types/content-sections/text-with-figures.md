@@ -3,7 +3,7 @@
 
 Two or three large results stand beside the text that explains them.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/content-sections.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Customer stories, impact and company pages, any claim you can measure
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The proof is taken in at a glance; Breaks up a page of words without a picture; Figures are easy to quote and pass on
 - Costs: Figures need a source and go out of date; Weak figures do more harm than none; Readers may take the figures and skip the reasons
 - Seen in: Stripe customer stories
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/text-with-figures.html (add `?state=figures-below`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/previews/text-with-figures.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/previews/text-with-figures-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/text-with-figures.html (add `?state=figures-below`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/previews/text-with-figures.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/previews/text-with-figures-phone.jpg)
 
 ## Anatomy
 
@@ -69,7 +69,7 @@ Order: heading and lead, figures, text. Each figure is a row: number of 32 px at
 
 ## Also consider
 
-- [Testimonials and social proof](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md): Let visitors check that others like them were happy, before they sign up or buy.
-- [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
-- [Results-first case study](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/results-first-case-study.md) in Case study and customer story pages: Three large figures come first; charts and text below explain each one.
-- Alternative to [Text broken up by a quote](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/text-with-quote.md): A large quote interrupts long text halfway, with the name of who said it.
+- [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections.md): Let visitors check that others like them were happy, before they sign up or buy.
+- [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
+- [Results-first case study](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages/results-first-case-study.md) in Case study and customer story pages: Three large figures come first; charts and text below explain each one.
+- Alternative to [Text broken up by a quote](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/text-with-quote.md): A large quote interrupts long text halfway, with the name of who said it.

@@ -3,7 +3,7 @@
 
 Reviews in a list, low and unanswered first; open one, see the booking, answer.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/review-management.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/review-management.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, hotels, trades and clinics with one to ten reviews a week.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing stays without an answer unnoticed; The booking beside the review shows what really happened; Works like email, nothing to learn
 - Costs: Every answer is written by hand; You do not see it as the public does; Tempts people to use saved answers for everything
 - Seen in: Trustpilot, Google Business Profile
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/review-management/review-inbox.html (add `?state=answered`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/review-management/previews/review-inbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/review-management/previews/review-inbox-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/review-management/review-inbox.html (add `?state=answered`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/review-management/previews/review-inbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/review-management/previews/review-inbox-phone.jpg)
 
 ## Anatomy
 
@@ -72,14 +72,14 @@ The list fills the screen. A review opens as its own page with a way back.
 ## The same job elsewhere
 
 - phone: List, then one review; a notification for each low one.
-- watch: Read the review and choose a saved thank-you for five stars. See [Inbox on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/)
-- tablet: List and review side by side. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/mail-inbox-on-tablet/)
+- watch: Read the review and choose a saved thank-you for five stars. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/)
+- tablet: List and review side by side. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/)
 - voice: “Read me the new reviews”; answers are dictated and shown before posting.
 
 ## Also consider
 
-- [One message at a time](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/one-at-a-time.md) in Inbox pages: Shows one new message with four large buttons, then the next.
-- [Support inboxes and tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
-- [Queue with reasons](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
-- [Drafted replies to approve](https://mj1618.github.io/handfeel-ui-library/index/types/review-management/drafted-replies.md): Each review already has a draft; change what you want and post the ticked ones.
-- Alternative to [Public reply preview](https://mj1618.github.io/handfeel-ui-library/index/types/review-management/public-reply-preview.md): You write the answer inside the public page, and a check finds private details.
+- [One message at a time](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/one-at-a-time.md) in Inbox pages: Shows one new message with four large buttons, then the next.
+- [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
+- [Queue with reasons](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
+- [Drafted replies to approve](https://mj1618.github.io/handfeel-ux-library/index/types/review-management/drafted-replies.md): Each review already has a draft; change what you want and post the ticked ones.
+- Alternative to [Public reply preview](https://mj1618.github.io/handfeel-ux-library/index/types/review-management/public-reply-preview.md): You write the answer inside the public page, and a check finds private details.

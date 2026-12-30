@@ -3,7 +3,7 @@
 
 Names stay at the left. Buttons above switch the set of columns, and a shadow shows that there is more.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Records with 12 to 60 fields that different people read differently: products, employees, properties, shipments
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Most questions fit on one screen without scrolling sideways; You always know whose row you read and how many columns there are; Rows and position stay when the columns change
 - Costs: Somebody has to decide which column belongs to which set; A question across two sets, such as margin against stock, needs all columns; On a phone only two or three columns fit beside the names
 - Seen in: AG Grid column groups and pinning
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/wide-table.html (add `?state=scrolled`, `?state=sales`, `?state=nothing-found`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/wide-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/wide-table-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/wide-table.html (add `?state=scrolled`, `?state=sales`, `?state=nothing-found`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/previews/wide-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/previews/wide-table-phone.jpg)
 
 ## Anatomy
 
@@ -76,14 +76,14 @@ Still a table. The name column is 148 px with the name on up to two lines. The s
 
 ## The same job elsewhere
 
-- phone: Names stay, one or two columns at a time beside them. See [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/fixed-name-column.md) in Tables on small screens: The name column stays in place while the other columns scroll sideways.
+- phone: Names stay, one or two columns at a time beside them. See [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/fixed-name-column.md) in Tables on small screens: The name column stays in place while the other columns scroll sideways.
 - tablet: The same with a finger: a swipe moves the columns and stops at whole ones.
 - voice: Ask for one field of one record: “Where is the linen shirt stored?”.
 
 ## Also consider
 
-- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/sort-and-compare.md): Click a column header to sort. Header, first column and totals stay in view.
-- [Column chooser panel](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/pick-and-order-columns.md) in Saved views and columns: A panel beside the table lists every column: tick, drag into order, pin to the left.
-- [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/fixed-name-column.md) in Tables on small screens: The name column stays in place while the other columns scroll sideways.
-- [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md): Click a row to unfold its details underneath, without leaving the table.
-- Alternative to [Table with column groups](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/column-groups.md): One heading spans the columns that belong together. Press it to fold the group to one column.
+- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/sort-and-compare.md): Click a column header to sort. Header, first column and totals stay in view.
+- [Column chooser panel](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/pick-and-order-columns.md) in Saved views and columns: A panel beside the table lists every column: tick, drag into order, pin to the left.
+- [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/fixed-name-column.md) in Tables on small screens: The name column stays in place while the other columns scroll sideways.
+- [Table with expandable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/opens-in-the-row.md): Click a row to unfold its details underneath, without leaving the table.
+- Alternative to [Table with column groups](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/column-groups.md): One heading spans the columns that belong together. Press it to fold the group to one column.

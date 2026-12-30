@@ -3,7 +3,7 @@
 
 Report in the post’s menu: choose a reason, send, and hide or block at once.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/content-moderation.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-moderation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every product where people see what others wrote, sold or uploaded.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Known to everybody, two presses and a reason; The person is safe at once: the post is hidden, blocking is one press; The reason sorts the queue for your team
 - Costs: Only acts after somebody was hurt; Can be used to silence people; Promises an answer you have to keep
 - Seen in: GitHub
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/content-moderation/report-dialog.html (add `?state=reported`, `?state=sent`, `?state=danger`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/content-moderation/previews/report-dialog.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/content-moderation/previews/report-dialog-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/content-moderation/report-dialog.html (add `?state=reported`, `?state=sent`, `?state=danger`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/content-moderation/previews/report-dialog.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/content-moderation/previews/report-dialog-phone.jpg)
 
 ## Anatomy
 
@@ -81,7 +81,7 @@ The dialog is a sheet from the bottom, with the button across its full width. Th
 
 ## Also consider
 
-- [Mute and block list](https://mj1618.github.io/handfeel-ui-library/index/types/content-moderation/mute-and-block.md): Hide words, people or threads for yourself, and see all of it in one list.
-- [Comment thread](https://mj1618.github.io/handfeel-ui-library/index/types/comments/under-the-record.md) in Comments and mentions: A list of comments under the page, oldest first, with one level of replies.
-- [Chronological thread](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/chronological-thread.md) in Discussion and question pages: All replies in the order they came, with a bar at the side that jumps in time.
-- Alternative to [Dispute a review](https://mj1618.github.io/handfeel-ui-library/index/types/review-management/dispute-a-review.md) in Answering the reviews you receive: Choose the rule the review breaks, add proof, and follow the decision.
+- [Mute and block list](https://mj1618.github.io/handfeel-ux-library/index/types/content-moderation/mute-and-block.md): Hide words, people or threads for yourself, and see all of it in one list.
+- [Comment thread](https://mj1618.github.io/handfeel-ux-library/index/types/comments/under-the-record.md) in Comments and mentions: A list of comments under the page, oldest first, with one level of replies.
+- [Chronological thread](https://mj1618.github.io/handfeel-ux-library/index/types/discussion-pages/chronological-thread.md) in Discussion and question pages: All replies in the order they came, with a bar at the side that jumps in time.
+- Alternative to [Dispute a review](https://mj1618.github.io/handfeel-ux-library/index/types/review-management/dispute-a-review.md) in Answering the reviews you receive: Choose the rule the review breaks, add proof, and follow the decision.

@@ -3,7 +3,7 @@
 
 Choose how many lines each row shows: 1, 2, 4 or all of it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/display-density.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/display-density.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tables with notes, descriptions, answers or pictures that people read in the table.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People read without opening each record; Named after what you get: 2 lines; One long note can be opened alone with More
 - Costs: Rows differ in height, so scanning figures is slower; Fewer rows on the screen; “More” must know what is really cut off
 - Seen in: Airtable
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/display-density/row-height-by-lines.html (add `?state=open`, `?state=one-line`, `?state=four-lines`, `?state=all-text`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/display-density/previews/row-height-by-lines.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/display-density/previews/row-height-by-lines-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/row-height-by-lines.html (add `?state=open`, `?state=one-line`, `?state=four-lines`, `?state=all-text`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/previews/row-height-by-lines.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/display-density/previews/row-height-by-lines-phone.jpg)
 
 ## Anatomy
 
@@ -72,6 +72,6 @@ Each row is a card: name and amount, the note under them with the same limit, th
 
 ## Also consider
 
-- [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
-- [Density switch on the table](https://mj1618.github.io/handfeel-ui-library/index/types/display-density/density-switch.md): Compact, Standard or Comfortable: one press above the table changes the rows.
-- [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md): Let people skim what there is and open only what they need.
+- [Table with expandable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
+- [Density switch on the table](https://mj1618.github.io/handfeel-ux-library/index/types/display-density/density-switch.md): Compact, Standard or Comfortable: one press above the table changes the rows.
+- [Accordions and show more](https://mj1618.github.io/handfeel-ux-library/index/types/accordions.md): Let people skim what there is and open only what they need.

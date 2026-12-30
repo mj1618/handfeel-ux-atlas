@@ -3,7 +3,7 @@
 
 Section names in a list on the left, with groups and a tick when complete.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/tabs.md
 Rebuild it with the product's own components. 
 
 - Best for: Eight to twenty parts with long names, above all when each has to be completed
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: All names can be read at once, whatever their length; Groups make a long list quick to search; Room for a tick, a problem or a second line at each name
 - Costs: Takes about 260 px from the content on every part; People may take it for the main menu when the app already has one at the side; Names at the side are overlooked more easily than names on top; On a phone every change of part goes through the list: two presses
 - Seen in: IBM Carbon, Ant Design
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/down-the-side.html (add `?state=one-problem`, `?state=all-complete`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/down-the-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/down-the-side-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/tabs/down-the-side.html (add `?state=one-problem`, `?state=all-complete`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/tabs/previews/down-the-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/tabs/previews/down-the-side-phone.jpg)
 
 ## Anatomy
 
@@ -74,22 +74,22 @@ Not side by side. The names are a list of 52 px lines with their marks and an ar
 
 ## The same job elsewhere
 
-- phone: The list of names, then one screen for each. See [Menu as the home screen](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/one-list-then-in.md) in Phone navigation: The first screen is a list of all places. Each one opens full screen, with Back.
+- phone: The list of names, then one screen for each. See [Menu as the home screen](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/one-list-then-in.md) in Phone navigation: The first screen is a list of all places. Each one opens full screen, with Back.
 - tablet: Lying down as on a desk. Upright the list narrows to 220 px, or turns into the phone form.
-- desktop: The same frame for settings, where every part is a page. See [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
-- spatial: A narrow strip that widens with the names when you look at it. See [Gaze-Expand Tab Rail](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/component.json): Look at a floating strip of icons and it widens to show labels; pinch to switch the window beside it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/)
+- desktop: The same frame for settings, where every part is a page. See [Settings with side menu](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
+- spatial: A narrow strip that widens with the names when you look at it. See [Gaze-Expand Tab Rail](https://mj1618.github.io/handfeel-ux-library/components/spatial/gaze-expand-tab-rail/component.json): Look at a floating strip of icons and it widens to show labels; pinch to switch the window beside it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/spatial/gaze-expand-tab-rail/)
 - tv: Names at the left, content at the right. Right goes in, Back comes out.
 - print: The names with their ticks are the check list on the first page.
-- Equivalent to [Page header with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-with-tabs.md) in Page headers: Title and tabs in one block. The main button changes with the tab you are on.
+- Equivalent to [Page header with tabs](https://mj1618.github.io/handfeel-ux-library/index/types/page-headers/title-with-tabs.md) in Page headers: Title and tabs in one block. The main button changes with the tab you are on.
 
 ## Also consider
 
-- [Tabs with a More menu](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/rest-under-more.md): Tabs that do not fit go into a More menu at the end of the row.
-- [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
-- [Grouped sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/grouped-list.md) in Sidebars: Every page in a few named groups, always open.
-- [Sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
-- Alternative to [Feature tabs with screenshot](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/feature-tabs-with-screenshot.md) in Feature sections: Press a feature on the left and the large picture on the right changes.
-- Alternative to [FAQ with topic sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-with-topic-sidebar.md) in FAQ pages: A list of topics stays beside the questions; press one to jump to its group.
+- [Tabs with a More menu](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/rest-under-more.md): Tabs that do not fit go into a More menu at the end of the row.
+- [Settings with side menu](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
+- [Grouped sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/grouped-list.md) in Sidebars: Every page in a few named groups, always open.
+- [Sticky table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
+- Alternative to [Feature tabs with screenshot](https://mj1618.github.io/handfeel-ux-library/index/types/feature-sections/feature-tabs-with-screenshot.md) in Feature sections: Press a feature on the left and the large picture on the right changes.
+- Alternative to [FAQ with topic sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages/faq-with-topic-sidebar.md) in FAQ pages: A list of topics stays beside the questions; press one to jump to its group.
 
 ## Tested by agents, not by people
 

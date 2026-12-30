@@ -3,7 +3,7 @@
 
 Tabs for coming up, past and cancelled. One row per booking, grouped by date.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Any product where people have several bookings: travel, clinics, studios, rentals, classes
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Complete: every booking, its state and its action in one place; Past ones can be found, paid and booked again; Search across all three tabs; Everybody knows how it works
 - Costs: The next booking looks like all the others; Details such as what to bring need a press; A trip with many parts is a stack of rows, without the ways between; Long on a phone: nine bookings are almost three screens
 - Seen in: Airbnb (past trips and cancelled reservations apart), Zipper (active and past bookings in tabs), VIA Rail (My bookings)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/upcoming-and-past-list.html (add `?state=past`, `?state=cancelled`, `?state=none`, `?state=could-not-load`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/upcoming-and-past-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/upcoming-and-past-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/my-bookings-pages/upcoming-and-past-list.html (add `?state=past`, `?state=cancelled`, `?state=none`, `?state=could-not-load`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/my-bookings-pages/previews/upcoming-and-past-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/my-bookings-pages/previews/upcoming-and-past-list-phone.jpg)
 
 ## Anatomy
 
@@ -83,17 +83,17 @@ Search above the tabs. The day stays in a narrow column at the left; title, hour
 
 ## The same job elsewhere
 
-- phone: Two-line rows with the day as a heading. A row opens the booking as a page; Tickets is a button on the first row only. See [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
-- tablet: The list at the left, the chosen booking open at the right instead of a drawer. See [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- phone: Two-line rows with the day as a heading. A row opens the booking as a page; Tickets is a button on the first row only. See [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- tablet: The list at the left, the chosen booking open at the right instead of a drawer. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - voice: "You have nine bookings. The next is tomorrow at 8:05, the train to Adelaide. The boat trip on Thursday was moved. Shall I read that one?".
 
 ## Also consider
 
-- [Next booking first](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/next-booking-first.md): The next booking fills the top with time, place and buttons. Later ones are short rows.
-- [Bookings on a calendar](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/bookings-calendar.md): Five weeks as a calendar with your bookings in it. Press a day to see them beside it.
-- [Open orders first, then past orders](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/open-orders-then-past.md) in Order history pages: Orders on the way are big with their steps; finished ones are short rows below.
-- [Sections by status](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/sections-by-status.md) in List pages (index pages): Rows grouped under their status, each with a button for the next step.
-- Alternative to [Trip itinerary by day](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/trip-itinerary-by-day.md): One trip, day by day and hour by hour, with the ways between and the free time.
+- [Next booking first](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/next-booking-first.md): The next booking fills the top with time, place and buttons. Later ones are short rows.
+- [Bookings on a calendar](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/bookings-calendar.md): Five weeks as a calendar with your bookings in it. Press a day to see them beside it.
+- [Open orders first, then past orders](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages/open-orders-then-past.md) in Order history pages: Orders on the way are big with their steps; finished ones are short rows below.
+- [Sections by status](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/sections-by-status.md) in List pages (index pages): Rows grouped under their status, each with a button for the next step.
+- Alternative to [Trip itinerary by day](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/trip-itinerary-by-day.md): One trip, day by day and hour by hour, with the ways between and the free time.
 
 ## Tested by agents, not by people
 

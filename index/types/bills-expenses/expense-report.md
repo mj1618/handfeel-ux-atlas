@@ -3,7 +3,7 @@
 
 All costs of a trip in one table with one total, sent for approval together.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses.md
 Rebuild it with the product's own components. 
 
 - Best for: Trips, events and months with several receipts, driving and daily allowance, approved as one thing.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One total, one approval, one payment; Driving and allowance fit in beside receipts; Everything missing is listed before sending
 - Costs: People put it off until the end of the month; Receipts get lost while they wait; One doubtful line can hold up the rest, unless lines are approved apart
 - Seen in: Zoho Expense, Expensify
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/expense-report.html (add `?state=empty`, `?state=ready`, `?state=sent`, `?state=returned`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/expense-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/expense-report-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/bills-expenses/expense-report.html (add `?state=empty`, `?state=ready`, `?state=sent`, `?state=returned`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/bills-expenses/previews/expense-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/bills-expenses/previews/expense-report-phone.jpg)
 
 ## Anatomy
 
@@ -75,16 +75,16 @@ Lines become cards with name and amount on top, date and way of payment below. T
 
 ## The same job elsewhere
 
-- phone: Collect receipts one by one while away. They wait in the report until it is sent. See [Receipt photo expense claim](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/receipt-photo-claim.md): Photograph a receipt, check what was read, and send the claim.
+- phone: Collect receipts one by one while away. They wait in the report until it is sent. See [Receipt photo expense claim](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/receipt-photo-claim.md): Photograph a receipt, check what was read, and send the claim.
 - tablet: Same table, with the line panel beside it in landscape.
 - car: The trip is measured by itself and offered as a driving line after parking.
 
 ## Also consider
 
-- [Receipt photo expense claim](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/receipt-photo-claim.md): Photograph a receipt, check what was read, and send the claim.
-- [Receipt matching for card purchases](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/card-receipt-matching.md): The card lists every purchase; add receipts and each finds its own.
-- [Expandable line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/line-opens-in-full.md) in Repeating rows and line items: Each line is one short row; press it to open all its fields.
-- Alternative to [Expense list](https://mj1618.github.io/handfeel-ui-library/index/types/company-cards/expense-list.md) in Company cards: Every cost as a row with kind, receipt and state. Figures on top filter what is missing.
+- [Receipt photo expense claim](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/receipt-photo-claim.md): Photograph a receipt, check what was read, and send the claim.
+- [Receipt matching for card purchases](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/card-receipt-matching.md): The card lists every purchase; add receipts and each finds its own.
+- [Expandable line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/line-opens-in-full.md) in Repeating rows and line items: Each line is one short row; press it to open all its fields.
+- Alternative to [Expense list](https://mj1618.github.io/handfeel-ux-library/index/types/company-cards/expense-list.md) in Company cards: Every cost as a row with kind, receipt and state. Figures on top filter what is missing.
 
 ## Tested by agents, not by people
 

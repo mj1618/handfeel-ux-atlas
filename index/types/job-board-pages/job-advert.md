@@ -3,7 +3,7 @@
 
 One job on its own page: pay, hours and place on top, the text below, Apply always in reach.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every open job: it is the page that search engines, adverts, emails and friends link to
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Has its own address, so it can be found, sent and printed; Pay, hours, place and start are answered before the first sentence; A normal week and the steps after applying take away the usual doubts; Stays useful when the job is closed: it leads to others
 - Costs: Reading several means going back and forth; Somebody has to write it well, job by job; Facts must be true for every town the job is open in
 - Seen in: Teaching Vacancies (Department for Education), Skote (admin template)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/job-advert.html (add `?state=applied`, `?state=closed`, `?state=closes-today`, `?state=pay-not-stated`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/job-advert.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/job-advert-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/job-board-pages/job-advert.html (add `?state=applied`, `?state=closed`, `?state=closes-today`, `?state=pay-not-stated`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/job-board-pages/previews/job-advert.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/job-board-pages/previews/job-advert-phone.jpg)
 
 ## Anatomy
 
@@ -89,7 +89,7 @@ One column. Facts stand two by two, the week becomes a list of days. The Apply b
 
 ## Also consider
 
-- [Job application form](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/job-application-form.md): Add your CV, check the details read from it, and answer a few questions for this job.
-- [Job list with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/job-list-with-detail-panel.md): Jobs in a list at the left. Press one and all of it opens at the right.
-- [Open roles by department](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/open-roles-by-department.md): One page with every open job, in rows under the name of its team.
-- [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
+- [Job application form](https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages/job-application-form.md): Add your CV, check the details read from it, and answer a few questions for this job.
+- [Job list with detail panel](https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages/job-list-with-detail-panel.md): Jobs in a list at the left. Press one and all of it opens at the right.
+- [Open roles by department](https://mj1618.github.io/handfeel-ux-library/index/types/job-board-pages/open-roles-by-department.md): One page with every open job, in rows under the name of its team.
+- [Product pages](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.

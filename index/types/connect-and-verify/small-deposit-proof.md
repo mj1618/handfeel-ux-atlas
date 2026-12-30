@@ -3,7 +3,7 @@
 
 We send 1 cent with a code to your bank account, and you type the code here.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Direct debits, payouts and supplier payments, when the bank cannot be connected.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Works with every bank account; No bank sign-in needed; Shows that the number is right and the person can see the account
 - Costs: Takes 1 to 2 working days; Many people do not come back; Not everybody who sees statements may pay from the account
 - Seen in: Stripe, Gusto
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/connect-and-verify/small-deposit-proof.html (add `?state=account-details`, `?state=on-its-way`, `?state=wrong-code`, `?state=too-many-tries`, `?state=confirmed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/connect-and-verify/previews/small-deposit-proof.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/connect-and-verify/previews/small-deposit-proof-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/connect-and-verify/small-deposit-proof.html (add `?state=account-details`, `?state=on-its-way`, `?state=wrong-code`, `?state=too-many-tries`, `?state=confirmed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/connect-and-verify/previews/small-deposit-proof.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/connect-and-verify/previews/small-deposit-proof-phone.jpg)
 
 ## Anatomy
 
@@ -80,7 +80,7 @@ One column. The keyboard shows letters in capitals. The bank opens in its own ap
 
 ## Also consider
 
-- [OAuth connection](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/let-them-do-it.md): Press Continue, sign in at your bank, tick the accounts to share, and come back connected.
-- [Bank account and direct debit](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/bank-account-mandate.md) in Payment fields: Enter bank details, have the name checked, then allow clearly written terms.
-- [Approve in bank app](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/approve-in-bank-app.md) in Payment fields: Enter your mobile number, then approve the payment in your own bank app.
-- [Email code verification](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/email-code.md): We email a 6-digit code to the address, and you type it here.
+- [OAuth connection](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/let-them-do-it.md): Press Continue, sign in at your bank, tick the accounts to share, and come back connected.
+- [Bank account and direct debit](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/bank-account-mandate.md) in Payment fields: Enter bank details, have the name checked, then allow clearly written terms.
+- [Approve in bank app](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/approve-in-bank-app.md) in Payment fields: Enter your mobile number, then approve the payment in your own bank app.
+- [Email code verification](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/email-code.md): We email a 6-digit code to the address, and you type it here.

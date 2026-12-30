@@ -3,7 +3,7 @@
 
 A step with longer time, add-ons and things to take. The total and end time follow.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/booking-extras.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/booking-extras.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Services with extras that need time, staff or stock: massage with hot stones, a room with breakfast, a car with a child seat.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everything is in one price before paying; Longer time and stock are checked against this visit; Several of one thing are easy
 - Costs: A step more for everybody; Too many extras hide the booking
 - Seen in: Acuity Scheduling, Square
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/booking-extras/add-ons-with-total.html (add `?state=chosen`, `?state=longer-not-free`, `?state=sold-out`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/booking-extras/previews/add-ons-with-total.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/booking-extras/previews/add-ons-with-total-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-extras/add-ons-with-total.html (add `?state=chosen`, `?state=longer-not-free`, `?state=sold-out`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-extras/previews/add-ons-with-total.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-extras/previews/add-ons-with-total-phone.jpg)
 
 ## Anatomy
 
@@ -73,12 +73,12 @@ Rows put the price under the name. Total and Continue stay at the bottom; the li
 ## The same job elsewhere
 
 - phone: The same rows, total at the bottom.
-- kiosk: Large counters at check-in, for things from the desk. See [Amount to add at a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/number-fields-on-kiosk/component.json): Touch $20 and pay, or type another amount and see what your card will hold. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/number-fields-on-kiosk/)
-- tablet: At the desk: staff add extras while they talk. See [Counting with a number pad on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/number-fields-on-tablet/component.json): Tap a line, type what arrived on the pad beside it, and Next takes you to the next one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/number-fields-on-tablet/)
+- kiosk: Large counters at check-in, for things from the desk. See [Amount to add at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/number-fields-on-kiosk/component.json): Touch $20 and pay, or type another amount and see what your card will hold. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/number-fields-on-kiosk/)
+- tablet: At the desk: staff add extras while they talk. See [Counting with a number pad on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/number-fields-on-tablet/component.json): Tap a line, type what arrived on the pad beside it, and Next takes you to the next one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/number-fields-on-tablet/)
 
 ## Also consider
 
-- [Extras offered after booking](https://mj1618.github.io/handfeel-ui-library/index/types/booking-extras/extras-after-booking.md): You are booked. Below that, up to three extras, each added with one press until the day before.
-- [Ticket types with quantity buttons](https://mj1618.github.io/handfeel-ui-library/index/types/ticket-pickers/rows-with-counters.md) in Ticket type and quantity pickers: One row for each kind: who it is for, the price, and minus and plus. The total follows.
-- [Multi-step checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/multi-step-checkout.md) in Checkouts: Details, delivery and payment are separate pages, with the steps shown on top.
-- [Number stepper](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/step-or-type.md) in Number, money and slider fields: Minus and plus buttons around a number you can also type.
+- [Extras offered after booking](https://mj1618.github.io/handfeel-ux-library/index/types/booking-extras/extras-after-booking.md): You are booked. Below that, up to three extras, each added with one press until the day before.
+- [Ticket types with quantity buttons](https://mj1618.github.io/handfeel-ux-library/index/types/ticket-pickers/rows-with-counters.md) in Ticket type and quantity pickers: One row for each kind: who it is for, the price, and minus and plus. The total follows.
+- [Multi-step checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/multi-step-checkout.md) in Checkouts: Details, delivery and payment are separate pages, with the steps shown on top.
+- [Number stepper](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/step-or-type.md) in Number, money and slider fields: Minus and plus buttons around a number you can also type.

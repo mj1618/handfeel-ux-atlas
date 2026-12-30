@@ -3,7 +3,7 @@
 
 Click a spot on a picture or page to leave a numbered pin with a comment.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comments.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/comments.md
 Rebuild it with the product's own components. 
 
 - Best for: Designs, photos, floor plans, PDFs and web pages that several people review.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The place needs no words; Pins show at a glance where the trouble is; The list at the side works through them one by one
 - Costs: Pins cover part of what is reviewed, and an open talk covers what is next to its pin; Many pins in one corner are hard to press; Somebody has to decide what happens to pins when a new version comes
 - Seen in: Figma, Asana (feedback on images), Pastel (comments on websites)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/on-the-exact-spot.html (add `?state=new-pin`, `?state=aiming`, `?state=resolved`, `?state=spot-gone`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/on-the-exact-spot.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/comments/previews/on-the-exact-spot-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/comments/on-the-exact-spot.html (add `?state=new-pin`, `?state=aiming`, `?state=resolved`, `?state=spot-gone`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/comments/previews/on-the-exact-spot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/comments/previews/on-the-exact-spot-phone.jpg)
 
 ## Anatomy
 
@@ -86,12 +86,12 @@ The page fills the screen. At the bottom: "Comments, 5 open" for the list, and "
 
 ## Also consider
 
-- [Comments beside the text](https://mj1618.github.io/handfeel-ui-library/index/types/comments/margin-comments.md): Select words and comment. The comment stands beside them in the margin.
-- [Before and after for each comment](https://mj1618.github.io/handfeel-ui-library/index/types/comments/before-and-after-check.md): A new version comes back: each comment shows its spot before and after. Say right or not yet.
-- [Assigned comments](https://mj1618.github.io/handfeel-ui-library/index/types/comments/comment-with-a-job.md): Name a person and a day in a comment; it stays on their list until it is done.
-- [Player with timed comments](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-timed-comments.md) in Video and audio pages: Comments hang at their second: faces on the time line, the talk beside the video.
-- Alternative to [Feedback with a marked screenshot](https://mj1618.github.io/handfeel-ui-library/index/types/feedback-forms/marked-screenshot.md) in Feedback widgets and forms: Press or draw on a picture of the page to show what is wrong, and cover what is private.
-- Alternative to [Image annotation](https://mj1618.github.io/handfeel-ui-library/index/types/image-editors/annotate.md) in Image editors: Draw arrows, boxes and text on the photo, and cover what is private.
+- [Comments beside the text](https://mj1618.github.io/handfeel-ux-library/index/types/comments/margin-comments.md): Select words and comment. The comment stands beside them in the margin.
+- [Before and after for each comment](https://mj1618.github.io/handfeel-ux-library/index/types/comments/before-and-after-check.md): A new version comes back: each comment shows its spot before and after. Say right or not yet.
+- [Assigned comments](https://mj1618.github.io/handfeel-ux-library/index/types/comments/comment-with-a-job.md): Name a person and a day in a comment; it stays on their list until it is done.
+- [Player with timed comments](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/player-with-timed-comments.md) in Video and audio pages: Comments hang at their second: faces on the time line, the talk beside the video.
+- Alternative to [Feedback with a marked screenshot](https://mj1618.github.io/handfeel-ux-library/index/types/feedback-forms/marked-screenshot.md) in Feedback widgets and forms: Press or draw on a picture of the page to show what is wrong, and cover what is private.
+- Alternative to [Image annotation](https://mj1618.github.io/handfeel-ux-library/index/types/image-editors/annotate.md) in Image editors: Draw arrows, boxes and text on the photo, and cover what is private.
 
 ## Tested by agents, not by people
 

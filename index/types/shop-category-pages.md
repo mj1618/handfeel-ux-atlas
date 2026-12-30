@@ -5,7 +5,7 @@ Get shoppers from a broad category to the right shelf.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 6 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: category page, category landing page, intermediary category page, subcategory page, department page, collection page, category menu, mega menu, shop by category, shop by room, product categories.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -32,32 +32,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Category page with subcategory tiles (`subcategory-tiles`)
 
 A picture tile for each subcategory, View all beside the title, and a few products below. Best for: Categories with four to twelve kinds that people can name: bedding, shoes, kitchen. Avoid when: The whole category holds fewer than about 30 products, or most people want the full list.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shop-category-pages/subcategory-tiles.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-category-pages/previews/subcategory-tiles.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-category-pages/previews/subcategory-tiles-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-category-pages/subcategory-tiles.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/shop-category-pages/subcategory-tiles.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/previews/subcategory-tiles.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/previews/subcategory-tiles-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/subcategory-tiles.html)
 
 ### 2. Product grid with subcategory chips (`subcategory-chips`)
 
 All products show at once; a strip of subcategories above them narrows the grid in place. Best for: Fashion and home shops with up to a few hundred products per category, mostly on phones. Avoid when: The kinds have nothing in common, such as tools and garden plants. One mixed grid is then useless.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shop-category-pages/subcategory-chips.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-category-pages/previews/subcategory-chips.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-category-pages/previews/subcategory-chips-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-category-pages/subcategory-chips.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/shop-category-pages/subcategory-chips.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/previews/subcategory-chips.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/previews/subcategory-chips-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/subcategory-chips.html)
 
 ### 3. Category menu with side panel (`category-menu-panel`)
 
 One button opens all departments at the left and everything in them at the right. Best for: Shops with several departments and 30 to 300 categories. Avoid when: Five or six categories. Put them in the top bar as plain links.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shop-category-pages/category-menu-panel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-category-pages/previews/category-menu-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-category-pages/previews/category-menu-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-category-pages/category-menu-panel.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/shop-category-pages/category-menu-panel.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/previews/category-menu-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/previews/category-menu-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/category-menu-panel.html)
 
 ### 4. Category page with a product row per subcategory (`shelves-per-subcategory`)
 
 One row of products for each subcategory, each with See all, and a bar that jumps to a row. Best for: Home, fashion, gifts and food, where people want to look before they decide. Avoid when: People know exactly which kind they need. Rows make them scroll past the rest.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shop-category-pages/shelves-per-subcategory.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-category-pages/previews/shelves-per-subcategory.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-category-pages/previews/shelves-per-subcategory-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-category-pages/shelves-per-subcategory.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/shop-category-pages/shelves-per-subcategory.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/previews/shelves-per-subcategory.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/previews/shelves-per-subcategory-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/shelves-per-subcategory.html)
 
 ### 5. Category page with a buying guide (`category-with-buying-guide`)
 
 Explains the two or three kinds in plain words, each with a button to its shelf. Best for: Things people buy every few years: duvets, mattresses, washing machines, paint, bikes. Avoid when: Everybody knows the difference already, as with T-shirts or plates.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shop-category-pages/category-with-buying-guide.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-category-pages/previews/category-with-buying-guide.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-category-pages/previews/category-with-buying-guide-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-category-pages/category-with-buying-guide.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/shop-category-pages/category-with-buying-guide.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/previews/category-with-buying-guide.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/previews/category-with-buying-guide-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/category-with-buying-guide.html)
 
 ### 6. Shop by need or room (`by-need-or-room`)
 
 Entrances such as "Too hot at night" or "Guest room" stand beside the usual groups. Best for: Shops where one problem or occasion takes several products: home, health, sport, gifts, hardware. Avoid when: Products are bought one at a time by type, such as books or printer ink.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shop-category-pages/by-need-or-room.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-category-pages/previews/by-need-or-room.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-category-pages/previews/by-need-or-room-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-category-pages/by-need-or-room.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/shop-category-pages/by-need-or-room.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/previews/by-need-or-room.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/previews/by-need-or-room-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/shop-category-pages/by-need-or-room.html)
 
 ## Pitfalls
 
@@ -73,6 +73,6 @@ Entrances such as "Too hot at night" or "Guest room" stand beside the usual grou
 
 ## Often used with it
 
-[Shop home pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md), [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Phone navigation](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md)
+[Shop home pages](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings.md), [Navbars](https://mj1618.github.io/handfeel-ux-library/index/types/navbars.md), [Search and results](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes.md), [Phone navigation](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-library/index/types/wayfinding.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=shop-category-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/shop-category-pages.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=shop-category-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/shop-category-pages.json

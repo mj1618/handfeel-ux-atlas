@@ -3,7 +3,7 @@
 
 One box split into day, month, year, hour and minute; type or step each part.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Correcting an exact moment: timesheets, log entries, publishing times.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Only the wrong part is touched; Cannot hold something that is not a date; Compact: date and time in one line, all from the keyboard
 - Costs: It looks like a text box but is not one: no words, no cursor; Small targets for a finger, and nothing to browse on a phone; Slower than words for a near day; Each part is a Tab stop: six per box; No quick way to empty it: every part is emptied on its own
 - Seen in: Adobe React Aria, MUI X
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/fixed-parts.html (add `?state=part-missing`, `?state=day-corrected`, `?state=ends-before-start`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/fixed-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/fixed-parts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/fixed-parts.html (add `?state=part-missing`, `?state=day-corrected`, `?state=ends-before-start`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/previews/fixed-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/date-time-fields/previews/fixed-parts-phone.jpg)
 
 ## Anatomy
 
@@ -76,15 +76,15 @@ Parts are 40 px high with number keys. When you can, use the system date and tim
 ## The same job elsewhere
 
 - phone: The system date and time wheels, opened from the same line of text.
-- watch: One part at a time, turned with the crown. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/)
+- watch: One part at a time, turned with the crown. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/)
 - console: Left and right choose the part, up and down change it.
 - kiosk: Large plus and minus buttons above and below each part.
 
 ## Also consider
 
-- [Day, month and year fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/three-parts.md): Three small boxes for day, month and year, with no calendar.
-- [Date input with calendar](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/type-or-pick.md): A text field you can type a date into, with a button that opens a calendar.
-- [Time picker with durations](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/times-that-make-sense.md): Start and end times, where each end time in the list shows how long it makes it.
+- [Day, month and year fields](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/three-parts.md): Three small boxes for day, month and year, with no calendar.
+- [Date input with calendar](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/type-or-pick.md): A text field you can type a date into, with a button that opens a calendar.
+- [Time picker with durations](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/times-that-make-sense.md): Start and end times, where each end time in the list shows how long it makes it.
 
 ## Tested by agents, not by people
 

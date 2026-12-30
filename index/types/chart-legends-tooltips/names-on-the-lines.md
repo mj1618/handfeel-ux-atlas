@@ -3,7 +3,7 @@
 
 Each line has its name and latest value at its end, so there is no legend.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/chart-legends-tooltips.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two to five lines in reports, slides and dashboards
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No matching of colours and names; Works in print and without colour vision; Pointing gives all values, each at its own point
 - Costs: Takes about 120 px at the right; Labels have to be moved apart when lines end close together; Long names wrap
 - Seen in: Datawrapper, IBM Carbon (direct labels preferred), Highcharts (split tooltip)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/chart-legends-tooltips/names-on-the-lines.html (add `?state=point-read`, `?state=close-lines`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/chart-legends-tooltips/previews/names-on-the-lines.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/chart-legends-tooltips/previews/names-on-the-lines-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/chart-legends-tooltips/names-on-the-lines.html (add `?state=point-read`, `?state=close-lines`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-legends-tooltips/previews/names-on-the-lines.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-legends-tooltips/previews/names-on-the-lines-phone.jpg)
 
 ## Anatomy
 
@@ -64,11 +64,11 @@ Rebuild it with the product's own components. Not tested yet.
 ## The same job elsewhere
 
 - print: Exactly the same; nothing is lost on paper.
-- tv: Large names at the line ends, readable from three metres. See [Wall display dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
+- tv: Large names at the line ends, readable from three metres. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 - watch: One line at a time, its name as the title.
 
 ## Also consider
 
-- [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/several-named-lines.md) in Line charts and trends: Each line has its name and value at its end; press one to turn the others grey.
-- [Interactive legend](https://mj1618.github.io/handfeel-ui-library/index/types/chart-legends-tooltips/legend-that-switches.md): Press a name in the legend to hide or show its line, or press Only to see it alone.
-- Alternative to [Selectable data tiles](https://mj1618.github.io/handfeel-ui-library/index/types/chart-controls/data-tiles-as-legend.md) in Chart controls: type, time step, breakdown and records: Each total is a tile in the colour of its line; press it to add the line or take it away.
+- [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/several-named-lines.md) in Line charts and trends: Each line has its name and value at its end; press one to turn the others grey.
+- [Interactive legend](https://mj1618.github.io/handfeel-ux-library/index/types/chart-legends-tooltips/legend-that-switches.md): Press a name in the legend to hide or show its line, or press Only to see it alone.
+- Alternative to [Selectable data tiles](https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls/data-tiles-as-legend.md) in Chart controls: type, time step, breakdown and records: Each total is a tile in the colour of its line; press it to add the line or take it away.

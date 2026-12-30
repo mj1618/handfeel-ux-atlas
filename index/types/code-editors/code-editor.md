@@ -3,7 +3,7 @@
 
 A script in your product, with suggestions, marked problems and a safe test run beside it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/code-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/code-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Automations, custom functions and templates that people who can program write in your product.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Problems are named in plain words before anything runs; Test run uses a real record and sends nothing; Suggestions know your own functions
 - Costs: Large to build well: take an editor library; Little can be done on a phone; Helps nobody who cannot program
 - Seen in: Visual Studio Code, Cloudscape
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/code-editor.html (add `?state=suggestions`, `?state=worked`, `?state=view-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/previews/code-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/previews/code-editor-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/code-editor.html (add `?state=suggestions`, `?state=worked`, `?state=view-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/code-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/code-editor-phone.jpg)
 
 ## Anatomy
 
@@ -73,11 +73,11 @@ Code first, the test result under it. A row above the keyboard has the signs tha
 
 ## The same job elsewhere
 
-- phone: Settings as a form; the code is read, not written. See [Form and code side by side](https://mj1618.github.io/handfeel-ui-library/index/types/code-editors/form-or-code.md): The same settings as a form and as a file, each following the other.
-- desktop: Change every place with the same name in one go. See [Next-Match Multi-Cursor Editor](https://mj1618.github.io/handfeel-ui-library/components/desktop/next-match-multicursor/component.json): Select a word, press Cmd/Ctrl+D to add each next match, skip the ones you do not want, then type in all of them at once. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/next-match-multicursor/)
+- phone: Settings as a form; the code is read, not written. See [Form and code side by side](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/form-or-code.md): The same settings as a form and as a file, each following the other.
+- desktop: Change every place with the same name in one go. See [Next-Match Multi-Cursor Editor](https://mj1618.github.io/handfeel-ux-library/components/desktop/next-match-multicursor/component.json): Select a word, press Cmd/Ctrl+D to add each next match, skip the ones you do not want, then type in all of them at once. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/next-match-multicursor/)
 
 ## Also consider
 
-- [Form and code side by side](https://mj1618.github.io/handfeel-ui-library/index/types/code-editors/form-or-code.md): The same settings as a form and as a file, each following the other.
-- [Workflow canvas](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/free-canvas.md) in Automation builders: Boxes and lines on a large map; drag from a box to link it, even where paths meet again.
-- [Runnable code example](https://mj1618.github.io/handfeel-ui-library/index/types/code-blocks/runnable-code.md) in Code blocks and snippets: Change the code on the page, press Run, and see the result beside it.
+- [Form and code side by side](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/form-or-code.md): The same settings as a form and as a file, each following the other.
+- [Workflow canvas](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/free-canvas.md) in Automation builders: Boxes and lines on a large map; drag from a box to link it, even where paths meet again.
+- [Runnable code example](https://mj1618.github.io/handfeel-ux-library/index/types/code-blocks/runnable-code.md) in Code blocks and snippets: Change the code on the page, press Run, and see the result beside it.

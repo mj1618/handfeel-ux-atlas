@@ -3,7 +3,7 @@
 
 Everyone’s answers to one question under each other, without names, each scored 1 to 5.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/hiring.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/hiring.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Jobs, grants and courses where applicants answer three to five questions and two or three people score.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers are compared with each other, not with a memory; Name, age, school and place cannot count; One strong answer does not colour the next one; The shortlist follows from the scores, and a tie is shown as a tie
 - Costs: Every answer is read by two or three people; Unusual at first: you invite people you know nothing about; Good writers have an advantage, also for jobs without writing
 - Seen in: Applied
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/hiring/anonymous-answer-review.html (add `?state=question-finished`, `?state=shortlist-locked`, `?state=shortlist`, `?state=same-average`, `?state=names-shown`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/hiring/previews/anonymous-answer-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/hiring/previews/anonymous-answer-review-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/people-hr/hiring/anonymous-answer-review.html (add `?state=question-finished`, `?state=shortlist-locked`, `?state=shortlist`, `?state=same-average`, `?state=names-shown`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/people-hr/hiring/previews/anonymous-answer-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/people-hr/hiring/previews/anonymous-answer-review-phone.jpg)
 
 ## Anatomy
 
@@ -84,6 +84,6 @@ The question, then the guide, then the answers, each with a scale as wide as the
 
 ## Also consider
 
-- [Application review queue](https://mj1618.github.io/handfeel-ui-library/index/types/hiring/application-review-queue.md): One application at a time beside the same few points. Decide, and the next one opens.
-- [Weighted scoring comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/weighted-scoring.md) in Comparisons: Say how much each point matters, and the list sorts itself by score.
-- [Blind interview scorecards](https://mj1618.github.io/handfeel-ui-library/index/types/hiring/blind-interview-scorecards.md): Each interviewer scores alone; the others’ scores show only after yours is in.
+- [Application review queue](https://mj1618.github.io/handfeel-ux-library/index/types/hiring/application-review-queue.md): One application at a time beside the same few points. Decide, and the next one opens.
+- [Weighted scoring comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/weighted-scoring.md) in Comparisons: Say how much each point matters, and the list sorts itself by score.
+- [Blind interview scorecards](https://mj1618.github.io/handfeel-ux-library/index/types/hiring/blind-interview-scorecards.md): Each interviewer scores alone; the others’ scores show only after yours is in.

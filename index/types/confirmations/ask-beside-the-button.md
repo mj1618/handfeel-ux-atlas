@@ -3,7 +3,7 @@
 
 A small question opens right at the delete button.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/confirmations.md
 Rebuild it with the product's own components. 
 
 - Best for: Medium risk in rows, cards and toolbars, where one sentence is enough.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Two presses close together: about the fastest way that still asks; You can see which row you are about to delete; Changing your mind costs nothing, just carry on elsewhere
 - Costs: Room for one sentence only; Easy to do by habit, so it protects less than a window; One thing at a time, and it needs careful placing so that its Delete is not where another button was
 - Seen in: Ant Design has it as a component of its own, Popconfirm, for quick checks before an act
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/ask-beside-the-button.html (add `?state=done`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/ask-beside-the-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/ask-beside-the-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/confirmations/ask-beside-the-button.html (add `?state=done`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/confirmations/previews/ask-beside-the-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/confirmations/previews/ask-beside-the-button-phone.jpg)
 
 ## Anatomy
 
@@ -73,17 +73,17 @@ Stays beside the button, that is the point of it: same 300 px panel (272 px on t
 
 ## The same job elsewhere
 
-- phone: A swipe uncovers a red Delete in the row, and the second press is on that button. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/)
-- tablet: The same small panel with an arrow to the button, answers at least 44 px high. See [Popover form](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/tiny-form.md) in Tooltips and popovers: Press a button and one or two fields open right beside it. Save, and you carry on.
+- phone: A swipe uncovers a red Delete in the row, and the second press is on that button. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
+- tablet: The same small panel with an arrow to the button, answers at least 44 px high. See [Popover form](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips/tiny-form.md) in Tooltips and popovers: Press a button and one or two fields open right beside it. Save, and you carry on.
 - tv: The focused tile itself turns into two buttons, Keep and Delete, with the focus on Keep.
 - terminal: The question on the next line with the safe answer as default: "Delete Mobile app? [y/N]".
 
 ## Also consider
 
-- [Undo instead of confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md): It is deleted at once, and the row offers Undo.
-- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md): A dialog lists what will be lost and who is affected before you confirm.
-- [Popover form](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/tiny-form.md) in Tooltips and popovers: Press a button and one or two fields open right beside it. Save, and you carry on.
-- Alternative to [Two-press confirm button](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/press-again-to-confirm.md) in Buttons: The first press turns it red and asks. The second press does it.
+- [Undo instead of confirm](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/do-it-and-offer-undo.md): It is deleted at once, and the row offers Undo.
+- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/say-what-it-does.md): A dialog lists what will be lost and who is affected before you confirm.
+- [Popover form](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips/tiny-form.md) in Tooltips and popovers: Press a button and one or two fields open right beside it. Save, and you carry on.
+- Alternative to [Two-press confirm button](https://mj1618.github.io/handfeel-ux-library/index/types/buttons/press-again-to-confirm.md) in Buttons: The first press turns it red and asks. The second press does it.
 
 ## Tested by agents, not by people
 

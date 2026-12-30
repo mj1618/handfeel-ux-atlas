@@ -3,7 +3,7 @@
 
 One click shrinks the menu to icons. Hover an icon to see its name.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sidebars.md
 Rebuild it with the product's own components. 
 
 - Best for: Tools that the same people use all day, next to wide tables, schedules or a canvas.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Each person picks words or width, and it stays that way; Narrow laptops get a usable table without losing the menu; Pages keep their order, so the hand finds them in both forms
 - Costs: Icons alone are guesses until they are learned; Groups cost a second step when folded; Every top-level group needs an icon that is clearly different from the others
 - Seen in: Slack (icons only, or icons and text), Jira, Notion (hides completely), ICDS side navigation
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/folds-to-icons.html (add `?state=icons`, `?state=hover-label`, `?state=flyout`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/folds-to-icons.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/folds-to-icons-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/sidebars/folds-to-icons.html (add `?state=icons`, `?state=hover-label`, `?state=flyout`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/sidebars/previews/folds-to-icons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/sidebars/previews/folds-to-icons-phone.jpg)
 
 ## Anatomy
 
@@ -77,19 +77,19 @@ Never collapsed: there is nowhere to rest a pointer. Below 768 px it is a drawer
 
 ## The same job elsewhere
 
-- phone: No icon form on a phone. Use a bar with four or five icons and their names below, or a drawer. See [Bottom tab bar with More](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bar-with-more.md) in Phone navigation: Four places in the bar, the rest in a sheet under More. You choose which four.
-- spatial: The strip widens to words when you look at it, so nobody has to press to read. See [Gaze-Expand Tab Rail](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/component.json): Look at a floating strip of icons and it widens to show labels; pinch to switch the window beside it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/)
-- tv: The column shows icons, and words as soon as focus enters it. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/)
+- phone: No icon form on a phone. Use a bar with four or five icons and their names below, or a drawer. See [Bottom tab bar with More](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/bar-with-more.md) in Phone navigation: Four places in the bar, the rest in a sheet under More. You choose which four.
+- spatial: The strip widens to words when you look at it, so nobody has to press to read. See [Gaze-Expand Tab Rail](https://mj1618.github.io/handfeel-ux-library/components/spatial/gaze-expand-tab-rail/component.json): Look at a floating strip of icons and it widens to show labels; pinch to switch the window beside it. [Demo](https://mj1618.github.io/handfeel-ux-library/components/spatial/gaze-expand-tab-rail/)
+- tv: The column shows icons, and words as soon as focus enters it. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
 - tablet: Upright: icons with small words below them, 76 px wide, because there is no hover. Lying down: words.
-- Equivalent to [Sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sidebar-and-page.md) in App shells: All places in a list at the left, the page at the right.
-- Equivalent to [Hamburger menu](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/menu-drawer.md) in Phone navigation: A Menu button opens a panel from the side with every place in it.
-- Equivalent to [Responsive sidebar and bottom bar](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/tabs-below-on-phone.md) in App shells: A sidebar on a computer, a bar with four places at the bottom of a phone.
+- Equivalent to [Sidebar layout](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/sidebar-and-page.md) in App shells: All places in a list at the left, the page at the right.
+- Equivalent to [Hamburger menu](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/menu-drawer.md) in Phone navigation: A Menu button opens a panel from the side with every place in it.
+- Equivalent to [Responsive sidebar and bottom bar](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/tabs-below-on-phone.md) in App shells: A sidebar on a computer, a bar with four places at the bottom of a phone.
 
 ## Also consider
 
-- [Grouped sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/grouped-list.md): Every page in a few named groups, always open.
-- [Icon rail with second panel](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/rail-and-panel.md): A narrow strip picks the area, and a second column lists its pages.
-- [Full-screen editor layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/full-screen-tool.md) in App shells: The document fills the screen, with tools around it that you can hide.
+- [Grouped sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/grouped-list.md): Every page in a few named groups, always open.
+- [Icon rail with second panel](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/rail-and-panel.md): A narrow strip picks the area, and a second column lists its pages.
+- [Full-screen editor layout](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/full-screen-tool.md) in App shells: The document fills the screen, with tools around it that you can hide.
 
 ## Tested by agents, not by people
 

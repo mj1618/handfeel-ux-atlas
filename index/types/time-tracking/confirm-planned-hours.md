@@ -3,7 +3,7 @@
 
 The planned shifts are filled in already. Change only the day that was different.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking.md
 Rebuild it with the product's own components. 
 
 - Best for: Fixed hours and published rosters, where most weeks go as planned.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A normal week is one press; The approver looks only at what was different; Hardly any typing on a phone
 - Costs: Easy to confirm without thinking; Needs a roster or contract hours that are right; Weak as proof of real times
 - Seen in: Gusto
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/confirm-planned-hours.html (add `?state=changing-a-day`, `?state=one-day-different`, `?state=nothing-planned`, `?state=confirmed`, `?state=not-over-yet`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/previews/confirm-planned-hours.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/previews/confirm-planned-hours-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/time-tracking/confirm-planned-hours.html (add `?state=changing-a-day`, `?state=one-day-different`, `?state=nothing-planned`, `?state=confirmed`, `?state=not-over-yet`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/time-tracking/previews/confirm-planned-hours.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/time-tracking/previews/confirm-planned-hours-phone.jpg)
 
 ## Anatomy
 
@@ -79,19 +79,19 @@ Rows become two lines, with the hours at the right and Change under them. Total 
 
 ## The same job elsewhere
 
-- phone: A message after the last shift: 40:00 as planned, confirm or change. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/confirmations-on-phone/)
-- watch: At the end of the shift: as planned, or later. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
+- phone: A message after the last shift: 40:00 as planned, confirm or change. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/confirmations-on-phone/)
+- watch: At the end of the shift: as planned, or later. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
 - voice: "Was this week as planned?" Yes, or name the day.
-- kiosk: Friday at the clock: your week in five lines and one button. See [Cancel an order at a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/confirmations-on-kiosk/component.json): Cancel, or walk away: the kiosk asks once, counts down and clears the order for the next customer. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/confirmations-on-kiosk/)
+- kiosk: Friday at the clock: your week in five lines and one button. See [Cancel an order at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/confirmations-on-kiosk/component.json): Cancel, or walk away: the kiosk asks once, counts down and clears the order for the next customer. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/confirmations-on-kiosk/)
 
 ## Also consider
 
-- [Weekly timesheet](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/fill-in-the-week.md): One table for the week: jobs down, days across, type the hours.
-- [Clock-in kiosk](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/clock-in-here.md): Tap your name on a shared tablet, enter a PIN, and press one large button.
-- [Timesheet exceptions review](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/only-the-odd-ones.md): For the approver: one press for all weeks that match the plan, a closer look at the rest.
-- [Shift rosters](https://mj1618.github.io/handfeel-ui-library/index/types/rosters.md): Plan who works when, fill the gaps, and tell people their shifts.
-- Alternative to [Weekly date check-in](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/weekly-date-check.md) in Gantt charts, roadmaps and goals: Every Monday each person says yes or later to their next dates. The plan stays true without a meeting.
-- Alternative to [Pay preview before payday](https://mj1618.github.io/handfeel-ui-library/index/types/pay-runs/pay-preview-before-payday.md) in Pay runs and payslips: Staff see their draft pay two days early and say what is missing while it can be fixed.
+- [Weekly timesheet](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/fill-in-the-week.md): One table for the week: jobs down, days across, type the hours.
+- [Clock-in kiosk](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/clock-in-here.md): Tap your name on a shared tablet, enter a PIN, and press one large button.
+- [Timesheet exceptions review](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/only-the-odd-ones.md): For the approver: one press for all weeks that match the plan, a closer look at the rest.
+- [Shift rosters](https://mj1618.github.io/handfeel-ux-library/index/types/rosters.md): Plan who works when, fill the gaps, and tell people their shifts.
+- Alternative to [Weekly date check-in](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/weekly-date-check.md) in Gantt charts, roadmaps and goals: Every Monday each person says yes or later to their next dates. The plan stays true without a meeting.
+- Alternative to [Pay preview before payday](https://mj1618.github.io/handfeel-ux-library/index/types/pay-runs/pay-preview-before-payday.md) in Pay runs and payslips: Staff see their draft pay two days early and say what is missing while it can be fixed.
 
 ## Tested by agents, not by people
 

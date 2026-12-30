@@ -3,7 +3,7 @@
 
 Hours, minutes and seconds run down to the moment the offer really ends.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One offer with one fixed end for everybody, on its last day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Makes a true deadline easy to grasp; Saves working out the time zone
 - Costs: Puts pressure on people, and many distrust it; Moves all the time beside the text; Must be exactly right, also after the end
 - Seen in: Fluorescent themes (Countdown banner), Ticket and flash sale shops
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/promotion-sections/countdown-timer.html (add `?state=days`, `?state=last-minute`, `?state=ended`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/promotion-sections/previews/countdown-timer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/promotion-sections/previews/countdown-timer-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/promotion-sections/countdown-timer.html (add `?state=days`, `?state=last-minute`, `?state=ended`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/promotion-sections/previews/countdown-timer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/promotion-sections/previews/countdown-timer-phone.jpg)
 
 ## Anatomy
 
@@ -75,5 +75,5 @@ Text first, three boxes across the page, button across the page, picture below.
 
 ## Also consider
 
-- [Sale banner](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/sale-banner.md): One wide band says the offer in a sentence, with a picture and one button.
-- [Sale products with old and new prices](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/deal-product-row.md): A row of reduced products, each with old price, new price and an Add button.
+- [Sale banner](https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections/sale-banner.md): One wide band says the offer in a sentence, with a picture and one button.
+- [Sale products with old and new prices](https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections/deal-product-row.md): A row of reduced products, each with old price, new price and an Add button.

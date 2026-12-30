@@ -3,7 +3,7 @@
 
 An error stays until you retry or close it, and is kept in a Messages list.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/toasts.md
 Rebuild it with the product's own components. 
 
 - Best for: Apps that save in the background, so an error can come after the person has moved on.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A late error cannot be missed; One button tries everything that failed again; The list is a second way back for every action of the day
 - Costs: A list to build, and one more button in the header; Covers a corner until it is dealt with; People have to learn that the list is there
 - Seen in: IBM Carbon, which keeps toasts with an action until they are closed and suggests a place for past ones, Microsoft Fluent 2, which allows closing only when the content is kept elsewhere
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/persistent-error-toast.html (add `?state=several`, `?state=in-list`, `?state=solved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/persistent-error-toast.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/persistent-error-toast-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/toasts/persistent-error-toast.html (add `?state=several`, `?state=in-list`, `?state=solved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/toasts/previews/persistent-error-toast.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/toasts/previews/persistent-error-toast-phone.jpg)
 
 ## Anatomy
 
@@ -79,20 +79,20 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 ## The same job elsewhere
 
 - phone: A card at the bottom that cannot time out, a red count at the top, and the list as a sheet from below.
-- phone: When the app is closed the error becomes a system notification; the lock screen is then the list. See [Peek and Drag Lock Screen](https://mj1618.github.io/handfeel-ui-library/components/phone/peek-hold-notifications/component.json): Hold a glowing icon on a sleeping screen to read the message, then drag it to reply, archive, open or dismiss. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/peek-hold-notifications/)
+- phone: When the app is closed the error becomes a system notification; the lock screen is then the list. See [Peek and Drag Lock Screen](https://mj1618.github.io/handfeel-ux-library/components/phone/peek-hold-notifications/component.json): Hold a glowing icon on a sleeping screen to read the message, then drag it to reply, archive, open or dismiss. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/peek-hold-notifications/)
 - watch: A tap on the wrist and one line with Try again; the list stays on the phone.
 - email: Only for what is still not solved at the end of the day: one summary.
 - kiosk: Stays in the middle of the screen until staff deal with it; no list.
 
 ## Also consider
 
-- [Progress toast](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/progress-toast.md): One toast counts up while the job runs, then shows the result.
-- [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md): Show people what is new, and take them to it.
-- [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
-- [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
-- [Offline, sync and live presence](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence.md): Know that your work is safe and that nobody else is changing the same thing.
-- Alternative to [Optimistic update](https://mj1618.github.io/handfeel-ui-library/index/types/loading/optimistic-update.md) in Loading states: Your change shows at once, with a small mark if saving takes a while.
-- Alternative to [Reminder with snooze](https://mj1618.github.io/handfeel-ui-library/index/types/reminders/comes-up-with-snooze.md) in Reminders and appointment reminders: When it is due, a card says what it is: open it, mark it done, or get it again in an hour.
+- [Progress toast](https://mj1618.github.io/handfeel-ux-library/index/types/toasts/progress-toast.md): One toast counts up while the job runs, then shows the result.
+- [Notification centres](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres.md): Show people what is new, and take them to it.
+- [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
+- [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
+- [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-library/index/types/sync-presence.md): Know that your work is safe and that nobody else is changing the same thing.
+- Alternative to [Optimistic update](https://mj1618.github.io/handfeel-ux-library/index/types/loading/optimistic-update.md) in Loading states: Your change shows at once, with a small mark if saving takes a while.
+- Alternative to [Reminder with snooze](https://mj1618.github.io/handfeel-ux-library/index/types/reminders/comes-up-with-snooze.md) in Reminders and appointment reminders: When it is due, a card says what it is: open it, mark it done, or get it again in an hour.
 
 ## Tested by agents, not by people
 

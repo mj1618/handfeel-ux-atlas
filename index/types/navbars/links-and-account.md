@@ -3,7 +3,7 @@
 
 Logo, a few links with the current one marked, and your account on the right.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/navbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Small and medium products and sites whose main pages fit in one line.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Every page is one click away and visible at a glance; Easy to build and to make accessible; Works at 200 percent zoom, where it becomes the phone form
 - Costs: Full after six or seven links; Shows one level only, so subpages need links or tabs on the page; On a phone everything but one link is behind Menu
 - Seen in: GOV.UK services (service navigation), Carbon UI shell header
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/links-and-account.html (add `?state=signed-in`, `?state=signed-out`, `?state=main-button`, `?state=phone`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/links-and-account.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/links-and-account-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/navbars/links-and-account.html (add `?state=signed-in`, `?state=signed-out`, `?state=main-button`, `?state=phone`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/navbars/previews/links-and-account.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/navbars/previews/links-and-account-phone.jpg)
 
 ## Anatomy
 
@@ -79,21 +79,21 @@ Bar with the logo and short name, the most used link (Orders) with its count, an
 
 ## The same job elsewhere
 
-- phone: In an app used every day the same three to five pages move to a bar under the thumb. See [Bottom tab bar](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bottom-bar.md) in Phone navigation: Three to five main places in a fixed bar at the bottom, always in view.
-- phone: On a website all links go behind a Menu button, best with one link left outside. See [Hamburger menu](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/menu-drawer.md) in Phone navigation: A Menu button opens a panel from the side with every place in it.
+- phone: In an app used every day the same three to five pages move to a bar under the thumb. See [Bottom tab bar](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/bottom-bar.md) in Phone navigation: Three to five main places in a fixed bar at the bottom, always in view.
+- phone: On a website all links go behind a Menu button, best with one link left outside. See [Hamburger menu](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/menu-drawer.md) in Phone navigation: A Menu button opens a panel from the side with every place in it.
 - tablet: The same bar in landscape. In portrait it fits with four links or fewer.
 - tv: A row of words at the top, moved through with left and right. Down goes into the page.
 
 ## Also consider
 
-- [Navbar with dropdown menus](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/dropdown-menus.md): A few links on top. Those with an arrow open a short menu right under them.
-- [Priority-plus navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/keeps-the-important.md): Links that do not fit move into a More menu, least used first.
-- [Two-row navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/two-rows.md): Areas of the product in the top row, pages of the chosen area below it.
-- [Shrinking sticky navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/slims-down.md): Shrinks to a slim title bar as you scroll down, and returns when you scroll up.
-- [Grouped sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/grouped-list.md) in Sidebars: Every page in a few named groups, always open.
-- [Top navigation layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/top-bar-only.md) in App shells: Up to five links on top, the page in a centred column below.
-- Alternative to [Utility bar above the menu](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/utility-bar-on-top.md): A thin row on top holds help, phone, language and account; the main menu sits below it.
-- Alternative to [Hide-on-scroll navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/hides-going-down.md): The bar slides away as you scroll down and is back as soon as you scroll up.
+- [Navbar with dropdown menus](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/dropdown-menus.md): A few links on top. Those with an arrow open a short menu right under them.
+- [Priority-plus navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/keeps-the-important.md): Links that do not fit move into a More menu, least used first.
+- [Two-row navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/two-rows.md): Areas of the product in the top row, pages of the chosen area below it.
+- [Shrinking sticky navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/slims-down.md): Shrinks to a slim title bar as you scroll down, and returns when you scroll up.
+- [Grouped sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/grouped-list.md) in Sidebars: Every page in a few named groups, always open.
+- [Top navigation layout](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/top-bar-only.md) in App shells: Up to five links on top, the page in a centred column below.
+- Alternative to [Utility bar above the menu](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/utility-bar-on-top.md): A thin row on top holds help, phone, language and account; the main menu sits below it.
+- Alternative to [Hide-on-scroll navbar](https://mj1618.github.io/handfeel-ux-library/index/types/navbars/hides-going-down.md): The bar slides away as you scroll down and is back as soon as you scroll up.
 
 ## Tested by agents, not by people
 

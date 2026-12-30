@@ -3,7 +3,7 @@
 
 Signed in, it says whether you are affected, and shows only the services you use.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/status-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Business customers of a large service who use some of its parts in some places, and lose money while it is broken.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers "Does it hit me?" with their own numbers; Can list the damage and help to repair it: the seven orders that were not paid; No noise about regions and services they never use
 - Costs: Signing in may be what is broken, so it needs a public page behind it; Wrong data does harm: "not affected" must be true; The most work to build; Cannot be shared or quoted like a public page
 - Seen in: AWS Health Dashboard, Azure Service Health, Google Cloud Personalized Service Health
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/personal-service-status.html (add `?state=not-affected`, `?state=signed-out`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/previews/personal-service-status.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/previews/personal-service-status-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/status-pages/personal-service-status.html (add `?state=not-affected`, `?state=signed-out`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/status-pages/previews/personal-service-status.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/status-pages/previews/personal-service-status-phone.jpg)
 
 ## Anatomy
 
@@ -82,10 +82,10 @@ One column: answer, unpaid orders with a full-width button on each, shops, servi
 
 ## Also consider
 
-- [Overall status with component list](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/overall-status-with-component-list.md): One sentence says how things are; below it, a line for each service with its state.
-- [Service status by region](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/service-by-region-grid.md): A table with services down and regions across; only cells with trouble have colour.
-- [Alert box](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/note-in-the-section.md) in Alerts and inline messages: A box above the content with an icon, a title, one line of text and an action.
-- [Task-first dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
+- [Overall status with component list](https://mj1618.github.io/handfeel-ux-library/index/types/status-pages/overall-status-with-component-list.md): One sentence says how things are; below it, a line for each service with its state.
+- [Service status by region](https://mj1618.github.io/handfeel-ux-library/index/types/status-pages/service-by-region-grid.md): A table with services down and regions across; only cells with trouble have colour.
+- [Alert box](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages/note-in-the-section.md) in Alerts and inline messages: A box above the content with an icon, a title, one line of text and an action.
+- [Task-first dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
 
 ## Tested by agents, not by people
 

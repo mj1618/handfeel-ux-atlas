@@ -5,7 +5,7 @@ Try, keep and share the prompts that work.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 8 options, most useful first. Usefulness 43 of 100, which is how likely a normal product needs this. Also called: prompt library, saved prompts, prompt gallery, prompt template library, prompt templates, example gallery, prompt playground, model playground, prompt workbench, prompt editor with variables, test bench for prompts, try a model, prompt evaluation, scheduled AI task, recurring prompt, AI automation, AI schedule, run every morning.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -36,42 +36,42 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Team prompt library (`team-prompt-library`)
 
 A searchable list of saved prompts; open one, fill the blanks and use it in a chat. Best for: Teams of 3 to 300 who use AI for the same letters, summaries and checks each week. Avoid when: Two or three prompts are enough. Put them under / or as examples in the box.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-libraries/team-prompt-library.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/previews/team-prompt-library.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/previews/team-prompt-library-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/team-prompt-library.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries/team-prompt-library.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/team-prompt-library.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/team-prompt-library-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/team-prompt-library.html)
 
 ### 2. Scheduled AI tasks (`scheduled-ai-tasks`)
 
 A list of what the AI does by itself, with the next run, the last result and a switch. Best for: Morning summaries, weekly checks, and drafts whenever an email, order or review comes in. Avoid when: It has several steps, or no judgement is needed. An automation or a report is safer and cheaper.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-libraries/scheduled-ai-tasks.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/previews/scheduled-ai-tasks.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/previews/scheduled-ai-tasks-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/scheduled-ai-tasks.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries/scheduled-ai-tasks.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/scheduled-ai-tasks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/scheduled-ai-tasks-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/scheduled-ai-tasks.html)
 
 ### 3. Slash prompts in the chat box (`slash-prompts`)
 
 Type / in the chat box to put in a saved prompt; fill its blanks and send. Best for: People who chat with the AI many times a day and know what they want. Avoid when: Newcomers. They do not type / and do not know the names.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-libraries/slash-prompts.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/previews/slash-prompts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/previews/slash-prompts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/slash-prompts.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries/slash-prompts.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/slash-prompts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/slash-prompts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/slash-prompts.html)
 
 ### 4. Prompt playground (`prompt-playground`)
 
 Write a prompt, fill its blanks, set the model and run it; every run is kept. Best for: Whoever writes the prompt behind a feature, and wants to see what each change does. Avoid when: People only want an answer. Give them a chat, or a prompt from the library.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-libraries/prompt-playground.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/previews/prompt-playground.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/previews/prompt-playground-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/prompt-playground.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries/prompt-playground.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/prompt-playground.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/prompt-playground-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/prompt-playground.html)
 
 ### 5. Scheduled task offered in the chat (`schedule-in-chat`)
 
 Say “every Monday at 8” in a chat, or accept the offer under an answer, and turn on a card. Best for: Assistants for everybody, where people find out by asking that they want this regularly. Avoid when: People run more than about ten tasks, or somebody has to look after them for a team. Add the list.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-libraries/schedule-in-chat.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/previews/schedule-in-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/previews/schedule-in-chat-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/schedule-in-chat.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries/schedule-in-chat.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/schedule-in-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/schedule-in-chat-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/schedule-in-chat.html)
 
 ### 6. Prompt gallery with results (`prompt-gallery`)
 
 Cards show what comes out; press one to see its prompt and try it with your own words. Best for: The first weeks with an AI tool, and tools that make pictures, texts or tables. Avoid when: Daily work. People who know what they want find a list faster.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-libraries/prompt-gallery.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/previews/prompt-gallery.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/previews/prompt-gallery-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/prompt-gallery.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries/prompt-gallery.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/prompt-gallery.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/prompt-gallery-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/prompt-gallery.html)
 
 ### 7. Side-by-side prompt comparison (`prompt-side-by-side`)
 
 The same input goes to two to four prompts or models; the answers stand beside each other. Best for: Choosing between two versions of a prompt, or between a cheap and a careful model. Avoid when: A decision for many customers. One input proves little; use the test table.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-libraries/prompt-side-by-side.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/previews/prompt-side-by-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/previews/prompt-side-by-side-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/prompt-side-by-side.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries/prompt-side-by-side.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/prompt-side-by-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/prompt-side-by-side-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/prompt-side-by-side.html)
 
 ### 8. Prompt test table (`prompt-test-table`)
 
 Rows are cases, columns are versions; every answer passes or fails, and the total is on top. Best for: A prompt that runs hundreds of times a day, and is changed by more than one person. Avoid when: The prompt is used once, or nobody can say what a right answer is.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-libraries/prompt-test-table.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/previews/prompt-test-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/previews/prompt-test-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-libraries/prompt-test-table.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries/prompt-test-table.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/prompt-test-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/previews/prompt-test-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/ai/prompt-libraries/prompt-test-table.html)
 
 ## Pitfalls
 
@@ -84,6 +84,6 @@ Rows are cases, columns are versions; every answer passes or fails, and the tota
 
 ## Often used with it
 
-[AI assistant pages](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [AI settings](https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings.md), [Prompt boxes](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md), [AI answers and sources](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md), [AI assistant setup](https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup.md), [Writing and filling-in help](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help.md), [Repeat and weekday pickers](https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules.md), [Automation builders](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md)
+[AI assistant pages](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md), [AI settings](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers.md), [AI assistant setup](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup.md), [Writing and filling-in help](https://mj1618.github.io/handfeel-ux-library/index/types/writing-help.md), [Repeat and weekday pickers](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules.md), [Automation builders](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-library/index/types/launchers.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=prompt-libraries. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/prompt-libraries.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=prompt-libraries. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries.json

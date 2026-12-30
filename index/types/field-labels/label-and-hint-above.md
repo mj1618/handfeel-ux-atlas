@@ -3,7 +3,7 @@
 
 Label, one line of help, then the field. Both stay visible while you type.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/field-labels.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/field-labels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Nearly every form, on every screen. Start here.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Label, help and field are read in one downward look; The help is still there while typing and beside an error; Room for long labels and for translations; The same layout on a phone
 - Costs: The tallest of the plain forms: 422 px for four fields with hints in our demo; Daily users read past the same hint for years; Hints of different length push fields in two columns out of line
 - Seen in: GOV.UK Design System (hint between label and field), Carbon (helper text under the field), PatternFly (labels above preferred)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/field-labels/label-and-hint-above.html (add `?state=in-a-form`, `?state=with-errors`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/field-labels/previews/label-and-hint-above.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/field-labels/previews/label-and-hint-above-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/field-labels/label-and-hint-above.html (add `?state=in-a-form`, `?state=with-errors`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/field-labels/previews/label-and-hint-above.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/field-labels/previews/label-and-hint-above-phone.jpg)
 
 ## Anatomy
 
@@ -80,9 +80,9 @@ The same order at full width, one field in a row. The box is 44 px high with 16 
 
 ## Also consider
 
-- [Text field](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/hint-then-error.md) in Text fields: A label, a box and a hint. If the answer is wrong, the error replaces the hint.
-- [Help behind a question mark](https://mj1618.github.io/handfeel-ui-library/index/types/field-labels/help-behind-a-button.md): Press ? or “Where do customers see this?” and a short explanation opens.
-- [Question as the label](https://mj1618.github.io/handfeel-ui-library/index/types/field-labels/question-as-label.md): Each field asks a whole question in large type, with the reason under it.
-- [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md): Show people what is wrong in a form and how to fix it.
-- Alternative to [Labels beside the fields](https://mj1618.github.io/handfeel-ui-library/index/types/field-labels/labels-beside-fields.md): Labels stand in a column on the left, the fields in a column on the right.
-- Alternative to [Guidance beside the field](https://mj1618.github.io/handfeel-ui-library/index/types/field-labels/help-beside-the-field.md): A note at the side explains the field you are in, with a reason or a live example.
+- [Text field](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/hint-then-error.md) in Text fields: A label, a box and a hint. If the answer is wrong, the error replaces the hint.
+- [Help behind a question mark](https://mj1618.github.io/handfeel-ux-library/index/types/field-labels/help-behind-a-button.md): Press ? or “Where do customers see this?” and a short explanation opens.
+- [Question as the label](https://mj1618.github.io/handfeel-ux-library/index/types/field-labels/question-as-label.md): Each field asks a whole question in large type, with the reason under it.
+- [Validation and errors](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation.md): Show people what is wrong in a form and how to fix it.
+- Alternative to [Labels beside the fields](https://mj1618.github.io/handfeel-ux-library/index/types/field-labels/labels-beside-fields.md): Labels stand in a column on the left, the fields in a column on the right.
+- Alternative to [Guidance beside the field](https://mj1618.github.io/handfeel-ux-library/index/types/field-labels/help-beside-the-field.md): A note at the side explains the field you are in, with a reason or a live example.

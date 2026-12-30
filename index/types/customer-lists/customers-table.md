@@ -3,7 +3,7 @@
 
 Name, contact, orders, spent and last order in one table; a row opens the customer.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/customer-lists.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/customer-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, bookings and services with 50 to 50,000 customers
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Known to everybody, no explaining; Any column can be put in order; Going back keeps search, page and place
 - Costs: Says nothing about what to do next; Firms with several people take several rows; Groups have to be filtered again each time
 - Seen in: Shopify, Stripe, Square
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-lists/customers-table.html (add `?state=customer-open`, `?state=selected`, `?state=not-for-6-months`, `?state=no-results`, `?state=one`, `?state=empty`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-lists/previews/customers-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-lists/previews/customers-table-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-lists/customers-table.html (add `?state=customer-open`, `?state=selected`, `?state=not-for-6-months`, `?state=no-results`, `?state=one`, `?state=empty`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-lists/previews/customers-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/customer-lists/previews/customers-table-phone.jpg)
 
 ## Anatomy
 
@@ -80,14 +80,14 @@ Each customer is a card: check box, name, company, email, spent, “Last order: 
 
 ## The same job elsewhere
 
-- phone: Search above the keyboard, last seen customers under it. See [Search on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/search-boxes-on-phone/component.json): The search field sits at the bottom, above the keyboard, and one search covers customers, items and orders. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/search-boxes-on-phone/)
-- tablet: At the counter: the last digits of a phone number on large keys. See [Finding a customer at a tablet till](https://mj1618.github.io/handfeel-ui-library/components/tablet/comboboxes-on-tablet/component.json): Ask for the last three digits of a phone number, tap them on big keys, and the customer is on the sale. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/comboboxes-on-tablet/)
-- watch: Say a name, get the phone number. See [Search on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/search-boxes-on-watch/component.json): Say a name, or turn the crown through the few letters that still lead somewhere, and get the nearest five. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/search-boxes-on-watch/)
+- phone: Search above the keyboard, last seen customers under it. See [Search on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/search-boxes-on-phone/component.json): The search field sits at the bottom, above the keyboard, and one search covers customers, items and orders. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/search-boxes-on-phone/)
+- tablet: At the counter: the last digits of a phone number on large keys. See [Finding a customer at a tablet till](https://mj1618.github.io/handfeel-ux-library/components/tablet/comboboxes-on-tablet/component.json): Ask for the last three digits of a phone number, tap them on big keys, and the customer is on the sale. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/comboboxes-on-tablet/)
+- watch: Say a name, get the phone number. See [Search on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/search-boxes-on-watch/component.json): Say a name, or turn the crown through the few letters that still lead somewhere, and get the nearest five. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/search-boxes-on-watch/)
 - car: Say a name to call. No list while driving.
 
 ## Also consider
 
-- [Companies list by owner](https://mj1618.github.io/handfeel-ui-library/index/types/customer-lists/companies-list.md): Firms grouped by who looks after them, with people, open deals and last contact.
-- [Simple table with clickable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
-- [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
-- [Staff directories and org charts](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories.md): Find out who somebody is, what they do, who they report to and how to reach them.
+- [Companies list by owner](https://mj1618.github.io/handfeel-ux-library/index/types/customer-lists/companies-list.md): Firms grouped by who looks after them, with people, open deals and last contact.
+- [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
+- [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-library/index/types/people-directories.md): Find out who somebody is, what they do, who they report to and how to reach them.

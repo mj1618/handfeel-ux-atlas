@@ -3,7 +3,7 @@
 
 A veil covers only the form or card that is being saved. The rest of the page works on.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/result-messages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/result-messages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Slow saves of one form, card or panel on a page with several
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody edits a field that is being saved; The rest of the page stays usable; One wrapper works for every card
 - Costs: The values are hard to read while it is there; Flickers if it appears too early
 - Seen in: IBM Carbon (loading with overlay on a tile or side panel), SAP Fiori (busy state of one control)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/result-messages/loading-overlay.html (add `?state=saved`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/result-messages/previews/loading-overlay.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/result-messages/previews/loading-overlay-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/result-messages/loading-overlay.html (add `?state=saved`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/result-messages/previews/loading-overlay.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/result-messages/previews/loading-overlay-phone.jpg)
 
 ## Anatomy
 
@@ -73,6 +73,6 @@ The same. The card fills the width. When it is taller than the screen, the box w
 
 ## Also consider
 
-- [Blocking wait dialog](https://mj1618.github.io/handfeel-ui-library/index/types/result-messages/busy-dialog.md): A window over the screen says what is running. Nothing else can be pressed until it ends.
-- [Spinner](https://mj1618.github.io/handfeel-ui-library/index/types/loading/spinner.md) in Loading states: A small turning circle where the content or the result will appear.
-- [Optimistic update](https://mj1618.github.io/handfeel-ui-library/index/types/loading/optimistic-update.md) in Loading states: Your change shows at once, with a small mark if saving takes a while.
+- [Blocking wait dialog](https://mj1618.github.io/handfeel-ux-library/index/types/result-messages/busy-dialog.md): A window over the screen says what is running. Nothing else can be pressed until it ends.
+- [Spinner](https://mj1618.github.io/handfeel-ux-library/index/types/loading/spinner.md) in Loading states: A small turning circle where the content or the result will appear.
+- [Optimistic update](https://mj1618.github.io/handfeel-ux-library/index/types/loading/optimistic-update.md) in Loading states: Your change shows at once, with a small mark if saving takes a while.

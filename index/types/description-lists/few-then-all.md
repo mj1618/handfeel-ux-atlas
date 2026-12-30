@@ -3,7 +3,7 @@
 
 Five key details first, a button to show all 41, and a search box.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/description-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Records with 25 to several hundred details: CRM customers, patients, properties, product specifications.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The usual question is answered without scrolling; Any detail in two or three letters; People can pin their own key details
 - Costs: The first five are wrong for some people; Hidden details get forgotten and out of date; No editing in the demo: add click-to-edit to the rows
 - Seen in: HubSpot (a chosen set of properties beside the record, and "View all properties")
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/few-then-all.html (add `?state=all`, `?state=gaps`, `?state=searching`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/few-then-all.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/few-then-all-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/description-lists/few-then-all.html (add `?state=all`, `?state=gaps`, `?state=searching`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/description-lists/previews/few-then-all.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/description-lists/previews/few-then-all-phone.jpg)
 
 ## Anatomy
 
@@ -75,19 +75,19 @@ Label above value in one column. The search box sticks to the top. Pins are 44 p
 ## The same job elsewhere
 
 - phone: Pull down for the search box, then the same list.
-- desktop: A global search that answers with the detail itself. See [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
+- desktop: A global search that answers with the detail itself. See [Global search in the top bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - watch: Only the key details, one per screen.
 - voice: "What are the payment terms for Northgate Dental?".
 
 ## Also consider
 
-- [Grouped description list](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/facts-in-groups.md): Labels and values in titled groups. One Edit button opens a form.
-- [Show more text](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/show-the-rest.md) in Accordions and show more: The first lines are there to read; Show more opens the rest below them.
-- [Tabbed record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
-- [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
-- Alternative to [Truncated text](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles/truncated-text.md) in Text styles and lists: Long text ends in dots; point at it or press Show more to see all of it.
-- Alternative to [First few, then show all](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/first-few-then-all.md) in Lists and feeds: Five rows and a button, Show all 23 orders. The rest opens in the same place.
-- Alternative to [Last confirmed dates](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/last-confirmed.md): Details show when they were last confirmed. Use an old one and it asks if it is still right.
+- [Grouped description list](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/facts-in-groups.md): Labels and values in titled groups. One Edit button opens a form.
+- [Show more text](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/show-the-rest.md) in Accordions and show more: The first lines are there to read; Show more opens the rest below them.
+- [Tabbed record page](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
+- [Search and results](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
+- Alternative to [Truncated text](https://mj1618.github.io/handfeel-ux-library/index/types/text-styles/truncated-text.md) in Text styles and lists: Long text ends in dots; point at it or press Show more to see all of it.
+- Alternative to [First few, then show all](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/first-few-then-all.md) in Lists and feeds: Five rows and a button, Show all 23 orders. The rest opens in the same place.
+- Alternative to [Last confirmed dates](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/last-confirmed.md): Details show when they were last confirmed. Use an old one and it asks if it is still right.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 One dialog asks why, and what happens to the money, the booked time and the customer.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/confirmations.md
 Rebuild it with the product's own components. 
 
 - Best for: Orders, bookings, jobs and payments that are called off while money, stock or people hang on them.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing is left over: money, time and message are answered before it is done; Usual answers are set, so a normal case is the reason and one button; The reason and the outcome stay with the record
 - Costs: The heaviest dialog of the type to read; Usual answers can be accepted unread, and here they send money and an email; Slow for several: three took nine presses; No undo: a sent refund and email do not come back; Needs refund, calendar and email to work together and to fail together
 - Seen in: Shopify: cancelling an order asks for refund, reason, staff note, restock and notification, Stripe: cancelling a payment asks for a reason, and Other needs a note, Fresha: cancelling an appointment asks for the reason, the deposit and whether to tell the client
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/cancel-and-settle.html (add `?state=other-reason`, `?state=nothing-to-settle`, `?state=working`, `?state=refused`, `?state=to-settle`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/cancel-and-settle.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/cancel-and-settle-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/confirmations/cancel-and-settle.html (add `?state=other-reason`, `?state=nothing-to-settle`, `?state=working`, `?state=refused`, `?state=to-settle`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/confirmations/previews/cancel-and-settle.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/confirmations/previews/cancel-and-settle-phone.jpg)
 
 ## Anatomy
 
@@ -87,18 +87,18 @@ A sheet from the bottom that scrolls inside, with the footer always in view. The
 
 ## The same job elsewhere
 
-- phone: The same questions in a sheet that scrolls, with the footer above the thumb. See [Bottom action sheet](https://mj1618.github.io/handfeel-ui-library/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
+- phone: The same questions in a sheet that scrolls, with the footer above the thumb. See [Bottom action sheet](https://mj1618.github.io/handfeel-ux-library/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
 - watch: Only the two or three usual reasons as large buttons; money and message follow the policy and are named on the last screen.
-- kiosk: One question per screen: why, then money or credit, then the receipt. See [Refund, exchange or store credit](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/refund-exchange-or-store-credit.md) in Returns and refunds: Three cards side by side show what each way out gives, when, and what it costs.
+- kiosk: One question per screen: why, then money or credit, then the receipt. See [Refund, exchange or store credit](https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds/refund-exchange-or-store-credit.md) in Returns and refunds: Three cards side by side show what each way out gives, when, and what it costs.
 - voice: "I cancel Mobile app, refund $2,400 and email Maya. Shall I?" Only the reason is asked.
 
 ## Also consider
 
-- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md): A dialog lists what will be lost and who is affected before you confirm.
-- [Reassign before delete](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/move-things-first.md): You choose where the contents go, then it is deleted.
-- [Refund by amount](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/refund-by-amount.md) in Returns and refunds: Type an amount or pick a common one, give a reason, and see what you keep.
-- [Reschedule or cancel with impact](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/move-or-cancel.md) in Event forms and repeats: Choose a new time or cancel, and see beside it who is affected, the fee and the message.
-- [Cancel subscription flow](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/leave-without-a-fight.md) in Billing, payment methods and cancelling: One page with the end date, what changes, a pause as the other choice, and the button.
+- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/say-what-it-does.md): A dialog lists what will be lost and who is affected before you confirm.
+- [Reassign before delete](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/move-things-first.md): You choose where the contents go, then it is deleted.
+- [Refund by amount](https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds/refund-by-amount.md) in Returns and refunds: Type an amount or pick a common one, give a reason, and see what you keep.
+- [Reschedule or cancel with impact](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/move-or-cancel.md) in Event forms and repeats: Choose a new time or cancel, and see beside it who is affected, the fee and the message.
+- [Cancel subscription flow](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/leave-without-a-fight.md) in Billing, payment methods and cancelling: One page with the end date, what changes, a pause as the other choice, and the button.
 
 ## Tested by agents, not by people
 

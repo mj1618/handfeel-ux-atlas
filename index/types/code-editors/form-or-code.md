@@ -3,7 +3,7 @@
 
 The same settings as a form and as a file, each following the other.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/code-editors.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/code-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Settings that newcomers fill in and developers paste, review or keep in their own files.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Each person works in the way they know; People learn the file by watching the form change it; What is pasted is checked in both places
 - Costs: Two editors to keep in step for ever; A broken file stops the form
 - Seen in: AWS, Visual Studio Code
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/form-or-code.html (add `?state=broken-code`, `?state=code`, `?state=wrong-value`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/previews/form-or-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/code-editors/previews/form-or-code-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/form-or-code.html (add `?state=broken-code`, `?state=code`, `?state=wrong-value`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/form-or-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/code-editors/previews/form-or-code-phone.jpg)
 
 ## Anatomy
 
@@ -64,11 +64,11 @@ One side at a time, with Form and Code as a switch. A dot on Code shows that som
 
 ## The same job elsewhere
 
-- phone: Rows or text, one at a time. See [Bulk edit as text](https://mj1618.github.io/handfeel-ui-library/index/types/key-value-editors/bulk-edit-as-text.md) in Key and value editors: Switch the rows to plain text, one NAME=value per line, and paste or edit them all.
-- Equivalent to [Code editor](https://mj1618.github.io/handfeel-ui-library/index/types/code-editors/code-editor.md): A script in your product, with suggestions, marked problems and a safe test run beside it.
+- phone: Rows or text, one at a time. See [Bulk edit as text](https://mj1618.github.io/handfeel-ux-library/index/types/key-value-editors/bulk-edit-as-text.md) in Key and value editors: Switch the rows to plain text, one NAME=value per line, and paste or edit them all.
+- Equivalent to [Code editor](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/code-editor.md): A script in your product, with suggestions, marked problems and a safe test run beside it.
 
 ## Also consider
 
-- [Code field](https://mj1618.github.io/handfeel-ui-library/index/types/code-editors/code-field.md): A form field for JSON, YAML or a one-line rule, with the error on its line.
-- [Bulk edit as text](https://mj1618.github.io/handfeel-ui-library/index/types/key-value-editors/bulk-edit-as-text.md) in Key and value editors: Switch the rows to plain text, one NAME=value per line, and paste or edit them all.
-- [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
+- [Code field](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/code-field.md): A form field for JSON, YAML or a one-line rule, with the error on its line.
+- [Bulk edit as text](https://mj1618.github.io/handfeel-ux-library/index/types/key-value-editors/bulk-edit-as-text.md) in Key and value editors: Switch the rows to plain text, one NAME=value per line, and paste or edit them all.
+- [Settings pages](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.

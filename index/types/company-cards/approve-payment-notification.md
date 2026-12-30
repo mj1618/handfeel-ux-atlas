@@ -3,7 +3,7 @@
 
 A notification with amount and shop, answered right there: Approve or Not me.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/company-cards.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/company-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small everyday online purchases, on an unlocked phone or computer
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press, and you stay where you were; Works on a computer as well, beside the shop page; Not answered is not lost: it waits in the list
 - Costs: Pressed quickly, sometimes without reading; Little room for a warning; People switch notifications off, so the app needs the list too
 - Seen in: Monzo
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/company-cards/approve-payment-notification.html (add `?state=unusual`, `?state=two-at-once`, `?state=opened`, `?state=stopped`, `?state=decided-later`, `?state=too-late`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/company-cards/previews/approve-payment-notification.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/company-cards/previews/approve-payment-notification-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/approve-payment-notification.html (add `?state=unusual`, `?state=two-at-once`, `?state=opened`, `?state=stopped`, `?state=decided-later`, `?state=too-late`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/previews/approve-payment-notification.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/company-cards/previews/approve-payment-notification-phone.jpg)
 
 ## Anatomy
 
@@ -72,12 +72,12 @@ Along the top of the screen, full width, one at a time. On the lock screen the a
 ## The same job elsewhere
 
 - phone: The notice of the system with the same two answers; long press shows the details.
-- watch: The same question on the wrist. Approve needs the watch to be worn and unlocked. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
+- watch: The same question on the wrist. Approve needs the watch to be worn and unlocked. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
 - desktop: Notice of the operating system, with a click to the page for unusual ones.
 - email: Only for information. Never a button in the mail that approves a payment.
 
 ## Also consider
 
-- [Approve a payment: full screen](https://mj1618.github.io/handfeel-ui-library/index/types/company-cards/approve-payment-full-screen.md): An online purchase opens one full screen: amount, shop, Approve, or I am not buying this.
-- [Confirm only when unusual](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/ask-only-when-unusual.md) in Confirmations and undo: Ordinary deletions go at once. It asks only when something is unusual, and shows what.
-- [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md): Show people what is new, and take them to it.
+- [Approve a payment: full screen](https://mj1618.github.io/handfeel-ux-library/index/types/company-cards/approve-payment-full-screen.md): An online purchase opens one full screen: amount, shop, Approve, or I am not buying this.
+- [Confirm only when unusual](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/ask-only-when-unusual.md) in Confirmations and undo: Ordinary deletions go at once. It asks only when something is unusual, and shows what.
+- [Notification centres](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres.md): Show people what is new, and take them to it.

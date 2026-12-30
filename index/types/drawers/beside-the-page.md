@@ -3,7 +3,7 @@
 
 Pushes the page aside. The list stays usable and the panel follows your clicks.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/drawers.md
 Rebuild it with the product's own components. 
 
 - Best for: Going through a list of records, checking details while working in the list, comparing two records
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The next record is one press or one arrow key away; The list stays readable, searchable and in place; Pin one record and hold it against another; Nothing to save or lose when the panel changes
 - Costs: The list loses width, so some columns must go; Every field has to save itself, with Undo; Two places can have the focus, which needs clear keyboard rules; Has to turn into a page on small screens; A toast lies on the last rows of the list for some seconds after each change
 - Seen in: Notion (side peek), Fluent 2 (inline drawer), Cloudscape (split panel)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/beside-the-page.html (add `?state=closed`, `?state=pinned`, `?state=not-in-list`, `?state=on-hold`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/beside-the-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/beside-the-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/overlays/drawers/beside-the-page.html (add `?state=closed`, `?state=pinned`, `?state=not-in-list`, `?state=on-hold`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/overlays/drawers/previews/beside-the-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/overlays/drawers/previews/beside-the-page-phone.jpg)
 
 ## Anatomy
 
@@ -80,20 +80,20 @@ Under 860 px the panel covers the list like a page, with "Orders" and a back arr
 
 ## The same job elsewhere
 
-- phone: The record is its own page, with previous and next in the head so nobody has to go back to the list each time. See [Menu as the home screen](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/one-list-then-in.md) in Phone navigation: The first screen is a list of all places. Each one opens full screen, with Back.
-- tablet: List and detail as two fixed panes in landscape, one at a time in portrait. See [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- phone: The record is its own page, with previous and next in the head so nobody has to go back to the list each time. See [Menu as the home screen](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/one-list-then-in.md) in Phone navigation: The first screen is a list of all places. Each one opens full screen, with Back.
+- tablet: List and detail as two fixed panes in landscape, one at a time in portrait. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - desktop: An inspector pane or a second window that follows the selection.
-- Equivalent to [Help widget with search first](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/help-first-widget.md) in Chat widgets and live chat: Opens on a search and articles for this page. A person is one press below.
+- Equivalent to [Help widget with search first](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/help-first-widget.md) in Chat widgets and live chat: Opens on a search and articles for this page. A person is one press below.
 
 ## Also consider
 
-- [Docked bottom panel](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/docked-below.md): Opens under the table at full width. Drag the edge to change its height.
-- [Modal drawer](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/over-the-page.md): Slides over the dimmed page. Finish or close it to go back.
-- [Table with side peek](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
-- [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- [Record page with previous and next](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/through-the-list.md) in Record pages and their headers: A bar with Previous, Next and "7 of 23" walks through the list you came from.
-- Alternative to [Notification bell dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
-- Alternative to [Edit form in side panel](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/beside-the-list.md) in Form layouts: The form opens in a panel on the right while the list stays in view.
+- [Docked bottom panel](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/docked-below.md): Opens under the table at full width. Drag the edge to change its height.
+- [Modal drawer](https://mj1618.github.io/handfeel-ux-library/index/types/drawers/over-the-page.md): Slides over the dimmed page. Finish or close it to go back.
+- [Table with side peek](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
+- [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- [Record page with previous and next](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/through-the-list.md) in Record pages and their headers: A bar with Previous, Next and "7 of 23" walks through the list you came from.
+- Alternative to [Notification bell dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
+- Alternative to [Edit form in side panel](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/beside-the-list.md) in Form layouts: The form opens in a panel on the right while the list stays in view.
 
 ## Tested by agents, not by people
 

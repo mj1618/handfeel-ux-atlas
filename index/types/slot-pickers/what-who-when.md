@@ -3,7 +3,7 @@
 
 Choose the service, then the person, then a time that fits both.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Businesses with several services and staff: salons, clinics, garages, tutors.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Every time shown fits the length and the person; Shows how soon each person is free before one is chosen; Each answer can be changed without starting again
 - Costs: Two presses before the first time is seen, three to hold one; People must know which service they need; Needs length, price and staff kept up to date for each service
 - Seen in: Fresha
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/what-who-when.html (add `?state=person`, `?state=time`, `?state=details`, `?state=booked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/previews/what-who-when.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/previews/what-who-when-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/slot-pickers/what-who-when.html (add `?state=person`, `?state=time`, `?state=details`, `?state=booked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/slot-pickers/previews/what-who-when.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/slot-pickers/previews/what-who-when-phone.jpg)
 
 ## Anatomy
 
@@ -88,12 +88,12 @@ One question per screen. "Your visit" becomes a strip on top with the answers so
 
 ## Also consider
 
-- [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md): Pick a day in a calendar; that day’s free times appear beside it.
-- [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
-- [Service and price list page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/service-and-price-list-page.md) in Small business website pages: Every service with its time and price. Add one or more, see the total, then pick a time.
-- [Public booking page](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/public-booking-page.md) in Appointment booking pages: Four questions on one page; each folds to one line when it is answered.
-- Alternative to [In person, phone or video](https://mj1618.github.io/handfeel-ui-library/index/types/booking-extras/visit-type-cards.md) in Booking payment, extras and rules: Three cards with length, price and first free time. What you need for the chosen one is below.
-- Alternative to [Step-by-step trip search](https://mj1618.github.io/handfeel-ui-library/index/types/travel-search-forms/one-question-per-screen.md) in Travel search forms: Where, then dates, then people. Each question fills the phone screen, with your answers on top.
+- [Calendar then time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/day-then-time.md): Pick a day in a calendar; that day’s free times appear beside it.
+- [Multi-step forms](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+- [Service and price list page](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/service-and-price-list-page.md) in Small business website pages: Every service with its time and price. Add one or more, see the total, then pick a time.
+- [Public booking page](https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen/public-booking-page.md) in Appointment booking pages: Four questions on one page; each folds to one line when it is answered.
+- Alternative to [In person, phone or video](https://mj1618.github.io/handfeel-ux-library/index/types/booking-extras/visit-type-cards.md) in Booking payment, extras and rules: Three cards with length, price and first free time. What you need for the chosen one is below.
+- Alternative to [Step-by-step trip search](https://mj1618.github.io/handfeel-ux-library/index/types/travel-search-forms/one-question-per-screen.md) in Travel search forms: Where, then dates, then people. Each question fills the phone screen, with your answers on top.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Four big figures: done, late, launch date, budget. Press one to see what is behind it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Leads who answer for a date and a budget, where tasks and costs are recorded every week.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Trouble shows as a number before anybody writes about it; Each figure opens its own list, so there is no searching; The same four figures work for every project, so projects compare
 - Costs: Only as good as the records; Figures say that something slips, not why; Means little to a newcomer or a client; Useless in the first weeks; Your own tasks and the files come last: half a screen down on a desktop, through the tabs on a phone
 - Seen in: Jira
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/project-figures-overview.html (add `?state=over-budget`, `?state=no-data`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/project-figures-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/project-figures-overview-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/project-home-pages/project-figures-overview.html (add `?state=over-budget`, `?state=no-data`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/project-home-pages/previews/project-figures-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/project-home-pages/previews/project-figures-overview-phone.jpg)
 
 ## Anatomy
 
@@ -86,12 +86,12 @@ The figures stand two by two across the full width. Tables lose their least impo
 
 ## Also consider
 
-- [Latest status update first](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/status-update-first.md): The newest signed update is the page: On track or At risk, one sentence, the reasons.
-- [Task list with a details panel](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/task-list-with-details-panel.md): The project opens on its open tasks. A side panel holds purpose, status, plan and files.
-- [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
-- [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
-- [Record page with highlights strip](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/summary-strip.md) in Record pages and their headers: Six key details in a strip under the title. Click one to see more or change it.
-- [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts.md): Know whether the money will last, and change course while there is time.
+- [Latest status update first](https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages/status-update-first.md): The newest signed update is the page: On track or At risk, one sentence, the reasons.
+- [Task list with a details panel](https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages/task-list-with-details-panel.md): The project opens on its open tasks. A side panel holds purpose, status, plan and files.
+- [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
+- [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
+- [Record page with highlights strip](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/summary-strip.md) in Record pages and their headers: Six key details in a strip under the title. Click one to see more or change it.
+- [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts.md): Know whether the money will last, and change course while there is time.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Press the heading to fold the section. Closed, it still shows a count and the main fact.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/section-headings.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/section-headings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Record pages with five or more sections, where each person works in one or two.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A long page fits on one screen; The closed row often answers the question already; Everybody keeps their own sections open
 - Costs: Things inside a closed section are easily forgotten; One more press to read
 - Seen in: AWS console expandable sections, Red Hat console expandable cards
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/section-headings/collapsible-section.html (add `?state=all-closed`, `?state=all-open`, `?state=loading`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/section-headings/previews/collapsible-section.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/section-headings/previews/collapsible-section-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-headers/section-headings/collapsible-section.html (add `?state=all-closed`, `?state=all-open`, `?state=loading`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-headers/section-headings/previews/collapsible-section.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-headers/section-headings/previews/collapsible-section-phone.jpg)
 
 ## Anatomy
 
@@ -74,6 +74,6 @@ The main fact goes to a second line under the title, so the row is about 56 px h
 
 ## Also consider
 
-- [Accordion with value summary](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/heading-with-an-answer.md) in Accordions and show more: Each closed row shows its current value; open it to change that value.
-- [Show more text](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/show-the-rest.md) in Accordions and show more: The first lines are there to read; Show more opens the rest below them.
-- [Section heading with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/section-headings/heading-with-tabs.md): Tabs stand beside the title and switch what the section below shows.
+- [Accordion with value summary](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/heading-with-an-answer.md) in Accordions and show more: Each closed row shows its current value; open it to change that value.
+- [Show more text](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/show-the-rest.md) in Accordions and show more: The first lines are there to read; Show more opens the rest below them.
+- [Section heading with tabs](https://mj1618.github.io/handfeel-ux-library/index/types/section-headings/heading-with-tabs.md): Tabs stand beside the title and switch what the section below shows.

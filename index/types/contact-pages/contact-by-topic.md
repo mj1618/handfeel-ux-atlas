@@ -3,7 +3,7 @@
 
 Pick what it is about first, then get the right team, a quick answer and a form.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Firms with several teams and many messages
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No forwarding: the message starts with the right team; Some questions are settled on the spot; The form asks the one detail that team always needs
 - Costs: One more choice, and people can pick the wrong topic; Answers and routing need an owner; Feels like a wall if the number is not beside it
 - Seen in: GOV.UK, HM Revenue and Customs, Stripe
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/contact-by-topic.html (add `?state=answer-offered`, `?state=form`, `?state=sent`, `?state=closed-now`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/contact-by-topic.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/contact-by-topic-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/contact-pages/contact-by-topic.html (add `?state=answer-offered`, `?state=form`, `?state=sent`, `?state=closed-now`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/contact-pages/previews/contact-by-topic.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/contact-pages/previews/contact-by-topic-phone.jpg)
 
 ## Anatomy
 
@@ -84,15 +84,15 @@ The list fills the screen, with the main number below it. A topic replaces title
 
 ## Also consider
 
-- [Contact form with details beside](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-form-with-details-beside.md): A short form on one side, with phone, email, hours and addresses beside it.
-- [Search-first help centre](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/ask-first.md) in Help centres, articles and portals: One large search field on top; the best answer appears in full while you type.
-- [Guided troubleshooter](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/guided-troubleshooter.md) in Help centres, articles and portals: One question at a time leads to the likely cause and its cure, or to a person.
-- [Contact channels grid](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-channels-grid.md): One card for each way to get in touch, with waiting time, hours and one button.
-- [Contact form with topic routing](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/contact-that-sorts.md) in Calls to action, newsletter and contact: Pick a topic above the message: it shows a quick answer, the right field and who will reply.
-- [FAQ with topic sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-with-topic-sidebar.md) in FAQ pages: A list of topics stays beside the questions; press one to jump to its group.
-- Alternative to [Audience split home page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/audience-split-home-page.md) in Landing pages: Visitors pick their group first, and each group gets its own page and button.
-- Alternative to [Contextual help on an order](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/contextual-help.md) in Chat widgets and live chat: Press Get help on the order itself, pick the problem and choose a solution there.
-- Alternative to [Footer with feedback and next steps](https://mj1618.github.io/handfeel-ui-library/index/types/footers/end-that-helps.md) in Footers: Asks whether the page helped, offers the next page, then a person to ask.
+- [Contact form with details beside](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-form-with-details-beside.md): A short form on one side, with phone, email, hours and addresses beside it.
+- [Search-first help centre](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/ask-first.md) in Help centres, articles and portals: One large search field on top; the best answer appears in full while you type.
+- [Guided troubleshooter](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/guided-troubleshooter.md) in Help centres, articles and portals: One question at a time leads to the likely cause and its cure, or to a person.
+- [Contact channels grid](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-channels-grid.md): One card for each way to get in touch, with waiting time, hours and one button.
+- [Contact form with topic routing](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/contact-that-sorts.md) in Calls to action, newsletter and contact: Pick a topic above the message: it shows a quick answer, the right field and who will reply.
+- [FAQ with topic sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/faq-pages/faq-with-topic-sidebar.md) in FAQ pages: A list of topics stays beside the questions; press one to jump to its group.
+- Alternative to [Audience split home page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/audience-split-home-page.md) in Landing pages: Visitors pick their group first, and each group gets its own page and button.
+- Alternative to [Contextual help on an order](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/contextual-help.md) in Chat widgets and live chat: Press Get help on the order itself, pick the problem and choose a solution there.
+- Alternative to [Footer with feedback and next steps](https://mj1618.github.io/handfeel-ux-library/index/types/footers/end-that-helps.md) in Footers: Asks whether the page helped, offers the next page, then a person to ask.
 
 ## Tested by agents, not by people
 

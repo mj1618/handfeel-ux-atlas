@@ -3,7 +3,7 @@
 
 The series is the page. Press play on any episode and it plays in a bar at the foot.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/video-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/video-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Podcasts, weekly sessions and training series that people come back to and often only listen to
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One address to come back to, with the place kept in every episode; Browsing goes on while it plays; Works the same for sound without a picture; Follow brings people back
 - Costs: The picture is tiny until it is made large; Parts of one episode are behind its title, and there is no transcript; Starts a session with choosing, not with watching; Needs somebody to bring out a new one regularly
 - Seen in: Apple Podcasts, Pocket Casts
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/show-page-with-episodes.html (add `?state=playing`, `?state=season`, `?state=nothing-found`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/show-page-with-episodes.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/show-page-with-episodes-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/video-pages/show-page-with-episodes.html (add `?state=playing`, `?state=season`, `?state=nothing-found`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/video-pages/previews/show-page-with-episodes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/video-pages/previews/show-page-with-episodes-phone.jpg)
 
 ## Anatomy
 
@@ -90,17 +90,17 @@ Picture 96 px beside the name, text and buttons below. Each row has picture, tit
 - watch: Continue as the first row, then the five newest. The crown sets the volume.
 - car: Continue, next and previous, three large buttons. No search while driving.
 - home: "Play the newest Shop Session". It goes on in the kitchen where the laptop stopped.
-- tv: Episodes as a row of pictures, the one in focus fills the background. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/)
+- tv: Episodes as a row of pictures, the one in focus fills the background. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
 
 ## Also consider
 
-- [Watch page with up next list](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-up-next-list.md): The player and its facts on the left, a list of what to watch next on the right.
-- [Recording with chapters](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/chaptered-recording-page.md): The recording is a list of named parts with pictures. Press one to play only that.
-- [Course modules list](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/course-modules-list.md) in Course home pages: All modules in order; the current one is open and every lesson shows done, next or locked.
-- [Blog and news front pages](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages.md): See what is new and pick something worth reading.
-- Alternative to [Media list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/media-rows.md) in Lists and feeds: Rows led by a picture. Press the picture to play or add, the words to open.
-- Alternative to [Audio player](https://mj1618.github.io/handfeel-ui-library/index/types/media-players/audio-player.md) in Audio and video players: Play button, time line and time. In a page, on one line in a list, or as a voice message.
-- Alternative to [Audio player with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.
+- [Watch page with up next list](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/player-with-up-next-list.md): The player and its facts on the left, a list of what to watch next on the right.
+- [Recording with chapters](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/chaptered-recording-page.md): The recording is a list of named parts with pictures. Press one to play only that.
+- [Course modules list](https://mj1618.github.io/handfeel-ux-library/index/types/course-home-pages/course-modules-list.md) in Course home pages: All modules in order; the current one is open and every lesson shows done, next or locked.
+- [Blog and news front pages](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages.md): See what is new and pick something worth reading.
+- Alternative to [Media list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/media-rows.md) in Lists and feeds: Rows led by a picture. Press the picture to play or add, the words to open.
+- Alternative to [Audio player](https://mj1618.github.io/handfeel-ux-library/index/types/media-players/audio-player.md) in Audio and video players: Play button, time line and time. In a page, on one line in a list, or as a voice message.
+- Alternative to [Audio player with transcript](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.
 
 ## Tested by agents, not by people
 

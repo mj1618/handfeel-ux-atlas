@@ -3,7 +3,7 @@
 
 A start page with one large question box and ready-made examples to fill in.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: People who use it now and then, and the first weeks for everybody
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows what it is good for, in the words of the job; Blanks lead to complete requests, so the first answer is usable; Unfinished work is found without searching
 - Costs: One more page between people and their work; Somebody has to write the examples and keep them true; Regular users stop seeing them
 - Seen in: Microsoft Copilot (Prompt Gallery)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/prompt-home-with-templates.html (add `?state=first-visit`, `?state=example-chosen`, `?state=answering`, `?state=answered`, `?state=limit`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/previews/prompt-home-with-templates.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/previews/prompt-home-with-templates-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-assistant-pages/prompt-home-with-templates.html (add `?state=first-visit`, `?state=example-chosen`, `?state=answering`, `?state=answered`, `?state=limit`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-assistant-pages/previews/prompt-home-with-templates.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-assistant-pages/previews/prompt-home-with-templates-phone.jpg)
 
 ## Anatomy
 
@@ -91,17 +91,17 @@ The same order in one column. Cards become rows with lines between them, blanks 
 - kiosk: Only the examples, as large buttons, and blanks as steps with one choice each. No typing.
 - home: It names two things it can do after a request it did not understand, and never reads out a list.
 - email: A weekly mail with one example made from your own work, with a link that opens it filled in.
-- Equivalent to [Prompt suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/start-from-examples.md) in Prompt boxes: Real requests under the box. Press one, change the marked word, send.
+- Equivalent to [Prompt suggestions](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/start-from-examples.md) in Prompt boxes: Real requests under the box. Press one, change the marked word, send.
 
 ## Also consider
 
-- [Chat with a history sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/chat-with-history-sidebar.md): One conversation fills the page. All earlier ones are in a list at the side.
-- [Prompt boxes](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
-- [Template gallery pages](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md): Pick a good starting point instead of an empty page.
-- [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md): Tell people why nothing is here, and what to do next.
-- [AI project workspace](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/ai-project-workspace.md): One page holds the files, instructions and chats of one project.
-- Alternative to [Describe it to start](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/describe-it-to-start.md) in Template gallery pages: Say what you need in a sentence, get three drafts, with close templates under them.
-- Alternative to [Team prompt library](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-libraries/team-prompt-library.md) in Prompt libraries and playgrounds: A searchable list of saved prompts; open one, fill the blanks and use it in a chat.
+- [Chat with a history sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/chat-with-history-sidebar.md): One conversation fills the page. All earlier ones are in a list at the side.
+- [Prompt boxes](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
+- [Template gallery pages](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages.md): Pick a good starting point instead of an empty page.
+- [Empty states](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states.md): Tell people why nothing is here, and what to do next.
+- [AI project workspace](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/ai-project-workspace.md): One page holds the files, instructions and chats of one project.
+- Alternative to [Describe it to start](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/describe-it-to-start.md) in Template gallery pages: Say what you need in a sentence, get three drafts, with close templates under them.
+- Alternative to [Team prompt library](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries/team-prompt-library.md) in Prompt libraries and playgrounds: A searchable list of saved prompts; open one, fill the blanks and use it in a chat.
 
 ## Tested by agents, not by people
 

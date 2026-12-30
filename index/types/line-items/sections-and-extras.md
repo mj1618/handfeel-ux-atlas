@@ -3,7 +3,7 @@
 
 Lines are grouped under headings with subtotals; some can be optional extras.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/line-items.md
 Rebuild it with the product's own components. 
 
 - Best for: Quotes and estimates with more than a dozen lines, staged work, and offers with extras
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A large sum explains itself; Extras are offered without raising the price; Folded sections make 200 lines readable
 - Costs: More to look at, and tax sits in a menu; Subtotals, extras and total have to be explained; The hardest of these to build: moving, folding and two kinds of sum
 - Seen in: Odoo, PandaDoc, Jobber
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/sections-and-extras.html (add `?state=folded`, `?state=moved`, `?state=new-section`, `?state=line-error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/sections-and-extras.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/sections-and-extras-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/line-items/sections-and-extras.html (add `?state=folded`, `?state=moved`, `?state=new-section`, `?state=line-error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/line-items/previews/sections-and-extras.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/line-items/previews/sections-and-extras-phone.jpg)
 
 ## Anatomy
 
@@ -83,17 +83,17 @@ Section heads keep their name, number of lines and subtotal. Lines are two-line 
 
 ## The same job elsewhere
 
-- phone: Folded sections first; a line opens on its own. See [Expandable line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/line-opens-in-full.md): Each line is one short row; press it to open all its fields.
+- phone: Folded sections first; a line opens on its own. See [Expandable line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/line-opens-in-full.md): Each line is one short row; press it to open all its fields.
 - tablet: Works with a finger if the handle is 44 px wide.
 - email: The customer sees sections with subtotals and ticks the extras; the total answers.
 
 ## Also consider
 
-- [Line item grid](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md): A table you type straight into; Enter starts the next line.
-- [Quote builder with margin](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/lines-and-margin.md) in Quotes and approvals by customers: Type the lines of a quote and see beside them what you earn. The customer never does.
-- [Good, better, best packages](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/good-better-best.md) in Quotes and approvals by customers: Three versions side by side, extras to tick, and a total that follows.
-- [Table with grouped rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
-- Alternative to [Product configurator](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/product-configurator.md) in Product pages: Build it from parts. The picture and price change with every choice.
+- [Line item grid](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/keyboard-grid.md): A table you type straight into; Enter starts the next line.
+- [Quote builder with margin](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/lines-and-margin.md) in Quotes and approvals by customers: Type the lines of a quote and see beside them what you earn. The customer never does.
+- [Good, better, best packages](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/good-better-best.md) in Quotes and approvals by customers: Three versions side by side, extras to tick, and a total that follows.
+- [Table with grouped rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
+- Alternative to [Product configurator](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/product-configurator.md) in Product pages: Build it from parts. The picture and price change with every choice.
 
 ## Tested by agents, not by people
 

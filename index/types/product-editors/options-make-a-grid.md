@@ -3,7 +3,7 @@
 
 Sizes across, colours down. Type one number in every version you selected.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Clothes, shoes and anything with two options and more than about 15 versions, when prices or stock change.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: 69 versions fit on one screen, with totals; One size or colour is changed in a single step; Gaps, zeros and odd prices stand out
 - Costs: Shows one fact at a time: stock, or price, or on sale; A third option needs tabs, and more than three does not fit; Selecting and typing has to be learned, although spreadsheet users know it
 - Seen in: BigCommerce, WooCommerce, Shopify
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/options-make-a-grid.html (add `?state=line-selected`, `?state=three-options`, `?state=new-colour`, `?state=errors`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/previews/options-make-a-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/previews/options-make-a-grid-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/product-editors/options-make-a-grid.html (add `?state=line-selected`, `?state=three-options`, `?state=new-colour`, `?state=errors`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/product-editors/previews/options-make-a-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/product-editors/previews/options-make-a-grid-phone.jpg)
 
 ## Anatomy
 
@@ -78,17 +78,17 @@ No table. Colours are folded groups with one row per size, and a switch turns th
 ## The same job elsewhere
 
 - phone: Folded groups by colour or by size, with one box for all.
-- desktop: The same grid as a spreadsheet, for people who work in one all day. See [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- desktop: The same grid as a spreadsheet, for people who work in one all day. See [Editable tables](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
 - print: A count sheet with the same rows and columns and empty boxes.
 - terminal: A file with one line per version that is edited and sent back.
 
 ## Also consider
 
-- [Two-column product editor](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/page-with-side-facts.md): What shoppers see on the left. Status, places to sell and grouping on the right.
-- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
-- [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
-- [Variant order table](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/variant-order-table.md) in Product pages: Every size and colour is a row. Type how many of each, then add all at once.
-- Alternative to [Duplicate and edit the differences](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/copy-and-change.md): Copy a similar product, then see what must differ and what still fits the old one.
+- [Two-column product editor](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors/page-with-side-facts.md): What shoppers see on the left. Status, places to sell and grouping on the right.
+- [Editable tables](https://mj1618.github.io/handfeel-ux-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- [Bulk actions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
+- [Variant order table](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/variant-order-table.md) in Product pages: Every size and colour is a row. Type how many of each, then add all at once.
+- Alternative to [Duplicate and edit the differences](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors/copy-and-change.md): Copy a similar product, then see what must differ and what still fits the old one.
 
 ## Tested by agents, not by people
 

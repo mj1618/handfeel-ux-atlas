@@ -3,7 +3,7 @@
 
 The page is the receipt: number, items, tax and address on one sheet you can print.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, donations, fees and paid bookings where people need proof for themselves, a partner or an employer
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Doubles as proof: no attachment to look for; Everything people check after paying is in one place, in the order of a paper receipt; Needs no data after the sale
 - Costs: Says nothing about how the order is going, today or next week; Reads like paperwork, not like a welcome; A long order pushes address and tax off the first screen
 - Seen in: WooCommerce order received page, Advice by Baymard Institute (summary, arrival, mail note), GOV.UK (a way to save a record)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/receipt-confirmation.html (add `?state=guest`, `?state=mail-wrong`, `?state=reopened`, `?state=part-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/receipt-confirmation.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/receipt-confirmation-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/order-confirmation-pages/receipt-confirmation.html (add `?state=guest`, `?state=mail-wrong`, `?state=reopened`, `?state=part-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-confirmation-pages/previews/receipt-confirmation.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-confirmation-pages/previews/receipt-confirmation-phone.jpg)
 
 ## Anatomy
 
@@ -91,19 +91,19 @@ The sheet keeps its order in one column at 16 px from the edge. Quantity and pri
 - tablet: At a counter: the sheet with Email and Print as two large buttons and a new-sale button, as in point-of-sale.
 - watch: One line with the shop, the amount and "Paid", nothing else.
 - voice: "Order 4471 is placed, 183 dollars 50. The receipt is in your email." Then stop.
-- Equivalent to [Receipt email](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/receipt-email.md) in Transactional emails: The whole receipt is in the email: items, total, tax and address. No click needed.
+- Equivalent to [Receipt email](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/receipt-email.md) in Transactional emails: The whole receipt is in the email: items, total, tax and address. No click needed.
 
 ## Also consider
 
-- [What happens next page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/what-happens-next.md): A dated list shows every step after the order, and marks the ones you have to do.
-- [Thank-you page with add-on offer](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-with-one-next-offer.md): After the order facts comes one extra that you add or decline with one press.
-- [Confirmation with ticket or download](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-with-ticket.md): Your tickets with their codes, or your download, are right on the page.
-- [Payment pending page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/payment-pending-page.md): Says it is not paid yet, how to pay or what we wait for, and until when.
-- [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md): The thank-you page later shows packing, shipping and delivery at the same address.
-- [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md): Let someone make a correct invoice and send it to the customer.
-- [Order cards by date](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/order-cards-by-date.md) in Order history pages: One card per order, newest first, with pictures, arrival day and its next action.
-- [Confirmation with order editing](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-with-order-editing.md): Each part of the order has a Change button until packing starts: size, quantity, address, day.
-- Alternative to [Receipt-style order page](https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages/order-as-receipt.md) in Order detail pages: The page is the receipt on paper: lines, tax, address. Print, save or email it.
+- [What happens next page](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/what-happens-next.md): A dated list shows every step after the order, and marks the ones you have to do.
+- [Thank-you page with add-on offer](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/confirmation-with-one-next-offer.md): After the order facts comes one extra that you add or decline with one press.
+- [Confirmation with ticket or download](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/confirmation-with-ticket.md): Your tickets with their codes, or your download, are right on the page.
+- [Payment pending page](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/payment-pending-page.md): Says it is not paid yet, how to pay or what we wait for, and until when.
+- [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md): The thank-you page later shows packing, shipping and delivery at the same address.
+- [Invoice editors](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors.md): Let someone make a correct invoice and send it to the customer.
+- [Order cards by date](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages/order-cards-by-date.md) in Order history pages: One card per order, newest first, with pictures, arrival day and its next action.
+- [Confirmation with order editing](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages/confirmation-with-order-editing.md): Each part of the order has a Change button until packing starts: size, quantity, address, day.
+- Alternative to [Receipt-style order page](https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages/order-as-receipt.md) in Order detail pages: The page is the receipt on paper: lines, tax, address. Print, save or email it.
 
 ## Tested by agents, not by people
 

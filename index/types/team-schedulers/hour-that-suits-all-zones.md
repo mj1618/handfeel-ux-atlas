@@ -3,7 +3,7 @@
 
 Everyone’s day as a bar of 24 hours, stacked. One handle moves all clocks to find an hour that suits.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Calls with suppliers, customers or colleagues in two to eight time zones.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows at once if any hour suits all; Says who pays for a compromise, and how much; No sums with time differences, also when clocks change
 - Costs: Knows working hours, not who is already busy; More than eight rows are hard to compare; Needs width: a phone shows few hour numbers
 - Seen in: World Time Buddy, timeanddate.com, Kokonut UI
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/team-schedulers/hour-that-suits-all-zones.html (add `?state=nobody-fits`, `?state=clocks-change`, `?state=at-night`, `?state=add-a-city`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/team-schedulers/previews/hour-that-suits-all-zones.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/team-schedulers/previews/hour-that-suits-all-zones-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/team-schedulers/hour-that-suits-all-zones.html (add `?state=nobody-fits`, `?state=clocks-change`, `?state=at-night`, `?state=add-a-city`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/team-schedulers/previews/hour-that-suits-all-zones.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/team-schedulers/previews/hour-that-suits-all-zones-phone.jpg)
 
 ## Anatomy
 
@@ -82,13 +82,13 @@ Each row has the name and the time there on one line and the bar under it. Only 
 
 ## The same job elsewhere
 
-- phone: Rows with the bar under the name; the three best times come first. See [Calendar on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/calendars-on-phone/)
+- phone: Rows with the bar under the name; the three best times come first. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/)
 - watch: Only the result: turn the crown to move the hour, and read two or three cities with Early, Late or Night.
 - desktop: A small window in the menu bar with the same handle.
 
 ## Also consider
 
-- [Meeting time finder](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/find-a-time-for-all.md) in Event forms and repeats: Add people and a length. It offers the best times and shows everybody’s day side by side.
-- [Suggested staff and times](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/suggested-people-and-times.md): Choose a job and get a short ranked list: this person, at this time, for these reasons.
-- [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
-- [Team shifts table](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/shifts-by-person.md) in Opening hours and booking rules: People down, days across: press a cell to change a shift, for one day or every week.
+- [Meeting time finder](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/find-a-time-for-all.md) in Event forms and repeats: Add people and a length. It offers the best times and shows everybody’s day side by side.
+- [Suggested staff and times](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/suggested-people-and-times.md): Choose a job and get a short ranked list: this person, at this time, for these reasons.
+- [Calendar then time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
+- [Team shifts table](https://mj1618.github.io/handfeel-ux-library/index/types/working-hours/shifts-by-person.md) in Opening hours and booking rules: People down, days across: press a cell to change a shift, for one day or every week.

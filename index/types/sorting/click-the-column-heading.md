@@ -3,7 +3,7 @@
 
 Press a column heading to sort by it. An arrow shows column and direction; press again to reverse.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sorting.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sorting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tables on a wide screen, where the fact to sort by is already a column.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No extra control: the heading is the button; One press for any column, one more to turn it round; The arrow stands where people look for the figures
 - Costs: Gone on a phone, so a second control is needed there; Only columns in view can be sorted by; People have to try it out to learn which columns can be sorted
 - Seen in: Carbon (sortable data table), Google Drive (press a heading to sort by it), W3C example of a sortable table
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/sorting/click-the-column-heading.html (add `?state=many-orders`, `?state=usual-order`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/sorting/previews/click-the-column-heading.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/sorting/previews/click-the-column-heading-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/click-the-column-heading.html (add `?state=many-orders`, `?state=usual-order`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/previews/click-the-column-heading.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/sorting/previews/click-the-column-heading-phone.jpg)
 
 ## Anatomy
 
@@ -70,14 +70,14 @@ Rows become cards and the head disappears. In its place a full-width "Sort by" s
 
 ## The same job elsewhere
 
-- phone: A select or sort menu above the cards. See [Sort menu](https://mj1618.github.io/handfeel-ui-library/index/types/sorting/sort-menu.md): One button names the order, such as Newest first, and opens a short list of others.
+- phone: A select or sort menu above the cards. See [Sort menu](https://mj1618.github.io/handfeel-ux-library/index/types/sorting/sort-menu.md): One button names the order, such as Newest first, and opens a short list of others.
 - tablet: The same, with the arrow always in view because there is no hover.
 - desktop: The same. Right-click on the heading offers more, see the column header menu.
 
 ## Also consider
 
-- [Column header menu](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/from-the-column-itself.md) in Saved views and columns: Press a column heading to sort, move, pin, fit or hide it. Drag its edge to resize.
-- [Sort by several columns](https://mj1618.github.io/handfeel-ui-library/index/types/sorting/sort-by-several.md): Rows of column and direction, dragged into order: first status, then total.
-- [Sort menu](https://mj1618.github.io/handfeel-ui-library/index/types/sorting/sort-menu.md): One button names the order, such as Newest first, and opens a short list of others.
-- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
-- Alternative to [Sort field with a direction button](https://mj1618.github.io/handfeel-ui-library/index/types/sorting/field-and-direction.md): One menu chooses what to sort by. A button beside it turns the order round.
+- [Column header menu](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/from-the-column-itself.md) in Saved views and columns: Press a column heading to sort, move, pin, fit or hide it. Drag its edge to resize.
+- [Sort by several columns](https://mj1618.github.io/handfeel-ux-library/index/types/sorting/sort-by-several.md): Rows of column and direction, dragged into order: first status, then total.
+- [Sort menu](https://mj1618.github.io/handfeel-ux-library/index/types/sorting/sort-menu.md): One button names the order, such as Newest first, and opens a short list of others.
+- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
+- Alternative to [Sort field with a direction button](https://mj1618.github.io/handfeel-ux-library/index/types/sorting/field-and-direction.md): One menu chooses what to sort by. A button beside it turns the order round.

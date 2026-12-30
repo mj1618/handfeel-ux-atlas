@@ -3,7 +3,7 @@
 
 Each row shows what the conversation wants, instead of its first words.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Mail, tickets, leads and reviews: long lists where people decide what to open first.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The list can be worked through without opening rows; Greetings and small talk are gone; The words behind it are one press away
 - Costs: One line loses tone and doubt; Written for every row, read or not; People may trust it and never open the row
 - Seen in: Apple Mail (summary in place of the preview), Notion (a column that sums up each page in one sentence), iPhone (summaries of notifications)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-summaries/one-line-in-the-list.html (add `?state=words-open`, `?state=last-message`, `?state=being-written`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-summaries/previews/one-line-in-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-summaries/previews/one-line-in-the-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-summaries/one-line-in-the-list.html (add `?state=words-open`, `?state=last-message`, `?state=being-written`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-summaries/previews/one-line-in-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-summaries/previews/one-line-in-the-list-phone.jpg)
 
 ## Anatomy
 
@@ -81,7 +81,7 @@ Person and time on the first line, the sentence below at full width, up to three
 
 ## Also consider
 
-- [AI summary inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/summary-first.md) in Inbox pages: A page of things to do and to know, each linked to its message.
-- [Support inboxes and tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
-- [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
-- [Summary card above the record](https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries/summary-card-on-top.md): Three lines stand above a long record, each with a button to the sentence it came from.
+- [AI summary inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/summary-first.md) in Inbox pages: A page of things to do and to know, each linked to its message.
+- [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
+- [Work queues and triage](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- [Summary card above the record](https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries/summary-card-on-top.md): Three lines stand above a long record, each with a button to the sentence it came from.

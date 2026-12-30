@@ -3,7 +3,7 @@
 
 Three tiles name the best, cheapest and fastest; press one to reorder the list.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/availability-results-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Flights, long-distance trains, ferries and car hire from several sellers, on a day that is fixed
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Most people find an answer in the first rows; The price of speed and the price of saving are seen before choosing; Works the same for 5 and for 400 results; Everybody knows it from flight search
 - Costs: “Best” is your opinion and has to be explained; Shows one fare for each flight: without filters for a bag and a refund, people open flight after flight to compare; Two departures an hour apart can be far from each other in the list; Says nothing about other days; pair it with a price calendar
 - Seen in: Google Flights (Best and Cheapest tabs, then sorting), Hipmunk (an order that weighs price, length and stops)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/results-list-with-best-cheapest-fastest.html (add `?state=cheapest`, `?state=filtered`, `?state=many`, `?state=loading`, `?state=price-changed`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/results-list-with-best-cheapest-fastest.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/results-list-with-best-cheapest-fastest-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/availability-results-pages/results-list-with-best-cheapest-fastest.html (add `?state=cheapest`, `?state=filtered`, `?state=many`, `?state=loading`, `?state=price-changed`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/availability-results-pages/previews/results-list-with-best-cheapest-fastest.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/availability-results-pages/previews/results-list-with-best-cheapest-fastest-phone.jpg)
 
 ## Anatomy
 
@@ -91,14 +91,14 @@ The search folds into one row, “Sydney to Hobart, Thu 18 Feb, 2 travellers, Ch
 
 ## Also consider
 
-- [Price calendar](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/flexible-dates-price-calendar.md): A month with the lowest price on each day; press a day to see its flights beside it.
-- [Departure list with ticket panel](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/departure-list-with-ticket-panel.md): Departures in time order, earlier and later; the chosen one’s tickets stay beside it.
-- [Split map and list](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
-- [Product list with specs](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/rows-with-facts.md) in Product lists and shop filters: One product per row, the same facts in columns. Tick a few to compare them.
-- [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
-- Alternative to [Fare and room rate table](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/room-and-rate-table.md): Flights or rooms down, rates across: press the price with the conditions you want.
-- Alternative to [Full search form with trip type](https://mj1618.github.io/handfeel-ui-library/index/types/travel-search-forms/full-form-with-trip-type.md) in Travel search forms: Tabs for flights, stays and cars. Return or one way on top, and every field in view.
-- Alternative to [Timeline of departures](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/timeline-of-departures.md): Each journey is a bar on the hours of the day; a line marks when you must be there.
+- [Price calendar](https://mj1618.github.io/handfeel-ux-library/index/types/availability-results-pages/flexible-dates-price-calendar.md): A month with the lowest price on each day; press a day to see its flights beside it.
+- [Departure list with ticket panel](https://mj1618.github.io/handfeel-ux-library/index/types/availability-results-pages/departure-list-with-ticket-panel.md): Departures in time order, earlier and later; the chosen one’s tickets stay beside it.
+- [Split map and list](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
+- [Product list with specs](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/rows-with-facts.md) in Product lists and shop filters: One product per row, the same facts in columns. Tick a few to compare them.
+- [Filters](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
+- Alternative to [Fare and room rate table](https://mj1618.github.io/handfeel-ux-library/index/types/availability-results-pages/room-and-rate-table.md): Flights or rooms down, rates across: press the price with the conditions you want.
+- Alternative to [Full search form with trip type](https://mj1618.github.io/handfeel-ux-library/index/types/travel-search-forms/full-form-with-trip-type.md) in Travel search forms: Tabs for flights, stays and cars. Return or one way on top, and every field in view.
+- Alternative to [Timeline of departures](https://mj1618.github.io/handfeel-ux-library/index/types/availability-results-pages/timeline-of-departures.md): Each journey is a bar on the hours of the day; a line marks when you must be there.
 
 ## Tested by agents, not by people
 

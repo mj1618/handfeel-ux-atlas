@@ -3,7 +3,7 @@
 
 Steps in one line from top to bottom; press a plus to add one, press a step to change it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Follow-ups, reminders, handovers and approvals with 3 to 20 steps and a few yes or no checks.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Reads like a list, so others understand it later; Nothing to arrange: steps find their own place; Works on a phone and with the keyboard
 - Costs: Paths cannot join again, so shared steps are repeated; Several checks inside each other get wide; A long flow needs a lot of scrolling
 - Seen in: Airtable, Jira, Klaviyo, Zapier
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/automation-builders/steps-downwards.html (add `?state=add-step`, `?state=missing`, `?state=publish`, `?state=long`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-builders/previews/steps-downwards.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-builders/previews/steps-downwards-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/automation-builders/steps-downwards.html (add `?state=add-step`, `?state=missing`, `?state=publish`, `?state=long`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/automation-builders/previews/steps-downwards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/automation-builders/previews/steps-downwards-phone.jpg)
 
 ## Anatomy
 
@@ -90,18 +90,18 @@ One column. Yes and No stand below each other, indented with a line at the left.
 
 - phone: The same line with settings in a sheet: good for changing words or a wait, slow for building from nothing.
 - tablet: Line and panel side by side when held sideways, a sheet when upright.
-- terminal: The steps as a numbered plan in text, with a comment on a line and a yes at the end. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ui-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/plan-approval-prompt/)
+- terminal: The steps as a numbered plan in text, with a comment on a line and a yes at the end. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/plan-approval-prompt/)
 - home: A routine: one trigger and a short list of actions on the wall panel, without branches.
 
 ## Also consider
 
-- [Automation templates](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/ready-recipes.md): Pick a ready-made automation written as a sentence, fill in the blanks and turn it on.
-- [Workflow canvas](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/free-canvas.md): Boxes and lines on a large map; drag from a box to link it, even where paths meet again.
-- [AI automation builder](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/describe-and-check.md): Write what should happen in your own words, then answer questions about the drafted steps.
-- [Condition rows with live count](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
-- Alternative to [Settings with a test chat](https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup/settings-with-test-chat.md) in AI assistant setup: Settings on the left, a chat on the right that already uses them.
-- Alternative to [Journey builder canvas](https://mj1618.github.io/handfeel-ui-library/index/types/journey-builders/journey-canvas.md) in Customer journey builders: Messages, waits and checks as cards on a canvas; drag one in, and paths split and meet again.
-- Alternative to [Email rules editor](https://mj1618.github.io/handfeel-ui-library/index/types/mail-rules/email-rules-editor.md) in Mail rules, spam and away replies: When these conditions are true, do this: with a list of rules and a test on your own mail.
+- [Automation templates](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/ready-recipes.md): Pick a ready-made automation written as a sentence, fill in the blanks and turn it on.
+- [Workflow canvas](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/free-canvas.md): Boxes and lines on a large map; drag from a box to link it, even where paths meet again.
+- [AI automation builder](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders/describe-and-check.md): Write what should happen in your own words, then answer questions about the drafted steps.
+- [Condition rows with live count](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
+- Alternative to [Settings with a test chat](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/settings-with-test-chat.md) in AI assistant setup: Settings on the left, a chat on the right that already uses them.
+- Alternative to [Journey builder canvas](https://mj1618.github.io/handfeel-ux-library/index/types/journey-builders/journey-canvas.md) in Customer journey builders: Messages, waits and checks as cards on a canvas; drag one in, and paths split and meet again.
+- Alternative to [Email rules editor](https://mj1618.github.io/handfeel-ux-library/index/types/mail-rules/email-rules-editor.md) in Mail rules, spam and away replies: When these conditions are true, do this: with a list of rules and a test on your own mail.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 A long message is split into its questions, and each one gets its own answer.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Inboxes treat a message as one thing to answer, so the third question is forgotten and the customer writes again. Splitting a ticket makes several tickets, and AI review checks a finished draft on request. Here each question is a row with its own answer, colleague or date, and the ticket stays open until all are done. It fails if the questions are found wrongly, so people can remove, add and mark them, and with one question it is an ordinary reply.
@@ -12,8 +12,8 @@ A new idea of this library, not seen in a product yet. Inboxes treat a message a
 - Avoid when: Chat, or tickets with one question. The rows only add presses there.
 - Gains: A question without an answer is visible before you send, and sending asks about it; A colleague gets one question, not the whole ticket; What is ready goes out now, and the rest has a date; The customer finds each answer under their own words
 - Costs: Slower than one text when there is only one question; The questions have to be found well, by a person or by software; The email reads like a list, not like a letter; New to everybody: it needs a minute to understand; No fewer presses than a note and a reply. What it saves is remembering the open question
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/question-by-question-reply.html (add `?state=asked`, `?state=part-sent`, `?state=all-ready`, `?state=one-question`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/question-by-question-reply.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/question-by-question-reply-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/support-inboxes/question-by-question-reply.html (add `?state=asked`, `?state=part-sent`, `?state=all-ready`, `?state=one-question`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/support-inboxes/previews/question-by-question-reply.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/support-inboxes/previews/question-by-question-reply-phone.jpg)
 
 ## Anatomy
 
@@ -82,10 +82,10 @@ Everything in one column: message with the numbers on top, "Customer and order" 
 
 ## Also consider
 
-- [Three-pane support inbox](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/three-pane-support-inbox.md): Waiting tickets at the left, the conversation in the middle, customer and order at the right.
-- [Message composers](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md): Let someone write a message to the right person and send it without regret.
-- [Conversations and threads](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
-- Alternative to [Hand over a conversation](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/hand-over-a-conversation.md): Pass an open chat to a colleague or team, with a note on what is known and what to do.
+- [Three-pane support inbox](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/three-pane-support-inbox.md): Waiting tickets at the left, the conversation in the middle, customer and order at the right.
+- [Message composers](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers.md): Let someone write a message to the right person and send it without regret.
+- [Conversations and threads](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
+- Alternative to [Hand over a conversation](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/hand-over-a-conversation.md): Pass an open chat to a colleague or team, with a note on what is known and what to do.
 
 ## Tested by agents, not by people
 

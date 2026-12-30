@@ -3,7 +3,7 @@
 
 Each folder opens as a new column to the right, so the whole way stays in view.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/file-managers.md
 Rebuild it with the product's own components. 
 
 - Best for: Deep folders on a wide screen, by people who look through them all day and like the keyboard
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: You see every level, and can turn off at any of them; Very quick with the arrow keys; The preview comes without opening anything
 - Costs: Only names fit, so files cannot be compared by date or size; One file at a time: moving ten files is ten moves; Needs width: after five levels the first column has scrolled away; Little known outside Mac users
 - Seen in: Finder
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/column-browser.html (add `?state=deep`, `?state=folder-open`, `?state=no-access`, `?state=empty-folder`, `?state=many`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/column-browser.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/column-browser-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/file-managers/column-browser.html (add `?state=deep`, `?state=folder-open`, `?state=no-access`, `?state=empty-folder`, `?state=many`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/file-managers/previews/column-browser.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/file-managers/previews/column-browser-phone.jpg)
 
 ## Anatomy
 
@@ -84,14 +84,14 @@ One column at a time over the full width, with the folder name and a back arrow 
 - tv: Two columns: Right goes in, Left goes back, and the picture fills the rest.
 - terminal: Three columns in text: the folder above, this one, and a preview, moved through with h j k l.
 - console: Left and Right walk through the levels, and the shoulder buttons jump a page.
-- Equivalent to [Grid and list toggle](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/grid-or-list.md) in Card grids: One button switches the same items between picture cards and rows.
-- Equivalent to [Folder and file grid](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/folders-as-icons.md): Folders and files as large icons in a grid. Two presses open, dragging moves.
+- Equivalent to [Grid and list toggle](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/grid-or-list.md) in Card grids: One button switches the same items between picture cards and rows.
+- Equivalent to [Folder and file grid](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/folders-as-icons.md): Folders and files as large icons in a grid. Two presses open, dragging moves.
 
 ## Also consider
 
-- [Folder tree with file table](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/folders-and-table.md): Folders on the left, the files of the open folder in a table on the right.
-- [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
-- Alternative to [Tree view](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/folders-that-open.md) in Trees and reordering: Folders inside folders. The arrow opens one; pressing the name chooses it.
+- [Folder tree with file table](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/folders-and-table.md): Folders on the left, the files of the open folder in a table on the right.
+- [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- Alternative to [Tree view](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/folders-that-open.md) in Trees and reordering: Folders inside folders. The arrow opens one; pressing the name chooses it.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Press a number in the email. That answer is saved, and the page offers the rest.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/surveys.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/surveys.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Customers who seldom visit: after a purchase, a stay, a repair, or once a year
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press is an answer you can use; People see what it is about before they open anything; The rest can be left without guilt
 - Costs: The first question has to be a simple scale or a short list; Mail scanners open links and can answer for people; Mail programs show it differently, and some hide pictures
 - Seen in: Qualtrics
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/surveys/starts-in-the-email.html (add `?state=landed`, `?state=low-score`, `?state=answered-before`, `?state=sent`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/surveys/previews/starts-in-the-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/surveys/previews/starts-in-the-email-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/surveys/starts-in-the-email.html (add `?state=landed`, `?state=low-score`, `?state=answered-before`, `?state=sent`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/surveys/previews/starts-in-the-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/surveys/previews/starts-in-the-email-phone.jpg)
 
 ## Anatomy
 
@@ -75,6 +75,6 @@ The five numbers share the width of the email in one row, 56 px high. The page i
 
 ## Also consider
 
-- [NPS survey in email](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/one-to-ten-from-a-message.md) in Ratings and reviews: Press a number from 0 to 10 in the email. The page that opens already has your answer.
-- [Transactional emails](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md): Tell one person by email what happened to their thing, and let them act or stop worrying.
-- [One page in sections](https://mj1618.github.io/handfeel-ui-library/index/types/surveys/one-page-in-sections.md): All questions on one page in groups, with the time it takes and how many are left.
+- [NPS survey in email](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/one-to-ten-from-a-message.md) in Ratings and reviews: Press a number from 0 to 10 in the email. The page that opens already has your answer.
+- [Transactional emails](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails.md): Tell one person by email what happened to their thing, and let them act or stop worrying.
+- [One page in sections](https://mj1618.github.io/handfeel-ux-library/index/types/surveys/one-page-in-sections.md): All questions on one page in groups, with the time it takes and how many are left.

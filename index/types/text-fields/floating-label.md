@@ -3,7 +3,7 @@
 
 The label sits in the empty box and moves to its top edge when you type.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Short forms with well-known fields, such as sign-in, or a design system that already works this way.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Saves the line above the box: 56 px instead of 62, and instead of 70 on a phone; The label stays visible after typing, unlike a plain placeholder; Works without script
 - Costs: An empty field looks filled in, so it is easier to miss; The label is small once it has moved, and long ones are cut off; No example text in the box: the label is in the way
 - Seen in: Bootstrap (form-floating), MUI Text Field (label that shrinks into the border)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/floating-label.html (add `?state=all-filled`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/floating-label.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/floating-label-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/text-fields/floating-label.html (add `?state=all-filled`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/text-fields/previews/floating-label.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/text-fields/previews/floating-label-phone.jpg)
 
 ## Anatomy
 
@@ -72,8 +72,8 @@ The same at full width. It saves 14 px for each field here, because a plain box 
 
 ## Also consider
 
-- [Text field](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/hint-then-error.md): A label, a box and a hint. If the answer is wrong, the error replaces the hint.
-- [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
+- [Text field](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/hint-then-error.md): A label, a box and a hint. If the answer is wrong, the error replaces the hint.
+- [Form layouts](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
 
 ## Tested by agents, not by people
 

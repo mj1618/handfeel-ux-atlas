@@ -3,7 +3,7 @@
 
 One card per section shows its current value and one quick action.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/customer-account-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Rare visits by all kinds of people: shops, utilities, clinics, tenants, insurance
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The state of everything is read without opening anything; The usual change starts on the card itself: skip, new address, new card; Nothing to learn: no menu, no order to understand; Works the same for a person with one order and with a hundred
 - Costs: Going from one part to another always leads through the hub; All cards weigh the same, so the reason for the visit does not stand out; Nearly two screens on a phone; Over nine cards it becomes a wall; An old order or its receipt is a page further away, because cards show only the present
 - Seen in: REI, Overstock
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/account-card-hub.html (add `?state=payment-failed`, `?state=skipped`, `?state=no-orders`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/previews/account-card-hub.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/previews/account-card-hub-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/customer-account-pages/account-card-hub.html (add `?state=payment-failed`, `?state=skipped`, `?state=no-orders`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/customer-account-pages/previews/account-card-hub.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/customer-account-pages/previews/account-card-hub-phone.jpg)
 
 ## Anatomy
 
@@ -82,18 +82,18 @@ One card under the other at full width, less padding, button across the card. Si
 
 ## The same job elsewhere
 
-- phone: With more than six parts use rows with a value in place of cards. They need a third of the height. See [Settings list with current values](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
+- phone: With more than six parts use rows with a value in place of cards. They need a third of the height. See [Settings list with current values](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
 - tv: The same cards in one row for the remote, value large, one action when a card is chosen.
-- watch: One value for each screen: next order, next delivery. Turn to go on. See [Figures on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/)
+- watch: One value for each screen: next order, next delivery. Turn to go on. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/)
 - kiosk: Same cards, larger, after scanning a member card. Signs out by itself after a minute.
 
 ## Also consider
 
-- [Account overview with sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/account-overview-with-side-menu.md): A sidebar lists the sections. The overview shows the current order and subscription.
-- [Single-page account](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/single-page-account.md): All sections on one page. Press Change to edit a line in place.
-- [Settings list with current values](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
-- [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
-- Alternative to [Points balance with rewards to claim](https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals/points-balance.md) in Loyalty points and referrals: Your points on top, the next reward and how far it is, then the rewards you can take today.
+- [Account overview with sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/customer-account-pages/account-overview-with-side-menu.md): A sidebar lists the sections. The overview shows the current order and subscription.
+- [Single-page account](https://mj1618.github.io/handfeel-ux-library/index/types/customer-account-pages/single-page-account.md): All sections on one page. Press Change to edit a line in place.
+- [Settings list with current values](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
+- [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
+- Alternative to [Points balance with rewards to claim](https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals/points-balance.md) in Loyalty points and referrals: Your points on top, the next reward and how far it is, then the rewards you can take today.
 
 ## Tested by agents, not by people
 

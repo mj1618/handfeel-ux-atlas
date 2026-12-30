@@ -3,7 +3,7 @@
 
 Pick a part of the venue by price and view, then seats or a table in it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/seat-maps.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Theatres, stadiums, arenas, dinners with tables.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Works for thousands of seats; Price and view are compared first; Tables and seats in one flow
 - Costs: One more step; Comparing seats of two areas means going back; A plan for every area
 - Seen in: Seats.io
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/seat-maps/area-then-seats.html (add `?state=large-group`, `?state=seats`, `?state=tables`, `?state=chosen`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/seat-maps/previews/area-then-seats.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/seat-maps/previews/area-then-seats-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/area-then-seats.html (add `?state=large-group`, `?state=seats`, `?state=tables`, `?state=chosen`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/previews/area-then-seats.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/seat-maps/previews/area-then-seats-phone.jpg)
 
 ## Anatomy
 
@@ -74,10 +74,10 @@ Plan with short names on top, the list below it. The seats of a wide area scroll
 - phone: The list of areas first, the plan above it as a picture.
 - kiosk: Areas as large buttons with price, then the seats.
 - tv: The remote goes from area to area; the seats are chosen on the phone.
-- Equivalent to [Seats first, then pay on one page](https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details/seats-first-then-pay.md) in Traveller details and places: The seating plan is the page. Set your highest price, press seats, then pay in one sheet.
+- Equivalent to [Seats first, then pay on one page](https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details/seats-first-then-pay.md) in Traveller details and places: The seating plan is the page. Set your highest price, press seats, then pay in one sheet.
 
 ## Also consider
 
-- [Seat map](https://mj1618.github.io/handfeel-ui-library/index/types/seat-maps/seat-map.md): All seats on one plan; press the free ones you want.
-- [Best seats together](https://mj1618.github.io/handfeel-ui-library/index/types/seat-maps/best-seats-together.md): Say how many people and what you pay; get three groups of seats to choose from.
-- [Standard, Plus and VIP ticket cards](https://mj1618.github.io/handfeel-ui-library/index/types/ticket-pickers/ticket-levels-as-cards.md) in Ticket type and quantity pickers: Levels side by side. Each card says what it adds to the one before.
+- [Seat map](https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps/seat-map.md): All seats on one plan; press the free ones you want.
+- [Best seats together](https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps/best-seats-together.md): Say how many people and what you pay; get three groups of seats to choose from.
+- [Standard, Plus and VIP ticket cards](https://mj1618.github.io/handfeel-ux-library/index/types/ticket-pickers/ticket-levels-as-cards.md) in Ticket type and quantity pickers: Levels side by side. Each card says what it adds to the one before.

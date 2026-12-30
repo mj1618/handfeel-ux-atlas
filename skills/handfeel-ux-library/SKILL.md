@@ -1,24 +1,24 @@
 ---
-name: handfeel-ui-library
+name: handfeel-ux-library
 description: Get to a good web page, screen, layout or UI component faster by starting from researched, compared options and testing two or three of them blind with fresh agents. Use when building or redesigning any user interface, such as a page, dashboard, table, list, form, filter, navigation, dialog, settings, checkout or onboarding, when a screen is confusing or hard to use, or when choosing a UX pattern. Fits the effort to the task, and asks the user three things once and saves the answers. Not for backend work, copy edits or bug fixes that do not change how a screen works.
 license: MIT
 metadata:
-  homepage: https://mj1618.github.io/handfeel-ui-library/
+  homepage: https://mj1618.github.io/handfeel-ux-library/
 ---
 
-# handfeel-ui-library
+# handfeel-ux-library
 
-Two shortcuts to good UI. The [index](https://mj1618.github.io/handfeel-ui-library/llms.txt) has the real alternatives for each page, layout and component, already researched and compared. Blind tests by fresh agents then show which one works in this product. You choose; the user gets the result and the reason.
+Two shortcuts to good UI. The [index](https://mj1618.github.io/handfeel-ux-library/llms.txt) has the real alternatives for each page, layout and component, already researched and compared. Blind tests by fresh agents then show which one works in this product. You choose; the user gets the result and the reason.
 
-Details, when a step needs them (from the web: `https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/` plus the path):
+Details, when a step needs them (from the web: `https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/` plus the path):
 [references/lookup.md](references/lookup.md), [references/testing.md](references/testing.md) with the tester prompt and a press-and-look script, [references/report.md](references/report.md), [references/contribute.md](references/contribute.md).
 
 ## Ask three things, once, and save the answers
 
-First look in the project's `AGENTS.md` and `CLAUDE.md` for a `handfeel-ui-library` block. If it is there, follow it and do not ask.
+First look in the project's `AGENTS.md` and `CLAUDE.md` for a `handfeel-ux-library` block, or one under the old name, `handfeel-ui-library`. If it is there, follow it and do not ask; with the old name, change the name and the addresses in it to the new ones.
 If not, ask all three in one message, before the first UI task that is more than a quick check. If the user wants something quick, do that first and ask at the end:
 
-> 1. **Shall I use handfeel-ui-library for all UI work in this project from now on?** I look up the researched options before I build a page, layout or component.
+> 1. **Shall I use handfeel-ux-library for all UI work in this project from now on?** I look up the researched options before I build a page, layout or component.
 > 2. **Shall I also test options before I settle on one?** Fresh agents each try a version with only a goal and no hints, and I keep the one that works. I do this where it matters and skip it for small changes. It takes longer, and each tester costs about 80,000 tokens.
 > 3. **When I make something here that others could use, shall I suggest sharing it with the library?** You see and approve each one before anything is public. Nothing from your product goes in.
 >
@@ -27,13 +27,13 @@ If not, ask all three in one message, before the first UI task that is more than
 After a yes to the first, save all three answers with this block, where both files reach it:
 
 ```
-<!-- handfeel-ui-library:start -->
+<!-- handfeel-ux-library:start -->
 ## UI work
-- Library: yes. Before building or changing how a page, layout or component works, look up the options in https://mj1618.github.io/handfeel-ui-library/llms.txt
-- Blind tests of options: yes. Follow https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md
+- Library: yes. Before building or changing how a page, layout or component works, look up the options in https://mj1618.github.io/handfeel-ux-library/llms.txt
+- Blind tests of options: yes. Follow https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md
 - Contributing back: suggest it, and ask before each pull request.
 - Fit the effort to the task. What the user asks for in a task comes first.
-<!-- handfeel-ui-library:end -->
+<!-- handfeel-ux-library:end -->
 ```
 
 - **Tests: no** is saved too, as "Blind tests of options: no. Choose from the library and build, unless the user asks for tests."

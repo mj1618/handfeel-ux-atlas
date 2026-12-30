@@ -3,7 +3,7 @@
 
 One name, an email and a phone. The other guests are counted, not named.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hotels, holiday flats, restaurants and car hire.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Four fields for a family of five; No papers needed to book
 - Costs: Others are asked on arrival; Trouble if somebody else arrives first
 - Seen in: Duffel Stays
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/traveller-details/main-guest-only.html (add `?state=for-someone-else`, `?state=two-rooms`, `?state=errors`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/traveller-details/previews/main-guest-only.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/traveller-details/previews/main-guest-only-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/traveller-details/main-guest-only.html (add `?state=for-someone-else`, `?state=two-rooms`, `?state=errors`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/traveller-details/previews/main-guest-only.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/traveller-details/previews/main-guest-only-phone.jpg)
 
 ## Anatomy
 
@@ -74,6 +74,6 @@ One column. The summary goes below the form.
 
 ## Also consider
 
-- [Passenger details form](https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details/passenger-details-form.md): One traveller at a time. Under the names you see how they will stand on the ticket.
-- [Booking for someone else](https://mj1618.github.io/handfeel-ui-library/index/types/booking-forms/for-somebody-else.md) in Booking details forms and widgets: Who comes and who books are asked apart, and you choose who gets the reminder.
-- [Booking details form with the time held](https://mj1618.github.io/handfeel-ui-library/index/types/booking-forms/details-with-time-held.md) in Booking details forms and widgets: Name, contact and a few questions beside the chosen time, with how long it is kept for you.
+- [Passenger details form](https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details/passenger-details-form.md): One traveller at a time. Under the names you see how they will stand on the ticket.
+- [Booking for someone else](https://mj1618.github.io/handfeel-ux-library/index/types/booking-forms/for-somebody-else.md) in Booking details forms and widgets: Who comes and who books are asked apart, and you choose who gets the reminder.
+- [Booking details form with the time held](https://mj1618.github.io/handfeel-ux-library/index/types/booking-forms/details-with-time-held.md) in Booking details forms and widgets: Name, contact and a few questions beside the chosen time, with how long it is kept for you.

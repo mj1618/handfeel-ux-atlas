@@ -3,7 +3,7 @@
 
 Choose a group, set what its members may do, and see who is in by hand or by a rule.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/team-members.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams of about 20 people and more, where whole departments share the same access.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Access is set once per team, not once per person; A rule lets new colleagues in and takes people out who change team; The effect is counted before you save: "6 may do less"
 - Costs: To know what one person may do you have to look at all their groups; A wrong rule changes access for many; Groups pile up: somebody has to delete old ones
 - Seen in: Microsoft Entra ID, Atlassian, Slack
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/user-groups.html (add `?state=changed`, `?state=picked-by-hand`, `?state=new-group`, `?state=no-groups`, `?state=no-permission`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/user-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/user-groups-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/team-members/user-groups.html (add `?state=changed`, `?state=picked-by-hand`, `?state=new-group`, `?state=no-groups`, `?state=no-permission`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/team-members/previews/user-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/team-members/previews/user-groups-phone.jpg)
 
 ## Anatomy
 
@@ -86,7 +86,7 @@ First the list of groups, then the group as its own page with "Groups" on top to
 
 ## Also consider
 
-- [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/directory-groups.md): Give each company directory group a role. People come, change and go with the group.
-- [Member page with access by location](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/member-page.md): Open one person, set what they may do in each location, then save.
-- [Access level per area](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/access-levels-by-area.md) in Roles and permissions: Set None, View, Edit or Full for each area of the product.
-- [Predefined roles](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/ready-roles.md) in Roles and permissions: Pick a role by reading what it can and cannot do, then give it to someone.
+- [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/directory-groups.md): Give each company directory group a role. People come, change and go with the group.
+- [Member page with access by location](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/member-page.md): Open one person, set what they may do in each location, then save.
+- [Access level per area](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/access-levels-by-area.md) in Roles and permissions: Set None, View, Edit or Full for each area of the product.
+- [Predefined roles](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/ready-roles.md) in Roles and permissions: Pick a role by reading what it can and cannot do, then give it to someone.

@@ -3,7 +3,7 @@
 
 Each work event with the people who are really told about it, and a warning when it is nobody.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams of about 4 to 50 people where failed payments, outages or new enquiries must not go unnoticed
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: An event that reaches nobody stands on top, before it costs money; Shows the real result, after everybody’s own settings and days off; A role keeps the answer right when the shift changes
 - Costs: Everybody can see who turned a work event off: limit it to work events, and say so; It needs the real settings and absences of everybody, or it gives false calm; It does not replace each person’s own settings page
 - Seen in: OWOX (receivers per kind, with a mark on those who turned it off), Shopify (recipients person by person, with a test message), Lakeside SysTrack (warns when a notification would have no recipients)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/team-recipients.html (add `?state=all-covered`, `?state=last-one`, `?state=asked`, `?state=not-checked`, `?state=look-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/team-recipients.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/team-recipients-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/notification-preferences/team-recipients.html (add `?state=all-covered`, `?state=last-one`, `?state=asked`, `?state=not-checked`, `?state=look-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/notification-preferences/previews/team-recipients.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/notification-preferences/previews/team-recipients-phone.jpg)
 
 ## Anatomy
 
@@ -81,15 +81,15 @@ Each event is a block: name and example, “Change” at the top right, the peop
 
 ## The same job elsewhere
 
-- phone: One block per event, the choice of people as a sheet. An event without anybody also comes as a notification with “I take it”. See [Settings in a phone app](https://mj1618.github.io/handfeel-ui-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/settings-pages-on-phone/)
-- tablet: The events at the left, the people of the chosen one at the right. See [Settings on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/settings-pages-on-tablet/component.json): Topics with their values at the left, the page at the right, choices beside the row, hours set by dragging. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/settings-pages-on-tablet/)
+- phone: One block per event, the choice of people as a sheet. An event without anybody also comes as a notification with “I take it”. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/)
+- tablet: The events at the left, the people of the chosen one at the right. See [Settings on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/settings-pages-on-tablet/component.json): Topics with their values at the left, the page at the right, choices beside the row, hours set by dragging. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/settings-pages-on-tablet/)
 
 ## Also consider
 
-- [Notification matrix](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/grid-of-kinds.md): A table: kinds of notifications down, channels across, a box where they meet.
-- [Per-project notification settings](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/default-with-exceptions.md): One level for all projects, and a different one for the few that need it.
-- [Alerts grouped by owner](https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch/whose-move.md) in Alerts and monitoring: Your problems on top, then what others are on, what recovers by itself, and what is coming up.
-- [Checkbox dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
+- [Notification matrix](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/grid-of-kinds.md): A table: kinds of notifications down, channels across, a box where they meet.
+- [Per-project notification settings](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/default-with-exceptions.md): One level for all projects, and a different one for the few that need it.
+- [Alerts grouped by owner](https://mj1618.github.io/handfeel-ux-library/index/types/alert-watch/whose-move.md) in Alerts and monitoring: Your problems on top, then what others are on, what recovers by itself, and what is coming up.
+- [Checkbox dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
 
 ## Tested by agents, not by people
 

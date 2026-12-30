@@ -3,7 +3,7 @@
 
 One question reads every document and shows how many say what. Press a number to read them.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers.md
 Rebuild it with the product's own components. 
 
 - Best for: 20 to a few thousand alike texts: messages, reviews, calls, tickets, interviews, survey answers
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Numbers instead of impressions; Those that say nothing are counted as well; A wrong reading can be put right, and the numbers follow
 - Costs: Reading everything takes time and money for each question; One group for each document hides messages with two reasons; Groups look exact although some are guesses; An answer from half the documents can name the wrong main reason
 - Seen in: Gong (one question to all calls in the current filter), Dovetail (questions over all interviews, linked to the quote), Hebbia (one row per document, a cell opens the passage)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/ask-the-whole-archive.html (add `?state=messages-open`, `?state=no-reason`, `?state=reading`, `?state=stopped`, `?state=not-mentioned`, `?state=another-question`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/ask-the-whole-archive.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/ask-the-whole-archive-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/ask-the-whole-archive.html (add `?state=messages-open`, `?state=no-reason`, `?state=reading`, `?state=stopped`, `?state=not-mentioned`, `?state=another-question`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/previews/ask-the-whole-archive.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/previews/ask-the-whole-archive-phone.jpg)
 
 ## Anatomy
 
@@ -85,18 +85,18 @@ The answer with its groups is the first screen. A group opens its messages as a 
 ## The same job elsewhere
 
 - phone: Groups first, messages on the next screen.
-- tablet: Groups and messages side by side when held wide. See [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- tablet: Groups and messages side by side when held wide. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - email: A monthly summary: the sentence, the numbers against last month and a quote for each group.
 
 ## Also consider
 
-- [Answer with citations](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/stands-on-its-sources.md): Source names stand in the text. Press one to see the exact words it came from.
-- [Batch prompt table](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/batch-prompt-table.md) in AI assistant pages: A table where the AI fills a whole column, one answer for each row.
-- [Search results pages](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md): Find the right thing among everything a search brought back.
-- [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
-- Alternative to [Reviews with rating breakdown](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/reviews-with-spread.md) in Ratings and reviews: The average, a bar for each star, and the reviews. Press a bar to read only those.
-- Alternative to [Structured summary: open, decided, who does what](https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries/summary-by-question.md) in AI summaries: Answers three fixed questions beside the original; press an answer to see its place.
-- Alternative to [Chat with your documents](https://mj1618.github.io/handfeel-ui-library/index/types/ai-screen/chat-with-your-documents.md) in AI product pages: Ask your own files; each answer opens the exact sentence it comes from, on its page, beside it.
+- [Answer with citations](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/stands-on-its-sources.md): Source names stand in the text. Press one to see the exact words it came from.
+- [Batch prompt table](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/batch-prompt-table.md) in AI assistant pages: A table where the AI fills a whole column, one answer for each row.
+- [Search results pages](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages.md): Find the right thing among everything a search brought back.
+- [Filters](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
+- Alternative to [Reviews with rating breakdown](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/reviews-with-spread.md) in Ratings and reviews: The average, a bar for each star, and the reviews. Press a bar to read only those.
+- Alternative to [Structured summary: open, decided, who does what](https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries/summary-by-question.md) in AI summaries: Answers three fixed questions beside the original; press an answer to see its place.
+- Alternative to [Chat with your documents](https://mj1618.github.io/handfeel-ux-library/index/types/ai-screen/chat-with-your-documents.md) in AI product pages: Ask your own files; each answer opens the exact sentence it comes from, on its page, beside it.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 A button at the end adds the next rows under the ones you have.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pagination.md
 Rebuild it with the product's own components. 
 
 - Best for: Product listings, galleries, activity and news, above all on phones
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everything seen so far stays in one list; One large button instead of small numbers; A natural pause: people decide whether to go on; The footer stays in reach
 - Costs: Slow for anything far down; The page grows heavy after a few hundred items; Back is easy to get wrong, and a broken Back is worse than pages
 - Seen in: Lululemon, Skechers, Crutchfield
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/load-more.html (add `?state=loading`, `?state=failed`, `?state=end`, `?state=few`, `?state=all-orders`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/load-more.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/load-more-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/pagination/load-more.html (add `?state=loading`, `?state=failed`, `?state=end`, `?state=few`, `?state=all-orders`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/pagination/previews/load-more.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/pagination/previews/load-more-phone.jpg)
 
 ## Anatomy
 
@@ -73,19 +73,19 @@ The button is 48 px high and as wide as the screen. Rows have two lines. Everyth
 ## The same job elsewhere
 
 - phone: The same, with a button as wide as the screen. The form most phone listings should use.
-- watch: About ten items, and the action for the rest grows out of the lower edge at the end. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/)
-- tv: Rows of titles. The last tile in a row is "See all", which opens a grid. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/)
+- watch: About ten items, and the action for the rest grows out of the lower edge at the end. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/)
+- tv: Rows of titles. The last tile in a row is "See all", which opens a grid. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
 - email: The first five and a link "See all 48". Nothing can load inside a message.
 
 ## Also consider
 
-- [Infinite scroll with position](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/infinite-scroll.md): Scrolling loads more by itself, and a rail shows the month you are at and lets you jump.
-- [Numbered pages](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/numbered-pages.md): The list is cut into pages, and you press a number or Next.
-- [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
-- [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md): Let shoppers get from many products to the few worth opening or buying.
-- Alternative to [First few, then show all](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/first-few-then-all.md) in Lists and feeds: Five rows and a button, Show all 23 orders. The rest opens in the same place.
-- Alternative to [Feed with new-posts button](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/stream-with-an-end.md) in Lists and feeds: New posts wait behind a button, and the end tells you that you are up to date.
-- Alternative to [Divider with a button](https://mj1618.github.io/handfeel-ui-library/index/types/dividers/divider-with-button.md) in Dividers and grouping: A line with a button on it: show the rows left out here, or add one here.
+- [Infinite scroll with position](https://mj1618.github.io/handfeel-ux-library/index/types/pagination/infinite-scroll.md): Scrolling loads more by itself, and a rail shows the month you are at and lets you jump.
+- [Numbered pages](https://mj1618.github.io/handfeel-ux-library/index/types/pagination/numbered-pages.md): The list is cut into pages, and you press a number or Next.
+- [Card grids](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
+- [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings.md): Let shoppers get from many products to the few worth opening or buying.
+- Alternative to [First few, then show all](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/first-few-then-all.md) in Lists and feeds: Five rows and a button, Show all 23 orders. The rest opens in the same place.
+- Alternative to [Feed with new-posts button](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/stream-with-an-end.md) in Lists and feeds: New posts wait behind a button, and the end tells you that you are up to date.
+- Alternative to [Divider with a button](https://mj1618.github.io/handfeel-ux-library/index/types/dividers/divider-with-button.md) in Dividers and grouping: A line with a button on it: show the rows left out here, or add one here.
 
 ## Tested by agents, not by people
 

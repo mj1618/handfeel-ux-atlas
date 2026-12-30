@@ -5,7 +5,7 @@ Mark places on a map, show their facts and move around it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 6 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: map pin, map marker, floating marker, price pins, info window, map callout, feature popup, pin details, marker clusters, pin cluster, grouped pins, zoom buttons, compass, north arrow, locate me, my location button, scale bar, layer switcher.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -32,32 +32,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Map pin (`map-pins`)
 
 A pin marks each place, with a dot, number, icon, picture or name. Best for: Branches, homes, stops or customers: up to about 30 places, each worth opening. Avoid when: People choose by a figure, or pins lie on top of each other.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/map-parts/map-pins.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/map-parts/previews/map-pins.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/map-parts/previews/map-pins-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/map-parts/map-pins.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/map-parts/map-pins.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/previews/map-pins.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/previews/map-pins-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/map-pins.html)
 
 ### 2. Map controls (`map-controls`)
 
 Buttons on the map to zoom, find yourself, turn north up and pick layers. Best for: Every map that can be moved. Avoid when: A small map that only shows one address: leave it still and link to a maps app.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/map-parts/map-controls.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/map-parts/previews/map-controls.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/map-parts/previews/map-controls-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/map-parts/map-controls.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/map-parts/map-controls.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/previews/map-controls.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/previews/map-controls-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/map-controls.html)
 
 ### 3. Map pop-up (`map-popup`)
 
 Press a pin and a small card with the facts stands on it. Best for: A picture, two or three facts and one or two buttons for each place. Avoid when: People read long details or compare many places in a row.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/map-parts/map-popup.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/map-parts/previews/map-popup.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/map-parts/previews/map-popup-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/map-parts/map-popup.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/map-parts/map-popup.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/previews/map-popup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/previews/map-popup-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/map-popup.html)
 
 ### 4. Side panel and bottom sheet (`map-side-panel`)
 
 Press a pin and all its facts open beside the map, or in a sheet on a phone. Best for: Long details, going from place to place, and every map on a phone. Avoid when: The map is a small part of a page, or two facts are enough.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/map-parts/map-side-panel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/map-parts/previews/map-side-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/map-parts/previews/map-side-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/map-parts/map-side-panel.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/map-parts/map-side-panel.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/previews/map-side-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/previews/map-side-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/map-side-panel.html)
 
 ### 5. Price pins (`price-pins`)
 
 Each pin is a label with its price, so people compare without opening. Best for: Homes, hotel rooms, parking, fuel, workshops: one figure decides. Avoid when: Places have no figure to compare, or hundreds are in view.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/map-parts/price-pins.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/map-parts/previews/price-pins.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/map-parts/previews/price-pins-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/map-parts/price-pins.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/map-parts/price-pins.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/previews/price-pins.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/previews/price-pins-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/price-pins.html)
 
 ### 6. Marker clusters (`marker-clusters`)
 
 Pins close together become one circle with their number; press it to zoom in. Best for: 50 to many thousands of places on one map. Avoid when: Few places, or exact spots matter at every zoom.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/map-parts/marker-clusters.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/map-parts/previews/marker-clusters.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/map-parts/previews/marker-clusters-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/map-parts/marker-clusters.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/map-parts/marker-clusters.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/previews/marker-clusters.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/previews/marker-clusters-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/marker-clusters.html)
 
 ## Pitfalls
 
@@ -75,6 +75,6 @@ Pins close together become one circle with their number; press it to zoom in. Be
 
 ## Often used with it
 
-[Map and list search pages](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages.md), [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages.md), [Maps and locations](https://mj1618.github.io/handfeel-ui-library/index/types/maps.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md)
+[Map and list search pages](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages.md), [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-library/index/types/maps.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ux-library/index/types/drawers.md), [Menus](https://mj1618.github.io/handfeel-ux-library/index/types/menus.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=map-parts. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/map-parts.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=map-parts. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/map-parts.json

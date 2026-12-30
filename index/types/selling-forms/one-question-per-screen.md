@@ -3,7 +3,7 @@
 
 Six short questions, one at a time, then an overview before it goes up for sale.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/selling-forms.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/selling-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who sell once a year, small phones, and services for everybody.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Never more than one thing to think about; Room to explain each question; It can be left and picked up at the same question
 - Costs: More presses than one page; You cannot look ahead
 - Seen in: GOV.UK: question pages
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/selling-forms/one-question-per-screen.html (add `?state=start`, `?state=photos`, `?state=price`, `?state=overview`, `?state=listed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/selling-forms/previews/one-question-per-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/selling-forms/previews/one-question-per-screen-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/selling-forms/one-question-per-screen.html (add `?state=start`, `?state=photos`, `?state=price`, `?state=overview`, `?state=listed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/selling-forms/previews/one-question-per-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/selling-forms/previews/one-question-per-screen-phone.jpg)
 
 ## Anatomy
 
@@ -75,10 +75,10 @@ Back and Go on stay at the bottom, above the keyboard. Only the sign of the shop
 
 - phone: The same screens. The number pad opens for the price.
 - voice: The same six questions in a talk, with the overview read at the end.
-- kiosk: At the counter, with large cards. See [Typing at a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/text-fields-on-kiosk/component.json): Large keys that are always there for a name and a receipt address, and a way on without typing. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/text-fields-on-kiosk/)
+- kiosk: At the counter, with large cards. See [Typing at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/text-fields-on-kiosk/component.json): Large keys that are always there for a name and a receipt address, and a way on without typing. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/text-fields-on-kiosk/)
 
 ## Also consider
 
-- [Sell an item form](https://mj1618.github.io/handfeel-ui-library/index/types/selling-forms/sell-an-item-form.md): One page with photos, title, condition, price and delivery, and the buyer's view beside it.
-- [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
-- [Review and submit step](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
+- [Sell an item form](https://mj1618.github.io/handfeel-ux-library/index/types/selling-forms/sell-an-item-form.md): One page with photos, title, condition, price and delivery, and the buyer's view beside it.
+- [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- [Review and submit step](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.

@@ -3,7 +3,7 @@
 
 Say a weekend in March or a week in May. You get the cheapest dates, not a calendar.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/travel-search-forms.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/travel-search-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Leisure trips where the price decides: holidays, city breaks, visits to family.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Finds cheaper dates without trying each one; Needs no calendar at all for most people; Shows holidays and Easter before they surprise somebody
 - Costs: You need the lowest price for every start date; One more step between the search and the places; "From" prices can be gone a minute later
 - Seen in: Airbnb, Google Flights
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/travel-search-forms/flexible-dates.html (add `?state=three-months`, `?state=exact-dates`, `?state=no-place`, `?state=results`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/travel-search-forms/previews/flexible-dates.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/travel-search-forms/previews/flexible-dates-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/travel-search-forms/flexible-dates.html (add `?state=three-months`, `?state=exact-dates`, `?state=no-place`, `?state=results`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/travel-search-forms/previews/flexible-dates.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/travel-search-forms/previews/flexible-dates-phone.jpg)
 
 ## Anatomy
 
@@ -80,7 +80,7 @@ Lengths two in a row, months three in a row. The button is under the sentence ov
 
 ## Also consider
 
-- [Price calendar](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/flexible-dates-price-calendar.md) in Travel and availability results pages: A month with the lowest price on each day; press a day to see its flights beside it.
-- [Where, when, who search bar](https://mj1618.github.io/handfeel-ui-library/index/types/travel-search-forms/where-when-who-bar.md): Three parts in one bar. Finish one and the next opens. It shrinks to one line above the results.
-- [Preferred days and times first](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/your-times-first.md) in Booking pages and time slots: Tick the days and hours that suit you; only free times that fit are listed, soonest first.
-- Alternative to [Several airports in one field](https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details/several-airports-field.md) in Traveller details and places: Tick all airports within a distance. Each shows how far it is and what it usually saves.
+- [Price calendar](https://mj1618.github.io/handfeel-ux-library/index/types/availability-results-pages/flexible-dates-price-calendar.md) in Travel and availability results pages: A month with the lowest price on each day; press a day to see its flights beside it.
+- [Where, when, who search bar](https://mj1618.github.io/handfeel-ux-library/index/types/travel-search-forms/where-when-who-bar.md): Three parts in one bar. Finish one and the next opens. It shrinks to one line above the results.
+- [Preferred days and times first](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/your-times-first.md) in Booking pages and time slots: Tick the days and hours that suit you; only free times that fit are listed, soonest first.
+- Alternative to [Several airports in one field](https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details/several-airports-field.md) in Traveller details and places: Tick all airports within a distance. Each shows how far it is and what it usually saves.

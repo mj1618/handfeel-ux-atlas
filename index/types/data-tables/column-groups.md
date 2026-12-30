@@ -3,7 +3,7 @@
 
 One heading spans the columns that belong together. Press it to fold the group to one column.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: 8 to 30 columns in 3 to 6 topics, or the same two or three figures repeated for each month, team or shop
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: “Prices” is said once, so the headings below can be one word; A closed group keeps its main figure, so every topic stays in the picture; People open two topics side by side, which tabs of columns do not allow
 - Costs: Two heading rows take height; Several open groups scroll sideways again; Screen readers need both headings tied to each cell
 - Seen in: AG Grid column groups, Business reports with months over their figures
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/column-groups.html (add `?state=all-open`, `?state=all-closed`, `?state=two-levels`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/column-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/column-groups-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/column-groups.html (add `?state=all-open`, `?state=all-closed`, `?state=two-levels`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/previews/column-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/previews/column-groups-phone.jpg)
 
 ## Anatomy
 
@@ -72,13 +72,13 @@ All groups start closed, so each topic is one column beside the product name. Op
 
 ## The same job elsewhere
 
-- phone: Choose a topic at the top and see only its main figure in a list. See [Column picker table](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/pick-the-column.md) in Tables on small screens: Shows names and one figure. A menu switches which figure.
+- phone: Choose a topic at the top and see only its main figure in a list. See [Column picker table](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/pick-the-column.md) in Tables on small screens: Shows names and one figure. A menu switches which figure.
 - tablet: The same table with one group open at a time.
 - voice: Ask by topic: “stock of the green pan” reads the whole group for one product.
 
 ## Also consider
 
-- [Wide table with many columns](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/wide-table.md): Names stay at the left. Buttons above switch the set of columns, and a shadow shows that there is more.
-- [Column chooser panel](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/pick-and-order-columns.md) in Saved views and columns: A panel beside the table lists every column: tick, drag into order, pin to the left.
-- [Table with grouped rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md): Rows sit under group headings that show a count and totals and can be collapsed.
-- [Pivot table](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/two-directions.md) in Tree and pivot tables: Choose what goes down and what goes across. Each crossing shows the figure for both.
+- [Wide table with many columns](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/wide-table.md): Names stay at the left. Buttons above switch the set of columns, and a shadow shows that there is more.
+- [Column chooser panel](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/pick-and-order-columns.md) in Saved views and columns: A panel beside the table lists every column: tick, drag into order, pin to the left.
+- [Table with grouped rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/grouped-rows.md): Rows sit under group headings that show a count and totals and can be collapsed.
+- [Pivot table](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables/two-directions.md) in Tree and pivot tables: Choose what goes down and what goes across. Each crossing shows the figure for both.

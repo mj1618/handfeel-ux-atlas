@@ -3,7 +3,7 @@
 
 Saved things of one kind stand side by side, with the facts that decide in rows.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Things chosen by facts: homes, laptops, courses, chairs, insurance, software
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Leads to a decision and then clears the losers; No tabs, no spreadsheet; Differences show without reading everything
 - Costs: Every product needs the same facts, in the same words; Five at most, two on a phone: there a link names the best of the rest, one fact at a time; Says nothing about what is saved only once
 - Seen in: Zillow Homes to Compare, Best Buy and Fitbit, in the Nielsen Norman Group article
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/shortlist-comparison-page.html (add `?state=two`, `?state=differences-only`, `?state=nothing-to-compare`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/previews/shortlist-comparison-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/previews/shortlist-comparison-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/saved-items-pages/shortlist-comparison-page.html (add `?state=two`, `?state=differences-only`, `?state=nothing-to-compare`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/saved-items-pages/previews/shortlist-comparison-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/saved-items-pages/previews/shortlist-comparison-page-phone.jpg)
 
 ## Anatomy
 
@@ -86,17 +86,17 @@ Two columns, no more. Two selects on top choose who is left and right, with name
 - foldable: One product on each half, rows level with each other across the fold.
 - kiosk: In the shop: scan two products and see them side by side on the screen.
 - voice: "The Halden is 70 dollars more than the Otto. Its guarantee is 10 years instead of 5." One difference at a time.
-- Equivalent to [Specification-first product page](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/specification-first-product-page.md) in Product pages: Measurements, a fit check and documents come first. The picture is small.
+- Equivalent to [Specification-first product page](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages/specification-first-product-page.md) in Product pages: Measurements, a fit check and documents come first. The picture is small.
 
 ## Also consider
 
-- [One pick per need, with total](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/one-pick-per-need.md): Saved things sort themselves by need; pick one of each and see the total.
-- [Shared shortlist with votes](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/shared-shortlist.md): Several people say yes or no and comment on each item until one is chosen.
-- [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
-- [Product list with specs](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/rows-with-facts.md) in Product lists and shop filters: One product per row, the same facts in columns. Tick a few to compare them.
-- [Feature comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/everything-compared.md) in Pricing and plan pickers: Every feature on its own row, with plan names and buttons that stay on top.
-- [Key facts first listing](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/key-facts-first-listing.md) in Property and rental listings: search and pages: A table of costs, size, rules and gaps comes first; pictures stand beside it.
-- Alternative to [Compare with similar products](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/compare-with-similar-products.md) in Related products and add-ons: A table with this product first and three similar ones beside it, line by line.
+- [One pick per need, with total](https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages/one-pick-per-need.md): Saved things sort themselves by need; pick one of each and see the total.
+- [Shared shortlist with votes](https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages/shared-shortlist.md): Several people say yes or no and comment on each item until one is chosen.
+- [Comparisons](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
+- [Product list with specs](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/rows-with-facts.md) in Product lists and shop filters: One product per row, the same facts in columns. Tick a few to compare them.
+- [Feature comparison table](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/everything-compared.md) in Pricing and plan pickers: Every feature on its own row, with plan names and buttons that stay on top.
+- [Key facts first listing](https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages/key-facts-first-listing.md) in Property and rental listings: search and pages: A table of costs, size, rules and gaps comes first; pictures stand beside it.
+- Alternative to [Compare with similar products](https://mj1618.github.io/handfeel-ux-library/index/types/related-products/compare-with-similar-products.md) in Related products and add-ons: A table with this product first and three similar ones beside it, line by line.
 
 ## Tested by agents, not by people
 

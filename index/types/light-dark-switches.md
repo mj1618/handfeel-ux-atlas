@@ -5,7 +5,7 @@ Let someone read the product in light or dark, whichever suits them.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 5 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: dark mode toggle, theme switcher, theme toggle, color scheme switch, colour mode, night mode, appearance, light/dark toggle, sun moon button, prefers-color-scheme, auto dark mode.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -30,27 +30,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Dark mode button (`one-button`)
 
 One sun or moon button in the bar changes the whole page at once. Best for: Websites, docs, blogs and small tools, with or without an account. Avoid when: People should be able to choose "same as my device" knowingly: then show three choices.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/light-dark-switches/one-button.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/light-dark-switches/previews/one-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/light-dark-switches/previews/one-button-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/light-dark-switches/one-button.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/light-dark-switches/one-button.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/light-dark-switches/previews/one-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/light-dark-switches/previews/one-button-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/light-dark-switches/one-button.html)
 
 ### 2. Light, dark or system (`light-dark-or-system`)
 
 Three buttons in a row: light, dark, or the same as your device. Best for: Products with accounts and sites people read for long, where many already set dark on their device. Avoid when: The bar has room for one icon only: use one button, or put the three in a menu.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/light-dark-switches/light-dark-or-system.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/light-dark-switches/previews/light-dark-or-system.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/light-dark-switches/previews/light-dark-or-system-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/light-dark-switches/light-dark-or-system.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/light-dark-switches/light-dark-or-system.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/light-dark-switches/previews/light-dark-or-system.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/light-dark-switches/previews/light-dark-or-system-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/light-dark-switches/light-dark-or-system.html)
 
 ### 3. Theme in the account menu (`item-in-the-account-menu`)
 
 Press your picture and choose light, dark or same as device in the menu. Best for: Products with an account and a full top bar: CRM, accounting, shop admin, help desk. Avoid when: People are not signed in, or read for hours and change it often.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/light-dark-switches/item-in-the-account-menu.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/light-dark-switches/previews/item-in-the-account-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/light-dark-switches/previews/item-in-the-account-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/light-dark-switches/item-in-the-account-menu.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/light-dark-switches/item-in-the-account-menu.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/light-dark-switches/previews/item-in-the-account-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/light-dark-switches/previews/item-in-the-account-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/light-dark-switches/item-in-the-account-menu.html)
 
 ### 4. Dark mode schedule (`by-the-clock`)
 
 Goes dark at sunset or at hours you set, and can be put off for tonight. Best for: Screens that stay on all day: reception, kitchen, dispatch, reading apps, and devices without a dark setting of their own. Avoid when: People use modern phones and computers: those have a schedule, so offer System and stop there.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/light-dark-switches/by-the-clock.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/light-dark-switches/previews/by-the-clock.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/light-dark-switches/previews/by-the-clock-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/light-dark-switches/by-the-clock.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/light-dark-switches/by-the-clock.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/light-dark-switches/previews/by-the-clock.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/light-dark-switches/previews/by-the-clock-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/light-dark-switches/by-the-clock.html)
 
 ### 5. Dark app, light page (`dark-app-light-page`)
 
 The app goes dark but the document stays white, with a switch of its own. Best for: Editors for invoices, quotes, letters, emails and slides: anything others will see on white. Avoid when: Nothing is printed or sent. Then one switch for everything is simpler.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/light-dark-switches/dark-app-light-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/light-dark-switches/previews/dark-app-light-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/light-dark-switches/previews/dark-app-light-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/light-dark-switches/dark-app-light-page.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/light-dark-switches/dark-app-light-page.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/light-dark-switches/previews/dark-app-light-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/light-dark-switches/previews/dark-app-light-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/settings/light-dark-switches/dark-app-light-page.html)
 
 ## Pitfalls
 
@@ -66,6 +66,6 @@ The app goes dark but the document stays white, with a switch of its own. Best f
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [Footers](https://mj1618.github.io/handfeel-ui-library/index/types/footers.md), [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md), [Profile and account security](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.md), [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [Row density and display settings](https://mj1618.github.io/handfeel-ui-library/index/types/display-density.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md), [Navbars](https://mj1618.github.io/handfeel-ux-library/index/types/navbars.md), [Footers](https://mj1618.github.io/handfeel-ux-library/index/types/footers.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-library/index/types/docs-pages.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages.md), [Menus](https://mj1618.github.io/handfeel-ux-library/index/types/menus.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls.md), [Row density and display settings](https://mj1618.github.io/handfeel-ux-library/index/types/display-density.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-library/index/types/checkboxes-switches.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=light-dark-switches. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/light-dark-switches.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=light-dark-switches. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/light-dark-switches.json

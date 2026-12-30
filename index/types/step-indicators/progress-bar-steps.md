@@ -3,7 +3,7 @@
 
 A bar that fills as you go, with a percentage or the time that is left.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/step-indicators.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/step-indicators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Surveys, quizzes, sign-ups and applications whose number of steps depends on the answers, or that have more than eight.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Hides that the number of steps changed; Thin: 4 to 8 px, also under a phone’s top bar; Any number of steps
 - Costs: Does not say what is coming or how many pages; A percentage is vague; people watch whether it moves; Useless as a way back
 - Seen in: MUI, mobile stepper with progress, for many steps or steps added on the way
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/step-indicators/progress-bar-steps.html (add `?state=first`, `?state=problem`, `?state=many-steps`, `?state=last-step`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/step-indicators/previews/progress-bar-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/step-indicators/previews/progress-bar-steps-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/step-indicators/progress-bar-steps.html (add `?state=first`, `?state=problem`, `?state=many-steps`, `?state=last-step`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/step-indicators/previews/progress-bar-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/step-indicators/previews/progress-bar-steps-phone.jpg)
 
 ## Anatomy
 
@@ -75,7 +75,7 @@ Thin (4 px) directly under the top bar, over the full width, without the line of
 
 ## Also consider
 
-- [Step 2 of 4 text](https://mj1618.github.io/handfeel-ui-library/index/types/step-indicators/step-x-of-y.md): One line of text above the heading: "Step 2 of 4". Nothing else.
-- [Progress and status trackers](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
-- [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
-- Alternative to [Profile completeness meter](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/profile-completeness.md) in Setup checklists: A ring shows how much of your profile is filled in, what to add next and what that brings.
+- [Step 2 of 4 text](https://mj1618.github.io/handfeel-ux-library/index/types/step-indicators/step-x-of-y.md): One line of text above the heading: "Step 2 of 4". Nothing else.
+- [Progress and status trackers](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
+- [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- Alternative to [Profile completeness meter](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/profile-completeness.md) in Setup checklists: A ring shows how much of your profile is filled in, what to add next and what that brings.

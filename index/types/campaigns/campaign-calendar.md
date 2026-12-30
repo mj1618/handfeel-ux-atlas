@@ -3,7 +3,7 @@
 
 All campaigns on a month; drag to move them, and see how many emails one person gets.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/campaigns.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/campaigns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that send several campaigns a month to lists that overlap.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Gaps and crowded weeks show at once; Warns before the same people get too much; Moving a date is one drag
 - Costs: Says little about the email itself; Names have to be short to fit a day; Counting overlaps has to be done per person
 - Seen in: Flodesk, Zoho Campaigns
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/campaigns/campaign-calendar.html (add `?state=too-many`, `?state=campaign-open`, `?state=no-clash`, `?state=one-audience`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/campaigns/previews/campaign-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/campaigns/previews/campaign-calendar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/campaigns/campaign-calendar.html (add `?state=too-many`, `?state=campaign-open`, `?state=no-clash`, `?state=one-audience`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/campaigns/previews/campaign-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/campaigns/previews/campaign-calendar-phone.jpg)
 
 ## Anatomy
 
@@ -81,15 +81,15 @@ A list by week in place of the month, with the count or the warning at the top o
 
 ## The same job elsewhere
 
-- phone: A list by week. Dates are changed in a sheet, not by dragging. See [Calendar on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/calendars-on-phone/)
-- tablet: The whole month, entries dragged with a finger. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/calendars-on-tablet/)
-- tv: The month on the wall of the office, to read only. See [Team calendar on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/calendars-on-tv/component.json): The wall screen of a team: today large, the week beside it. The remote opens another day, then it returns. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/calendars-on-tv/)
+- phone: A list by week. Dates are changed in a sheet, not by dragging. See [Calendar on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/component.json): One day by the hour under a week strip. Hold an event to lift it, and carry it to another time or day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/calendars-on-phone/)
+- tablet: The whole month, entries dragged with a finger. See [Calendar on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/component.json): Jobs without a time wait beside the week. Hold one with one hand and turn the weeks with the other. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/calendars-on-tablet/)
+- tv: The month on the wall of the office, to read only. See [Team calendar on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/calendars-on-tv/component.json): The wall screen of a team: today large, the week beside it. The remote opens another day, then it returns. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/calendars-on-tv/)
 
 ## Also consider
 
-- [Month view](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/month-at-a-glance.md) in Calendars: Four to six weeks as a grid of days, with the names of events in each day.
-- [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
-- [Team and resource planners](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
-- [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
-- Alternative to [Marketing dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/marketing-dashboard.md) in Dashboards: Goals on top, cost beside sales for every channel, then what became of each email.
-- Alternative to [Social media calendar](https://mj1618.github.io/handfeel-ui-library/index/types/post-composers/social-media-calendar.md) in Post and broadcast composers: Weeks or months of posts, one row per network; drag a post to another day.
+- [Month view](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/month-at-a-glance.md) in Calendars: Four to six weeks as a grid of days, with the names of events in each day.
+- [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
+- [Team and resource planners](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
+- [Notification preferences](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
+- Alternative to [Marketing dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/marketing-dashboard.md) in Dashboards: Goals on top, cost beside sales for every channel, then what became of each email.
+- Alternative to [Social media calendar](https://mj1618.github.io/handfeel-ux-library/index/types/post-composers/social-media-calendar.md) in Post and broadcast composers: Weeks or months of posts, one row per network; drag a post to another day.

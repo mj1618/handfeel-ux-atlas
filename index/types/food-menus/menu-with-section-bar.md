@@ -3,7 +3,7 @@
 
 One long page of dishes; a bar of sections stays on top, jumps, and follows your reading.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/food-menus.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/food-menus.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Most restaurants, cafes and takeaways: 15 to 100 dishes in several courses, read on a phone.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People can read through or jump, and always know where they are; Price, allergens and sold out are in the row, without opening it; Works the same on a phone and on a large screen
 - Costs: With more than about 9 sections the bar itself gets long; Small pictures explain unknown food only a little; People who cannot eat something must read every row
 - Seen in: PlugTide digital menu, Owner restaurant websites
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/food-menus/menu-with-section-bar.html (add `?state=searching`, `?state=nothing-found`, `?state=dish-open`, `?state=with-an-order`, `?state=kitchen-closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/food-menus/previews/menu-with-section-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/food-menus/previews/menu-with-section-bar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/menu-with-section-bar.html (add `?state=searching`, `?state=nothing-found`, `?state=dish-open`, `?state=with-an-order`, `?state=kitchen-closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/previews/menu-with-section-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/food-menus/previews/menu-with-section-bar-phone.jpg)
 
 ## Anatomy
 
@@ -76,14 +76,14 @@ One column of rows with an 88 px picture. The bar scrolls sideways and is cut of
 
 ## The same job elsewhere
 
-- kiosk: Sections as large tiles at the side, dishes as cards, for one standing person with a finger. See [Choose a service at a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/selects-on-kiosk/component.json): All choices lie open as large tiles; one touch, at most one more question, and your number is printed. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/selects-on-kiosk/)
+- kiosk: Sections as large tiles at the side, dishes as cards, for one standing person with a finger. See [Choose a service at a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/selects-on-kiosk/component.json): All choices lie open as large tiles; one touch, at most one more question, and your number is printed. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/selects-on-kiosk/)
 - tablet: A tablet that goes round the table: sections at the left, dishes at the right, order always visible.
 - voice: Ask "what mains are there without milk?" and hear three at a time, with prices.
 
 ## Also consider
 
-- [Picture menu](https://mj1618.github.io/handfeel-ui-library/index/types/food-menus/picture-menu.md): Large pictures with name and price, one course at a time; press one to see it full size.
-- [Menu with an allergen filter](https://mj1618.github.io/handfeel-ui-library/index/types/food-menus/hide-what-i-cannot-eat.md): Tick what you do not eat once; each dish then says yes, no and why, or yes with a change.
-- [Menu with sticky categories](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/menu-with-sticky-categories.md) in Product lists and shop filters: Everything on one page in groups. A bar of group names stays on top and jumps.
-- [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
-- Alternative to [One-page printed menu](https://mj1618.github.io/handfeel-ui-library/index/types/food-menus/printed-menu-sheet.md): The whole menu on one sheet without pictures, in columns, quick to read and to print.
+- [Picture menu](https://mj1618.github.io/handfeel-ux-library/index/types/food-menus/picture-menu.md): Large pictures with name and price, one course at a time; press one to see it full size.
+- [Menu with an allergen filter](https://mj1618.github.io/handfeel-ux-library/index/types/food-menus/hide-what-i-cannot-eat.md): Tick what you do not eat once; each dish then says yes, no and why, or yes with a change.
+- [Menu with sticky categories](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/menu-with-sticky-categories.md) in Product lists and shop filters: Everything on one page in groups. A bar of group names stays on top and jumps.
+- [Sidebars](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
+- Alternative to [One-page printed menu](https://mj1618.github.io/handfeel-ux-library/index/types/food-menus/printed-menu-sheet.md): The whole menu on one sheet without pictures, in columns, quick to read and to print.

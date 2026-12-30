@@ -3,7 +3,7 @@
 
 “Thought for 14 seconds” above the answer. Press it to read the steps in between.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Questions with several steps, such as analysis, planning and code, where a wrong turn can be seen
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Waiting has something to read, and a wrong turn is seen early; Afterwards it takes one line; “Answer now” ends the thinking without losing it
 - Costs: It reads like proof and is none: the AI can leave steps out; Long text that most people never open; Can show wrong first ideas, which confuse some readers
 - Seen in: AI Elements (opens while it streams, closes when finished), ChatGPT (steps of longer thinking, described by Nielsen Norman Group), Gemini API (summaries of the thinking)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/how-it-got-there.html (add `?state=thinking`, `?state=open`, `?state=headings-only`, `?state=stopped`, `?state=answered-early`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/how-it-got-there.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/how-it-got-there-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/how-it-got-there.html (add `?state=thinking`, `?state=open`, `?state=headings-only`, `?state=stopped`, `?state=answered-early`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/previews/how-it-got-there.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/previews/how-it-got-there-phone.jpg)
 
 ## Anatomy
 
@@ -86,7 +86,7 @@ The same line, 44 px high, over the full width. Opened, the steps push the answe
 
 ## Also consider
 
-- [Thinking indicator](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/thinking-indicator.md): While you wait, one moving line says what it is doing, with Stop beside it.
-- [Answer with citations](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/stands-on-its-sources.md): Source names stand in the text. Press one to see the exact words it came from.
-- [Tool call card](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/tool-call-card.md) in Agents at work: One line in the chat for each tool the AI used. Open it to see what it sent and what came back.
-- [Agent step log](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/steps-in-plain-words.md) in Agents at work: A list of steps in plain words: done, running now and still to come. Open one to see the work.
+- [Thinking indicator](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/thinking-indicator.md): While you wait, one moving line says what it is doing, with Stop beside it.
+- [Answer with citations](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/stands-on-its-sources.md): Source names stand in the text. Press one to see the exact words it came from.
+- [Tool call card](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work/tool-call-card.md) in Agents at work: One line in the chat for each tool the AI used. Open it to see what it sent and what came back.
+- [Agent step log](https://mj1618.github.io/handfeel-ux-library/index/types/agent-work/steps-in-plain-words.md) in Agents at work: A list of steps in plain words: done, running now and still to come. Open one to see the work.

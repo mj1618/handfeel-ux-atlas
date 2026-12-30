@@ -3,7 +3,7 @@
 
 Says how long ago it was, counts on by itself, and shows the exact time when pressed.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/date-time-text.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Feeds, chats, “last saved”, live status, and lists where everything is recent
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Freshness is clear without any thinking; Short, and nothing to translate between zones
 - Costs: Useless in a print or a screenshot; Vague after a week: 3 weeks ago covers seven days; The exact time takes one more step
 - Seen in: Cloudscape recommends relative time for most cases, with the exact one attached, GitHub’s time element updates the words by itself
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/date-time-text/relative-time.html (add `?state=a-day-later`, `?state=exact-shown`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/date-time-text/previews/relative-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/date-time-text/previews/relative-time-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/date-time-text/relative-time.html (add `?state=a-day-later`, `?state=exact-shown`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/date-time-text/previews/relative-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/date-time-text/previews/relative-time-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ Tap for the popover, there is no hover. The target is 44 px high while the text 
 
 ## Also consider
 
-- [Relative, then the date](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text/relative-then-exact.md): New things say “3 minutes ago”. After a set age, such as 7 days, they show the date.
-- [Exact date and time](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text/exact-date-time.md): The date itself, such as 12 Nov 2026, 9:05 am, written the way the reader’s language does.
-- [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
+- [Relative, then the date](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-text/relative-then-exact.md): New things say “3 minutes ago”. After a set age, such as 7 days, they show the date.
+- [Exact date and time](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-text/exact-date-time.md): The date itself, such as 12 Nov 2026, 9:05 am, written the way the reader’s language does.
+- [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.

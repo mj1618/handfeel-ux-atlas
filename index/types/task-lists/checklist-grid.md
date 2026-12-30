@@ -3,7 +3,7 @@
 
 Customers down the side, the same steps across the top. Tick where they meet.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/task-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: The same 5 to 15 steps for many customers, new staff, shops or month ends.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows who is stuck, and on which step, without opening anything; One step for everybody can be ticked in one go; A new customer brings all steps, people and dates along
 - Costs: More than about 12 steps need groups that fold; Cells have room for one word, so notes sit one press away; On a phone the grid becomes two lists, and the overview is lost
 - Seen in: Moodle, Process Street, Airtable
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/checklist-grid.html (add `?state=one-step`, `?state=many`, `?state=all-done`, `?state=not-saved`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/previews/checklist-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/previews/checklist-grid-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/task-lists/checklist-grid.html (add `?state=one-step`, `?state=many`, `?state=all-done`, `?state=not-saved`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/task-lists/previews/checklist-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/task-lists/previews/checklist-grid-phone.jpg)
 
 ## Anatomy
 
@@ -94,19 +94,19 @@ No grid. A switch at the top picks Customers or Steps. Each is a list with what 
 
 - phone: One step at a time: a list of names to tick down, or one customer with all steps.
 - tablet: The same grid with a narrower first column; More is always visible, and a long press opens the menu too.
-- watch: Only what is due today: one row per customer and step, ticked on the wrist. See [List on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/)
+- watch: Only what is due today: one row per customer and step, ticked on the wrist. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
 
 ## Also consider
 
-- [Live shared checklist](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/shared-list-that-holds-still.md): Several people tick one list at once; rows never move, each tick shows who.
-- [Grouped issue list](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/issue-list.md): One line per task, grouped by status, with every field changed in the row.
-- [Swimlane board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/rows-by-person.md) in Kanban boards: Statuses across, people down. Drop a card in another row to give it to them.
-- [Order list with progress bars](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/progress-in-a-list.md) in Progress and status trackers: Many orders in one list, a small progress bar in each row, late ones first.
-- [Shared onboarding plan](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/shared-between-people.md) in Setup checklists: Every task has a person and a date, and both companies see the same page.
-- [Period close checklist](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/period-close-checklist.md) in Financial reports and ledgers: A list of checks with proof under each, and a lock on the month when all are done.
-- Alternative to [Create project from a template](https://mj1618.github.io/handfeel-ui-library/index/types/task-project-creation/create-project-from-a-template.md) in Create task and create project forms: Pick a template, give one date, and every task gets its day and person before you create it.
-- Alternative to [Checklist template](https://mj1618.github.io/handfeel-ui-library/index/types/inspections/reusable-checklist.md) in Inspections and safety checklists: Write the steps once, with a role and a day each. Start a copy and it gets real dates and people.
-- Alternative to [Inspection schedule with done, due and missed](https://mj1618.github.io/handfeel-ui-library/index/types/inspections/inspection-schedule.md) in Inspections and safety checklists: Places down, weeks across: each mark says done, due or missed, and opens to act on it.
+- [Live shared checklist](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/shared-list-that-holds-still.md): Several people tick one list at once; rows never move, each tick shows who.
+- [Grouped issue list](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/issue-list.md): One line per task, grouped by status, with every field changed in the row.
+- [Swimlane board](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/rows-by-person.md) in Kanban boards: Statuses across, people down. Drop a card in another row to give it to them.
+- [Order list with progress bars](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/progress-in-a-list.md) in Progress and status trackers: Many orders in one list, a small progress bar in each row, late ones first.
+- [Shared onboarding plan](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/shared-between-people.md) in Setup checklists: Every task has a person and a date, and both companies see the same page.
+- [Period close checklist](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/period-close-checklist.md) in Financial reports and ledgers: A list of checks with proof under each, and a lock on the month when all are done.
+- Alternative to [Create project from a template](https://mj1618.github.io/handfeel-ux-library/index/types/task-project-creation/create-project-from-a-template.md) in Create task and create project forms: Pick a template, give one date, and every task gets its day and person before you create it.
+- Alternative to [Checklist template](https://mj1618.github.io/handfeel-ux-library/index/types/inspections/reusable-checklist.md) in Inspections and safety checklists: Write the steps once, with a role and a day each. Start a copy and it gets real dates and people.
+- Alternative to [Inspection schedule with done, due and missed](https://mj1618.github.io/handfeel-ux-library/index/types/inspections/inspection-schedule.md) in Inspections and safety checklists: Places down, weeks across: each mark says done, due or missed, and opens to act on it.
 
 ## Tested by agents, not by people
 

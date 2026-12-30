@@ -3,7 +3,7 @@
 
 Choose a customer and their email, terms and address fill in, each still open to change.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dependent-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Orders, invoices, tickets and bookings, where the customer, product or person is already in your system.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One choice instead of several fields; Shows where each value comes from; An exception needs no change to the customer
 - Costs: Old details on record spread to every order; People trust filled fields and stop checking; A record changed later does not change the orders already made
 - Seen in: Oracle NetSuite (terms of the customer appear on the invoice), ERPNext (fields fetched from a linked document), Most accounting and CRM products when a customer is chosen
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/dependent-fields/autofill-from-record.html (add `?state=nothing-chosen`, `?state=customer-changed`, `?state=missing-on-record`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/dependent-fields/previews/autofill-from-record.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/dependent-fields/previews/autofill-from-record-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/dependent-fields/autofill-from-record.html (add `?state=nothing-chosen`, `?state=customer-changed`, `?state=missing-on-record`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/dependent-fields/previews/autofill-from-record.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/dependent-fields/previews/autofill-from-record-phone.jpg)
 
 ## Anatomy
 
@@ -72,15 +72,15 @@ One column. The source lines stay, since they replace scrolling back to the cust
 
 ## The same job elsewhere
 
-- phone: The chooser takes the whole screen; back in the form the fields are filled. See [Customer picker in a phone app](https://mj1618.github.io/handfeel-ui-library/components/phone/comboboxes-on-phone/component.json): A sheet with your recent customers; search reaches all of them, and your own contacts, one person at a time. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/comboboxes-on-phone/)
+- phone: The chooser takes the whole screen; back in the form the fields are filled. See [Customer picker in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/comboboxes-on-phone/component.json): A sheet with your recent customers; search reaches all of them, and your own contacts, one person at a time. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/comboboxes-on-phone/)
 - kiosk: Scan a member card, then check the details on one screen.
-- tablet: List of customers beside the form. See [Finding a customer at a tablet till](https://mj1618.github.io/handfeel-ui-library/components/tablet/comboboxes-on-tablet/component.json): Ask for the last three digits of a phone number, tap them on big keys, and the customer is on the sale. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/comboboxes-on-tablet/)
+- tablet: List of customers beside the form. See [Finding a customer at a tablet till](https://mj1618.github.io/handfeel-ux-library/components/tablet/comboboxes-on-tablet/component.json): Ask for the last three digits of a phone number, tap them on big keys, and the customer is on the sale. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/comboboxes-on-tablet/)
 - voice: "New order for Bellbird, 14 days, to Brunswick as usual?".
 
 ## Also consider
 
-- [Company lookup that fills the form](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/company-lookup.md) in Search and pick fields: Pick a company from the public register; its number and address fill in.
-- [Prefilled form to check](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/already-filled-in.md) in Form layouts: The form is already filled in. You only check the few doubtful answers.
-- [Copies another field until you edit it](https://mj1618.github.io/handfeel-ui-library/index/types/dependent-fields/copies-until-changed.md): Writes itself from another field as you type there, and stops as soon as you edit it.
-- [Same as above checkbox](https://mj1618.github.io/handfeel-ui-library/index/types/dependent-fields/same-as-checkbox.md): One tick takes over a whole group of answers, such as the delivery address for billing.
-- Alternative to [Linked dropdowns](https://mj1618.github.io/handfeel-ui-library/index/types/dependent-fields/linked-dropdowns.md): The second list waits for the first, then shows only what fits.
+- [Company lookup that fills the form](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/company-lookup.md) in Search and pick fields: Pick a company from the public register; its number and address fill in.
+- [Prefilled form to check](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/already-filled-in.md) in Form layouts: The form is already filled in. You only check the few doubtful answers.
+- [Copies another field until you edit it](https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields/copies-until-changed.md): Writes itself from another field as you type there, and stops as soon as you edit it.
+- [Same as above checkbox](https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields/same-as-checkbox.md): One tick takes over a whole group of answers, such as the delivery address for billing.
+- Alternative to [Linked dropdowns](https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields/linked-dropdowns.md): The second list waits for the first, then shows only what fits.

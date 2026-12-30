@@ -3,7 +3,7 @@
 
 A small linked line of news above the headline, with a tag and an arrow.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Launches, new opening days and new versions on a home page
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Read first, costs one line; Shows that the firm is alive; Leads the few who care, the rest go on to the headline
 - Costs: Takes attention from the headline; Looks abandoned when it is old; Room for about seven words
 - Seen in: Linear (“Introducing the new Linear”), Primer Brand (EyebrowBanner), Untitled UI (badge groups)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/quick-contact-marks/announcement-pill.html (add `?state=read`, `?state=no-news`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/quick-contact-marks/previews/announcement-pill.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/quick-contact-marks/previews/announcement-pill-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/quick-contact-marks/announcement-pill.html (add `?state=read`, `?state=no-news`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/quick-contact-marks/previews/announcement-pill.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/quick-contact-marks/previews/announcement-pill-phone.jpg)
 
 ## Anatomy
 
@@ -65,10 +65,10 @@ Centred above the headline, 44 px high, wraps to two lines.
 
 - phone: The same, above the headline; two lines at most.
 - email: The first line above the picture, linked.
-- app: A “what is new” entry inside the product. See [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md): Show people what is new, and take them to it.
+- app: A “what is new” entry inside the product. See [Notification centres](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres.md): Show people what is new, and take them to it.
 
 ## Also consider
 
-- [Announcement bar](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/announcement-bar.md) in Promotion and sale sections: One line above the header on every page, with an arrow to the next message.
-- [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
-- [Changelog and release pages](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages.md): See what changed, whether it matters to me, and what I have to do.
+- [Announcement bar](https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections/announcement-bar.md) in Promotion and sale sections: One line above the header on every page, with an arrow to the next message.
+- [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
+- [Changelog and release pages](https://mj1618.github.io/handfeel-ux-library/index/types/changelog-pages.md): See what changed, whether it matters to me, and what I have to do.

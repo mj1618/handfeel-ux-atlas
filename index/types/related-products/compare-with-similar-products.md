@@ -3,7 +3,7 @@
 
 A table with this product first and three similar ones beside it, line by line.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/related-products.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/related-products.md
 Rebuild it with the product's own components. 
 
 - Best for: Things chosen by figures, with near relatives in the range: tools, appliances, laptops, mattresses, plans.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers "is a smaller one enough?" without opening four pages; Shows cheaper options too, which earns trust; Differences are worked out, so nobody does sums
 - Costs: Needs the same clean facts for every product; Long, and only two columns fit on a phone; Can make a decided buyer hesitate
 - Seen in: Amazon (Compare with similar items)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/compare-with-similar-products.html (add `?state=only-differences`, `?state=sold-out`, `?state=other-product`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/previews/compare-with-similar-products.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/previews/compare-with-similar-products-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/related-products/compare-with-similar-products.html (add `?state=only-differences`, `?state=sold-out`, `?state=other-product`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/related-products/previews/compare-with-similar-products.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/related-products/previews/compare-with-similar-products-phone.jpg)
 
 ## Anatomy
 
@@ -72,18 +72,18 @@ This product stays at the left and one other stands beside it. Buttons above the
 
 ## The same job elsewhere
 
-- phone: Two columns: this one fixed, the other changed with a press. See [Two-item comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/two-with-a-swipe.md) in Comparisons: Two stay on screen; swipe or press a name to change either one.
+- phone: Two columns: this one fixed, the other changed with a press. See [Two-item comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/two-with-a-swipe.md) in Comparisons: Two stay on screen; swipe or press a name to change either one.
 - tablet: Three columns upright, four when wide.
 - tv: Two products side by side with five facts. Left and right change the second one.
 - voice: Differences only: "The smaller one is 40 dollars less, 700 grams lighter, and cuts thinner branches".
 
 ## Also consider
 
-- [Recommendation row](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/recommendation-row.md): A row of product cards under the page, with a heading that says why they are there.
-- [Comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
-- [Two-item comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/two-with-a-swipe.md) in Comparisons: Two stay on screen; swipe or press a name to change either one.
-- [Product list with specs](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/rows-with-facts.md) in Product lists and shop filters: One product per row, the same facts in columns. Tick a few to compare them.
-- [Shortlist comparison page](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/shortlist-comparison-page.md) in Saved items and wish list pages: Saved things of one kind stand side by side, with the facts that decide in rows.
+- [Recommendation row](https://mj1618.github.io/handfeel-ux-library/index/types/related-products/recommendation-row.md): A row of product cards under the page, with a heading that says why they are there.
+- [Comparison table](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
+- [Two-item comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/two-with-a-swipe.md) in Comparisons: Two stay on screen; swipe or press a name to change either one.
+- [Product list with specs](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/rows-with-facts.md) in Product lists and shop filters: One product per row, the same facts in columns. Tick a few to compare them.
+- [Shortlist comparison page](https://mj1618.github.io/handfeel-ux-library/index/types/saved-items-pages/shortlist-comparison-page.md) in Saved items and wish list pages: Saved things of one kind stand side by side, with the facts that decide in rows.
 
 ## Tested by agents, not by people
 

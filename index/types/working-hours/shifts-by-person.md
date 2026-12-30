@@ -3,7 +3,7 @@
 
 People down, days across: press a cell to change a shift, for one day or every week.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/working-hours.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/working-hours.md
 Rebuild it with the product's own components. 
 
 - Best for: Clinics, salons and support teams where 3 to 30 people work different days.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The whole team and its gaps on one screen; Every second week and single days are visible in the cell; Rooms fit in as rows of their own
 - Costs: Needs a wide screen, so a phone shows one person; Each change needs the answer: this day or every week; Shorter hours for the whole business mean one change per person; The most rules behind it: patterns, exceptions, leave, opening hours
 - Seen in: Square, Fresha, Zenoti
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/shifts-by-person.html (add `?state=edit-shift`, `?state=second-week`, `?state=nobody-to-book`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/previews/shifts-by-person.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/previews/shifts-by-person-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/working-hours/shifts-by-person.html (add `?state=edit-shift`, `?state=second-week`, `?state=nobody-to-book`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/working-hours/previews/shifts-by-person.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/working-hours/previews/shifts-by-person-phone.jpg)
 
 ## Anatomy
 
@@ -81,17 +81,17 @@ One person at a time: a menu with the names, then seven rows with date and hours
 
 - phone: For staff: my shifts as a list of days, with swap and time off on each.
 - tablet: The table with names that stay, and a shift that is dragged to another person.
-- watch: My next shift, when it starts and who else is on. See [Calendar on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/calendars-on-watch/component.json): Opens at your next event, with the free time around it. The crown goes event by event, today and on. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/calendars-on-watch/)
+- watch: My next shift, when it starts and who else is on. See [Calendar on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/calendars-on-watch/component.json): Opens at your next event, with the free time around it. The crown goes event by event, today and on. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/calendars-on-watch/)
 - tv: Who is on today, on the screen in the staff room.
 
 ## Also consider
 
-- [Weekly hours form](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/rows-per-day.md): Seven rows with opening and closing times, breaks, and copy to other days.
-- [Special hours and holidays](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/days-that-differ.md): A list of single days that differ from the week, with the visits already booked on them.
-- [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md): See what is on which day, find a gap, and move things.
-- Alternative to [Bookable services](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/bookable-services.md): A list of what people can book, each with length, price and a switch, beside what customers see.
-- Alternative to [Weekly roster grid](https://mj1618.github.io/handfeel-ui-library/index/types/rosters/weekly-roster-grid.md) in Shift rosters: A row per person, a column per day. Type 7-3 in a field to give somebody a shift.
-- Alternative to [Time zone planner](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/hour-that-suits-all-zones.md) in Team and resource planners: Everyone’s day as a bar of 24 hours, stacked. One handle moves all clocks to find an hour that suits.
+- [Weekly hours form](https://mj1618.github.io/handfeel-ux-library/index/types/working-hours/rows-per-day.md): Seven rows with opening and closing times, breaks, and copy to other days.
+- [Special hours and holidays](https://mj1618.github.io/handfeel-ux-library/index/types/working-hours/days-that-differ.md): A list of single days that differ from the week, with the visits already booked on them.
+- [Calendars](https://mj1618.github.io/handfeel-ux-library/index/types/calendars.md): See what is on which day, find a gap, and move things.
+- Alternative to [Bookable services](https://mj1618.github.io/handfeel-ux-library/index/types/working-hours/bookable-services.md): A list of what people can book, each with length, price and a switch, beside what customers see.
+- Alternative to [Weekly roster grid](https://mj1618.github.io/handfeel-ux-library/index/types/rosters/weekly-roster-grid.md) in Shift rosters: A row per person, a column per day. Type 7-3 in a field to give somebody a shift.
+- Alternative to [Time zone planner](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/hour-that-suits-all-zones.md) in Team and resource planners: Everyone’s day as a bar of 24 hours, stacked. One handle moves all clocks to find an hour that suits.
 
 ## Tested by agents, not by people
 

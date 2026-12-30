@@ -3,7 +3,7 @@
 
 A dialog shows the picture as it will be saved, with a choice of picture, PDF or data.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/chart-cards.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products whose charts end up in slides, documents and messages
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No surprise: the preview is the file; Title, period and source go with it; Copying saves the way through the downloads folder
 - Costs: The chart has to be drawn a second time for paper; A picture is out of date the next day; Three more decisions than a single download
 - Seen in: Metabase, Highcharts, Our World in Data
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/chart-cards/export-the-chart.html (add `?state=closed`, `?state=pdf`, `?state=data`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/chart-cards/previews/export-the-chart.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/chart-cards/previews/export-the-chart-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/chart-cards/export-the-chart.html (add `?state=closed`, `?state=pdf`, `?state=data`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-cards/previews/export-the-chart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-cards/previews/export-the-chart-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ A sheet from the bottom, preview on top, the two buttons side by side at the thu
 
 ## Also consider
 
-- [Imports and exports](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
-- [Chart card with title and menu](https://mj1618.github.io/handfeel-ui-library/index/types/chart-cards/card-with-title-and-menu.md): Title and period at the top left, one menu at the top right, and the chart below.
-- Alternative to [Export with preview](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/export-with-preview.md) in Imports and exports: The finished picture or page on the left; file type, size and quality beside it.
+- [Imports and exports](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
+- [Chart card with title and menu](https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards/card-with-title-and-menu.md): Title and period at the top left, one menu at the top right, and the chart below.
+- Alternative to [Export with preview](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/export-with-preview.md) in Imports and exports: The finished picture or page on the left; file type, size and quality beside it.

@@ -3,7 +3,7 @@
 
 A list of reported posts, each with the reason, the writer’s past, Keep and Remove.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/content-moderation.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-moderation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams with daily reports, most of them clear: spam, insults, wrong place.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Clear cases take one press or one key; Same spam from one sender goes in one go; You see how long people have waited
 - Costs: Shows the post without its thread; Speed invites wrong removals; Needs a rule for who takes what
 - Seen in: Discourse, Reddit
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/content-moderation/moderation-queue.html (add `?state=selected`, `?state=decided`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/content-moderation/previews/moderation-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/content-moderation/previews/moderation-queue-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/content-moderation/moderation-queue.html (add `?state=selected`, `?state=decided`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/content-moderation/previews/moderation-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/content-moderation/previews/moderation-queue-phone.jpg)
 
 ## Anatomy
 
@@ -72,15 +72,15 @@ The buttons stand under each post, Keep and Remove as wide as the screen allows.
 
 ## The same job elsewhere
 
-- phone: Swipe right to keep, left to remove, with buttons below for the same. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/)
-- desktop: In a live chat: drag the message further for a harder step. See [Drag-Distance Chat Moderation](https://mj1618.github.io/handfeel-ui-library/components/desktop/drag-severity-moderation/component.json): Grab a chat message and drag: a little deletes it, further times the person out for longer, all the way bans them. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/drag-severity-moderation/)
+- phone: Swipe right to keep, left to remove, with buttons below for the same. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
+- desktop: In a live chat: drag the message further for a harder step. See [Drag-Distance Chat Moderation](https://mj1618.github.io/handfeel-ux-library/components/desktop/drag-severity-moderation/component.json): Grab a chat message and drag: a little deletes it, further times the person out for longer, all the way bans them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/drag-severity-moderation/)
 - watch: Only a count and “waiting longest”, never a decision.
-- tablet: List at the left, the post in its thread at the right. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/mail-inbox-on-tablet/)
+- tablet: List at the left, the post in its thread at the right. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/)
 
 ## Also consider
 
-- [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
-- [Shared queue with claim](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/take-the-next.md) in Work queues and triage: A team works from one list. Take one, and your name on it tells the others.
-- [Moderation case page](https://mj1618.github.io/handfeel-ui-library/index/types/content-moderation/moderation-case-page.md): One reported post with its thread, all reports, the person’s past and the rule beside it.
-- [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
-- Alternative to [Approve before publishing](https://mj1618.github.io/handfeel-ui-library/index/types/content-moderation/approve-before-publishing.md): Posts wait, seen only by their writer and the team, until somebody publishes them.
+- [One-at-a-time review](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- [Shared queue with claim](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/take-the-next.md) in Work queues and triage: A team works from one list. Take one, and your name on it tells the others.
+- [Moderation case page](https://mj1618.github.io/handfeel-ux-library/index/types/content-moderation/moderation-case-page.md): One reported post with its thread, all reports, the person’s past and the rule beside it.
+- [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
+- Alternative to [Approve before publishing](https://mj1618.github.io/handfeel-ux-library/index/types/content-moderation/approve-before-publishing.md): Posts wait, seen only by their writer and the team, until somebody publishes them.

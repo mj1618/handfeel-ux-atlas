@@ -3,7 +3,7 @@
 
 Rows grouped under their status, each with a button for the next step.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/index-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/index-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Working through a day: four to six clear states, each with one usual next step
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The page reads as a list of what to do, from top to bottom; The usual step is one press, without opening anything; An empty section is news too: nothing waits for stock
 - Costs: Sorting works only inside a section: the largest order of all is hard to find; Late orders are spread over the sections, only counted in the heads; Long: about 30 rows before the last section; You decide the order of the sections for everybody; No ticks here: a whole pile cannot be given to somebody else in one go
 - Seen in: Linear (issue lists grouped by status, with counts), Notion databases (grouped by a property)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/sections-by-status.html (add `?state=section-folded`, `?state=section-empty`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/previews/sections-by-status.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/previews/sections-by-status-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/index-pages/sections-by-status.html (add `?state=section-folded`, `?state=section-empty`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/index-pages/previews/sections-by-status.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/index-pages/previews/sections-by-status-phone.jpg)
 
 ## Anatomy
 
@@ -89,20 +89,20 @@ Under the search box a line of section names with counts sticks to the top and s
 
 ## The same job elsewhere
 
-- phone: Sections with sticky names; a swipe does the usual step, and the button stays for those who do not swipe. See [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- phone: Sections with sticky names; a swipe does the usual step, and the button stays for those who do not swipe. See [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
 - tablet: As on a desk. In portrait the person goes under the contact.
-- watch: One section, the one that is yours, with its step at the end of each record. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/)
-- tv: The sections side by side on the warehouse wall, without buttons. See [Wall display dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
+- watch: One section, the one that is yours, with its step at the end of each record. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/)
+- tv: The sections side by side on the warehouse wall, without buttons. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 
 ## Also consider
 
-- [Table with grouped rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
-- [Order list by next action](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/by-next-step.md) in Orders and dispatch: Orders are sorted by what they need next, with one button per row for that step.
-- [Kanban board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
-- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
-- Alternative to [Upcoming and past list](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/upcoming-and-past-list.md) in My bookings and trips pages: Tabs for coming up, past and cancelled. One row per booking, grouped by date.
-- Alternative to [Table, board and calendar switcher](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-board-and-calendar-switcher.md): Show the same filtered records as a table, a board or a calendar.
-- Alternative to [Open orders first, then past orders](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/open-orders-then-past.md) in Order history pages: Orders on the way are big with their steps; finished ones are short rows below.
+- [Table with grouped rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
+- [Order list by next action](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/by-next-step.md) in Orders and dispatch: Orders are sorted by what they need next, with one button per row for that step.
+- [Kanban board](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
+- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
+- Alternative to [Upcoming and past list](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/upcoming-and-past-list.md) in My bookings and trips pages: Tabs for coming up, past and cancelled. One row per booking, grouped by date.
+- Alternative to [Table, board and calendar switcher](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/table-board-and-calendar-switcher.md): Show the same filtered records as a table, a board or a calendar.
+- Alternative to [Open orders first, then past orders](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages/open-orders-then-past.md) in Order history pages: Orders on the way are big with their steps; finished ones are short rows below.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Pins close together become one circle with their number; press it to zoom in.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/map-parts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/map-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: 50 to many thousands of places on one map.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows where most places are; Nothing hidden under something else; Fast with thousands of places
 - Costs: Single places need one or two more presses; A circle stands between places, not on one; Groups change with every zoom step
 - Seen in: Apple Maps, MapLibre GL JS
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/map-parts/marker-clusters.html (add `?state=zoomed-in`, `?state=same-address`, `?state=filtered`, `?state=nothing`, `?state=two-thousand`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/map-parts/previews/marker-clusters.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/map-parts/previews/marker-clusters-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/marker-clusters.html (add `?state=zoomed-in`, `?state=same-address`, `?state=filtered`, `?state=nothing`, `?state=two-thousand`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/previews/marker-clusters.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/map-parts/previews/marker-clusters-phone.jpg)
 
 ## Anatomy
 
@@ -77,7 +77,7 @@ The same. Two circles never stand closer than a finger, because the grouping dis
 
 ## Also consider
 
-- [Price pins](https://mj1618.github.io/handfeel-ui-library/index/types/map-parts/price-pins.md): Each pin is a label with its price, so people compare without opening.
-- [Choropleth map](https://mj1618.github.io/handfeel-ui-library/index/types/maps/areas-by-value.md) in Maps and locations: Districts are shaded by a figure, and a ranking beside the map says the same.
-- [Split list and map](https://mj1618.github.io/handfeel-ui-library/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
-- Alternative to [Map pin](https://mj1618.github.io/handfeel-ui-library/index/types/map-parts/map-pins.md): A pin marks each place, with a dot, number, icon, picture or name.
+- [Price pins](https://mj1618.github.io/handfeel-ux-library/index/types/map-parts/price-pins.md): Each pin is a label with its price, so people compare without opening.
+- [Choropleth map](https://mj1618.github.io/handfeel-ux-library/index/types/maps/areas-by-value.md) in Maps and locations: Districts are shaded by a figure, and a ranking beside the map says the same.
+- [Split list and map](https://mj1618.github.io/handfeel-ux-library/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
+- Alternative to [Map pin](https://mj1618.github.io/handfeel-ux-library/index/types/map-parts/map-pins.md): A pin marks each place, with a dot, number, icon, picture or name.

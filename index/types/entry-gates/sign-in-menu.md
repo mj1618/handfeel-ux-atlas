@@ -3,7 +3,7 @@
 
 The Sign in button opens a short list of services, each with a line about it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/entry-gates.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/entry-gates.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banks, telecoms, insurers and suites with two to six separate sign-ins.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press more than a plain sign-in; No page to load; The last used service is on top
 - Costs: Room for about six; Names have to be clear in a few words; People who come from search never see it
 - Seen in: Westpac (“sign in to” button), Banks and telecoms, Software makers with several products
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/entry-gates/sign-in-menu.html (add `?state=closed`, `?state=used-before`, `?state=not-sure`, `?state=chosen`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/entry-gates/previews/sign-in-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/entry-gates/previews/sign-in-menu-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/sign-in-menu.html (add `?state=closed`, `?state=used-before`, `?state=not-sure`, `?state=chosen`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/previews/sign-in-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/entry-gates/previews/sign-in-menu-phone.jpg)
 
 ## Anatomy
 
@@ -77,7 +77,7 @@ The list comes up from the bottom as a sheet, with rows of at least 56 px. The b
 
 ## Also consider
 
-- [All sign-in options on one page](https://mj1618.github.io/handfeel-ui-library/index/types/entry-gates/sign-in-options-page.md): A page lists every service, grouped by kind of customer, with a line about each.
-- [Email-first sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/email-first.md) in Sign-in: Type your email first, then get the right next step: password, SSO or sign-up.
-- [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md): See where you are and get to the main pages, search and your account.
-- [Workspace picker page](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/picker-page.md) in Account and workspace switchers: After sign-in, a full page asks which company to open.
+- [All sign-in options on one page](https://mj1618.github.io/handfeel-ux-library/index/types/entry-gates/sign-in-options-page.md): A page lists every service, grouped by kind of customer, with a line about each.
+- [Email-first sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/email-first.md) in Sign-in: Type your email first, then get the right next step: password, SSO or sign-up.
+- [Navbars](https://mj1618.github.io/handfeel-ux-library/index/types/navbars.md): See where you are and get to the main pages, search and your account.
+- [Workspace picker page](https://mj1618.github.io/handfeel-ux-library/index/types/switchers/picker-page.md) in Account and workspace switchers: After sign-in, a full page asks which company to open.

@@ -3,7 +3,7 @@
 
 A quiet line under the title says when the page was changed and last checked.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/content-freshness.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-freshness.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every article, policy, help page and price that people read rather than work in.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everybody understands it; Costs one line; Two dates tell “changed” from “still right”
 - Costs: The reader has to judge what is too old; Easily overlooked; A date alone does not say what changed
 - Seen in: NHS, Wikipedia, Most documentation sites
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/content-freshness/last-updated-date.html (add `?state=today`, `?state=old`, `?state=unknown`, `?state=history`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/content-freshness/previews/last-updated-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/content-freshness/previews/last-updated-date-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/content-freshness/last-updated-date.html (add `?state=today`, `?state=old`, `?state=unknown`, `?state=history`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/content-freshness/previews/last-updated-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/content-freshness/previews/last-updated-date-phone.jpg)
 
 ## Anatomy
 
@@ -74,7 +74,7 @@ The dates wrap onto their own lines. The list of changes comes up from the botto
 
 ## Also consider
 
-- [Verified badge with an end date](https://mj1618.github.io/handfeel-ui-library/index/types/content-freshness/verified-badge.md): Someone vouches for the page until a set date, and the badge shows in lists too.
-- [Record history panel](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/record-history-panel.md) in Change history and audit logs: A panel beside the record lists each save: who, when, and every old and new value.
-- [Dates and times as text](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text.md): Show when something happened or will happen, so it is understood at once.
-- [Article and blog post pages](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
+- [Verified badge with an end date](https://mj1618.github.io/handfeel-ux-library/index/types/content-freshness/verified-badge.md): Someone vouches for the page until a set date, and the badge shows in lists too.
+- [Record history panel](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/record-history-panel.md) in Change history and audit logs: A panel beside the record lists each save: who, when, and every old and new value.
+- [Dates and times as text](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-text.md): Show when something happened or will happen, so it is understood at once.
+- [Article and blog post pages](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.

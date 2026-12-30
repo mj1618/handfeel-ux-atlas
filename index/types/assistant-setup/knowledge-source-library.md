@@ -3,7 +3,7 @@
 
 A table of everything the assistant reads, and the questions it could not answer.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Assistants that answer from help pages, files and prices that change.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Old, unread and conflicting sources stand out; Gaps are ranked by how often people asked; Anyone who knows the answer can fill a gap in a minute
 - Costs: Needs somebody who looks at it each week; Short answers pile up and overlap with the help pages; Does not show whether an answer was worded well
 - Seen in: Intercom, Microsoft Copilot Studio
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/knowledge-source-library.html (add `?state=source-open`, `?state=questions`, `?state=writing`, `?state=all-answered`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/previews/knowledge-source-library.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/previews/knowledge-source-library-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/knowledge-source-library.html (add `?state=source-open`, `?state=questions`, `?state=writing`, `?state=all-answered`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/previews/knowledge-source-library.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/previews/knowledge-source-library-phone.jpg)
 
 ## Anatomy
 
@@ -75,12 +75,12 @@ Rows become cards: name, state, who, date, use. The drawer fills the screen. The
 
 ## The same job elsewhere
 
-- phone: Best for the second tab: one unanswered question at a time, answered by typing or speaking. See [Record page on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/record-pages-on-phone/component.json): One job with its next step in a button under the thumb. After a call, one tap says what the customer answered. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/record-pages-on-phone/)
-- tablet: List of sources at the left, the text it reads at the right. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/)
+- phone: Best for the second tab: one unanswered question at a time, answered by typing or speaking. See [Record page on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/record-pages-on-phone/component.json): One job with its next step in a button under the thumb. After a call, one tap says what the customer answered. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/record-pages-on-phone/)
+- tablet: List of sources at the left, the text it reads at the right. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/)
 
 ## Also consider
 
-- [Settings with a test chat](https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup/settings-with-test-chat.md): Settings on the left, a chat on the right that already uses them.
-- [Verified pages with owners](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/verified-knowledge-pages.md) in Team wiki pages: A bar on each page says who checked it and when. Old pages go back to their owner.
-- [Folder tree with file table](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/folders-and-table.md) in File managers: Folders on the left, the files of the open folder in a table on the right.
-- Alternative to [Fix from a wrong answer](https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup/fix-from-wrong-answer.md): Open a bad answer, see which text or rule caused it, and repair that.
+- [Settings with a test chat](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/settings-with-test-chat.md): Settings on the left, a chat on the right that already uses them.
+- [Verified pages with owners](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages/verified-knowledge-pages.md) in Team wiki pages: A bar on each page says who checked it and when. Old pages go back to their owner.
+- [Folder tree with file table](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/folders-and-table.md) in File managers: Folders on the left, the files of the open folder in a table on the right.
+- Alternative to [Fix from a wrong answer](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/fix-from-wrong-answer.md): Open a bad answer, see which text or rule caused it, and repair that.

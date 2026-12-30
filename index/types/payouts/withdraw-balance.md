@@ -3,7 +3,7 @@
 
 Type how much to take out, pick free or instant, and see what you get before you press.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/payouts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/payouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Creators, freelancers, drivers and sellers who take money out when they need it.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People choose the day themselves; Fee and arrival stand beside the choice; Money that is not ready is explained, not hidden
 - Costs: One more job to remember; Many small transfers in the books; Instant transfers need limits and fraud checks
 - Seen in: Stripe, Etsy, eBay, Airbnb
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/payouts/withdraw-balance.html (add `?state=instant`, `?state=too-much`, `?state=nothing-ready`, `?state=limit-reached`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/payouts/previews/withdraw-balance.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/payouts/previews/withdraw-balance-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/payouts/withdraw-balance.html (add `?state=instant`, `?state=too-much`, `?state=nothing-ready`, `?state=limit-reached`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/payouts/previews/withdraw-balance.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/payouts/previews/withdraw-balance-phone.jpg)
 
 ## Anatomy
 
@@ -80,6 +80,6 @@ One column as on the desktop. The number keyboard opens for the amount, the butt
 
 ## Also consider
 
-- [Payout schedule settings](https://mj1618.github.io/handfeel-ui-library/index/types/payouts/payout-schedule-settings.md): Choose daily, weekly, monthly or by hand, and see your next three payout dates change.
-- [Payouts overview page](https://mj1618.github.io/handfeel-ui-library/index/types/payouts/payouts-overview-page.md): The payout on its way, with amount and arrival day, then what is still held and why.
-- [One-page transfer form](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen/one-page-transfer-form.md) in Banking: accounts, payments and cards: All fields on one page, with the balance after and the arrival time beside them.
+- [Payout schedule settings](https://mj1618.github.io/handfeel-ux-library/index/types/payouts/payout-schedule-settings.md): Choose daily, weekly, monthly or by hand, and see your next three payout dates change.
+- [Payouts overview page](https://mj1618.github.io/handfeel-ux-library/index/types/payouts/payouts-overview-page.md): The payout on its way, with amount and arrival day, then what is still held and why.
+- [One-page transfer form](https://mj1618.github.io/handfeel-ux-library/index/types/banking-screen/one-page-transfer-form.md) in Banking: accounts, payments and cards: All fields on one page, with the balance after and the arrival time beside them.

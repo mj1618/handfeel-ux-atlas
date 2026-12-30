@@ -3,7 +3,7 @@
 
 Who comes and who books are asked apart, and you choose who gets the reminder.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/booking-forms.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/booking-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics, dentists, classes, tutors, care and travel: anywhere parents, partners, carers or assistants book.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The right name at the desk, the right phone for the reminder; Children and people without a phone are covered; A plain list shows who will get what before booking
 - Costs: A longer form with two people in it; People can mix up the two names; Another person’s number needs care with privacy
 - Seen in: Bookwhen
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/booking-forms/for-somebody-else.html (add `?state=for-me`, `?state=a-child`, `?state=both-get-the-reminder`, `?state=something-missing`, `?state=booked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/booking-forms/previews/for-somebody-else.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/booking-forms/previews/for-somebody-else-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-forms/for-somebody-else.html (add `?state=for-me`, `?state=a-child`, `?state=both-get-the-reminder`, `?state=something-missing`, `?state=booked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-forms/previews/for-somebody-else.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-forms/previews/for-somebody-else-phone.jpg)
 
 ## Anatomy
 
@@ -84,9 +84,9 @@ One column: time, who for, who comes, you, reminder. "What happens next" stands 
 
 ## Also consider
 
-- [Booking details form with the time held](https://mj1618.github.io/handfeel-ui-library/index/types/booking-forms/details-with-time-held.md): Name, contact and a few questions beside the chosen time, with how long it is kept for you.
-- [Name, title, email, username and web address fields](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields.md): Give your name and addresses without being turned away or making a typo.
-- [My bookings and trips pages](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages.md): See what I have booked, get there, and change it if I must.
-- Alternative to [Main guest only](https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details/main-guest-only.md) in Traveller details and places: One name, an email and a phone. The other guests are counted, not named.
-- Alternative to [Attendee names on each ticket](https://mj1618.github.io/handfeel-ui-library/index/types/ticket-pickers/name-on-each-ticket.md) in Ticket type and quantity pickers: Each ticket is a line for a name. Fill it in now, later, or send a link.
-- Alternative to [Family sign-up for a season](https://mj1618.github.io/handfeel-ui-library/index/types/ways-to-give/family-season-sign-up.md) in Donation pages and forms: Add each person first, then tick what each one does. The family price adds up beside it.
+- [Booking details form with the time held](https://mj1618.github.io/handfeel-ux-library/index/types/booking-forms/details-with-time-held.md): Name, contact and a few questions beside the chosen time, with how long it is kept for you.
+- [Name, title, email, username and web address fields](https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields.md): Give your name and addresses without being turned away or making a typo.
+- [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages.md): See what I have booked, get there, and change it if I must.
+- Alternative to [Main guest only](https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details/main-guest-only.md) in Traveller details and places: One name, an email and a phone. The other guests are counted, not named.
+- Alternative to [Attendee names on each ticket](https://mj1618.github.io/handfeel-ux-library/index/types/ticket-pickers/name-on-each-ticket.md) in Ticket type and quantity pickers: Each ticket is a line for a name. Fill it in now, later, or send a link.
+- Alternative to [Family sign-up for a season](https://mj1618.github.io/handfeel-ux-library/index/types/ways-to-give/family-season-sign-up.md) in Donation pages and forms: Add each person first, then tick what each one does. The family price adds up beside it.

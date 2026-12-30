@@ -3,7 +3,7 @@
 
 At your next visit it shows what changed, old beside new, and until when you can wait.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with accounts, when a change in the terms needs a new yes
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Three changes are read, a full text is not; People can finish their work first; A no has a clear and fair way out
 - Costs: Stands between people and their work; Somebody must write the changes in plain words; Two versions of the terms count for a while
 - Seen in: Microsoft Entra terms of use (asks again), GitHub (30 days of notice for important changes)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/terms-consent/terms-have-changed.html (add `?state=later`, `?state=last-day`, `?state=not-agreed`, `?state=closing`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/terms-consent/previews/terms-have-changed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/terms-consent/previews/terms-have-changed-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/terms-have-changed.html (add `?state=later`, `?state=last-day`, `?state=not-agreed`, `?state=closing`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/previews/terms-have-changed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/previews/terms-have-changed-phone.jpg)
 
 ## Anatomy
 
@@ -73,11 +73,11 @@ A sheet from the bottom that scrolls, with the buttons fixed at its foot.
 ## The same job elsewhere
 
 - phone: The same sheet at the first start after the notice.
-- email: The same changes by email, with the date and a link to answer. See [Payment failed or expiry warning](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/deadline-warning-email.md) in Transactional emails: Says what stops and on which day, what keeps working, and the one way to fix it.
+- email: The same changes by email, with the date and a link to answer. See [Payment failed or expiry warning](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/deadline-warning-email.md) in Transactional emails: Says what stops and on which day, what keeps working, and the one way to fix it.
 - TV: A QR code to answer on the phone, and Later.
 
 ## Also consider
 
-- [Policy changes page](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/policy-changes-page.md) in Legal and policy pages: Shows only what changed, old wording beside new, and asks you to agree.
-- [Required action banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
-- [Planned maintenance banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
+- [Policy changes page](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages/policy-changes-page.md) in Legal and policy pages: Shows only what changed, old wording beside new, and asks you to agree.
+- [Required action banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
+- [Planned maintenance banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.

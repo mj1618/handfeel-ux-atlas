@@ -3,7 +3,7 @@
 
 A button that stays on top clears the screen at once and opens a harmless website.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/app-shells.md
 Rebuild it with the product's own components. 
 
 - Best for: Services about violence, health, or reporting wrongdoing, where being seen on the page is a danger
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One press from anywhere, also while typing; The screen is empty before the other site has loaded; Back does not return to the page you left; Tells people honestly what can still be found
 - Costs: What was typed is lost, also after a press by mistake; The visit stays in the browser history, which people do not expect; Takes a bar of 65 to 73 px from every page; A page of explanation before the first question
 - Seen in: GOV.UK Exit this page, NSW Quick exit, Scottish Government Hide this page
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/quick-exit.html (add `?state=two-presses`, `?state=before-you-start`, `?state=how-to-hide`, `?state=check`, `?state=away`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/quick-exit.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/quick-exit-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/app-shells/app-shells/quick-exit.html (add `?state=two-presses`, `?state=before-you-start`, `?state=how-to-hide`, `?state=check`, `?state=away`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/app-shells/app-shells/previews/quick-exit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/app-shells/app-shells/previews/quick-exit-phone.jpg)
 
 ## Anatomy
 
@@ -91,15 +91,15 @@ The button fills the width of the bar, 48 px high in a 65 px bar, so nobody has 
 
 ## The same job elsewhere
 
-- phone: In an app the exit has to replace the last screen and the picture in the app switcher as well. A plain app name and icon help more than the button. See [App layout on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/app-shells-on-phone/component.json): Four places at the thumb and the running job above them. Both fold into one line while you read down a page. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/app-shells-on-phone/)
+- phone: In an app the exit has to replace the last screen and the picture in the app switcher as well. A plain app name and icon help more than the button. See [App layout on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/app-shells-on-phone/component.json): Four places at the thumb and the running job above them. Both fold into one line while you read down a page. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/app-shells-on-phone/)
 - tablet: The button across the top as on a phone, and Shift three times with a keyboard cover.
-- kiosk: Start again in view on every screen, and the screen clears by itself when nobody is there. See [App layout on a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/app-shells-on-kiosk/component.json): Groups at the left, six big choices beside them, and the total with one large button always at the bottom. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/app-shells-on-kiosk/)
+- kiosk: Start again in view on every screen, and the screen clears by itself when nobody is there. See [App layout on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/app-shells-on-kiosk/component.json): Groups at the left, six big choices beside them, and the total with one large button always at the bottom. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/app-shells-on-kiosk/)
 - voice: One neutral word, such as Weather, ends the talk and answers with the weather.
 
 ## Also consider
 
-- [Focus mode layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/one-task-no-distraction.md): The menu disappears until one task is finished or left.
-- [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- [Focus mode layout](https://mj1618.github.io/handfeel-ux-library/index/types/app-shells/one-task-no-distraction.md): The menu disappears until one task is finished or left.
+- [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 
 ## Tested by agents, not by people
 

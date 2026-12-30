@@ -3,7 +3,7 @@
 
 The picture fills the width, one or up to four in a grid, with the text below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/social-posts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/social-posts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, places, food, design, building sites, events: where seeing it is the point.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Understood while scrolling; Several pictures in the height of one; The viewer shows them large with their descriptions
 - Costs: Takes most of a screen; Needs a description from the writer; Pictures are cut to fit the grid
 - Seen in: Mastodon
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/social-posts/picture-post.html (add `?state=viewer`, `?state=not-loaded`, `?state=covered`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-posts/previews/picture-post.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/social-posts/previews/picture-post-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/picture-post.html (add `?state=viewer`, `?state=not-loaded`, `?state=covered`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/previews/picture-post.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/social-posts/previews/picture-post-phone.jpg)
 
 ## Anatomy
 
@@ -82,8 +82,8 @@ Pictures go to the edges of the card. The viewer fills the screen, with the text
 
 ## Also consider
 
-- [Video post](https://mj1618.github.io/handfeel-ui-library/index/types/social-posts/video-post.md): The video plays without sound when it is in view, with captions and the time left.
-- [File viewers, galleries and players](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md): Let someone look closely at a picture, document or recording without downloading it.
-- [Product picture galleries](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries.md): See a product from all sides before buying it.
-- [Masonry picture feed](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/masonry-picture-feed.md) in Feed pages: A wall of pictures in columns; press one to read it, or save it for later.
-- Alternative to [Text post](https://mj1618.github.io/handfeel-ui-library/index/types/social-posts/text-post.md): Person, time and text, cut after six lines, with like, comment and share below.
+- [Video post](https://mj1618.github.io/handfeel-ux-library/index/types/social-posts/video-post.md): The video plays without sound when it is in view, with captions and the time left.
+- [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers.md): Let someone look closely at a picture, document or recording without downloading it.
+- [Product picture galleries](https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries.md): See a product from all sides before buying it.
+- [Masonry picture feed](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds/masonry-picture-feed.md) in Feed pages: A wall of pictures in columns; press one to read it, or save it for later.
+- Alternative to [Text post](https://mj1618.github.io/handfeel-ux-library/index/types/social-posts/text-post.md): Person, time and text, cut after six lines, with like, comment and share below.

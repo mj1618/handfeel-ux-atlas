@@ -3,7 +3,7 @@
 
 Compare the levels, pick one, add who lives with you, and pay for the year.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ways-to-give.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ways-to-give.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Associations, clubs, museums, gyms and community centres with two to four levels.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Benefits and prices stand side by side; Price, dates and renewal stay in view; Household members are added in the same form
 - Costs: Wrong level when people do not see the limit of people; Long cards on a phone
 - Seen in: Chesterfield: a family level with up to four people
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/ways-to-give/membership-join-form.html (add `?state=single`, `?state=concession`, `?state=already-member`, `?state=errors`, `?state=joined`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/ways-to-give/previews/membership-join-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/ways-to-give/previews/membership-join-form-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/ways-to-give/membership-join-form.html (add `?state=single`, `?state=concession`, `?state=already-member`, `?state=errors`, `?state=joined`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/ways-to-give/previews/membership-join-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/ways-to-give/previews/membership-join-form-phone.jpg)
 
 ## Anatomy
 
@@ -74,11 +74,11 @@ The cards stand below each other, and only the chosen one shows its benefits. Th
 ## The same job elsewhere
 
 - phone: The same page in one column. The member card goes into the wallet.
-- kiosk: At the desk: choose a level, pay, and the card is printed. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/sign-in-on-kiosk/)
+- kiosk: At the desk: choose a level, pay, and the card is printed. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/sign-in-on-kiosk/)
 - watch: The member code, large, when you come to the door.
 
 ## Also consider
 
-- [Family sign-up for a season](https://mj1618.github.io/handfeel-ui-library/index/types/ways-to-give/family-season-sign-up.md): Add each person first, then tick what each one does. The family price adds up beside it.
-- [Pricing cards](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
-- [Loyalty points and referrals](https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals.md): See what you have earned, use it, and invite friends for a reward.
+- [Family sign-up for a season](https://mj1618.github.io/handfeel-ux-library/index/types/ways-to-give/family-season-sign-up.md): Add each person first, then tick what each one does. The family price adds up beside it.
+- [Pricing cards](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
+- [Loyalty points and referrals](https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals.md): See what you have earned, use it, and invite friends for a reward.

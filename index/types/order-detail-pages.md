@@ -5,7 +5,7 @@ Look up one past order: where it is, what it cost, and what can still be done.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 6 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: order details, order page, view order, order status page, track my order, single order view, order summary, purchase details, order tracking page.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -32,32 +32,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Status-first order page (`status-first-order`)
 
 The arrival day is the page title, with the steps under it. Items and sums come below. Best for: Most online shops. Half of all visits to an order are about where it is. Avoid when: Most visits are for invoices, or an order usually leaves in three or more parcels.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages/status-first-order.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-detail-pages/previews/status-first-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-detail-pages/previews/status-first-order-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-detail-pages/status-first-order.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages/status-first-order.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/previews/status-first-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/previews/status-first-order-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/status-first-order.html)
 
 ### 2. Order grouped by parcel (`order-by-parcel`)
 
 Each parcel is a block with its own arrival day, steps, items and tracking number. Best for: Shops with several warehouses, back orders, furniture beside small goods, and marketplaces. Avoid when: Nearly every order leaves in one parcel. The status-first page is then shorter.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages/order-by-parcel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-detail-pages/previews/order-by-parcel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-detail-pages/previews/order-by-parcel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-detail-pages/order-by-parcel.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages/order-by-parcel.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/previews/order-by-parcel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/previews/order-by-parcel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/order-by-parcel.html)
 
 ### 3. Order page with item actions (`order-with-item-actions`)
 
 Every item has its own buttons: buy again, return, review, get help, track or cancel. Best for: Shops people buy from often, clothes and marketplaces, where one item is the reason to come back. Avoid when: Orders have thirty lines, or most visits are about the whole order.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages/order-with-item-actions.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-detail-pages/previews/order-with-item-actions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-detail-pages/previews/order-with-item-actions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-detail-pages/order-with-item-actions.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages/order-with-item-actions.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/previews/order-with-item-actions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/previews/order-with-item-actions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/order-with-item-actions.html)
 
 ### 4. Guest order lookup (`guest-order-lookup`)
 
 Type order number and email, then a code from the email. The order opens without an account. Best for: Every shop where people can buy without an account. Avoid when: Everybody has to sign in, or orders hold medical or other very private goods.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages/guest-order-lookup.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-detail-pages/previews/guest-order-lookup.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-detail-pages/previews/guest-order-lookup-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-detail-pages/guest-order-lookup.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages/guest-order-lookup.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/previews/guest-order-lookup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/previews/guest-order-lookup-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/guest-order-lookup.html)
 
 ### 5. Receipt-style order page (`order-as-receipt`)
 
 The page is the receipt on paper: lines, tax, address. Print, save or email it. Best for: Business buyers, wholesale, and orders that are claimed back or filed. Avoid when: People come to follow a parcel. The day is only a small line here.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages/order-as-receipt.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-detail-pages/previews/order-as-receipt.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-detail-pages/previews/order-as-receipt-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-detail-pages/order-as-receipt.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages/order-as-receipt.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/previews/order-as-receipt.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/previews/order-as-receipt-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/order-as-receipt.html)
 
 ### 6. Order timeline with messages (`order-timeline-with-messages`)
 
 Parcels, payments, refunds and messages on one dated list, with a box to write. Best for: Made to order goods, furniture, marketplaces, and business orders that run for weeks. Avoid when: Orders arrive in two days and nobody writes about them.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages/order-timeline-with-messages.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-detail-pages/previews/order-timeline-with-messages.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-detail-pages/previews/order-timeline-with-messages-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-detail-pages/order-timeline-with-messages.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages/order-timeline-with-messages.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/previews/order-timeline-with-messages.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/previews/order-timeline-with-messages-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/order-timeline-with-messages.html)
 
 ## Pitfalls
 
@@ -74,6 +74,6 @@ Parcels, payments, refunds and messages on one dated list, with a box to write. 
 
 ## Often used with it
 
-[My account pages](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md), [Order history pages](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md), [Returns and refunds](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md), [Transactional emails](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md), [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md)
+[My account pages](https://mj1618.github.io/handfeel-ux-library/index/types/customer-account-pages.md), [Order history pages](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-library/index/types/timelines.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=order-detail-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=order-detail-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages.json

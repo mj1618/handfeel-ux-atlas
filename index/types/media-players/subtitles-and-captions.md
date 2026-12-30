@@ -3,7 +3,7 @@
 
 Speech and sounds as words on the video. Choose language, size and background beside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/media-players.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/media-players.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every video in which somebody speaks
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Works without sound, in the train and at the desk; People who hear badly or read another language can follow; The effect of every choice shows at once
 - Costs: Somebody has to write or check the text; Large text covers more of the picture; More choices than most people touch
 - Seen in: YouTube caption options, Netflix Audio and Subtitles, BBC iPlayer
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/subtitles-and-captions.html (add `?state=playing`, `?state=sounds`, `?state=large`, `?state=off`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/previews/subtitles-and-captions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/previews/subtitles-and-captions-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/subtitles-and-captions.html (add `?state=playing`, `?state=sounds`, `?state=large`, `?state=off`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/previews/subtitles-and-captions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/previews/subtitles-and-captions-phone.jpg)
 
 ## Anatomy
 
@@ -75,12 +75,12 @@ The panel stands under the picture, so the words stay in view while choosing. In
 ## The same job elsewhere
 
 - phone: Panel under the picture; the phone has a caption style of its own, use it as the default.
-- tv: A list that rises above the button while the film runs. See [Subtitles and audio on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/selects-on-tv/component.json): Pick subtitles or sound from a list that rises above the button, without stopping the film. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/selects-on-tv/)
+- tv: A list that rises above the button while the film runs. See [Subtitles and audio on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/selects-on-tv/component.json): Pick subtitles or sound from a list that rises above the button, without stopping the film. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/selects-on-tv/)
 - spatial: Words hang near the one who speaks.
 - console: Subtitles in games also show from which side a sound comes.
 
 ## Also consider
 
-- [Accessibility settings](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/accessibility-settings.md) in Settings pages: Text size, contrast, motion and captions, starting from your device, with a live example.
-- [Player with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-transcript.md) in Video and audio pages: Everything that is said stands beside the video. Search it, press a sentence, hear it.
-- [Audio player with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.
+- [Accessibility settings](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/accessibility-settings.md) in Settings pages: Text size, contrast, motion and captions, starting from your device, with a live example.
+- [Player with transcript](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/player-with-transcript.md) in Video and audio pages: Everything that is said stands beside the video. Search it, press a sentence, hear it.
+- [Audio player with transcript](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.

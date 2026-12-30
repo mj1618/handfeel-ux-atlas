@@ -3,7 +3,7 @@
 
 See what is deleted and what stays, confirm, then have 30 days to come back.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/profile-security.md
 Rebuild it with the product's own components. 
 
 - Best for: Accounts people opened by themselves, with personal data in them.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No surprise about what is lost; A copy of the data before it is too late; A wrong or angry decision can be taken back
 - Costs: Data has to be kept and hidden for 30 days; Three screens for something done once; The offers must stay short, or it feels like a trap
 - Seen in: Atlassian (14 days to restore), Google Account (review, download, delete)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/leaving.html (add `?state=copy-ready`, `?state=only-owner`, `?state=confirm`, `?state=waiting`, `?state=back`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/previews/leaving.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/previews/leaving-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/profile-security/leaving.html (add `?state=copy-ready`, `?state=only-owner`, `?state=confirm`, `?state=waiting`, `?state=back`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/profile-security/previews/leaving.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/profile-security/previews/leaving-phone.jpg)
 
 ## Anatomy
 
@@ -84,12 +84,12 @@ The two lists stand one below the other, deleted first. Buttons are full width, 
 
 ## Also consider
 
-- [Scheduled deletion with grace period](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/wait-then-gone.md) in Confirmations and undo: It is erased on a set date, and anyone can stop it until then.
-- [Type to confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/type-its-name.md) in Confirmations and undo: The delete button stays locked until you type the name.
-- [Reassign before delete](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/move-things-first.md) in Confirmations and undo: You choose where the contents go, then it is deleted.
-- [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
-- Alternative to [Download your data](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/download-your-data.md) in Privacy settings and data requests: Tick what you want, see the size and the time, and get an email when the file is ready.
-- Alternative to [Delete all data of a workspace](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/delete-workspace-data.md) in Storage, backups and deletion: Copy first, type the name, 30 days to change your mind, then a certificate.
+- [Scheduled deletion with grace period](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/wait-then-gone.md) in Confirmations and undo: It is erased on a set date, and anyone can stop it until then.
+- [Type to confirm](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/type-its-name.md) in Confirmations and undo: The delete button stays locked until you type the name.
+- [Reassign before delete](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/move-things-first.md) in Confirmations and undo: You choose where the contents go, then it is deleted.
+- [Notification preferences](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
+- Alternative to [Download your data](https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices/download-your-data.md) in Privacy settings and data requests: Tick what you want, see the size and the time, and get an email when the file is ready.
+- Alternative to [Delete all data of a workspace](https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups/delete-workspace-data.md) in Storage, backups and deletion: Copy first, type the name, 30 days to change your mind, then a certificate.
 
 ## Tested by agents, not by people
 

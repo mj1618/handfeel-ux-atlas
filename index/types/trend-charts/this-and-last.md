@@ -3,7 +3,7 @@
 
 This year as a strong line, last year in grey; pointing gives both and the difference.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Figures with seasons: sales, bookings, visits, energy, donations.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers better or worse at a glance; Takes the season out of the question; The running total shows if the year as a whole is ahead
 - Costs: Needs a full earlier period; Unfinished periods and moving holidays need care; Room for only one comparison at a time
 - Seen in: Plausible Analytics
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/this-and-last.html (add `?state=point-read`, `?state=running-total`, `?state=table`, `?state=first-year`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/this-and-last.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/this-and-last-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/trend-charts/this-and-last.html (add `?state=point-read`, `?state=running-total`, `?state=table`, `?state=first-year`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/trend-charts/previews/this-and-last.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/trend-charts/previews/this-and-last-phone.jpg)
 
 ## Anatomy
 
@@ -71,23 +71,23 @@ The two switches share a line, the legend and the menu follow, then the chart at
 
 ## The same job elsewhere
 
-- phone: Hold with one finger to read a day, add a second to measure between two days. See [Two-Finger Range Compare](https://mj1618.github.io/handfeel-ui-library/components/phone/two-finger-range-compare/component.json): Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-finger-range-compare/)
+- phone: Hold with one finger to read a day, add a second to measure between two days. See [Two-Finger Range Compare](https://mj1618.github.io/handfeel-ux-library/components/phone/two-finger-range-compare/component.json): Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-finger-range-compare/)
 - watch: The verdict and the difference in words, with two short lines below.
-- tv: Both lines, the difference large, no menu. See [Wall display dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
+- tv: Both lines, the difference large, no menu. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 - voice: Says it as one sentence: sales are eighteen percent ahead of last year.
 - print: Both years named at the end of their lines, since a legend in colour is lost in black and white.
 
 ## Also consider
 
-- [Line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/single-line.md): One line over time. Point at it, or use the arrow keys, to read a value.
-- [Line chart with range zoom](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/zoom-into-a-stretch.md): A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
-- [Stat with comparison](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
-- [Metric tabs over a chart](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/tiles-switch-the-chart.md) in Figures and stat tiles: Press a number and the large chart below switches to it.
-- [Period comparison picker](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/against-another-period.md) in Date ranges and periods: Two pickers side by side: the period, and the one it is compared with.
-- [Indexed line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/common-start.md): Every line starts at 0% and shows how much it grew since the day you pick.
-- Alternative to [Big number with chart](https://mj1618.github.io/handfeel-ui-library/index/types/chart-cards/figure-over-the-chart.md) in Chart cards: The total and its change stand large on top, with buttons for the period.
-- Alternative to [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/several-named-lines.md): Each line has its name and value at its end; press one to turn the others grey.
-- Alternative to [Combo chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/bars-and-line.md): Bars for one number, a line for another, on the same months, each with its own named scale.
+- [Line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/single-line.md): One line over time. Point at it, or use the arrow keys, to read a value.
+- [Line chart with range zoom](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/zoom-into-a-stretch.md): A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
+- [Stat with comparison](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
+- [Metric tabs over a chart](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/tiles-switch-the-chart.md) in Figures and stat tiles: Press a number and the large chart below switches to it.
+- [Period comparison picker](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/against-another-period.md) in Date ranges and periods: Two pickers side by side: the period, and the one it is compared with.
+- [Indexed line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/common-start.md): Every line starts at 0% and shows how much it grew since the day you pick.
+- Alternative to [Big number with chart](https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards/figure-over-the-chart.md) in Chart cards: The total and its change stand large on top, with buttons for the period.
+- Alternative to [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/several-named-lines.md): Each line has its name and value at its end; press one to turn the others grey.
+- Alternative to [Combo chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/bars-and-line.md): Bars for one number, a line for another, on the same months, each with its own named scale.
 
 ## Tested by agents, not by people
 

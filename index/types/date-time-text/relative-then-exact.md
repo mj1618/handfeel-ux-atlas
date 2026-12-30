@@ -3,7 +3,7 @@
 
 New things say “3 minutes ago”. After a set age, such as 7 days, they show the date.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/date-time-text.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lists that hold new and old things: comments, files, orders, history
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Fresh things feel fresh, old ones can be found by date; No “7 months ago” that helps nobody
 - Costs: One column holds two styles, so rows do not line up; The team must agree on one limit and use it everywhere
 - Seen in: GitHub’s time element changes to the date after 30 days unless told otherwise
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/date-time-text/relative-then-exact.html (add `?state=a-week-later`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/date-time-text/previews/relative-then-exact.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/date-time-text/previews/relative-then-exact-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/date-time-text/relative-then-exact.html (add `?state=a-week-later`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/date-time-text/previews/relative-then-exact.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/date-time-text/previews/relative-then-exact-phone.jpg)
 
 ## Anatomy
 
@@ -69,8 +69,8 @@ The same rule. If the row is tight, drop the time from yesterday and from the da
 
 ## Also consider
 
-- [Relative time (“3 minutes ago”)](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text/relative-time.md): Says how long ago it was, counts on by itself, and shows the exact time when pressed.
-- [Day headings with times](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text/day-headings.md): The list is split by day: Today, Yesterday, Thursday 24 December. Rows show only a time.
-- [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
-- Alternative to [Exact date and time](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text/exact-date-time.md): The date itself, such as 12 Nov 2026, 9:05 am, written the way the reader’s language does.
-- Alternative to [Byline and details line](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles/byline-and-details-line.md) in Text styles and lists: Who, when, how long and how big in one quiet line that drops its last facts first.
+- [Relative time (“3 minutes ago”)](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-text/relative-time.md): Says how long ago it was, counts on by itself, and shows the exact time when pressed.
+- [Day headings with times](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-text/day-headings.md): The list is split by day: Today, Yesterday, Thursday 24 December. Rows show only a time.
+- [Activity and timelines](https://mj1618.github.io/handfeel-ux-library/index/types/timelines.md): Show what has happened to something, and what comes next.
+- Alternative to [Exact date and time](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-text/exact-date-time.md): The date itself, such as 12 Nov 2026, 9:05 am, written the way the reader’s language does.
+- Alternative to [Byline and details line](https://mj1618.github.io/handfeel-ux-library/index/types/text-styles/byline-and-details-line.md) in Text styles and lists: Who, when, how long and how big in one quiet line that drops its last facts first.

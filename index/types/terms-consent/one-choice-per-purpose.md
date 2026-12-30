@@ -3,7 +3,7 @@
 
 Needed terms come first. News, calls and sharing are separate boxes you may leave empty.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sign-ups where marketing, calls or sharing with others are asked at the same time
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Each yes stands for one thing and holds up later; People see that no is fine; The answers fill the privacy settings from the start
 - Costs: Longer, and fewer people say yes; More than about four is not read; Every purpose needs its own record and its own off switch
 - Seen in: iubenda consent examples, Auth0 sign-up with a newsletter box
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/terms-consent/one-choice-per-purpose.html (add `?state=forgotten`, `?state=answered`, `?state=in-settings`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/terms-consent/previews/one-choice-per-purpose.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/terms-consent/previews/one-choice-per-purpose-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/one-choice-per-purpose.html (add `?state=forgotten`, `?state=answered`, `?state=in-settings`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/previews/one-choice-per-purpose.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/previews/one-choice-per-purpose-phone.jpg)
 
 ## Anatomy
 
@@ -75,9 +75,9 @@ The same order in one column. The button is at the end, not fixed, so nobody pre
 
 ## Also consider
 
-- [Terms checkbox](https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent/terms-checkbox.md): One empty box with links to the text. If it is forgotten, the error says what is missing.
-- [Consent settings page](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/consent-settings-page.md) in Privacy settings and data requests: Each use of your data has a Yes and a No, with what is stored and for how long.
-- [Cookie consent banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/consent-choices.md) in Banners and site-wide notices: A panel at the bottom asks about cookies, with equal buttons for yes and no.
-- Alternative to [Just-in-time consent](https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent/just-in-time-consent.md): Nothing is asked at sign-up. The question comes when you first use the feature it is for.
-- Alternative to [Cookies page](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/cookies-page.md) in Legal and policy pages: Names every cookie by kind, with a Yes or No beside each kind and one Save button.
-- Alternative to [AI training consent](https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings/ai-training-consent.md) in AI settings: Asked once, at first use: may your chats improve the AI? Two equal answers, changeable later.
+- [Terms checkbox](https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent/terms-checkbox.md): One empty box with links to the text. If it is forgotten, the error says what is missing.
+- [Consent settings page](https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices/consent-settings-page.md) in Privacy settings and data requests: Each use of your data has a Yes and a No, with what is stored and for how long.
+- [Cookie consent banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/consent-choices.md) in Banners and site-wide notices: A panel at the bottom asks about cookies, with equal buttons for yes and no.
+- Alternative to [Just-in-time consent](https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent/just-in-time-consent.md): Nothing is asked at sign-up. The question comes when you first use the feature it is for.
+- Alternative to [Cookies page](https://mj1618.github.io/handfeel-ux-library/index/types/policy-pages/cookies-page.md) in Legal and policy pages: Names every cookie by kind, with a Yes or No beside each kind and one Save button.
+- Alternative to [AI training consent](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/ai-training-consent.md) in AI settings: Asked once, at first use: may your chats improve the AI? Two equal answers, changeable later.

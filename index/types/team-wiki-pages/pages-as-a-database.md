@@ -3,7 +3,7 @@
 
 Every page is a row with kind, topic, owner and state. Show them as a table or a board.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Many pages of the same kind, such as procedures or policies, and the person who keeps them in order
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Any order and any selection: by owner, by state, by reads; Twenty pages change owner in one go; Saved views answer the same question every week; Fields are the same on every page
 - Costs: Looks like administration, and readers turn round; Fields nobody fills in make the filters lie; How pages belong together is not visible; Little room for the text beside the table
 - Seen in: Notion, Nuclino
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/pages-as-a-database.html (add `?state=board`, `?state=filtered`, `?state=open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/previews/pages-as-a-database.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/previews/pages-as-a-database-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/team-wiki-pages/pages-as-a-database.html (add `?state=board`, `?state=filtered`, `?state=open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/team-wiki-pages/previews/pages-as-a-database.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/team-wiki-pages/previews/pages-as-a-database-phone.jpg)
 
 ## Anatomy
 
@@ -85,17 +85,17 @@ Each row becomes two lines: title and state, the owner under it. A press anywher
 
 ## The same job elsewhere
 
-- phone: Rows of two lines, filters in a sheet, the page over the full screen. See [Tables on small screens](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
-- tablet: The board by state or owner, moved with a finger. See [Board on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/kanban-on-tablet/)
+- phone: Rows of two lines, filters in a sheet, the page over the full screen. See [Tables on small screens](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
+- tablet: The board by state or owner, moved with a finger. See [Board on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/)
 - watch: Nothing. Keeping the wiki in order is desk work.
 
 ## Also consider
 
-- [Verified pages with owners](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/verified-knowledge-pages.md): A bar on each page says who checked it and when. Old pages go back to their owner.
-- [Table with side preview](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-with-side-preview.md) in List pages (index pages): Click a row to see the record beside the table; arrow keys go to the next one.
-- [Table, board and calendar switcher](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-board-and-calendar-switcher.md) in List pages (index pages): Show the same filtered records as a table, a board or a calendar.
-- [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
-- Alternative to [Article list with quick edit](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen/article-list-with-quick-edit.md) in Content management pages: All articles in one table by state; change title, day or writer right in the row.
+- [Verified pages with owners](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages/verified-knowledge-pages.md): A bar on each page says who checked it and when. Old pages go back to their owner.
+- [Table with side preview](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/table-with-side-preview.md) in List pages (index pages): Click a row to see the record beside the table; arrow keys go to the next one.
+- [Table, board and calendar switcher](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/table-board-and-calendar-switcher.md) in List pages (index pages): Show the same filtered records as a table, a board or a calendar.
+- [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
+- Alternative to [Article list with quick edit](https://mj1618.github.io/handfeel-ux-library/index/types/content-screen/article-list-with-quick-edit.md) in Content management pages: All articles in one table by state; change title, day or writer right in the row.
 
 ## Tested by agents, not by people
 

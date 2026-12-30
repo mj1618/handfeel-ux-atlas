@@ -3,7 +3,7 @@
 
 Select words in an answer and ask about them beside it. The main chat stays as it is.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers.md
 Rebuild it with the product's own components. 
 
 - Best for: Long answers with terms and figures: reports, explanations, contracts, health and learning texts
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A small question does not push the answer away; The reply stands at the words it is about, and stays there; The main chat keeps to the big task
 - Costs: Nobody finds it without a hint: selecting is invisible; What was learned at the side is unknown to the main chat until it is passed on; Two question boxes; on a phone the side one covers the main one; Several side questions scatter over the text; Each new mark moves the words after it a little
 - Seen in: TypingMind (Ask opens a side chat about highlighted words), Pin Ask for Obsidian (a numbered badge at the words opens the thread again), Kindle app (ask about a highlighted passage without leaving the page)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/ask-about-selected-text.html (add `?state=no-side-questions`, `?state=words-selected`, `?state=new-question`, `?state=contradicts`, `?state=used-in-main-chat`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/ask-about-selected-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/ask-about-selected-text-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/ask-about-selected-text.html (add `?state=no-side-questions`, `?state=words-selected`, `?state=new-question`, `?state=contradicts`, `?state=used-in-main-chat`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/previews/ask-about-selected-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-answers/previews/ask-about-selected-text-phone.jpg)
 
 ## Anatomy
 
@@ -93,19 +93,19 @@ A sheet over the lower half, at most 56% of the height. The page behind it is no
 ## The same job elsewhere
 
 - phone: A sheet over the lower half; tap a sentence instead of dragging a selection.
-- tablet: Beside the text when held wide, like a comment in the margin; a sheet when held upright. See [Comments beside the text](https://mj1618.github.io/handfeel-ui-library/index/types/comments/margin-comments.md) in Comments and mentions: Select words and comment. The comment stands beside them in the margin.
+- tablet: Beside the text when held wide, like a comment in the margin; a sheet when held upright. See [Comments beside the text](https://mj1618.github.io/handfeel-ux-library/index/types/comments/margin-comments.md) in Comments and mentions: Select words and comment. The comment stands beside them in the margin.
 - voice: Cut in with “What is a write-off?”. It explains in one sentence and goes on reading where it stopped.
 - e-reader: Hold a word, choose Ask, and the reply covers the lower third of the page.
 
 ## Also consider
 
-- [AI chat answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/chat-answer.md): Your question, then a written answer you can stop, retry, copy or ask differently.
-- [Answer with citations](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/stands-on-its-sources.md): Source names stand in the text. Press one to see the exact words it came from.
-- [Comments beside the text](https://mj1618.github.io/handfeel-ui-library/index/types/comments/margin-comments.md) in Comments and mentions: Select words and comment. The comment stands beside them in the margin.
-- [Thread side panel](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/thread-side-panel.md) in Conversations and threads: Replies to one message open beside the channel, not in it.
-- [Rewrite selected text](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/change-what-you-marked.md) in Writing and filling-in help: Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
-- Alternative to [Follow-up suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/follow-up-suggestions.md): Under the answer stand up to three next questions. Press one to ask it, or change it first.
-- Alternative to [Summarize selected text](https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries/summary-of-a-selection.md) in AI summaries: Mark a passage, press Summarize, and the short version stands beside it.
+- [AI chat answer](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/chat-answer.md): Your question, then a written answer you can stop, retry, copy or ask differently.
+- [Answer with citations](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/stands-on-its-sources.md): Source names stand in the text. Press one to see the exact words it came from.
+- [Comments beside the text](https://mj1618.github.io/handfeel-ux-library/index/types/comments/margin-comments.md) in Comments and mentions: Select words and comment. The comment stands beside them in the margin.
+- [Thread side panel](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads/thread-side-panel.md) in Conversations and threads: Replies to one message open beside the channel, not in it.
+- [Rewrite selected text](https://mj1618.github.io/handfeel-ux-library/index/types/writing-help/change-what-you-marked.md) in Writing and filling-in help: Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
+- Alternative to [Follow-up suggestions](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/follow-up-suggestions.md): Under the answer stand up to three next questions. Press one to ask it, or change it first.
+- Alternative to [Summarize selected text](https://mj1618.github.io/handfeel-ux-library/index/types/ai-summaries/summary-of-a-selection.md) in AI summaries: Mark a passage, press Summarize, and the short version stands beside it.
 
 ## Tested by agents, not by people
 

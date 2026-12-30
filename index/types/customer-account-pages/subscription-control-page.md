@@ -3,7 +3,7 @@
 
 Opens on the next delivery: swap, skip, reschedule or pause it, and see the price.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/customer-account-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Boxes, memberships and repeat orders: food, coffee, pet food, contact lenses, medicine
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Every way to have less is in sight, so ending it is not the only one; Price, charge day and cut-off are beside each change; Deliveries weeks ahead can be changed before a holiday; No surprise on the bank statement
 - Costs: One job only: finding out where a parcel is takes two presses, through a row at the bottom; Needs clear rules in the back office: cut-off, moved dates, one-time changes; More controls on one screen than any other layout here
 - Seen in: Skio customer portal, Shopify Subscriptions, HelloFresh
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/subscription-control-page.html (add `?state=skipped`, `?state=paused`, `?state=cut-off-passed`, `?state=cancelled`, `?state=payment-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/previews/subscription-control-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/previews/subscription-control-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/customer-account-pages/subscription-control-page.html (add `?state=skipped`, `?state=paused`, `?state=cut-off-passed`, `?state=cancelled`, `?state=payment-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/customer-account-pages/previews/subscription-control-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/customer-account-pages/previews/subscription-control-page-phone.jpg)
 
 ## Anatomy
 
@@ -91,17 +91,17 @@ One column: title, goods with the stepper under the name, bill, the three button
 ## The same job elsewhere
 
 - phone: Three days before the charge a message says "House blend and Colombia single origin, $48.00 on Friday" with Skip and Change. Both open this page.
-- watch: The same message on the wrist: day, price, Skip or Fine. A skip gets a short undo. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
+- watch: The same message on the wrist: day, price, Skip or Fine. A skip gets a short undo. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
 - voice: "Skip my next delivery." The answer repeats the date and the money: "Skipped the twelfth. The next one is on the ninth of February, forty-eight dollars.".
 - email: The reminder before each charge has the goods, the cut-off and one link each for skip and swap.
 
 ## Also consider
 
-- [Billing overview](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/next-charge-on-top.md) in Billing, payment methods and cancelling: Your next payment in large type, who pays and how beside it, and all invoices below.
-- [Cancel subscription flow](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/leave-without-a-fight.md) in Billing, payment methods and cancelling: One page with the end date, what changes, a pause as the other choice, and the button.
-- [Account overview with sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/account-overview-with-side-menu.md): A sidebar lists the sections. The overview shows the current order and subscription.
-- [Next booking first](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
-- Alternative to [Pause a subscription](https://mj1618.github.io/handfeel-ui-library/index/types/subscription-changes/pause-subscription.md) in Subscription changes: pause, renew, reactivate, redeem: Choose how long to stop paying, and see each date and what still works before you do.
+- [Billing overview](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/next-charge-on-top.md) in Billing, payment methods and cancelling: Your next payment in large type, who pays and how beside it, and all invoices below.
+- [Cancel subscription flow](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/leave-without-a-fight.md) in Billing, payment methods and cancelling: One page with the end date, what changes, a pause as the other choice, and the button.
+- [Account overview with sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/customer-account-pages/account-overview-with-side-menu.md): A sidebar lists the sections. The overview shows the current order and subscription.
+- [Next booking first](https://mj1618.github.io/handfeel-ux-library/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
+- Alternative to [Pause a subscription](https://mj1618.github.io/handfeel-ux-library/index/types/subscription-changes/pause-subscription.md) in Subscription changes: pause, renew, reactivate, redeem: Choose how long to stop paying, and see each date and what still works before you do.
 
 ## Tested by agents, not by people
 

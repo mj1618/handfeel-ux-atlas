@@ -3,7 +3,7 @@
 
 One object, bigger than the screen, runs out of the frame while two or three giant words sit beside it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/hero-designs.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/hero-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A company with one product, or one product to launch: instruments, tools, bikes, watches, food, furniture, audio.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Remembered: people can describe the page afterwards; The material sells, so few words are needed; One picture serves hero, next section and phone
 - Costs: The picture has to be superb and very large; Less room for proof, choices and second messages; A new hero product means a new hero
 - Seen in: Teenage Engineering TP-7: one large picture runs off a black screen, with two words beside it, Balmuda The Toaster: the product stands large in the frame under a short headline, Apple HomePod: a huge product is cut off by the lower edge of the screen, so people scroll
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/hero-designs/oversized-object-hero.html (add `?state=error`, `?state=confirmed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/hero-designs/previews/oversized-object-hero.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/hero-designs/previews/oversized-object-hero-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/hero-designs/oversized-object-hero.html (add `?state=error`, `?state=confirmed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/hero-designs/previews/oversized-object-hero.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/hero-designs/previews/oversized-object-hero-phone.jpg)
 
 ## Anatomy
 
@@ -80,6 +80,6 @@ Headline and object share the first half, the object cut by the right edge. The 
 
 ## Also consider
 
-- [Product on flat colour hero](https://mj1618.github.io/handfeel-ui-library/index/types/hero-designs/product-on-colour-hero.md): The product stands in a flat room of its own colour; choose a finish and the room follows.
-- [Dark product landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/dark-product-landing-page.md) in Landing page designs: A near-black page where the live product is the only light: fine lines, small type, one big headline.
-- [Big type landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
+- [Product on flat colour hero](https://mj1618.github.io/handfeel-ux-library/index/types/hero-designs/product-on-colour-hero.md): The product stands in a flat room of its own colour; choose a finish and the room follows.
+- [Dark product landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/dark-product-landing-page.md) in Landing page designs: A near-black page where the live product is the only light: fine lines, small type, one big headline.
+- [Big type landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.

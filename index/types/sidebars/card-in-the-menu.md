@@ -3,7 +3,7 @@
 
 One small card above your name shows plan use, trial days, set-up steps or news.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sidebars.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with a plan limit, a trial or a set-up that people must keep an eye on while they do something else.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Seen on every page without covering any of them; Says how much is left before the limit is hit; Leads to the right page with one press
 - Costs: Takes 100 to 150 px from the list of pages; A second card or a card that always changes makes people blind to it; Somebody has to decide which message wins
 - Seen in: SaaS products with a trial or usage card in the sidebar (SaaSFrame survey), Preline sidebar modules
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/card-in-the-menu.html (add `?state=nearly-full`, `?state=limit-reached`, `?state=trial`, `?state=setup`, `?state=news`, `?state=closed`, `?state=one-line`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/card-in-the-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/card-in-the-menu-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/sidebars/card-in-the-menu.html (add `?state=nearly-full`, `?state=limit-reached`, `?state=trial`, `?state=setup`, `?state=news`, `?state=closed`, `?state=one-line`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/sidebars/previews/card-in-the-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/sidebars/previews/card-in-the-menu-phone.jpg)
 
 ## Anatomy
 
@@ -75,13 +75,13 @@ The same card in the same place in the menu drawer, above Settings. What must be
 
 ## The same job elsewhere
 
-- phone: In the drawer above Settings, and what is urgent on the home page as well. See [Hamburger menu](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/menu-drawer.md) in Phone navigation: A Menu button opens a panel from the side with every place in it.
+- phone: In the drawer above Settings, and what is urgent on the home page as well. See [Hamburger menu](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation/menu-drawer.md) in Phone navigation: A Menu button opens a panel from the side with every place in it.
 - tablet: The same card while the sidebar has its words; as icons only, a ring with the percentage.
 - watch: One notification at 90% and at 100%, never a card.
 
 ## Also consider
 
-- [Trial status in the sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/trial-status/sidebar-trial-status.md) in Trial status and trial end: A small card in the menu shows the days left; press it to compare your use with the plans.
-- [Usage meters with reset date](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.
-- [Floating checklist widget](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/follows-you-around.md) in Setup checklists: A small guide in the corner of every page that leads you to each step.
-- [Contextual sidebar items](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/there-when-needed.md): An item appears in the menu only while something is waiting in it.
+- [Trial status in the sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/trial-status/sidebar-trial-status.md) in Trial status and trial end: A small card in the menu shows the days left; press it to compare your use with the plans.
+- [Usage meters with reset date](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.
+- [Floating checklist widget](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/follows-you-around.md) in Setup checklists: A small guide in the corner of every page that leads you to each step.
+- [Contextual sidebar items](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/there-when-needed.md): An item appears in the menu only while something is waiting in it.

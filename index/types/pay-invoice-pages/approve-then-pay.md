@@ -3,7 +3,7 @@
 
 Check the invoice, add a note, and send it to a colleague who pays.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. An invoice page only offers Pay, and approval lives in the accounting tools of larger companies. A small company forwards the email, and the payer has to ask whether it is right. Here the invoice page takes the approval, the note and the booking, and hands them to the payer. Closest: approving from an email, and naming another payer. We found no product where the receiver does both on the page. It could fail if the link reaches the wrong hands, or if approvals must stay in the company system.
@@ -12,8 +12,8 @@ A new idea of this library, not seen in a product yet. An invoice page only offe
 - Avoid when: Consumers and one-person businesses, or companies whose own accounting tool already handles approval.
 - Gains: The payer sees who approved it and why; A mistake goes back to the sender at once; Everybody sees where the invoice is
 - Costs: An extra step for those who pay themselves; The sender must handle names of people it does not know; Larger companies want this in their own system
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/approve-then-pay.html (add `?state=sent`, `?state=payer-page`, `?state=payer-asks`, `?state=something-wrong`, `?state=card-refused`, `?state=paid`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/previews/approve-then-pay.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/previews/approve-then-pay-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/pay-invoice-pages/approve-then-pay.html (add `?state=sent`, `?state=payer-page`, `?state=payer-asks`, `?state=something-wrong`, `?state=card-refused`, `?state=paid`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/pay-invoice-pages/previews/approve-then-pay.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/pay-invoice-pages/previews/approve-then-pay-phone.jpg)
 
 ## Anatomy
 
@@ -87,16 +87,16 @@ Invoice first, then the panel. A bar at the bottom shows the amount and "Pass it
 - phone: The same page. "Send to" can open the share sheet of the phone, so the link goes into any chat.
 - watch: For the approver: "Daniel has a question" or "Daniel paid". For a small sum also Approve.
 - email: The request itself: who approved, the note, the amount, the due day, one link.
-- desktop: The same steps inside the accounting tool of the customer, with rules for who approves what. See [Auto-approval rules](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/auto-approval-rules.md) in Bills, receipts and expense claims: Set a limit for a supplier and see which past bills it would have approved.
+- desktop: The same steps inside the accounting tool of the customer, with rules for who approves what. See [Auto-approval rules](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/auto-approval-rules.md) in Bills, receipts and expense claims: Set a limit for a supplier and see which past bills it would have approved.
 
 ## Also consider
 
-- [Invoice with payment panel](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/invoice-with-pay-panel.md): The whole invoice on the left, the amount and the ways to pay on the right.
-- [Share checkout with the payer](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/share-checkout-with-payer.md) in Pricing and plan pickers: Pick the plan, then send a link so the person with the company card can pay.
-- [Quotes and invoices to approve and pay](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/approve-and-pay-portal.md) in Client portal pages: Open quotes and invoices with their lines, total and button on one page.
-- [Purchase order checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/on-account.md) in Checkouts: Companies give an order number instead of a card, and a manager approves.
-- [Dispute a line and pay the rest](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/dispute-line-pay-rest.md): Mark the line that is wrong, say why, and pay the rest now.
-- Alternative to [Card request and approval](https://mj1618.github.io/handfeel-ui-library/index/types/company-cards/request-and-approve.md) in Company cards: Staff ask for a card or more money with a reason. The boss approves, changes or declines.
+- [Invoice with payment panel](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/invoice-with-pay-panel.md): The whole invoice on the left, the amount and the ways to pay on the right.
+- [Share checkout with the payer](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/share-checkout-with-payer.md) in Pricing and plan pickers: Pick the plan, then send a link so the person with the company card can pay.
+- [Quotes and invoices to approve and pay](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages/approve-and-pay-portal.md) in Client portal pages: Open quotes and invoices with their lines, total and button on one page.
+- [Purchase order checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/on-account.md) in Checkouts: Companies give an order number instead of a card, and a manager approves.
+- [Dispute a line and pay the rest](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/dispute-line-pay-rest.md): Mark the line that is wrong, say why, and pay the rest now.
+- Alternative to [Card request and approval](https://mj1618.github.io/handfeel-ux-library/index/types/company-cards/request-and-approve.md) in Company cards: Staff ask for a card or more money with a reason. The boss approves, changes or declines.
 
 ## Tested by agents, not by people
 

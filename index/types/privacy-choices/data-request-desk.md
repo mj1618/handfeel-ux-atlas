@@ -3,7 +3,7 @@
 
 Staff side: requests sorted by legal date, each with identity check, search and reply.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/privacy-choices.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams that get more than a few requests a month, or whose data lies in several systems and on paper.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The most urgent request is always on top; Nothing is sent before identity and other people’s details are checked; The log proves what was done and when
 - Costs: Every system needs somebody who answers; Rules differ between countries; Another inbox to look after
 - Seen in: CookieHub (DSAR requests), Transcend (request stages), Shopify (customer data requests)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/data-request-desk.html (add `?state=check-identity`, `?state=check-before-sending`, `?state=more-time`, `?state=overdue`, `?state=sent`, `?state=nothing-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/previews/data-request-desk.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/privacy-choices/previews/data-request-desk-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/privacy-choices/data-request-desk.html (add `?state=check-identity`, `?state=check-before-sending`, `?state=more-time`, `?state=overdue`, `?state=sent`, `?state=nothing-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/privacy-choices/previews/data-request-desk.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/privacy-choices/previews/data-request-desk-phone.jpg)
 
 ## Anatomy
 
@@ -85,10 +85,10 @@ The list first. A request opens over the whole screen with “All requests” to
 
 ## Also consider
 
-- [Ticket table for managers](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/ticket-table-for-managers.md) in Support inboxes and tickets: All open tickets in a table, with each person’s load beside it, to share out the work.
-- [Approvals inbox](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
-- [Queue with a stop line](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/safe-to-stop.md) in Work queues and triage: Say when you are back. A line in the list shows how far you must get before you can stop.
-- [Searchable audit log](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/log-for-everyone.md) in Change history and audit logs: One list of everything everybody did, narrowed by name, kind of change and date.
+- [Ticket table for managers](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/ticket-table-for-managers.md) in Support inboxes and tickets: All open tickets in a table, with each person’s load beside it, to share out the work.
+- [Approvals inbox](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
+- [Queue with a stop line](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/safe-to-stop.md) in Work queues and triage: Say when you are back. A line in the list shows how far you must get before you can stop.
+- [Searchable audit log](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/log-for-everyone.md) in Change history and audit logs: One list of everything everybody did, narrowed by name, kind of change and date.
 
 ## Tested by agents, not by people
 

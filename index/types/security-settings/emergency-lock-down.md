@@ -3,7 +3,7 @@
 
 One red button cuts a person’s devices, links, apps and keys at once.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/security-settings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/security-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products where a stolen login does real harm: money, customer data, publishing.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No thinking under stress: everything is ticked already; Shows each thing as it stops; All can be brought back one by one
 - Costs: Must truly reach every system, or it gives false comfort; Can stop a colleague’s work for nothing; Rarely used, so it has to be found from the log and the help page
 - Seen in: iPhone (Safety Check, Emergency Reset)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/security-settings/emergency-lock-down.html (add `?state=whole-company`, `?state=locked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/security-settings/previews/emergency-lock-down.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/security-settings/previews/emergency-lock-down-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/emergency-lock-down.html (add `?state=whole-company`, `?state=locked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/previews/emergency-lock-down.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/previews/emergency-lock-down-phone.jpg)
 
 ## Anatomy
 
@@ -79,6 +79,6 @@ The form it is most likely used in. The button is full width and never under a f
 
 ## Also consider
 
-- [Offboard a member](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/someone-is-leaving.md) in Team members and invitations: Choose who takes over the work and when access ends, then remove the person.
-- [Sign-in log with risk](https://mj1618.github.io/handfeel-ui-library/index/types/security-settings/sign-in-log-with-risk.md): Everyone’s sign-ins in a table. Odd ones are marked, and open with the reasons.
-- [Active sessions list](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
+- [Offboard a member](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/someone-is-leaving.md) in Team members and invitations: Choose who takes over the work and when access ends, then remove the person.
+- [Sign-in log with risk](https://mj1618.github.io/handfeel-ux-library/index/types/security-settings/sign-in-log-with-risk.md): Everyone’s sign-ins in a table. Odd ones are marked, and open with the reasons.
+- [Active sessions list](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.

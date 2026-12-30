@@ -3,7 +3,7 @@
 
 A list of deleted files with the days left, and Put back on every row.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/file-managers.md
 Rebuild it with the product's own components. 
 
 - Best for: Every product where people delete files, records or pages that others may miss later
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Deleting becomes safe, so it needs no question first; People get things back on their own; It shows who deleted what, and when
 - Costs: Files take space until the days are over; Putting back has hard cases: the folder has gone, or the name is taken; It is a page people rarely visit, so they have to be led to it from the message after deleting
 - Seen in: Google Drive, Dropbox, SharePoint
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/bin-with-days.html (add `?state=put-back`, `?state=folder-gone`, `?state=name-taken`, `?state=for-good`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/bin-with-days.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/bin-with-days-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/file-managers/bin-with-days.html (add `?state=put-back`, `?state=folder-gone`, `?state=name-taken`, `?state=for-good`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/file-managers/previews/bin-with-days.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/file-managers/previews/bin-with-days-phone.jpg)
 
 ## Anatomy
 
@@ -82,20 +82,20 @@ Each file is a card: name and old folder, then the days left with Put back at th
 
 ## The same job elsewhere
 
-- phone: Swipe a file away and tap Undo; the trash itself is a list with Put back. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/)
-- tablet: Tap with two fingers to undo the last thing deleted. See [Undo on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/confirmations-on-tablet/component.json): Tap the page with two fingers to undo and three to redo, while a line of text names what came back. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/confirmations-on-tablet/)
-- tv: Delete a recording, and OK again brings it back. See [Confirm and undo on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/confirmations-on-tv/component.json): Delete a recording and press OK again to undo, or choose how much of a series goes, with the remote only. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/confirmations-on-tv/)
-- watch: Undo in the place of the row. There is no trash to look through. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
-- terminal: A file goes to the trash, and one command puts the last one back. See [Confirm in a terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/confirmations-on-terminal/component.json): One file goes to the trash, a folder needs a y, and a live database needs its name typed. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/confirmations-on-terminal/)
+- phone: Swipe a file away and tap Undo; the trash itself is a list with Put back. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
+- tablet: Tap with two fingers to undo the last thing deleted. See [Undo on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/confirmations-on-tablet/component.json): Tap the page with two fingers to undo and three to redo, while a line of text names what came back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/confirmations-on-tablet/)
+- tv: Delete a recording, and OK again brings it back. See [Confirm and undo on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/confirmations-on-tv/component.json): Delete a recording and press OK again to undo, or choose how much of a series goes, with the remote only. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/confirmations-on-tv/)
+- watch: Undo in the place of the row. There is no trash to look through. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
+- terminal: A file goes to the trash, and one command puts the last one back. See [Confirm in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/confirmations-on-terminal/component.json): One file goes to the trash, a folder needs a y, and a live database needs its name typed. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/confirmations-on-terminal/)
 
 ## Also consider
 
-- [Undo instead of confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
-- [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md): Find out who changed what and when, see the old value, and go back if needed.
-- [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.
-- [Storage cleanup](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/storage-cleanup.md): What fills your storage, largest first. Tick files and see how much space you win.
-- Alternative to [Removed content page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/page-gone.md) in Error and no-access pages: Says what was here, who removed it, when and why, and opens what replaced it.
-- Alternative to [Restore selected records](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/restore-selected-records.md) in Storage, backups and deletion: Compares a backup with now. Tick the records that should come back.
+- [Undo instead of confirm](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
+- [Change history and audit logs](https://mj1618.github.io/handfeel-ux-library/index/types/change-history.md): Find out who changed what and when, see the old value, and go back if needed.
+- [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-library/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.
+- [Storage cleanup](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/storage-cleanup.md): What fills your storage, largest first. Tick files and see how much space you win.
+- Alternative to [Removed content page](https://mj1618.github.io/handfeel-ux-library/index/types/error-pages/page-gone.md) in Error and no-access pages: Says what was here, who removed it, when and why, and opens what replaced it.
+- Alternative to [Restore selected records](https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups/restore-selected-records.md) in Storage, backups and deletion: Compares a backup with now. Tick the records that should come back.
 
 ## Tested by agents, not by people
 

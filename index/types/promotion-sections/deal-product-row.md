@@ -3,7 +3,7 @@
 
 A row of reduced products, each with old price, new price and an Add button.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops where people choose by product and price: groceries, electronics, clothing, supplies.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Proves the offer with real prices; Can be bought from without opening a page; Fits between other rows of a page
 - Costs: Needs an honest old price for every product; Many equal cards, no single message; What stands to the right is seen less
 - Seen in: Shopify product and collection pages with a sale price, Deal rows on large marketplaces
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/promotion-sections/deal-product-row.html (add `?state=two`, `?state=sold-out`, `?state=ended`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/promotion-sections/previews/deal-product-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/promotion-sections/previews/deal-product-row-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/promotion-sections/deal-product-row.html (add `?state=two`, `?state=sold-out`, `?state=ended`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/promotion-sections/previews/deal-product-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/promotion-sections/previews/deal-product-row-phone.jpg)
 
 ## Anatomy
 
@@ -76,7 +76,7 @@ One card and a half are in view, swiped sideways and stopping at a card. No arro
 
 ## Also consider
 
-- [Recommendation row](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/recommendation-row.md) in Related products and add-ons: A row of product cards under the page, with a heading that says why they are there.
-- [Sale banner](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/sale-banner.md): One wide band says the offer in a sentence, with a picture and one button.
-- [Sale price list](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/sale-price-list.md) in Discounts and gift cards: A table of products with old price, sale price and what you keep on each.
-- Alternative to [Countdown timer](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/countdown-timer.md): Hours, minutes and seconds run down to the moment the offer really ends.
+- [Recommendation row](https://mj1618.github.io/handfeel-ux-library/index/types/related-products/recommendation-row.md) in Related products and add-ons: A row of product cards under the page, with a heading that says why they are there.
+- [Sale banner](https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections/sale-banner.md): One wide band says the offer in a sentence, with a picture and one button.
+- [Sale price list](https://mj1618.github.io/handfeel-ux-library/index/types/discounts/sale-price-list.md) in Discounts and gift cards: A table of products with old price, sale price and what you keep on each.
+- Alternative to [Countdown timer](https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections/countdown-timer.md): Hours, minutes and seconds run down to the moment the offer really ends.

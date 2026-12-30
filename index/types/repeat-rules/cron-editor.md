@@ -3,7 +3,7 @@
 
 Type the five parts of a cron schedule and read what it does in words.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Developer tools, hosting, data pipelines: people who know cron or paste it from elsewhere.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Exact, and can be copied between systems; The words and next runs catch mistakes
 - Costs: Unreadable without the words; Cannot say every second week
 - Seen in: crontab.guru, GitHub Actions, Render
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/cron-editor.html (add `?state=often`, `?state=both-days`, `?state=error`, `?state=never`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/previews/cron-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/repeat-rules/previews/cron-editor-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/cron-editor.html (add `?state=often`, `?state=both-days`, `?state=error`, `?state=never`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/previews/cron-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/repeat-rules/previews/cron-editor-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ Five narrow boxes stay in one row. Common schedules come up from the bottom.
 
 ## Also consider
 
-- [Repeat menu with a custom rule](https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules/common-then-custom.md): Pick a common repeat made from the date, such as every Tuesday, or open Custom.
-- [Automation builders](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md): Let someone set up work that then happens by itself, and be sure it does the right thing.
-- [Repeat typed in words](https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules/type-it-in-words.md): Type “every last friday” and see what was understood, with the next dates.
+- [Repeat menu with a custom rule](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/common-then-custom.md): Pick a common repeat made from the date, such as every Tuesday, or open Custom.
+- [Automation builders](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders.md): Let someone set up work that then happens by itself, and be sure it does the right thing.
+- [Repeat typed in words](https://mj1618.github.io/handfeel-ux-library/index/types/repeat-rules/type-it-in-words.md): Type “every last friday” and see what was understood, with the next dates.

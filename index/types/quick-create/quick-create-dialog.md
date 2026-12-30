@@ -3,7 +3,7 @@
 
 Two to four fields over the page you are on, then Create, or Create and open.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/quick-create.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/quick-create.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Things that are complete enough with a name, a customer and a date, added in the middle of other work.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: You never leave the page; Create another for a few in a row; Room for errors and for “this already exists”
 - Costs: Covers the page you may want to read from; A dialog must keep what was typed when it closes by accident
 - Seen in: Linear, Jira
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/quick-create/quick-create-dialog.html (add `?state=missing`, `?state=duplicate`, `?state=failed`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/quick-create/previews/quick-create-dialog.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/quick-create/previews/quick-create-dialog-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/quick-create/quick-create-dialog.html (add `?state=missing`, `?state=duplicate`, `?state=failed`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/quick-create/previews/quick-create-dialog.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/quick-create/previews/quick-create-dialog-phone.jpg)
 
 ## Anatomy
 
@@ -77,8 +77,8 @@ A sheet from the bottom with one column of fields. Create and Create and open sh
 
 ## Also consider
 
-- [Quick-create dialog](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
-- [Add row in the list](https://mj1618.github.io/handfeel-ui-library/index/types/quick-create/inline-add-row.md): “+ Add task” is the last line of the list. Type there, press Enter, type the next.
-- [Dialogs](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md): Let someone finish one short job without leaving the page.
-- [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md): View or edit one record without leaving the page.
-- Alternative to [Create task dialog](https://mj1618.github.io/handfeel-ui-library/index/types/task-project-creation/create-task-dialog.md) in Create task and create project forms: A small dialog with a title and a description; person, date and priority are chips below.
+- [Quick-create dialog](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
+- [Add row in the list](https://mj1618.github.io/handfeel-ux-library/index/types/quick-create/inline-add-row.md): “+ Add task” is the last line of the list. Type there, press Enter, type the next.
+- [Dialogs](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs.md): Let someone finish one short job without leaving the page.
+- [Drawers and sheets](https://mj1618.github.io/handfeel-ux-library/index/types/drawers.md): View or edit one record without leaving the page.
+- Alternative to [Create task dialog](https://mj1618.github.io/handfeel-ux-library/index/types/task-project-creation/create-task-dialog.md) in Create task and create project forms: A small dialog with a title and a description; person, date and priority are chips below.

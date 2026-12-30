@@ -3,7 +3,7 @@
 
 Colours, fonts and header at the left, your real website at the right. It changes as you choose.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/site-settings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/site-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, booking pages and portals that carry the brand of the customer
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No guessing: the real page shows the result; Pressing a part of the page opens its settings; Nothing is public until Publish
 - Costs: Needs a draft beside the live version; Little room on a phone; Free colours can make text hard to read
 - Seen in: Shopify theme editor, WordPress customizer, Ghost design settings
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/theme-settings-live-preview.html (add `?state=draft`, `?state=phone-size`, `?state=long-name`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/previews/theme-settings-live-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/previews/theme-settings-live-preview-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/theme-settings-live-preview.html (add `?state=draft`, `?state=phone-size`, `?state=long-name`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/previews/theme-settings-live-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/previews/theme-settings-live-preview-phone.jpg)
 
 ## Anatomy
 
@@ -75,6 +75,6 @@ The page fills the upper 46%, the settings the rest with a scroll of their own. 
 
 ## Also consider
 
-- [Section-based page builder](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/section-builder.md) in Page builders and publishing: Build a page from ready sections: a list at the left, the page in the middle, settings at the right.
-- [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/click-the-preview.md) in Settings pages: See the real invoice or email, and click any part of it to change its settings.
-- [Responsive preview switch](https://mj1618.github.io/handfeel-ui-library/index/types/draft-previews/responsive-preview.md) in Draft previews and checks: Press Phone, Tablet or Desktop, or drag the edge, to see the page at that width.
+- [Section-based page builder](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/section-builder.md) in Page builders and publishing: Build a page from ready sections: a list at the left, the page in the middle, settings at the right.
+- [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/click-the-preview.md) in Settings pages: See the real invoice or email, and click any part of it to change its settings.
+- [Responsive preview switch](https://mj1618.github.io/handfeel-ux-library/index/types/draft-previews/responsive-preview.md) in Draft previews and checks: Press Phone, Tablet or Desktop, or drag the edge, to see the page at that width.

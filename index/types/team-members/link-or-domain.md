@@ -3,7 +3,7 @@
 
 Share one link, or let anybody with your company email join, within limits you set.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/team-members.md
 Rebuild it with the product's own components. 
 
 - Best for: Classes, communities and whole companies, where you do not know every address.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No addresses to collect, type or correct; Works in a chat, an email or on a poster; People at your domain stop starting a second team by accident
 - Costs: A link can travel further than you meant; Costs can grow without anybody deciding; Everybody comes in with the same role; Somebody still has to send the link; A new role also applies to the link already shared
 - Seen in: Slack, Linear, Notion
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/link-or-domain.html (add `?state=off`, `?state=requests`, `?state=link-full`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/link-or-domain.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/link-or-domain-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/team-members/link-or-domain.html (add `?state=off`, `?state=requests`, `?state=link-full`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/team-members/previews/link-or-domain.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/team-members/previews/link-or-domain-phone.jpg)
 
 ## Anatomy
 
@@ -80,16 +80,16 @@ The link gets the full width with two buttons below. The role gets a full line, 
 
 - phone: The link opens the share sheet of the phone, or fills the screen as a QR code to scan.
 - tv: A QR code and a short code on a shared screen, for people in the room.
-- Equivalent to [Join your team or create new](https://mj1618.github.io/handfeel-ui-library/index/types/workspace-setup/join-or-create.md) in Create a workspace or company account: See the workspaces your colleagues already have, and join one or create your own.
+- Equivalent to [Join your team or create new](https://mj1618.github.io/handfeel-ux-library/index/types/workspace-setup/join-or-create.md) in Create a workspace or company account: See the workspaces your colleagues already have, and join one or create your own.
 
 ## Also consider
 
-- [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/invite-many.md): Paste a list of addresses, check who it found, and send all invitations at once.
-- [Sign-up with team discovery](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/finds-your-team.md) in Sign-up and joining: After you confirm your work email, it lists the teams you can join.
-- [Share link with expiry and password](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/link-with-limits.md) in Sharing and access: One link with an end date and a password. See how often it was opened, or turn it off.
-- [Request access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/ask-to-get-in.md) in Sharing and access: Somebody without access asks for it. The owner lets them in or says no.
-- Alternative to [Invitation sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/by-invitation.md) in Sign-up and joining: Shows who invited you and to what. You only choose a password.
-- Alternative to [General access selector](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/audience-first.md) in Sharing and access: One sentence says who can open it. Choose a wider or narrower audience below.
+- [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/invite-many.md): Paste a list of addresses, check who it found, and send all invitations at once.
+- [Sign-up with team discovery](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/finds-your-team.md) in Sign-up and joining: After you confirm your work email, it lists the teams you can join.
+- [Share link with expiry and password](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/link-with-limits.md) in Sharing and access: One link with an end date and a password. See how often it was opened, or turn it off.
+- [Request access](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/ask-to-get-in.md) in Sharing and access: Somebody without access asks for it. The owner lets them in or says no.
+- Alternative to [Invitation sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/by-invitation.md) in Sign-up and joining: Shows who invited you and to what. You only choose a password.
+- Alternative to [General access selector](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/audience-first.md) in Sharing and access: One sentence says who can open it. Choose a wider or narrower audience below.
 
 ## Tested by agents, not by people
 

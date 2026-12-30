@@ -3,7 +3,7 @@
 
 The price as a list of dated payments. The one due now is open, ready to pay.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Large jobs paid in steps: building, joinery, events, travel, treatment plans, custom orders.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody pays the whole price by mistake; Shows what is paid, what is due and what comes; One link for the whole job
 - Costs: Longer page: the payment is inside the list; Dates move with the work, so somebody must keep them right; Each part needs its own receipt
 - Seen in: Square Invoices payment schedules, Stripe partial payments
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/part-payment-schedule.html (add `?state=everything-left`, `?state=deposit-due`, `?state=overdue`, `?state=bank-transfer`, `?state=card-refused`, `?state=waiting`, `?state=second-paid`, `?state=all-paid`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/previews/part-payment-schedule.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/previews/part-payment-schedule-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/pay-invoice-pages/part-payment-schedule.html (add `?state=everything-left`, `?state=deposit-due`, `?state=overdue`, `?state=bank-transfer`, `?state=card-refused`, `?state=waiting`, `?state=second-paid`, `?state=all-paid`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/pay-invoice-pages/previews/part-payment-schedule.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/pay-invoice-pages/previews/part-payment-schedule-phone.jpg)
 
 ## Anatomy
 
@@ -86,10 +86,10 @@ One column. The bar with the shares stays on top, the list follows, and what the
 
 ## Also consider
 
-- [Invoice with payment panel](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/invoice-with-pay-panel.md): The whole invoice on the left, the amount and the ways to pay on the right.
-- [Project timeline](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/project-timeline-portal.md) in Client portal pages: All steps from start to finish, with dates, photos, today, and what each step needs.
-- [Timeline with upcoming events](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
-- [Dispute a line and pay the rest](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/dispute-line-pay-rest.md): Mark the line that is wrong, say why, and pay the rest now.
+- [Invoice with payment panel](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/invoice-with-pay-panel.md): The whole invoice on the left, the amount and the ways to pay on the right.
+- [Project timeline](https://mj1618.github.io/handfeel-ux-library/index/types/client-portal-pages/project-timeline-portal.md) in Client portal pages: All steps from start to finish, with dates, photos, today, and what each step needs.
+- [Timeline with upcoming events](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
+- [Dispute a line and pay the rest](https://mj1618.github.io/handfeel-ux-library/index/types/pay-invoice-pages/dispute-line-pay-rest.md): Mark the line that is wrong, say why, and pay the rest now.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 All articles in one table by state; change title, day or writer right in the row.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/content-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The start page of every blog, help centre or news admin, from 10 to thousands of articles
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Finds anything by word, state, writer or topic; Small changes without opening the article; Many at once: give to somebody, change topic, bin
 - Costs: Does not show which day has nothing; Says little about who is holding a piece up; Tempts people to change a live address in passing
 - Seen in: WordPress, Ghost
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/content-screen/article-list-with-quick-edit.html (add `?state=quick-edit`, `?state=several-selected`, `?state=nothing-found`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/content-screen/previews/article-list-with-quick-edit.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/content-screen/previews/article-list-with-quick-edit-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/content-screen/article-list-with-quick-edit.html (add `?state=quick-edit`, `?state=several-selected`, `?state=nothing-found`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/content-screen/previews/article-list-with-quick-edit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/content-screen/previews/article-list-with-quick-edit-phone.jpg)
 
 ## Anatomy
 
@@ -81,14 +81,14 @@ Each row is a card: title, topic, date, state, what is missing. Tick box at the 
 ## The same job elsewhere
 
 - phone: The same list as cards, with quick edit as a sheet or under the card.
-- tablet: List at the left, the article at the right. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/)
+- tablet: List at the left, the article at the right. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/)
 - voice: "What goes live this week?" is answered with titles and days.
 
 ## Also consider
 
-- [Editorial content calendar](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen/editorial-content-calendar.md): Four weeks of articles on their go-live days. Empty days are marked and can be filled.
-- [Editorial workflow board](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen/editorial-workflow-board.md): One column per step from idea to live; moving a card asks who has it next, and by when.
-- [Table with saved view tabs](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-with-saved-view-tabs.md) in List pages (index pages): Tabs over the table hold the filters people use every day, each with its count.
-- [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
-- [Wiki pages as a database table](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/pages-as-a-database.md) in Team wiki pages: Every page is a row with kind, topic, owner and state. Show them as a table or a board.
-- Alternative to [Content audit list](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen/content-audit-list.md): Live articles that may be wrong, most read first, each with the reason and four decisions.
+- [Editorial content calendar](https://mj1618.github.io/handfeel-ux-library/index/types/content-screen/editorial-content-calendar.md): Four weeks of articles on their go-live days. Empty days are marked and can be filled.
+- [Editorial workflow board](https://mj1618.github.io/handfeel-ux-library/index/types/content-screen/editorial-workflow-board.md): One column per step from idea to live; moving a card asks who has it next, and by when.
+- [Table with saved view tabs](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/table-with-saved-view-tabs.md) in List pages (index pages): Tabs over the table hold the filters people use every day, each with its count.
+- [Table with expandable rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
+- [Wiki pages as a database table](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages/pages-as-a-database.md) in Team wiki pages: Every page is a row with kind, topic, owner and state. Show them as a table or a board.
+- Alternative to [Content audit list](https://mj1618.github.io/handfeel-ux-library/index/types/content-screen/content-audit-list.md): Live articles that may be wrong, most read first, each with the reason and four decisions.

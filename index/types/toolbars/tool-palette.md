@@ -3,7 +3,7 @@
 
 Pick a tool from a strip at the side, then press or drag on the page to use it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/toolbars.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/toolbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Marking up PDFs, plans and photos, whiteboards, floor plans, page and image design.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Marks land exactly where they are wanted; A tool can stay on for many marks in a row; Leaves the full height for the page
 - Costs: Two steps, and people forget which tool is on; Icons only, so the names must be learned; Needs a special way for the keyboard
 - Seen in: Figma, tldraw
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/tool-palette.html (add `?state=tool-chosen`, `?state=tool-stays-on`, `?state=mark-selected`, `?state=nothing-yet`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/previews/tool-palette.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/previews/tool-palette-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-headers/toolbars/tool-palette.html (add `?state=tool-chosen`, `?state=tool-stays-on`, `?state=mark-selected`, `?state=nothing-yet`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-headers/toolbars/previews/tool-palette.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-headers/toolbars/previews/tool-palette-phone.jpg)
 
 ## Anatomy
 
@@ -80,15 +80,15 @@ The strip is a row at the bottom with seven tools. Above it stand the hint at th
 ## The same job elsewhere
 
 - phone: A row of tools at the bottom, with the hint above it.
-- tablet: A ringed dial beside the drawing for brush, size and colour, when a pen is used a lot. See [On-Canvas Tool Wheel](https://mj1618.github.io/handfeel-ui-library/components/tablet/canvas-tool-wheel/component.json): Switch brushes, flick size, opacity and smoothing, and pick colour from one ringed dial beside your drawing. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/canvas-tool-wheel/)
+- tablet: A ringed dial beside the drawing for brush, size and colour, when a pen is used a lot. See [On-Canvas Tool Wheel](https://mj1618.github.io/handfeel-ux-library/components/tablet/canvas-tool-wheel/component.json): Switch brushes, flick size, opacity and smoothing, and pick colour from one ringed dial beside your drawing. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/canvas-tool-wheel/)
 - desktop: The same strip, with a second one for the properties of the chosen mark.
 - eink: A strip at the edge with pen, marker and eraser, and no animation.
 
 ## Also consider
 
-- [Contextual toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/changes-with-selection.md): The row shows only the tools for the thing you selected: text, table or picture.
-- [Basic toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/basic-toolbar.md): One row of grouped tools above the content. All of them are always in sight.
-- [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
+- [Contextual toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars/changes-with-selection.md): The row shows only the tools for the thing you selected: text, table or picture.
+- [Basic toolbar](https://mj1618.github.io/handfeel-ux-library/index/types/toolbars/basic-toolbar.md): One row of grouped tools above the content. All of them are always in sight.
+- [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
 
 ## Tested by agents, not by people
 

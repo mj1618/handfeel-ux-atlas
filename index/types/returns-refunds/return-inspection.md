@@ -3,7 +3,7 @@
 
 Check each item as it arrives. Its condition sets the refund and the shelf.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds.md
 Rebuild it with the product's own components. 
 
 - Best for: A returns desk or stock room where parcels are opened and somebody decides what they are worth.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Worn goods do not go back on sale; Photo and note prevent arguments; Refund, stock and email in one step
 - Costs: The customer waits until the parcel is opened; Two people judge the same scratch differently; Needs a camera or a phone at the desk
 - Seen in: AfterShip, eBay, Starshipit
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/return-inspection.html (add `?state=nothing-checked`, `?state=all-as-described`, `?state=item-missing`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/previews/return-inspection.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/returns-refunds/previews/return-inspection-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/returns-refunds/return-inspection.html (add `?state=nothing-checked`, `?state=all-as-described`, `?state=item-missing`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/returns-refunds/previews/return-inspection.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/returns-refunds/previews/return-inspection-phone.jpg)
 
 ## Anatomy
 
@@ -85,9 +85,9 @@ One column. The conditions stand two by two, 44 px high, without the number keys
 
 ## Also consider
 
-- [Receive purchase order](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/what-arrived.md) in Stock and receiving: The order is the checklist: press All here, and type only what is missing or damaged.
-- [Scan-to-pack station](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/scan-to-pack.md) in Orders and dispatch: Scan each item as it goes in the box; a wrong or extra item is caught at once.
-- [Item-by-item refund](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/item-by-item-refund.md): Set how many of each item come back, and the refund adds itself up beside them.
+- [Receive purchase order](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/what-arrived.md) in Stock and receiving: The order is the checklist: press All here, and type only what is missing or damaged.
+- [Scan-to-pack station](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/scan-to-pack.md) in Orders and dispatch: Scan each item as it goes in the box; a wrong or extra item is caught at once.
+- [Item-by-item refund](https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds/item-by-item-refund.md): Set how many of each item come back, and the refund adds itself up beside them.
 
 ## Tested by agents, not by people
 

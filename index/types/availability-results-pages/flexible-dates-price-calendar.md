@@ -3,7 +3,7 @@
 
 A month with the lowest price on each day; press a day to see its flights beside it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/availability-results-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Holidays, family visits and long stays: people who can move by some days to save
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows how much a day earlier or later saves; Days without flights are seen before anybody chooses them; A cheap month is found as easily as a cheap day
 - Costs: One step more before the times; You need a price for every day, and it must be fresh; The lowest price may belong to an awkward flight
 - Seen in: Google Flights (lowest total for each day in the calendar), Southwest (Low Fare Calendar, then flights, then a fare), Croatia Airlines (months with prices beside the days)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/flexible-dates-price-calendar.html (add `?state=day-chosen`, `?state=filtered`, `?state=none`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/flexible-dates-price-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/flexible-dates-price-calendar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/availability-results-pages/flexible-dates-price-calendar.html (add `?state=day-chosen`, `?state=filtered`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/availability-results-pages/previews/flexible-dates-price-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/availability-results-pages/previews/flexible-dates-price-calendar-phone.jpg)
 
 ## Anatomy
 
@@ -87,11 +87,11 @@ The search folds into one row, “Sydney to Hobart, Any day in February, 2 trave
 
 ## Also consider
 
-- [Results list with Best, Cheapest, Fastest](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/results-list-with-best-cheapest-fastest.md): Three tiles name the best, cheapest and fastest; press one to reorder the list.
-- [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
-- [Inline calendar with availability](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/days-explained.md) in Date and time fields: An always open month where each day shows seats left, Full or Closed.
-- [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
-- Alternative to [Flexible dates search](https://mj1618.github.io/handfeel-ui-library/index/types/travel-search-forms/flexible-dates.md) in Travel search forms: Say a weekend in March or a week in May. You get the cheapest dates, not a calendar.
+- [Results list with Best, Cheapest, Fastest](https://mj1618.github.io/handfeel-ux-library/index/types/availability-results-pages/results-list-with-best-cheapest-fastest.md): Three tiles name the best, cheapest and fastest; press one to reorder the list.
+- [Date ranges and periods](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
+- [Inline calendar with availability](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/days-explained.md) in Date and time fields: An always open month where each day shows seats left, Full or Closed.
+- [Calendar then time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
+- Alternative to [Flexible dates search](https://mj1618.github.io/handfeel-ux-library/index/types/travel-search-forms/flexible-dates.md) in Travel search forms: Say a weekend in March or a week in May. You get the cheapest dates, not a calendar.
 
 ## Tested by agents, not by people
 

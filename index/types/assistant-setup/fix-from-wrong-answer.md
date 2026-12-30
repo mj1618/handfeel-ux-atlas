@@ -3,7 +3,7 @@
 
 Open a bad answer, see which text or rule caused it, and repair that.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams whose assistant is live and who get complaints about single answers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No hunting through settings for the cause; The new answer is shown before saving; Shows which other answers change too
 - Costs: One case at a time; Needs a record of sources and rules for every answer; People may patch one case where a better article is needed
 - Seen in: Intercom
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/fix-from-wrong-answer.html (add `?state=change-tried`, `?state=no-source`, `?state=rule`, `?state=fixed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/previews/fix-from-wrong-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/previews/fix-from-wrong-answer-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/fix-from-wrong-answer.html (add `?state=change-tried`, `?state=no-source`, `?state=rule`, `?state=fixed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/previews/fix-from-wrong-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/previews/fix-from-wrong-answer-phone.jpg)
 
 ## Anatomy
 
@@ -73,12 +73,12 @@ One column: conversation, causes, save. After a choice it scrolls to the new ans
 ## The same job elsewhere
 
 - phone: The same in one column. A notice of a poor answer opens straight here.
-- watch: Only the notice: the question, the answer and Fix later. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/notification-centres-on-watch/)
+- watch: Only the notice: the question, the answer and Fix later. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/)
 
 ## Also consider
 
-- [Knowledge source library](https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup/knowledge-source-library.md): A table of everything the assistant reads, and the questions it could not answer.
-- [Batch test with past questions](https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup/batch-test.md): Run old customer questions, mark each answer good or poor, change, run again.
-- [Answer with citations](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
-- [Fix and replay failed runs](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/fix-and-replay.md) in Automation overviews and runs: Repair the shared cause once, then all runs it stopped go on from the step they had reached.
-- Alternative to [AI rules list](https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings/ai-rules-list.md) in AI settings: Standing wishes as single rules, each with a switch and the task it is for.
+- [Knowledge source library](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/knowledge-source-library.md): A table of everything the assistant reads, and the questions it could not answer.
+- [Batch test with past questions](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/batch-test.md): Run old customer questions, mark each answer good or poor, change, run again.
+- [Answer with citations](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
+- [Fix and replay failed runs](https://mj1618.github.io/handfeel-ux-library/index/types/automation-runs/fix-and-replay.md) in Automation overviews and runs: Repair the shared cause once, then all runs it stopped go on from the step they had reached.
+- Alternative to [AI rules list](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/ai-rules-list.md) in AI settings: Standing wishes as single rules, each with a switch and the task it is for.

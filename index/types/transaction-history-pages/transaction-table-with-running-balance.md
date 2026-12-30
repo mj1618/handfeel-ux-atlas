@@ -3,7 +3,7 @@
 
 One month as a table: date, name, out, in, and the balance after every line.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Bookkeepers, treasurers and owners who check the account against a statement
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Can be checked line by line against paper: start, lines, end; Shows when the account ran low, and which payment did it; About 13 lines on a screen at 1280 by 800, twice as many as by day
 - Costs: The balance only makes sense in date order, so search and sorting have to leave it out; Dry: six columns of figures for somebody who wants to know "was that the cafe?"; Your balance must match the bank to the cent, or nobody trusts the page; On a phone there is no sorting, and a balance early in the month is a long scroll away
 - Seen in: QuickBooks Online (account register), YNAB (running balance in the web app), Paper statements of most banks
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/transaction-table-with-running-balance.html (add `?state=filtered`, `?state=sorted-by-amount`, `?state=own-card`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/previews/transaction-table-with-running-balance.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/previews/transaction-table-with-running-balance-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/transaction-history-pages/transaction-table-with-running-balance.html (add `?state=filtered`, `?state=sorted-by-amount`, `?state=own-card`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/transaction-history-pages/previews/transaction-table-with-running-balance.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/transaction-history-pages/previews/transaction-table-with-running-balance-phone.jpg)
 
 ## Anatomy
 
@@ -99,17 +99,17 @@ Every line becomes two: name and amount, under it the day and the balance after 
 
 ## The same job elsewhere
 
-- phone: Two lines per payment with the balance under the amount; turned sideways it can be the table again. See [Two-line mobile rows](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/two-line-rows.md) in Tables on small screens: Each row becomes a two-line list item. Press it to see every field.
+- phone: Two lines per payment with the balance under the amount; turned sideways it can be the table again. See [Two-line mobile rows](https://mj1618.github.io/handfeel-ux-library/index/types/small-screen-tables/two-line-rows.md) in Tables on small screens: Each row becomes a two-line list item. Press it to see every field.
 - tablet: The same table without the category column in portrait.
 - print: The statement as PDF: one month, oldest first, with start and end balance on every page.
 
 ## Also consider
 
-- [Transactions grouped by day](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transactions-grouped-by-day.md): Payments listed under their day, newest first, with what came in and went out that day.
-- [Statement tick-off](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/statement-tick-off.md) in Bank reconciliation: Tick every entry that is on the statement until the difference is 0.00, then close.
-- [Dense data grid with keyboard control](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/dense-for-experts.md) in Data tables: A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy.
-- [General ledger account view](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/general-ledger-account-view.md) in Financial reports and ledgers: One account at a time: every entry in date order, with the balance after it.
-- Alternative to [Expense list](https://mj1618.github.io/handfeel-ui-library/index/types/company-cards/expense-list.md) in Company cards: Every cost as a row with kind, receipt and state. Figures on top filter what is missing.
+- [Transactions grouped by day](https://mj1618.github.io/handfeel-ux-library/index/types/transaction-history-pages/transactions-grouped-by-day.md): Payments listed under their day, newest first, with what came in and went out that day.
+- [Statement tick-off](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/statement-tick-off.md) in Bank reconciliation: Tick every entry that is on the statement until the difference is 0.00, then close.
+- [Dense data grid with keyboard control](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/dense-for-experts.md) in Data tables: A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy.
+- [General ledger account view](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/general-ledger-account-view.md) in Financial reports and ledgers: One account at a time: every entry in date order, with the balance after it.
+- Alternative to [Expense list](https://mj1618.github.io/handfeel-ux-library/index/types/company-cards/expense-list.md) in Company cards: Every cost as a row with kind, receipt and state. Figures on top filter what is missing.
 
 ## Tested by agents, not by people
 

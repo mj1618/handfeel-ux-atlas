@@ -5,7 +5,7 @@ See what you have earned, use it, and invite friends for a reward.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 7 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: loyalty program, rewards page, points balance, refer a friend, referral program, invite friends, membership tiers, VIP levels, stamp card, punch card, redeem points, rewards account, customer loyalty, give and get.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -34,37 +34,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Points balance with rewards to claim (`points-balance`)
 
 Your points on top, the next reward and how far it is, then the rewards you can take today. Best for: Shops, cafes, travel and apps where customers collect points and choose what to get. Avoid when: There is only one reward: use a stamp card. Or points are only a discount: offer them at the checkout.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals/points-balance.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/previews/points-balance.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/previews/points-balance-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/points-balance.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals/points-balance.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/previews/points-balance.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/previews/points-balance-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/points-balance.html)
 
 ### 2. Refer a friend with a status list (`refer-a-friend`)
 
 Your link to copy, a field to invite by email, and one row per friend with where it stands. Best for: Shops, subscriptions and apps where a happy customer brings the next one. Avoid when: Customers seldom know others who need it, or the reward can be gained with fake accounts.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals/refer-a-friend.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/previews/refer-a-friend.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/previews/refer-a-friend-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/refer-a-friend.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals/refer-a-friend.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/previews/refer-a-friend.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/previews/refer-a-friend-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/refer-a-friend.html)
 
 ### 3. Pay with points at the checkout (`points-at-checkout`)
 
 On the payment page, choose how many points to use and see the total drop. Best for: Online shops where points have a fixed value in money. Avoid when: Points only buy named rewards, or the margin is so thin that a discount on every order hurts.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals/points-at-checkout.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/previews/points-at-checkout.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/previews/points-at-checkout-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/points-at-checkout.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals/points-at-checkout.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/previews/points-at-checkout.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/previews/points-at-checkout-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/points-at-checkout.html)
 
 ### 4. Membership tiers with a benefits table (`membership-tiers`)
 
 Your level and its last day, what is missing for the next one, and all levels side by side. Best for: Travel, beauty, fashion, banking and B2B, where good customers get better treatment for a year. Avoid when: You cannot offer perks people notice, or customers buy once a year.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals/membership-tiers.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/previews/membership-tiers.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/previews/membership-tiers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/membership-tiers.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals/membership-tiers.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/previews/membership-tiers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/previews/membership-tiers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/membership-tiers.html)
 
 ### 5. Digital stamp card (`stamp-card`)
 
 Ten circles that fill up; when all are stamped, the next one is free. Best for: Cafes, car washes, hairdressers, lunch places: often, in person, nearly the same price. Avoid when: Orders differ a lot in price, or most of them are online.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals/stamp-card.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/previews/stamp-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/previews/stamp-card-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/stamp-card.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals/stamp-card.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/previews/stamp-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/previews/stamp-card-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/stamp-card.html)
 
 ### 6. Points history with expiry dates (`points-history`)
 
 Every point earned, used or ended with its reason, and on top what ends next. Best for: Programs where points end, are worth real money, or come from several places. Avoid when: Points never end and each customer has a few a year: five lines on the balance page are enough.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals/points-history.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/previews/points-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/previews/points-history-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/points-history.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals/points-history.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/previews/points-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/previews/points-history-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/points-history.html)
 
 ### 7. Loyalty program setup with a cost preview (`program-setup`)
 
 New idea, not seen in a product yet. Set points and rewards; beside them, what last month's orders would have cost you. Best for: Shop and booking software whose customers run their own loyalty program. Avoid when: You run one program yourself and have an analyst: a spreadsheet does the job.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals/program-setup.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/previews/program-setup.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/previews/program-setup-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/rewards-referrals/program-setup.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals/program-setup.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/previews/program-setup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/previews/program-setup-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/rewards-referrals/program-setup.html)
 
 ## Pitfalls
 
@@ -82,6 +82,6 @@ New idea, not seen in a product yet. Set points and rewards; beside them, what l
 
 ## Often used with it
 
-[My account pages](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Shopping carts](https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md), [Storefront: finding and buying](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ui-library/index/types/discounts.md), [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md), [Usage and limits](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits.md), [Partner, sponsor and referral pages](https://mj1618.github.io/handfeel-ui-library/index/types/partner-pages.md)
+[My account pages](https://mj1618.github.io/handfeel-ux-library/index/types/customer-account-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-library/index/types/baskets.md), [Storefront: finding and buying](https://mj1618.github.io/handfeel-ux-library/index/types/storefront-screen.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-library/index/types/order-confirmation-pages.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-library/index/types/discounts.md), [Sharing and access](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs.md), [Usage and limits](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits.md), [Partner, sponsor and referral pages](https://mj1618.github.io/handfeel-ux-library/index/types/partner-pages.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=rewards-referrals. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=rewards-referrals. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/rewards-referrals.json

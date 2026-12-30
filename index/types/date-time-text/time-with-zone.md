@@ -3,7 +3,7 @@
 
 Your time with the city beside it, and the same moment for everybody else in theirs.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/date-time-text.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Calls, webinars, deadlines, deliveries and logs with people in several zones
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody has to calculate; Shows when it is another day, or night, for somebody
 - Costs: Takes two lines or more; You must store zones by city, and know the zone of each person
 - Seen in: Google Calendar shows an event to each guest in their own time, and can show a second zone, Cloudscape always writes the offset from UTC
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/date-time-text/time-with-zone.html (add `?state=travelling`, `?state=clocks-change`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/date-time-text/previews/time-with-zone.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/date-time-text/previews/time-with-zone-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/date-time-text/time-with-zone.html (add `?state=travelling`, `?state=clocks-change`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/date-time-text/previews/time-with-zone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/date-time-text/previews/time-with-zone-phone.jpg)
 
 ## Anatomy
 
@@ -74,6 +74,6 @@ The same rows, one under the other. The three choices fill the width.
 
 ## Also consider
 
-- [Time with time zone](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/time-and-place.md) in Date and time fields: One row per person with their city and local time; change one and the other follows.
-- [Time zone picker by city](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/time-zone-picker.md) in Language and region pickers: Type a city and see the time there now, so you know it is the right one.
-- [Exact date and time](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text/exact-date-time.md): The date itself, such as 12 Nov 2026, 9:05 am, written the way the reader’s language does.
+- [Time with time zone](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-fields/time-and-place.md) in Date and time fields: One row per person with their city and local time; change one and the other follows.
+- [Time zone picker by city](https://mj1618.github.io/handfeel-ux-library/index/types/language-region-pickers/time-zone-picker.md) in Language and region pickers: Type a city and see the time there now, so you know it is the right one.
+- [Exact date and time](https://mj1618.github.io/handfeel-ux-library/index/types/date-time-text/exact-date-time.md): The date itself, such as 12 Nov 2026, 9:05 am, written the way the reader’s language does.

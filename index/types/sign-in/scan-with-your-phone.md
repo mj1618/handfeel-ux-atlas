@@ -3,7 +3,7 @@
 
 Scan a code with a phone that is already signed in, and confirm there.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-in.md
 Rebuild it with the product's own components. 
 
 - Best for: Products that live on the phone and are sometimes used on a computer, and any screen without a keyboard.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing is typed on a computer that may not be theirs, and nothing stays on it; Works on screens without a keyboard; The phone shows what is being let in, and can say no
 - Costs: Needs the phone, charged and signed in; A stranger can send his code and hope for a yes, so the question must be clear; Two devices to build and keep in step
 - Seen in: WhatsApp Web, Slack (the other way round, from computer to phone), TV apps
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/scan-with-your-phone.html (add `?state=found`, `?state=expired`, `?state=refused`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/scan-with-your-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/scan-with-your-phone-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/scan-with-your-phone.html (add `?state=found`, `?state=expired`, `?state=refused`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/previews/scan-with-your-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in/previews/scan-with-your-phone-phone.jpg)
 
 ## Anatomy
 
@@ -77,18 +77,18 @@ Nobody can scan the phone they hold. The page offers the app and a link by email
 
 - tv: The natural home of this one: code and letters large enough to read from the sofa.
 - kiosk: Hold the phone to the screen, and it forgets you when you walk away.
-- phone: Continue in the app, or a link by email. See [Magic link sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/link-by-email.md): No password: we email a link and a code that sign you in.
+- phone: Continue in the app, or a link by email. See [Magic link sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/link-by-email.md): No password: we email a link and a code that sign you in.
 - watch: Say yes on the wrist after the phone has read the code.
 - car: The code on the parked car's screen, read once by the phone.
-- Equivalent to [Email and password sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/email-and-password.md): Type email and password in one form, then sign in.
-- Equivalent to [Keep me signed in on this device](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/remember-this-device.md): After sign-in it asks: stay signed in here for 30 days, or only this time?
-- Equivalent to [Social sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/providers-first.md): Buttons to continue with an account you already have, with the last used one marked.
+- Equivalent to [Email and password sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/email-and-password.md): Type email and password in one form, then sign in.
+- Equivalent to [Keep me signed in on this device](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/remember-this-device.md): After sign-in it asks: stay signed in here for 30 days, or only this time?
+- Equivalent to [Social sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/providers-first.md): Buttons to continue with an account you already have, with the last used one marked.
 
 ## Also consider
 
-- [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md): One button, then your fingerprint, face or screen lock.
-- [Magic link sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/link-by-email.md): No password: we email a link and a code that sign you in.
-- [Push approval with number matching](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/approve-on-your-phone.md) in Second factor and extra checks: The screen shows a number; press the same number in the app on your phone.
+- [Passkey sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/passkey-first.md): One button, then your fingerprint, face or screen lock.
+- [Magic link sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/link-by-email.md): No password: we email a link and a code that sign you in.
+- [Push approval with number matching](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/approve-on-your-phone.md) in Second factor and extra checks: The screen shows a number; press the same number in the app on your phone.
 
 ## Tested by agents, not by people
 

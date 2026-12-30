@@ -3,7 +3,7 @@
 
 The list on the left, one small form beside it to add a category or edit the chosen one.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shared-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Up to about 50 categories that a manager adds to now and then: blog, shop, expenses, tickets
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Add several in a row without leaving the page; You see what exists while you type a new one; One form to learn for adding and editing
 - Costs: One at a time: nothing for many rows; The form takes a third of the width all the time; Two that mean the same become one only by deleting: the way there is not obvious
 - Seen in: WordPress, GitHub (labels, form above the list)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/category-list-side-form.html (add `?state=adding`, `?state=editing`, `?state=in-use`, `?state=empty`, `?state=read-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/previews/category-list-side-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/previews/category-list-side-form-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/shared-lists/category-list-side-form.html (add `?state=adding`, `?state=editing`, `?state=in-use`, `?state=empty`, `?state=read-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/shared-lists/previews/category-list-side-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/shared-lists/previews/category-list-side-form-phone.jpg)
 
 ## Anatomy
 
@@ -81,14 +81,14 @@ Only the list, with Add category on top. A row or the button opens the same form
 
 - phone: A list with an Add button; the form comes up as a sheet and closes after saving.
 - tablet: The same two columns in landscape, the sheet in portrait.
-- desktop: In a native app the form is the inspector beside the list. See [Three-pane layout](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/three-panes.md) in List with detail and split views: Folders, then the list, then the item, all side by side.
+- desktop: In a native app the form is the inspector beside the list. See [Three-pane layout](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/three-panes.md) in List with detail and split views: Folders, then the list, then the item, all side by side.
 
 ## Also consider
 
-- [Tag table with bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/tag-table-bulk-actions.md): All tags in one table with their use. Tick several to merge or delete, press a name to rename it.
-- [Category tree editor](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/category-tree-editor.md): Drag categories into one another; the menu beside it shows what customers will see.
-- [Tag picker](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/shared-tags.md) in Multi-selects and tag inputs: Tick tags from a shared list, or type a new one; near matches are shown first.
-- Alternative to [Pipeline stages and statuses editor](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/stages-in-order.md): Drag the steps into order under Open, Active and Done, and give each a colour.
+- [Tag table with bulk actions](https://mj1618.github.io/handfeel-ux-library/index/types/shared-lists/tag-table-bulk-actions.md): All tags in one table with their use. Tick several to merge or delete, press a name to rename it.
+- [Category tree editor](https://mj1618.github.io/handfeel-ux-library/index/types/shared-lists/category-tree-editor.md): Drag categories into one another; the menu beside it shows what customers will see.
+- [Tag picker](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/shared-tags.md) in Multi-selects and tag inputs: Tick tags from a shared list, or type a new one; near matches are shown first.
+- Alternative to [Pipeline stages and statuses editor](https://mj1618.github.io/handfeel-ux-library/index/types/shared-lists/stages-in-order.md): Drag the steps into order under Open, Active and Done, and give each a colour.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Says this email signs in another way, takes you there, and can join both ways.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-messages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with two or more sign-in buttons beside a password, and sign-up forms people fill in twice.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No second, empty account; People learn which button is theirs; Joining takes one tick, because signing in is the proof
 - Costs: Tells who holds an account, unless the address was proved first; One more page before people are in
 - Seen in: Clerk: joins by itself when both sides have checked the address, asks for proof when not, OWASP advice: tell it in the email, not on the page
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-messages/account-exists-already.html (add `?state=password`, `?state=joined`, `?state=in-the-form`, `?state=by-email`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-messages/previews/account-exists-already.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-messages/previews/account-exists-already-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-messages/account-exists-already.html (add `?state=password`, `?state=joined`, `?state=in-the-form`, `?state=by-email`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-messages/previews/account-exists-already.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-messages/previews/account-exists-already-phone.jpg)
 
 ## Anatomy
 
@@ -76,12 +76,12 @@ The same card. The mark Your way in stays beside the name, and buttons fill the 
 
 ## The same job elsewhere
 
-- phone: The app puts the button used before on top, so the page is rare. See [Sign-in on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/sign-in-on-phone/component.json): Saved accounts rise in a sheet over the app: choose one, hold your finger on the sensor, and you are in. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/sign-in-on-phone/)
-- email: Where accounts are private the whole message is this email. See [Email with one button](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/email-with-one-button.md) in Transactional emails: One sentence says what happened, and one button does the next step.
+- phone: The app puts the button used before on top, so the page is rare. See [Sign-in on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/sign-in-on-phone/component.json): Saved accounts rise in a sheet over the app: choose one, hold your finger on the sensor, and you are in. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/sign-in-on-phone/)
+- email: Where accounts are private the whole message is this email. See [Email with one button](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/email-with-one-button.md) in Transactional emails: One sentence says what happened, and one button does the next step.
 
 ## Also consider
 
-- [Social sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/providers-first.md) in Sign-in: Buttons to continue with an account you already have, with the last used one marked.
-- [Email-first sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/email-first.md) in Sign-in: Type your email first, then get the right next step: password, SSO or sign-up.
-- [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md): Let someone create an account and start using the product quickly.
-- [Password reset by email link](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/link-in-the-mail.md) in Password reset and session timeout: Give your email, open the link, choose a new password, and you are signed in.
+- [Social sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/providers-first.md) in Sign-in: Buttons to continue with an account you already have, with the last used one marked.
+- [Email-first sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/email-first.md) in Sign-in: Type your email first, then get the right next step: password, SSO or sign-up.
+- [Sign-up and joining](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up.md): Let someone create an account and start using the product quickly.
+- [Password reset by email link](https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery/link-in-the-mail.md) in Password reset and session timeout: Give your email, open the link, choose a new password, and you are signed in.

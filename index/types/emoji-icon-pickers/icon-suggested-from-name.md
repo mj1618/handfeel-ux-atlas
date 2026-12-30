@@ -3,7 +3,7 @@
 
 Type a name and a fitting icon is already chosen, with two others one press away.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/emoji-icon-pickers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/emoji-icon-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this library, not seen in a product yet. Every icon picker asks people to open it and search for a word they have just typed as the name. Here the name is the search. The closest thing is the emoji offer of phone keyboards, which replaces a word and does not set an icon. It fails when names are codes, or when the word list lacks the language: then it falls back to the first letter and never blocks.
@@ -12,8 +12,8 @@ A new idea of this library, not seen in a product yet. Every icon picker asks pe
 - Avoid when: Names are codes or people, which say nothing about a picture
 - Gains: Nothing to open, nothing to search; Everything has an icon from the first day; The next free colour comes with it
 - Costs: Wrong guesses for unusual names; Needs a word list for each language; Less personal than choosing
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/emoji-icon-pickers/icon-suggested-from-name.html (add `?state=empty`, `?state=no-match`, `?state=added`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/emoji-icon-pickers/previews/icon-suggested-from-name.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/emoji-icon-pickers/previews/icon-suggested-from-name-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/icon-suggested-from-name.html (add `?state=empty`, `?state=no-match`, `?state=added`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/previews/icon-suggested-from-name.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/emoji-icon-pickers/previews/icon-suggested-from-name-phone.jpg)
 
 ## Anatomy
 
@@ -75,5 +75,5 @@ Add goes under the field at full width, suggestions wrap to two rows. More icons
 
 ## Also consider
 
-- [Icon picker with colour](https://mj1618.github.io/handfeel-ui-library/index/types/emoji-icon-pickers/icon-and-colour-picker.md): A small set of matching icons with a colour, shown at once in the real list.
-- [People and avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md): Show who somebody is, and let people get to them.
+- [Icon picker with colour](https://mj1618.github.io/handfeel-ux-library/index/types/emoji-icon-pickers/icon-and-colour-picker.md): A small set of matching icons with a colour, shown at once in the real list.
+- [People and avatars](https://mj1618.github.io/handfeel-ux-library/index/types/avatars.md): Show who somebody is, and let people get to them.

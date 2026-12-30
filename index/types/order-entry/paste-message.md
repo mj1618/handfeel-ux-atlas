@@ -3,7 +3,7 @@
 
 Paste the customer's email or text; it becomes order lines, and unclear ones ask you.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-entry.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/order-entry.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that get orders as emails, text messages or lists and retype them today.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No retyping; You see which words became which product; Only the unclear lines take time
 - Costs: A wrong match looks as sure as a right one; Needs good product names and other words for them
 - Seen in: Dynamics 365 Business Central Sales Order Agent
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-entry/paste-message.html (add `?state=empty`, `?state=nothing-found`, `?state=all-found`, `?state=created`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-entry/previews/paste-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-entry/previews/paste-message-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-entry/paste-message.html (add `?state=empty`, `?state=nothing-found`, `?state=all-found`, `?state=created`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-entry/previews/paste-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-entry/previews/paste-message-phone.jpg)
 
 ## Anatomy
 
@@ -80,6 +80,6 @@ The message stands above the order. Pressing marked words scrolls to their line.
 
 ## Also consider
 
-- [Paste text and fill the form](https://mj1618.github.io/handfeel-ui-library/index/types/paste-to-fill.md): Turn an email, card or note into filled fields, and check them.
-- [New order form](https://mj1618.github.io/handfeel-ui-library/index/types/order-entry/new-order-form.md): Choose the customer, add products line by line, then choose how it is paid.
-- [Support inboxes and tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
+- [Paste text and fill the form](https://mj1618.github.io/handfeel-ux-library/index/types/paste-to-fill.md): Turn an email, card or note into filled fields, and check them.
+- [New order form](https://mj1618.github.io/handfeel-ux-library/index/types/order-entry/new-order-form.md): Choose the customer, add products line by line, then choose how it is paid.
+- [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.

@@ -3,7 +3,7 @@
 
 Scan a code, sign with your finger on the phone, and it appears on the computer.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/signature-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Drawn signatures from people who read the contract on a computer
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A natural signature without a mouse; The agreement stays on the large screen; Nothing to install
 - Costs: A second device, with battery and network; More steps than any other way; Needs a live connection and a safe code
 - Seen in: Apple Preview (iPhone or iPad)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/signature-fields/sign-on-phone.html (add `?state=connected`, `?state=arrived`, `?state=expired`, `?state=signed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/signature-fields/previews/sign-on-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/signature-fields/previews/sign-on-phone-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/sign-on-phone.html (add `?state=connected`, `?state=arrived`, `?state=expired`, `?state=signed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/previews/sign-on-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/previews/sign-on-phone-phone.jpg)
 
 ## Anatomy
 
@@ -73,13 +73,13 @@ No code. The drawing box is up to 300 px high, with "Type your name instead" abo
 
 ## The same job elsewhere
 
-- phone: Draw at once, no code. See [Draw your signature](https://mj1618.github.io/handfeel-ui-library/index/types/signature-fields/draw-signature.md): An empty box with a line. Sign on it with a finger, pen or mouse.
+- phone: Draw at once, no code. See [Draw your signature](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/draw-signature.md): An empty box with a line. Sign on it with a finger, pen or mouse.
 - tablet: Works as the second screen as well, with a pen.
 - tv: The code on the TV, agree on the phone.
 - kiosk: The customer scans and signs on their own phone.
-- Equivalent to [Consent form with signature](https://mj1618.github.io/handfeel-ui-library/index/types/patient-forms/consent-and-sign.md) in Patient registration and requests: Read what is done and what can go wrong, tick what is true, and sign beside it.
+- Equivalent to [Consent form with signature](https://mj1618.github.io/handfeel-ux-library/index/types/patient-forms/consent-and-sign.md) in Patient registration and requests: Read what is done and what can go wrong, tick what is true, and sign beside it.
 
 ## Also consider
 
-- [Draw your signature](https://mj1618.github.io/handfeel-ui-library/index/types/signature-fields/draw-signature.md): An empty box with a line. Sign on it with a finger, pen or mouse.
-- [Draw, type or upload tabs](https://mj1618.github.io/handfeel-ui-library/index/types/signature-fields/draw-type-or-upload.md): Three tabs above one field: draw it, type your name, or add a picture.
+- [Draw your signature](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/draw-signature.md): An empty box with a line. Sign on it with a finger, pen or mouse.
+- [Draw, type or upload tabs](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/draw-type-or-upload.md): Three tabs above one field: draw it, type your name, or add a picture.

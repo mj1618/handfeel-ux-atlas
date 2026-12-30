@@ -3,7 +3,7 @@
 
 Set how many days after a stay or delivery everybody is asked, and see the message.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/review-management.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/review-management.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any business that knows when a stay, visit or delivery has ended.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: More reviews without anybody thinking of it; The same rule for all, so the average is honest; You see who was left out and why
 - Costs: One more email people did not ask for; A wrong date asks before the parcel is there; Needs clean data on open problems
 - Seen in: Judge.me
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/review-management/automatic-review-requests.html (add `?state=later`, `?state=off`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/review-management/previews/automatic-review-requests.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/review-management/previews/automatic-review-requests-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/review-management/automatic-review-requests.html (add `?state=later`, `?state=off`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/review-management/previews/automatic-review-requests.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/review-management/previews/automatic-review-requests-phone.jpg)
 
 ## Anatomy
 
@@ -75,7 +75,7 @@ Settings first, then the message, then who was left out. The save bar is at the 
 
 ## Also consider
 
-- [Email campaigns and sequences](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns.md): Write to many people at once, or in steps over time, without a mistake that cannot be taken back.
-- [Transactional emails](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md): Tell one person by email what happened to their thing, and let them act or stop worrying.
-- [NPS survey in email](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/one-to-ten-from-a-message.md) in Ratings and reviews: Press a number from 0 to 10 in the email. The page that opens already has your answer.
-- [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
+- [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-library/index/types/campaigns.md): Write to many people at once, or in steps over time, without a mistake that cannot be taken back.
+- [Transactional emails](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails.md): Tell one person by email what happened to their thing, and let them act or stop worrying.
+- [NPS survey in email](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/one-to-ten-from-a-message.md) in Ratings and reviews: Press a number from 0 to 10 in the email. The page that opens already has your answer.
+- [Notification preferences](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.

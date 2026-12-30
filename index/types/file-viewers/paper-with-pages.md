@@ -3,7 +3,7 @@
 
 Pages scroll one under another; small pages, contents and search results sit at the side.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers.md
 Rebuild it with the product's own components. 
 
 - Best for: Contracts, reports, manuals and statements that are read inside the product, from 3 to several hundred pages.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Page 12 is the same page 12 for everybody; Search shows every place with its sentence, so you pick the right one; People can mark what matters without changing the file
 - Costs: The page shape is hard to read on a phone: it needs a text view; A heavy part to build or to license, and slow with long scans; A scan without a text layer has nothing to search or to copy
 - Seen in: KendoReact PDFViewer, Apple Preview
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/paper-with-pages.html (add `?state=search`, `?state=marked`, `?state=resume`, `?state=locked`, `?state=text`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/previews/paper-with-pages.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/previews/paper-with-pages-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/file-viewers/paper-with-pages.html (add `?state=search`, `?state=marked`, `?state=resume`, `?state=locked`, `?state=text`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/file-viewers/previews/paper-with-pages.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/file-viewers/previews/paper-with-pages-phone.jpg)
 
 ## Anatomy
 
@@ -80,19 +80,19 @@ The page fits the width, and a double tap zooms to a readable size. Three button
 ## The same job elsewhere
 
 - phone: Fit width, with a text view one press away.
-- eink: Skim by pages while your real place stays pinned. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/)
-- tablet: Pinch the middle away to see two distant passages together. See [Squeeze-to-Compare Document](https://mj1618.github.io/handfeel-ui-library/components/tablet/squeeze-document-compare/component.json): Pinch a long document so the middle folds away and two distant passages sit side by side, then pull out quotes. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/squeeze-document-compare/)
-- desktop: The same document, rewritten shorter or simpler. See [Reading Level Slider](https://mj1618.github.io/handfeel-ui-library/components/desktop/reading-level-slider/component.json): Drag a vertical slider to rewrite a whole document from kindergarten to graduate school, then step back. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/reading-level-slider/)
+- eink: Skim by pages while your real place stays pinned. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ux-library/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/eink/eink-page-flip-pin/)
+- tablet: Pinch the middle away to see two distant passages together. See [Squeeze-to-Compare Document](https://mj1618.github.io/handfeel-ux-library/components/tablet/squeeze-document-compare/component.json): Pinch a long document so the middle folds away and two distant passages sit side by side, then pull out quotes. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/squeeze-document-compare/)
+- desktop: The same document, rewritten shorter or simpler. See [Reading Level Slider](https://mj1618.github.io/handfeel-ux-library/components/desktop/reading-level-slider/component.json): Drag a vertical slider to rewrite a whole document from kindergarten to graduate school, then step back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/reading-level-slider/)
 - voice: Ask for a clause by name and hear it, with the page number.
 
 ## Also consider
 
-- [File preview with details panel](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/file-preview-with-details.md): Opens any kind of file over the list, with the next file one arrow away and comments beside it.
-- [Document redaction](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/black-out-names.md): Personal details are marked for you; untick, add, check the preview, save a copy without them.
-- [Guided contract signing](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/guided-contract-signing.md) in Quotes and approvals by customers: Next takes you through a contract, from one place to initial or sign to the following one.
-- Alternative to [Whole image, never cropped](https://mj1618.github.io/handfeel-ui-library/index/types/images/whole-image.md) in Images and captions: The picture gets smaller until all of it fits in the box. Nothing is cut off.
-- Alternative to [Invoice PDF](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/invoice-pdf.md) in Printed documents and PDFs: Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
-- Alternative to [Highlighted text](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles/highlighted-text.md) in Text styles and lists: Marks the words that match a search, or what a reader selected to keep.
+- [File preview with details panel](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/file-preview-with-details.md): Opens any kind of file over the list, with the next file one arrow away and comments beside it.
+- [Document redaction](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/black-out-names.md): Personal details are marked for you; untick, add, check the preview, save a copy without them.
+- [Guided contract signing](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/guided-contract-signing.md) in Quotes and approvals by customers: Next takes you through a contract, from one place to initial or sign to the following one.
+- Alternative to [Whole image, never cropped](https://mj1618.github.io/handfeel-ux-library/index/types/images/whole-image.md) in Images and captions: The picture gets smaller until all of it fits in the box. Nothing is cut off.
+- Alternative to [Invoice PDF](https://mj1618.github.io/handfeel-ux-library/index/types/printed-documents/invoice-pdf.md) in Printed documents and PDFs: Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
+- Alternative to [Highlighted text](https://mj1618.github.io/handfeel-ux-library/index/types/text-styles/highlighted-text.md) in Text styles and lists: Marks the words that match a search, or what a reader selected to keep.
 
 ## Tested by agents, not by people
 

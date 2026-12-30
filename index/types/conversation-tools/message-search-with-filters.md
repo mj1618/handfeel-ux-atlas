@@ -3,7 +3,7 @@
 
 Search all conversations; from:, in: and after: narrow it, results show who said it where.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/conversation-tools.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/conversation-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams and support desks where the same subject comes up in many conversations.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Finds it without knowing where it was said; Filters can be typed or pressed; The message is read in its place before opening the chat
 - Costs: Needs an index and a check of rights per room; The filter words have to be learned, so offer buttons too
 - Seen in: Slack, Zulip
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/conversation-tools/message-search-with-filters.html (add `?state=filtered`, `?state=typing-a-filter`, `?state=empty`, `?state=no-results`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/conversation-tools/previews/message-search-with-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/conversation-tools/previews/message-search-with-filters-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/conversation-tools/message-search-with-filters.html (add `?state=filtered`, `?state=typing-a-filter`, `?state=empty`, `?state=no-results`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/conversation-tools/previews/message-search-with-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/conversation-tools/previews/message-search-with-filters-phone.jpg)
 
 ## Anatomy
 
@@ -73,13 +73,13 @@ Only the list. A result opens its conversation full width with a back button tha
 
 - phone: List of results, then the conversation.
 - tablet: The same two columns.
-- desktop: Messages as a group in the command palette. See [Command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
+- desktop: Messages as a group in the command palette. See [Command palette](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
 - voice: "Find the message from Rosa about pallets".
 - terminal: The same words after a search command.
 
 ## Also consider
 
-- [Search in a conversation](https://mj1618.github.io/handfeel-ui-library/index/types/conversation-tools/search-in-conversation.md): Type a word and step from match to match with arrows, inside the open chat.
-- [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
-- [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
-- Alternative to [Channel directory](https://mj1618.github.io/handfeel-ui-library/index/types/conversation-tools/channel-directory.md): A searchable list of rooms with purpose, people and activity, and a Join button in the row.
+- [Search in a conversation](https://mj1618.github.io/handfeel-ux-library/index/types/conversation-tools/search-in-conversation.md): Type a word and step from match to match with arrows, inside the open chat.
+- [Search and results](https://mj1618.github.io/handfeel-ux-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
+- [Filters](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
+- Alternative to [Channel directory](https://mj1618.github.io/handfeel-ux-library/index/types/conversation-tools/channel-directory.md): A searchable list of rooms with purpose, people and activity, and a Join button in the row.

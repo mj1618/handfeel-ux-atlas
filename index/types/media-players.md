@@ -5,7 +5,7 @@ Play sound or film, with controls, captions and a way back to where you stopped.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 7 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: video player, audio player, media player, player controls, playback controls, transport bar, player overlay, controls row, scrubber, seek bar, subtitles, captions, closed captions, continue watching, resume playback, resume shelf, TV player controls, podcast player, voice message player.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -34,37 +34,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Video player with one control row (`video-controls-bar`)
 
 One row over the bottom of the video: play, time line, sound, captions, full screen. Best for: Any video in a product: help, lessons, product films, recordings. Avoid when: The video is long or has chapters, or the player is less than 300 px wide.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/media-players/video-controls-bar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/previews/video-controls-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/previews/video-controls-bar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/video-controls-bar.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/media-players/video-controls-bar.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/previews/video-controls-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/previews/video-controls-bar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/video-controls-bar.html)
 
 ### 2. Audio player (`audio-player`)
 
 Play button, time line and time. In a page, on one line in a list, or as a voice message. Best for: Podcasts, recorded calls, voicemail, voice messages, text read aloud. Avoid when: People look for what was said: show the words beside it.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/media-players/audio-player.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/previews/audio-player.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/previews/audio-player-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/audio-player.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/media-players/audio-player.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/previews/audio-player.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/previews/audio-player-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/audio-player.html)
 
 ### 3. Subtitles and captions with a style panel (`subtitles-and-captions`)
 
 Speech and sounds as words on the video. Choose language, size and background beside it. Best for: Every video in which somebody speaks. Avoid when: Never leave captions out. Leave the panel out when there is one language and the default style reads well.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/media-players/subtitles-and-captions.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/previews/subtitles-and-captions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/previews/subtitles-and-captions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/subtitles-and-captions.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/media-players/subtitles-and-captions.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/previews/subtitles-and-captions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/previews/subtitles-and-captions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/subtitles-and-captions.html)
 
 ### 4. Two-row video controls with chapters (`two-row-controls`)
 
 The time line has its own full-width row, cut into chapters, with the buttons below it. Best for: Lessons, webinars and recordings of ten minutes and more. Avoid when: Clips under two minutes, or small players inside a text.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/media-players/two-row-controls.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/previews/two-row-controls.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/previews/two-row-controls-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/two-row-controls.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/media-players/two-row-controls.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/previews/two-row-controls.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/previews/two-row-controls-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/two-row-controls.html)
 
 ### 5. Continue watching row (`continue-watching-row`)
 
 A row of videos you have started, each with a bar and the minutes that are left. Best for: Libraries where people have several things on the go: courses, webinars, films. Avoid when: There is one course or series: use one card. Or most videos are under three minutes.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/media-players/continue-watching-row.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/previews/continue-watching-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/previews/continue-watching-row-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/continue-watching-row.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/media-players/continue-watching-row.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/previews/continue-watching-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/previews/continue-watching-row-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/continue-watching-row.html)
 
 ### 6. Minimal tap controls (`tap-controls`)
 
 Tap the video for three large buttons in the middle. Tap twice at a side to skip 10 seconds. Best for: Phones, short films, and players in a feed or a chat. Avoid when: People have to find exact moments, or work with a mouse all day.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/media-players/tap-controls.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/previews/tap-controls.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/previews/tap-controls-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/tap-controls.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/media-players/tap-controls.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/previews/tap-controls.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/previews/tap-controls-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/tap-controls.html)
 
 ### 7. Resume card on top (`resume-card`)
 
 One large card with the last lesson, where you stopped, and a Continue button. Best for: A course, a series or a training that people go through in order. Avoid when: People watch many things side by side, or in no order.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/media-players/resume-card.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/previews/resume-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/previews/resume-card-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-players/resume-card.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/media-players/resume-card.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/previews/resume-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/previews/resume-card-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/files-content/media-players/resume-card.html)
 
 ## Pitfalls
 
@@ -82,6 +82,6 @@ One large card with the last lesson, where you stopped, and a Continue button. B
 
 ## Often used with it
 
-[Video and audio pages](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages.md), [Videos inside a page](https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md), [Lesson pages](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages.md), [Media library pages](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages.md), [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [Dialogs](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md)
+[Video and audio pages](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages.md), [Videos inside a page](https://mj1618.github.io/handfeel-ux-library/index/types/videos-in-pages.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers.md), [Lesson pages](https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages.md), [Media library pages](https://mj1618.github.io/handfeel-ux-library/index/types/media-library-pages.md), [Menus](https://mj1618.github.io/handfeel-ux-library/index/types/menus.md), [Dialogs](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-library/index/types/toasts.md), [Loading states](https://mj1618.github.io/handfeel-ux-library/index/types/loading.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=media-players. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/media-players.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=media-players. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/media-players.json

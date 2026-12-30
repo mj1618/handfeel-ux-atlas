@@ -3,7 +3,7 @@
 
 Each line shows budget, spent so far and where it ends in June; the worst gaps come first.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Businesses, charities and departments with a yearly budget, looked at once or twice a month
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The few lines that need a look come first; Shows the end of the year while it can still be changed; Fair to costs that are paid once a year
 - Costs: Needs a budget by month, not only by year; The estimate is only as good as the pace so far; Says nothing about the bank balance
 - Seen in: Ramp
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/budgets-forecasts/plan-and-real.html (add `?state=line-open`, `?state=no-budget-line`, `?state=early`, `?state=no-budget-yet`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/budgets-forecasts/previews/plan-and-real.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/budgets-forecasts/previews/plan-and-real-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/budgets-forecasts/plan-and-real.html (add `?state=line-open`, `?state=no-budget-line`, `?state=early`, `?state=no-budget-yet`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/budgets-forecasts/previews/plan-and-real.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/budgets-forecasts/previews/plan-and-real-phone.jpg)
 
 ## Anatomy
 
@@ -84,15 +84,15 @@ Each line becomes three rows: name and gap, "39,570 of 67,400", and the bar. Bud
 - phone: The same lines as a list, largest gap first, one bar each.
 - tablet: The table without Left, a line opens in place.
 - watch: One figure: how far the year is above or below budget.
-- tv: For a meeting: one bar per line with a mark for the plan. See [Bar chart with targets](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/against-the-plan.md) in Bar and share charts: Every bar has a mark for its own plan; what is missing or over is written out.
+- tv: For a meeting: one bar per line with a mark for the plan. See [Bar chart with targets](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/against-the-plan.md) in Bar and share charts: Every bar has a mark for its own plan; what is missing or over is written out.
 - email: Once a month: the sentence and the lines that need a look.
-- Equivalent to [Project budget: spent, promised and left](https://mj1618.github.io/handfeel-ui-library/index/types/goals-pages/project-budget-page.md) in Goals and project progress: One bar for spent, promised and still to come, then every phase or person as a row.
+- Equivalent to [Project budget: spent, promised and left](https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages/project-budget-page.md) in Goals and project progress: One bar for spent, promised and still to come, then every phase or person as a row.
 
 ## Also consider
 
-- [Comparative statement](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/comparative-statement.md) in Financial reports and ledgers: The statement with last year, last month or the plan beside it, and large changes marked.
-- [Variance review (flux analysis)](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/variance-review.md) in Financial reports and ledgers: Bars lead from last year’s profit to this one; you write why each large change happened.
-- [Bar chart with targets](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/against-the-plan.md) in Bar and share charts: Every bar has a mark for its own plan; what is missing or over is written out.
-- [Budget cards with spending limits](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/spending-limits.md): One card per budget: who looks after it, what is left, and a button to ask for more.
-- [Monthly budget grid](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/monthly-budget-grid.md): Type the budget month by month like a spreadsheet; totals and profit follow at once.
-- Alternative to [Forecast by close date](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/what-will-come-in.md) in Sales pipelines: One column per month against its goal. Drag a deal to the month it will close.
+- [Comparative statement](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/comparative-statement.md) in Financial reports and ledgers: The statement with last year, last month or the plan beside it, and large changes marked.
+- [Variance review (flux analysis)](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/variance-review.md) in Financial reports and ledgers: Bars lead from last year’s profit to this one; you write why each large change happened.
+- [Bar chart with targets](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/against-the-plan.md) in Bar and share charts: Every bar has a mark for its own plan; what is missing or over is written out.
+- [Budget cards with spending limits](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/spending-limits.md): One card per budget: who looks after it, what is left, and a button to ask for more.
+- [Monthly budget grid](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/monthly-budget-grid.md): Type the budget month by month like a spreadsheet; totals and profit follow at once.
+- Alternative to [Forecast by close date](https://mj1618.github.io/handfeel-ux-library/index/types/pipelines/what-will-come-in.md) in Sales pipelines: One column per month against its goal. Drag a deal to the month it will close.

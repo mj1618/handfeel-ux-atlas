@@ -3,7 +3,7 @@
 
 Your own sign-ins by day. Say “This was not me” and it helps you lock them out.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/security-settings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/security-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every product with accounts that hold money, customers or messages.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Each person guards their own account; The odd one is asked about on top, in plain words; Leads from doubt to a safe account without leaving the page
 - Costs: Few people open it unless a message sends them; Places from internet addresses are rough and can alarm for nothing; Needs a message on new devices to be of use
 - Seen in: Gmail, Google Account
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/security-settings/sign-in-history.html (add `?state=not-me`, `?state=nothing-odd`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/security-settings/previews/sign-in-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/security-settings/previews/sign-in-history-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/sign-in-history.html (add `?state=not-me`, `?state=nothing-odd`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/previews/sign-in-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/security-settings/previews/sign-in-history-phone.jpg)
 
 ## Anatomy
 
@@ -74,11 +74,11 @@ Each row becomes three short lines: time, place, device. The two answers are ful
 
 - phone: A notification with the same question. No opens the app at the repair.
 - email: New sign-in: when, where, device, and one button “This was not me”.
-- web: The page that the button in the email opens. See [Was this you? (new sign-in check)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages/was-this-you.md) in Sign-in messages: link sent, expired, locked, failed: Shows when, where and on what device. No signs it out and helps you secure the account.
+- web: The page that the button in the email opens. See [Was this you? (new sign-in check)](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-messages/was-this-you.md) in Sign-in messages: link sent, expired, locked, failed: Shows when, where and on what device. No signs it out and helps you secure the account.
 
 ## Also consider
 
-- [Active sessions list](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
-- [Was this you? (new sign-in check)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages/was-this-you.md) in Sign-in messages: link sent, expired, locked, failed: Shows when, where and on what device. No signs it out and helps you secure the account.
-- [Sign-in log with risk](https://mj1618.github.io/handfeel-ui-library/index/types/security-settings/sign-in-log-with-risk.md): Everyone’s sign-ins in a table. Odd ones are marked, and open with the reasons.
-- Alternative to [Security check-up step by step](https://mj1618.github.io/handfeel-ui-library/index/types/security-settings/security-check-up-steps.md): Four short questions about your account, one per page, with a summary at the end.
+- [Active sessions list](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
+- [Was this you? (new sign-in check)](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-messages/was-this-you.md) in Sign-in messages: link sent, expired, locked, failed: Shows when, where and on what device. No signs it out and helps you secure the account.
+- [Sign-in log with risk](https://mj1618.github.io/handfeel-ux-library/index/types/security-settings/sign-in-log-with-risk.md): Everyone’s sign-ins in a table. Odd ones are marked, and open with the reasons.
+- Alternative to [Security check-up step by step](https://mj1618.github.io/handfeel-ux-library/index/types/security-settings/security-check-up-steps.md): Four short questions about your account, one per page, with a summary at the end.

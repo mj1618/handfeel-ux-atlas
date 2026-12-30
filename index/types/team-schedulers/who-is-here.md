@@ -3,7 +3,7 @@
 
 Today’s visits by what happens now: waiting, with somebody, expected, done. One button is the next step.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A reception that greets people: clinics, garages, salons, service counters.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Who has waited longest is always on top; One press per step, also with somebody at the desk; A no-show turns into an offer to somebody else; Small to build, good on any screen
 - Costs: Does not show the staff’s day or free times later; Only true if every arrival is pressed; Names are in view, so mind who can see the screen
 - Seen in: Cliniko
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/team-schedulers/who-is-here.html (add `?state=no-show`, `?state=offer`, `?state=one-match`, `?state=not-found`, `?state=quiet`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/team-schedulers/previews/who-is-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/team-schedulers/previews/who-is-here-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/team-schedulers/who-is-here.html (add `?state=no-show`, `?state=offer`, `?state=one-match`, `?state=not-found`, `?state=quiet`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/team-schedulers/previews/who-is-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/team-schedulers/previews/who-is-here-phone.jpg)
 
 ## Anatomy
 
@@ -99,10 +99,10 @@ One column of rows with the name first and the button at the right. A free time 
 
 ## Also consider
 
-- [Front desk check-in list](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/front-desk.md) in Appointment booking pages: A large list of who comes next, with Here, Form and Paid as buttons in each row.
-- [Visit status board](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/visit-status-board.md) in Appointment booking pages: Four columns from Expected to To pay show where everybody is and how long they wait.
-- [Shared queue with claim](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/take-the-next.md) in Work queues and triage: A team works from one list. Take one, and your name on it tells the others.
-- [Staff columns day view](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/staff-columns-day.md): The appointment book: a column per person, hours down the side. Press a free time to book it.
-- Alternative to [Assignee picker with availability](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/who-is-free.md) in Search and pick fields: People listed with status and workload, best choice suggested first.
-- Alternative to [Day list with free gaps](https://mj1618.github.io/handfeel-ui-library/index/types/staff-booking-lists/day-list-with-gaps.md) in Bookings list for staff: One day in order, with each free gap as its own row to book, and who has arrived.
-- Alternative to [Desk booking on a floor plan](https://mj1618.github.io/handfeel-ui-library/index/types/seat-maps/desk-floor-plan.md) in Seat, desk and room finders: Pick a free desk on the office plan, near your team, or take your last one again.
+- [Front desk check-in list](https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen/front-desk.md) in Appointment booking pages: A large list of who comes next, with Here, Form and Paid as buttons in each row.
+- [Visit status board](https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen/visit-status-board.md) in Appointment booking pages: Four columns from Expected to To pay show where everybody is and how long they wait.
+- [Shared queue with claim](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/take-the-next.md) in Work queues and triage: A team works from one list. Take one, and your name on it tells the others.
+- [Staff columns day view](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/staff-columns-day.md): The appointment book: a column per person, hours down the side. Press a free time to book it.
+- Alternative to [Assignee picker with availability](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/who-is-free.md) in Search and pick fields: People listed with status and workload, best choice suggested first.
+- Alternative to [Day list with free gaps](https://mj1618.github.io/handfeel-ux-library/index/types/staff-booking-lists/day-list-with-gaps.md) in Bookings list for staff: One day in order, with each free gap as its own row to book, and who has arrived.
+- Alternative to [Desk booking on a floor plan](https://mj1618.github.io/handfeel-ux-library/index/types/seat-maps/desk-floor-plan.md) in Seat, desk and room finders: Pick a free desk on the office plan, near your team, or take your last one again.

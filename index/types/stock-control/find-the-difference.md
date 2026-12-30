@@ -3,7 +3,7 @@
 
 For each count that differs it names the likely cause, and one press repairs it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/stock-control.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/stock-control.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Stock apps ask for a reason, so people press Lost and the real mistake stays: an order never marked as sent, a delivery entered twice. This searches recent changes for one that fits the difference, and repairs it there. The closest things found are variance reviews and advice to check sales, moves and receiving by hand. It can fail when a number fits by chance or nobody reads, so it shows its proof, never repairs by itself, and always offers Not this.
@@ -12,8 +12,8 @@ A new idea of this library, not seen in a product yet. Stock apps ask for a reas
 - Avoid when: Sales or deliveries are kept elsewhere: then there is nothing to compare with.
 - Gains: Repairs the cause, not only the number; Less is written off as lost; Pairs of mixed-up colours or sizes are found together
 - Costs: A number can fit by chance, so each cause needs a look; More to read than a plain Accept button; Needs orders, deliveries and moves linked to stock
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/find-the-difference.html (add `?state=other-cause`, `?state=half-explained`, `?state=settled`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/previews/find-the-difference.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/stock-control/previews/find-the-difference-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/stock-control/find-the-difference.html (add `?state=other-cause`, `?state=half-explained`, `?state=settled`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/stock-control/previews/find-the-difference.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/stock-control/previews/find-the-difference-phone.jpg)
 
 ## Anatomy
 
@@ -83,10 +83,10 @@ One card after the other, the sum in one row, date above each entry. Settled car
 
 ## Also consider
 
-- [Stock history with running balance](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/stock-history.md): Every change of one product in a list, with who, why and the count after it.
-- [Barcode stocktake](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/count-with-a-scanner.md): Scan item after item along the shelf; only at the end you see which counts differ.
-- [Suggested matches side by side](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/suggested-matches.md) in Bank reconciliation: Each bank line sits beside its likely match, and one press on OK accepts it.
-- Alternative to [Cash drawer closing](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/cash-drawer-closing.md) in Point of sale and till screens: Count notes and coins, then see if the drawer is short or over, and what goes to the bank.
+- [Stock history with running balance](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/stock-history.md): Every change of one product in a list, with who, why and the count after it.
+- [Barcode stocktake](https://mj1618.github.io/handfeel-ux-library/index/types/stock-control/count-with-a-scanner.md): Scan item after item along the shelf; only at the end you see which counts differ.
+- [Suggested matches side by side](https://mj1618.github.io/handfeel-ux-library/index/types/bank-reconciliation/suggested-matches.md) in Bank reconciliation: Each bank line sits beside its likely match, and one press on OK accepts it.
+- Alternative to [Cash drawer closing](https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale/cash-drawer-closing.md) in Point of sale and till screens: Count notes and coins, then see if the drawer is short or over, and what goes to the bank.
 
 ## Tested by agents, not by people
 

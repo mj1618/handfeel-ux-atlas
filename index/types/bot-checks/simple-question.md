@@ -3,7 +3,7 @@
 
 One more field asks "What is 7 plus 4?" and takes the answer in figures or words.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bot-checks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Contact and comment forms of small sites with a little spam and no outside service
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: An ordinary text field: works everywhere, no script needed; Nothing is measured and nothing goes to another company; A question about your own trade stops foreign spam well
 - Costs: Any language model answers it; Sums are a real barrier for some people; Needs a translation, and new questions now and then
 - Seen in: Described by the W3C as logic puzzles: simple sums, word puzzles and trivia
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/bot-checks/simple-question.html (add `?state=wrong`, `?state=wrong-twice`, `?state=right`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/bot-checks/previews/simple-question.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/bot-checks/previews/simple-question-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/simple-question.html (add `?state=wrong`, `?state=wrong-twice`, `?state=right`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/previews/simple-question.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/previews/simple-question-phone.jpg)
 
 ## Anatomy
 
@@ -75,5 +75,5 @@ Full width. The ordinary keyboard, because words are allowed too.
 
 ## Also consider
 
-- [Invisible check in the background](https://mj1618.github.io/handfeel-ui-library/index/types/bot-checks/unseen-check.md): Nothing to do: the check runs while you type, and only a doubtful visit is asked.
-- [Confirm by email (double opt-in)](https://mj1618.github.io/handfeel-ui-library/index/types/bot-checks/confirm-by-email.md): No puzzle: the form is kept, and counts once you press the link we mailed you.
+- [Invisible check in the background](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/unseen-check.md): Nothing to do: the check runs while you type, and only a doubtful visit is asked.
+- [Confirm by email (double opt-in)](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/confirm-by-email.md): No puzzle: the form is kept, and counts once you press the link we mailed you.

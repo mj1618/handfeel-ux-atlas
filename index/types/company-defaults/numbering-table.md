@@ -3,7 +3,7 @@
 
 One row per kind of document: prefix, next number, yearly restart, and the result.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/company-defaults.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/company-defaults.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Invoicing, orders, quotes and tickets in small and medium companies.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: All kinds at a glance, compared in columns; The result stands in the same row; A used number is refused with the right one named
 - Costs: Fixed pattern: prefix, year, number; Tall on a phone; No separate counts
 - Seen in: Zoho Inventory: transaction number series, Naming settings of ERP products
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/company-defaults/numbering-table.html (add `?state=number-used`, `?state=new-company`, `?state=view-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/company-defaults/previews/numbering-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/company-defaults/previews/numbering-table-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/numbering-table.html (add `?state=number-used`, `?state=new-company`, `?state=view-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/previews/numbering-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/company-defaults/previews/numbering-table-phone.jpg)
 
 ## Anatomy
 
@@ -77,5 +77,5 @@ Each kind is a block: name and result on top, then prefix and number side by sid
 
 ## Also consider
 
-- [Number pattern builder](https://mj1618.github.io/handfeel-ui-library/index/types/company-defaults/number-pattern-builder.md): Put text, year, branch and number together as parts, and see the next real numbers.
-- [Details with invoice preview](https://mj1618.github.io/handfeel-ui-library/index/types/organisation-settings/details-with-invoice-preview.md) in Organisation and branch settings: Type a detail and see it change on a sample invoice, email or packing slip.
+- [Number pattern builder](https://mj1618.github.io/handfeel-ux-library/index/types/company-defaults/number-pattern-builder.md): Put text, year, branch and number together as parts, and see the next real numbers.
+- [Details with invoice preview](https://mj1618.github.io/handfeel-ux-library/index/types/organisation-settings/details-with-invoice-preview.md) in Organisation and branch settings: Type a detail and see it change on a sample invoice, email or packing slip.

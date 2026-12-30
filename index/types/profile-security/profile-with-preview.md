@@ -3,7 +3,7 @@
 
 Edit your photo and details, and see the card that others see change beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/profile-security.md
 Rebuild it with the product's own components. 
 
 - Best for: Products where teammates, customers or members see each other: teams, help desks, marketplaces, communities.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows exactly who sees what before saving; A bad crop or a long name is noticed at once; All fields are open, so filling in a new profile is quick
 - Costs: Needs a wide page, or a switch on a phone; The preview has to stay true to the real card; Not the place for email and password, which need proof
 - Seen in: GitHub (public profile page)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/profile-with-preview.html (add `?state=editing`, `?state=crop`, `?state=saved`, `?state=no-photo`, `?state=long-name`, `?state=customers`, `?state=wrong`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/previews/profile-with-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/previews/profile-with-preview-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/profile-security/profile-with-preview.html (add `?state=editing`, `?state=crop`, `?state=saved`, `?state=no-photo`, `?state=long-name`, `?state=customers`, `?state=wrong`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/profile-security/previews/profile-with-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/profile-security/previews/profile-with-preview-phone.jpg)
 
 ## Anatomy
 
@@ -87,13 +87,13 @@ One column. A switch at the top right, Edit / Preview, shows the form or the car
 
 ## Also consider
 
-- [Account details with inline edit](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/account-details.md): Each detail is a row with an Edit button; the email changes only after a code.
-- [Public profile pages](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages.md): See who somebody is, decide whether to trust them, and follow or contact them.
-- [Profile hover card](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/card-on-hover-or-press.md) in People and avatars: Hover or press a name to see a small card with role, local time and contact buttons.
-- [Swatch picker with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
-- [Unsaved changes bar](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/bar-when-changed.md) in Saving changes: A bar comes up with the first change: 3 unsaved changes, Discard, Save.
-- Alternative to [Details with invoice preview](https://mj1618.github.io/handfeel-ui-library/index/types/organisation-settings/details-with-invoice-preview.md) in Organisation and branch settings: Type a detail and see it change on a sample invoice, email or packing slip.
-- Alternative to [Profile completeness meter](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/profile-completeness.md) in Setup checklists: A ring shows how much of your profile is filled in, what to add next and what that brings.
+- [Account details with inline edit](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/account-details.md): Each detail is a row with an Edit button; the email changes only after a code.
+- [Public profile pages](https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages.md): See who somebody is, decide whether to trust them, and follow or contact them.
+- [Profile hover card](https://mj1618.github.io/handfeel-ux-library/index/types/avatars/card-on-hover-or-press.md) in People and avatars: Hover or press a name to see a small card with role, local time and contact buttons.
+- [Swatch picker with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
+- [Unsaved changes bar](https://mj1618.github.io/handfeel-ux-library/index/types/saving-changes/bar-when-changed.md) in Saving changes: A bar comes up with the first change: 3 unsaved changes, Discard, Save.
+- Alternative to [Details with invoice preview](https://mj1618.github.io/handfeel-ux-library/index/types/organisation-settings/details-with-invoice-preview.md) in Organisation and branch settings: Type a detail and see it change on a sample invoice, email or packing slip.
+- Alternative to [Profile completeness meter](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/profile-completeness.md) in Setup checklists: A ring shows how much of your profile is filled in, what to add next and what that brings.
 
 ## Tested by agents, not by people
 

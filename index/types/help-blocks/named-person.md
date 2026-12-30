@@ -3,7 +3,7 @@
 
 The person who looks after you, with picture, hours and who stands in.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/help-blocks.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/help-blocks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banks, agencies, insurers, business plans: where each customer has one contact
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People write earlier when they know to whom; Questions reach somebody who knows the history; Absence is said before the call, with the stand-in
 - Costs: Needs rosters, stand-ins and somebody who keeps them true; Everything lands on one person, faults too; The name and picture of an employee are shown: ask them
 - Seen in: Toast, Sage Intacct, Parallels
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-blocks/named-person.html (add `?state=away`, `?state=not-chosen-yet`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-blocks/previews/named-person.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-blocks/previews/named-person-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-blocks/named-person.html (add `?state=away`, `?state=not-chosen-yet`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-blocks/previews/named-person.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/help-blocks/previews/named-person-phone.jpg)
 
 ## Anatomy
 
@@ -77,7 +77,7 @@ The card fills the width, labels above values, buttons below each other. The num
 
 ## Also consider
 
-- [Book a call page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/book-a-call-page.md) in Contact pages: Pick a free time with a named person, and they call you.
-- [Staff directories and org charts](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories.md): Find out who somebody is, what they do, who they report to and how to reach them.
-- [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md): Know who a customer is and what is going on with them, before you answer.
-- [Book a call](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/talk-to-someone.md) in Calls to action, newsletter and contact: The next free times with a named person as buttons: press one, leave a number, done.
+- [Book a call page](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/book-a-call-page.md) in Contact pages: Pick a free time with a named person, and they call you.
+- [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-library/index/types/people-directories.md): Find out who somebody is, what they do, who they report to and how to reach them.
+- [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles.md): Know who a customer is and what is going on with them, before you answer.
+- [Book a call](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/talk-to-someone.md) in Calls to action, newsletter and contact: The next free times with a named person as buttons: press one, leave a number, done.

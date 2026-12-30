@@ -3,7 +3,7 @@
 
 The places of a shared plan as rows: who is in, who is invited, and which are still free.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/team-members.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Consumer plans that one person pays for a household: storage, music, passwords, learning, fitness.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Free places are rows with an Add button, so nobody asks whether there is room; Says what the organiser can and cannot see; Leaving says what happens to the files before it happens
 - Costs: Works for up to about ten places; Children need rules that differ by country; One person holds the payment; when they go, everybody is affected
 - Seen in: Apple Family Sharing, Spotify Family, 1Password Families
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/family-group.html (add `?state=just-you`, `?state=full`, `?state=member`, `?state=child`, `?state=storage-full`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/family-group.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/family-group-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/team-members/family-group.html (add `?state=just-you`, `?state=full`, `?state=member`, `?state=child`, `?state=storage-full`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/team-members/previews/family-group.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/team-members/previews/family-group-phone.jpg)
 
 ## Anatomy
 
@@ -83,7 +83,7 @@ One column: places, then space, then what is shared. The menu and the forms come
 
 ## Also consider
 
-- [Members table with roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/list-with-roles.md): Everyone in one table. Change a role in the row, and see open invitations on top.
-- [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md): See what you pay, fix a failed payment, get the invoice right, or leave.
-- [Pricing and plan pickers](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md): Let someone compare plans, see the full price and choose or change one.
-- [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
+- [Members table with roles](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/list-with-roles.md): Everyone in one table. Change a role in the row, and see open invitations on top.
+- [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages.md): See what you pay, fix a failed payment, get the invoice right, or leave.
+- [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers.md): Let someone compare plans, see the full price and choose or change one.
+- [Sharing and access](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.

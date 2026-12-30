@@ -3,7 +3,7 @@
 
 Addresses become chips as you type or paste. Wrong ones turn red. Cc and Bcc open when asked for.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/message-composers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any form that sends an email to people who are typed in: compose windows, “Send invoice”, invitations, reports by email
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A name is enough, nobody has to know the address; A list from a spreadsheet or an old email goes in with one paste; Mistakes show before sending, next to the address that is wrong
 - Costs: Keys, paste, focus and chips have to work together: more to build than it looks; Many people use Cc and Bcc without knowing who sees what, so the words have to say it; With 30 people the field needs folding
 - Seen in: Gmail (Cc and Bcc at the end of To, comma between addresses, groups), Outlook
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/to-cc-and-bcc.html (add `?state=cc-and-bcc`, `?state=wrong-address`, `?state=pasted-list`, `?state=many-people`, `?state=no-match`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/to-cc-and-bcc.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/message-composers/previews/to-cc-and-bcc-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/message-composers/to-cc-and-bcc.html (add `?state=cc-and-bcc`, `?state=wrong-address`, `?state=pasted-list`, `?state=many-people`, `?state=no-match`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-composers/previews/to-cc-and-bcc.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/message-composers/previews/to-cc-and-bcc-phone.jpg)
 
 ## Anatomy
 
@@ -87,15 +87,15 @@ The lines run across the screen, chips are 40 px high and wrap. The keyboard has
 ## The same job elsewhere
 
 - phone: Same lines. A plus at the end opens the address book of the phone.
-- tablet: Same; people can be dragged between To and Cc. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/mail-inbox-on-tablet/)
-- watch: Answers only: the receiver is known. “Reply all” is a separate press. See [Inbox on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/)
-- terminal: Header lines in the text; Tab completes a name. See [Inbox in a terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/mail-inbox-on-terminal/component.json): Limit the list with a few letters, tag what is left, and archive all of it with one key. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/mail-inbox-on-terminal/)
-- car: One person by name, never a copy to others. See [Inbox in a car](https://mj1618.github.io/handfeel-ui-library/components/car/mail-inbox-on-car/component.json): Shows who wrote, never what. The car reads messages aloud, and you answer by voice with one glance or none. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/mail-inbox-on-car/)
+- tablet: Same; people can be dragged between To and Cc. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/)
+- watch: Answers only: the receiver is known. “Reply all” is a separate press. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/)
+- terminal: Header lines in the text; Tab completes a name. See [Inbox in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/mail-inbox-on-terminal/component.json): Limit the list with a few letters, tag what is left, and archive all of it with one key. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/mail-inbox-on-terminal/)
+- car: One person by name, never a copy to others. See [Inbox in a car](https://mj1618.github.io/handfeel-ux-library/components/car/mail-inbox-on-car/component.json): Shows who wrote, never what. The car reads messages aloud, and you answer by voice with one glance or none. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/mail-inbox-on-car/)
 
 ## Also consider
 
-- [Email compose window](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/email-compose-window.md): A window in the corner with To, Subject and text, while the page behind stays usable.
-- [Multi-select with chips](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/chips-in-the-field.md) in Multi-selects and tag inputs: Every pick becomes a removable chip inside the text field.
-- [Paste a list of emails](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/paste-a-messy-list.md) in Multi-selects and tag inputs: Paste names and emails in any format; each becomes a chip, and bad ones are listed.
-- [New message: choose people, then write](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/start-a-conversation.md): Pick one or more people by name at the top. If you talked before, that conversation comes up.
-- [Removable chips](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/removable-chips.md) in Status badges and tags: Each tag has a small cross; press it and the tag is gone, with Undo.
+- [Email compose window](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/email-compose-window.md): A window in the corner with To, Subject and text, while the page behind stays usable.
+- [Multi-select with chips](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/chips-in-the-field.md) in Multi-selects and tag inputs: Every pick becomes a removable chip inside the text field.
+- [Paste a list of emails](https://mj1618.github.io/handfeel-ux-library/index/types/multi-selects/paste-a-messy-list.md) in Multi-selects and tag inputs: Paste names and emails in any format; each becomes a chip, and bad ones are listed.
+- [New message: choose people, then write](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers/start-a-conversation.md): Pick one or more people by name at the top. If you talked before, that conversation comes up.
+- [Removable chips](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/removable-chips.md) in Status badges and tags: Each tag has a small cross; press it and the tag is gone, with Undo.

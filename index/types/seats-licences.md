@@ -5,7 +5,7 @@ Give the right people a paid seat, and do not pay for seats nobody uses.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 6 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: seats, pool of seats, seat management, licences, licenses, license management, user licenses, assign seats, assign licence, paid seats, per-seat pricing, per-user billing, buy seats, add seats, remove seats, seat request, inactive users, floating licence, concurrent licence, full seat, view-only seat, proration.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -32,32 +32,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Seat pool (`seat-pool`)
 
 Seats bought, in use and free on top; give or take back a seat in each row below. Best for: Plans sold as a number of seats, for teams of five and more. Avoid when: Each person is simply added to the bill. Then there is no pool to look after.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/seats-licences/seat-pool.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/seats-licences/previews/seat-pool.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/seats-licences/previews/seat-pool-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/seats-licences/seat-pool.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/seats-licences/seat-pool.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/previews/seat-pool.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/previews/seat-pool-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/seat-pool.html)
 
 ### 2. Invite with seat price (`invite-with-price`)
 
 Type the addresses and see what they add today and each month before you send. Best for: Plans that charge per person, without a pool. Avoid when: Seats are bought in advance, or the person inviting may not spend money.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/seats-licences/invite-with-price.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/seats-licences/previews/invite-with-price.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/seats-licences/previews/invite-with-price-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/seats-licences/invite-with-price.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/seats-licences/invite-with-price.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/previews/invite-with-price.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/previews/invite-with-price-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/invite-with-price.html)
 
 ### 3. Seat types per person (`seat-types`)
 
 Set Full, Light or View for each person, and see what they lose and what the bill becomes. Best for: Products where some people create and others only read, comment or add hours. Avoid when: Everybody needs the same tools, or nobody can tell the types apart.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/seats-licences/seat-types.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/seats-licences/previews/seat-types.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/seats-licences/previews/seat-types-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/seats-licences/seat-types.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/seats-licences/seat-types.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/previews/seat-types.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/previews/seat-types-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/seat-types.html)
 
 ### 4. Seat request and approval (`seat-requests`)
 
 Someone without a seat asks where they are stuck; the owner says yes with the price in view. Best for: Teams where most people can read for free and a few pay the bill. Avoid when: Everybody may buy, or seats are given out by a company directory.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/seats-licences/seat-requests.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/seats-licences/previews/seat-requests.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/seats-licences/previews/seat-requests-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/seats-licences/seat-requests.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/seats-licences/seat-requests.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/previews/seat-requests.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/previews/seat-requests-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/seat-requests.html)
 
 ### 5. Inactive seats clean-up (`inactive-seats`)
 
 People who have not signed in for 60 days, with ask, keep and take back for each. Best for: Teams of thirty and more, and a check before the yearly renewal. Avoid when: The team is small enough to know by heart, or only active people are billed.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/seats-licences/inactive-seats.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/seats-licences/previews/inactive-seats.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/seats-licences/previews/inactive-seats-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/seats-licences/inactive-seats.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/seats-licences/inactive-seats.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/previews/inactive-seats.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/previews/inactive-seats-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/inactive-seats.html)
 
 ### 6. Floating licences (`floating-licences`)
 
 A few licences shared by many: see who has one, take a free one or wait in line. Best for: Costly tools that each person uses for an hour now and then: design, simulation, report builders. Avoid when: People have the tool open all day. Then a seat for each is simpler and cheaper to run.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/seats-licences/floating-licences.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/seats-licences/previews/floating-licences.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/seats-licences/previews/floating-licences-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/seats-licences/floating-licences.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/seats-licences/floating-licences.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/previews/floating-licences.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/previews/floating-licences-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/floating-licences.html)
 
 ## Pitfalls
 
@@ -75,6 +75,6 @@ A few licences shared by many: see who has one, take a free one or wait in line.
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md), [Team members and invitations](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [Usage and limits](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits.md), [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md), [Roles and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-library/index/types/team-members.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers.md), [Usage and limits](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits.md), [Approvals](https://mj1618.github.io/handfeel-ux-library/index/types/approvals.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-library/index/types/permissions.md), [Data tables](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=seats-licences. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/seats-licences.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=seats-licences. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/seats-licences.json

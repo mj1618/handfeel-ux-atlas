@@ -3,7 +3,7 @@
 
 One bar per resource: how much is left, when it resets, and whether it lasts until then.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits.md
 Rebuild it with the product's own components. 
 
 - Best for: Plans with several limits, such as runs, storage and seats, shared by a team.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: All limits in one place, the one that needs attention stands out; A date is easier to act on than a percentage; Shows what uses it up, so there is a free way out
 - Costs: People have to come and look. Nothing on the page warns them, so add an email or a warning at the action; A forecast is wrong when use is uneven; Counting has to be close to live
 - Seen in: Notion storage meter, Atlassian automation usage, Sentry usage stats
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/meters-with-a-date.html (add `?state=low`, `?state=over`, `?state=member`, `?state=behind`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/previews/meters-with-a-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/previews/meters-with-a-date-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/usage-limits/meters-with-a-date.html (add `?state=low`, `?state=over`, `?state=member`, `?state=behind`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/usage-limits/previews/meters-with-a-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/usage-limits/previews/meters-with-a-date-phone.jpg)
 
 ## Anatomy
 
@@ -77,20 +77,20 @@ Same order. The sentence and the buttons go under the bar. In the breakdown the 
 
 ## The same job elsewhere
 
-- phone: The same rows as a settings screen. Only the tightest one also goes on a widget. See [Figures on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/stat-tiles-on-phone/component.json): Keep figures as home screen widgets, tap one for its last 7 days, hold it to change what it shows. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/stat-tiles-on-phone/)
-- watch: One figure: what is left and the date it runs out. See [Figures on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/)
-- terminal: One command that prints a line per limit: used, total, reset. See [Figures in a terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/stat-tiles-on-terminal/component.json): Type one word for all figures, one line each, or name a figure to see its days and its parts. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/stat-tiles-on-terminal/)
+- phone: The same rows as a settings screen. Only the tightest one also goes on a widget. See [Figures on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/stat-tiles-on-phone/component.json): Keep figures as home screen widgets, tap one for its last 7 days, hold it to change what it shows. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/stat-tiles-on-phone/)
+- watch: One figure: what is left and the date it runs out. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/)
+- terminal: One command that prints a line per limit: used, total, reset. See [Figures in a terminal](https://mj1618.github.io/handfeel-ux-library/components/terminal/stat-tiles-on-terminal/component.json): Type one word for all figures, one line each, or name a figure to see its days and its parts. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/stat-tiles-on-terminal/)
 - email: One message when the forecast first ends before the reset, one at the limit. Both name what uses most.
 
 ## Also consider
 
-- [Limit warning in context](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/told-in-time.md): When an upload will not fit, it says so before it starts and offers ways to finish.
-- [Priority order at the limit](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/priority-at-the-limit.md): Put your automations in order. A line shows which ones the remaining runs are enough for.
-- [Itemised usage bill](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/bill-so-far.md) in Billing, payment methods and cancelling: The bill of the running month, item by item, with an estimate of where it will end.
-- [Stat with goal progress](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
-- Alternative to [Meter bar with a limit](https://mj1618.github.io/handfeel-ui-library/index/types/meters-gauges/bar-with-limit.md) in Meters and gauges: A bar fills towards a limit, words say how much is left, and it changes before it is full.
-- Alternative to [Sidebar with a card](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/card-in-the-menu.md) in Sidebars: One small card above your name shows plan use, trial days, set-up steps or news.
-- Alternative to [Trial status in the sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/trial-status/sidebar-trial-status.md) in Trial status and trial end: A small card in the menu shows the days left; press it to compare your use with the plans.
+- [Limit warning in context](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/told-in-time.md): When an upload will not fit, it says so before it starts and offers ways to finish.
+- [Priority order at the limit](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/priority-at-the-limit.md): Put your automations in order. A line shows which ones the remaining runs are enough for.
+- [Itemised usage bill](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/bill-so-far.md) in Billing, payment methods and cancelling: The bill of the running month, item by item, with an estimate of where it will end.
+- [Stat with goal progress](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
+- Alternative to [Meter bar with a limit](https://mj1618.github.io/handfeel-ux-library/index/types/meters-gauges/bar-with-limit.md) in Meters and gauges: A bar fills towards a limit, words say how much is left, and it changes before it is full.
+- Alternative to [Sidebar with a card](https://mj1618.github.io/handfeel-ux-library/index/types/sidebars/card-in-the-menu.md) in Sidebars: One small card above your name shows plan use, trial days, set-up steps or news.
+- Alternative to [Trial status in the sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/trial-status/sidebar-trial-status.md) in Trial status and trial end: A small card in the menu shows the days left; press it to compare your use with the plans.
 
 ## Tested by agents, not by people
 

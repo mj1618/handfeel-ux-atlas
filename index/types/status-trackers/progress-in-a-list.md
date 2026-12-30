@@ -3,7 +3,7 @@
 
 Many orders in one list, a small progress bar in each row, late ones first.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers.md
 Rebuild it with the product's own components. 
 
 - Best for: Staff who watch dozens of orders, repairs, applications or shipments and must find the ones in trouble.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Trouble is found without opening anything; Counts at the top are also the filters; The full tracker opens in place
 - Costs: Every item must have the same number of stages; A small bar needs its stage name beside it; Only as good as the expected dates behind it; On a phone the last update needs one press for each order that is on time
 - Seen in: AfterShip
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/progress-in-a-list.html (add `?state=late`, `?state=open`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/previews/progress-in-a-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/previews/progress-in-a-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/status-trackers/progress-in-a-list.html (add `?state=late`, `?state=open`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/status-trackers/previews/progress-in-a-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/status-trackers/previews/progress-in-a-list-phone.jpg)
 
 ## Anatomy
 
@@ -86,13 +86,13 @@ Each row becomes a card: name with the arrow, the bar at full width, then the st
 
 ## Also consider
 
-- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/stages-with-dates.md): Named stages in a line: done ones have a date, the next has an expected one.
-- [Combined status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/worst-one-speaks.md) in Status badges and tags: One badge for a whole group: the worst status inside it, and how many have it.
-- [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
-- [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
-- [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
-- Alternative to [Progress on each table row](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/state-on-each-row.md) in Progress and long jobs: Each row in the list says waiting, sending, sent or failed, and sent ones can be used at once.
-- Alternative to [Checklist grid](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/checklist-grid.md) in Task lists and task pages: Customers down the side, the same steps across the top. Tick where they meet.
+- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers/stages-with-dates.md): Named stages in a line: done ones have a date, the next has an expected one.
+- [Combined status badge](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/worst-one-speaks.md) in Status badges and tags: One badge for a whole group: the worst status inside it, and how many have it.
+- [Data tables](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- [Kanban boards](https://mj1618.github.io/handfeel-ux-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
+- [Activity and timelines](https://mj1618.github.io/handfeel-ux-library/index/types/timelines.md): Show what has happened to something, and what comes next.
+- Alternative to [Progress on each table row](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/state-on-each-row.md) in Progress and long jobs: Each row in the list says waiting, sending, sent or failed, and sent ones can be used at once.
+- Alternative to [Checklist grid](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/checklist-grid.md) in Task lists and task pages: Customers down the side, the same steps across the top. Tick where they meet.
 
 ## Tested by agents, not by people
 

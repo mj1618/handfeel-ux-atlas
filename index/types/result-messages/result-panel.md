@@ -3,7 +3,7 @@
 
 A big coloured box on top of the page says how it ended, with a reference number.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/result-messages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/result-messages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Payments, applications, orders, bookings and batches, where people want proof and wonder what comes next
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The outcome is clear from across the room; The number is there to write down, copy or read out on the phone; Has room for what happens next
 - Costs: Takes people away from where they were; Too loud for everyday saves
 - Seen in: GOV.UK (confirmation pages), Ant Design (Result)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/result-messages/result-panel.html (add `?state=partly`, `?state=waiting`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/result-messages/previews/result-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/result-messages/previews/result-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/result-messages/result-panel.html (add `?state=partly`, `?state=waiting`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/result-messages/previews/result-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/result-messages/previews/result-panel-phone.jpg)
 
 ## Anatomy
 
@@ -76,7 +76,7 @@ The same order in one column. The panel has 28 px padding and a 24 px title. Bot
 
 ## Also consider
 
-- [Partial success result](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
-- [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.
-- [Full-screen celebration](https://mj1618.github.io/handfeel-ui-library/index/types/result-messages/celebration-screen.md): The whole screen celebrates a first time or a goal, then offers one next step.
-- [Technical details of an error](https://mj1618.github.io/handfeel-ui-library/index/types/result-messages/error-details.md): Plain words first. The code, time and version are folded below, with one button to copy them.
+- [Partial success result](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
+- [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-library/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.
+- [Full-screen celebration](https://mj1618.github.io/handfeel-ux-library/index/types/result-messages/celebration-screen.md): The whole screen celebrates a first time or a goal, then offers one next step.
+- [Technical details of an error](https://mj1618.github.io/handfeel-ux-library/index/types/result-messages/error-details.md): Plain words first. The code, time and version are folded below, with one button to copy them.

@@ -3,7 +3,7 @@
 
 Describe the job once, choose up to three firms and compare their answers side by side.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/enquiry-forms.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/enquiry-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marketplaces, directories, venue finders and buyers inside large companies
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One description, three offers; What is missing from an offer stands beside its price; Your number stays private until you choose
 - Costs: Offers come at different times; Two firms work for nothing; Needs firms that answer
 - Seen in: Airtasker (describe a task, compare offers)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/enquiry-forms/ask-several-firms.html (add `?state=nobody-chosen`, `?state=two-answers`, `?state=all-answers`, `?state=chosen`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/enquiry-forms/previews/ask-several-firms.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/enquiry-forms/previews/ask-several-firms-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/enquiry-forms/ask-several-firms.html (add `?state=nobody-chosen`, `?state=two-answers`, `?state=all-answers`, `?state=chosen`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/enquiry-forms/previews/ask-several-firms.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/enquiry-forms/previews/ask-several-firms-phone.jpg)
 
 ## Anatomy
 
@@ -79,6 +79,6 @@ Job first, then firms, with the button in a bar at the bottom. Offers stand one 
 
 ## Also consider
 
-- [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
-- [Good, better, best packages](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/good-better-best.md) in Quotes and approvals by customers: Three versions side by side, extras to tick, and a total that follows.
-- [Compare two scenarios](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/scenario-comparison.md) in Checkers and calculators: Keep one case, change something in the other, and read the difference between them.
+- [Comparisons](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
+- [Good, better, best packages](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/good-better-best.md) in Quotes and approvals by customers: Three versions side by side, extras to tick, and a total that follows.
+- [Compare two scenarios](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators/scenario-comparison.md) in Checkers and calculators: Keep one case, change something in the other, and read the difference between them.

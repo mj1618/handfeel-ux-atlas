@@ -3,7 +3,7 @@
 
 A sheet of paper under one bar with every tool, and a list of contents at the left.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/text-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Policies, guides, contracts, reports and letters, written by people used to a word processor.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People already know it; Every tool can be seen; Contents make long documents easy to move in
 - Costs: The bar takes room and attention; Many tools invite decoration; On a phone most tools move into menus
 - Seen in: Google Docs, CKEditor
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/document-editor.html (add `?state=empty`, `?state=table`, `?state=viewing`, `?state=not-saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/document-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/document-editor-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/text-editors/document-editor.html (add `?state=empty`, `?state=table`, `?state=viewing`, `?state=not-saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/text-editors/previews/document-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/text-editors/previews/document-editor-phone.jpg)
 
 ## Anatomy
 
@@ -85,13 +85,13 @@ The sheet fills the screen. A bar at the bottom, above the keyboard, has text st
 
 ## Also consider
 
-- [Block editor](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/block-editor.md): Every paragraph, list point and picture is a block you can add with /, move or change.
-- [Floating toolbar on selection](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/selection-toolbar.md): A clean page with no toolbar. Select words and a small one appears above them.
-- [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
-- [Inline edit](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/edits-in-place.md) in Text fields: Looks like text. Click it and it becomes a box, with Save and Cancel beside it.
-- Alternative to [Comments beside the text](https://mj1618.github.io/handfeel-ui-library/index/types/comments/margin-comments.md) in Comments and mentions: Select words and comment. The comment stands beside them in the margin.
-- Alternative to [Table with row and column handles](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/table-in-the-text.md): Choose the size on a small grid, then press or drag a handle on a row or column.
-- Alternative to [Suggested edits](https://mj1618.github.io/handfeel-ui-library/index/types/comments/suggested-edits.md) in Comments and mentions: Change the text yourself. The owner accepts or declines each change.
+- [Block editor](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/block-editor.md): Every paragraph, list point and picture is a block you can add with /, move or change.
+- [Floating toolbar on selection](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/selection-toolbar.md): A clean page with no toolbar. Select words and a small one appears above them.
+- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
+- [Inline edit](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/edits-in-place.md) in Text fields: Looks like text. Click it and it becomes a box, with Save and Cancel beside it.
+- Alternative to [Comments beside the text](https://mj1618.github.io/handfeel-ux-library/index/types/comments/margin-comments.md) in Comments and mentions: Select words and comment. The comment stands beside them in the margin.
+- Alternative to [Table with row and column handles](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/table-in-the-text.md): Choose the size on a small grid, then press or drag a handle on a row or column.
+- Alternative to [Suggested edits](https://mj1618.github.io/handfeel-ux-library/index/types/comments/suggested-edits.md) in Comments and mentions: Change the text yourself. The owner accepts or declines each change.
 
 ## Tested by agents, not by people
 

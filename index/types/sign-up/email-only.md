@@ -3,7 +3,7 @@
 
 Type your email, open the link we send, and you are in. No password.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-up.md
 Rebuild it with the product's own components. 
 
 - Best for: Products people open now and then, and audiences who forget passwords: newsletters, bookings, client portals, small tools
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One field, and nothing to invent or remember; The address is proven before there is an account, so a typo creates nothing; New and returning people do the same thing. Nobody has to know whether they have an account
 - Costs: Nothing to see until the email arrives; People leave the page, and some do not come back; The next visit needs the mailbox again, unless a passkey is added; Opens in the wrong browser when a mail app has its own, so a code is needed as well; Says nothing about colleagues who are here already
 - Seen in: Ghost publications, such as 404 Media, Products on Supabase, where a link signs up new people by default
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/email-only.html (add `?state=sent`, `?state=other-device`, `?state=expired`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/email-only.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/email-only-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-up/email-only.html (add `?state=sent`, `?state=other-device`, `?state=expired`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-up/previews/email-only.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-up/previews/email-only-phone.jpg)
 
 ## Anatomy
 
@@ -88,18 +88,18 @@ No card: the same column on the whole screen, field and button 44 px high or mor
 ## The same job elsewhere
 
 - phone: In an app the link opens the app itself. If the mail is elsewhere, the code is filled in above the keyboard.
-- email: The message is half of the design: one button, the code under it, how long it works. See [Magic link sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/link-by-email.md) in Sign-in: No password: we email a link and a code that sign you in.
-- tv: Do not type an email with a remote. Show a code to scan and finish on the phone. See [QR code sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/scan-with-your-phone.md) in Sign-in: Scan a code with a phone that is already signed in, and confirm there.
+- email: The message is half of the design: one button, the code under it, how long it works. See [Magic link sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/link-by-email.md) in Sign-in: No password: we email a link and a code that sign you in.
+- tv: Do not type an email with a remote. Show a code to scan and finish on the phone. See [QR code sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/scan-with-your-phone.md) in Sign-in: Scan a code with a phone that is already signed in, and confirm there.
 - kiosk: Take the email on large keys and send the link. The account is finished later, on the person's own phone.
 
 ## Also consider
 
-- [Single-page sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/one-short-form.md): Email, password and one button. Everything else is asked later.
-- [Magic link sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/link-by-email.md) in Sign-in: No password: we email a link and a code that sign you in.
-- [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
-- [Try first, sign up later](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/after-the-first-use.md): Use the product without an account. Enter an email to save your work.
-- Alternative to [Email code verification](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/email-code.md) in Connecting and verifying domains, banks and email: We email a 6-digit code to the address, and you type it here.
-- Alternative to [Sign-up with team discovery](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/finds-your-team.md): After you confirm your work email, it lists the teams you can join.
+- [Single-page sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/one-short-form.md): Email, password and one button. Everything else is asked later.
+- [Magic link sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/link-by-email.md) in Sign-in: No password: we email a link and a code that sign you in.
+- [Passkey sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
+- [Try first, sign up later](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/after-the-first-use.md): Use the product without an account. Enter an email to save your work.
+- Alternative to [Email code verification](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/email-code.md) in Connecting and verifying domains, banks and email: We email a 6-digit code to the address, and you type it here.
+- Alternative to [Sign-up with team discovery](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/finds-your-team.md): After you confirm your work email, it lists the teams you can join.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 A dialog over your form that puts the files that fit this field first.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/file-managers.md
 Rebuild it with the product's own components. 
 
 - Best for: Any field that takes a file already in the product: a banner, a product photo, a PDF to attach
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: You stay in the form, and nothing typed is lost; The same file is used again rather than uploaded again; Files that would fail are kept apart, with the reason
 - Costs: Every field has to state what it needs; There is little space: no moving, renaming or tidying; Cutting a picture to shape is extra work to build
 - Seen in: Google Picker, Sanity, WordPress
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/pick-one-for-here.html (add `?state=upload`, `?state=cut`, `?state=pdf-only`, `?state=does-not-fit`, `?state=filled`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/pick-one-for-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/pick-one-for-here-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/file-managers/pick-one-for-here.html (add `?state=upload`, `?state=cut`, `?state=pdf-only`, `?state=does-not-fit`, `?state=filled`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/file-managers/previews/pick-one-for-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/file-managers/previews/pick-one-for-here-phone.jpg)
 
 ## Anatomy
 
@@ -82,16 +82,16 @@ The dialog fills the screen. Pictures stand two in a row, the button to use one 
 - phone: A full screen, with the camera as a third way in.
 - desktop: The system's own Open dialog, with the kinds that fit switched on.
 - tv: The five newest that fit, in a row. Anything else is sent from the phone.
-- Equivalent to [Move-to dialog](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/pick-a-new-place.md) in Trees and reordering: Choose the new folder in a dialog, with recent ones first and the full path shown.
+- Equivalent to [Move-to dialog](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/pick-a-new-place.md) in Trees and reordering: Choose the new folder in a dialog, with recent ones first and the full path shown.
 
 ## Also consider
 
-- [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
-- [Choose by placement and size](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/choose-by-placement.md) in Media library pages: First say where the picture will go; then see only those that fit, as they will be cut.
-- [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md): Let someone pick one thing, or a few, from a list.
-- [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
-- Alternative to [File upload button](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/file-upload-button.md) in File uploads: Press "Choose file"; the file and its actions take the button's place.
-- Alternative to [Image with size, caption and alt text](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/picture-in-the-text.md) in Text and block editors: Press a picture in the text: drag its edge, choose its place, type a caption, describe it.
+- [File uploads](https://mj1618.github.io/handfeel-ux-library/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
+- [Choose by placement and size](https://mj1618.github.io/handfeel-ux-library/index/types/media-library-pages/choose-by-placement.md) in Media library pages: First say where the picture will go; then see only those that fit, as they will be cut.
+- [Selects](https://mj1618.github.io/handfeel-ux-library/index/types/selects.md): Let someone pick one thing, or a few, from a list.
+- [Search and pick fields](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
+- Alternative to [File upload button](https://mj1618.github.io/handfeel-ux-library/index/types/uploads/file-upload-button.md) in File uploads: Press "Choose file"; the file and its actions take the button's place.
+- Alternative to [Image with size, caption and alt text](https://mj1618.github.io/handfeel-ux-library/index/types/text-editors/picture-in-the-text.md) in Text and block editors: Press a picture in the text: drag its edge, choose its place, type a caption, describe it.
 
 ## Tested by agents, not by people
 

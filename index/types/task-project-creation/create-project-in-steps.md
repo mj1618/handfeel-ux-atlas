@@ -3,7 +3,7 @@
 
 Four short steps: name, people, dates, first tasks. The finished project builds up beside them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-project-creation.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/task-project-creation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Agencies and larger teams, where people and dates are known and somebody checks them.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing important is forgotten; One question at a time; The preview shows what the answers do
 - Costs: Four presses even when three steps are skipped; Slow for people who know the way; Two views of the same facts to build
 - Seen in: Jira
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/task-project-creation/create-project-in-steps.html (add `?state=last-step`, `?state=created`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/task-project-creation/previews/create-project-in-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/task-project-creation/previews/create-project-in-steps-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/task-project-creation/create-project-in-steps.html (add `?state=last-step`, `?state=created`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/task-project-creation/previews/create-project-in-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/task-project-creation/previews/create-project-in-steps-phone.jpg)
 
 ## Anatomy
 
@@ -74,7 +74,7 @@ One step per screen, the buttons fixed at the bottom. The preview shows only on 
 
 ## Also consider
 
-- [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
-- [Accordion form](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/folds-as-you-go.md) in Multi-step forms: All steps on one page; a finished one folds to a summary and the next one opens.
-- [Create project, name first](https://mj1618.github.io/handfeel-ui-library/index/types/task-project-creation/create-project-name-first.md): One field for the name; people, dates and tasks are added inside the new, empty project.
-- Alternative to [Create project from a template](https://mj1618.github.io/handfeel-ui-library/index/types/task-project-creation/create-project-from-a-template.md): Pick a template, give one date, and every task gets its day and person before you create it.
+- [Stepper wizard](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
+- [Accordion form](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/folds-as-you-go.md) in Multi-step forms: All steps on one page; a finished one folds to a summary and the next one opens.
+- [Create project, name first](https://mj1618.github.io/handfeel-ux-library/index/types/task-project-creation/create-project-name-first.md): One field for the name; people, dates and tasks are added inside the new, empty project.
+- Alternative to [Create project from a template](https://mj1618.github.io/handfeel-ux-library/index/types/task-project-creation/create-project-from-a-template.md): Pick a template, give one date, and every task gets its day and person before you create it.

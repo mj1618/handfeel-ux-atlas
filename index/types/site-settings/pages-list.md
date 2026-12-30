@@ -3,7 +3,7 @@
 
 All pages with address and state. A panel changes the address and keeps old links working.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/site-settings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/site-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sites where somebody looks after addresses: shops, help centres, company sites
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Finds a page by name or by address; An address change never breaks a link; Shows the addresses the system makes by itself
 - Costs: Flat: who stands under whom is only in the address; Says nothing about how a page looks; Three tabs to understand
 - Seen in: Shopify pages and URL redirects, WordPress pages
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/pages-list.html (add `?state=settings`, `?state=templates`, `?state=old-addresses`, `?state=nothing-found`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/previews/pages-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/site-settings/previews/pages-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/pages-list.html (add `?state=settings`, `?state=templates`, `?state=old-addresses`, `?state=nothing-found`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/previews/pages-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/site-settings/previews/pages-list-phone.jpg)
 
 ## Anatomy
 
@@ -80,6 +80,6 @@ Rows become cards: name, address, state, More. The panel fills the screen. The t
 
 ## Also consider
 
-- [Page tree with publish state](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/page-tree.md) in Page builders and publishing: All pages of the site in their order, each marked live, draft or hidden. Drag one to move it.
-- [Properties and side panels](https://mj1618.github.io/handfeel-ui-library/index/types/side-panels.md): Change the details of what is selected while you see the result.
-- [Web address field](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields/web-address-field.md) in Name, title, email, username and web address fields: Type or paste a link in any form. It adds https:// and shows the page it found.
+- [Page tree with publish state](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/page-tree.md) in Page builders and publishing: All pages of the site in their order, each marked live, draft or hidden. Drag one to move it.
+- [Properties and side panels](https://mj1618.github.io/handfeel-ux-library/index/types/side-panels.md): Change the details of what is selected while you see the result.
+- [Web address field](https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields/web-address-field.md) in Name, title, email, username and web address fields: Type or paste a link in any form. It adds https:// and shows the page it found.

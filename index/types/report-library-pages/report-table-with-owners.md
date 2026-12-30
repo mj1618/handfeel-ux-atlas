@@ -3,7 +3,7 @@
 
 A sortable table shows who owns each report, who reads it and when it is sent.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/report-library-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Companies where many people make reports, and somebody has to keep the list in order
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Owner, check and readers side by side: which of two to trust, and whom to ask, without opening either; The only layout where you can clean up: unused, ownerless and failed ones are one press away; Holds hundreds: sort, filter, 25 a page, several at once
 - Costs: Reads like administration. Someone who wants one figure has five more columns to ignore; A name in a row does not show what the report looks like; Readers and last opened have to be recorded before they can be shown
 - Seen in: Shopify reports list (filter by who created it, sort by most used, pin), Looker unused content (last used, inactive owner, move to trash), Datadog notebooks list (filter by author, team and type, sort by modified), Oracle Site Analyze (sort by modified, name, owner or type)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/report-table-with-owners.html (add `?state=unused`, `?state=selected`, `?state=failed-email`, `?state=many`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/report-table-with-owners.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/report-table-with-owners-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-library-pages/report-table-with-owners.html (add `?state=unused`, `?state=selected`, `?state=failed-email`, `?state=many`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-library-pages/previews/report-table-with-owners.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-library-pages/previews/report-table-with-owners-phone.jpg)
 
 ## Anatomy
 
@@ -92,11 +92,11 @@ Each row becomes a card: tick box, name with "Checked" and a star if you starred
 
 ## Also consider
 
-- [List with summary figures on top](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/list-with-summary-figures-on-top.md) in List pages (index pages): Totals over the list. Click one to see the rows behind it.
-- [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
-- [Report folders with preview pane](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/report-folders-with-preview-pane.md): Folders at the left, their reports in the middle, the chosen report at the right.
-- Alternative to [Goals scorecard](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
-- Alternative to [Scheduled export](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/scheduled-export.md) in Imports and exports: Set the days, time and people once; the file is sent by itself.
+- [List with summary figures on top](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/list-with-summary-figures-on-top.md) in List pages (index pages): Totals over the list. Click one to see the rows behind it.
+- [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
+- [Report folders with preview pane](https://mj1618.github.io/handfeel-ux-library/index/types/report-library-pages/report-folders-with-preview-pane.md): Folders at the left, their reports in the middle, the chosen report at the right.
+- Alternative to [Goals scorecard](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
+- Alternative to [Scheduled export](https://mj1618.github.io/handfeel-ux-library/index/types/imports-exports/scheduled-export.md) in Imports and exports: Set the days, time and people once; the file is sent by itself.
 
 ## Tested by agents, not by people
 

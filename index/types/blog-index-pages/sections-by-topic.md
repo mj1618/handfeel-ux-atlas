@@ -3,7 +3,7 @@
 
 Each category has its own row with three chosen posts and a link to all.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Blogs with four to eight clear subjects, readers who care about one or two of them, and posts that stay true for years
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A good post from 2020 is on the front page; A newcomer sees within seconds what the blog covers; Each topic gets a page and an address of its own that others can link to
 - Costs: A long page: the last topic is more than two screens down at a desk; A post that was not picked takes three presses by topic, or a search; New posts get only three lines at the top; Somebody has to choose three posts per topic and look at them again now and then
 - Seen in: The A11Y Project, Stripe blog, ProPublica
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/sections-by-topic.html (add `?state=topic-open`, `?state=empty-topic`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/previews/sections-by-topic.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/previews/sections-by-topic-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/blog-index-pages/sections-by-topic.html (add `?state=topic-open`, `?state=empty-topic`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/blog-index-pages/previews/sections-by-topic.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/blog-index-pages/previews/sections-by-topic-phone.jpg)
 
 ## Anatomy
 
@@ -88,11 +88,11 @@ One column. The topic buttons scroll sideways. Latest is three short entries. In
 
 ## Also consider
 
-- [Featured post with card grid](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/featured-post-and-grid.md): One large post at the top, then all others as cards with pictures.
-- [Resource library with filters](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/library-with-filters.md): Search and tick boxes at the side narrow a long list of posts.
-- [Wiki home by topic](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/handbook-home-by-topic.md) in Team wiki pages: A front page with one search field and eight topics, each with its most-read pages.
-- [Sections by status](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/sections-by-status.md) in List pages (index pages): Rows grouped under their status, each with a button for the next step.
-- Alternative to [News front page](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/newspaper-front-page.md): Stories in different sizes, placed by an editor: the biggest matters most.
+- [Featured post with card grid](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages/featured-post-and-grid.md): One large post at the top, then all others as cards with pictures.
+- [Resource library with filters](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages/library-with-filters.md): Search and tick boxes at the side narrow a long list of posts.
+- [Wiki home by topic](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages/handbook-home-by-topic.md) in Team wiki pages: A front page with one search field and eight topics, each with its most-read pages.
+- [Sections by status](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/sections-by-status.md) in List pages (index pages): Rows grouped under their status, each with a button for the next step.
+- Alternative to [News front page](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages/newspaper-front-page.md): Stories in different sizes, placed by an editor: the biggest matters most.
 
 ## Tested by agents, not by people
 

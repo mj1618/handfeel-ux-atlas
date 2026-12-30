@@ -3,7 +3,7 @@
 
 A line with a button on it: show the rows left out here, or add one here.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dividers.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/dividers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long histories with a quiet middle, and lists where the order matters
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Rows appear exactly where you pressed; Start and end of a long history stay in view; Adds in the middle without dragging afterwards
 - Costs: Easily taken for the end of the list; Plus buttons between all rows add clutter
 - Seen in: GitLab hides unchanged lines in a code change and has buttons there to show the 20 before or after, Notion shows a plus beside the line you point at, to add something there
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/dividers/divider-with-button.html (add `?state=opened`, `?state=loading`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/dividers/previews/divider-with-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/dividers/previews/divider-with-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/divider-with-button.html (add `?state=opened`, `?state=loading`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/previews/divider-with-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/dividers/previews/divider-with-button-phone.jpg)
 
 ## Anatomy
 
@@ -75,7 +75,7 @@ Plus buttons are 32 px with 44 px to a finger. With more than about ten rows lea
 
 ## Also consider
 
-- [Load more button](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/load-more.md) in Pagination and loading more: A button at the end adds the next rows under the ones you have.
-- [Show more text](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/show-the-rest.md) in Accordions and show more: The first lines are there to read; Show more opens the rest below them.
-- [Repeating rows and line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md): Let someone add several lines to a quote, invoice, order or bill, with correct totals.
-- [Divider with label](https://mj1618.github.io/handfeel-ui-library/index/types/dividers/divider-with-label.md): A line with a word on it, such as "or", or the name of the next group.
+- [Load more button](https://mj1618.github.io/handfeel-ux-library/index/types/pagination/load-more.md) in Pagination and loading more: A button at the end adds the next rows under the ones you have.
+- [Show more text](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/show-the-rest.md) in Accordions and show more: The first lines are there to read; Show more opens the rest below them.
+- [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items.md): Let someone add several lines to a quote, invoice, order or bill, with correct totals.
+- [Divider with label](https://mj1618.github.io/handfeel-ux-library/index/types/dividers/divider-with-label.md): A line with a word on it, such as "or", or the name of the next group.

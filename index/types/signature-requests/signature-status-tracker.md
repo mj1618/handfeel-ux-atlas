@@ -3,7 +3,7 @@
 
 One row per document: a mark for each person, who it waits for, and Remind.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/signature-requests.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Everybody who sends more than a few documents a month
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The one who holds it up is named in every row; Stuck documents come first; A wrong person or address is corrected without starting again
 - Costs: Another list to look at; "Opened" depends on the browser and is not proof of reading
 - Seen in: Dropbox Sign, Docusign
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/signature-requests/signature-status-tracker.html (add `?state=details`, `?state=wrong-address`, `?state=all-signed`, `?state=nothing-sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/signature-requests/previews/signature-status-tracker.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/signature-requests/previews/signature-status-tracker-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/signature-status-tracker.html (add `?state=details`, `?state=wrong-address`, `?state=all-signed`, `?state=nothing-sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/previews/signature-status-tracker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/signature-requests/previews/signature-status-tracker-phone.jpg)
 
 ## Anatomy
 
@@ -73,12 +73,12 @@ Each row is a card: document and button on top, then where it is and the end dat
 
 ## The same job elsewhere
 
-- phone: Cards with one button, and a notification when somebody has signed. See [Task list on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/task-lists-on-phone/component.json): Type a task with its day and press Return for the next. Swipe right for done, left for another day. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/task-lists-on-phone/)
-- watch: "Daniel signed" as a notification, nothing to operate. See [Order tracking on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/status-trackers-on-watch/component.json): One order fills the screen: minutes left in a ring of steps. Turn the crown for the next, answer a delay with a tap. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/status-trackers-on-watch/)
+- phone: Cards with one button, and a notification when somebody has signed. See [Task list on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/task-lists-on-phone/component.json): Type a task with its day and press Return for the next. Swipe right for done, left for another day. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/task-lists-on-phone/)
+- watch: "Daniel signed" as a notification, nothing to operate. See [Order tracking on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/status-trackers-on-watch/component.json): One order fills the screen: minutes left in a ring of steps. Turn the crown for the next, answer a delay with a tap. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/status-trackers-on-watch/)
 - desktop: Same page.
 
 ## Also consider
 
-- [Bulk send for signature](https://mj1618.github.io/handfeel-ui-library/index/types/signature-requests/bulk-send-for-signature.md): Upload a list. Each person gets their own copy, and one page shows who has signed.
-- [Progress and status trackers](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
-- [Signers and signing order](https://mj1618.github.io/handfeel-ui-library/index/types/signature-requests/signing-order.md): List who approves, signs or gets a copy, in steps. Fields come afterwards.
+- [Bulk send for signature](https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests/bulk-send-for-signature.md): Upload a list. Each person gets their own copy, and one page shows who has signed.
+- [Progress and status trackers](https://mj1618.github.io/handfeel-ux-library/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
+- [Signers and signing order](https://mj1618.github.io/handfeel-ux-library/index/types/signature-requests/signing-order.md): List who approves, signs or gets a copy, in steps. Fields come afterwards.

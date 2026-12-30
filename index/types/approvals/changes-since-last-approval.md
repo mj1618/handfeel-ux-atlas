@@ -3,7 +3,7 @@
 
 A repeat request shows only what differs from the last yes. If nothing does, it is one line.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/approvals.md
 Rebuild it with the product's own components. 
 
 - Best for: Requests that come back: supplier bills, subscriptions, rent, payroll, access that is checked every quarter.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The one changed line is the largest thing on the card; A new bank account shows even when the amount is the same; Requests without a change take one press, alone or together; The whole request and the bill are one press away
 - Costs: Nothing to compare the first time; A small rise each month looks harmless: show the year as well; Needs every request stored as separate lines, with the last yes; Relies on the first yes being right
 - Seen in: Netwrix Auditor (access review: only changes since the last review), SailPoint IdentityIQ (Changes Detected column in access reviews), Bitbucket (only the changes since your last review), Restaurant365 (each payroll total against the last approved run), BambooHR (“How does it compare?” under the payroll totals), Gusto (alerts for unusual changes before payroll is sent)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/changes-since-last-approval.html (add `?state=nothing-changed`, `?state=first-time`, `?state=mostly-different`, `?state=answered`, `?state=all-approved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/previews/changes-since-last-approval.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/approvals/previews/changes-since-last-approval-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/approvals/changes-since-last-approval.html (add `?state=nothing-changed`, `?state=first-time`, `?state=mostly-different`, `?state=answered`, `?state=all-approved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/approvals/previews/changes-since-last-approval.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/approvals/previews/changes-since-last-approval-phone.jpg)
 
 ## Anatomy
 
@@ -92,18 +92,18 @@ One column. In a card the difference comes first, then the table with its three 
 ## The same job elsewhere
 
 - phone: One card per request with the difference as the title. A notification says the difference too: “Office cleaning: new bank account”.
-- watch: Only requests without a change: name, amount, “same as last time”, approve at the end. The others say “Open on the phone”. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/)
+- watch: Only requests without a change: name, amount, “same as last time”, approve at the end. The others say “Open on the phone”. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/)
 - email: The subject is the difference: “Vantage Couriers: $132.40 more than in October”. One link opens the card.
 - voice: “Three are the same as last month, $5,141 together. One has a new bank account.” The changed ones are not approved by voice.
 
 ## Also consider
 
-- [Approvals inbox](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/approvals-inbox.md): All requests in a list, the open one beside it. Answer, and the next one opens.
-- [Approve, reject or ask](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-no-or-ask.md): One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
-- [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
-- [Auto-approval rules](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/auto-approval-rules.md) in Bills, receipts and expense claims: Set a limit for a supplier and see which past bills it would have approved.
-- [Summary of changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/summary-of-changes.md) in Versions and suggested changes: Changes as a short list by topic, old and new value side by side, money first.
-- [Changes since your last visit](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/changes-since-last-visit.md) in Change history and audit logs: Fields that changed since you last opened the record are highlighted, with the old value.
+- [Approvals inbox](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/approvals-inbox.md): All requests in a list, the open one beside it. Answer, and the next one opens.
+- [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-no-or-ask.md): One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
+- [Auto-approval rules](https://mj1618.github.io/handfeel-ux-library/index/types/bills-expenses/auto-approval-rules.md) in Bills, receipts and expense claims: Set a limit for a supplier and see which past bills it would have approved.
+- [Summary of changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions/summary-of-changes.md) in Versions and suggested changes: Changes as a short list by topic, old and new value side by side, money first.
+- [Changes since your last visit](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/changes-since-last-visit.md) in Change history and audit logs: Fields that changed since you last opened the record are highlighted, with the old value.
 
 ## Tested by agents, not by people
 

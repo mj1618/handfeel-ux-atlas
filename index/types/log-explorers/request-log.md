@@ -3,7 +3,7 @@
 
 One line per request. Press one to see beside it what was sent, what came back and why.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/log-explorers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers.md
 Rebuild it with the product's own components. 
 
 - Best for: API, webhook and website logs in ordinary products, where support or developers look up single calls.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers "what happened to this order?" in one search; Says the reason in words, not only a code; Any value in the panel becomes a filter; Stepping through requests keeps the list in view
 - Costs: Shows single cases, not when it began: that took five presses back through the list; What was sent has to be masked and deleted after a while; Needs a sentence written for every kind of error; Counts requests, not the people behind them
 - Seen in: Vercel, Stripe
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/log-explorers/request-log.html (add `?state=failed-only`, `?state=nothing-found`, `?state=content-deleted`, `?state=load-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/log-explorers/previews/request-log.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/log-explorers/previews/request-log-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/log-explorers/request-log.html (add `?state=failed-only`, `?state=nothing-found`, `?state=content-deleted`, `?state=load-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/log-explorers/previews/request-log.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/log-explorers/previews/request-log-phone.jpg)
 
 ## Anatomy
 
@@ -79,17 +79,17 @@ Two lines per request: address and time taken, then result and time. The detail 
 
 - phone: Cards with address, result and time; the detail is its own screen with a way back.
 - tablet: The same two panes in landscape; in portrait the detail covers the list.
-- terminal: Lines in the terminal, with a hop from error to error. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/)
+- terminal: Lines in the terminal, with a hop from error to error. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ux-library/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/log-histogram-time-hop/)
 - desktop: The same panes in an app window, with the panel resizable.
 
 ## Also consider
 
-- [Grouped error list](https://mj1618.github.io/handfeel-ui-library/index/types/log-explorers/grouped-errors.md): The same fault is one line, with how many people it hit, since when, and who has it.
-- [Live log stream](https://mj1618.github.io/handfeel-ui-library/index/types/log-explorers/live-log-stream.md): New lines arrive at the bottom while you watch. Scroll up and it pauses.
-- [Webhook delivery log](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/what-was-sent.md) in Integrations, API keys and webhooks: Every message sent to another system: open it, read the answer, send it again.
-- [Run log with filters](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/run-log.md) in Automation overviews and runs: Every run of every automation, newest first, with search, filters and equal failures folded.
-- [Searchable audit log](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/log-for-everyone.md) in Change history and audit logs: One list of everything everybody did, narrowed by name, kind of change and date.
-- Alternative to [Trace waterfall](https://mj1618.github.io/handfeel-ui-library/index/types/log-explorers/trace-waterfall.md): Every step of one request as a bar, placed by when it started and how long it took.
+- [Grouped error list](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers/grouped-errors.md): The same fault is one line, with how many people it hit, since when, and who has it.
+- [Live log stream](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers/live-log-stream.md): New lines arrive at the bottom while you watch. Scroll up and it pauses.
+- [Webhook delivery log](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/what-was-sent.md) in Integrations, API keys and webhooks: Every message sent to another system: open it, read the answer, send it again.
+- [Run log with filters](https://mj1618.github.io/handfeel-ux-library/index/types/automation-runs/run-log.md) in Automation overviews and runs: Every run of every automation, newest first, with search, filters and equal failures folded.
+- [Searchable audit log](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/log-for-everyone.md) in Change history and audit logs: One list of everything everybody did, narrowed by name, kind of change and date.
+- Alternative to [Trace waterfall](https://mj1618.github.io/handfeel-ux-library/index/types/log-explorers/trace-waterfall.md): Every step of one request as a bar, placed by when it started and how long it took.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Tap your name on a shared tablet, enter a PIN, and press one large button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, workshops, kitchens, care and building sites, where hours are paid by presence.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Real times, taken at the door; Nothing to install or learn; Everybody sees who is in
 - Costs: Queue at the start of a shift; Needs a device, power and a plan for no connection; People forget to clock out
 - Seen in: Deputy, Clockify, Gusto, Jobber
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/clock-in-here.html (add `?state=pin`, `?state=clock-in`, `?state=working`, `?state=break`, `?state=clock-out`, `?state=forgot-clock-out`, `?state=away`, `?state=offline`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/previews/clock-in-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/previews/clock-in-here-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/time-tracking/clock-in-here.html (add `?state=pin`, `?state=clock-in`, `?state=working`, `?state=break`, `?state=clock-out`, `?state=forgot-clock-out`, `?state=away`, `?state=offline`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/time-tracking/previews/clock-in-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/time-tracking/previews/clock-in-here-phone.jpg)
 
 ## Anatomy
 
@@ -84,18 +84,18 @@ On a person's own phone there is no list and no PIN: it opens on the personal sc
 
 ## The same job elsewhere
 
-- kiosk: The list of names with large rows, pages and letters for big teams. See [List on a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/stacked-lists-on-kiosk/component.json): Tap your name in a short list with big rows. Pages instead of scrolling, and letters when the list is long. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/stacked-lists-on-kiosk/)
-- tablet: Four digits open the shared device as you. See [Sign-in on a shared tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/sign-in-on-tablet/component.json): Four digits open the till as you. The PIN alone says who it is, and your half-done sale is waiting. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/sign-in-on-tablet/)
-- phone: The running shift on the lock screen, with Start break and Clock out. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/)
-- watch: At the door: "Clock in at the workshop?" with one press. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
+- kiosk: The list of names with large rows, pages and letters for big teams. See [List on a kiosk](https://mj1618.github.io/handfeel-ux-library/components/kiosk/stacked-lists-on-kiosk/component.json): Tap your name in a short list with big rows. Pages instead of scrolling, and letters when the list is long. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/stacked-lists-on-kiosk/)
+- tablet: Four digits open the shared device as you. See [Sign-in on a shared tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/sign-in-on-tablet/component.json): Four digits open the till as you. The PIN alone says who it is, and your half-done sale is waiting. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/sign-in-on-tablet/)
+- phone: The running shift on the lock screen, with Start break and Clock out. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/)
+- watch: At the door: "Clock in at the workshop?" with one press. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
 - voice: "Clock me in", with the voice or a code as proof.
-- Equivalent to [Employee self-service home](https://mj1618.github.io/handfeel-ui-library/index/types/hr-screen/employee-self-service-home.md) in HR screens: Your next shift, what you still have to do, days of leave left and your last pay, on one page.
+- Equivalent to [Employee self-service home](https://mj1618.github.io/handfeel-ux-library/index/types/hr-screen/employee-self-service-home.md) in HR screens: Your next shift, what you still have to do, days of leave left and your last pay, on one page.
 
 ## Also consider
 
-- [Timesheet filled from the plan](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/confirm-planned-hours.md): The planned shifts are filled in already. Change only the day that was different.
-- [Timer with idle correction](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/timer-that-forgives.md): Press Start and Stop. If it ran too long, it asks when you really stopped.
-- [Timesheet exceptions review](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/only-the-odd-ones.md): For the approver: one press for all weeks that match the plan, a closer look at the rest.
+- [Timesheet filled from the plan](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/confirm-planned-hours.md): The planned shifts are filled in already. Change only the day that was different.
+- [Timer with idle correction](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/timer-that-forgives.md): Press Start and Stop. If it ran too long, it asks when you really stopped.
+- [Timesheet exceptions review](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/only-the-odd-ones.md): For the approver: one press for all weeks that match the plan, a closer look at the rest.
 
 ## Tested by agents, not by people
 

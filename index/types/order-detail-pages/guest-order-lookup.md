@@ -3,7 +3,7 @@
 
 Type order number and email, then a code from the email. The order opens without an account.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every shop where people can buy without an account.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No account and no password needed; Tracking, returns and help work for guests too; A stranger with an order number sees nothing
 - Costs: Three things to type; Fails when the email was mistyped at checkout; Codes, limits and expiry to build
 - Seen in: Shops on Microsoft Dynamics 365 Commerce
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/order-detail-pages/guest-order-lookup.html (add `?state=mistyped`, `?state=code-sent`, `?state=wrong-code`, `?state=too-many-tries`, `?state=order-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-detail-pages/previews/guest-order-lookup.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-detail-pages/previews/guest-order-lookup-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/guest-order-lookup.html (add `?state=mistyped`, `?state=code-sent`, `?state=wrong-code`, `?state=too-many-tries`, `?state=order-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/previews/guest-order-lookup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/order-detail-pages/previews/guest-order-lookup-phone.jpg)
 
 ## Anatomy
 
@@ -76,11 +76,11 @@ One column. The picture of the email comes under the form. Fields and buttons ar
 ## The same job elsewhere
 
 - phone: The link in the email or text message opens the order and skips the form.
-- kiosk: Scan or type the order number at the counter. See [Order status at a pick-up counter](https://mj1618.github.io/handfeel-ui-library/components/kiosk/status-trackers-on-kiosk/component.json): Ready numbers in large type for everybody. Enter or scan yours to see how long, and get a text instead of waiting. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/status-trackers-on-kiosk/)
+- kiosk: Scan or type the order number at the counter. See [Order status at a pick-up counter](https://mj1618.github.io/handfeel-ux-library/components/kiosk/status-trackers-on-kiosk/component.json): Ready numbers in large type for everybody. Enter or scan yours to see how long, and get a text instead of waiting. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/status-trackers-on-kiosk/)
 - voice: The phone line asks for the number and the postcode, and says only the day.
 
 ## Also consider
 
-- [Status-first order page](https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages/status-first-order.md): The arrival day is the page title, with the steps under it. Items and sums come below.
-- [One-time code input](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
-- [Order cards by date](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/order-cards-by-date.md) in Order history pages: One card per order, newest first, with pictures, arrival day and its next action.
+- [Status-first order page](https://mj1618.github.io/handfeel-ux-library/index/types/order-detail-pages/status-first-order.md): The arrival day is the page title, with the steps under it. Items and sums come below.
+- [One-time code input](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
+- [Order cards by date](https://mj1618.github.io/handfeel-ux-library/index/types/order-history-pages/order-cards-by-date.md) in Order history pages: One card per order, newest first, with pictures, arrival day and its next action.

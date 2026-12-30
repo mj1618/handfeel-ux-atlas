@@ -3,7 +3,7 @@
 
 Several toasts pile up; open the pile to undo any one of them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/toasts.md
 Rebuild it with the product's own components. 
 
 - Best for: Clearing a list fast, where the wrong one is noticed two or three presses later.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Any of the last six can be undone alone; Folded it needs little more room than one toast; Opening it stops the time for all of them
 - Costs: The older ones are hidden until somebody opens the pile; Open, it covers one side of the page, or all but the first row on a phone; The most work to build well: heights, focus, clocks, swipes
 - Seen in: Sonner, Base UI, stacked toasts
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/stacked-toasts.html (add `?state=folded`, `?state=one-undone`, `?state=single`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/stacked-toasts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/stacked-toasts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/toasts/stacked-toasts.html (add `?state=folded`, `?state=one-undone`, `?state=single`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/toasts/previews/stacked-toasts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/toasts/previews/stacked-toasts-phone.jpg)
 
 ## Anatomy
 
@@ -75,17 +75,17 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 ## The same job elsewhere
 
 - phone: Notifications grouped by app that open with a tap; inside an app prefer one toast or an inline confirmation.
-- phone: The same folded cards for things that are kept, not for messages that leave. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ui-library/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/wallet-card-stack/)
+- phone: The same folded cards for things that are kept, not for messages that leave. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ux-library/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/wallet-card-stack/)
 - tablet: Identical, opened with a tap.
 - tv: One line at a time; a remote cannot reach a pile.
 - watch: A count ("5 paid") with one Undo for the last.
 
 ## Also consider
 
-- [Toast with undo](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/toast-with-undo.md): Says what happened and gives you a few seconds to take it back.
-- [Inline confirmation](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/inline-confirmation.md): No toast: the row or button you pressed says it worked, with Undo beside it.
-- [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
-- Alternative to [Combined banner with count](https://mj1618.github.io/handfeel-ui-library/index/types/banners/several-in-one.md) in Banners and site-wide notices: Shows only the most urgent notice. "2 more" opens the rest underneath.
+- [Toast with undo](https://mj1618.github.io/handfeel-ux-library/index/types/toasts/toast-with-undo.md): Says what happened and gives you a few seconds to take it back.
+- [Inline confirmation](https://mj1618.github.io/handfeel-ux-library/index/types/toasts/inline-confirmation.md): No toast: the row or button you pressed says it worked, with Undo beside it.
+- [Bulk actions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
+- Alternative to [Combined banner with count](https://mj1618.github.io/handfeel-ux-library/index/types/banners/several-in-one.md) in Banners and site-wide notices: Shows only the most urgent notice. "2 more" opens the rest underneath.
 
 ## Tested by agents, not by people
 

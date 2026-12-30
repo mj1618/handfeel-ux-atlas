@@ -3,7 +3,7 @@
 
 Short entries with times, newest first, below a strip with the latest facts.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/article-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Outages, delays, elections, matches, launches: anything whose facts change within the hour
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Always current, and it shows when each thing was known; An entry is written in a minute; The strip answers most visitors without scrolling
 - Costs: Hard to follow from the start, most of all for people who arrive late; Only the newest figure has its source at hand. For an older one people hunt through the entries; Somebody must write, sum up and correct until it ends; Gets long, and later nobody reads it through
 - Seen in: The Guardian, BBC News, The New York Times (live briefings)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/live-updates-page.html (add `?state=new-waiting`, `?state=offline`, `?state=ended`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/live-updates-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/live-updates-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/article-pages/live-updates-page.html (add `?state=new-waiting`, `?state=offline`, `?state=ended`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-pages/previews/live-updates-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-pages/previews/live-updates-page-phone.jpg)
 
 ## Anatomy
 
@@ -78,7 +78,7 @@ The strip shows two facts and stays at the top, with a short button "3 new" at i
 
 ## The same job elsewhere
 
-- phone: The strip of facts moves to a live pill at the top of the phone or to the lock screen, and opens the page. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/)
+- phone: The strip of facts moves to a live pill at the top of the phone or to the lock screen, and opens the page. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/cutout-activity-pill/)
 - watch: One fact and its time. A tap on the wrist only for key moments.
 - tv: The strip under the picture, and the newest entry beside it for 20 seconds.
 - voice: "What is the latest?" reads the strip and the newest key moment, with its time.
@@ -86,11 +86,11 @@ The strip shows two facts and stays at the top, with a short button "3 new" at i
 
 ## Also consider
 
-- [Service status pages](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages.md): Find out whether the problem is on their side or mine, and when it will work again.
-- [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
-- [Feed pages](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md): See what the people and groups I follow have posted, answer, and know when I am up to date.
-- [Single-column article](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/single-column-article.md): Title, picture and text in one centred column, with nothing beside them.
-- Alternative to [News front page](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/newspaper-front-page.md) in Blog and news front pages: Stories in different sizes, placed by an editor: the biggest matters most.
+- [Service status pages](https://mj1618.github.io/handfeel-ux-library/index/types/status-pages.md): Find out whether the problem is on their side or mine, and when it will work again.
+- [Activity and timelines](https://mj1618.github.io/handfeel-ux-library/index/types/timelines.md): Show what has happened to something, and what comes next.
+- [Feed pages](https://mj1618.github.io/handfeel-ux-library/index/types/social-feeds.md): See what the people and groups I follow have posted, answer, and know when I am up to date.
+- [Single-column article](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/single-column-article.md): Title, picture and text in one centred column, with nothing beside them.
+- Alternative to [News front page](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages/newspaper-front-page.md) in Blog and news front pages: Stories in different sizes, placed by an editor: the biggest matters most.
 
 ## Tested by agents, not by people
 

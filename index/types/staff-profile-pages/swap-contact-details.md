@@ -3,7 +3,7 @@
 
 Their card on the left, yours on the right; one press sends both.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/staff-profile-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Fairs, open houses, sales visits and networking, where you want to follow up
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: You get a contact too, typed by its owner; “Where you met” comes with it; Both sides see what the other gets
 - Costs: Two fields more than saving; Some will not leave their number; You hold personal details and must look after them
 - Seen in: Blinq (send details back in the same flow), HiHello (forms with consent)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/staff-profile-pages/swap-contact-details.html (add `?state=error`, `?state=swapped`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/staff-profile-pages/previews/swap-contact-details.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/staff-profile-pages/previews/swap-contact-details-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/staff-profile-pages/swap-contact-details.html (add `?state=error`, `?state=swapped`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/staff-profile-pages/previews/swap-contact-details.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/staff-profile-pages/previews/swap-contact-details-phone.jpg)
 
 ## Anatomy
 
@@ -70,7 +70,7 @@ Her card on top, the arrow, then yours. The button is 48 px high and as wide as 
 
 ## Also consider
 
-- [Newsletter sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/mail-field.md) in Calls to action, newsletter and contact: One email field that says what comes and how often, and confirms in the same place.
-- [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ui-library/index/types/enquiry-forms.md): Tell a business what you want, once, and know what happens next and when.
-- [Digital business card with save button](https://mj1618.github.io/handfeel-ui-library/index/types/staff-profile-pages/digital-business-card.md): Name, role and ways to reach; one press downloads the contact for your phone.
-- Alternative to [Digital business card with QR code](https://mj1618.github.io/handfeel-ui-library/index/types/staff-profile-pages/business-card-with-qr-code.md): Turn the card over and hold out the code; their camera opens your contact.
+- [Newsletter sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/mail-field.md) in Calls to action, newsletter and contact: One email field that says what comes and how often, and confirms in the same place.
+- [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-library/index/types/enquiry-forms.md): Tell a business what you want, once, and know what happens next and when.
+- [Digital business card with save button](https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages/digital-business-card.md): Name, role and ways to reach; one press downloads the contact for your phone.
+- Alternative to [Digital business card with QR code](https://mj1618.github.io/handfeel-ux-library/index/types/staff-profile-pages/business-card-with-qr-code.md): Turn the card over and hold out the code; their camera opens your contact.

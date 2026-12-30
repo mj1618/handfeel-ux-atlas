@@ -3,7 +3,7 @@
 
 Take a picture of the passport. The fields fill, and the doubtful sign is shown for you to check.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Check-in and booking on a phone when full passport details are needed.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Six fields without typing; Fewer wrong digits; The picture stands beside the fields to compare
 - Costs: Fails with shine, blur and torn pages; Some will not send a picture of it
 - Seen in: Air New Zealand, Canary Technologies
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/traveller-details/scan-passport-to-fill.html (add `?state=start`, `?state=reading`, `?state=all-sure`, `?state=cannot-read`, `?state=saved`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/traveller-details/previews/scan-passport-to-fill.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/traveller-details/previews/scan-passport-to-fill-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/traveller-details/scan-passport-to-fill.html (add `?state=start`, `?state=reading`, `?state=all-sure`, `?state=cannot-read`, `?state=saved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/traveller-details/previews/scan-passport-to-fill.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/traveller-details/previews/scan-passport-to-fill-phone.jpg)
 
 ## Anatomy
 
@@ -81,7 +81,7 @@ The camera opens with a frame and takes the picture by itself when it is sharp. 
 
 ## Also consider
 
-- [Passenger details form](https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details/passenger-details-form.md): One traveller at a time. Under the names you see how they will stand on the ticket.
-- [Fill from a photo](https://mj1618.github.io/handfeel-ui-library/index/types/id-number-fields/fill-from-photo.md) in ID, tax, PIN and expiry date fields: Take a photo of the paper, then check each number beside its cut-out.
-- [Upload a document and check it beside the form](https://mj1618.github.io/handfeel-ui-library/index/types/paste-to-fill/upload-and-check.md) in Paste text and fill the form: Drop a PDF or photo. It fills the form, and shows you only the places it could not read well.
-- Alternative to [Hotel online check-in with door code](https://mj1618.github.io/handfeel-ui-library/index/types/queues-check-in/hotel-check-in-with-door-code.md) in Check-in and waiting: A short list of jobs before arrival. When all are done, the room number and door code appear.
+- [Passenger details form](https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details/passenger-details-form.md): One traveller at a time. Under the names you see how they will stand on the ticket.
+- [Fill from a photo](https://mj1618.github.io/handfeel-ux-library/index/types/id-number-fields/fill-from-photo.md) in ID, tax, PIN and expiry date fields: Take a photo of the paper, then check each number beside its cut-out.
+- [Upload a document and check it beside the form](https://mj1618.github.io/handfeel-ux-library/index/types/paste-to-fill/upload-and-check.md) in Paste text and fill the form: Drop a PDF or photo. It fills the form, and shows you only the places it could not read well.
+- Alternative to [Hotel online check-in with door code](https://mj1618.github.io/handfeel-ux-library/index/types/queues-check-in/hotel-check-in-with-door-code.md) in Check-in and waiting: A short list of jobs before arrival. When all are done, the room number and door code appear.

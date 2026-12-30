@@ -3,7 +3,7 @@
 
 A table of the fields on your records, with how full each is and where it is used.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: CRM, help desk, project, HR and shop tools where each company keeps its own details on a record.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Unused and duplicate fields are easy to spot; Archiving says first what would break; Data survives when a field goes
 - Costs: Needs an index of where every field is used; Not a form: no page flow, no branches; A settings page few people visit
 - Seen in: HubSpot, Zendesk
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/form-builders/custom-field-manager.html (add `?state=add-field`, `?state=change-kind`, `?state=still-needed`, `?state=archived`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-builders/previews/custom-field-manager.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-builders/previews/custom-field-manager-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-builders/custom-field-manager.html (add `?state=add-field`, `?state=change-kind`, `?state=still-needed`, `?state=archived`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-builders/previews/custom-field-manager.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-builders/previews/custom-field-manager-phone.jpg)
 
 ## Anatomy
 
@@ -82,7 +82,7 @@ Each row becomes a block: name and kind, used in, filled in, who can change it. 
 
 ## Also consider
 
-- [Form from existing fields](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/form-from-fields.md): Switch on the record fields you want to ask for; each answer goes into its field.
-- [Categories, tags and statuses](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists.md): Keep the words that everybody sorts and works by few, clear and in order.
-- [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
-- [Drag-and-drop form builder](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/drag-and-drop-builder.md): Drag questions from the left onto the real form, and set the chosen one at the right.
+- [Form from existing fields](https://mj1618.github.io/handfeel-ux-library/index/types/form-builders/form-from-fields.md): Switch on the record fields you want to ask for; each answer goes into its field.
+- [Categories, tags and statuses](https://mj1618.github.io/handfeel-ux-library/index/types/shared-lists.md): Keep the words that everybody sorts and works by few, clear and in order.
+- [Data tables](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- [Drag-and-drop form builder](https://mj1618.github.io/handfeel-ux-library/index/types/form-builders/drag-and-drop-builder.md): Drag questions from the left onto the real form, and set the chosen one at the right.

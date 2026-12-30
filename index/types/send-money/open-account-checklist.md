@@ -3,7 +3,7 @@
 
 The account works at once, with limits. A list of steps opens the rest, in any order.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/send-money.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/send-money.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that may open a limited account first, and people without their ID at hand
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Something works after a minute, so fewer people give up; Each step says what it gives and how long it takes; Steps wait for days without being lost
 - Costs: Limits must be explained in plain words, again and again; Some people never finish and come back when they need it most; Needs an account that knows several levels
 - Seen in: Cash App
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/send-money/open-account-checklist.html (add `?state=photos-taken`, `?state=id-being-checked`, `?state=add-address`, `?state=id-refused`, `?state=all-done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/send-money/previews/open-account-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/send-money/previews/open-account-checklist-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/open-account-checklist.html (add `?state=photos-taken`, `?state=id-being-checked`, `?state=add-address`, `?state=id-refused`, `?state=all-done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/previews/open-account-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/send-money/previews/open-account-checklist-phone.jpg)
 
 ## Anatomy
 
@@ -70,10 +70,10 @@ Account on top, steps under it. The open step uses the full width, its button is
 
 - phone: The card with steps left stays on the first screen of the app until all are done.
 - email: One reminder after 2 days with the one step that opens most.
-- desktop: The photo step opens on the phone by a code to scan. See [Continue on your phone (QR code)](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/continue-on-phone.md) in Identity verification (ID and selfie): Scan a code, take the photos on your phone, and the computer carries on by itself.
+- desktop: The photo step opens on the phone by a code to scan. See [Continue on your phone (QR code)](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/continue-on-phone.md) in Identity verification (ID and selfie): Scan a code, take the photos on your phone, and the computer carries on by itself.
 
 ## Also consider
 
-- [Open an account: one question per screen](https://mj1618.github.io/handfeel-ui-library/index/types/send-money/open-account-one-question.md): Seven short screens, one question each, from phone number to a working account number.
-- [Verification pending](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/verification-pending.md) in Identity verification (ID and selfie): Shows since when we check, until when, what you can do now and what waits.
-- [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- [Open an account: one question per screen](https://mj1618.github.io/handfeel-ux-library/index/types/send-money/open-account-one-question.md): Seven short screens, one question each, from phone number to a working account number.
+- [Verification pending](https://mj1618.github.io/handfeel-ux-library/index/types/identity-checks/verification-pending.md) in Identity verification (ID and selfie): Shows since when we check, until when, what you can do now and what waits.
+- [Setup checklists](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.

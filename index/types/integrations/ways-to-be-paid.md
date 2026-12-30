@@ -3,7 +3,7 @@
 
 Switch on cards, wallets and bank payments, with fee, days until paid and a test payment.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/integrations.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, invoicing, bookings and memberships whose users take money from their own customers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Fee and days until paid can be compared line by line; What customers will see stands beside the switches; One test payment proves the whole way to the order
 - Costs: Fees and dates have to be right for every country and plan; Some methods need a check that takes days; A switch acts on the live checkout at once
 - Seen in: Stripe, Shopify, WooCommerce
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/ways-to-be-paid.html (add `?state=not-set-up`, `?state=being-checked`, `?state=test-paid`, `?state=test-refused`, `?state=all-off`, `?state=no-permission`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/ways-to-be-paid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/ways-to-be-paid-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/ways-to-be-paid.html (add `?state=not-set-up`, `?state=being-checked`, `?state=test-paid`, `?state=test-refused`, `?state=all-off`, `?state=no-permission`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/previews/ways-to-be-paid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/previews/ways-to-be-paid-phone.jpg)
 
 ## Anatomy
 
@@ -86,7 +86,7 @@ One column. The switch stands beside the name, fee and payout below it. The samp
 
 ## Also consider
 
-- [Integration directory](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/directory-and-page.md): Browse or search apps, read what each may read and change, then connect.
-- [One-page checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
-- [Payouts overview page](https://mj1618.github.io/handfeel-ui-library/index/types/payouts/payouts-overview-page.md) in Payouts: The payout on its way, with amount and arrival day, then what is still held and why.
-- [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
+- [Integration directory](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/directory-and-page.md): Browse or search apps, read what each may read and change, then connect.
+- [One-page checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
+- [Payouts overview page](https://mj1618.github.io/handfeel-ux-library/index/types/payouts/payouts-overview-page.md) in Payouts: The payout on its way, with amount and arrival day, then what is still held and why.
+- [Settings with side menu](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.

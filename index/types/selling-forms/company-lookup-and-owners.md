@@ -3,7 +3,7 @@
 
 Find the company in the register, check what it says, and add who owns 25% or more.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/selling-forms.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/selling-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banks, payment and business accounts, wholesale: registered companies only.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Name, number, address and directors need no typing; Shares are added up in view, so nothing is missing; Often confirmed at once
 - Costs: Needs a register for each country; The person may not know all shares by heart
 - Seen in: Stripe: companies, their owners and the rules for each country
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/selling-forms/company-lookup-and-owners.html (add `?state=details`, `?state=owners`, `?state=company-owns-shares`, `?state=send`, `?state=not-found`, `?state=paper-needed`, `?state=verified`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/selling-forms/previews/company-lookup-and-owners.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/selling-forms/previews/company-lookup-and-owners-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/selling-forms/company-lookup-and-owners.html (add `?state=details`, `?state=owners`, `?state=company-owns-shares`, `?state=send`, `?state=not-found`, `?state=paper-needed`, `?state=verified`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/selling-forms/previews/company-lookup-and-owners.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/selling-forms/previews/company-lookup-and-owners-phone.jpg)
 
 ## Anatomy
 
@@ -80,6 +80,6 @@ The steps are a row at the top, with words only for the current one. Name, share
 
 ## Also consider
 
-- [Business verification checklist](https://mj1618.github.io/handfeel-ui-library/index/types/selling-forms/business-verification-checklist.md): What is due now and by when, what can wait, and what you can already do.
-- [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
-- [ID, tax, PIN and expiry date fields](https://mj1618.github.io/handfeel-ui-library/index/types/id-number-fields.md): Take a number from a paper or from memory without mistakes, and keep it private.
+- [Business verification checklist](https://mj1618.github.io/handfeel-ux-library/index/types/selling-forms/business-verification-checklist.md): What is due now and by when, what can wait, and what you can already do.
+- [Stepper wizard](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
+- [ID, tax, PIN and expiry date fields](https://mj1618.github.io/handfeel-ux-library/index/types/id-number-fields.md): Take a number from a paper or from memory without mistakes, and keep it private.

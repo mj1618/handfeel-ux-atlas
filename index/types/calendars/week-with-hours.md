@@ -3,7 +3,7 @@
 
 Days side by side, hours down the side; draw a box to add an event.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/calendars.md
 Rebuild it with the product's own components. 
 
 - Best for: Days made of appointments, where length, gaps and overlaps matter: visits, meetings, lessons, treatments.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Free time can be seen without reading; Overlaps are visible at once; Drawing, moving and stretching set the time without typing
 - Costs: Short and overlapping entries have little room for words; Shows one week, so looking for a free week months ahead means paging; The most work to build well: layout, dragging, keys; On a phone only one day fits, so gaps in a week are read day by day
 - Seen in: Google Calendar, Outlook, Apple Calendar, Todoist, Teamup
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/week-with-hours.html (add `?state=overlap`, `?state=drawing`, `?state=empty`, `?state=could-not-load`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/week-with-hours.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/week-with-hours-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendars/week-with-hours.html (add `?state=overlap`, `?state=drawing`, `?state=empty`, `?state=could-not-load`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendars/previews/week-with-hours.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendars/previews/week-with-hours-phone.jpg)
 
 ## Anatomy
 
@@ -86,21 +86,21 @@ One day at a time. A strip with the seven days of the week, each with a dot when
 
 - phone: One day by the hour under a strip with the days of the week; dragging gives way to the form.
 - tablet: Three to seven days by width; a long press lifts an entry, and a pinch changes the hour height.
-- watch: The day as a line from past to future, stepped through with buttons. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ui-library/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/past-future-button-timeline/)
+- watch: The day as a line from past to future, stepped through with buttons. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ux-library/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/past-future-button-timeline/)
 - car: Only the next appointment, with the address and when to leave.
 - voice: “When am I free on Tuesday?” is answered with the free times, longest first.
 
 ## Also consider
 
-- [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/day-and-unplanned.md): Tasks without a time wait in a list; drag one onto a free hour of the day.
-- [Agenda with free gaps](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/agenda-with-free-gaps.md): A day-by-day list where each free gap is its own row, with a button to fill it.
-- [Month view](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/month-at-a-glance.md): Four to six weeks as a grid of days, with the names of events in each day.
-- [Team and resource planners](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
-- [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
-- [Event forms and repeats](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors.md): Put an event in the calendar, once or repeatedly, and change it later.
-- Alternative to [Agenda list](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/plain-agenda.md): Only days with something on them, one under the other, starting today.
-- Alternative to [Event block](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts/event-block.md) in Calendar toolbar, mini calendar and events: An event as a coloured block: its height is its length, its pattern says if it is certain.
-- Alternative to [Resource day schedule](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/resource-day-schedule.md) in Appointment booking pages: One column per person or room over the day, with the waiting list beside it.
+- [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/day-and-unplanned.md): Tasks without a time wait in a list; drag one onto a free hour of the day.
+- [Agenda with free gaps](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/agenda-with-free-gaps.md): A day-by-day list where each free gap is its own row, with a button to fill it.
+- [Month view](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/month-at-a-glance.md): Four to six weeks as a grid of days, with the names of events in each day.
+- [Team and resource planners](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
+- [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
+- [Event forms and repeats](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors.md): Put an event in the calendar, once or repeatedly, and change it later.
+- Alternative to [Agenda list](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/plain-agenda.md): Only days with something on them, one under the other, starting today.
+- Alternative to [Event block](https://mj1618.github.io/handfeel-ux-library/index/types/calendar-parts/event-block.md) in Calendar toolbar, mini calendar and events: An event as a coloured block: its height is its length, its pattern says if it is certain.
+- Alternative to [Resource day schedule](https://mj1618.github.io/handfeel-ux-library/index/types/booking-screen/resource-day-schedule.md) in Appointment booking pages: One column per person or room over the day, with the waiting list beside it.
 
 ## Tested by agents, not by people
 

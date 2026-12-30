@@ -3,7 +3,7 @@
 
 A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Years of daily data, or anything finer: sales, energy, prices, traffic, measurements.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Overview and detail at the same time; Any stretch in one drag, or typed to the day, and its sum in the title; Two stretches can be laid over each other
 - Costs: The drag across the chart has to be discovered; On a phone the handles only find the rough place; exact dates are typed; The amount per point changes with the zoom; More controls and presses than a fixed period
 - Seen in: Highcharts Stock, Grafana
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/zoom-into-a-stretch.html (add `?state=all`, `?state=compared`, `?state=point-read`, `?state=table`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/zoom-into-a-stretch.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/zoom-into-a-stretch-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/trend-charts/zoom-into-a-stretch.html (add `?state=all`, `?state=compared`, `?state=point-read`, `?state=table`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/trend-charts/previews/zoom-into-a-stretch.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/trend-charts/previews/zoom-into-a-stretch-phone.jpg)
 
 ## Anatomy
 
@@ -77,21 +77,21 @@ Quick buttons over the full width, then the dates and the comparison. The handle
 
 ## The same job elsewhere
 
-- phone: Pinch to zoom, one finger to read, two fingers to measure a stretch. See [Two-Finger Range Compare](https://mj1618.github.io/handfeel-ui-library/components/phone/two-finger-range-compare/component.json): Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-finger-range-compare/)
-- desktop: The same press-to-zoom for nested time in a program. See [Flame Graph with Zoom and Matched Share](https://mj1618.github.io/handfeel-ui-library/components/desktop/flame-graph-zoom-search/component.json): See where a program spends its time as stacked bars, click to zoom into any frame, search to add up its share. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/flame-graph-zoom-search/)
-- terminal: Choose a stretch on a small bar chart, and read the lines behind it. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/)
-- tv: The remote moves along a strip of the whole while the main picture follows. See [Trick-Play Filmstrip](https://mj1618.github.io/handfeel-ui-library/components/tv/trick-play-filmstrip/component.json): Pause, step or speed through a film by its preview frames, then play from the new spot or back out to where you were. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/trick-play-filmstrip/)
+- phone: Pinch to zoom, one finger to read, two fingers to measure a stretch. See [Two-Finger Range Compare](https://mj1618.github.io/handfeel-ux-library/components/phone/two-finger-range-compare/component.json): Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-finger-range-compare/)
+- desktop: The same press-to-zoom for nested time in a program. See [Flame Graph with Zoom and Matched Share](https://mj1618.github.io/handfeel-ux-library/components/desktop/flame-graph-zoom-search/component.json): See where a program spends its time as stacked bars, click to zoom into any frame, search to add up its share. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/flame-graph-zoom-search/)
+- terminal: Choose a stretch on a small bar chart, and read the lines behind it. See [Log Histogram Time Hop](https://mj1618.github.io/handfeel-ux-library/components/terminal/log-histogram-time-hop/component.json): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/log-histogram-time-hop/)
+- tv: The remote moves along a strip of the whole while the main picture follows. See [Trick-Play Filmstrip](https://mj1618.github.io/handfeel-ux-library/components/tv/trick-play-filmstrip/component.json): Pause, step or speed through a film by its preview frames, then play from the new spot or back out to where you were. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/trick-play-filmstrip/)
 - tablet: Two fingers pinch the main chart; the slim chart stays for moving along.
 
 ## Also consider
 
-- [Period comparison line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/this-and-last.md): This year as a strong line, last year in grey; pointing gives both and the difference.
-- [Annotated line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/with-what-happened.md): Notes above the line mark what happened; press one to compare before and after.
-- [Relative date range](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/moving-window.md) in Date ranges and periods: A rule, such as the last 14 days, that moves forward by itself every day.
-- [Indexed line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/common-start.md): Every line starts at 0% and shows how much it grew since the day you pick.
-- Alternative to [Date range picker with presets](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/presets-then-calendar.md) in Date ranges and periods: A button opens a list of periods, such as Last 30 days, beside a two-month calendar.
-- Alternative to [Time step selector](https://mj1618.github.io/handfeel-ui-library/index/types/chart-controls/time-step-selector.md) in Chart controls: type, time step, breakdown and records: By hour, day, week or month; Automatic picks a step that fits the period.
-- Alternative to [Shaded periods on a chart](https://mj1618.github.io/handfeel-ui-library/index/types/chart-parts/shaded-periods.md) in Chart axes, gaps, limits and marked periods: Named bands behind the line mark sales, outages or weekends; drag to mark one yourself.
+- [Period comparison line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/this-and-last.md): This year as a strong line, last year in grey; pointing gives both and the difference.
+- [Annotated line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/with-what-happened.md): Notes above the line mark what happened; press one to compare before and after.
+- [Relative date range](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/moving-window.md) in Date ranges and periods: A rule, such as the last 14 days, that moves forward by itself every day.
+- [Indexed line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/common-start.md): Every line starts at 0% and shows how much it grew since the day you pick.
+- Alternative to [Date range picker with presets](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/presets-then-calendar.md) in Date ranges and periods: A button opens a list of periods, such as Last 30 days, beside a two-month calendar.
+- Alternative to [Time step selector](https://mj1618.github.io/handfeel-ux-library/index/types/chart-controls/time-step-selector.md) in Chart controls: type, time step, breakdown and records: By hour, day, week or month; Automatic picks a step that fits the period.
+- Alternative to [Shaded periods on a chart](https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts/shaded-periods.md) in Chart axes, gaps, limits and marked periods: Named bands behind the line mark sales, outages or weekends; drag to mark one yourself.
 
 ## Tested by agents, not by people
 

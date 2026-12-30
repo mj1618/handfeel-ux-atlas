@@ -3,7 +3,7 @@
 
 Each step as a line by week, with a grey band for the usual ups and downs.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/funnel-retention-charts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/funnel-retention-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Checking a release, a campaign or a new price against the months before it.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows since when; Tells a real change from chance; All steps side by side in small
 - Costs: Does not show how many are lost in all; The band needs a sentence of explanation; The newest weeks say little until people had their time
 - Seen in: Google Analytics, Amplitude, PostHog, Datadog
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/funnel-retention-charts/conversion-over-time.html (add `?state=point-read`, `?state=steady-step`, `?state=months`, `?state=phones`, `?state=table`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/funnel-retention-charts/previews/conversion-over-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/funnel-retention-charts/previews/conversion-over-time-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/funnel-retention-charts/conversion-over-time.html (add `?state=point-read`, `?state=steady-step`, `?state=months`, `?state=phones`, `?state=table`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/funnel-retention-charts/previews/conversion-over-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/funnel-retention-charts/previews/conversion-over-time-phone.jpg)
 
 ## Anatomy
 
@@ -77,12 +77,12 @@ The steps come first as rows with their small lines, the chart of the chosen one
 
 - phone: Rows with small lines, the chosen one large below.
 - watch: One rate, was and now, with a line of the last 12 weeks.
-- tv: All steps as small charts with their bands; a red ring shows from across the room. See [Wall display dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
+- tv: All steps as small charts with their bands; a red ring shows from across the room. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 - email: A message only when a finished period leaves the band, with the step, both rates and a link.
 
 ## Also consider
 
-- [Annotated line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/with-what-happened.md) in Line charts and trends: Notes above the line mark what happened; press one to compare before and after.
-- [Period comparison line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/this-and-last.md) in Line charts and trends: This year as a strong line, last year in grey; pointing gives both and the difference.
-- [Funnel chart](https://mj1618.github.io/handfeel-ui-library/index/types/funnel-retention-charts/funnel-chart.md): One bar per step, shorter each time, with the number lost written between them.
-- [Stat with comparison](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
+- [Annotated line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/with-what-happened.md) in Line charts and trends: Notes above the line mark what happened; press one to compare before and after.
+- [Period comparison line chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/this-and-last.md) in Line charts and trends: This year as a strong line, last year in grey; pointing gives both and the difference.
+- [Funnel chart](https://mj1618.github.io/handfeel-ux-library/index/types/funnel-retention-charts/funnel-chart.md): One bar per step, shorter each time, with the number lost written between them.
+- [Stat with comparison](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.

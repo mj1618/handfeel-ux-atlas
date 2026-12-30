@@ -3,7 +3,7 @@
 
 Say how much each point matters, and the list sorts itself by score.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/comparisons.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams that choose a supplier, a tool, a flat or a candidate and have to explain the choice
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The reason for the choice can be shown later; Three or ten things take the same effort; Shows when it is a close call; Follows the reader’s own needs
 - Costs: A number looks more exact than it is; People turn the weights until their favourite wins; Turning facts into points is work and opinion; More to understand than a table; A fact that is not rated cannot be seen at all, and may be the one that rules something out
 - Seen in: airfocus (weighted scoring for projects), A sheet with weights in the first line, the usual home-made form
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/weighted-scoring.html (add `?state=sum-open`, `?state=budget-set`, `?state=close-call`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/weighted-scoring.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/weighted-scoring-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/comparisons/weighted-scoring.html (add `?state=sum-open`, `?state=budget-set`, `?state=close-call`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/comparisons/previews/weighted-scoring.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/comparisons/previews/weighted-scoring-phone.jpg)
 
 ## Anatomy
 
@@ -81,13 +81,13 @@ The answer stays on top of the screen while the weights are changed below it, so
 
 ## Also consider
 
-- [Comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/all-facts-side-by-side.md): Each thing is a column, each fact is a line; a switch hides what is the same.
-- [Verdict-first comparison page](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/verdict-first-comparison-page.md): Says which one is best for whom at the top; table and reasons follow.
-- [Product finder quiz](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
-- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
-- Alternative to [Ranking question](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/rank-the-answers.md) in Radio groups and choice cards: Click answers in the order you like them, or drag them. A number shows the place.
-- Alternative to [Application review queue](https://mj1618.github.io/handfeel-ui-library/index/types/hiring/application-review-queue.md) in Hiring and performance reviews: One application at a time beside the same few points. Decide, and the next one opens.
-- Alternative to [Eligibility checklist](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/eligibility-checklist.md) in Checkers and calculators: Every requirement in one list; answer each in its row and see which one is not met.
+- [Comparison table](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/all-facts-side-by-side.md): Each thing is a column, each fact is a line; a switch hides what is the same.
+- [Verdict-first comparison page](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/verdict-first-comparison-page.md): Says which one is best for whom at the top; table and reasons follow.
+- [Product finder quiz](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
+- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
+- Alternative to [Ranking question](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/rank-the-answers.md) in Radio groups and choice cards: Click answers in the order you like them, or drag them. A number shows the place.
+- Alternative to [Application review queue](https://mj1618.github.io/handfeel-ux-library/index/types/hiring/application-review-queue.md) in Hiring and performance reviews: One application at a time beside the same few points. Decide, and the next one opens.
+- Alternative to [Eligibility checklist](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators/eligibility-checklist.md) in Checkers and calculators: Every requirement in one list; answer each in its row and see which one is not met.
 
 ## Tested by agents, not by people
 

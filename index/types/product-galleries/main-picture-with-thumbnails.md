@@ -3,7 +3,7 @@
 
 One large picture with small ones beside or below it; press a small one to change it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Nearly every shop, above all on a computer.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: All pictures are in view as small ones; Any picture is one press away; Everybody knows it
 - Costs: Only one large picture at a time; Small pictures of details can look alike; Thumbnails take room on a phone
 - Seen in: 94% of the desktop shops Baymard compared, Macy's, Etsy, LEGO
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/main-picture-with-thumbnails.html (add `?state=thumbnails-below`, `?state=many-pictures`, `?state=one-picture`, `?state=not-loaded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/previews/main-picture-with-thumbnails.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-galleries/previews/main-picture-with-thumbnails-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/main-picture-with-thumbnails.html (add `?state=thumbnails-below`, `?state=many-pictures`, `?state=one-picture`, `?state=not-loaded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/previews/main-picture-with-thumbnails.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-galleries/previews/main-picture-with-thumbnails-phone.jpg)
 
 ## Anatomy
 
@@ -78,8 +78,8 @@ Picture edge to edge on top, swipe sideways to change it. Thumbnails of 64 px in
 
 ## Also consider
 
-- [Full-screen zoom](https://mj1618.github.io/handfeel-ui-library/index/types/product-zoom/full-screen-zoom.md) in Product image zoom and size views: Press the picture and it fills the screen; pinch, scroll or press to go closer.
-- [Swipe gallery with dots](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries/swipe-with-dots.md): Pictures in a row to swipe through; dots and a count show where you are.
-- [Image gallery with thumbnails](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/image-gallery-with-thumbnails.md) in File viewers, galleries and players: One large picture in the page with small ones below it; press a small one to swap.
-- Alternative to [Grid of pictures](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries/grid-of-pictures.md): Large pictures in two columns; scroll to see them while price and button stay beside.
-- Alternative to [Gallery with video and 360-degree view](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries/pictures-and-video.md): A short film and a turning view stand among the pictures, each clearly marked.
+- [Full-screen zoom](https://mj1618.github.io/handfeel-ux-library/index/types/product-zoom/full-screen-zoom.md) in Product image zoom and size views: Press the picture and it fills the screen; pinch, scroll or press to go closer.
+- [Swipe gallery with dots](https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries/swipe-with-dots.md): Pictures in a row to swipe through; dots and a count show where you are.
+- [Image gallery with thumbnails](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers/image-gallery-with-thumbnails.md) in File viewers, galleries and players: One large picture in the page with small ones below it; press a small one to swap.
+- Alternative to [Grid of pictures](https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries/grid-of-pictures.md): Large pictures in two columns; scroll to see them while price and button stay beside.
+- Alternative to [Gallery with video and 360-degree view](https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries/pictures-and-video.md): A short film and a turning view stand among the pictures, each clearly marked.

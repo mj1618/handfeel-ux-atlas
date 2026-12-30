@@ -3,7 +3,7 @@
 
 Two sentences say what the chart shows; press a figure to see its bars light up.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/chart-parts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reports for people who do not study charts, emails, and anybody who uses a screen reader
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The finding is read in seconds; Works by screen reader, by email and when the picture does not load; A person can add the reason, which the data does not know
 - Costs: Automatic text finds only what it has a rule for; A text by hand is out of date when the period changes; Takes 60 to 100 px above the chart
 - Seen in: Microsoft Power BI, Vanilla (Canonical)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/chart-parts/chart-summary-in-words.html (add `?state=written-by-a-person`, `?state=written-for-another-year`, `?state=being-edited`, `?state=full-description`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/chart-parts/previews/chart-summary-in-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/chart-parts/previews/chart-summary-in-words-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/chart-summary-in-words.html (add `?state=written-by-a-person`, `?state=written-for-another-year`, `?state=being-edited`, `?state=full-description`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/previews/chart-summary-in-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-parts/previews/chart-summary-in-words-phone.jpg)
 
 ## Anatomy
 
@@ -78,10 +78,10 @@ The text is 16 px and stands above the chart. A figure is lit by touch. The tabl
 - phone: The sentences come first, the chart follows below.
 - voice: The assistant reads the two sentences and offers the next figure.
 - email: The sentences are the email, the chart is a picture with them as its alt text.
-- watch: One sentence of up to eight words. See [Trend chart on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/trend-charts-on-watch/component.json): Read ahead or behind in words above a small line, then turn the crown to go from point to point. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/trend-charts-on-watch/)
+- watch: One sentence of up to eight words. See [Trend chart on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/trend-charts-on-watch/component.json): Read ahead or behind in words above a small line, then turn the crown to go from point to point. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/trend-charts-on-watch/)
 
 ## Also consider
 
-- [Chart with a headline finding](https://mj1618.github.io/handfeel-ui-library/index/types/chart-cards/finding-as-title.md) in Chart cards: The title says what the chart shows, and the bar it talks about has the colour.
-- [Chart and table switch](https://mj1618.github.io/handfeel-ui-library/index/types/chart-cards/chart-or-table.md) in Chart cards: A switch shows the same data as a chart, as rows, or both at once.
-- [To-do cards and insights](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights.md): Tell people the few things worth doing or knowing, and let them act right there.
+- [Chart with a headline finding](https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards/finding-as-title.md) in Chart cards: The title says what the chart shows, and the bar it talks about has the colour.
+- [Chart and table switch](https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards/chart-or-table.md) in Chart cards: A switch shows the same data as a chart, as rows, or both at once.
+- [To-do cards and insights](https://mj1618.github.io/handfeel-ux-library/index/types/attention-insights.md): Tell people the few things worth doing or knowing, and let them act right there.

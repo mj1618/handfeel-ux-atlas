@@ -3,7 +3,7 @@
 
 See the product as that customer sees it, under a bar with a timer and a Stop button.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/admin-panels.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/admin-panels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products where “it does not work” can only be understood on the customer’s own screen
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows in a minute what a call cannot explain; Look only by default, so nothing is sent by accident; The customer is told, with the reason
 - Costs: Every action in the product needs a rule: allowed or blocked; Private data must be hidden on every page; Laws and contracts may need the customer’s yes
 - Seen in: WorkOS, Clerk, Auth0
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/admin-panels/log-in-as-user.html (add `?state=start`, `?state=changes-allowed`, `?state=almost-over`, `?state=ended`, `?state=refused`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/admin-panels/previews/log-in-as-user.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/admin-panels/previews/log-in-as-user-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/admin-panels/log-in-as-user.html (add `?state=start`, `?state=changes-allowed`, `?state=almost-over`, `?state=ended`, `?state=refused`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/admin-panels/previews/log-in-as-user.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/admin-panels/previews/log-in-as-user-phone.jpg)
 
 ## Anatomy
 
@@ -76,12 +76,12 @@ The bar takes two rows: the name and the time, then Allow changes and Stop side 
 
 ## The same job elsewhere
 
-- phone: The customer’s own app with a coloured bar at the top edge; Stop is the only button on it. See [App layout on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/app-shells-on-phone/component.json): Four places at the thumb and the running job above them. Both fold into one line while you read down a page. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/app-shells-on-phone/)
+- phone: The customer’s own app with a coloured bar at the top edge; Stop is the only button on it. See [App layout on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/app-shells-on-phone/component.json): Four places at the thumb and the running job above them. Both fold into one line while you read down a page. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/app-shells-on-phone/)
 - tablet: The product in its frame at the left, notes for the ticket at the right.
-- desktop: For admins of a workspace who check what a role may see, without logging in as anybody. See [View as another user](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/view-as-user.md) in Roles and permissions: See the product with somebody else’s access, and ask why something is hidden.
+- desktop: For admins of a workspace who check what a role may see, without logging in as anybody. See [View as another user](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/view-as-user.md) in Roles and permissions: See the product with somebody else’s access, and ask why something is hidden.
 
 ## Also consider
 
-- [View as another user](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/view-as-user.md) in Roles and permissions: See the product with somebody else’s access, and ask why something is hidden.
-- [Temporary access](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/temporary-access.md) in Roles and permissions: Give extra access until a set day or hour. It ends by itself.
-- [Account page with admin actions](https://mj1618.github.io/handfeel-ui-library/index/types/admin-panels/account-with-actions.md): Everything about one firm, with Give credit, Change plan and Suspend at the side.
+- [View as another user](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/view-as-user.md) in Roles and permissions: See the product with somebody else’s access, and ask why something is hidden.
+- [Temporary access](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/temporary-access.md) in Roles and permissions: Give extra access until a set day or hour. It ends by itself.
+- [Account page with admin actions](https://mj1618.github.io/handfeel-ux-library/index/types/admin-panels/account-with-actions.md): Everything about one firm, with Give credit, Change plan and Suspend at the side.

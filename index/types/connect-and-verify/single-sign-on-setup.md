@@ -3,7 +3,7 @@
 
 Swap values with your sign-in provider, test with your own account, then switch it on.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Business software sold to companies with an IT department. It is the admin side of sign-in/company-sign-in.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The admin can do it alone, without a call to support; Nobody is locked out: the test comes first, and an owner keeps a password; A failed test shows what came back, so the fix is clear; It can start as a choice and be required later
 - Costs: Two products open side by side, with words that differ on both; The test and its messages are most of the work; Certificates end, and somebody has to be warned; The person who sets it up is often not the owner: they need the right to do only this
 - Seen in: Slack, GitHub, Notion
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/connect-and-verify/single-sign-on-setup.html (add `?state=wrong-address`, `?state=test`, `?state=test-failed`, `?state=tested`, `?state=required`, `?state=certificate-ending`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/connect-and-verify/previews/single-sign-on-setup.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/connect-and-verify/previews/single-sign-on-setup-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/connect-and-verify/single-sign-on-setup.html (add `?state=wrong-address`, `?state=test`, `?state=test-failed`, `?state=tested`, `?state=required`, `?state=certificate-ending`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/connect-and-verify/previews/single-sign-on-setup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/connect-and-verify/previews/single-sign-on-setup-phone.jpg)
 
 ## Anatomy
 
@@ -87,11 +87,11 @@ It works, but nobody sets this up on a phone. One column, the number stands in t
 
 - phone: Reading the status and the way back to passwords. Not the set-up.
 - terminal: A command that takes the metadata address and prints both values, for companies that keep settings in files.
-- desktop: What staff see once it is on. See [Single sign-on (SSO)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/company-sign-in.md) in Sign-in: Type your work email and sign in on your company’s own page.
+- desktop: What staff see once it is on. See [Single sign-on (SSO)](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/company-sign-in.md) in Sign-in: Type your work email and sign in on your company’s own page.
 
 ## Also consider
 
-- [Single sign-on (SSO)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/company-sign-in.md) in Sign-in: Type your work email and sign in on your company’s own page.
-- [DNS record verification](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/copy-and-check.md): Copy the records to your domain host, and each is checked and compared on its own.
-- [Send setup steps to a colleague](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/send-to-helper.md): Send a link that shows only these steps. You both see which ones are done.
-- [Integration directory](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/directory-and-page.md) in Integrations, API keys and webhooks: Browse or search apps, read what each may read and change, then connect.
+- [Single sign-on (SSO)](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/company-sign-in.md) in Sign-in: Type your work email and sign in on your company’s own page.
+- [DNS record verification](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/copy-and-check.md): Copy the records to your domain host, and each is checked and compared on its own.
+- [Send setup steps to a colleague](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/send-to-helper.md): Send a link that shows only these steps. You both see which ones are done.
+- [Integration directory](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/directory-and-page.md) in Integrations, API keys and webhooks: Browse or search apps, read what each may read and change, then connect.

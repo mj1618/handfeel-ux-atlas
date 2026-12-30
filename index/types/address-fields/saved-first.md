@@ -3,7 +3,7 @@
 
 Your saved addresses are a list. Pick one, edit it in place, or add another.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/address-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Signed-in customers who come back, and business buyers with several sites
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One press for a known address, none for the default; The person sees who gets it and where before paying; New and edited addresses stay in the same place
 - Costs: Needs an account and a place to keep the addresses; Old addresses pile up and get picked by mistake; A long list pushes the button down the page; A typing error in a saved address comes back with every order
 - Seen in: Shop Pay, Stripe Address Element with contacts
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/saved-first.html (add `?state=one`, `?state=none`, `?state=many`, `?state=new`, `?state=edit`, `?state=cannot-deliver`, `?state=chosen`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/saved-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/saved-first-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/address-fields/saved-first.html (add `?state=one`, `?state=none`, `?state=many`, `?state=new`, `?state=edit`, `?state=cannot-deliver`, `?state=chosen`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/address-fields/previews/saved-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/address-fields/previews/saved-first-phone.jpg)
 
 ## Anatomy
 
@@ -89,11 +89,11 @@ The same list at full width. Rows have at least 64 px and the whole row selects.
 
 ## Also consider
 
-- [Radio cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
-- [Address autocomplete](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/search-then-check.md): Start typing the street, pick a suggestion, and all the fields fill in.
-- [Returning customer checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/returning-customer-checkout.md) in Checkouts: Address, delivery and card are filled in from last time. Check three lines and pay.
-- Alternative to [Same as above checkbox](https://mj1618.github.io/handfeel-ui-library/index/types/dependent-fields/same-as-checkbox.md) in Fields that depend on other fields: One tick takes over a whole group of answers, such as the delivery address for billing.
-- Alternative to [Saved cards with new card option](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/saved-card-picker.md) in Payment fields: Pick a card you used before, renew its date, or add a new one.
+- [Radio cards](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
+- [Address autocomplete](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/search-then-check.md): Start typing the street, pick a suggestion, and all the fields fill in.
+- [Returning customer checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/returning-customer-checkout.md) in Checkouts: Address, delivery and card are filled in from last time. Check three lines and pay.
+- Alternative to [Same as above checkbox](https://mj1618.github.io/handfeel-ux-library/index/types/dependent-fields/same-as-checkbox.md) in Fields that depend on other fields: One tick takes over a whole group of answers, such as the delivery address for billing.
+- Alternative to [Saved cards with new card option](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/saved-card-picker.md) in Payment fields: Pick a card you used before, renew its date, or add a new one.
 
 ## Tested by agents, not by people
 

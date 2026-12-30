@@ -3,7 +3,7 @@
 
 Four steps on one page: sign in there, choose the page, choose the products, publish.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/integrations.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops that also sell on a social network or a marketplace, and tools that post to pages.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing goes out before the summary was read; The right page is chosen by name, with those that do not work and why; Counts and causes for products that stay behind
 - Costs: Four steps before the first product is online; Depends on the review and the rules of the other side; Every channel has its own requirements to keep up with
 - Seen in: Shopify (Facebook and Instagram by Meta)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/connect-a-sales-channel.html (add `?state=sign-in`, `?state=sign-in-refused`, `?state=choose-page`, `?state=no-page`, `?state=check`, `?state=sending`, `?state=in-review`, `?state=on-sale`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/connect-a-sales-channel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/connect-a-sales-channel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/connect-a-sales-channel.html (add `?state=sign-in`, `?state=sign-in-refused`, `?state=choose-page`, `?state=no-page`, `?state=check`, `?state=sending`, `?state=in-review`, `?state=on-sale`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/previews/connect-a-sales-channel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/integrations/previews/connect-a-sales-channel-phone.jpg)
 
 ## Anatomy
 
@@ -89,7 +89,7 @@ The steps over the full width, the button of the open step as wide as the screen
 
 ## Also consider
 
-- [Integration directory](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/directory-and-page.md): Browse or search apps, read what each may read and change, then connect.
-- [OAuth connection](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/let-them-do-it.md) in Connecting and verifying domains, banks and email: Press Continue, sign in at your bank, tick the accounts to share, and come back connected.
-- [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/sync-errors-by-reason.md): Records that did not arrive, grouped by cause. Fix the cause once and send them all.
-- [Field mapping](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/match-the-fields.md): Say which field goes where, and see a real record change as you choose.
+- [Integration directory](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/directory-and-page.md): Browse or search apps, read what each may read and change, then connect.
+- [OAuth connection](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/let-them-do-it.md) in Connecting and verifying domains, banks and email: Press Continue, sign in at your bank, tick the accounts to share, and come back connected.
+- [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/sync-errors-by-reason.md): Records that did not arrive, grouped by cause. Fix the cause once and send them all.
+- [Field mapping](https://mj1618.github.io/handfeel-ux-library/index/types/integrations/match-the-fields.md): Say which field goes where, and see a real record change as you choose.

@@ -3,7 +3,7 @@
 
 The page title is a button that opens all views, with search and who made each.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/saved-views.md
 Rebuild it with the product's own components. 
 
 - Best for: Many views made by many people, and products where every list needs views but space is short.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Takes no extra room; Search by name or person, any number of views; Room to say what each view filters
 - Costs: Two presses to switch; Other views are out of sight, so people forget them; A title that is a button must look like one
 - Seen in: Dynamics 365, Salesforce, Attio
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/views-in-a-menu.html (add `?state=searching`, `?state=none`, `?state=changed`, `?state=column-gone`, `?state=manage`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/previews/views-in-a-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/previews/views-in-a-menu-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/saved-views/views-in-a-menu.html (add `?state=searching`, `?state=none`, `?state=changed`, `?state=column-gone`, `?state=manage`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/saved-views/previews/views-in-a-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/saved-views/previews/views-in-a-menu-phone.jpg)
 
 ## Anatomy
 
@@ -82,19 +82,19 @@ The menu comes up from the bottom with the same search and groups. Rows are at l
 ## The same job elsewhere
 
 - phone: The same menu as a bottom sheet. The best of the view options on a phone.
-- terminal: Type scattered letters to pick a saved query, with a preview of the rows. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/)
-- voice: "Show overdue invoices in Victoria": the name of the view is the command. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/)
-- car: Only favourites, at most six, and no editing while driving. See [Driving-State List](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/)
+- terminal: Type scattered letters to pick a saved query, with a preview of the rows. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ux-library/components/terminal/fuzzy-finder-preview/)
+- voice: "Show overdue invoices in Victoria": the name of the view is the command. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/)
+- car: Only favourites, at most six, and no editing while driving. See [Driving-State List](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/driving-state-list/)
 
 ## Also consider
 
-- [Saved view tabs](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-as-tabs.md): Saved views stand as tabs above the table. A dot marks one you changed.
-- [Saved views sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-in-the-sidebar.md): All views are listed on the left with live counts: favourites, mine and shared.
-- [Recent views history](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/recent-views.md): Every filter and layout you use is kept by itself. Pick one to go back, or pin it.
-- [Command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
-- Alternative to [Table with saved view tabs](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-with-saved-view-tabs.md) in List pages (index pages): Tabs over the table hold the filters people use every day, each with its count.
-- Alternative to [Changes since you last opened the view](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/changes-since-last-opened.md): A line says what is new, changed or gone since your last visit, and marks each row.
-- Alternative to [Relative date range](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/moving-window.md) in Date ranges and periods: A rule, such as the last 14 days, that moves forward by itself every day.
+- [Saved view tabs](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/views-as-tabs.md): Saved views stand as tabs above the table. A dot marks one you changed.
+- [Saved views sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/views-in-the-sidebar.md): All views are listed on the left with live counts: favourites, mine and shared.
+- [Recent views history](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/recent-views.md): Every filter and layout you use is kept by itself. Pick one to go back, or pin it.
+- [Command palette](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
+- Alternative to [Table with saved view tabs](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/table-with-saved-view-tabs.md) in List pages (index pages): Tabs over the table hold the filters people use every day, each with its count.
+- Alternative to [Changes since you last opened the view](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/changes-since-last-opened.md): A line says what is new, changed or gone since your last visit, and marks each row.
+- Alternative to [Relative date range](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/moving-window.md) in Date ranges and periods: A rule, such as the last 14 days, that moves forward by itself every day.
 
 ## Tested by agents, not by people
 

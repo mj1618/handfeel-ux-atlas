@@ -3,7 +3,7 @@
 
 One traveller at a time. Under the names you see how they will stand on the ticket.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Flights, ferries and tours that need full names, birth dates and passports.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Name mistakes are seen before they cost money; Short: one person in view; Age and passport are checked for the travel dates
 - Costs: Ten fields for each person; Papers of everybody must be at hand
 - Seen in: Trip.com
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/traveller-details/passenger-details-form.html (add `?state=second`, `?state=errors`, `?state=child-too-old`, `?state=all-done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/traveller-details/previews/passenger-details-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/traveller-details/previews/passenger-details-form-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/traveller-details/passenger-details-form.html (add `?state=second`, `?state=errors`, `?state=child-too-old`, `?state=all-done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/traveller-details/previews/passenger-details-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/traveller-details/previews/passenger-details-form-phone.jpg)
 
 ## Anatomy
 
@@ -80,7 +80,7 @@ One column, with the price box below. Number keys for dates.
 
 ## Also consider
 
-- [Saved travellers](https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details/saved-travellers.md): Tick who comes along. Names, birth dates and passports are already there.
-- [Scan the passport to fill the form](https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details/scan-passport-to-fill.md): Take a picture of the passport. The fields fill, and the doubtful sign is shown for you to check.
-- [Main guest only](https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details/main-guest-only.md): One name, an email and a phone. The other guests are counted, not named.
-- [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
+- [Saved travellers](https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details/saved-travellers.md): Tick who comes along. Names, birth dates and passports are already there.
+- [Scan the passport to fill the form](https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details/scan-passport-to-fill.md): Take a picture of the passport. The fields fill, and the doubtful sign is shown for you to check.
+- [Main guest only](https://mj1618.github.io/handfeel-ux-library/index/types/traveller-details/main-guest-only.md): One name, an email and a phone. The other guests are counted, not named.
+- [Form layouts](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.

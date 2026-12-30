@@ -3,7 +3,7 @@
 
 One name, the time, six round buttons and a red one to hang up.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/call-screens.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/call-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phone calls from a CRM, help desk or team app, above all on a phone.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Large targets that need no looking; Keypad, hold and transfer without leaving the screen; Talking to a colleague first is one press
 - Costs: Hides the record you talk about; Mostly empty on a wide screen
 - Seen in: Microsoft Teams phones
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/call-screens/voice-call-screen.html (add `?state=calling`, `?state=keypad`, `?state=on-hold`, `?state=transfer`, `?state=two-calls`, `?state=weak-connection`, `?state=no-answer`, `?state=ended`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/call-screens/previews/voice-call-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/call-screens/previews/voice-call-screen-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/call-screens/voice-call-screen.html (add `?state=calling`, `?state=keypad`, `?state=on-hold`, `?state=transfer`, `?state=two-calls`, `?state=weak-connection`, `?state=no-answer`, `?state=ended`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/call-screens/previews/voice-call-screen.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/call-screens/previews/voice-call-screen-phone.jpg)
 
 ## Anatomy
 
@@ -79,11 +79,11 @@ It is the phone form: full height, buttons in the lower half for the thumb. The 
 
 ## The same job elsewhere
 
-- watch: Answer by turning the edge, then mute and hang up only. See [Bezel Twist to Answer](https://mj1618.github.io/handfeel-ui-library/components/watch/bezel-twist-call-answer/component.json): Twist the edge clockwise to answer a call or anticlockwise to reject it, without aiming at a button. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/bezel-twist-call-answer/)
-- phone: Sound only with an assistant, with mute and hold as two clear states. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/)
-- car: Choose who to call by voice or from three names; keypad only when parked. See [Choosing who to call in a car](https://mj1618.github.io/handfeel-ui-library/components/car/comboboxes-on-car/component.json): Say a name. If two people fit, it asks which one, then waits three seconds before it rings. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/comboboxes-on-car/)
+- watch: Answer by turning the edge, then mute and hang up only. See [Bezel Twist to Answer](https://mj1618.github.io/handfeel-ux-library/components/watch/bezel-twist-call-answer/component.json): Twist the edge clockwise to answer a call or anticlockwise to reject it, without aiming at a button. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/bezel-twist-call-answer/)
+- phone: Sound only with an assistant, with mute and hold as two clear states. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/voice-barge-in-live/)
+- car: Choose who to call by voice or from three names; keypad only when parked. See [Choosing who to call in a car](https://mj1618.github.io/handfeel-ux-library/components/car/comboboxes-on-car/component.json): Say a name. If two people fit, it asks which one, then waits three seconds before it rings. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/comboboxes-on-car/)
 
 ## Also consider
 
-- [Call card in the corner](https://mj1618.github.io/handfeel-ui-library/index/types/call-screens/call-card-in-the-corner.md): A small card or a bar on top holds the call while you go on working.
-- [Phone support call screen](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/phone-support-call-screen.md) in Help desk pages: Who is calling, why they probably call, what to say, and notes to type while you talk.
+- [Call card in the corner](https://mj1618.github.io/handfeel-ux-library/index/types/call-screens/call-card-in-the-corner.md): A small card or a bar on top holds the call while you go on working.
+- [Phone support call screen](https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen/phone-support-call-screen.md) in Help desk pages: Who is calling, why they probably call, what to say, and notes to type while you talk.

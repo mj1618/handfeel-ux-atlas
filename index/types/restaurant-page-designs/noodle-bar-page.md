@@ -3,7 +3,7 @@
 
 Giant words made of five noodle strands, thick black outlines and flat clashing colours.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/restaurant-page-designs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/restaurant-page-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A fast, cheap, busy place with a short menu and takeaway orders: noodles, burgers, tacos, a food truck or a night market stall.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Known from across the street: the lettering is the logo, the headline and the pictures; Ordering takes one screen, and the bowl on the left shows what was chosen; Flat drawings are cheap to extend with a new dish
 - Costs: The lettering has to be drawn letter by letter; it only works for words of three to five letters; Tiring over many pages; Drawn food shows less than a photo: portion and texture are missing
 - Seen in: Bone Daddies (red ground, heavy slanted capitals and a drawn mascot over ramen pictures), Xi’an Famous Foods (numbered dishes, bold drawn pictures), wagamama (own bold lettering, short jokes in the text)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/restaurant-page-designs/noodle-bar-page.html (add `?state=error`, `?state=confirmed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/restaurant-page-designs/previews/noodle-bar-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/restaurant-page-designs/previews/noodle-bar-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/restaurant-page-designs/noodle-bar-page.html (add `?state=error`, `?state=confirmed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/restaurant-page-designs/previews/noodle-bar-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/restaurant-page-designs/previews/noodle-bar-page-phone.jpg)
 
 ## Anatomy
 
@@ -86,8 +86,8 @@ The word breaks into SLU and RP, two lines as wide as the screen, with the P sti
 
 ## Also consider
 
-- [Retro pizzeria](https://mj1618.github.io/handfeel-ui-library/index/types/restaurant-page-designs/pizzeria-page.md): Four painted 1970s stripes spell “pizza”, ring the pie and run down the page to the footer.
-- [Beach kiosk](https://mj1618.github.io/handfeel-ui-library/index/types/restaurant-page-designs/beach-kiosk-page.md): The beach from straight above: scroll from the sea over towel menus to the kiosk and car park.
-- [Big type landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
-- [Playful landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/playful-landing-page.md) in Landing page designs: Bright flat colours, big round shapes and drawn characters that react when you press them.
-- Alternative to [Fine dining](https://mj1618.github.io/handfeel-ui-library/index/types/restaurant-page-designs/fine-dining-page.md): Large plates seen from above on a tablecloth; the page darkens from sunset to candlelight.
+- [Retro pizzeria](https://mj1618.github.io/handfeel-ux-library/index/types/restaurant-page-designs/pizzeria-page.md): Four painted 1970s stripes spell “pizza”, ring the pie and run down the page to the footer.
+- [Beach kiosk](https://mj1618.github.io/handfeel-ux-library/index/types/restaurant-page-designs/beach-kiosk-page.md): The beach from straight above: scroll from the sea over towel menus to the kiosk and car park.
+- [Big type landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
+- [Playful landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/playful-landing-page.md) in Landing page designs: Bright flat colours, big round shapes and drawn characters that react when you press them.
+- Alternative to [Fine dining](https://mj1618.github.io/handfeel-ux-library/index/types/restaurant-page-designs/fine-dining-page.md): Large plates seen from above on a tablecloth; the page darkens from sunset to candlelight.

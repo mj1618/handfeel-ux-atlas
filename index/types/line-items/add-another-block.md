@@ -3,7 +3,7 @@
 
 The same small form repeats for each item; “Add another” adds the next.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/line-items.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to five things with several fields each: people, addresses, vehicles, special items. Forms people fill in once
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing to learn, works in any form; Every field and label is in view, nothing hidden; Cheapest to build and easiest to make accessible
 - Costs: One line takes half a screen; No overview: totals and earlier items are a scroll away; Slow for lists
 - Seen in: Ministry of Justice (UK)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/add-another-block.html (add `?state=one`, `?state=removed`, `?state=error`, `?state=seven`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/add-another-block.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/add-another-block-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/line-items/add-another-block.html (add `?state=one`, `?state=removed`, `?state=error`, `?state=seven`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/line-items/previews/add-another-block.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/line-items/previews/add-another-block-phone.jpg)
 
 ## Anatomy
 
@@ -75,16 +75,16 @@ One column. Quantity and Price stay side by side. The add button runs over the f
 
 ## The same job elsewhere
 
-- phone: From four items on, finished blocks fold into short rows. See [Expandable line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/line-opens-in-full.md): Each line is one short row; press it to open all its fields.
+- phone: From four items on, finished blocks fold into short rows. See [Expandable line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/line-opens-in-full.md): Each line is one short row; press it to open all its fields.
 - voice: Asks field by field, then “Is there another one?”.
 - kiosk: One item per screen, then a summary with Add another and Continue.
 
 ## Also consider
 
-- [Expandable line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/line-opens-in-full.md): Each line is one short row; press it to open all its fields.
-- [Line item grid](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md): A table you type straight into; Enter starts the next line.
-- [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
-- [Split a total with amount remaining](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/split-a-total.md): Type the total first, then share it over lines until “Left to place” is $0.00.
+- [Expandable line items](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/line-opens-in-full.md): Each line is one short row; press it to open all its fields.
+- [Line item grid](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/keyboard-grid.md): A table you type straight into; Enter starts the next line.
+- [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- [Split a total with amount remaining](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/split-a-total.md): Type the total first, then share it over lines until “Left to place” is $0.00.
 
 ## Tested by agents, not by people
 

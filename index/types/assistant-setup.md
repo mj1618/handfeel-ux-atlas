@@ -5,7 +5,7 @@ Set up an AI assistant: what it is for, what it may read and do, and whether it 
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 6 options, most useful first. Usefulness 52 of 100, which is how likely a normal product needs this. Also called: AI agent builder, chatbot builder, custom GPT, create an assistant, agent configuration, bot settings, train the AI, knowledge base for AI, AI agent testing, bot training, copilot studio, AI playground.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -33,32 +33,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Settings with a test chat (`settings-with-test-chat`)
 
 Settings on the left, a chat on the right that already uses them. Best for: The main page of any assistant that a team sets up itself. Avoid when: There are dozens of sources, or nobody has time to write instructions.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup/settings-with-test-chat.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/previews/settings-with-test-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/previews/settings-with-test-chat-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/settings-with-test-chat.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/settings-with-test-chat.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/previews/settings-with-test-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/previews/settings-with-test-chat-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/settings-with-test-chat.html)
 
 ### 2. Knowledge source library (`knowledge-source-library`)
 
 A table of everything the assistant reads, and the questions it could not answer. Best for: Assistants that answer from help pages, files and prices that change. Avoid when: It reads one website only: then a line on the settings page is enough.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup/knowledge-source-library.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/previews/knowledge-source-library.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/previews/knowledge-source-library-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/knowledge-source-library.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/knowledge-source-library.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/previews/knowledge-source-library.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/previews/knowledge-source-library-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/knowledge-source-library.html)
 
 ### 3. Conversational builder (`conversational-builder`)
 
 Say what it should do. It drafts every part, and you accept or correct each one. Best for: First-time makers, and products where each team member may make an assistant. Avoid when: People change one known setting: a form is faster. Keep the form for later changes.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup/conversational-builder.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/previews/conversational-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/previews/conversational-builder-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/conversational-builder.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/conversational-builder.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/previews/conversational-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/previews/conversational-builder-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/conversational-builder.html)
 
 ### 4. Fix from a wrong answer (`fix-from-wrong-answer`)
 
 Open a bad answer, see which text or rule caused it, and repair that. Best for: Teams whose assistant is live and who get complaints about single answers. Avoid when: You cannot record which sources and rules led to an answer. Then offer the source library.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup/fix-from-wrong-answer.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/previews/fix-from-wrong-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/previews/fix-from-wrong-answer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/fix-from-wrong-answer.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/fix-from-wrong-answer.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/previews/fix-from-wrong-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/previews/fix-from-wrong-answer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/fix-from-wrong-answer.html)
 
 ### 5. Batch test with past questions (`batch-test`)
 
 Run old customer questions, mark each answer good or poor, change, run again. Best for: Before going live, and after every larger change of sources or rules. Avoid when: There are no past questions yet. Write ten by hand in the test chat first.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup/batch-test.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/previews/batch-test.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/previews/batch-test-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/batch-test.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/batch-test.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/previews/batch-test.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/previews/batch-test-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/batch-test.html)
 
 ### 6. Staged rollout (`staged-rollout`)
 
 Release to the team, then 10% of chats, then all, with a limit that stops it. Best for: Assistants that answer many customers, where a mistake is repeated hundreds of times. Avoid when: Fewer than about 50 chats a week: the numbers say nothing. Release to the team, then to all.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup/staged-rollout.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/previews/staged-rollout.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/previews/staged-rollout-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/assistant-setup/staged-rollout.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup/staged-rollout.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/previews/staged-rollout.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/previews/staged-rollout-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/ai/assistant-setup/staged-rollout.html)
 
 ## Pitfalls
 
@@ -76,6 +76,6 @@ Release to the team, then 10% of chats, then all, with a limit that stops it. Be
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions.md), [AI assistant pages](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.md), [Chat widgets and live chat](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md), [Automation builders](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md), [AI settings](https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings.md), [Prompt libraries and playgrounds](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-libraries.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions.md), [AI assistant pages](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages.md), [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets.md), [Automation builders](https://mj1618.github.io/handfeel-ux-library/index/types/automation-builders.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions.md), [AI settings](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings.md), [Prompt libraries and playgrounds](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-libraries.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=assistant-setup. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=assistant-setup. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/assistant-setup.json

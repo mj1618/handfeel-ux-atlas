@@ -3,7 +3,7 @@
 
 When two fields clash, one message joins both and offers ways to settle it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-validation.md
 Rebuild it with the product's own components. 
 
 - Best for: Start and end dates, a deposit and its total, shares that must add up.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows which two answers clash; Blames neither of them; One press usually settles it, and it can be undone
 - Costs: The two fields must stand next to each other; Every rule needs its own repairs worked out; Takes room even when all is well
 - Seen in: Material Design names incompatible values as its own kind of error
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/rules-between-fields.html (add `?state=agreeing`, `?state=resolved`, `?state=three-conflicts`, `?state=not-a-number`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/rules-between-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/rules-between-fields-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-validation/rules-between-fields.html (add `?state=agreeing`, `?state=resolved`, `?state=three-conflicts`, `?state=not-a-number`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-validation/previews/rules-between-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-validation/previews/rules-between-fields-phone.jpg)
 
 ## Anatomy
 
@@ -78,17 +78,17 @@ The two fields stay side by side, so the bracket still joins them. The box is un
 
 ## The same job elsewhere
 
-- phone: One control for start and length makes the clash impossible: turn a ring and both dates follow. See [Month Duration Dial](https://mj1618.github.io/handfeel-ui-library/components/phone/month-duration-dial/component.json): Drag a chunky knob round a ring to choose a stay of 1 to 12 months while the dates and price follow. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/month-duration-dial/)
+- phone: One control for start and length makes the clash impossible: turn a ring and both dates follow. See [Month Duration Dial](https://mj1618.github.io/handfeel-ux-library/components/phone/month-duration-dial/component.json): Drag a chunky knob round a ring to choose a stay of 1 to 12 months while the dates and price follow. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/month-duration-dial/)
 - voice: Say both and ask which to change: The end is before the start. Shall I swap them?.
 - panel: Interlocked controls: the second stops at the limit set by the first, and a lamp shows why.
 
 ## Also consider
 
-- [Requirements checklist](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/rules-that-tick-off.md): The rules stand under the field and tick themselves off as you type.
-- [Warning you may ignore (non-blocking)](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/warn-but-allow.md): An unusual value gets a warning with two buttons: change it or keep it.
-- [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
-- Alternative to [Start and end date fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/start-and-end-fields.md) in Date ranges and periods: Two date fields side by side, typed or filled one after the other from one calendar.
-- Alternative to [Section edit mode](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/edit-the-group.md) in Details and inline editing: Edit turns one section into a form, with Save and Cancel for that section.
+- [Requirements checklist](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/rules-that-tick-off.md): The rules stand under the field and tick themselves off as you type.
+- [Warning you may ignore (non-blocking)](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/warn-but-allow.md): An unusual value gets a warning with two buttons: change it or keep it.
+- [Date ranges and periods](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
+- Alternative to [Start and end date fields](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges/start-and-end-fields.md) in Date ranges and periods: Two date fields side by side, typed or filled one after the other from one calendar.
+- Alternative to [Section edit mode](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/edit-the-group.md) in Details and inline editing: Edit turns one section into a form, with Save and Cancel for that section.
 
 ## Tested by agents, not by people
 

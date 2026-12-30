@@ -3,7 +3,7 @@
 
 We email a 6-digit code to the address, and you type it here.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One sender address, a reply address, a new login email or a billing contact.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Done in about a minute; No technical knowledge needed; Also works when a colleague reads the mailbox
 - Costs: Proves one address, not the domain; Fails when the email lands in junk; Does not make emails arrive any better
 - Seen in: HighLevel, Mailchimp (link in the email)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/connect-and-verify/email-code.html (add `?state=enter-address`, `?state=wrong-code`, `?state=too-many-tries`, `?state=confirmed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/connect-and-verify/previews/email-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/connect-and-verify/previews/email-code-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/connect-and-verify/email-code.html (add `?state=enter-address`, `?state=wrong-code`, `?state=too-many-tries`, `?state=confirmed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/connect-and-verify/previews/email-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/connect-and-verify/previews/email-code-phone.jpg)
 
 ## Anatomy
 
@@ -74,16 +74,16 @@ One column. The number pad opens, and the phone offers the code from the email a
 
 ## The same job elsewhere
 
-- phone: The same single field, filled from the message above the keyboard. See [One-time code input](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
+- phone: The same single field, filled from the message above the keyboard. See [One-time code input](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
 - watch: The code arrives as a notification large enough to read. It is typed on the other device.
 - voice: The code is read out digit by digit in two groups of three, and repeated on request.
 
 ## Also consider
 
-- [One-time code input](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
-- [Magic link sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/link-by-email.md) in Sign-in: No password: we email a link and a code that sign you in.
-- [DNS record verification](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/copy-and-check.md): Copy the records to your domain host, and each is checked and compared on its own.
-- [Email-only sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/email-only.md) in Sign-up and joining: Type your email, open the link we send, and you are in. No password.
-- Alternative to [Email with a one-time code](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/one-time-code-email.md) in Transactional emails: Shows a six-digit code to type in the window you came from. There is no link.
-- Alternative to [Panel with the current value and Change](https://mj1618.github.io/handfeel-ui-library/index/types/action-panels/panel-with-current-value.md) in Action panels (single settings): The setting as it is now in large text, with Change to edit it in place.
-- Alternative to [Phone number and code](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/phone-number-and-code.md) in Sign-in: Type your mobile number, then the six digits we text you.
+- [One-time code input](https://mj1618.github.io/handfeel-ux-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
+- [Magic link sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/link-by-email.md) in Sign-in: No password: we email a link and a code that sign you in.
+- [DNS record verification](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/copy-and-check.md): Copy the records to your domain host, and each is checked and compared on its own.
+- [Email-only sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/email-only.md) in Sign-up and joining: Type your email, open the link we send, and you are in. No password.
+- Alternative to [Email with a one-time code](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/one-time-code-email.md) in Transactional emails: Shows a six-digit code to type in the window you came from. There is no link.
+- Alternative to [Panel with the current value and Change](https://mj1618.github.io/handfeel-ux-library/index/types/action-panels/panel-with-current-value.md) in Action panels (single settings): The setting as it is now in large text, with Change to edit it in place.
+- Alternative to [Phone number and code](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/phone-number-and-code.md) in Sign-in: Type your mobile number, then the six digits we text you.

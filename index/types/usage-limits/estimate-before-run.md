@@ -3,7 +3,7 @@
 
 Beside the button stands what this run will cost, and it changes with every setting.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits.md
 Rebuild it with the product's own components. 
 
 - Best for: AI jobs, enrichment, exports and bulk sends that are paid by use, where settings change the price a lot.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody has to press to find out the price; Shows which setting costs most, so people save without help; A run never costs more than the amount it named
 - Costs: Estimates that are often wrong are worse than none; Rows, files and lengths must be counted before the run; The run has to be able to stop and go on halfway; Says nothing about the month. Show the credit and its end date on another page
 - Seen in: Fluidfit AI: credits per tool and in total at the Run button, Google BigQuery: how much a query will read, before it runs, Sanity Content Agent: a yes for bulk work from 100 credits, Clay: cost per column and number of rows before a run
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/estimate-before-run.html (add `?state=small`, `?state=needs-a-yes`, `?state=too-little`, `?state=member`, `?state=running`, `?state=paused`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/previews/estimate-before-run.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/usage-limits/previews/estimate-before-run-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/usage-limits/estimate-before-run.html (add `?state=small`, `?state=needs-a-yes`, `?state=too-little`, `?state=member`, `?state=running`, `?state=paused`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/usage-limits/previews/estimate-before-run.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/usage-limits/previews/estimate-before-run-phone.jpg)
 
 ## Anatomy
 
@@ -94,11 +94,11 @@ The foot of the form stays at the bottom of the screen, so the figure is in view
 
 ## Also consider
 
-- [Limit warning in context](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/told-in-time.md): When an upload will not fit, it says so before it starts and offers ways to finish.
-- [Prepaid credit with auto top-up](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/prepaid-credits.md): You pay in advance, see how long the credit lasts, and let your card refill it below a set amount.
-- [Spending limit](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/your-own-ceiling.md): You type the most you want to spend a month, when to be told, and what stops at the limit.
-- [Batch prompt table](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/batch-prompt-table.md) in AI assistant pages: A table where the AI fills a whole column, one answer for each row.
-- [Action preview and approval](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/this-act-this-effect.md) in AI approvals and permissions: You see the finished email or change, edit it in place, then send it or not.
+- [Limit warning in context](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/told-in-time.md): When an upload will not fit, it says so before it starts and offers ways to finish.
+- [Prepaid credit with auto top-up](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/prepaid-credits.md): You pay in advance, see how long the credit lasts, and let your card refill it below a set amount.
+- [Spending limit](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/your-own-ceiling.md): You type the most you want to spend a month, when to be told, and what stops at the limit.
+- [Batch prompt table](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/batch-prompt-table.md) in AI assistant pages: A table where the AI fills a whole column, one answer for each row.
+- [Action preview and approval](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/this-act-this-effect.md) in AI approvals and permissions: You see the finished email or change, edit it in place, then send it or not.
 
 ## Tested by agents, not by people
 

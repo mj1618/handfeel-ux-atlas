@@ -3,7 +3,7 @@
 
 Starts with your own list: what fits, what does not, and what is not stated.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Signed-in people who look at dozens of homes, rooms or cars over weeks
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Says no in five seconds, and why; Same questions on every listing, so they can be compared; What is not stated turns into one message to the owner
 - Costs: Works only after people said what matters; A wrong tick is worse than none, so the facts must be data; Can put people off a home they would have loved
 - Seen in: Indeed (job posts), Street (for letting agents)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/must-have-checklist-listing.html (add `?state=must-missed`, `?state=first-visit`, `?state=asked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/previews/must-have-checklist-listing.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/previews/must-have-checklist-listing-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/listing-detail-pages/must-have-checklist-listing.html (add `?state=must-missed`, `?state=first-visit`, `?state=asked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/listing-detail-pages/previews/must-have-checklist-listing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/listing-detail-pages/previews/must-have-checklist-listing-phone.jpg)
 
 ## Anatomy
 
@@ -75,17 +75,17 @@ A lower strip of pictures, the title, then the heading and the groups. In each r
 
 ## The same job elsewhere
 
-- phone: The same three groups in one column, before any other text. See [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
+- phone: The same three groups in one column, before any other text. See [Lists and feeds](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
 - tablet: List and pictures side by side, as on a desktop.
 - tv: Only the heading and what does not fit, beside the picture.
 - voice: "Does it fit?" answers with the heading and the first thing that does not.
 
 ## Also consider
 
-- [Key facts first listing](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/key-facts-first-listing.md): A table of costs, size, rules and gaps comes first; pictures stand beside it.
-- [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
-- [Location first listing](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/location-first-listing.md): Map and travel times to your own places come first, the rooms after.
-- Alternative to [Amenities section](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/amenities-section.md) in Services sections and pages: What a place has, as signs with words and one fact each, and what it does not have.
+- [Key facts first listing](https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages/key-facts-first-listing.md): A table of costs, size, rules and gaps comes first; pictures stand beside it.
+- [Comparisons](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
+- [Location first listing](https://mj1618.github.io/handfeel-ux-library/index/types/listing-detail-pages/location-first-listing.md): Map and travel times to your own places come first, the rooms after.
+- Alternative to [Amenities section](https://mj1618.github.io/handfeel-ux-library/index/types/services-pages/amenities-section.md) in Services sections and pages: What a place has, as signs with words and one fact each, and what it does not have.
 
 ## Tested by agents, not by people
 

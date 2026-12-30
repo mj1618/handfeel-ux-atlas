@@ -3,7 +3,7 @@
 
 Give your email, open the link, choose a new password, and you are signed in.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery.md
 Rebuild it with the product's own components. 
 
 - Best for: Nearly every product with passwords. The default, and the one to build first.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everybody has done it before; Nothing to copy or type from the email; The link opens on any device and from any page; One page per question, so little can go wrong on each
 - Costs: You leave the page, and often end up with two tabs; Hangs on the email arriving; Work mail filters sometimes open the link first and use it up; Four screens for one new password
 - Seen in: Account services that follow OWASP's advice, where the emailed URL token is called the simplest and fastest way, Ready-made forgot-password pages in Mantine UI and Untitled UI
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/link-in-the-mail.html (add `?state=sent`, `?state=no-email`, `?state=used`, `?state=expired`, `?state=new-password`, `?state=back-in`, `?state=sign-in`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/link-in-the-mail.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/link-in-the-mail-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/account-recovery/link-in-the-mail.html (add `?state=sent`, `?state=no-email`, `?state=used`, `?state=expired`, `?state=new-password`, `?state=back-in`, `?state=sign-in`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/account-recovery/previews/link-in-the-mail.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/account-recovery/previews/link-in-the-mail-phone.jpg)
 
 ## Anatomy
 
@@ -85,17 +85,17 @@ One column. The picture becomes a strip on top, and goes away once the email is 
 
 ## The same job elsewhere
 
-- phone: In an app a code beats a link: no browser opens and no deep link can miss. The system offers the code above the keyboard. See [Password reset by code](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/code-on-the-same-page.md): Type a six-digit code and a new password without leaving the page.
+- phone: In an app a code beats a link: no browser opens and no deep link can miss. The system offers the code above the keyboard. See [Password reset by code](https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery/code-on-the-same-page.md): Type a six-digit code and a new password without leaving the page.
 - tv: No reset on the TV. Show a short web address and a code, and let the phone do the typing.
 - email: The email is half of the flow: sender people recognise, one button, the end time, and what to do if it was not you.
-- Equivalent to [Email with one button](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/email-with-one-button.md) in Transactional emails: One sentence says what happened, and one button does the next step.
+- Equivalent to [Email with one button](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/email-with-one-button.md) in Transactional emails: One sentence says what happened, and one button does the next step.
 
 ## Also consider
 
-- [Password reset by code](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/code-on-the-same-page.md): Type a six-digit code and a new password without leaving the page.
-- [Magic link sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/link-by-email.md) in Sign-in: No password: we email a link and a code that sign you in.
-- Alternative to [Email and password sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/email-and-password.md) in Sign-in: Type email and password in one form, then sign in.
-- Alternative to [Sign-in methods and password](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/sign-in-methods.md) in Profile and account security: One list of every way into the account, and the last one cannot be removed.
+- [Password reset by code](https://mj1618.github.io/handfeel-ux-library/index/types/account-recovery/code-on-the-same-page.md): Type a six-digit code and a new password without leaving the page.
+- [Magic link sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/link-by-email.md) in Sign-in: No password: we email a link and a code that sign you in.
+- Alternative to [Email and password sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/email-and-password.md) in Sign-in: Type email and password in one form, then sign in.
+- Alternative to [Sign-in methods and password](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/sign-in-methods.md) in Profile and account security: One list of every way into the account, and the last one cannot be removed.
 
 ## Tested by agents, not by people
 

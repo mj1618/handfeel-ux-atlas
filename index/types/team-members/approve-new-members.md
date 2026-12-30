@@ -3,7 +3,7 @@
 
 People who asked to join, each with who they are, a role to give, and Accept or Decline.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/team-members.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that let people ask to come in: by company email, by an invite link, or because a colleague asked for them.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody gets in, and no seat is paid for, before an admin has looked; What helps to decide stands in one place: message, address, how they came; The admin gives the role at the moment of accepting; Strangers and second accounts are marked
 - Costs: People wait until an admin has time; An admin must know the person, or ask around; Needs a page for the one who waits, and emails to both sides
 - Seen in: GitLab, Slack
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/approve-new-members.html (add `?state=seats-full`, `?state=empty`, `?state=their-side`, `?state=no-permission`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/approve-new-members.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/approve-new-members-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/team-members/approve-new-members.html (add `?state=seats-full`, `?state=empty`, `?state=their-side`, `?state=no-permission`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/team-members/previews/approve-new-members.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/team-members/previews/approve-new-members-phone.jpg)
 
 ## Anatomy
 
@@ -80,12 +80,12 @@ One column. Role, Accept and Decline stand below the message at full width, 44 p
 - phone: A push message with the name and the address. Opening it shows the request with the role and both buttons.
 - email: One request per email, with Accept as the suggested role and a link to the page for anything else.
 - watch: Name, address and two buttons, only for people with a company address.
-- Equivalent to [Join your team or create new](https://mj1618.github.io/handfeel-ui-library/index/types/workspace-setup/join-or-create.md) in Create a workspace or company account: See the workspaces your colleagues already have, and join one or create your own.
+- Equivalent to [Join your team or create new](https://mj1618.github.io/handfeel-ux-library/index/types/workspace-setup/join-or-create.md) in Create a workspace or company account: See the workspaces your colleagues already have, and join one or create your own.
 
 ## Also consider
 
-- [Invite link and domain join](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/link-or-domain.md): Share one link, or let anybody with your company email join, within limits you set.
-- [Approvals inbox](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
-- [Request access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/ask-to-get-in.md) in Sharing and access: Somebody without access asks for it. The owner lets them in or says no.
-- [Application with approval](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/steps-with-approval.md) in Sign-up and joining: Apply in steps, then follow a status page until someone approves you.
-- Alternative to [Seat request and approval](https://mj1618.github.io/handfeel-ui-library/index/types/seats-licences/seat-requests.md) in Seats and licences: Someone without a seat asks where they are stuck; the owner says yes with the price in view.
+- [Invite link and domain join](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/link-or-domain.md): Share one link, or let anybody with your company email join, within limits you set.
+- [Approvals inbox](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
+- [Request access](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs/ask-to-get-in.md) in Sharing and access: Somebody without access asks for it. The owner lets them in or says no.
+- [Application with approval](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/steps-with-approval.md) in Sign-up and joining: Apply in steps, then follow a status page until someone approves you.
+- Alternative to [Seat request and approval](https://mj1618.github.io/handfeel-ux-library/index/types/seats-licences/seat-requests.md) in Seats and licences: Someone without a seat asks where they are stuck; the owner says yes with the price in view.

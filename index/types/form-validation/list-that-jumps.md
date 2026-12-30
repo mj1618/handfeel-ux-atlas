@@ -3,7 +3,7 @@
 
 After Save, a list at the top names every problem and links to its field.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/form-validation.md
 Rebuild it with the product's own components. 
 
 - Best for: Longer forms, public forms, forms with parts that fold, and people who use a keyboard or a screen reader.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows the whole size of the job at once; Finds problems in closed parts and far down the page; No interruptions while filling in
 - Costs: Mistakes are found late; Every problem is written in two places that must match; The list is out of sight after the first jump, so it needs the bar
 - Seen in: GOV.UK services: error summary, Adobe React Spectrum: an inline alert that takes focus
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/list-that-jumps.html (add `?state=not-sent-yet`, `?state=one-left`, `?state=fixed`, `?state=server-refused`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/list-that-jumps.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/list-that-jumps-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/form-validation/list-that-jumps.html (add `?state=not-sent-yet`, `?state=one-left`, `?state=fixed`, `?state=server-refused`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/form-validation/previews/list-that-jumps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/form-validation/previews/list-that-jumps-phone.jpg)
 
 ## Anatomy
 
@@ -86,16 +86,16 @@ The list fills the width and each line is at least 40 px high with a rule betwee
 - phone: Same list at the top; the bar with Next one does most of the work, above the keyboard.
 - kiosk: No list: show the screens with a problem one after the other, with 1 of 3 at the top.
 - terminal: Print all problems with their field names at once, then ask only those questions again.
-- Equivalent to [Disabled button with reason](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/says-why-not-ready.md) in Buttons: Greyed out, with the reason and what to do about it right below.
+- Equivalent to [Disabled button with reason](https://mj1618.github.io/handfeel-ux-library/index/types/buttons/says-why-not-ready.md) in Buttons: Greyed out, with the reason and what to do about it right below.
 
 ## Also consider
 
-- [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md): The message appears under a field when you leave it, and goes once it is right.
-- [Review and submit step](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
-- [Expandable alert](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/opens-to-the-list.md) in Alerts and inline messages: One line says how many failed. Open it to see each one with its reason and fix.
-- [Save as draft, required to send](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/save-now-send-later.md): Save works with gaps. Fields tagged Needed to send only hold back Send.
-- Alternative to [Scrollable dialog with sticky footer](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/long-with-fixed-ends.md) in Dialogs: Long text scrolls in the middle while the title and buttons stay in place.
-- Alternative to [Alert on the row](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/on-the-thing-itself.md) in Alerts and inline messages: Each row with a problem shows its own warning and fix. A line on top counts them.
+- [Inline validation on blur](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/beside-each-field.md): The message appears under a field when you leave it, and goes once it is right.
+- [Review and submit step](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
+- [Expandable alert](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages/opens-to-the-list.md) in Alerts and inline messages: One line says how many failed. Open it to see each one with its reason and fix.
+- [Save as draft, required to send](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation/save-now-send-later.md): Save works with gaps. Fields tagged Needed to send only hold back Send.
+- Alternative to [Scrollable dialog with sticky footer](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs/long-with-fixed-ends.md) in Dialogs: Long text scrolls in the middle while the title and buttons stay in place.
+- Alternative to [Alert on the row](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages/on-the-thing-itself.md) in Alerts and inline messages: Each row with a problem shows its own warning and fix. A line on top counts them.
 
 ## Tested by agents, not by people
 

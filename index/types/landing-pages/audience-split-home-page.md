@@ -3,7 +3,7 @@
 
 Visitors pick their group first, and each group gets its own page and button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to four groups with truly different goals: employers and job seekers, landlords and tenants, clinics and patients
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody reads text for somebody else; Each group gets its own main action: start a trial, find my shifts, get the hours; Each page has its own address for adverts, letters and search
 - Costs: A step before anything of value; Some fit two groups or none, and some worry that they miss something; As many pages to write and keep up to date as there are groups
 - Seen in: Handshake (job seekers, employers, career centres), Care.com (find care, find jobs, list your business)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/audience-split-home-page.html (add `?state=chosen`, `?state=return-visit`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/audience-split-home-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/audience-split-home-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-pages/audience-split-home-page.html (add `?state=chosen`, `?state=return-visit`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-pages/previews/audience-split-home-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/landing-pages/previews/audience-split-home-page-phone.jpg)
 
 ## Anatomy
 
@@ -84,12 +84,12 @@ The choices are three rows with title, one sentence and the link; the two facts 
 
 ## Also consider
 
-- [Long scrolling landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/long-scrolling-landing-page.md): Scroll through one page: promise, how it works, features, proof, price, questions.
-- [Audience split hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/which-one-are-you.md) in Hero sections: Asks what brings you here; your choice changes the headline, facts and button.
-- [Pricing cards](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
-- [Contact by topic](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
-- Alternative to [Industry page](https://mj1618.github.io/handfeel-ui-library/index/types/solution-pages/solution-page.md) in Solution pages: One trade in its own words: a normal day before and after, a firm like theirs, their price.
-- Alternative to [Solutions index by trade and problem](https://mj1618.github.io/handfeel-ui-library/index/types/solution-pages/solutions-index.md) in Solution pages: Pick your trade and what you want to fix; the page that fits both appears beside it.
+- [Long scrolling landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/long-scrolling-landing-page.md): Scroll through one page: promise, how it works, features, proof, price, questions.
+- [Audience split hero](https://mj1618.github.io/handfeel-ux-library/index/types/heroes/which-one-are-you.md) in Hero sections: Asks what brings you here; your choice changes the headline, facts and button.
+- [Pricing cards](https://mj1618.github.io/handfeel-ux-library/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
+- [Contact by topic](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
+- Alternative to [Industry page](https://mj1618.github.io/handfeel-ux-library/index/types/solution-pages/solution-page.md) in Solution pages: One trade in its own words: a normal day before and after, a firm like theirs, their price.
+- Alternative to [Solutions index by trade and problem](https://mj1618.github.io/handfeel-ux-library/index/types/solution-pages/solutions-index.md) in Solution pages: Pick your trade and what you want to fix; the page that fits both appears beside it.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Press one button and the address where you are is filled in. Or see the nearest stores.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/address-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phones: food delivery, taxis, service calls, reports from site, and finding the nearest store or branch
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press, no typing; Good where people do not know the address; The same press can list the nearest stores
 - Costs: The browser asks first, and many people say no; It often finds the house next door, so it has to be checked; It never knows the flat; Useless when the parcel goes somewhere else
 - Seen in: Storepoint
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/use-my-location.html (add `?state=asking`, `?state=finding`, `?state=found`, `?state=nearby`, `?state=refused`, `?state=rough`, `?state=not-found`, `?state=nearest-store`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/use-my-location.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/use-my-location-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/address-fields/use-my-location.html (add `?state=asking`, `?state=finding`, `?state=found`, `?state=nearby`, `?state=refused`, `?state=rough`, `?state=not-found`, `?state=nearest-store`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/address-fields/previews/use-my-location.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/address-fields/previews/use-my-location-phone.jpg)
 
 ## Anatomy
 
@@ -93,9 +93,9 @@ The same order at full width, and the place where it is most useful. The button 
 
 ## Also consider
 
-- [Map pin picker](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/point-on-the-map.md): Drag the map under a pin to show the exact gate or door.
-- [Address autocomplete](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/search-then-check.md): Start typing the street, pick a suggestion, and all the fields fill in.
-- [Delivery area check](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/delivery-area-check.md): Type only your postcode to see if we deliver to you, when, and for how much.
-- [Split map and list](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
-- [Office locations page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
-- Alternative to [Deliver-to bar](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/deliver-to-bar.md) in Product lists and shop filters: The header says where you are; every product shows the day it can be there, or that it cannot.
+- [Map pin picker](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/point-on-the-map.md): Drag the map under a pin to show the exact gate or door.
+- [Address autocomplete](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/search-then-check.md): Start typing the street, pick a suggestion, and all the fields fill in.
+- [Delivery area check](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/delivery-area-check.md): Type only your postcode to see if we deliver to you, when, and for how much.
+- [Split map and list](https://mj1618.github.io/handfeel-ux-library/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
+- [Office locations page](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
+- Alternative to [Deliver-to bar](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/deliver-to-bar.md) in Product lists and shop filters: The header says where you are; every product shows the day it can be there, or that it cannot.

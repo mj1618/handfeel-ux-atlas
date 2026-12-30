@@ -3,7 +3,7 @@
 
 All questions stand on one page like a form. Hand in once, then see each one marked.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/quizzes.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/quizzes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Short checks of up to ten questions after a lesson, a policy or a training video
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everybody knows how a form works; You see at once how long it is; Answer in any order and change anything without a button; The marked page can be read, searched and printed
 - Costs: Long pages tire people, and a skipped question is easy to miss; The reason comes only after the last question; Later questions can give hints for earlier ones
 - Seen in: Google Forms, Moodle
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/quizzes/one-page-quiz.html (add `?state=part-done`, `?state=unanswered`, `?state=passed`, `?state=not-passed`, `?state=marked-later`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/quizzes/previews/one-page-quiz.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/quizzes/previews/one-page-quiz-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/quizzes/one-page-quiz.html (add `?state=part-done`, `?state=unanswered`, `?state=passed`, `?state=not-passed`, `?state=marked-later`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/quizzes/previews/one-page-quiz.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/quizzes/previews/one-page-quiz-phone.jpg)
 
 ## Anatomy
 
@@ -85,8 +85,8 @@ The same single column with 16 px at the sides. Each answer row is at least 48 p
 
 ## Also consider
 
-- [Quiz with instant feedback](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes/instant-feedback-quiz.md): One question at a time. Press Check and see at once if you were right, and why.
-- [Full test with question navigator](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes/test-with-question-navigator.md): One question, beside it a numbered map of all: answered, open, marked. Hand in once.
-- [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.
-- [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
-- Alternative to [Live quiz with a host](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes/live-quiz.md): A host runs the questions on a big screen, and everybody answers on their own phone.
+- [Quiz with instant feedback](https://mj1618.github.io/handfeel-ux-library/index/types/quizzes/instant-feedback-quiz.md): One question at a time. Press Check and see at once if you were right, and why.
+- [Full test with question navigator](https://mj1618.github.io/handfeel-ux-library/index/types/quizzes/test-with-question-navigator.md): One question, beside it a numbered map of all: answered, open, marked. Hand in once.
+- [Single-column form](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.
+- [One question per page](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- Alternative to [Live quiz with a host](https://mj1618.github.io/handfeel-ux-library/index/types/quizzes/live-quiz.md): A host runs the questions on a big screen, and everybody answers on their own phone.

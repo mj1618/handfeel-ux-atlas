@@ -3,7 +3,7 @@
 
 Nothing is asked at sign-up. The question comes when you first use the feature it is for.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reading documents, AI features, linking a bank, sharing with an adviser
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The reason is obvious at that moment; Sign-up stays short; A no costs only one feature
 - Costs: Interrupts the work once; Every feature needs a way to go on without it; The question is spread over many teams
 - Seen in: Android apps (permission asked in context)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/terms-consent/just-in-time-consent.html (add `?state=before`, `?state=yes`, `?state=no`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/terms-consent/previews/just-in-time-consent.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/terms-consent/previews/just-in-time-consent-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/just-in-time-consent.html (add `?state=before`, `?state=yes`, `?state=no`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/previews/just-in-time-consent.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/terms-consent/previews/just-in-time-consent-phone.jpg)
 
 ## Anatomy
 
@@ -71,12 +71,12 @@ The question stands above the form at full width, with the two buttons under eac
 
 - phone: The same question as a sheet from the bottom, before the system asks for the camera.
 - watch: Asked on the phone: the watch only says "Answer on your phone".
-- chat: The assistant asks before it uses the data. See [Allow once or always](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/allow-once-or-always.md) in AI approvals and permissions: A small question in the chat: allow this action once, always, or not at all.
+- chat: The assistant asks before it uses the data. See [Allow once or always](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/allow-once-or-always.md) in AI approvals and permissions: A small question in the chat: allow this action once, always, or not at all.
 
 ## Also consider
 
-- [Separate consent for each purpose](https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent/one-choice-per-purpose.md): Needed terms come first. News, calls and sharing are separate boxes you may leave empty.
-- [Pre-permission prompt](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/pre-permission-prompt.md) in Device permission prompts: Your own panel says what for, with Not now. Only a yes brings the browser’s question.
-- [AI approvals and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions.md): Let an AI assistant do work for you, and be asked before it does something that matters.
-- Alternative to [Connect an app in the chat](https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings/connect-in-chat.md) in AI settings: When a question needs an app, a card in the chat asks to connect it, then answers.
-- Alternative to [AI training consent](https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings/ai-training-consent.md) in AI settings: Asked once, at first use: may your chats improve the AI? Two equal answers, changeable later.
+- [Separate consent for each purpose](https://mj1618.github.io/handfeel-ux-library/index/types/terms-consent/one-choice-per-purpose.md): Needed terms come first. News, calls and sharing are separate boxes you may leave empty.
+- [Pre-permission prompt](https://mj1618.github.io/handfeel-ux-library/index/types/device-permission-prompts/pre-permission-prompt.md) in Device permission prompts: Your own panel says what for, with Not now. Only a yes brings the browser’s question.
+- [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions.md): Let an AI assistant do work for you, and be asked before it does something that matters.
+- Alternative to [Connect an app in the chat](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/connect-in-chat.md) in AI settings: When a question needs an app, a card in the chat asks to connect it, then answers.
+- Alternative to [AI training consent](https://mj1618.github.io/handfeel-ux-library/index/types/ai-settings/ai-training-consent.md) in AI settings: Asked once, at first use: may your chats improve the AI? Two equal answers, changeable later.

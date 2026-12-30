@@ -3,7 +3,7 @@
 
 A line in the packing queue shows which orders will still make today's van.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-handling.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/order-handling.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. New: the pick-up time is drawn as a line inside the packing queue, from pace, people and minutes left, and orders can be moved over it. Closest: ShipBob's critical pull time and Oracle's predicted leaving times, neither shown as a line in a queue on the pages read, and fixed-date planning in software teams, which splits a backlog into will, might and won't. It could fail when the pace is guessed wrongly or a few huge orders make the line jump.
@@ -12,8 +12,8 @@ A new idea of this library, not seen in a product yet. New: the pick-up time is 
 - Avoid when: The courier comes several times a day, or orders take very different times to pack: the line would jump about.
 - Gains: Trouble is visible at noon, not after the van has left; Shows what one more person would change; Customers can be told before they ask
 - Costs: The line is an estimate and people may trust it too much; Needs a fair guess of the time per order; Orders with a problem do not show here, and an order can only wait as a whole; One more screen beside the order list
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/courier-cut-off-line.html (add `?state=two-people`, `?state=told`, `?state=whole-queue`, `?state=late-in-the-day`, `?state=van-gone`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/previews/courier-cut-off-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/previews/courier-cut-off-line-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-handling/courier-cut-off-line.html (add `?state=two-people`, `?state=told`, `?state=whole-queue`, `?state=late-in-the-day`, `?state=van-gone`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-handling/previews/courier-cut-off-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/order-handling/previews/courier-cut-off-line-phone.jpg)
 
 ## Anatomy
 
@@ -77,15 +77,15 @@ The sentence, the people and the warning come first. The queue shows the first t
 
 ## The same job elsewhere
 
-- tv: Only the sentence and the minutes left, on the wall. See [Figures on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/stat-tiles-on-tv/)
-- watch: "40 of 61", with a tap when something due today falls below the line. See [Figures on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/)
+- tv: Only the sentence and the minutes left, on the wall. See [Figures on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stat-tiles-on-tv/)
+- watch: "40 of 61", with a tap when something due today falls below the line. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/)
 
 ## Also consider
 
-- [Order list by next action](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/by-next-step.md): Orders are sorted by what they need next, with one button per row for that step.
-- [Live order board](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/live-order-board.md): Orders move across four columns as the team packs them, live on every screen.
-- [Board with backlog panel](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/backlog-beside-board.md) in Kanban boards: A ranked list of later work sits beside the board. Send tasks over when ready.
-- Alternative to [Daily dispatch checklist](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/daily-dispatch-checklist.md) in Shop admin order pages: The day in five steps, from stuck orders to counting parcels with the courier.
+- [Order list by next action](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/by-next-step.md): Orders are sorted by what they need next, with one button per row for that step.
+- [Live order board](https://mj1618.github.io/handfeel-ux-library/index/types/order-handling/live-order-board.md): Orders move across four columns as the team packs them, live on every screen.
+- [Board with backlog panel](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/backlog-beside-board.md) in Kanban boards: A ranked list of later work sits beside the board. Send tasks over when ready.
+- Alternative to [Daily dispatch checklist](https://mj1618.github.io/handfeel-ux-library/index/types/shop-orders-screen/daily-dispatch-checklist.md) in Shop admin order pages: The day in five steps, from stuck orders to counting parcels with the courier.
 
 ## Tested by agents, not by people
 

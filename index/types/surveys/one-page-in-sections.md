@@ -3,7 +3,7 @@
 
 All questions on one page in groups, with the time it takes and how many are left.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/surveys.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/surveys.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Most surveys sent as a link: customers, staff, after an event
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The whole length is visible, so nobody is surprised; Any order, and easy to go back; Works with every kind of question and with a screen reader
 - Costs: Looks like work before the first answer; People scan and skip; Follow-up questions push the page down
 - Seen in: SurveyMonkey (Classic)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/surveys/one-page-in-sections.html (add `?state=came-back`, `?state=missing`, `?state=sent`, `?state=closed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/surveys/previews/one-page-in-sections.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/surveys/previews/one-page-in-sections-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/surveys/one-page-in-sections.html (add `?state=came-back`, `?state=missing`, `?state=sent`, `?state=closed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/surveys/previews/one-page-in-sections.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/surveys/previews/one-page-in-sections-phone.jpg)
 
 ## Anatomy
 
@@ -77,9 +77,9 @@ One column. The number and the bar stay at the top while you scroll, and the lis
 
 ## Also consider
 
-- [One question at a time](https://mj1618.github.io/handfeel-ui-library/index/types/surveys/one-question-at-a-time.md): One large question fills the screen. Press an answer or its letter and the next one comes.
-- [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
-- [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
-- Alternative to [Sensitive personal questions](https://mj1618.github.io/handfeel-ui-library/index/types/surveys/sensitive-question.md): Gender, background or health, each with its reason, own words and “Prefer not to say”.
-- Alternative to [Survey that starts in the email](https://mj1618.github.io/handfeel-ui-library/index/types/surveys/starts-in-the-email.md): Press a number in the email. That answer is saved, and the page offers the rest.
-- Alternative to [Questionnaire as a table with a live score](https://mj1618.github.io/handfeel-ui-library/index/types/patient-records/questionnaire-score-table.md) in Patient records and visit notes: All questions in one grid, number keys to answer, score and meaning beside it.
+- [One question at a time](https://mj1618.github.io/handfeel-ux-library/index/types/surveys/one-question-at-a-time.md): One large question fills the screen. Press an answer or its letter and the next one comes.
+- [Form layouts](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
+- [Multi-step forms](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+- Alternative to [Sensitive personal questions](https://mj1618.github.io/handfeel-ux-library/index/types/surveys/sensitive-question.md): Gender, background or health, each with its reason, own words and “Prefer not to say”.
+- Alternative to [Survey that starts in the email](https://mj1618.github.io/handfeel-ux-library/index/types/surveys/starts-in-the-email.md): Press a number in the email. That answer is saved, and the page offers the rest.
+- Alternative to [Questionnaire as a table with a live score](https://mj1618.github.io/handfeel-ux-library/index/types/patient-records/questionnaire-score-table.md) in Patient records and visit notes: All questions in one grid, number keys to answer, score and meaning beside it.

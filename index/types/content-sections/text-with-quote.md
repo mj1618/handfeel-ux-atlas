@@ -3,7 +3,7 @@
 
 A large quote interrupts long text halfway, with the name of who said it.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/content-sections.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long text of 300 words or more that makes a claim a customer can confirm
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: A pause and a proof at the same time; Skimmers read it before anything else; Needs only words
 - Costs: Interrupts people who read in order; Needs permission, a name and a role; Loses its effect when used twice on a page
 - Seen in: Stripe customer stories, Basecamp (features page)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/text-with-quote.html (add `?state=own-words`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/previews/text-with-quote.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/previews/text-with-quote-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/text-with-quote.html (add `?state=own-words`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/previews/text-with-quote.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/content-sections/previews/text-with-quote-phone.jpg)
 
 ## Anatomy
 
@@ -66,8 +66,8 @@ Left-aligned at 22 px, 28 px of space inside the lines. Name below.
 
 ## Also consider
 
-- [Testimonials and social proof](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md): Let visitors check that others like them were happy, before they sign up or buy.
-- [Text with key figures beside it](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/text-with-figures.md): Two or three large results stand beside the text that explains them.
-- [Customer interview page](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/customer-interview-page.md) in Case study and customer story pages: Questions and answers in the customer’s words, with a film that follows the text.
-- Alternative to [Featured item](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/featured-item.md): One story, event or product stands large with a picture, one line and one link.
-- Alternative to [Large statement](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/large-statement.md): One strong sentence in very large type fills the whole band.
+- [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-library/index/types/proof-sections.md): Let visitors check that others like them were happy, before they sign up or buy.
+- [Text with key figures beside it](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/text-with-figures.md): Two or three large results stand beside the text that explains them.
+- [Customer interview page](https://mj1618.github.io/handfeel-ux-library/index/types/case-study-pages/customer-interview-page.md) in Case study and customer story pages: Questions and answers in the customer’s words, with a film that follows the text.
+- Alternative to [Featured item](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/featured-item.md): One story, event or product stands large with a picture, one line and one link.
+- Alternative to [Large statement](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/large-statement.md): One strong sentence in very large type fills the whole band.

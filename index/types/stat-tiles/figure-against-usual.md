@@ -3,7 +3,7 @@
 
 A number with one line that says better or worse than before, and by how much.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles.md
 Rebuild it with the product's own components. 
 
 - Best for: Overviews of all kinds: the first thing on a dashboard, a report or a customer record.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Read in a second, without knowing the business; Works for one number or eight, with the least room; One menu changes what all of them are compared with
 - Costs: Says nothing about how it got there; Somebody has to decide for every figure which direction is good; Useless in the first year, and misleading after an odd one; Nothing opens from the tile: the i defines the number but does not prove it
 - Seen in: Mantine UI (stats grid), Power BI (KPI visual)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/figure-against-usual.html (add `?state=first-year`, `?state=loading`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/figure-against-usual.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/figure-against-usual-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/stat-tiles/figure-against-usual.html (add `?state=first-year`, `?state=loading`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/stat-tiles/previews/figure-against-usual.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/stat-tiles/previews/figure-against-usual-phone.jpg)
 
 ## Anatomy
 
@@ -78,21 +78,21 @@ Two tiles in a row, number 24 px, the comparing line wraps to two or three lines
 
 ## The same job elsewhere
 
-- phone: As a home screen widget: one figure with its verdict when small, three when wide. See [Breakpoint Widget Resizer](https://mj1618.github.io/handfeel-ui-library/components/phone/breakpoint-widget-resizer/component.json): Hold a home-screen widget, drag the dots on its outline, and watch it re-compose at every grid size. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/breakpoint-widget-resizer/)
+- phone: As a home screen widget: one figure with its verdict when small, three when wide. See [Breakpoint Widget Resizer](https://mj1618.github.io/handfeel-ux-library/components/phone/breakpoint-widget-resizer/component.json): Hold a home-screen widget, drag the dots on its outline, and watch it re-compose at every grid size. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/breakpoint-widget-resizer/)
 - watch: One figure per watch face slot: the number and an arrow, the verdict word after a tap.
-- tv: Up to six figures across the room, comparison fixed, no menu and no i. See [Wall display dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
+- tv: Up to six figures across the room, comparison fixed, no menu and no i. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 - voice: Says the verdict first: sales are better than last December, forty-eight thousand dollars, ten percent more.
 - email: A daily message with one line per figure in the same words. Only those that changed their verdict come first.
 
 ## Also consider
 
-- [Metric tabs over a chart](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/tiles-switch-the-chart.md): Press a number and the large chart below switches to it.
-- [Stat with goal progress](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-on-the-way.md): A number with a progress bar to its goal, and a mark for where it should be today.
-- [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
-- [Written daily summary](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/the-day-in-sentences.md) in Dashboards: A few sentences say how the day went. Press a phrase to see the numbers.
-- Alternative to [Card](https://mj1618.github.io/handfeel-ui-library/index/types/cards/card.md) in Cards and containers: A box with a border and padding around a few facts that belong together.
-- Alternative to [Interface text styles](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles/interface-text.md) in Text styles and lists: Seven sizes and weights for a whole product, each with one job.
-- Alternative to [Status card](https://mj1618.github.io/handfeel-ui-library/index/types/cards/status-card.md) in Cards and containers: The state is the largest text, then what it means, then the one thing to do.
+- [Metric tabs over a chart](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/tiles-switch-the-chart.md): Press a number and the large chart below switches to it.
+- [Stat with goal progress](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/figure-on-the-way.md): A number with a progress bar to its goal, and a mark for where it should be today.
+- [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
+- [Written daily summary](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/the-day-in-sentences.md) in Dashboards: A few sentences say how the day went. Press a phrase to see the numbers.
+- Alternative to [Card](https://mj1618.github.io/handfeel-ux-library/index/types/cards/card.md) in Cards and containers: A box with a border and padding around a few facts that belong together.
+- Alternative to [Interface text styles](https://mj1618.github.io/handfeel-ux-library/index/types/text-styles/interface-text.md) in Text styles and lists: Seven sizes and weights for a whole product, each with one job.
+- Alternative to [Status card](https://mj1618.github.io/handfeel-ux-library/index/types/cards/status-card.md) in Cards and containers: The state is the largest text, then what it means, then the one thing to do.
 
 ## Tested by agents, not by people
 

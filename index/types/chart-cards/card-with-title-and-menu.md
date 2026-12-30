@@ -3,7 +3,7 @@
 
 Title and period at the top left, one menu at the top right, and the chart below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/chart-cards.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dashboards and overview pages with several charts
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Quiet: ten of them still make a calm page; All extras are in one place; The same frame holds any chart
 - Costs: The reader has to find the meaning; What is in the menu is seldom found; Changing the period needs a control on the page
 - Seen in: Microsoft Power BI, Grafana, Supabase
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/chart-cards/card-with-title-and-menu.html (add `?state=menu-open`, `?state=table`, `?state=larger`, `?state=updating`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/chart-cards/previews/card-with-title-and-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/chart-cards/previews/card-with-title-and-menu-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/chart-cards/card-with-title-and-menu.html (add `?state=menu-open`, `?state=table`, `?state=larger`, `?state=updating`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-cards/previews/card-with-title-and-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/chart-cards/previews/card-with-title-and-menu-phone.jpg)
 
 ## Anatomy
 
@@ -73,13 +73,13 @@ One card per row at full width. The menu comes up as a sheet from the bottom. Th
 
 - phone: The same card at full width, menu as a sheet.
 - watch: Title and latest value; a tap shows the line.
-- tv: No menu, larger title, the time of the last update always in view. See [Wall display dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
+- tv: No menu, larger title, the time of the last update always in view. See [Wall display dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 - tablet: Two cards per row.
 
 ## Also consider
 
-- [Big number with chart](https://mj1618.github.io/handfeel-ui-library/index/types/chart-cards/figure-over-the-chart.md): The total and its change stand large on top, with buttons for the period.
-- [Chart with a headline finding](https://mj1618.github.io/handfeel-ui-library/index/types/chart-cards/finding-as-title.md): The title says what the chart shows, and the bar it talks about has the colour.
-- [Customisable widget dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/arrange-it-yourself.md) in Dashboards: Add, move, resize and remove widgets until the dashboard suits you.
-- Alternative to [Chart and table switch](https://mj1618.github.io/handfeel-ui-library/index/types/chart-cards/chart-or-table.md): A switch shows the same data as a chart, as rows, or both at once.
-- Alternative to [Export a chart](https://mj1618.github.io/handfeel-ui-library/index/types/chart-cards/export-the-chart.md): A dialog shows the picture as it will be saved, with a choice of picture, PDF or data.
+- [Big number with chart](https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards/figure-over-the-chart.md): The total and its change stand large on top, with buttons for the period.
+- [Chart with a headline finding](https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards/finding-as-title.md): The title says what the chart shows, and the bar it talks about has the colour.
+- [Customisable widget dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/dashboards/arrange-it-yourself.md) in Dashboards: Add, move, resize and remove widgets until the dashboard suits you.
+- Alternative to [Chart and table switch](https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards/chart-or-table.md): A switch shows the same data as a chart, as rows, or both at once.
+- Alternative to [Export a chart](https://mj1618.github.io/handfeel-ux-library/index/types/chart-cards/export-the-chart.md): A dialog shows the picture as it will be saved, with a choice of picture, PDF or data.

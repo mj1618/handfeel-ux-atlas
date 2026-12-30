@@ -3,7 +3,7 @@
 
 When the last good backup was made and tried out, and every earlier one to restore.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product that keeps a company’s data and lets its owner get a copy back.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers “are we covered?” in one line; Restoring beside the live one is safe to try; A copy before each big change makes imports less frightening
 - Costs: Work between two copies is lost when you replace; Trying out each copy costs computing time; Whole copies only: one lost record needs another way
 - Seen in: Supabase, Time Machine
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/backup-list-and-restore.html (add `?state=no-good-backup`, `?state=open-beside`, `?state=none-yet`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/previews/backup-list-and-restore.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/storage-and-backups/previews/backup-list-and-restore-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/backup-list-and-restore.html (add `?state=no-good-backup`, `?state=open-beside`, `?state=none-yet`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/previews/backup-list-and-restore.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/storage-and-backups/previews/backup-list-and-restore-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ Rows become cards with date and Restore on top, the reason and the trial below. 
 
 ## Also consider
 
-- [Point-in-time restore](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/point-in-time-restore.md): Choose the minute before it went wrong, check it beside the live one, then switch.
-- [Restore selected records](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/restore-selected-records.md): Compares a backup with now. Tick the records that should come back.
-- [Restore previous version](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/restore-previous-version.md) in Change history and audit logs: Pick a version from a list, see the record as it was, and restore all or some fields.
+- [Point-in-time restore](https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups/point-in-time-restore.md): Choose the minute before it went wrong, check it beside the live one, then switch.
+- [Restore selected records](https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups/restore-selected-records.md): Compares a backup with now. Tick the records that should come back.
+- [Restore previous version](https://mj1618.github.io/handfeel-ux-library/index/types/change-history/restore-previous-version.md) in Change history and audit logs: Pick a version from a list, see the record as it was, and restore all or some fields.

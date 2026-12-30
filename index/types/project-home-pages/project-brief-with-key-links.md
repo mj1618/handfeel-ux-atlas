@@ -3,7 +3,7 @@
 
 A written page: why, key links, what counts as done, the plan. Work sits in tabs.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Projects with several teams, partners or new members, and as the default when you do not know who will visit.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Answers "what is this?" without asking anybody; The five papers people always look for are one press away; Says what is not part of the project, which saves long talks; Can be sent to a partner as it is
 - Costs: The text gets old without anybody noticing, unless it carries a date; On a phone your own tasks are more than a screen further down; Somebody has to write it in the first week
 - Seen in: Asana, Linear
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/project-brief-with-key-links.html (add `?state=new-project`, `?state=out-of-date`, `?state=guest`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/project-brief-with-key-links.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/project-brief-with-key-links-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/project-home-pages/project-brief-with-key-links.html (add `?state=new-project`, `?state=out-of-date`, `?state=guest`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/project-home-pages/previews/project-brief-with-key-links.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/project-home-pages/previews/project-brief-with-key-links-phone.jpg)
 
 ## Anatomy
 
@@ -85,12 +85,12 @@ One column. After the purpose comes one row with the state and the launch date, 
 
 ## Also consider
 
-- [Latest status update first](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/status-update-first.md): The newest signed update is the page: On track or At risk, one sentence, the reasons.
-- [Files with a readme](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/readme-and-files.md): Folders and files come first, and the readme below them explains where to start.
-- [Main column with details sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
-- [Team wiki pages](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md): Find how we do things here, see whether it is still right, and correct it when it is not.
-- Alternative to [Task list with a details panel](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/task-list-with-details-panel.md): The project opens on its open tasks. A side panel holds purpose, status, plan and files.
-- Alternative to [Project tool tiles](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/project-tool-tiles.md): Status, tasks, messages, files, calendar and budget each get a tile with the latest lines.
+- [Latest status update first](https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages/status-update-first.md): The newest signed update is the page: On track or At risk, one sentence, the reasons.
+- [Files with a readme](https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages/readme-and-files.md): Folders and files come first, and the readme below them explains where to start.
+- [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
+- [Team wiki pages](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages.md): Find how we do things here, see whether it is still right, and correct it when it is not.
+- Alternative to [Task list with a details panel](https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages/task-list-with-details-panel.md): The project opens on its open tasks. A side panel holds purpose, status, plan and files.
+- Alternative to [Project tool tiles](https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages/project-tool-tiles.md): Status, tasks, messages, files, calendar and budget each get a tile with the latest lines.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 The page title starts with the number, and the icon gets a dot.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/count-badges.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/count-badges.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Mail, chat, help desks and long jobs that stay open in a tab
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Seen while working somewhere else; Needs no permission and makes no sound; Costs a few lines of code
 - Costs: Invisible on phones and in full screen; With many tabs only the icon is left
 - Seen in: Chrome lets installed web apps put a number or a mark on their icon, Slack shows a dot or a number on its app icon, MDN documents changing the title of the tab from the page
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/count-badges/count-in-the-browser-tab.html (add `?state=other-tab`, `?state=pinned`, `?state=all-read`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/count-badges/previews/count-in-the-browser-tab.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/count-badges/previews/count-in-the-browser-tab-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/count-badges/count-in-the-browser-tab.html (add `?state=other-tab`, `?state=pinned`, `?state=all-read`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/count-badges/previews/count-in-the-browser-tab.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/count-badges/previews/count-in-the-browser-tab-phone.jpg)
 
 ## Anatomy
 
@@ -63,12 +63,12 @@ Phone browsers do not show the tab. If the web app is installed, put the number 
 
 ## The same job elsewhere
 
-- phone: Number on the icon of the app. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/)
+- phone: Number on the icon of the app. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/)
 - desktop: Number on the icon in the dock or taskbar.
-- watch: A notification instead. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/notification-centres-on-watch/)
+- watch: A notification instead. See [Notification centre on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/component.json): A short list of cards, questions first. Turn the crown to one, tap to answer it, swipe it away. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/notification-centres-on-watch/)
 
 ## Also consider
 
-- [Number badge](https://mj1618.github.io/handfeel-ui-library/index/types/count-badges/number-badge.md): A small number on an icon or button says how many are waiting.
-- [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
-- [Progress and long jobs](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
+- [Number badge](https://mj1618.github.io/handfeel-ux-library/index/types/count-badges/number-badge.md): A small number on an icon or button says how many are waiting.
+- [Notification preferences](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
+- [Progress and long jobs](https://mj1618.github.io/handfeel-ux-library/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.

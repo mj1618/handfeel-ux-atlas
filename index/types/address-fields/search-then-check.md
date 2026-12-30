@@ -3,7 +3,7 @@
 
 Start typing the street, pick a suggestion, and all the fields fill in.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/address-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Checkouts, sign-ups and bookings in countries with good address data
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Three or four presses instead of four typed fields; Spelling, town and postcode come out right; People still see and can correct every field
 - Costs: Needs a paid address service, with a price per search; A new building is not in the data, and then it is a form again; A wrong pick fills four fields at once
 - Seen in: Shopify checkout, Stripe Address Element, ServiceM8
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/search-then-check.html (add `?state=empty`, `?state=flats`, `?state=filled`, `?state=not-found`, `?state=unavailable`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/search-then-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/search-then-check-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/address-fields/search-then-check.html (add `?state=empty`, `?state=flats`, `?state=filled`, `?state=not-found`, `?state=unavailable`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/address-fields/previews/search-then-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/address-fields/previews/search-then-check-phone.jpg)
 
 ## Anatomy
 
@@ -90,12 +90,12 @@ The same list under the field, rows 56 px high. The list may cover the fields be
 
 ## Also consider
 
-- [Postcode lookup](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/postcode-lookup.md): Type your postcode, press Find address, and choose your house from the list.
-- [Address form](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/address-form.md): One field per part. The country decides which fields there are and what they are called.
-- [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
-- Alternative to [Saved address picker](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/saved-first.md): Your saved addresses are a list. Pick one, edit it in place, or add another.
-- Alternative to [Branch list with map](https://mj1618.github.io/handfeel-ui-library/index/types/organisation-settings/branch-list-with-map.md) in Organisation and branch settings: All branches in a table beside a map. Press one to edit or close it.
-- Alternative to [Use my location](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/use-my-location.md): Press one button and the address where you are is filled in. Or see the nearest stores.
+- [Postcode lookup](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/postcode-lookup.md): Type your postcode, press Find address, and choose your house from the list.
+- [Address form](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/address-form.md): One field per part. The country decides which fields there are and what they are called.
+- [Autocomplete combobox](https://mj1618.github.io/handfeel-ux-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
+- Alternative to [Saved address picker](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/saved-first.md): Your saved addresses are a list. Pick one, edit it in place, or add another.
+- Alternative to [Branch list with map](https://mj1618.github.io/handfeel-ux-library/index/types/organisation-settings/branch-list-with-map.md) in Organisation and branch settings: All branches in a table beside a map. Press one to edit or close it.
+- Alternative to [Use my location](https://mj1618.github.io/handfeel-ux-library/index/types/address-fields/use-my-location.md): Press one button and the address where you are is filled in. Or see the nearest stores.
 
 ## Tested by agents, not by people
 

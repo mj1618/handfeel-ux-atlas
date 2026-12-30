@@ -3,7 +3,7 @@
 
 Your product stays as it is; say where it stands, get four pictures, and change one of them in words.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, listings and marketing that need many pictures of the same real thing
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Four at once: choosing is easier than describing; One picture is changed step by step, with a way back; Says when the product came out wrong
 - Costs: Each try costs money and seconds; Small product details still go wrong, so somebody must look; Pictures look alike after a while
 - Seen in: Shopify, Adobe Firefly
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/ai-screen/ai-image-generator.html (add `?state=empty`, `?state=making`, `?state=one-open`, `?state=changed`, `?state=product-differs`, `?state=nothing-said`, `?state=limit`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/ai-screen/previews/ai-image-generator.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/ai-screen/previews/ai-image-generator-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/ai-screen/ai-image-generator.html (add `?state=empty`, `?state=making`, `?state=one-open`, `?state=changed`, `?state=product-differs`, `?state=nothing-said`, `?state=limit`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/ai-screen/previews/ai-image-generator.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/ai-screen/previews/ai-image-generator-phone.jpg)
 
 ## Anatomy
 
@@ -78,10 +78,10 @@ One column: form, then the pictures two by two. After Make it scrolls to them. A
 ## The same job elsewhere
 
 - phone: Form, then two pictures a row, one opens in full.
-- tablet: Form at the side, pictures large. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/)
+- tablet: Form at the side, pictures large. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/)
 
 ## Also consider
 
-- [Prompt boxes](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
-- [Chat with document canvas](https://mj1618.github.io/handfeel-ui-library/index/types/ai-screen/chat-with-document-canvas.md): Talk at the left, the document grows at the right, and every change is marked until you keep it.
-- [Prompt home with templates](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/prompt-home-with-templates.md) in AI assistant pages: A start page with one large question box and ready-made examples to fill in.
+- [Prompt boxes](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
+- [Chat with document canvas](https://mj1618.github.io/handfeel-ux-library/index/types/ai-screen/chat-with-document-canvas.md): Talk at the left, the document grows at the right, and every change is marked until you keep it.
+- [Prompt home with templates](https://mj1618.github.io/handfeel-ux-library/index/types/ai-assistant-pages/prompt-home-with-templates.md) in AI assistant pages: A start page with one large question box and ready-made examples to fill in.

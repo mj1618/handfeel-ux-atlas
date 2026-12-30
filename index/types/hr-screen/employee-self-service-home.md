@@ -3,7 +3,7 @@
 
 Your next shift, what you still have to do, days of leave left and your last pay, on one page.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/hr-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/hr-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: All employees, above all people without a desk who look at it on a phone in a break
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The usual questions are answered without a press; Small duties, such as a missing clock-out, are done in place; Pay stays hidden until it is asked for
 - Costs: Needs live data from roster, leave and payroll; Not a place for rules, forms and policies: those need search
 - Seen in: HiBob, Workforce.com, Deputy, BambooHR
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/hr-screen/employee-self-service-home.html (add `?state=on-shift`, `?state=new-starter`, `?state=nothing-to-do`, `?state=pay-failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/hr-screen/previews/employee-self-service-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/hr-screen/previews/employee-self-service-home-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/hr-screen/employee-self-service-home.html (add `?state=on-shift`, `?state=new-starter`, `?state=nothing-to-do`, `?state=pay-failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/hr-screen/previews/employee-self-service-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/hr-screen/previews/employee-self-service-home-phone.jpg)
 
 ## Anatomy
 
@@ -80,14 +80,14 @@ One column in the same order: shift, strip, duties, leave, pay. The seven days s
 
 ## The same job elsewhere
 
-- phone: The same page as an app. The next shift is also a home screen widget, and a changed shift is a notification. See [Phone navigation](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md): Let people get to the main parts of an app on a phone.
-- watch: Next shift and time left, Clock out and Start break. No pay. See [Task list on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/task-lists-on-watch/)
-- kiosk: A tablet at the entrance: clock in with a code, see today’s shift, nothing private. See [Clock-in kiosk](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/clock-in-here.md) in Time tracking and timesheets: Tap your name on a shared tablet, enter a PIN, and press one large button.
+- phone: The same page as an app. The next shift is also a home screen widget, and a changed shift is a notification. See [Phone navigation](https://mj1618.github.io/handfeel-ux-library/index/types/phone-navigation.md): Let people get to the main parts of an app on a phone.
+- watch: Next shift and time left, Clock out and Start break. No pay. See [Task list on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/component.json): Tick today’s tasks on the wrist, put one off until tomorrow, or say a new one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/task-lists-on-watch/)
+- kiosk: A tablet at the entrance: clock in with a code, see today’s shift, nothing private. See [Clock-in kiosk](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/clock-in-here.md) in Time tracking and timesheets: Tap your name on a shared tablet, enter a PIN, and press one large button.
 - voice: “When do I work next?” is answered with day, times and place. Pay is not read out.
 
 ## Also consider
 
-- [My work today](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
-- [Open shifts and swaps](https://mj1618.github.io/handfeel-ui-library/index/types/rosters/open-shifts-and-swaps.md) in Shift rosters: Staff take open shifts, or swap and give away their own, without calling the planner.
-- [Leave request with balance](https://mj1618.github.io/handfeel-ui-library/index/types/leave/leave-request-with-balance.md) in Leave and absence: A short form; beside it the days it costs, what is left, and who else is away.
-- [Search-first help centre](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/ask-first.md) in Help centres, articles and portals: One large search field on top; the best answer appears in full while you type.
+- [My work today](https://mj1618.github.io/handfeel-ux-library/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
+- [Open shifts and swaps](https://mj1618.github.io/handfeel-ux-library/index/types/rosters/open-shifts-and-swaps.md) in Shift rosters: Staff take open shifts, or swap and give away their own, without calling the planner.
+- [Leave request with balance](https://mj1618.github.io/handfeel-ux-library/index/types/leave/leave-request-with-balance.md) in Leave and absence: A short form; beside it the days it costs, what is left, and who else is away.
+- [Search-first help centre](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/ask-first.md) in Help centres, articles and portals: One large search field on top; the best answer appears in full while you type.

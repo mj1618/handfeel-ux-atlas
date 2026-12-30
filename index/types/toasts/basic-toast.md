@@ -3,7 +3,7 @@
 
 A small card slides in at the bottom, says one thing and leaves by itself.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/toasts.md
 Rebuild it with the product's own components. 
 
 - Best for: Small good news that the page does not show by itself: sent, copied, created, saved in the background.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Known by everybody, one small piece for the whole app; Asks for nothing and leaves by itself
 - Costs: Missed by people who look elsewhere or zoom in; Easily overused: every toast makes the next one less read
 - Seen in: Base UI, React Aria, Microsoft Fluent 2, IBM Carbon
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/basic-toast.html (add `?state=live`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/basic-toast.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/basic-toast-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/toasts/basic-toast.html (add `?state=live`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/toasts/previews/basic-toast.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/toasts/previews/basic-toast-phone.jpg)
 
 ## Anatomy
 
@@ -83,12 +83,12 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 
 ## Also consider
 
-- [Toast with undo](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/toast-with-undo.md): Says what happened and gives you a few seconds to take it back.
-- [Inline confirmation](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/inline-confirmation.md): No toast: the row or button you pressed says it worked, with Undo beside it.
-- [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
-- [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
-- Alternative to [Alert box](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/note-in-the-section.md) in Alerts and inline messages: A box above the content with an icon, a title, one line of text and an action.
-- Alternative to [Basic banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
+- [Toast with undo](https://mj1618.github.io/handfeel-ux-library/index/types/toasts/toast-with-undo.md): Says what happened and gives you a few seconds to take it back.
+- [Inline confirmation](https://mj1618.github.io/handfeel-ux-library/index/types/toasts/inline-confirmation.md): No toast: the row or button you pressed says it worked, with Undo beside it.
+- [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
+- [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
+- Alternative to [Alert box](https://mj1618.github.io/handfeel-ux-library/index/types/inline-messages/note-in-the-section.md) in Alerts and inline messages: A box above the content with an icon, a title, one line of text and an action.
+- Alternative to [Basic banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
 
 ## Tested by agents, not by people
 

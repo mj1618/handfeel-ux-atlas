@@ -3,7 +3,7 @@
 
 Form on one half, one large picture of the business on the other, meeting at a shared edge.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-page-designs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-page-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Businesses with a place, a thing or a craft worth showing: sport, travel, food, studios, members’ clubs, shops.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Says what kind of business this is before a word is read; The form stays on a plain ground, so any picture works; One picture can change with the season without touching the form
 - Costs: Half the screen is not used for the job; A stock photo makes it look like everybody else; On a phone the picture pushes the form down or shrinks to a strip
 - Seen in: Gumroad: form on the left, a wall of its own drawn characters on the right, Dribbble: form in a wide plain area, a member’s picture with credit down the right side
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-page-designs/split-picture-sign-in.html (add `?state=wrong`, `?state=forgot`, `?state=signed-in`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-page-designs/previews/split-picture-sign-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in-page-designs/previews/split-picture-sign-in-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-page-designs/split-picture-sign-in.html (add `?state=wrong`, `?state=forgot`, `?state=signed-in`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-page-designs/previews/split-picture-sign-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-in-page-designs/previews/split-picture-sign-in-phone.jpg)
 
 ## Anatomy
 
@@ -85,13 +85,13 @@ Below 860 px the picture is turned a quarter and becomes a band on top, 270 px o
 ## The same job elsewhere
 
 - phone: Picture as a band above the form, turned or cropped so that its edge still meets the form.
-- tv: Keep the look, replace the form by a code to scan. See [QR code sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/scan-with-your-phone.md) in Sign-in: Scan a code with a phone that is already signed in, and confirm there.
+- tv: Keep the look, replace the form by a code to scan. See [QR code sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/scan-with-your-phone.md) in Sign-in: Scan a code with a phone that is already signed in, and confirm there.
 
 ## Also consider
 
-- [Illustrated sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-page-designs/illustrated-door-sign-in.md): A drawn house fills the page; each finished field takes a small figure one flight closer to its door.
-- [Full colour field](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-page-designs/colour-field-sign-in.md): The form is written straight on one strong colour that fills the page, with no card.
-- [Email and password sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/email-and-password.md) in Sign-in: Type email and password in one form, then sign in.
-- Alternative to [Centred card](https://mj1618.github.io/handfeel-ui-library/index/types/page-layouts/centred-card-page.md) in Page layouts, grids and sections: One card in the middle of an empty page, with no menu.
-- Alternative to [Quiet centred card](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-page-designs/quiet-centred-sign-in.md): One small sheet with the form in the middle of an almost empty, softly lit page.
-- Alternative to [A look at the product behind](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-page-designs/product-peek-sign-in.md): The real product fills the page, sharp and readable, and the form lies on it as one of its own objects.
+- [Illustrated sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-page-designs/illustrated-door-sign-in.md): A drawn house fills the page; each finished field takes a small figure one flight closer to its door.
+- [Full colour field](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-page-designs/colour-field-sign-in.md): The form is written straight on one strong colour that fills the page, with no card.
+- [Email and password sign-in](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in/email-and-password.md) in Sign-in: Type email and password in one form, then sign in.
+- Alternative to [Centred card](https://mj1618.github.io/handfeel-ux-library/index/types/page-layouts/centred-card-page.md) in Page layouts, grids and sections: One card in the middle of an empty page, with no menu.
+- Alternative to [Quiet centred card](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-page-designs/quiet-centred-sign-in.md): One small sheet with the form in the middle of an almost empty, softly lit page.
+- Alternative to [A look at the product behind](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-page-designs/product-peek-sign-in.md): The real product fills the page, sharp and readable, and the form lies on it as one of its own objects.

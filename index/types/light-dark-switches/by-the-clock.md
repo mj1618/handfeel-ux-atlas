@@ -3,7 +3,7 @@
 
 Goes dark at sunset or at hours you set, and can be put off for tonight.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/light-dark-switches.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/light-dark-switches.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Screens that stay on all day: reception, kitchen, dispatch, reading apps, and devices without a dark setting of their own.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing to press after the first time; One press keeps it light tonight without breaking the plan; The bar shows the whole day at a glance
 - Costs: A page that changes by itself can startle people; More settings to explain and to test; Repeats what most devices already do
 - Seen in: Android (display settings)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/light-dark-switches/by-the-clock.html (add `?state=night`, `?state=put-off`, `?state=set-hours`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/light-dark-switches/previews/by-the-clock.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/light-dark-switches/previews/by-the-clock-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/light-dark-switches/by-the-clock.html (add `?state=night`, `?state=put-off`, `?state=set-hours`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/light-dark-switches/previews/by-the-clock.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/light-dark-switches/previews/by-the-clock-phone.jpg)
 
 ## Anatomy
 
@@ -70,12 +70,12 @@ One column: the product first with the strip in two lines, then the list, the ba
 ## The same job elsewhere
 
 - phone: The device has this in its display settings: follow it.
-- car: Follows the headlights; one press darkens all but the speed. See [Night Panel Cluster](https://mj1618.github.io/handfeel-ui-library/components/car/night-panel-cluster/component.json): Press one button and the dashboard goes dark except for speed. Other gauges wake only when they need you. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/night-panel-cluster/)
+- car: Follows the headlights; one press darkens all but the speed. See [Night Panel Cluster](https://mj1618.github.io/handfeel-ux-library/components/car/night-panel-cluster/component.json): Press one button and the dashboard goes dark except for speed. Other gauges wake only when they need you. [Demo](https://mj1618.github.io/handfeel-ux-library/components/car/night-panel-cluster/)
 - kiosk: Set by staff for the whole day; no button for visitors.
 - panel: A light sensor in the room instead of a clock.
 
 ## Also consider
 
-- [Light, dark or system](https://mj1618.github.io/handfeel-ui-library/index/types/light-dark-switches/light-dark-or-system.md): Three buttons in a row: light, dark, or the same as your device.
-- [Dark mode button](https://mj1618.github.io/handfeel-ui-library/index/types/light-dark-switches/one-button.md): One sun or moon button in the bar changes the whole page at once.
-- [Opening hours and booking rules](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours.md): Let a business say when it is open and when people can book.
+- [Light, dark or system](https://mj1618.github.io/handfeel-ux-library/index/types/light-dark-switches/light-dark-or-system.md): Three buttons in a row: light, dark, or the same as your device.
+- [Dark mode button](https://mj1618.github.io/handfeel-ux-library/index/types/light-dark-switches/one-button.md): One sun or moon button in the bar changes the whole page at once.
+- [Opening hours and booking rules](https://mj1618.github.io/handfeel-ux-library/index/types/working-hours.md): Let a business say when it is open and when people can book.

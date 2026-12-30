@@ -3,7 +3,7 @@
 
 Drag the steps into order under Open, Active and Done, and give each a colour.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shared-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sales stages, order and ticket statuses, project workflows: up to about 15 steps that a team shares.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The page looks like the way the work goes; The three groups tell reports and boards what a status means; Removing a step says where its records go
 - Costs: One list for everybody: teams with other steps need their own; A move to another group changes figures at once; No conditions between steps
 - Seen in: HubSpot, Jira
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/stages-in-order.html (add `?state=adding`, `?state=renaming`, `?state=removing`, `?state=moved`, `?state=no-permission`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/previews/stages-in-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/previews/stages-in-order-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/shared-lists/stages-in-order.html (add `?state=adding`, `?state=renaming`, `?state=removing`, `?state=moved`, `?state=no-permission`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/shared-lists/previews/stages-in-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/shared-lists/previews/stages-in-order-phone.jpg)
 
 ## Anatomy
 
@@ -88,8 +88,8 @@ The same list with larger rows. The handle works with a finger and does not scro
 
 ## Also consider
 
-- [Category list with side form](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/category-list-side-form.md): The list on the left, one small form beside it to add a category or edit the chosen one.
-- [Tag groups](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/tag-groups.md): Tags sorted into groups such as Material and Room, each with a rule: one or several per product.
-- [Kanban board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
-- [Pipeline board](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/board-by-stage.md) in Sales pipelines: One column per stage with its total. Drag a deal to the next column.
-- [Status dropdown badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/change-from-the-label.md) in Status badges and tags: The badge is a menu button: press it and pick the next status.
+- [Category list with side form](https://mj1618.github.io/handfeel-ux-library/index/types/shared-lists/category-list-side-form.md): The list on the left, one small form beside it to add a category or edit the chosen one.
+- [Tag groups](https://mj1618.github.io/handfeel-ux-library/index/types/shared-lists/tag-groups.md): Tags sorted into groups such as Material and Room, each with a rule: one or several per product.
+- [Kanban board](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
+- [Pipeline board](https://mj1618.github.io/handfeel-ux-library/index/types/pipelines/board-by-stage.md) in Sales pipelines: One column per stage with its total. Drag a deal to the next column.
+- [Status dropdown badge](https://mj1618.github.io/handfeel-ux-library/index/types/status-labels/change-from-the-label.md) in Status badges and tags: The badge is a menu button: press it and pick the next status.

@@ -3,7 +3,7 @@
 
 Pick a measure, a split and limits at the side. One large chart answers.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Marketers and analysts who bring their own questions
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Goes as deep as the data: any measure, any split, four limits; Lines of the parts lie in one chart, so the one that breaks away is seen; "Only this" goes one level deeper in one press; A link opens the same view for somebody else
 - Costs: Useless until you know what to ask. Start with a filled-in example; Easy to end up with 12 visits in a limit. It has to say so; Two people can build two different answers; On a phone every new measure takes three presses: open the sheet, choose, close it
 - Seen in: Google Analytics, Amplitude
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/metric-explorer.html (add `?state=one-line`, `?state=many-parts`, `?state=too-few`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/metric-explorer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/analytics-report-pages/previews/metric-explorer-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/analytics-report-pages/metric-explorer.html (add `?state=one-line`, `?state=many-parts`, `?state=too-few`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/analytics-report-pages/previews/metric-explorer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/analytics-report-pages/previews/metric-explorer-phone.jpg)
 
 ## Anatomy
 
@@ -77,20 +77,20 @@ Only the result is shown. A bar at the bottom names the choice, "Change: Visits 
 ## The same job elsewhere
 
 - phone: Result first, the choices in a sheet from the bottom.
-- phone: Two fingers on the chart read the change between two dates. See [Two-Finger Range Compare](https://mj1618.github.io/handfeel-ui-library/components/phone/two-finger-range-compare/component.json): Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-finger-range-compare/)
+- phone: Two fingers on the chart read the change between two dates. See [Two-Finger Range Compare](https://mj1618.github.io/handfeel-ux-library/components/phone/two-finger-range-compare/component.json): Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-finger-range-compare/)
 - voice: "Conversion by device for December": the same three choices in one sentence.
 
 ## Also consider
 
-- [Metric tree](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-tree.md): One figure splits into its causes, column by column, the largest first.
-- [Report menu with standard reports](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/report-menu.md): A list of named reports at the side. Each one has the same chart and table.
-- [Report builders](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders.md): Get the figures you need from your data, trust them, and use them again next month.
-- [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/several-named-lines.md) in Line charts and trends: Each line has its name and value at its end; press one to turn the others grey.
-- [Single report explorer](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen/single-report-explorer.md) in Analytics screens: Fill in a sentence to ask a question, then save the chart with what you found.
-- [Metric and dimension report builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/choose-the-parts.md) in Report builders: Pick a measure, a split and filters in a side panel; the chart follows at once.
-- Alternative to [One-page overview](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/one-page-overview.md): Figures, one chart and four ranked lists. Press a row and the whole page follows.
-- Alternative to [Pivot table](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/two-directions.md) in Tree and pivot tables: Choose what goes down and what goes across. Each crossing shows the figure for both.
-- Alternative to [Analysis notebook](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/analysis-notebook.md): A document of text and live charts that explains one question from top to bottom.
+- [Metric tree](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/metric-tree.md): One figure splits into its causes, column by column, the largest first.
+- [Report menu with standard reports](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/report-menu.md): A list of named reports at the side. Each one has the same chart and table.
+- [Report builders](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders.md): Get the figures you need from your data, trust them, and use them again next month.
+- [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/several-named-lines.md) in Line charts and trends: Each line has its name and value at its end; press one to turn the others grey.
+- [Single report explorer](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-screen/single-report-explorer.md) in Analytics screens: Fill in a sentence to ask a question, then save the chart with what you found.
+- [Metric and dimension report builder](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/choose-the-parts.md) in Report builders: Pick a measure, a split and filters in a side panel; the chart follows at once.
+- Alternative to [One-page overview](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/one-page-overview.md): Figures, one chart and four ranked lists. Press a row and the whole page follows.
+- Alternative to [Pivot table](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables/two-directions.md) in Tree and pivot tables: Choose what goes down and what goes across. Each crossing shows the figure for both.
+- Alternative to [Analysis notebook](https://mj1618.github.io/handfeel-ux-library/index/types/analytics-report-pages/analysis-notebook.md): A document of text and live charts that explains one question from top to bottom.
 
 ## Tested by agents, not by people
 

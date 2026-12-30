@@ -3,7 +3,7 @@
 
 A front page with one search field and eight topics, each with its most-read pages.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Companies of 50 people and more, where most only read, and everybody's first weeks
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Works for somebody who has never seen it; The whole wiki on one screen; The most-read pages are one press away; Room for one notice that everybody must see
 - Costs: Every page is one or two presses further than in a tree; Somebody must own the topics and their names; No sight of the neighbours while you read, except at the foot; Pages that fit no topic get lost
 - Seen in: GOV.UK, Slab, GitLab Handbook
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/handbook-home-by-topic.html (add `?state=searched`, `?state=announcement`, `?state=topic`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/previews/handbook-home-by-topic.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/previews/handbook-home-by-topic-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/team-wiki-pages/handbook-home-by-topic.html (add `?state=searched`, `?state=announcement`, `?state=topic`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/team-wiki-pages/previews/handbook-home-by-topic.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/team-wiki-pages/previews/handbook-home-by-topic-phone.jpg)
 
 ## Anatomy
 
@@ -88,11 +88,11 @@ One column, everything left-aligned. Heading, field and the most-read links fit 
 
 ## Also consider
 
-- [Wiki page with page tree](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/wiki-page-with-page-tree.md): All pages in a folding tree at the left, the open page beside it.
-- [Ask the wiki, with sources](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/ask-the-wiki-page.md): Ask a question. The answer is on the left, the page it comes from is marked on the right.
-- [Help topics grid](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/help-topics-grid.md) in Help centres, articles and portals: Eight topics as cards, each with the three articles people read most.
-- [Blog with category sections](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/sections-by-topic.md) in Blog and news front pages: Each category has its own row with three chosen posts and a link to all.
-- [Category directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/category-directory.md) in Directory pages: Shows every category with its count. Pick one to see the entries.
+- [Wiki page with page tree](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages/wiki-page-with-page-tree.md): All pages in a folding tree at the left, the open page beside it.
+- [Ask the wiki, with sources](https://mj1618.github.io/handfeel-ux-library/index/types/team-wiki-pages/ask-the-wiki-page.md): Ask a question. The answer is on the left, the page it comes from is marked on the right.
+- [Help topics grid](https://mj1618.github.io/handfeel-ux-library/index/types/help-centres/help-topics-grid.md) in Help centres, articles and portals: Eight topics as cards, each with the three articles people read most.
+- [Blog with category sections](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages/sections-by-topic.md) in Blog and news front pages: Each category has its own row with three chosen posts and a link to all.
+- [Category directory](https://mj1618.github.io/handfeel-ux-library/index/types/directory-pages/category-directory.md) in Directory pages: Shows every category with its count. Pick one to see the entries.
 
 ## Tested by agents, not by people
 

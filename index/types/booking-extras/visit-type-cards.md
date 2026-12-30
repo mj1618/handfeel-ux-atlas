@@ -3,7 +3,7 @@
 
 Three cards with length, price and first free time. What you need for the chosen one is below.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/booking-extras.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/booking-extras.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics, advisers, tutors and support teams where the way of meeting changes length, price or preparation.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People know what they need before they choose a time; The first free time shows which way is fastest; Only asks for what this way needs: a number, a camera test
 - Costs: A step before the calendar; A free time that would suit is hidden behind another card
 - Seen in: Calendly, Cal.com
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/booking-extras/visit-type-cards.html (add `?state=phone`, `?state=video`, `?state=camera-blocked`, `?state=only-in-person`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/booking-extras/previews/visit-type-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/booking-extras/previews/visit-type-cards-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-extras/visit-type-cards.html (add `?state=phone`, `?state=video`, `?state=camera-blocked`, `?state=only-in-person`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-extras/previews/visit-type-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/booking-extras/previews/visit-type-cards-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ Cards become rows with the icon at the left. The button stays at the bottom.
 
 ## Also consider
 
-- [Visit type that changes the free times](https://mj1618.github.io/handfeel-ui-library/index/types/booking-extras/visit-type-filters-times.md): A switch above the times: any way, in person, phone or video. Times come and go with it.
-- [Service, staff, then time](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/what-who-when.md) in Booking pages and time slots: Choose the service, then the person, then a time that fits both.
-- [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md): Let someone answer from a few options, with all of them in view.
+- [Visit type that changes the free times](https://mj1618.github.io/handfeel-ux-library/index/types/booking-extras/visit-type-filters-times.md): A switch above the times: any way, in person, phone or video. Times come and go with it.
+- [Service, staff, then time](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/what-who-when.md) in Booking pages and time slots: Choose the service, then the person, then a time that fits both.
+- [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-library/index/types/choice-lists.md): Let someone answer from a few options, with all of them in view.

@@ -3,7 +3,7 @@
 
 Five rows and a button, Show all 23 orders. The rest opens in the same place.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lists inside a larger page: the orders, files and people of a customer, recent items on a home page
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Several lists fit on one page, each with its newest rows; The button says how many there are before anybody presses; Nothing above moves, and the way to close it stays in view
 - Costs: What is not among the first five is hidden: the order must put the likely ones first; Opening pushes everything below it far down on a phone; No search inside: above 50 it needs a page of its own
 - Seen in: PatternFly expandable section, W3C disclosure pattern
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/first-few-then-all.html (add `?state=open`, `?state=few`, `?state=many`, `?state=failed`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/first-few-then-all.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/first-few-then-all-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/lists/stacked-lists/first-few-then-all.html (add `?state=open`, `?state=few`, `?state=many`, `?state=failed`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/lists/stacked-lists/previews/first-few-then-all.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/lists/stacked-lists/previews/first-few-then-all-phone.jpg)
 
 ## Anatomy
 
@@ -78,15 +78,15 @@ The cards run from edge to edge and stand one under another. The button is 48 px
 ## The same job elsewhere
 
 - phone: The same, with the button to close always at the bottom edge; above 20 rows prefer a page of its own.
-- tablet: Enough room for the full list at the left, so nothing is hidden. See [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- watch: Three rows, then All orders as the last row, which opens a list of its own. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/)
+- tablet: Enough room for the full list at the left, so nothing is hidden. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- watch: Three rows, then All orders as the last row, which opens a list of its own. See [Edge-Hugging List Action](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/component.json): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/edge-hugging-list-action/)
 - tv: Five items in a row and a last tile, See all, which opens a full page.
 - voice: "The last five orders are... There are 18 more. Shall I go on?".
 
 ## Also consider
 
-- [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md): A name, a quiet second line and a fact at the end. Press the row to open it.
-- [Load more button](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/load-more.md) in Pagination and loading more: A button at the end adds the next rows under the ones you have.
-- [Key details with show all](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/few-then-all.md) in Details and inline editing: Five key details first, a button to show all 41, and a search box.
-- [Show more text](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/show-the-rest.md) in Accordions and show more: The first lines are there to read; Show more opens the rest below them.
-- [Single-page record with section navigation](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/sections-on-one-page.md) in Record pages and their headers: Everything on one long page, with a list of sections beside it.
+- [Two-line list](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/two-line-rows.md): A name, a quiet second line and a fact at the end. Press the row to open it.
+- [Load more button](https://mj1618.github.io/handfeel-ux-library/index/types/pagination/load-more.md) in Pagination and loading more: A button at the end adds the next rows under the ones you have.
+- [Key details with show all](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/few-then-all.md) in Details and inline editing: Five key details first, a button to show all 41, and a search box.
+- [Show more text](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/show-the-rest.md) in Accordions and show more: The first lines are there to read; Show more opens the rest below them.
+- [Single-page record with section navigation](https://mj1618.github.io/handfeel-ux-library/index/types/record-pages/sections-on-one-page.md) in Record pages and their headers: Everything on one long page, with a list of sections beside it.

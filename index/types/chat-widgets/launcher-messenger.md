@@ -3,7 +3,7 @@
 
 A round button in the corner opens a small chat that stays open as you browse.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops and products with people who answer within minutes, for questions of every kind, before and after buying.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everybody knows it, and it needs no explaining; People ask in their own words; One chat follows them from page to page
 - Costs: Needs people at the desk during the hours it promises; Covers a corner of the page while it is open; Every question reaches a person, easy ones too
 - Seen in: Zendesk, Intercom, Shopify Inbox
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/launcher-messenger.html (add `?state=closed`, `?state=new`, `?state=guest`, `?state=chats`, `?state=not-sent`, `?state=cookies`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/previews/launcher-messenger.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/previews/launcher-messenger-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/chat-widgets/launcher-messenger.html (add `?state=closed`, `?state=new`, `?state=guest`, `?state=chats`, `?state=not-sent`, `?state=cookies`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/chat-widgets/previews/launcher-messenger.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/chat-widgets/previews/launcher-messenger-phone.jpg)
 
 ## Anatomy
 
@@ -84,20 +84,20 @@ The window fills the screen up to 40 px below the top, and the page behind is di
 ## The same job elsewhere
 
 - phone: In a native app: a Support entry in the account and on each order, a full-screen chat, and answers as push notifications.
-- phone: Contact as one of a few likely actions, when the app has a quick-action button. See [Quick actions sheet](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/phone-quick-actions.md) in Launchers and command menus: On a phone, one button opens a sheet with the most likely actions.
-- watch: The answer arrives as a message, with short ready-made replies. See [Wrist Touch Messages](https://mj1618.github.io/handfeel-ui-library/components/watch/wrist-touch-messages/component.json): Send a tap rhythm, a sketch, a kiss, a heartbeat or a fireball from a blank watch canvas with one or two fingers. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/wrist-touch-messages/)
-- desktop: The same small window that floats, used inside a work product. See [Floating window (non-modal)](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/floats-beside-the-work.md) in Dialogs: A small window you can move and minimise while you keep using the page.
+- phone: Contact as one of a few likely actions, when the app has a quick-action button. See [Quick actions sheet](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/phone-quick-actions.md) in Launchers and command menus: On a phone, one button opens a sheet with the most likely actions.
+- watch: The answer arrives as a message, with short ready-made replies. See [Wrist Touch Messages](https://mj1618.github.io/handfeel-ux-library/components/watch/wrist-touch-messages/component.json): Send a tap rhythm, a sketch, a kiss, a heartbeat or a fireball from a blank watch canvas with one or two fingers. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/wrist-touch-messages/)
+- desktop: The same small window that floats, used inside a work product. See [Floating window (non-modal)](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs/floats-beside-the-work.md) in Dialogs: A small window you can move and minimise while you keep using the page.
 - email: The chat goes on by email when the visitor has left, and a reply lands in the same chat.
 
 ## Also consider
 
-- [Help widget with search first](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/help-first-widget.md): Opens on a search and articles for this page. A person is one press below.
-- [Chatbot with handover to a person](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/bot-to-human.md): A bot asks short questions, looks things up, then passes it all to a person.
-- [Docked support panel](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/side-panel-chat.md): Support opens as a column beside the page, so you follow steps while reading.
-- [Contact channels grid](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-channels-grid.md) in Contact pages: One card for each way to get in touch, with waiting time, hours and one button.
-- Alternative to [Leave a message when closed](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/offline-message.md): Outside hours the chat becomes a short form that says when the answer comes.
-- Alternative to [Message us button](https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks/message-us-button.md) in Call bars, app badges and open-now marks: Press it and your own chat app opens with the first sentence already written.
-- Alternative to [Choose a person or chat app](https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks/choose-person-or-chat-app.md) in Call bars, app badges and open-now marks: The corner button greets you, asks who you need, then which chat app to use.
+- [Help widget with search first](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/help-first-widget.md): Opens on a search and articles for this page. A person is one press below.
+- [Chatbot with handover to a person](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/bot-to-human.md): A bot asks short questions, looks things up, then passes it all to a person.
+- [Docked support panel](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/side-panel-chat.md): Support opens as a column beside the page, so you follow steps while reading.
+- [Contact channels grid](https://mj1618.github.io/handfeel-ux-library/index/types/contact-pages/contact-channels-grid.md) in Contact pages: One card for each way to get in touch, with waiting time, hours and one button.
+- Alternative to [Leave a message when closed](https://mj1618.github.io/handfeel-ux-library/index/types/chat-widgets/offline-message.md): Outside hours the chat becomes a short form that says when the answer comes.
+- Alternative to [Message us button](https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks/message-us-button.md) in Call bars, app badges and open-now marks: Press it and your own chat app opens with the first sentence already written.
+- Alternative to [Choose a person or chat app](https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks/choose-person-or-chat-app.md) in Call bars, app badges and open-now marks: The corner button greets you, asks who you need, then which chat app to use.
 
 ## Tested by agents, not by people
 

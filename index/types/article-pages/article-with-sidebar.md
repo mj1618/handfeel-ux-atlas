@@ -3,7 +3,7 @@
 
 A side column shows the series, related articles, a sign-up and the author.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/article-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Magazines, blogs and course notes whose pieces belong to a series or a subject
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Shows that the piece is part 3 of 5, before and while reading; A second page is found without reaching the end; Room for a sign-up that is not a window over the text
 - Costs: A title in the side column can look like the answer and lead people away from the part they need; Something to click is in view at every line; Many people have learned to ignore side columns; On a phone all of it falls below the text. Only the line "Part 3 of 5" stays above the title; Somebody has to keep the related pieces good
 - Seen in: Smashing Magazine, NPR, Many WordPress themes
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/article-with-sidebar.html (add `?state=short`, `?state=signed-up`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/article-with-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/article-with-sidebar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/article-pages/article-with-sidebar.html (add `?state=short`, `?state=signed-up`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-pages/previews/article-with-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-pages/previews/article-with-sidebar-phone.jpg)
 
 ## Anatomy
 
@@ -85,12 +85,12 @@ Under 860 px one line above the title says "Part 3 of 5: Running a sale" and jum
 
 ## Also consider
 
-- [Single-column article](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/single-column-article.md): Title, picture and text in one centred column, with nothing beside them.
-- [Lesson pages](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages.md): Follow one lesson, try it out, and move on once I have got it.
-- [Blog and news front pages](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages.md): See what is new and pick something worth reading.
-- [Article with sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/article-with-sticky-contents.md): A list of the headings stays beside the text and marks the part you are reading.
-- Alternative to [Related links beside the text](https://mj1618.github.io/handfeel-ui-library/index/types/article-cards/related-links.md) in Article cards, lists and related articles: A short list of titles in the side column, and one link between two paragraphs.
-- Alternative to [Next in the series](https://mj1618.github.io/handfeel-ui-library/index/types/article-cards/next-in-the-series.md) in Article cards, lists and related articles: Part 3 of 5 stands above the text; previous and next part stand below it.
+- [Single-column article](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/single-column-article.md): Title, picture and text in one centred column, with nothing beside them.
+- [Lesson pages](https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages.md): Follow one lesson, try it out, and move on once I have got it.
+- [Blog and news front pages](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages.md): See what is new and pick something worth reading.
+- [Article with sticky table of contents](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/article-with-sticky-contents.md): A list of the headings stays beside the text and marks the part you are reading.
+- Alternative to [Related links beside the text](https://mj1618.github.io/handfeel-ux-library/index/types/article-cards/related-links.md) in Article cards, lists and related articles: A short list of titles in the side column, and one link between two paragraphs.
+- Alternative to [Next in the series](https://mj1618.github.io/handfeel-ux-library/index/types/article-cards/next-in-the-series.md) in Article cards, lists and related articles: Part 3 of 5 stands above the text; previous and next part stand below it.
 
 ## Tested by agents, not by people
 

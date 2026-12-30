@@ -3,7 +3,7 @@
 
 Drag categories into one another; the menu beside it shows what customers will see.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shared-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, help centres and accounts with two or three levels, above all when the tree is also a menu
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A whole branch moves in one go; You see the menu before anybody else does; Nothing goes live until you publish
 - Costs: Dragging far in a long tree is slow; Move to is needed as well; Publishing is one more press after every round of changes; Each thing has one place only
 - Seen in: Adobe Commerce, WordPress (parent field)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/category-tree-editor.html (add `?state=moving`, `?state=changed`, `?state=deleting`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/previews/category-tree-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/shared-lists/previews/category-tree-editor-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/shared-lists/category-tree-editor.html (add `?state=moving`, `?state=changed`, `?state=deleting`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/shared-lists/previews/category-tree-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/shared-lists/previews/category-tree-editor-phone.jpg)
 
 ## Anatomy
 
@@ -78,15 +78,15 @@ No dragging: the more menu, with the name of the category on top, has Move to, M
 
 ## The same job elsewhere
 
-- phone: Choose the new parent from a searchable list instead of dragging. See [Move-to dialog](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/pick-a-new-place.md) in Trees and reordering: Choose the new folder in a dialog, with recent ones first and the full path shown.
+- phone: Choose the new parent from a searchable list instead of dragging. See [Move-to dialog](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/pick-a-new-place.md) in Trees and reordering: Choose the new folder in a dialog, with recent ones first and the full path shown.
 - tablet: Drag by the handle with a finger; the menu preview sits below in portrait.
-- desktop: The bare list with drag and drop, without counts, menu and publishing. See [Nested drag-and-drop list](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/nested-drag.md) in Trees and reordering: Drag up or down to change the order, and right to put a row inside the one above.
+- desktop: The bare list with drag and drop, without counts, menu and publishing. See [Nested drag-and-drop list](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/nested-drag.md) in Trees and reordering: Drag up or down to change the order, and right to put a row inside the one above.
 
 ## Also consider
 
-- [Category list with side form](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/category-list-side-form.md): The list on the left, one small form beside it to add a category or edit the chosen one.
-- [Tag groups](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/tag-groups.md): Tags sorted into groups such as Material and Room, each with a rule: one or several per product.
-- [Nested drag-and-drop list](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/nested-drag.md) in Trees and reordering: Drag up or down to change the order, and right to put a row inside the one above.
+- [Category list with side form](https://mj1618.github.io/handfeel-ux-library/index/types/shared-lists/category-list-side-form.md): The list on the left, one small form beside it to add a category or edit the chosen one.
+- [Tag groups](https://mj1618.github.io/handfeel-ux-library/index/types/shared-lists/tag-groups.md): Tags sorted into groups such as Material and Room, each with a rule: one or several per product.
+- [Nested drag-and-drop list](https://mj1618.github.io/handfeel-ux-library/index/types/trees-reordering/nested-drag.md) in Trees and reordering: Drag up or down to change the order, and right to put a row inside the one above.
 
 ## Tested by agents, not by people
 

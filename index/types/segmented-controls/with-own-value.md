@@ -3,7 +3,7 @@
 
 Usual values are one click; “Custom” turns into a field for any other.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls.md
 Rebuild it with the product's own components. 
 
 - Best for: Payment terms, reminders, durations, discounts, tips and zoom, where three values cover most people.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No typing for most people, and no dead end for the rest; The presets show what a normal value is; The answer is always in one place, typed or not
 - Costs: Limits, errors and the unit must fit in a small part; You need to know which values people really choose; Custom takes a second step, and once it holds a value, changing it from a preset takes one click more
 - Seen in: Square, Figma
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/with-own-value.html (add `?state=custom`, `?state=invalid`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/with-own-value.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/with-own-value-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/segmented-controls/with-own-value.html (add `?state=custom`, `?state=invalid`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/segmented-controls/previews/with-own-value.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/segmented-controls/previews/with-own-value-phone.jpg)
 
 ## Anatomy
 
@@ -77,16 +77,16 @@ Four parts across the full width, the last a little wider, 44 px high. The field
 ## The same job elsewhere
 
 - phone: The same row, with the number keyboard for Custom.
-- watch: Three large presets, and the crown to turn to any other value. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/)
+- watch: Three large presets, and the crown to turn to any other value. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/)
 - kiosk: Large preset buttons, and Custom opens a number pad on the screen.
 - voice: “Due in 45 days”: any value is as easy as a preset. Read the date back.
 
 ## Also consider
 
-- [Single-select segmented control](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/choose-one-view.md): All choices sit in one row; click one and the view changes at once.
-- [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
-- [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md): Let someone pick one thing, or a few, from a list.
-- Alternative to [Amount or percent field](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/amount-or-percent.md) in Number, money and slider fields: One field with a $ and % switch that always shows the other value.
+- [Single-select segmented control](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls/choose-one-view.md): All choices sit in one row; click one and the view changes at once.
+- [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
+- [Selects](https://mj1618.github.io/handfeel-ux-library/index/types/selects.md): Let someone pick one thing, or a few, from a list.
+- Alternative to [Amount or percent field](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/amount-or-percent.md) in Number, money and slider fields: One field with a $ and % switch that always shows the other value.
 
 ## Tested by agents, not by people
 

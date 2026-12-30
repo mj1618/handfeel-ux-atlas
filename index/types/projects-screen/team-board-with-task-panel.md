@@ -3,7 +3,7 @@
 
 Tasks as cards in status columns; the one you press opens beside the board.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams of 3 to 20 who share one project and look at it every day
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Everybody sees the same state of things, and what is stuck; The board stays in view while you read, comment or change a date; A stuck task says who has to act and lets you remind them
 - Costs: Board and panel need about 1,200 px next to each other; Warns about the next task one at a time, but never says whether the end date still works; Shows no hours, so a task can go to somebody who is already full; Only true if people move their cards
 - Seen in: Asana boards (cards with date, person and subtasks), Linear boards (board and list of the same issues), Trello, Jira
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/team-board-with-task-panel.html (add `?state=board-only`, `?state=filtered`, `?state=list`, `?state=empty`, `?state=loading`, `?state=not-loaded`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/previews/team-board-with-task-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/previews/team-board-with-task-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/projects-screen/team-board-with-task-panel.html (add `?state=board-only`, `?state=filtered`, `?state=list`, `?state=empty`, `?state=loading`, `?state=not-loaded`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/projects-screen/previews/team-board-with-task-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/projects-screen/previews/team-board-with-task-panel-phone.jpg)
 
 ## Anatomy
 
@@ -88,19 +88,19 @@ One column at a time, chosen with tabs that show the counts. No dragging: the me
 
 ## The same job elsewhere
 
-- phone: Tabs choose the column, a button on the card sends it on, the task opens full screen. See [Mobile board, one column at a time](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/one-column-at-a-time.md) in Kanban boards: Tabs pick one column. Each card has a button that sends it to the next.
-- tablet: Board in landscape with the task sliding over the right half; cards are dragged with a finger. See [Board on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/kanban-on-tablet/)
-- tv: The board on the wall for the daily meeting, one card in charge at a time. See [Board on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/kanban-on-tv/)
-- watch: Only my cards, one per screen, with “move on” as the one action. See [Board on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/kanban-on-watch/component.json): Your own cards, one per screen: send each to the next column with one press, or say it is stuck. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/kanban-on-watch/)
+- phone: Tabs choose the column, a button on the card sends it on, the task opens full screen. See [Mobile board, one column at a time](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/one-column-at-a-time.md) in Kanban boards: Tabs pick one column. Each card has a button that sends it to the next.
+- tablet: Board in landscape with the task sliding over the right half; cards are dragged with a finger. See [Board on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/kanban-on-tablet/)
+- tv: The board on the wall for the daily meeting, one card in charge at a time. See [Board on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/kanban-on-tv/)
+- watch: Only my cards, one per screen, with “move on” as the one action. See [Board on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/kanban-on-watch/component.json): Your own cards, one per screen: send each to the next column with one press, or say it is stuck. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/kanban-on-watch/)
 
 ## Also consider
 
-- [Kanban board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
-- [Swimlane board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/rows-by-person.md) in Kanban boards: Statuses across, people down. Drop a card in another row to give it to them.
-- [Task list with a details panel](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/task-list-with-details-panel.md) in Project home pages: The project opens on its open tasks. A side panel holds purpose, status, plan and files.
-- [My tasks with calendar](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/my-tasks-with-calendar.md): Your tasks from every project, next to today’s calendar, with the free hours added up.
-- [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
-- Alternative to [Task list with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/list-with-detail-panel.md) in Task lists and task pages: The list stays on the left; the task you pick opens beside it, ready to edit.
+- [Kanban board](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
+- [Swimlane board](https://mj1618.github.io/handfeel-ux-library/index/types/kanban/rows-by-person.md) in Kanban boards: Statuses across, people down. Drop a card in another row to give it to them.
+- [Task list with a details panel](https://mj1618.github.io/handfeel-ux-library/index/types/project-home-pages/task-list-with-details-panel.md) in Project home pages: The project opens on its open tasks. A side panel holds purpose, status, plan and files.
+- [My tasks with calendar](https://mj1618.github.io/handfeel-ux-library/index/types/projects-screen/my-tasks-with-calendar.md): Your tasks from every project, next to today’s calendar, with the free hours added up.
+- [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- Alternative to [Task list with detail panel](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/list-with-detail-panel.md) in Task lists and task pages: The list stays on the left; the task you pick opens beside it, ready to edit.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Queue, conversation and order side by side; an exchange or refund goes out with the reply.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams of 2 to 30 at a shop or service who answer email, forms and chat for most of the day
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Reply and refund cannot drift apart: one press does both; The next customer is one press away; You see at once that a colleague is already writing
 - Costs: Three columns need about 1100 px. On a phone the order sits behind a tab; The order actions must be connected to the shop; Little room for cases with many steps
 - Seen in: Zendesk, Gorgias, HubSpot, Teamwork Desk
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/help-desk-screen/three-pane-agent-workspace.html (add `?state=fix-with-reply`, `?state=colleague-on-it`, `?state=known-delay`, `?state=shop-not-answering`, `?state=all-answered`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/help-desk-screen/previews/three-pane-agent-workspace.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/help-desk-screen/previews/three-pane-agent-workspace-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/help-desk-screen/three-pane-agent-workspace.html (add `?state=fix-with-reply`, `?state=colleague-on-it`, `?state=known-delay`, `?state=shop-not-answering`, `?state=all-answered`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/help-desk-screen/previews/three-pane-agent-workspace.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/help-desk-screen/previews/three-pane-agent-workspace-phone.jpg)
 
 ## Anatomy
 
@@ -81,20 +81,20 @@ The queue is a page of its own. A ticket opens over it with a back button and tw
 
 ## The same job elsewhere
 
-- phone: The queue as a list. Swipe a row to take it or put it away, and answer in full screen. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/)
-- tablet: Queue and conversation side by side, the order slides in from the right. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/mail-inbox-on-tablet/)
-- watch: Only what is about to be late, with Take it and Pass on. See [Inbox on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/)
+- phone: The queue as a list. Swipe a row to take it or put it away, and answer in full screen. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/two-stage-swipe-triage/)
+- tablet: Queue and conversation side by side, the order slides in from the right. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/mail-inbox-on-tablet/)
+- watch: Only what is about to be late, with Take it and Pass on. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/mail-inbox-on-watch/)
 
 ## Also consider
 
-- [Full ticket page](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/full-ticket-page.md): One case fills the page: open tasks on top, then the whole history, with details beside it.
-- [AI draft approval queue](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/ai-draft-approval-queue.md): The AI has written the answers; you check each one beside its message and sources, then send.
-- [Three-pane support inbox](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/three-pane-support-inbox.md) in Support inboxes and tickets: Waiting tickets at the left, the conversation in the middle, customer and order at the right.
-- [Auto-assigned next ticket](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/auto-assigned-next-ticket.md) in Support inboxes and tickets: No list to choose from: the most urgent ticket opens by itself, then the next one.
-- [Three-pane layout](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/three-panes.md) in List with detail and split views: Folders, then the list, then the item, all side by side.
-- Alternative to [Live chat console](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/live-chat-console.md): Up to four chats side by side, each with its own reply box and a clock for who waits.
-- Alternative to [Clinical visit workspace](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen/clinical-visit-workspace.md) in Health app screens: Patient facts on the left, today’s note in the middle, tests and next visits on the right.
-- Alternative to [Phone support call screen](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/phone-support-call-screen.md): Who is calling, why they probably call, what to say, and notes to type while you talk.
+- [Full ticket page](https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen/full-ticket-page.md): One case fills the page: open tasks on top, then the whole history, with details beside it.
+- [AI draft approval queue](https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen/ai-draft-approval-queue.md): The AI has written the answers; you check each one beside its message and sources, then send.
+- [Three-pane support inbox](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/three-pane-support-inbox.md) in Support inboxes and tickets: Waiting tickets at the left, the conversation in the middle, customer and order at the right.
+- [Auto-assigned next ticket](https://mj1618.github.io/handfeel-ux-library/index/types/support-inboxes/auto-assigned-next-ticket.md) in Support inboxes and tickets: No list to choose from: the most urgent ticket opens by itself, then the next one.
+- [Three-pane layout](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/three-panes.md) in List with detail and split views: Folders, then the list, then the item, all side by side.
+- Alternative to [Live chat console](https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen/live-chat-console.md): Up to four chats side by side, each with its own reply box and a clock for who waits.
+- Alternative to [Clinical visit workspace](https://mj1618.github.io/handfeel-ux-library/index/types/health-screen/clinical-visit-workspace.md) in Health app screens: Patient facts on the left, today’s note in the middle, tests and next visits on the right.
+- Alternative to [Phone support call screen](https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen/phone-support-call-screen.md): Who is calling, why they probably call, what to say, and notes to type while you talk.
 
 ## Tested by agents, not by people
 

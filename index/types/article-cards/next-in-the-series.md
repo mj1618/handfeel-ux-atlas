@@ -3,7 +3,7 @@
 
 Part 3 of 5 stands above the text; previous and next part stand below it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/article-cards.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/article-cards.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Courses, guides in parts, tutorials and stories told over some weeks
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One clear next step; People who land in part 3 find part 1; Shows how much is left
 - Costs: A long series scares people off; The order has to be kept right when a part is added
 - Seen in: DEV: posts with the name of a series, GOV.UK: "Part of" above each step, WordPress: previous and next post with titles
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/article-cards/next-in-the-series.html (add `?state=first-part`, `?state=last-part`, `?state=next-not-out`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-cards/previews/next-in-the-series.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-cards/previews/next-in-the-series-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/article-cards/next-in-the-series.html (add `?state=first-part`, `?state=last-part`, `?state=next-not-out`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-cards/previews/next-in-the-series.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/article-cards/previews/next-in-the-series-phone.jpg)
 
 ## Anatomy
 
@@ -75,6 +75,6 @@ The list is closed. Next stands above previous, both full width.
 
 ## Also consider
 
-- [Related articles at the end](https://mj1618.github.io/handfeel-ui-library/index/types/article-cards/related-articles.md): Three cards after the last line of an article, each with the reason why it is there.
-- [Lesson pages](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages.md): Follow one lesson, try it out, and move on once I have got it.
-- [Article with sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/article-with-sidebar.md) in Article and blog post pages: A side column shows the series, related articles, a sign-up and the author.
+- [Related articles at the end](https://mj1618.github.io/handfeel-ux-library/index/types/article-cards/related-articles.md): Three cards after the last line of an article, each with the reason why it is there.
+- [Lesson pages](https://mj1618.github.io/handfeel-ux-library/index/types/lesson-pages.md): Follow one lesson, try it out, and move on once I have got it.
+- [Article with sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/article-with-sidebar.md) in Article and blog post pages: A side column shows the series, related articles, a sign-up and the author.

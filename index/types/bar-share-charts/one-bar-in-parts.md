@@ -3,7 +3,7 @@
 
 One long bar is the whole; its coloured parts show the shares, listed below.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to five parts of one total: channels, payment methods, plans, kinds of ticket, where the money went.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The whole and its parts at one glance; Needs little height, so it fits in a card or a table row; The list gives exact shares and amounts without hover
 - Costs: Parts of similar size are hard to rank by eye; More than five parts turn into confetti; A tiny part is only a sliver; On a phone the change on last year needs a touch per part
 - Seen in: PostHog (proportion bar, donut), Pipedrive (pie chart)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/one-bar-in-parts.html (add `?state=one-part-pressed`, `?state=everything-else-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/one-bar-in-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/one-bar-in-parts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/one-bar-in-parts.html (add `?state=one-part-pressed`, `?state=everything-else-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/previews/one-bar-in-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/charts/bar-share-charts/previews/one-bar-in-parts-phone.jpg)
 
 ## Anatomy
 
@@ -75,19 +75,19 @@ The bar stays across the full width at 36 px. Rows are 48 px high and drop the c
 
 - phone: The same bar with the list below; the donut fits a widget.
 - tablet: The bar on top, the orders of the chosen part below.
-- watch: A ring with the largest part and its share in the middle. See [Figures on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/)
+- watch: A ring with the largest part and its share in the middle. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stat-tiles-on-watch/)
 - car: Not a chart: one sentence with the largest part, read out on request.
 - voice: Half came from the online store, a fifth from the shop.
 - tv: The bar with names and shares on it, no list.
 
 ## Also consider
 
-- [Ranked bar chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
-- [Treemap with drill-down](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/blocks-you-enter.md): Larger share, larger block. Press a block to see what is inside it.
-- [Stat with breakdown](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/opens-into-its-parts.md) in Figures and stat tiles: Press a number to see the sum behind it, down to single orders.
-- Alternative to [Grouped and stacked columns](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/parts-of-several-totals.md): One column per total, split into the same few parts, stacked or side by side.
-- Alternative to [Pie and donut chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/pie-and-donut.md): A circle cut into slices: each has its name and share beside it, the total is in the middle.
-- Alternative to [Stacked area chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/stacked-area.md) in Line charts and trends: Coloured bands add up to the total; press a band to put it at the bottom.
+- [Ranked bar chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
+- [Treemap with drill-down](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/blocks-you-enter.md): Larger share, larger block. Press a block to see what is inside it.
+- [Stat with breakdown](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles/opens-into-its-parts.md) in Figures and stat tiles: Press a number to see the sum behind it, down to single orders.
+- Alternative to [Grouped and stacked columns](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/parts-of-several-totals.md): One column per total, split into the same few parts, stacked or side by side.
+- Alternative to [Pie and donut chart](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts/pie-and-donut.md): A circle cut into slices: each has its name and share beside it, the total is in the middle.
+- Alternative to [Stacked area chart](https://mj1618.github.io/handfeel-ux-library/index/types/trend-charts/stacked-area.md) in Line charts and trends: Coloured bands add up to the total; press a band to put it at the bottom.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Each project is one picture with a handle; drag it to see the old state.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Builders, landscapers, restorers, cleaners, dentists and anyone else who changes what is there.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The proof is seen in a second, without reading; Shows ordinary starting points, so visitors recognise their own; Dragging keeps people looking; Cost, time and changes stand under each pair, so little has to be opened
 - Costs: Needs a picture before work starts, from a marked spot; New buildings and products have no “before”; Tempts people to make the old picture look worse than it was; Hides everything that is not visible, such as heating or a kept budget
 - Seen in: Block Renovation (before, work done, after, cost, time), CRD Design Build (labelled pairs)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/before-and-after-gallery.html (add `?state=side-by-side`, `?state=project-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/before-and-after-gallery.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/before-and-after-gallery-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-pages/before-and-after-gallery.html (add `?state=side-by-side`, `?state=project-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-pages/previews/before-and-after-gallery.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-pages/previews/before-and-after-gallery-phone.jpg)
 
 ## Anatomy
 
@@ -85,10 +85,10 @@ Pictures are square, from edge to edge, and one below the other. Side by side be
 
 ## Also consider
 
-- [Selected case studies](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/selected-case-studies.md): Three to five projects told in full on the page, each beside a large picture.
-- [Project thumbnail grid](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/project-thumbnail-grid.md): All projects as pictures of one size, each opening its own page.
-- [Request a quote page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/request-a-quote-page.md) in Small business website pages: Two questions and a photo. It says the usual cost and by when you get a price.
-- Alternative to [Before and after comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
+- [Selected case studies](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages/selected-case-studies.md): Three to five projects told in full on the page, each beside a large picture.
+- [Project thumbnail grid](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages/project-thumbnail-grid.md): All projects as pictures of one size, each opening its own page.
+- [Request a quote page](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/request-a-quote-page.md) in Small business website pages: Two questions and a photo. It says the usual cost and by when you get a price.
+- Alternative to [Before and after comparison](https://mj1618.github.io/handfeel-ux-library/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
 
 ## Tested by agents, not by people
 

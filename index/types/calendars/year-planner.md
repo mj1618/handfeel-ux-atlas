@@ -3,7 +3,7 @@
 
 Twelve months in twelve rows, with a bar for everything that lasts days or weeks.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/calendars.md
 Rebuild it with the product's own components. 
 
 - Best for: Leave, projects, school terms, campaigns, seasons and maintenance.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Free weeks and clashes in the whole year show at once; Works like the wall planner people already know; Dragging sets days and moves bars, and gives the working days straight away
 - Costs: Short bars have no room for a name; Says nothing about times; On a phone the bars have no words at all
 - Seen in: Teamup, Google Calendar
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/year-planner.html (add `?state=free-time`, `?state=days-chosen`, `?state=month-open`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/year-planner.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/year-planner-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendars/year-planner.html (add `?state=free-time`, `?state=days-chosen`, `?state=month-open`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendars/previews/year-planner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/calendar-booking/calendars/previews/year-planner-phone.jpg)
 
 ## Anatomy
 
@@ -89,14 +89,14 @@ One strip per month with marks at 1, 8, 15, 22 and 29, and bars without words. T
 
 ## Also consider
 
-- [Month view](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/month-at-a-glance.md): Four to six weeks as a grid of days, with the names of events in each day.
-- [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ui-library/index/types/gantt.md): Plan work over weeks and months, see what a change does, and tell people honestly where it stands.
-- [Leave and absence](https://mj1618.github.io/handfeel-ui-library/index/types/leave.md): Ask for time off, answer requests, and see who is away.
-- [Team and resource planners](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
-- [Year calendar leave planner](https://mj1618.github.io/handfeel-ui-library/index/types/leave/year-calendar-leave-planner.md) in Leave and absence: The whole year on one page: drag over days, add several leaves, request them together.
-- Alternative to [Recurrence editor with date preview](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/repeats-as-dates.md) in Event forms and repeats: Set how often it repeats and see every real date beside it. Fix the odd one right there.
-- Alternative to [Team absence calendar](https://mj1618.github.io/handfeel-ui-library/index/types/leave/team-absence-calendar.md) in Leave and absence: A row per person across four weeks, with a bar when they are away. Or a list by day.
-- Alternative to [Room and resource timeline](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/stays-across-weeks.md) in Team and resource planners: Rooms or vehicles as rows and days across. Each booking is a bar from the day it starts to the day it ends.
+- [Month view](https://mj1618.github.io/handfeel-ux-library/index/types/calendars/month-at-a-glance.md): Four to six weeks as a grid of days, with the names of events in each day.
+- [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-library/index/types/gantt.md): Plan work over weeks and months, see what a change does, and tell people honestly where it stands.
+- [Leave and absence](https://mj1618.github.io/handfeel-ux-library/index/types/leave.md): Ask for time off, answer requests, and see who is away.
+- [Team and resource planners](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
+- [Year calendar leave planner](https://mj1618.github.io/handfeel-ux-library/index/types/leave/year-calendar-leave-planner.md) in Leave and absence: The whole year on one page: drag over days, add several leaves, request them together.
+- Alternative to [Recurrence editor with date preview](https://mj1618.github.io/handfeel-ux-library/index/types/event-editors/repeats-as-dates.md) in Event forms and repeats: Set how often it repeats and see every real date beside it. Fix the odd one right there.
+- Alternative to [Team absence calendar](https://mj1618.github.io/handfeel-ux-library/index/types/leave/team-absence-calendar.md) in Leave and absence: A row per person across four weeks, with a bar when they are away. Or a list by day.
+- Alternative to [Room and resource timeline](https://mj1618.github.io/handfeel-ux-library/index/types/team-schedulers/stays-across-weeks.md) in Team and resource planners: Rooms or vehicles as rows and days across. Each booking is a bar from the day it starts to the day it ends.
 
 ## Tested by agents, not by people
 

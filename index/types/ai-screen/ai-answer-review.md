@@ -3,7 +3,7 @@
 
 What the chatbot could not answer last week, by topic; write the answer once and try it on those questions.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Anybody who runs a chatbot for customers and wants it to get better each week
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Work starts at what most people asked; The answer is tried on real questions before it goes live; Says why it failed, so the right thing is mended
 - Costs: Grouping questions by topic is itself a guess; Somebody must own it every week; It misses confident wrong answers that nobody reported
 - Seen in: HubSpot, Intercom Fin
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/ai-screen/ai-answer-review.html (add `?state=tried`, `?state=live`, `?state=pages-disagree`, `?state=marked-wrong`, `?state=no-draft`, `?state=conversation`, `?state=all-answered`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/ai-screen/previews/ai-answer-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/ai-screen/previews/ai-answer-review-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/ai-screen/ai-answer-review.html (add `?state=tried`, `?state=live`, `?state=pages-disagree`, `?state=marked-wrong`, `?state=no-draft`, `?state=conversation`, `?state=all-answered`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/ai-screen/previews/ai-answer-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/ai-screen/previews/ai-answer-review-phone.jpg)
 
 ## Anatomy
 
@@ -79,15 +79,15 @@ Figures and topics are one page, a topic is the next one with Back. The answer b
 
 ## The same job elsewhere
 
-- phone: Topics, then one topic. See [List and detail on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/list-and-detail-on-phone/)
-- tablet: Topics and answer side by side. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/)
-- tv: Only the three figures and the longest topics. See [Dashboards on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/dashboards-on-tv/component.json): Three dashboards take turns on the wall; the remote turns back or stops one, and an alarm stays on all of them. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/dashboards-on-tv/)
+- phone: Topics, then one topic. See [List and detail on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/component.json): Open one, then swipe sideways to the next. Hold a row to look without opening, and go back to where you ended. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/list-and-detail-on-phone/)
+- tablet: Topics and answer side by side. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/)
+- tv: Only the three figures and the longest topics. See [Dashboards on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/dashboards-on-tv/component.json): Three dashboards take turns on the wall; the remote turns back or stops one, and an alarm stays on all of them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/dashboards-on-tv/)
 
 ## Also consider
 
-- [AI assistant builder with test chat](https://mj1618.github.io/handfeel-ui-library/index/types/ai-screen/ai-assistant-builder.md): Set up a chatbot at the left and talk to it at the right; a wrong answer is corrected on the spot.
-- [AI draft approval queue](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/ai-draft-approval-queue.md) in Help desk pages: The AI has written the answers; you check each one beside its message and sources, then send.
-- [Support manager dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/support-manager-dashboard.md) in Help desk pages: Who waits too long, what everybody writes about, and who has too much, with a button for each.
-- [Rule test on past records](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
-- [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
-- Alternative to [AI visit note review](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen/ai-visit-note-review.md) in Health app screens: An AI drafts the note from the recording; press a sentence to see the words it came from.
+- [AI assistant builder with test chat](https://mj1618.github.io/handfeel-ux-library/index/types/ai-screen/ai-assistant-builder.md): Set up a chatbot at the left and talk to it at the right; a wrong answer is corrected on the spot.
+- [AI draft approval queue](https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen/ai-draft-approval-queue.md) in Help desk pages: The AI has written the answers; you check each one beside its message and sources, then send.
+- [Support manager dashboard](https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen/support-manager-dashboard.md) in Help desk pages: Who waits too long, what everybody writes about, and who has too much, with a button for each.
+- [Rule test on past records](https://mj1618.github.io/handfeel-ux-library/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
+- [Work queues and triage](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- Alternative to [AI visit note review](https://mj1618.github.io/handfeel-ux-library/index/types/health-screen/ai-visit-note-review.md) in Health app screens: An AI drafts the note from the recording; press a sentence to see the words it came from.

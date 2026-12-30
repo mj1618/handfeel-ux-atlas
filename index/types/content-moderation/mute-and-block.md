@@ -3,7 +3,7 @@
 
 Hide words, people or threads for yourself, and see all of it in one list.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/content-moderation.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/content-moderation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Feeds, forums, chats and comments with many strangers.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Works at once, without anybody’s decision; Ends by itself after the time you choose; One place to bring everything back
 - Costs: The post stays there for everybody else; A muted word hides good posts too; Real abuse may never be reported
 - Seen in: Mastodon, GitHub
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/content-moderation/mute-and-block.html (add `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/content-moderation/previews/mute-and-block.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/content-moderation/previews/mute-and-block-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/content-moderation/mute-and-block.html (add `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/content-moderation/previews/mute-and-block.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/content-moderation/previews/mute-and-block-phone.jpg)
 
 ## Anatomy
 
@@ -72,7 +72,7 @@ First the list, then the thread. In a product they are two pages: Settings, and 
 
 ## Also consider
 
-- [Report dialog](https://mj1618.github.io/handfeel-ui-library/index/types/content-moderation/report-dialog.md): Report in the post’s menu: choose a reason, send, and hide or block at once.
-- [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
-- [Dismiss with scope](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/no-with-a-scope.md) in Work queues and triage: Press No thanks, then choose how far it goes: this time, until October, or always.
-- Alternative to [Mute or leave a conversation](https://mj1618.github.io/handfeel-ui-library/index/types/conversation-tools/mute-or-leave.md) in Search, pins and files of a conversation: The bell in the chat: every message, only mentions, mute for a time, or leave.
+- [Report dialog](https://mj1618.github.io/handfeel-ux-library/index/types/content-moderation/report-dialog.md): Report in the post’s menu: choose a reason, send, and hide or block at once.
+- [Notification preferences](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
+- [Dismiss with scope](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/no-with-a-scope.md) in Work queues and triage: Press No thanks, then choose how far it goes: this time, until October, or always.
+- Alternative to [Mute or leave a conversation](https://mj1618.github.io/handfeel-ux-library/index/types/conversation-tools/mute-or-leave.md) in Search, pins and files of a conversation: The bell in the chat: every message, only mentions, mute for a time, or leave.

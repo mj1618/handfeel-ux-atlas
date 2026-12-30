@@ -3,7 +3,7 @@
 
 Every service with its time and price. Add one or more, see the total, then pick a time.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Salons, clinics, garages, studios and cleaners with fixed prices
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nobody has to call to ask what it costs; Several services in one visit, with one total and one time; Shows the whole range at a glance
 - Costs: Prices must be kept right, or people feel cheated; A long list is hard for somebody who does not know the terms; Little warmth: looks like a menu, not like a place
 - Seen in: Fresha (services first, several in one appointment, total before confirming), Square Appointments (service, staff, time)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/service-and-price-list-page.html (add `?state=two-chosen`, `?state=not-at-this-salon`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/previews/service-and-price-list-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/local-business-pages/previews/service-and-price-list-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/local-business-pages/service-and-price-list-page.html (add `?state=two-chosen`, `?state=not-at-this-salon`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/local-business-pages/previews/service-and-price-list-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/local-business-pages/previews/service-and-price-list-page-phone.jpg)
 
 ## Anatomy
 
@@ -87,12 +87,12 @@ One column. The settings stand on top, the strip sticks under the header. In a r
 
 ## Also consider
 
-- [Booking calendar on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/booking-first-page.md): The next free times are on the first screen. Press one, add name and mobile, done.
-- [Request a quote page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/request-a-quote-page.md): Two questions and a photo. It says the usual cost and by when you get a price.
-- [Menu with sticky categories](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/menu-with-sticky-categories.md) in Product lists and shop filters: Everything on one page in groups. A bar of group names stays on top and jumps.
-- [Service, staff, then time](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/what-who-when.md) in Booking pages and time slots: Choose the service, then the person, then a time that fits both.
-- Alternative to [Opening hours and address first](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/visit-information-first.md): The headline says open or closed. Address, directions and phone are right under it.
-- Alternative to [Services with prices](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/services-with-prices.md) in Services sections and pages: Each service with what is in it, what is not and its price; add some and see the total.
+- [Booking calendar on the home page](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/booking-first-page.md): The next free times are on the first screen. Press one, add name and mobile, done.
+- [Request a quote page](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/request-a-quote-page.md): Two questions and a photo. It says the usual cost and by when you get a price.
+- [Menu with sticky categories](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings/menu-with-sticky-categories.md) in Product lists and shop filters: Everything on one page in groups. A bar of group names stays on top and jumps.
+- [Service, staff, then time](https://mj1618.github.io/handfeel-ux-library/index/types/slot-pickers/what-who-when.md) in Booking pages and time slots: Choose the service, then the person, then a time that fits both.
+- Alternative to [Opening hours and address first](https://mj1618.github.io/handfeel-ux-library/index/types/local-business-pages/visit-information-first.md): The headline says open or closed. Address, directions and phone are right under it.
+- Alternative to [Services with prices](https://mj1618.github.io/handfeel-ux-library/index/types/services-pages/services-with-prices.md) in Services sections and pages: Each service with what is in it, what is not and its price; add some and see the total.
 
 ## Tested by agents, not by people
 

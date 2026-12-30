@@ -3,15 +3,15 @@
 
 Use the product without an account. Enter an email to save your work.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/sign-up.md
 Rebuild it with the product's own components. 
 
 - Best for: Editors, invoice makers, planners, calculators and baskets: tools that are useful in a minute
 - Avoid when: Nothing works without the person's own data, or each try costs you real money
 - Gains: The product explains itself; One field, asked at the moment it makes sense; Nobody fills in a form for something they do not want
 - Costs: You need a version that works without an account; The work is in one browser until it is kept, and you have to say so; Adding it to an account that exists needs a trip to the mailbox; Says nothing about colleagues who are here already
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/after-the-first-use.html (add `?state=save-prompt`, `?state=exists`, `?state=kept`, `?state=nothing-yet`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/after-the-first-use.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/after-the-first-use-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/sign-up/after-the-first-use.html (add `?state=save-prompt`, `?state=exists`, `?state=kept`, `?state=nothing-yet`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-up/previews/after-the-first-use.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/sign-up/previews/after-the-first-use-phone.jpg)
 
 ## Anatomy
 
@@ -85,12 +85,12 @@ Each line becomes two rows: the item, then quantity, price, amount and remove. T
 
 ## Also consider
 
-- [Single-page sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/one-short-form.md): Email, password and one button. Everything else is asked later.
-- [Email-only sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/email-only.md): Type your email, open the link we send, and you are in. No password.
-- [Sample data state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/example-filled-in.md) in Empty states: Fills the page with marked sample data until the first real data arrives.
-- Alternative to [Continue as guest (guest checkout)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls/continue-as-guest.md) in Sign in to continue and guest access: Guest and sign-in side by side. The account is offered when the order is done.
-- Alternative to [Sign-in asked at the action (inline)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls/asked-at-the-action.md) in Sign in to continue and guest access: Everything is open. Press Save or Post, and one email field opens right under it.
-- Alternative to [Interactive demo landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/interactive-demo-landing-page.md) in Landing pages: The first screen is a working tool you can use without an account.
+- [Single-page sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/one-short-form.md): Email, password and one button. Everything else is asked later.
+- [Email-only sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up/email-only.md): Type your email, open the link we send, and you are in. No password.
+- [Sample data state](https://mj1618.github.io/handfeel-ux-library/index/types/empty-states/example-filled-in.md) in Empty states: Fills the page with marked sample data until the first real data arrives.
+- Alternative to [Continue as guest (guest checkout)](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls/continue-as-guest.md) in Sign in to continue and guest access: Guest and sign-in side by side. The account is offered when the order is done.
+- Alternative to [Sign-in asked at the action (inline)](https://mj1618.github.io/handfeel-ux-library/index/types/sign-in-walls/asked-at-the-action.md) in Sign in to continue and guest access: Everything is open. Press Save or Post, and one email field opens right under it.
+- Alternative to [Interactive demo landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-pages/interactive-demo-landing-page.md) in Landing pages: The first screen is a working tool you can use without an account.
 
 ## Tested by agents, not by people
 

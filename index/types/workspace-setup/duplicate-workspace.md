@@ -3,7 +3,7 @@
 
 Tick what to take from an existing workspace; its records stay behind.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/workspace-setup.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/workspace-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Groups, agencies and accountants who open a new space every few weeks, and test copies.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: An hour of settings done in ten seconds; Says before what comes along and what stays; Automations arrive switched off, so nothing is sent by accident
 - Costs: Old mistakes are copied too; The copies drift apart afterwards; Connections and passwords can never be copied
 - Seen in: Microsoft Teams (from another team), Power Platform (customisations only), Square (item library from another location)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/workspace-setup/duplicate-workspace.html (add `?state=with-people`, `?state=small-source`, `?state=name-used`, `?state=copying`, `?state=part-failed`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/workspace-setup/previews/duplicate-workspace.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/workspace-setup/previews/duplicate-workspace-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/onboarding/workspace-setup/duplicate-workspace.html (add `?state=with-people`, `?state=small-source`, `?state=name-used`, `?state=copying`, `?state=part-failed`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/onboarding/workspace-setup/previews/duplicate-workspace.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/onboarding/workspace-setup/previews/duplicate-workspace-phone.jpg)
 
 ## Anatomy
 
@@ -82,6 +82,6 @@ One column: source, name, checkboxes, then what it starts with and what stays, t
 
 ## Also consider
 
-- [Template picker](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/choose-a-template.md) in First-run questions and templates: Pick a ready set-up for your trade, look inside first, or start empty.
-- [Create workspace from the switcher](https://mj1618.github.io/handfeel-ui-library/index/types/workspace-setup/create-workspace-dialog.md): Create workspace in the switcher opens a small dialog, then the new space.
-- [Bulk edit branches](https://mj1618.github.io/handfeel-ui-library/index/types/organisation-settings/bulk-edit-branches.md) in Organisation and branch settings: Pick a setting, tick branches, and see now and after before you apply.
+- [Template picker](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/choose-a-template.md) in First-run questions and templates: Pick a ready set-up for your trade, look inside first, or start empty.
+- [Create workspace from the switcher](https://mj1618.github.io/handfeel-ux-library/index/types/workspace-setup/create-workspace-dialog.md): Create workspace in the switcher opens a small dialog, then the new space.
+- [Bulk edit branches](https://mj1618.github.io/handfeel-ux-library/index/types/organisation-settings/bulk-edit-branches.md) in Organisation and branch settings: Pick a setting, tick branches, and see now and after before you apply.

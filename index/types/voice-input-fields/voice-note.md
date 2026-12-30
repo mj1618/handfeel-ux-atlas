@@ -3,7 +3,7 @@
 
 The recording is kept, with the words beside it. Press a sentence to hear it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/voice-input-fields.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Notes on a customer, handovers, interviews and messages where tone matters.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing is lost when words are misheard; Quick to read, and can be searched; Recording works offline
 - Costs: Recordings need storage and rules about who hears them; Others must read or listen, nothing is filled in; People dislike hearing themselves
 - Seen in: Slack audio clips with a transcript, Phone voice memo apps
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/voice-input-fields/voice-note.html (add `?state=empty`, `?state=recording`, `?state=no-words-yet`, `?state=words-failed`, `?state=blocked`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/voice-input-fields/previews/voice-note.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/voice-input-fields/previews/voice-note-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/voice-input-fields/voice-note.html (add `?state=empty`, `?state=recording`, `?state=no-words-yet`, `?state=words-failed`, `?state=blocked`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/voice-input-fields/previews/voice-note.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/voice-input-fields/previews/voice-note-phone.jpg)
 
 ## Anatomy
 
@@ -78,16 +78,16 @@ The recording bar puts its three buttons in a row under the time. Waveform and s
 
 ## The same job elsewhere
 
-- phone: Hold to talk, slide to lock or bin. See [Hold, Slide, Lock Voice Recorder](https://mj1618.github.io/handfeel-ui-library/components/phone/hold-slide-lock-voice-note/component.json): Hold the mic to talk and let go to send, slide left to bin it, or slide up to lock and keep both hands free. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/hold-slide-lock-voice-note/)
-- watch: One press records; words and sound are on the phone. See [Chat on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/message-threads-on-watch/component.json): Opens at the first new message. Turn the crown to read, then answer with a ready phrase, your voice or a thumbs up. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/message-threads-on-watch/)
+- phone: Hold to talk, slide to lock or bin. See [Hold, Slide, Lock Voice Recorder](https://mj1618.github.io/handfeel-ux-library/components/phone/hold-slide-lock-voice-note/component.json): Hold the mic to talk and let go to send, slide left to bin it, or slide up to lock and keep both hands free. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/hold-slide-lock-voice-note/)
+- watch: One press records; words and sound are on the phone. See [Chat on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/message-threads-on-watch/component.json): Opens at the first new message. Turn the crown to read, then answer with a ready phrase, your voice or a thumbs up. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/message-threads-on-watch/)
 - car: Listen to notes as a list while driving, record one between visits.
-- Equivalent to [Quick note over any page](https://mj1618.github.io/handfeel-ui-library/index/types/notes-apps/quick-note.md) in Notes: A small note opens in the corner of any page and remembers what you were looking at.
+- Equivalent to [Quick note over any page](https://mj1618.github.io/handfeel-ux-library/index/types/notes-apps/quick-note.md) in Notes: A small note opens in the corner of any page and remembers what you were looking at.
 
 ## Also consider
 
-- [Live dictation](https://mj1618.github.io/handfeel-ui-library/index/types/voice-input-fields/live-dictation.md): Talk and watch the text appear. Grey words are still a guess, black ones have settled.
-- [Comments and mentions](https://mj1618.github.io/handfeel-ui-library/index/types/comments.md): Say something about one thing, get an answer, and close the matter.
-- [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
-- [Conversations and threads](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
-- Alternative to [Voice to form](https://mj1618.github.io/handfeel-ui-library/index/types/voice-input-fields/speak-then-check.md): Tell it once in your own words. The fields fill in, and you check them before saving.
-- Alternative to [Audio player](https://mj1618.github.io/handfeel-ui-library/index/types/media-players/audio-player.md) in Audio and video players: Play button, time line and time. In a page, on one line in a list, or as a voice message.
+- [Live dictation](https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields/live-dictation.md): Talk and watch the text appear. Grey words are still a guess, black ones have settled.
+- [Comments and mentions](https://mj1618.github.io/handfeel-ux-library/index/types/comments.md): Say something about one thing, get an answer, and close the matter.
+- [Activity and timelines](https://mj1618.github.io/handfeel-ux-library/index/types/timelines.md): Show what has happened to something, and what comes next.
+- [Conversations and threads](https://mj1618.github.io/handfeel-ux-library/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
+- Alternative to [Voice to form](https://mj1618.github.io/handfeel-ux-library/index/types/voice-input-fields/speak-then-check.md): Tell it once in your own words. The fields fill in, and you check them before saving.
+- Alternative to [Audio player](https://mj1618.github.io/handfeel-ux-library/index/types/media-players/audio-player.md) in Audio and video players: Play button, time line and time. In a page, on one line in a list, or as a voice message.

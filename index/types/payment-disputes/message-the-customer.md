@@ -3,7 +3,7 @@
 
 A chat with the customer beside the bank deadline, ending in a letter that withdraws the dispute.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/payment-disputes.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/payment-disputes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Mix-ups and regular customers: "I did not recognise the name on my statement".
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Many mix-ups end without a fight; The customer stays a customer; The messages are proof if it fails
 - Costs: The date keeps running while you wait; Only the customer can withdraw it; Offers can cost the money twice
 - Seen in: PayPal, Shopify, Stripe
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/payment-disputes/message-the-customer.html (add `?state=no-answer`, `?state=withdrawn`, `?state=letter-added`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/payment-disputes/previews/message-the-customer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/payment-disputes/previews/message-the-customer-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/payment-disputes/message-the-customer.html (add `?state=no-answer`, `?state=withdrawn`, `?state=letter-added`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/payment-disputes/previews/message-the-customer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/payment-disputes/previews/message-the-customer-phone.jpg)
 
 ## Anatomy
 
@@ -73,6 +73,6 @@ The date and the next step come first, then the messages, then the reply field. 
 
 ## Also consider
 
-- [Evidence checklist by reason](https://mj1618.github.io/handfeel-ui-library/index/types/payment-disputes/evidence-checklist-by-reason.md): A list of the proof this reason needs, most important first, filled in from the order.
-- [Accept or challenge page](https://mj1618.github.io/handfeel-ui-library/index/types/payment-disputes/accept-or-challenge.md): What the customer says beside what your order shows, then two choices with what each costs.
-- [Refund, exchange or store credit](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/refund-exchange-or-store-credit.md) in Returns and refunds: Three cards side by side show what each way out gives, when, and what it costs.
+- [Evidence checklist by reason](https://mj1618.github.io/handfeel-ux-library/index/types/payment-disputes/evidence-checklist-by-reason.md): A list of the proof this reason needs, most important first, filled in from the order.
+- [Accept or challenge page](https://mj1618.github.io/handfeel-ux-library/index/types/payment-disputes/accept-or-challenge.md): What the customer says beside what your order shows, then two choices with what each costs.
+- [Refund, exchange or store credit](https://mj1618.github.io/handfeel-ux-library/index/types/returns-refunds/refund-exchange-or-store-credit.md) in Returns and refunds: Three cards side by side show what each way out gives, when, and what it costs.

@@ -3,7 +3,7 @@
 
 Press Phone, Tablet or Desktop, or drag the edge, to see the page at that width.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/draft-previews.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/draft-previews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Page builders, theme editors, email editors and every tool where the layout can change
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One frame for every width; Also finds what breaks between two devices; Known from many tools
 - Costs: Only one size at a time; People look at Desktop and forget the rest; A real phone still differs: touch, fonts, browser bars
 - Seen in: Chrome DevTools (device mode), Website builders (breakpoints), Shop themes (theme editors)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/responsive-preview.html (add `?state=tablet`, `?state=desktop`, `?state=table-cut-off`, `?state=fixed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/previews/responsive-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/draft-previews/previews/responsive-preview-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/responsive-preview.html (add `?state=tablet`, `?state=desktop`, `?state=table-cut-off`, `?state=fixed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/previews/responsive-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/draft-previews/previews/responsive-preview-phone.jpg)
 
 ## Anatomy
 
@@ -77,7 +77,7 @@ The switch fills the width. A phone page is shown at about 87%, a desktop page a
 
 ## Also consider
 
-- [Phone and desktop side by side](https://mj1618.github.io/handfeel-ui-library/index/types/draft-previews/phone-and-desktop-together.md): The same draft on a phone and a desktop at once. Both scroll together.
-- [Section-based page builder](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/section-builder.md) in Page builders and publishing: Build a page from ready sections: a list at the left, the page in the middle, settings at the right.
-- [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
-- Alternative to [Theme settings with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/site-settings/theme-settings-live-preview.md) in Website settings and menus: Colours, fonts and header at the left, your real website at the right. It changes as you choose.
+- [Phone and desktop side by side](https://mj1618.github.io/handfeel-ux-library/index/types/draft-previews/phone-and-desktop-together.md): The same draft on a phone and a desktop at once. Both scroll together.
+- [Section-based page builder](https://mj1618.github.io/handfeel-ux-library/index/types/page-builders/section-builder.md) in Page builders and publishing: Build a page from ready sections: a list at the left, the page in the middle, settings at the right.
+- [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-library/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
+- Alternative to [Theme settings with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/site-settings/theme-settings-live-preview.md) in Website settings and menus: Colours, fonts and header at the left, your real website at the right. It changes as you choose.

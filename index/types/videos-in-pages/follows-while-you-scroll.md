@@ -3,7 +3,7 @@
 
 Scroll past a playing video and it goes on in the corner until you close it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/videos-in-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Guides, articles and long product pages where people listen and read at the same time.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody has to choose between film and text; One press leads back to it
 - Costs: Covers a corner of the text; Many people find it pushy if they did not start the film; Two sets of controls to build
 - Seen in: JW Player, YouTube miniplayer, News sites
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/videos-in-pages/follows-while-you-scroll.html (add `?state=start`, `?state=playing`, `?state=ended`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/videos-in-pages/previews/follows-while-you-scroll.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/videos-in-pages/previews/follows-while-you-scroll-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/videos-in-pages/follows-while-you-scroll.html (add `?state=start`, `?state=playing`, `?state=ended`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/videos-in-pages/previews/follows-while-you-scroll.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/videos-in-pages/previews/follows-while-you-scroll-phone.jpg)
 
 ## Anatomy
 
@@ -73,5 +73,5 @@ A bar at the bottom, 8 px from the edges: picture 124 px wide, title and time, t
 
 ## Also consider
 
-- [Video with still picture and play button](https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages/still-with-play-button.md): A chosen picture with a play button and the length; press it and it plays right there.
-- [Player with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-transcript.md) in Video and audio pages: Everything that is said stands beside the video. Search it, press a sentence, hear it.
+- [Video with still picture and play button](https://mj1618.github.io/handfeel-ux-library/index/types/videos-in-pages/still-with-play-button.md): A chosen picture with a play button and the length; press it and it plays right there.
+- [Player with transcript](https://mj1618.github.io/handfeel-ux-library/index/types/video-pages/player-with-transcript.md) in Video and audio pages: Everything that is said stands beside the video. Search it, press a sentence, hear it.

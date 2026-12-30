@@ -3,7 +3,7 @@
 
 One line above the header on every page, with an arrow to the next message.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Free delivery limits, a running sale, last order dates, a delivery delay.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Seen on every page, also by people from a search; Takes 48 px; Quick to change
 - Costs: Easily overlooked; Only one message is visible at a time; A second bar for cookies or notices makes it a pile
 - Seen in: Fluorescent themes (Announcement bar), Nearly every online shop
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/promotion-sections/announcement-bar.html (add `?state=one`, `?state=long`, `?state=hidden`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/promotion-sections/previews/announcement-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/promotion-sections/previews/announcement-bar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/promotion-sections/announcement-bar.html (add `?state=one`, `?state=long`, `?state=hidden`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/promotion-sections/previews/announcement-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/promotion-sections/previews/announcement-bar-phone.jpg)
 
 ## Anatomy
 
@@ -73,7 +73,7 @@ The same line, over two or three lines if needed. Arrows and cross are 44 px to 
 
 ## Also consider
 
-- [Basic banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
-- [Dismissible announcement bar](https://mj1618.github.io/handfeel-ui-library/index/types/banners/news-you-can-skip.md) in Banners and site-wide notices: A slim dark strip with one piece of news and a link. Close it once and it never returns.
-- [Spend and save progress bar](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/spend-and-save.md): A bar shows how much more to spend for the next reward, with products that get you there.
-- Alternative to [Announcement pill](https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks/announcement-pill.md) in Call bars, app badges and open-now marks: A small linked line of news above the headline, with a tag and an arrow.
+- [Basic banner](https://mj1618.github.io/handfeel-ux-library/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
+- [Dismissible announcement bar](https://mj1618.github.io/handfeel-ux-library/index/types/banners/news-you-can-skip.md) in Banners and site-wide notices: A slim dark strip with one piece of news and a link. Close it once and it never returns.
+- [Spend and save progress bar](https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections/spend-and-save.md): A bar shows how much more to spend for the next reward, with products that get you there.
+- Alternative to [Announcement pill](https://mj1618.github.io/handfeel-ux-library/index/types/quick-contact-marks/announcement-pill.md) in Call bars, app badges and open-now marks: A small linked line of news above the headline, with a tag and an arrow.

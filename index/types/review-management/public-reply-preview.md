@@ -3,7 +3,7 @@
 
 You write the answer inside the public page, and a check finds private details.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/review-management.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/review-management.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Difficult reviews, and people who seldom write in public.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No surprise: it looks the same after posting; Phone and booking numbers are caught; You see the other answers beside it, so yours is not the tenth copy
 - Costs: One review at a time; The check misses things only a person knows; You leave the list to do it
 - Seen in: Google Business Profile, Airbnb
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/review-management/public-reply-preview.html (add `?state=clean`, `?state=empty`, `?state=posted`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/review-management/previews/public-reply-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/review-management/previews/public-reply-preview-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/review-management/public-reply-preview.html (add `?state=clean`, `?state=empty`, `?state=posted`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/review-management/previews/public-reply-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/review-management/previews/public-reply-preview-phone.jpg)
 
 ## Anatomy
 
@@ -73,7 +73,7 @@ The page first, the checks below it. Post answer stays at the bottom.
 
 ## Also consider
 
-- [Review inbox](https://mj1618.github.io/handfeel-ui-library/index/types/review-management/review-inbox.md): Reviews in a list, low and unanswered first; open one, see the booking, answer.
-- [Message composers](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md): Let someone write a message to the right person and send it without regret.
-- [Write a review](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/write-a-review.md) in Ratings and reviews: Stars, headline, text and photos in one form, with a preview of what others will see.
-- Alternative to [Dispute a review](https://mj1618.github.io/handfeel-ui-library/index/types/review-management/dispute-a-review.md): Choose the rule the review breaks, add proof, and follow the decision.
+- [Review inbox](https://mj1618.github.io/handfeel-ux-library/index/types/review-management/review-inbox.md): Reviews in a list, low and unanswered first; open one, see the booking, answer.
+- [Message composers](https://mj1618.github.io/handfeel-ux-library/index/types/message-composers.md): Let someone write a message to the right person and send it without regret.
+- [Write a review](https://mj1618.github.io/handfeel-ux-library/index/types/ratings/write-a-review.md) in Ratings and reviews: Stars, headline, text and photos in one form, with a preview of what others will see.
+- Alternative to [Dispute a review](https://mj1618.github.io/handfeel-ux-library/index/types/review-management/dispute-a-review.md): Choose the rule the review breaks, add proof, and follow the decision.

@@ -3,7 +3,7 @@
 
 One bar is split into what fills it, with free space at the end and a list below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/meters-gauges.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/meters-gauges.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Storage, budgets, time and capacity, when people want to know what takes the room.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows what to remove first; Free space is a part like the others; The list gives exact figures for parts too small to see
 - Costs: Needs a list or a key, so it takes more room; Uses five colours; Parts in the middle are hard to compare by eye
 - Seen in: iPhone and iPad (storage by category, with what to remove), GitHub (one bar with several parts of a whole), Windows (kinds of files with the space each would free)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/meters-gauges/bar-in-parts.html (add `?state=one-chosen`, `?state=many-kinds`, `?state=over-the-limit`, `?state=few`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/meters-gauges/previews/bar-in-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/meters-gauges/previews/bar-in-parts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/meters-gauges/bar-in-parts.html (add `?state=one-chosen`, `?state=many-kinds`, `?state=over-the-limit`, `?state=few`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/meters-gauges/previews/bar-in-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/meters-gauges/previews/bar-in-parts-phone.jpg)
 
 ## Anatomy
 
@@ -80,8 +80,8 @@ The bar is 32 px high, shares in % are left out of the list, and each row is 44 
 
 ## Also consider
 
-- [Meter bar with a limit](https://mj1618.github.io/handfeel-ui-library/index/types/meters-gauges/bar-with-limit.md): A bar fills towards a limit, words say how much is left, and it changes before it is full.
-- [Storage cleanup](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/storage-cleanup.md) in File managers: What fills your storage, largest first. Tick files and see how much space you win.
-- [Bar and share charts](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.
-- [Usage meters with reset date](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.
-- Alternative to [Storage by kind](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/storage-by-kind.md) in Storage, backups and deletion: One bar shows what fills the space. Open a kind to see its largest files first.
+- [Meter bar with a limit](https://mj1618.github.io/handfeel-ux-library/index/types/meters-gauges/bar-with-limit.md): A bar fills towards a limit, words say how much is left, and it changes before it is full.
+- [Storage cleanup](https://mj1618.github.io/handfeel-ux-library/index/types/file-managers/storage-cleanup.md) in File managers: What fills your storage, largest first. Tick files and see how much space you win.
+- [Bar and share charts](https://mj1618.github.io/handfeel-ux-library/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.
+- [Usage meters with reset date](https://mj1618.github.io/handfeel-ux-library/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.
+- Alternative to [Storage by kind](https://mj1618.github.io/handfeel-ux-library/index/types/storage-and-backups/storage-by-kind.md) in Storage, backups and deletion: One bar shows what fills the space. Open a kind to see its largest files first.

@@ -3,7 +3,7 @@
 
 Pick a role by reading what it can and cannot do, then give it to someone.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/permissions.md
 Rebuild it with the product's own components. 
 
 - Best for: Most team products, above all in their first years and for teams under about 50 people.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One decision per person; Reads like a job description, so an owner needs no training; Easy to support: everybody has the same few roles
 - Costs: No exceptions: one more right means a whole other role; To find who can do one thing you open every role; Adding or changing a role later touches every customer
 - Seen in: Shopify, Slack, Jobber
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/ready-roles.html (add `?state=change-role`, `?state=last-owner`, `?state=read-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/ready-roles.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/permissions/previews/ready-roles-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/permissions/ready-roles.html (add `?state=change-role`, `?state=last-owner`, `?state=read-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/permissions/previews/ready-roles.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/permissions/previews/ready-roles-phone.jpg)
 
 ## Anatomy
 
@@ -77,18 +77,18 @@ First the list of roles with their sentences. A role opens as its own page with 
 
 ## The same job elsewhere
 
-- phone: A list of roles, then a page per role, like any phone settings. See [Settings in a phone app](https://mj1618.github.io/handfeel-ui-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/settings-pages-on-phone/)
-- tablet: Roles at the left, the chosen role at the right. See [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- phone: A list of roles, then a page per role, like any phone settings. See [Settings in a phone app](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/component.json): Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/settings-pages-on-phone/)
+- tablet: Roles at the left, the chosen role at the right. See [Master-detail](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - terminal: One command lists the roles, one sets a role for a person and prints what changes before it asks.
 
 ## Also consider
 
-- [Custom role editor](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/custom-role-editor.md): Copy a role, tick and untick permissions by area, and see what differs.
-- [Access level per area](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/access-levels-by-area.md): Set None, View, Edit or Full for each area of the product.
-- [Members table with roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/list-with-roles.md) in Team members and invitations: Everyone in one table. Change a role in the row, and see open invitations on top.
-- Alternative to [User groups](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/user-groups.md) in Team members and invitations: Choose a group, set what its members may do, and see who is in by hand or by a rule.
-- Alternative to [Permission matrix](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/grid-of-rights.md): Permissions down, roles across. Press a cell to change it.
-- Alternative to [Temporary access](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/temporary-access.md): Give extra access until a set day or hour. It ends by itself.
+- [Custom role editor](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/custom-role-editor.md): Copy a role, tick and untick permissions by area, and see what differs.
+- [Access level per area](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/access-levels-by-area.md): Set None, View, Edit or Full for each area of the product.
+- [Members table with roles](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/list-with-roles.md) in Team members and invitations: Everyone in one table. Change a role in the row, and see open invitations on top.
+- Alternative to [User groups](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/user-groups.md) in Team members and invitations: Choose a group, set what its members may do, and see who is in by hand or by a rule.
+- Alternative to [Permission matrix](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/grid-of-rights.md): Permissions down, roles across. Press a cell to change it.
+- Alternative to [Temporary access](https://mj1618.github.io/handfeel-ux-library/index/types/permissions/temporary-access.md): Give extra access until a set day or hour. It ends by itself.
 
 ## Tested by agents, not by people
 

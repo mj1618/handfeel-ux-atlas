@@ -3,7 +3,7 @@
 
 Stories in different sizes, placed by an editor: the biggest matters most.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Newsrooms, universities and large companies with several new stories a day and somebody to place them
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The most important story is clear from across the room; Four sizes give 12 stories a rank without a word of explanation; Big news can take over the page within minutes
 - Costs: Daily work for a person, and the order for phones has to be set as well; With little news the big places repeat themselves; The hardest of these to build: templates, slots and a tool for the editor
 - Seen in: ProPublica, The GitHub Blog (one lead, three smaller, then sections)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/newspaper-front-page.html (add `?state=breaking`, `?state=quiet-day`, `?state=phone-order`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/previews/newspaper-front-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/previews/newspaper-front-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/blog-index-pages/newspaper-front-page.html (add `?state=breaking`, `?state=quiet-day`, `?state=phone-order`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/blog-index-pages/previews/newspaper-front-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/blog-index-pages/previews/newspaper-front-page-phone.jpg)
 
 ## Anatomy
 
@@ -92,12 +92,12 @@ One column in the order the editor has set, not column by column: lead, How to g
 
 ## Also consider
 
-- [Featured post with card grid](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/featured-post-and-grid.md): One large post at the top, then all others as cards with pictures.
-- [Bento grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/planned-mosaic.md) in Card grids: A few tiles of different sizes; the biggest one matters most.
-- [Blog with category sections](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/sections-by-topic.md): Each category has its own row with three chosen posts and a link to all.
-- [Live updates page (live blog)](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/live-updates-page.md) in Article and blog post pages: Short entries with times, newest first, below a strip with the latest facts.
-- Alternative to [Large lead article](https://mj1618.github.io/handfeel-ui-library/index/types/article-cards/large-lead-article.md) in Article cards, lists and related articles: One article large, three small ones beside it; the size says which matters most.
-- Alternative to [Editorial template collections](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/editorial-template-collections.md) in Template gallery pages: A magazine front: picked sets, new ones and the people who made them.
+- [Featured post with card grid](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages/featured-post-and-grid.md): One large post at the top, then all others as cards with pictures.
+- [Bento grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/planned-mosaic.md) in Card grids: A few tiles of different sizes; the biggest one matters most.
+- [Blog with category sections](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages/sections-by-topic.md): Each category has its own row with three chosen posts and a link to all.
+- [Live updates page (live blog)](https://mj1618.github.io/handfeel-ux-library/index/types/article-pages/live-updates-page.md) in Article and blog post pages: Short entries with times, newest first, below a strip with the latest facts.
+- Alternative to [Large lead article](https://mj1618.github.io/handfeel-ux-library/index/types/article-cards/large-lead-article.md) in Article cards, lists and related articles: One article large, three small ones beside it; the size says which matters most.
+- Alternative to [Editorial template collections](https://mj1618.github.io/handfeel-ux-library/index/types/template-gallery-pages/editorial-template-collections.md) in Template gallery pages: A magazine front: picked sets, new ones and the people who made them.
 
 ## Tested by agents, not by people
 

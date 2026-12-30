@@ -3,7 +3,7 @@
 
 Sums and averages stand in a row that stays in view and follows filters and ticked rows.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/data-tables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sales, stock, invoices, hours, budgets: any list where people ask “how much is that together?”
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers for all, for a filter and for a handful of rows without a calculator; The menu shows sum, average, lowest, highest and count at once; What was counted is written beside the figures
 - Costs: Takes one row of height all the time; A total over many pages has to come from the server; People can choose a figure that means little, such as the lowest margin of a draft
 - Seen in: Airtable summary bar, Notion, AG Grid, MUI X Data Grid
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/totals-row.html (add `?state=ticked`, `?state=filtered`, `?state=on-top`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/totals-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/totals-row-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/totals-row.html (add `?state=ticked`, `?state=filtered`, `?state=on-top`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/previews/totals-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/data-tables/previews/totals-row-phone.jpg)
 
 ## Anatomy
 
@@ -78,12 +78,12 @@ Rows become a two-line list with a box in front. The totals stay at the bottom a
 ## The same job elsewhere
 
 - phone: The two or three most important totals fixed at the bottom of the list, the others behind a press.
-- desktop: Mark any block of cells and read its sum in the status line. See [Dense data grid with keyboard control](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/dense-for-experts.md): A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy.
+- desktop: Mark any block of cells and read its sum in the status line. See [Dense data grid with keyboard control](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/dense-for-experts.md): A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy.
 - voice: “What did kitchen things sell this month?” answers with the sum and how many products it counts.
 
 ## Also consider
 
-- [Table with grouped rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md): Rows sit under group headings that show a count and totals and can be collapsed.
-- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/sort-and-compare.md): Click a column header to sort. Header, first column and totals stay in view.
-- [Tree table](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/rows-inside-rows.md) in Tree and pivot tables: Rows open to show the rows inside them. Figures stay in their columns, and closed rows keep their total.
-- [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
+- [Table with grouped rows](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/grouped-rows.md): Rows sit under group headings that show a count and totals and can be collapsed.
+- [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-library/index/types/data-tables/sort-and-compare.md): Click a column header to sort. Header, first column and totals stay in view.
+- [Tree table](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables/rows-inside-rows.md) in Tree and pivot tables: Rows open to show the rows inside them. Figures stay in their columns, and closed rows keep their total.
+- [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-library/index/types/stat-tiles.md): Show a few key numbers and whether they are good.

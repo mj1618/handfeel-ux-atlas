@@ -3,7 +3,7 @@
 
 The boxes of the return at the left; press one to see and fix the entries behind it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/tax-returns.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/tax-returns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bookkeepers and accountants who prepare a return from the books every month or quarter
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Every figure can be explained in one press; Corrections are made in place, and what is to pay changes at once; Last return beside it shows jumps
 - Costs: Needs somebody who knows the boxes; Wide: on a phone it becomes two pages
 - Seen in: Odoo, Zoho Books, Xero
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/tax-returns/boxes-with-entries.html (add `?state=odd-entry`, `?state=result`, `?state=all-checked`, `?state=refund`, `?state=nothing-to-declare`, `?state=not-received`, `?state=may-not-lodge`, `?state=lodged`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/tax-returns/previews/boxes-with-entries.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/tax-returns/previews/boxes-with-entries-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/accounting/tax-returns/boxes-with-entries.html (add `?state=odd-entry`, `?state=result`, `?state=all-checked`, `?state=refund`, `?state=nothing-to-declare`, `?state=not-received`, `?state=may-not-lodge`, `?state=lodged`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/accounting/tax-returns/previews/boxes-with-entries.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/accounting/tax-returns/previews/boxes-with-entries-phone.jpg)
 
 ## Anatomy
 
@@ -82,7 +82,7 @@ First the boxes, with one figure each. A press opens the entries as a page of th
 
 ## Also consider
 
-- [Expandable financial statement](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/expandable-financial-statement.md) in Financial reports and ledgers: A profit and loss where every line opens in place, down to its entries and the document.
-- [Drill-down table](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/press-a-figure.md) in Tree and pivot tables: Press a name to split it further, or any figure to see the records behind it. The trail leads back.
-- Alternative to [Tax returns and due dates](https://mj1618.github.io/handfeel-ui-library/index/types/tax-returns/returns-and-due-dates.md): Every return by due date: what to do next, what is lodged, what is paid, and what to set aside.
-- Alternative to [Tax form look-alike](https://mj1618.github.io/handfeel-ui-library/index/types/tax-returns/tax-form-look-alike.md): The official form on screen, filled from the books; press a figure to see what it is made of.
+- [Expandable financial statement](https://mj1618.github.io/handfeel-ux-library/index/types/financial-reports/expandable-financial-statement.md) in Financial reports and ledgers: A profit and loss where every line opens in place, down to its entries and the document.
+- [Drill-down table](https://mj1618.github.io/handfeel-ux-library/index/types/tree-tables/press-a-figure.md) in Tree and pivot tables: Press a name to split it further, or any figure to see the records behind it. The trail leads back.
+- Alternative to [Tax returns and due dates](https://mj1618.github.io/handfeel-ux-library/index/types/tax-returns/returns-and-due-dates.md): Every return by due date: what to do next, what is lodged, what is paid, and what to set aside.
+- Alternative to [Tax form look-alike](https://mj1618.github.io/handfeel-ux-library/index/types/tax-returns/tax-form-look-alike.md): The official form on screen, filled from the books; press a figure to see what it is made of.

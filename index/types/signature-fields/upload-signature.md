@@ -3,7 +3,7 @@
 
 Photograph your signature on paper. The paper disappears and only the ink stays.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/signature-fields.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Signatures printed on letters, certificates and quotes, set up once
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Your real signature in real ink; Made once, used for years
 - Costs: Needs pen, paper and a camera; Bad light gives bad results; A picture of a signature is easy to copy
 - Seen in: DocuSign, Zoho Sign, Apple Preview (camera)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/signature-fields/upload-signature.html (add `?state=chosen`, `?state=not-readable`, `?state=signed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/signature-fields/previews/upload-signature.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/signature-fields/previews/upload-signature-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/upload-signature.html (add `?state=chosen`, `?state=not-readable`, `?state=signed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/previews/upload-signature.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/signature-fields/previews/upload-signature-phone.jpg)
 
 ## Anatomy
 
@@ -75,6 +75,6 @@ The picture stands above the result. Choosing offers the camera first. The butto
 
 ## Also consider
 
-- [Draw, type or upload tabs](https://mj1618.github.io/handfeel-ui-library/index/types/signature-fields/draw-type-or-upload.md): Three tabs above one field: draw it, type your name, or add a picture.
-- [Saved signature](https://mj1618.github.io/handfeel-ui-library/index/types/signature-fields/saved-signature.md): Your signature from last time is already there. One press signs.
-- [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
+- [Draw, type or upload tabs](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/draw-type-or-upload.md): Three tabs above one field: draw it, type your name, or add a picture.
+- [Saved signature](https://mj1618.github.io/handfeel-ux-library/index/types/signature-fields/saved-signature.md): Your signature from last time is already there. One press signs.
+- [File uploads](https://mj1618.github.io/handfeel-ux-library/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.

@@ -3,7 +3,7 @@
 
 Type gmial.com and it asks “Did you mean gmail.com?” One press corrects it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sign-up, checkout, booking and invitations: wherever a wrong address means a lost message.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The most common typos are caught before anything is sent; The person decides, so an unusual address still gets through; An address that already has an account leads to sign-in
 - Costs: Needs a list of providers, and somebody to keep it; It finds wrong providers, not wrong names before the @; Saying that an account exists tells strangers so too: leave it out where that is private
 - Seen in: GOV.UK Design System (warns about homtail.com), Mailcheck (offers the likely address), Sign-up forms of business software (work email only)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/personal-details-fields/email-field.html (add `?state=try-it`, `?state=typing-mistake`, `?state=work-only`, `?state=already-used`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/personal-details-fields/previews/email-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/personal-details-fields/previews/email-field-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/inputs/personal-details-fields/email-field.html (add `?state=try-it`, `?state=typing-mistake`, `?state=work-only`, `?state=already-used`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/inputs/personal-details-fields/previews/email-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/inputs/personal-details-fields/previews/email-field-phone.jpg)
 
 ## Anatomy
 
@@ -77,12 +77,12 @@ The same. The keyboard has @ and dot, and starts without a capital. The two butt
 
 - phone: The same, with the address filled in from the phone in one press.
 - voice: Avoid it: send a link to the phone instead of spelling.
-- tv: Show a code to enter on a phone. See [Daisywheel Text Entry](https://mj1618.github.io/handfeel-ui-library/components/console/daisywheel-text-entry/component.json): Type with a gamepad: push the stick at one of eight petals, then press the face button that matches the letter. [Demo](https://mj1618.github.io/handfeel-ui-library/components/console/daisywheel-text-entry/)
+- tv: Show a code to enter on a phone. See [Daisywheel Text Entry](https://mj1618.github.io/handfeel-ux-library/components/console/daisywheel-text-entry/component.json): Type with a gamepad: push the stick at one of eight petals, then press the face button that matches the letter. [Demo](https://mj1618.github.io/handfeel-ux-library/components/console/daisywheel-text-entry/)
 
 ## Also consider
 
-- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, and get it working.
-- [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md): Let someone create an account and start using the product quickly.
-- [Text field](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/hint-then-error.md) in Text fields: A label, a box and a hint. If the answer is wrong, the error replaces the hint.
-- [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md): Show people what is wrong in a form and how to fix it.
-- Alternative to [Username field](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields/username-field.md): It suggests a username from your name, checks it and offers free ones.
+- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify.md): Prove that a domain, bank account, phone number or email address is yours, and get it working.
+- [Sign-up and joining](https://mj1618.github.io/handfeel-ux-library/index/types/sign-up.md): Let someone create an account and start using the product quickly.
+- [Text field](https://mj1618.github.io/handfeel-ux-library/index/types/text-fields/hint-then-error.md) in Text fields: A label, a box and a hint. If the answer is wrong, the error replaces the hint.
+- [Validation and errors](https://mj1618.github.io/handfeel-ux-library/index/types/form-validation.md): Show people what is wrong in a form and how to fix it.
+- Alternative to [Username field](https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields/username-field.md): It suggests a username from your name, checks it and offers free ones.

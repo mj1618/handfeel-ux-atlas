@@ -5,7 +5,7 @@ Let shoppers see the details and the real size of a product before they buy.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
 6 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: image zoom, product image viewer, magnifier, lightbox, pinch to zoom, product gallery zoom, enlarge picture, in-scale image, size guide picture, 360 view, image hotspots.
-Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-library/skills/handfeel-ux-library/SKILL.md).
 
 ## Choose
 
@@ -32,32 +32,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Full-screen zoom (`full-screen-zoom`)
 
 Press the picture and it fills the screen; pinch, scroll or press to go closer. Best for: Nearly every shop. The one way that works the same on all devices. Avoid when: The original pictures are hardly larger than on the page.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-zoom/full-screen-zoom.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-zoom/previews/full-screen-zoom.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-zoom/previews/full-screen-zoom-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-zoom/full-screen-zoom.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/product-zoom/full-screen-zoom.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/previews/full-screen-zoom.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/previews/full-screen-zoom-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/full-screen-zoom.html)
 
 ### 2. Large pictures in a column (`large-picture-column`)
 
 All pictures stand large below each other, while price and button stay beside them. Best for: Fashion, furniture and art, with five to ten good pictures. Avoid when: There are only one or two pictures, or long facts matter more than looks.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-zoom/large-picture-column.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-zoom/previews/large-picture-column.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-zoom/previews/large-picture-column-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-zoom/large-picture-column.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/product-zoom/large-picture-column.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/previews/large-picture-column.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/previews/large-picture-column-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/large-picture-column.html)
 
 ### 3. Hover zoom (`hover-zoom`)
 
 Point at the picture and a panel beside it shows that part enlarged. Best for: Shops with many visitors at a desk: tools, electronics, watches, fabrics. Avoid when: Most visitors are on phones. Then full-screen zoom comes first.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-zoom/hover-zoom.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-zoom/previews/hover-zoom.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-zoom/previews/hover-zoom-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-zoom/hover-zoom.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/product-zoom/hover-zoom.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/previews/hover-zoom.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/previews/hover-zoom-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/hover-zoom.html)
 
 ### 4. Size comparison (`size-comparison`)
 
 Shows the product to scale on a person of your height or beside things you know. Best for: Bags, furniture, lamps, screens, plants: whatever is returned for its size. Avoid when: Size is chosen by number, such as shoes and shirts. Use a size guide.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-zoom/size-comparison.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-zoom/previews/size-comparison.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-zoom/previews/size-comparison-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-zoom/size-comparison.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/product-zoom/size-comparison.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/previews/size-comparison.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/previews/size-comparison-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/size-comparison.html)
 
 ### 5. Image hotspots (`image-hotspots`)
 
 Numbers on the picture; press one to go close and read what is special there. Best for: Products whose parts justify the price: bags, bikes, coffee machines, jackets. Avoid when: The parts explain themselves, or the texts would only be praise.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-zoom/image-hotspots.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-zoom/previews/image-hotspots.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-zoom/previews/image-hotspots-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-zoom/image-hotspots.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/product-zoom/image-hotspots.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/previews/image-hotspots.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/previews/image-hotspots-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/image-hotspots.html)
 
 ### 6. 360-degree spin (`spin-360`)
 
 Drag sideways to turn the product and see it from every side. Best for: Shoes, bags, tools, cars and furniture that is seen from all sides. Avoid when: The product is flat, or the back is of no interest.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-zoom/spin-360.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-zoom/previews/spin-360.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-zoom/previews/spin-360-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-zoom/spin-360.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ux-library/index/types/product-zoom/spin-360.md), [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/previews/spin-360.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/previews/spin-360-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-library/web/storefront/product-zoom/spin-360.html)
 
 ## Pitfalls
 
@@ -74,6 +74,6 @@ Drag sideways to turn the product and see it from every side. Best for: Shoes, b
 
 ## Often used with it
 
-[Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md), [Related products and add-ons](https://mj1618.github.io/handfeel-ui-library/index/types/related-products.md), [Images and captions](https://mj1618.github.io/handfeel-ui-library/index/types/images.md), [Product picture galleries](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries.md), [Size, colour and option pickers](https://mj1618.github.io/handfeel-ui-library/index/types/product-option-pickers.md), [Image editors](https://mj1618.github.io/handfeel-ui-library/index/types/image-editors.md)
+[Product pages](https://mj1618.github.io/handfeel-ux-library/index/types/product-pages.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-library/index/types/file-viewers.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-library/index/types/product-listings.md), [Related products and add-ons](https://mj1618.github.io/handfeel-ux-library/index/types/related-products.md), [Images and captions](https://mj1618.github.io/handfeel-ux-library/index/types/images.md), [Product picture galleries](https://mj1618.github.io/handfeel-ux-library/index/types/product-galleries.md), [Size, colour and option pickers](https://mj1618.github.io/handfeel-ux-library/index/types/product-option-pickers.md), [Image editors](https://mj1618.github.io/handfeel-ux-library/index/types/image-editors.md)
 
-Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=product-zoom. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/product-zoom.json
+Live, for your user to look at: https://mj1618.github.io/handfeel-ux-library/?type=product-zoom. Small variations and sources: https://mj1618.github.io/handfeel-ux-library/index/types/product-zoom.json

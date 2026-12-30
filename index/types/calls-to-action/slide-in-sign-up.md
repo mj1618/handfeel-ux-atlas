@@ -3,7 +3,7 @@
 
 A small card slides into the corner once you have read most of the page. Reading goes on.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action.md
 Rebuild it with the product's own components. 
 
 - Best for: Articles and guides with many readers who come once from a search
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Seen by readers who leave before the last line; Asks after something was given, not before; The page stays usable, unlike a pop-up window
 - Costs: Still an interruption, and some people dislike all of them; Covers part of a small screen; Needs rules for how often it comes, or it becomes a nuisance
 - Seen in: HubSpot (slide-in, with scroll and time triggers)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/slide-in-sign-up.html (add `?state=before`, `?state=invalid`, `?state=sent`, `?state=declined`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/previews/slide-in-sign-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/previews/slide-in-sign-up-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/calls-to-action/slide-in-sign-up.html (add `?state=before`, `?state=invalid`, `?state=sent`, `?state=declined`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/calls-to-action/previews/slide-in-sign-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/calls-to-action/previews/slide-in-sign-up-phone.jpg)
 
 ## Anatomy
 
@@ -80,11 +80,11 @@ A strip of one line at the bottom, about 60 px: what comes, Sign up, cross. Only
 
 ## Also consider
 
-- [Newsletter sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/mail-field.md): One email field that says what comes and how often, and confirms in the same place.
-- [Sticky CTA bar](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/sticky-cta-bar.md): A slim bar with the button stays at the bottom while you scroll, until the real button is in sight.
-- [Dismissible announcement bar](https://mj1618.github.io/handfeel-ui-library/index/types/banners/news-you-can-skip.md) in Banners and site-wide notices: A slim dark strip with one piece of news and a link. Close it once and it never returns.
-- [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
-- Alternative to [Pop-up builder with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/journey-builders/popup-builder.md) in Customer journey builders: Choose a shape, write the words in the pop-up itself, and see it on a page for computer and phone.
+- [Newsletter sign-up](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/mail-field.md): One email field that says what comes and how often, and confirms in the same place.
+- [Sticky CTA bar](https://mj1618.github.io/handfeel-ux-library/index/types/calls-to-action/sticky-cta-bar.md): A slim bar with the button stays at the bottom while you scroll, until the real button is in sight.
+- [Dismissible announcement bar](https://mj1618.github.io/handfeel-ux-library/index/types/banners/news-you-can-skip.md) in Banners and site-wide notices: A slim dark strip with one piece of news and a link. Close it once and it never returns.
+- [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-library/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
+- Alternative to [Pop-up builder with live preview](https://mj1618.github.io/handfeel-ux-library/index/types/journey-builders/popup-builder.md) in Customer journey builders: Choose a shape, write the words in the pop-up itself, and see it on a page for computer and phone.
 
 ## Tested by agents, not by people
 

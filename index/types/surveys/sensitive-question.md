@@ -3,7 +3,7 @@
 
 Gender, background or health, each with its reason, own words and “Prefer not to say”.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/surveys.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/surveys.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Staff surveys, job applications, member and patient forms, public services, research.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People know why before they answer; Everybody finds an answer that is true, or a way past; The main answers are safe before the hard questions come
 - Costs: Fewer answers than a required question would bring, and that is the right price; Answers that are kept apart cannot be changed or linked later; Lists of groups need care and an update now and then
 - Seen in: GOV.UK services (equality questions after the application), U.S. Web Design System (race and ethnicity pattern)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/surveys/sensitive-question.html (add `?state=before`, `?state=own-words`, `?state=group-then-detail`, `?state=answered`, `?state=sent`, `?state=skipped`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/surveys/previews/sensitive-question.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/surveys/previews/sensitive-question-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/forms/surveys/sensitive-question.html (add `?state=before`, `?state=own-words`, `?state=group-then-detail`, `?state=answered`, `?state=sent`, `?state=skipped`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/forms/surveys/previews/sensitive-question.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/forms/surveys/previews/sensitive-question-phone.jpg)
 
 ## Anatomy
 
@@ -84,12 +84,12 @@ One column, every answer 44 px high. The three facts stand with label above text
 
 ## The same job elsewhere
 
-- phone: One question on each screen, with the reason above the answers. See [One question at a time](https://mj1618.github.io/handfeel-ui-library/index/types/surveys/one-question-at-a-time.md): One large question fills the screen. Press an answer or its letter and the next one comes.
+- phone: One question on each screen, with the reason above the answers. See [One question at a time](https://mj1618.github.io/handfeel-ux-library/index/types/surveys/one-question-at-a-time.md): One large question fills the screen. Press an answer or its letter and the next one comes.
 - voice: Not by voice in a room with others. Send a link instead.
 - kiosk: Only with a screen others cannot read, and cleared after 30 seconds.
 
 ## Also consider
 
-- [Form that says why it asks](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/why-we-ask.md) in Form layouts: A line under a field says why you ask. More shows who sees it and how long it is kept.
-- [Title and pronouns field](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields/title-and-pronouns.md) in Name, title, email, username and web address fields: A short list for title and pronouns, with room for own words and for none.
-- [One page in sections](https://mj1618.github.io/handfeel-ui-library/index/types/surveys/one-page-in-sections.md): All questions on one page in groups, with the time it takes and how many are left.
+- [Form that says why it asks](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/why-we-ask.md) in Form layouts: A line under a field says why you ask. More shows who sees it and how long it is kept.
+- [Title and pronouns field](https://mj1618.github.io/handfeel-ux-library/index/types/personal-details-fields/title-and-pronouns.md) in Name, title, email, username and web address fields: A short list for title and pronouns, with room for own words and for none.
+- [One page in sections](https://mj1618.github.io/handfeel-ux-library/index/types/surveys/one-page-in-sections.md): All questions on one page in groups, with the time it takes and how many are left.

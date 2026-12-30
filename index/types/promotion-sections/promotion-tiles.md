@@ -3,7 +3,7 @@
 
 Two to five offers side by side, each tile with its own words and picture.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with several offers for different people: a season sale, students, last sizes, a set.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Everybody sees all offers at once; One tile can change while the others stay; Replaces a slider
 - Costs: Each offer gets less room and force; Needs good pictures in several shapes; Too many tiles read as noise
 - Seen in: Fluorescent themes (Promotion grid), Department stores and supermarkets
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/promotion-sections/promotion-tiles.html (add `?state=two`, `?state=one-ended`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/promotion-sections/previews/promotion-tiles.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/promotion-sections/previews/promotion-tiles-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/promotion-sections/promotion-tiles.html (add `?state=two`, `?state=one-ended`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/promotion-sections/previews/promotion-tiles.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/promotion-sections/previews/promotion-tiles-phone.jpg)
 
 ## Anatomy
 
@@ -73,6 +73,6 @@ Tiles become rows: text on the left, picture on the right, about 150 px high. Th
 
 ## Also consider
 
-- [Sale banner](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/sale-banner.md): One wide band says the offer in a sentence, with a picture and one button.
-- [Shop by category tiles](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/category-tiles-first.md) in Shop home pages: A picture tile for each category, with links to its subcategories.
-- [Bento grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/planned-mosaic.md) in Card grids: A few tiles of different sizes; the biggest one matters most.
+- [Sale banner](https://mj1618.github.io/handfeel-ux-library/index/types/promotion-sections/sale-banner.md): One wide band says the offer in a sentence, with a picture and one button.
+- [Shop by category tiles](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-pages/category-tiles-first.md) in Shop home pages: A picture tile for each category, with links to its subcategories.
+- [Bento grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/planned-mosaic.md) in Card grids: A few tiles of different sizes; the biggest one matters most.

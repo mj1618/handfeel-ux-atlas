@@ -3,7 +3,7 @@
 
 "37 of 310 invoices" above the list, with a chip for each filter and Clear filters.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/list-toolbars.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/list-toolbars.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who filter to answer how many or how much, and lists with several filters at once.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody forgets that a filter is on; Each filter can be taken off by itself; Answers how many and how much without scrolling
 - Costs: A second row over every list; The same filter is shown twice: on its button and as a chip
 - Seen in: PatternFly: "10 of 17 items", Helios puts the filters in use between bar and table
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/list-toolbars/result-count-line.html (add `?state=all`, `?state=several`, `?state=no-match`, `?state=loading`, `?state=failed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/list-toolbars/previews/result-count-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/list-toolbars/previews/result-count-line-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/list-toolbars/result-count-line.html (add `?state=all`, `?state=several`, `?state=no-match`, `?state=loading`, `?state=failed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/list-toolbars/previews/result-count-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/list-toolbars/previews/result-count-line-phone.jpg)
 
 ## Anatomy
 
@@ -67,11 +67,11 @@ Number at the left and sum at the right on one line; chips below, wrapping, with
 
 ## The same job elsewhere
 
-- phone: The number and the filters in one line under the search. See [Toolbar that folds into one filter button](https://mj1618.github.io/handfeel-ui-library/index/types/list-toolbars/folds-on-a-phone.md): Wide: all in one row. Narrow: search stays, the rest is behind one button with a number.
+- phone: The number and the filters in one line under the search. See [Toolbar that folds into one filter button](https://mj1618.github.io/handfeel-ux-library/index/types/list-toolbars/folds-on-a-phone.md): Wide: all in one row. Narrow: search stays, the rest is behind one button with a number.
 - voice: "37 invoices are overdue, 96,846 dollars in total.".
 
 ## Also consider
 
-- [Hidden by filters count](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/hidden-by-filters.md) in Filters: The end of the list says how many rows each filter hides, and one press shows them.
-- [Add-filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/add-a-filter.md) in Filters: One Add filter button offers every field; each condition becomes a chip you can edit.
-- [Search, filters and main button in one row](https://mj1618.github.io/handfeel-ui-library/index/types/list-toolbars/search-filters-and-action.md): Search at the left, filters beside it, view settings and New invoice at the right.
+- [Hidden by filters count](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/hidden-by-filters.md) in Filters: The end of the list says how many rows each filter hides, and one press shows them.
+- [Add-filter chips](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/add-a-filter.md) in Filters: One Add filter button offers every field; each condition becomes a chip you can edit.
+- [Search, filters and main button in one row](https://mj1618.github.io/handfeel-ux-library/index/types/list-toolbars/search-filters-and-action.md): Search at the left, filters beside it, view settings and New invoice at the right.

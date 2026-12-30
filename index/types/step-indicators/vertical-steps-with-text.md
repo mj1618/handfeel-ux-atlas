@@ -3,7 +3,7 @@
 
 Steps in a column with a line of text each. Done steps show what you answered.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/step-indicators.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/step-indicators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Set-ups and applications where each step needs a sentence, long step names, and desktop pages with room at the side.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Room for a description, a time or the answer given; Long names and ten steps fit; Turns into one column on a phone without losing anything
 - Costs: Takes a column of 300 px beside the form; On a phone the later steps stand below the form, out of view; More to read than most forms need
 - Seen in: IBM Carbon, vertical progress indicator, MUI, vertical stepper with the content inside the step
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/step-indicators/vertical-steps-with-text.html (add `?state=first`, `?state=problem`, `?state=many-steps`, `?state=last-step`, `?state=done`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/step-indicators/previews/vertical-steps-with-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/step-indicators/previews/vertical-steps-with-text-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/navigation/step-indicators/vertical-steps-with-text.html (add `?state=first`, `?state=problem`, `?state=many-steps`, `?state=last-step`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/navigation/step-indicators/previews/vertical-steps-with-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/navigation/step-indicators/previews/vertical-steps-with-text-phone.jpg)
 
 ## Anatomy
 
@@ -71,7 +71,7 @@ Under 860 px there is one column, and the form stands inside its step: done step
 
 ## The same job elsewhere
 
-- phone: The form opens inside its step, the others fold. See [Accordion form](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/folds-as-you-go.md) in Multi-step forms: All steps on one page; a finished one folds to a summary and the next one opens.
+- phone: The form opens inside its step, the others fold. See [Accordion form](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/folds-as-you-go.md) in Multi-step forms: All steps on one page; a finished one folds to a summary and the next one opens.
 - tablet: Column in landscape, form inside the step in portrait.
 - watch: One line, "2 of 4", above the title. A ring around the edge can carry the same share. No row of steps: there is no room.
 - tv: A column on the left with the current step large; text for the current step only.
@@ -79,7 +79,7 @@ Under 860 px there is one column, and the form stands inside its step: done step
 
 ## Also consider
 
-- [Numbered stepper](https://mj1618.github.io/handfeel-ui-library/index/types/step-indicators/numbered-steps.md): Numbered circles in a row, joined by a line: done, current and still to come.
-- [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
-- [Accordion form](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/folds-as-you-go.md) in Multi-step forms: All steps on one page; a finished one folds to a summary and the next one opens.
-- Alternative to [Clickable stepper with status](https://mj1618.github.io/handfeel-ui-library/index/types/step-indicators/steps-you-can-revisit.md): Each step is a button that says done, email missing, or locked. Press it to go there.
+- [Numbered stepper](https://mj1618.github.io/handfeel-ux-library/index/types/step-indicators/numbered-steps.md): Numbered circles in a row, joined by a line: done, current and still to come.
+- [Setup checklists](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- [Accordion form](https://mj1618.github.io/handfeel-ux-library/index/types/multi-step-forms/folds-as-you-go.md) in Multi-step forms: All steps on one page; a finished one folds to a summary and the next one opens.
+- Alternative to [Clickable stepper with status](https://mj1618.github.io/handfeel-ux-library/index/types/step-indicators/steps-you-can-revisit.md): Each step is a button that says done, email missing, or locked. Press it to go there.

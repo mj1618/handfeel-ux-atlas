@@ -3,7 +3,7 @@
 
 Each row has a Change link. It opens a small dialog for that one value.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/description-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Account pages, subscriptions and "check your answers" pages, where a change has a price or a start date.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People read the effect before it happens; Obvious: the word Change needs no discovery; A change can start on a later date
 - Costs: Even a typing error opens a dialog; A column of links beside the values; The dialog covers the other details
 - Seen in: GOV.UK (summary list with a Change link in each row), Google Account (each personal detail opens its own page)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/change-each-row.html (add `?state=asking`, `?state=refused`, `?state=later`, `?state=not-saved`, `?state=view-only`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/change-each-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/change-each-row-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/description-lists/change-each-row.html (add `?state=asking`, `?state=refused`, `?state=later`, `?state=not-saved`, `?state=view-only`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/description-lists/previews/change-each-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/description-lists/previews/change-each-row-phone.jpg)
 
 ## Anatomy
 
@@ -72,7 +72,7 @@ Label above value, Change at the right edge, 44 px high. "Changed just now" and 
 
 ## The same job elsewhere
 
-- phone: A settings list: the row shows its value and opens a page for it. See [Settings list with current values](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
+- phone: A settings list: the row shows its value and opens a page for it. See [Settings list with current values](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
 - tablet: The dialog as a card in the middle.
 - tv: Each row opens a full-screen list of choices.
 - voice: Says the effect, then asks: "That is $140 more a month. Shall I change it?".
@@ -80,12 +80,12 @@ Label above value, Change at the right edge, 44 px high. "Changed just now" and 
 
 ## Also consider
 
-- [Click-to-edit values](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/press-a-value.md): Click a value to edit it in place. It saves by itself, with Undo in the row.
-- [Settings list with current values](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
-- [Small form dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-short-job.md) in Dialogs: A small window with a few fields and one button that saves.
-- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
-- Alternative to [Account details with inline edit](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/account-details.md) in Profile and account security: Each detail is a row with an Edit button; the email changes only after a code.
-- Alternative to [Customer details to confirm](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/details-to-confirm.md) in Customer profiles and duplicates: During a call, asks you to check the three details that are old and needed soon.
+- [Click-to-edit values](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/press-a-value.md): Click a value to edit it in place. It saves by itself, with Undo in the row.
+- [Settings list with current values](https://mj1618.github.io/handfeel-ux-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
+- [Small form dialog](https://mj1618.github.io/handfeel-ux-library/index/types/dialogs/one-short-job.md) in Dialogs: A small window with a few fields and one button that saves.
+- [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
+- Alternative to [Account details with inline edit](https://mj1618.github.io/handfeel-ux-library/index/types/profile-security/account-details.md) in Profile and account security: Each detail is a row with an Edit button; the email changes only after a code.
+- Alternative to [Customer details to confirm](https://mj1618.github.io/handfeel-ux-library/index/types/customer-profiles/details-to-confirm.md) in Customer profiles and duplicates: During a call, asks you to check the three details that are old and needed soon.
 
 ## Tested by agents, not by people
 

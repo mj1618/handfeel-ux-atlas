@@ -3,7 +3,7 @@
 
 A round button between two fields exchanges their values.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/single-job-buttons.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/single-job-buttons.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: From and to: accounts, places, currencies, languages, dates to compare
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: One press for the way back; Repairs a mix-up at once; Needs no words
 - Costs: Small, and easily overlooked; The way back is not always allowed
 - Seen in: Skyscanner has it as its own component, Map, travel, currency and translation tools
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/single-job-buttons/swap-button.html (add `?state=swapped`, `?state=one-side-empty`, `?state=one-way`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/single-job-buttons/previews/swap-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/single-job-buttons/previews/swap-button-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/single-job-buttons/swap-button.html (add `?state=swapped`, `?state=one-side-empty`, `?state=one-way`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/single-job-buttons/previews/swap-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/foundations-elements/single-job-buttons/previews/swap-button-phone.jpg)
 
 ## Anatomy
 
@@ -72,7 +72,7 @@ The fields stand above each other and the button sits on the gap at the right, 4
 
 ## Also consider
 
-- [Travel search forms](https://mj1618.github.io/handfeel-ui-library/index/types/travel-search-forms.md): Say where, when and with how many people, and start the search.
-- [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
-- [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
-- [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md): Let someone pick one thing, or a few, from a list.
+- [Travel search forms](https://mj1618.github.io/handfeel-ux-library/index/types/travel-search-forms.md): Say where, when and with how many people, and start the search.
+- [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
+- [Date ranges and periods](https://mj1618.github.io/handfeel-ux-library/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
+- [Selects](https://mj1618.github.io/handfeel-ux-library/index/types/selects.md): Let someone pick one thing, or a few, from a list.

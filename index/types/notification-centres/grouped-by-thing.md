@@ -3,7 +3,7 @@
 
 All updates about one task are one row with a count. Unfold it, or mute it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres.md
 Rebuild it with the product's own components. 
 
 - Best for: Products where a few busy tasks, tickets or threads make most of the noise
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Hundreds of updates fit on one screen: 312 become 9 lines; A quiet task with one important question is as visible as a loud one; The way out of noise is right there: mute this one, until it ends
 - Costs: The order of single events is lost: “what happened at 9?” takes several unfoldings; The folded line must choose what to say, and a bad choice hides the important part; One more press to reach a single comment
 - Seen in: Android (notification groups)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/grouped-by-thing.html (add `?state=open`, `?state=muted`, `?state=hundreds`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/grouped-by-thing.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/grouped-by-thing-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/feedback/notification-centres/grouped-by-thing.html (add `?state=open`, `?state=muted`, `?state=hundreds`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/feedback/notification-centres/previews/grouped-by-thing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/feedback/notification-centres/previews/grouped-by-thing-phone.jpg)
 
 ## Anatomy
 
@@ -84,12 +84,12 @@ The same list without the icon for the kind. The important update gets two lines
 
 ## Also consider
 
-- [Notification bell dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/list-from-the-bell.md): A list opens under the bell, new ones first. Press one to go there.
-- [Timeline with collapsed repeats](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/repeats-folded.md) in Activity and timelines: The same event many times in a row becomes one line with a count.
-- [Unsubscribe page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/from-the-message.md) in Notification preferences: A link in the email opens a page to stop that kind, or get it less often.
-- Alternative to [Split inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/split-by-kind.md) in Inbox pages: Tabs for People, Updates, Receipts and Reading, each shown its own way.
-- Alternative to [Daily or weekly digest](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/digest-email.md) in Transactional emails: Many updates in one email: what waits for you on top, the rest grouped by topic.
-- Alternative to [Per-project notification settings](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/default-with-exceptions.md) in Notification preferences: One level for all projects, and a different one for the few that need it.
+- [Notification bell dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres/list-from-the-bell.md): A list opens under the bell, new ones first. Press one to go there.
+- [Timeline with collapsed repeats](https://mj1618.github.io/handfeel-ux-library/index/types/timelines/repeats-folded.md) in Activity and timelines: The same event many times in a row becomes one line with a count.
+- [Unsubscribe page](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/from-the-message.md) in Notification preferences: A link in the email opens a page to stop that kind, or get it less often.
+- Alternative to [Split inbox](https://mj1618.github.io/handfeel-ux-library/index/types/mail-inbox/split-by-kind.md) in Inbox pages: Tabs for People, Updates, Receipts and Reading, each shown its own way.
+- Alternative to [Daily or weekly digest](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/digest-email.md) in Transactional emails: Many updates in one email: what waits for you on top, the rest grouped by topic.
+- Alternative to [Per-project notification settings](https://mj1618.github.io/handfeel-ux-library/index/types/notification-preferences/default-with-exceptions.md) in Notification preferences: One level for all projects, and a different one for the few that need it.
 
 ## Tested by agents, not by people
 

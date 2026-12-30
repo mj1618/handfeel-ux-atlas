@@ -3,7 +3,7 @@
 
 Card is one button; cash has one button per likely note, each showing the change to give.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale.md
 Rebuild it with the product's own components. 
 
 - Best for: The last step of any till, and anywhere staff take cash, cards and mixed payments in person.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nearly every payment is one press; Nobody works out change in their head; Split, declined and wrong amounts are handled on the same screen
 - Costs: Needs a link to the card terminal to be safe; Suggested notes depend on the country; More on screen than a card-only shop needs
 - Seen in: Shopify POS
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/payment-with-change.html (add `?state=part`, `?state=card`, `?state=declined`, `?state=change`, `?state=offline`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/previews/payment-with-change.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/point-of-sale/previews/payment-with-change-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/point-of-sale/payment-with-change.html (add `?state=part`, `?state=card`, `?state=declined`, `?state=change`, `?state=offline`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/point-of-sale/previews/payment-with-change.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/commerce-admin/point-of-sale/previews/payment-with-change-phone.jpg)
 
 ## Anatomy
 
@@ -83,19 +83,19 @@ One column in the same order, notes two by two. Once a part is paid, the list of
 ## The same job elsewhere
 
 - phone: The phone itself is the card reader: amount on top, hold the card to the back. Cash amounts stay as buttons.
-- kiosk: The same notes and coins the other way round: a machine pays out and people choose the notes. See [Banknote Mix Picker](https://mj1618.github.io/handfeel-ui-library/components/kiosk/banknote-mix-picker/component.json): Choose how a cash withdrawal is made up: tap a note to break it into smaller ones, or count notes up and down. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/banknote-mix-picker/)
+- kiosk: The same notes and coins the other way round: a machine pays out and people choose the notes. See [Banknote Mix Picker](https://mj1618.github.io/handfeel-ux-library/components/kiosk/banknote-mix-picker/component.json): Choose how a cash withdrawal is made up: tap a note to break it into smaller ones, or count notes up and down. [Demo](https://mj1618.github.io/handfeel-ux-library/components/kiosk/banknote-mix-picker/)
 - tablet: The screen turns to the customer for the tip and the receipt, with nothing on it that belongs to staff.
 - watch: For the customer: hold the watch to the reader and feel a tap when it is paid.
 
 ## Also consider
 
-- [Payment method list](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/payment-method-list.md) in Payment fields: Choose card, wallet, bank or invoice; only the chosen one opens.
-- [Preset amounts](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/common-amounts.md) in Number, money and slider fields: A few ready amounts to press, and Other to type your own.
-- [One-page checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
-- [Product tiles with cart](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/product-tiles-with-cart.md): Press a product tile to add it; the cart grows beside the tiles, with Pay and the total below.
-- Alternative to [Amount keypad](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/amount-keypad.md): Type each price on a large number pad and charge the sum; no product list needed.
-- Alternative to [Table plan with open bills](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/table-plan-with-open-bills.md): Start from a plan of the room; press a table to see its bill, add to it, split it or take payment.
-- Alternative to [Cash drawer closing](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/cash-drawer-closing.md): Count notes and coins, then see if the drawer is short or over, and what goes to the bank.
+- [Payment method list](https://mj1618.github.io/handfeel-ux-library/index/types/payment-fields/payment-method-list.md) in Payment fields: Choose card, wallet, bank or invoice; only the chosen one opens.
+- [Preset amounts](https://mj1618.github.io/handfeel-ux-library/index/types/number-fields/common-amounts.md) in Number, money and slider fields: A few ready amounts to press, and Other to type your own.
+- [One-page checkout](https://mj1618.github.io/handfeel-ux-library/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
+- [Product tiles with cart](https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale/product-tiles-with-cart.md): Press a product tile to add it; the cart grows beside the tiles, with Pay and the total below.
+- Alternative to [Amount keypad](https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale/amount-keypad.md): Type each price on a large number pad and charge the sum; no product list needed.
+- Alternative to [Table plan with open bills](https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale/table-plan-with-open-bills.md): Start from a plan of the room; press a table to see its bill, add to it, split it or take payment.
+- Alternative to [Cash drawer closing](https://mj1618.github.io/handfeel-ux-library/index/types/point-of-sale/cash-drawer-closing.md): Count notes and coins, then see if the drawer is short or over, and what goes to the bank.
 
 ## Tested by agents, not by people
 

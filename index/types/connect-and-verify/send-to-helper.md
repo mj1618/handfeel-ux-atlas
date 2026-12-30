@@ -3,7 +3,7 @@
 
 Send a link that shows only these steps. You both see which ones are done.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners and office staff whose domain, website or system is looked after by somebody else.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The right person does it, without an account; Nobody forwards screenshots of codes; Both see how far it is
 - Costs: Takes hours or days; The link shows the records to anybody who has it; One more page to build, plus emails and reminders
 - Seen in: Lettermint
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/connect-and-verify/send-to-helper.html (add `?state=sent`, `?state=partly-done`, `?state=colleague-page`, `?state=wrong-person`, `?state=link-ended`, `?state=finished`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/connect-and-verify/previews/send-to-helper.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/connect-and-verify/previews/send-to-helper-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/settings/connect-and-verify/send-to-helper.html (add `?state=sent`, `?state=partly-done`, `?state=colleague-page`, `?state=wrong-person`, `?state=link-ended`, `?state=finished`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/settings/connect-and-verify/previews/send-to-helper.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/settings/connect-and-verify/previews/send-to-helper-phone.jpg)
 
 ## Anatomy
 
@@ -80,10 +80,10 @@ The preview is behind a switch: “What you see” and “What they will see”.
 
 ## Also consider
 
-- [DNS record verification](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/copy-and-check.md): Copy the records to your domain host, and each is checked and compared on its own.
-- [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
-- [Shared onboarding plan](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/shared-between-people.md) in Setup checklists: Every task has a person and a date, and both companies see the same page.
-- [Team members and invitations](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md): See who has access, let people in, and take access away cleanly.
-- Alternative to [Developer quickstart](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/developer-quickstart.md) in First-run questions and templates: Copy three short steps with your key filled in; the page shows when your first request arrives.
-- Alternative to [Automatic DNS setup](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/automatic-dns.md): We find your domain host. You approve the changes there once, and nothing is copied.
-- Alternative to [Single sign-on setup](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/single-sign-on-setup.md): Swap values with your sign-in provider, test with your own account, then switch it on.
+- [DNS record verification](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/copy-and-check.md): Copy the records to your domain host, and each is checked and compared on its own.
+- [Sharing and access](https://mj1618.github.io/handfeel-ux-library/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
+- [Shared onboarding plan](https://mj1618.github.io/handfeel-ux-library/index/types/setup-checklists/shared-between-people.md) in Setup checklists: Every task has a person and a date, and both companies see the same page.
+- [Team members and invitations](https://mj1618.github.io/handfeel-ux-library/index/types/team-members.md): See who has access, let people in, and take access away cleanly.
+- Alternative to [Developer quickstart](https://mj1618.github.io/handfeel-ux-library/index/types/first-run/developer-quickstart.md) in First-run questions and templates: Copy three short steps with your key filled in; the page shows when your first request arrives.
+- Alternative to [Automatic DNS setup](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/automatic-dns.md): We find your domain host. You approve the changes there once, and nothing is copied.
+- Alternative to [Single sign-on setup](https://mj1618.github.io/handfeel-ux-library/index/types/connect-and-verify/single-sign-on-setup.md): Swap values with your sign-in provider, test with your own account, then switch it on.

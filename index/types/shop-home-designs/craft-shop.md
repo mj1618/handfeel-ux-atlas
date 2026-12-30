@@ -3,7 +3,7 @@
 
 The page is one woven blanket: threads at the top, cloth, colour stripes, and fringe at the end.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-designs.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A small maker selling few, slow, costly things by hand, such as weaving, pottery, leather or wood, where the person and the hours are the reason for the price.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows how the thing is made before asking for money, so a high price makes sense; Colour and pattern come from the product, so no other shop can look the same; Real sizes can be compared at a glance: all pieces hang at one scale
 - Costs: The artwork has to be made for your own craft; without it the idea is gone; Five to ten products fit, not fifty; Large areas of strong colour leave little room for a busy photo library
 - Seen in: Heath Ceramics (slab headings over a laid table, products cut out on a plain ground), The New Craftmaker (one large picture of made things in use, makers in the main menu), TOAST (textile close to the camera, quiet type)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/shop-home-designs/craft-shop.html (add `?state=bag`, `?state=error`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/shop-home-designs/previews/craft-shop.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/shop-home-designs/previews/craft-shop-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/shop-home-designs/craft-shop.html (add `?state=bag`, `?state=error`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/shop-home-designs/previews/craft-shop.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/shop-home-designs/previews/craft-shop-phone.jpg)
 
 ## Anatomy
 
@@ -93,6 +93,6 @@ The headline takes two lines, then the reed and the cloth with the tag in the mi
 
 ## Also consider
 
-- [Quiet luxury shop](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-designs/luxury-minimal-shop.md): A few objects on one long table, in soft daylight, with very little text and no boxes.
-- [Fresh market shop](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-designs/market-stall-shop.md): The first screen is a wall of full crates with hand-painted price tickets; your bag is a scale.
-- [Warm local business page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/warm-local-landing-page.md) in Landing page designs: Warm paper colours, soft serifs and cut-paper pictures; hours, address and phone come first.
+- [Quiet luxury shop](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-designs/luxury-minimal-shop.md): A few objects on one long table, in soft daylight, with very little text and no boxes.
+- [Fresh market shop](https://mj1618.github.io/handfeel-ux-library/index/types/shop-home-designs/market-stall-shop.md): The first screen is a wall of full crates with hand-painted price tickets; your bag is a scale.
+- [Warm local business page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/warm-local-landing-page.md) in Landing page designs: Warm paper colours, soft serifs and cut-paper pictures; hours, address and phone come first.

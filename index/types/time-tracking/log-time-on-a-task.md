@@ -3,7 +3,7 @@
 
 Type "1h 30m" on the task itself and see what is left of the estimate.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking.md
 Rebuild it with the product's own components. 
 
 - Best for: Project and support tools where work already lives in tasks or tickets, and estimates matter.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: No separate time page to remember; Job and customer are known already; Spent, estimated and left stand together
 - Costs: No view of the day, so gaps stay hidden; Work without a task has no place; Many small entries to add up for a week
 - Seen in: Jira, GitLab, Asana
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/log-time-on-a-task.html (add `?state=typing`, `?state=over-estimate`, `?state=no-estimate`, `?state=nothing-logged`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/previews/log-time-on-a-task.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/previews/log-time-on-a-task-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/time-tracking/log-time-on-a-task.html (add `?state=typing`, `?state=over-estimate`, `?state=no-estimate`, `?state=nothing-logged`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/time-tracking/previews/log-time-on-a-task.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/time-tracking/previews/log-time-on-a-task-phone.jpg)
 
 ## Anatomy
 
@@ -76,16 +76,16 @@ The same block. Time and day share a row, the note and the button take the full 
 ## The same job elsewhere
 
 - phone: The same line in the task, with time and day in one row.
-- watch: On the task of the moment: turn to the length, press to log. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/)
+- watch: On the task of the moment: turn to the length, press to log. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/crown-value-scrubber/)
 - terminal: A short command such as "spend 1h30m" beside the commit.
 - voice: "Log an hour and a half on the shelving drawings".
-- Equivalent to [Hours against the estimate](https://mj1618.github.io/handfeel-ui-library/index/types/hours-reports/hours-against-estimate.md) in Hours reports and unbilled work: Logged hours plus hours still needed, on one bar with a line at the estimate.
+- Equivalent to [Hours against the estimate](https://mj1618.github.io/handfeel-ux-library/index/types/hours-reports/hours-against-estimate.md) in Hours reports and unbilled work: Logged hours plus hours still needed, on one bar with a line at the estimate.
 
 ## Also consider
 
-- [Timer with idle correction](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/timer-that-forgives.md): Press Start and Stop. If it ran too long, it asks when you really stopped.
-- [Weekly timesheet](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/fill-in-the-week.md): One table for the week: jobs down, days across, type the hours.
-- [Task detail page](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/a-page-for-a-task.md) in Task lists and task pages: One page for one task: description, subtasks, files, comments and history.
+- [Timer with idle correction](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/timer-that-forgives.md): Press Start and Stop. If it ran too long, it asks when you really stopped.
+- [Weekly timesheet](https://mj1618.github.io/handfeel-ux-library/index/types/time-tracking/fill-in-the-week.md): One table for the week: jobs down, days across, type the hours.
+- [Task detail page](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/a-page-for-a-task.md) in Task lists and task pages: One page for one task: description, subtasks, files, comments and history.
 
 ## Tested by agents, not by people
 

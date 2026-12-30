@@ -3,7 +3,7 @@
 
 One bar for spent, promised and still to come, then every phase or person as a row.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/goals-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/goals-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Projects with a fixed amount to spend, several kinds of cost and one person who answers for it.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Answers how it will end, not only what is spent; Orders and agreed work count before the bill comes; The part that goes wrong is found in one look; A warning at a share you choose, before it is too late
 - Costs: Only as true as the estimates of what is still to come; Needs hours, bills and orders in one place; Seven columns are a lot on a phone
 - Seen in: OpenProject, TimeTracker, Clockify, Temponia
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/goals-pages/project-budget-page.html (add `?state=part-open`, `?state=by-person`, `?state=within`, `?state=over`, `?state=no-budget`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/goals-pages/previews/project-budget-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/goals-pages/previews/project-budget-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/project-budget-page.html (add `?state=part-open`, `?state=by-person`, `?state=within`, `?state=over`, `?state=no-budget`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/previews/project-budget-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/goals-pages/previews/project-budget-page-phone.jpg)
 
 ## Anatomy
 
@@ -78,10 +78,10 @@ Each part is a small card with its figures in two columns and the difference in 
 ## The same job elsewhere
 
 - phone: A notice at 80% that opens the answer and the part that grew.
-- desktop: The same idea for a whole company and year. See [Budget vs actual table](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/plan-and-real.md) in Budgets and cash forecasts: Each line shows budget, spent so far and where it ends in June; the worst gaps come first.
+- desktop: The same idea for a whole company and year. See [Budget vs actual table](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/plan-and-real.md) in Budgets and cash forecasts: Each line shows budget, spent so far and where it ends in June; the worst gaps come first.
 
 ## Also consider
 
-- [Hours against the estimate](https://mj1618.github.io/handfeel-ui-library/index/types/hours-reports/hours-against-estimate.md) in Hours reports and unbilled work: Logged hours plus hours still needed, on one bar with a line at the estimate.
-- [Budget cards with spending limits](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/spending-limits.md) in Budgets and cash forecasts: One card per budget: who looks after it, what is left, and a button to ask for more.
-- [Budget vs actual table](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/plan-and-real.md) in Budgets and cash forecasts: Each line shows budget, spent so far and where it ends in June; the worst gaps come first.
+- [Hours against the estimate](https://mj1618.github.io/handfeel-ux-library/index/types/hours-reports/hours-against-estimate.md) in Hours reports and unbilled work: Logged hours plus hours still needed, on one bar with a line at the estimate.
+- [Budget cards with spending limits](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/spending-limits.md) in Budgets and cash forecasts: One card per budget: who looks after it, what is left, and a button to ask for more.
+- [Budget vs actual table](https://mj1618.github.io/handfeel-ux-library/index/types/budgets-forecasts/plan-and-real.md) in Budgets and cash forecasts: Each line shows budget, spent so far and where it ends in June; the worst gaps come first.

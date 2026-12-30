@@ -3,7 +3,7 @@
 
 Pick every picture with a bicycle out of nine, or listen to numbers instead.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bot-checks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The second step for a doubtful visit, where robots are worth stopping: free trials, tickets, vouchers
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: People know what to do; Harder for simple robots than a tick; No typing
 - Costs: People who see poorly cannot do it; Slow, and edge cases make people doubt themselves; Image recognition solves it, often better than people
 - Seen in: Google reCAPTCHA v2 (after the tick), hCaptcha
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/bot-checks/picture-puzzle.html (add `?state=one-missed`, `?state=second-miss`, `?state=by-sound`, `?state=by-email`, `?state=passed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/bot-checks/previews/picture-puzzle.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/bot-checks/previews/picture-puzzle-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/picture-puzzle.html (add `?state=one-missed`, `?state=second-miss`, `?state=by-sound`, `?state=by-email`, `?state=passed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/previews/picture-puzzle.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/auth/bot-checks/previews/picture-puzzle-phone.jpg)
 
 ## Anatomy
 
@@ -81,6 +81,6 @@ The grid fills the width, each picture 110 px or more. In a dialog it becomes a 
 
 ## Also consider
 
-- [Slider CAPTCHA: push the piece into the gap](https://mj1618.github.io/handfeel-ui-library/index/types/bot-checks/slider-puzzle.md): Drag a slider until the puzzle piece sits in the gap of the picture.
-- [Tick box: I am not a robot](https://mj1618.github.io/handfeel-ui-library/index/types/bot-checks/tick-box-check.md): Press one box. It checks for a second, then shows a tick or a way on.
-- [Confirm by email (double opt-in)](https://mj1618.github.io/handfeel-ui-library/index/types/bot-checks/confirm-by-email.md): No puzzle: the form is kept, and counts once you press the link we mailed you.
+- [Slider CAPTCHA: push the piece into the gap](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/slider-puzzle.md): Drag a slider until the puzzle piece sits in the gap of the picture.
+- [Tick box: I am not a robot](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/tick-box-check.md): Press one box. It checks for a second, then shows a tick or a way on.
+- [Confirm by email (double opt-in)](https://mj1618.github.io/handfeel-ux-library/index/types/bot-checks/confirm-by-email.md): No puzzle: the form is kept, and counts once you press the link we mailed you.

@@ -3,7 +3,7 @@
 
 The first lines are there to read; Show more opens the rest below them.
 
-One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md
+One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/accordions.md
 Rebuild it with the product's own components. 
 
 - Best for: Texts of unknown length that people skim: descriptions, reviews, comments, notes.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: People judge by the real beginning, not by a heading; One long text does not push the others off the screen; Short texts look normal, without a button
 - Costs: The cut falls anywhere, also in the middle of a word; The button moves to the end when the text opens, so closing it means finding it again; The number of lines has to be measured again at each width
 - Seen in: ServiceTitan Anvil, Dynatrace Strato
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/show-the-rest.html (add `?state=open`, `?state=nothing-more`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/show-the-rest.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/show-the-rest-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/accordions/show-the-rest.html (add `?state=open`, `?state=nothing-more`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/accordions/previews/show-the-rest.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/accordions/previews/show-the-rest-phone.jpg)
 
 ## Anatomy
 
@@ -73,20 +73,20 @@ The same 4 lines, which hold about half as many words, so more texts get a butto
 ## The same job elsewhere
 
 - phone: The same, with the words Show more under the text.
-- tablet: The same. A longer text can open in a pane beside the list. See [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- tablet: The same. A longer text can open in a pane beside the list. See [List with detail and split views](https://mj1618.github.io/handfeel-ux-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - watch: No button: the text goes on and turning the crown reads further.
 - tv: Two lines, and pressing opens the whole text over the picture.
 - voice: Read the first two sentences, then ask “Shall I go on?”.
 
 ## Also consider
 
-- [Show details link](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/details-link.md): One small link in the page; press it and a short explanation opens right below.
-- [Accordion](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/questions-that-open.md): A stack of headings. Press one to open its text below it; several can be open.
-- [Key details with show all](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/few-then-all.md) in Details and inline editing: Five key details first, a button to show all 41, and a search box.
-- [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md): Let someone move through a long list and find their place again.
-- Alternative to [Truncated text](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles/truncated-text.md) in Text styles and lists: Long text ends in dots; point at it or press Show more to see all of it.
-- Alternative to [First few, then show all](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/first-few-then-all.md) in Lists and feeds: Five rows and a button, Show all 23 orders. The rest opens in the same place.
-- Alternative to [Collapsible section heading](https://mj1618.github.io/handfeel-ui-library/index/types/section-headings/collapsible-section.md) in Section and card headings: Press the heading to fold the section. Closed, it still shows a count and the main fact.
+- [Show details link](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/details-link.md): One small link in the page; press it and a short explanation opens right below.
+- [Accordion](https://mj1618.github.io/handfeel-ux-library/index/types/accordions/questions-that-open.md): A stack of headings. Press one to open its text below it; several can be open.
+- [Key details with show all](https://mj1618.github.io/handfeel-ux-library/index/types/description-lists/few-then-all.md) in Details and inline editing: Five key details first, a button to show all 41, and a search box.
+- [Pagination and loading more](https://mj1618.github.io/handfeel-ux-library/index/types/pagination.md): Let someone move through a long list and find their place again.
+- Alternative to [Truncated text](https://mj1618.github.io/handfeel-ux-library/index/types/text-styles/truncated-text.md) in Text styles and lists: Long text ends in dots; point at it or press Show more to see all of it.
+- Alternative to [First few, then show all](https://mj1618.github.io/handfeel-ux-library/index/types/stacked-lists/first-few-then-all.md) in Lists and feeds: Five rows and a button, Show all 23 orders. The rest opens in the same place.
+- Alternative to [Collapsible section heading](https://mj1618.github.io/handfeel-ux-library/index/types/section-headings/collapsible-section.md) in Section and card headings: Press the heading to fold the section. Closed, it still shows a count and the main fact.
 
 ## Tested by agents, not by people
 

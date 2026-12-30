@@ -3,7 +3,7 @@
 
 Ask in your own words; next to the answer you see how each word was understood.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/report-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/report-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with many fields and people who come with a question, not with a field name.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Nothing to learn before the first answer; A wrong reading is visible and takes one menu to put right; What gets saved is the exact reading, so it stays the same
 - Costs: Nobody knows what can be asked; A wrong answer looks as sure as a right one, unless people check; Needs a language model and tests on real questions
 - Seen in: Shopify, Mixpanel
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/ask-and-check.html (add `?state=start`, `?state=thinking`, `?state=corrected`, `?state=cannot`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/previews/ask-and-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/previews/ask-and-check-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-builders/ask-and-check.html (add `?state=start`, `?state=thinking`, `?state=corrected`, `?state=cannot`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-builders/previews/ask-and-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/dashboards/report-builders/previews/ask-and-check-phone.jpg)
 
 ## Anatomy
 
@@ -82,16 +82,16 @@ The answer comes first as one sentence, then the reading, then the chart, so a w
 - phone: Dictate it; reading and answer on one screen.
 - car: Only the sentence, spoken, with no chart.
 - terminal: Type the question after a command and get the query and a table back.
-- Equivalent to [Write SQL from words](https://mj1618.github.io/handfeel-ui-library/index/types/code-editors/text-to-sql.md) in Code, query and formula editors: Ask in a sentence, check how it was read, then run the query it became.
+- Equivalent to [Write SQL from words](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/text-to-sql.md) in Code, query and formula editors: Ask in a sentence, check how it was read, then run the query it became.
 
 ## Also consider
 
-- [Report templates by question](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/start-from-a-question.md): A gallery of ready questions, each with a picture of your own data; pick one and adjust it.
-- [Natural-language filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/ask-in-words.md) in Filters: Type what you want in plain words; it becomes filters you can see and correct.
-- [Interactive answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/interactive-answer.md) in AI answers and sources: The answer is one sentence and a live table you can filter, sort and act on.
-- [Prompt with visible assumptions](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/shows-its-assumptions.md) in Prompt boxes: While you type, it lists what it will use, marks what it assumed, and lets you change it.
-- Alternative to [Saved query with fields](https://mj1618.github.io/handfeel-ui-library/index/types/code-editors/saved-query.md) in Code, query and formula editors: Somebody writes the query once. Everybody else fills in two fields and gets the rows.
-- Alternative to [Report rebuilt from your spreadsheet](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/rebuild-from-a-spreadsheet.md): Paste the table you make by hand; its figures show which live report it is.
+- [Report templates by question](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/start-from-a-question.md): A gallery of ready questions, each with a picture of your own data; pick one and adjust it.
+- [Natural-language filter](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/ask-in-words.md) in Filters: Type what you want in plain words; it becomes filters you can see and correct.
+- [Interactive answer](https://mj1618.github.io/handfeel-ux-library/index/types/ai-answers/interactive-answer.md) in AI answers and sources: The answer is one sentence and a live table you can filter, sort and act on.
+- [Prompt with visible assumptions](https://mj1618.github.io/handfeel-ux-library/index/types/prompt-boxes/shows-its-assumptions.md) in Prompt boxes: While you type, it lists what it will use, marks what it assumed, and lets you change it.
+- Alternative to [Saved query with fields](https://mj1618.github.io/handfeel-ux-library/index/types/code-editors/saved-query.md) in Code, query and formula editors: Somebody writes the query once. Everybody else fills in two fields and gets the rows.
+- Alternative to [Report rebuilt from your spreadsheet](https://mj1618.github.io/handfeel-ux-library/index/types/report-builders/rebuild-from-a-spreadsheet.md): Paste the table you make by hand; its figures show which live report it is.
 
 ## Tested by agents, not by people
 

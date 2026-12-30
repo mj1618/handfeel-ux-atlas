@@ -3,7 +3,7 @@
 
 All planned actions in one list. Odd cases are unticked on top, then one button runs the rest.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions.md
 Rebuild it with the product's own components. 
 
 - Best for: Regular jobs with 5 to 200 similar actions: reminders, price changes, replies, clean-ups.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One interruption for the whole job; The few cases that need a person stand on top; Wrong rows are left out in one press
 - Costs: The routine rows are rarely opened; The assistant must know what makes a case odd; Part of it can fail, and that needs its own screen; A regular job asks again every day
 - Seen in: LangChain (several actions answered together), Invoiced (reminder programme reviewed before it runs)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/batch-approval.html (add `?state=opened`, `?state=sent`, `?state=one-failed`, `?state=changed`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/batch-approval.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-permissions/previews/batch-approval-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/ai/ai-permissions/batch-approval.html (add `?state=opened`, `?state=sent`, `?state=one-failed`, `?state=changed`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-permissions/previews/batch-approval.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/ai/ai-permissions/previews/batch-approval-phone.jpg)
 
 ## Anatomy
 
@@ -83,18 +83,18 @@ Each row is a card: box and name, amount at the right, reason below. Number, sum
 
 - phone: First the odd ones as full cards, one after the other. Then one card for the rest: “Send the other 11”.
 - watch: Only a count: “11 ready, 3 need you”. Opens on the phone.
-- desktop: For hundreds of rows: check a sample until the rest is safe enough. See [Spot-Check Until Sure](https://mj1618.github.io/handfeel-ui-library/components/desktop/spot-check-until-sure/component.json): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/spot-check-until-sure/)
+- desktop: For hundreds of rows: check a sample until the rest is safe enough. See [Spot-Check Until Sure](https://mj1618.github.io/handfeel-ux-library/components/desktop/spot-check-until-sure/component.json): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ux-library/components/desktop/spot-check-until-sure/)
 - voice: “11 reminders are ready. Three are unusual. Shall I read those?”.
 
 ## Also consider
 
-- [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
-- [Bulk action with exceptions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
-- [Approve a whole plan](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-to-the-whole-plan.md) in Approvals: A list of steps gets one yes. Untick what you do not want; final steps are marked.
-- [Action preview and approval](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/this-act-this-effect.md): You see the finished email or change, edit it in place, then send it or not.
-- [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
-- Alternative to [AI draft approval queue](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/ai-draft-approval-queue.md) in Help desk pages: The AI has written the answers; you check each one beside its message and sources, then send.
-- Alternative to [Autonomy proposal with track record](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/judged-by-past-cases.md): It asks to take over a task, and shows what it would have done with your last 23 cases.
+- [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
+- [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
+- [Approve a whole plan](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/yes-to-the-whole-plan.md) in Approvals: A list of steps gets one yes. Untick what you do not want; final steps are marked.
+- [Action preview and approval](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/this-act-this-effect.md): You see the finished email or change, edit it in place, then send it or not.
+- [Work queues and triage](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- Alternative to [AI draft approval queue](https://mj1618.github.io/handfeel-ux-library/index/types/help-desk-screen/ai-draft-approval-queue.md) in Help desk pages: The AI has written the answers; you check each one beside its message and sources, then send.
+- Alternative to [Autonomy proposal with track record](https://mj1618.github.io/handfeel-ux-library/index/types/ai-permissions/judged-by-past-cases.md): It asks to take over a task, and shows what it would have done with your last 23 cases.
 
 ## Tested by agents, not by people
 

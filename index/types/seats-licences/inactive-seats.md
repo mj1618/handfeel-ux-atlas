@@ -3,7 +3,7 @@
 
 People who have not signed in for 60 days, with ask, keep and take back for each.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/seats-licences.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/seats-licences.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams of thirty and more, and a check before the yearly renewal.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Says how much the unused seats cost; Asking first avoids taking a tool from somebody on leave; Reminds that a free seat is still paid for
 - Costs: Last sign-in is only a hint of real use; Can feel like being watched. Show dates, not hours; Rarely needed, so few find it without an email
 - Seen in: Trello automatic seat management, Seat Reclaim for Confluence, Slack credits inactive members
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/seats-licences/inactive-seats.html (add `?state=asked`, `?state=answered`, `?state=taken-back`, `?state=all-in-use`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/seats-licences/previews/inactive-seats.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/seats-licences/previews/inactive-seats-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/inactive-seats.html (add `?state=asked`, `?state=answered`, `?state=taken-back`, `?state=all-in-use`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/previews/inactive-seats.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/seats-licences/previews/inactive-seats-phone.jpg)
 
 ## Anatomy
 
@@ -76,6 +76,6 @@ Each person is a block: name, days away, then the three buttons.
 
 ## Also consider
 
-- [Seat pool](https://mj1618.github.io/handfeel-ui-library/index/types/seats-licences/seat-pool.md): Seats bought, in use and free on top; give or take back a seat in each row below.
-- [Offboard a member](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/someone-is-leaving.md) in Team members and invitations: Choose who takes over the work and when access ends, then remove the person.
-- [Seat types per person](https://mj1618.github.io/handfeel-ui-library/index/types/seats-licences/seat-types.md): Set Full, Light or View for each person, and see what they lose and what the bill becomes.
+- [Seat pool](https://mj1618.github.io/handfeel-ux-library/index/types/seats-licences/seat-pool.md): Seats bought, in use and free on top; give or take back a seat in each row below.
+- [Offboard a member](https://mj1618.github.io/handfeel-ux-library/index/types/team-members/someone-is-leaving.md) in Team members and invitations: Choose who takes over the work and when access ends, then remove the person.
+- [Seat types per person](https://mj1618.github.io/handfeel-ux-library/index/types/seats-licences/seat-types.md): Set Full, Light or View for each person, and see what they lose and what the bill becomes.

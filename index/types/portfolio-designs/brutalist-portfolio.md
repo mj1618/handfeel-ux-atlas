@@ -3,7 +3,7 @@
 
 Giant default type, ruled tables and raw blocks, with drawings to scale as the page edges.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-designs.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-designs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Studios with a strong point of view and physical or technical work: builders, architects, fabricators, stage and sound crews.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nobody forgets it or mistakes it for a template; System typefaces and plain tables: light, and nearly the same on every computer; Raw facts in tables make a small firm believable
 - Costs: Some visitors read it as unfinished; Needs one real idea; without it, it is only ugly; Few gentle ways to add content that is neither huge nor tiny
 - Seen in: Brutalist Websites: a collection of rough sites, itself in plain typewriter text with default blue links, Yale School of Art: default-looking blue links and clashing panels beside a formal serif, OMA: menu words as large as headlines, with small plain controls under them
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-designs/brutalist-portfolio.html (add `?state=cut-moved`, `?state=errors`, `?state=sent`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-designs/previews/brutalist-portfolio.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-designs/previews/brutalist-portfolio-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-designs/brutalist-portfolio.html (add `?state=cut-moved`, `?state=errors`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-designs/previews/brutalist-portfolio.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/marketing/portfolio-designs/previews/brutalist-portfolio-phone.jpg)
 
 ## Anatomy
 
@@ -86,6 +86,6 @@ At 390 px the name still fills the width, the links become a ruled row, and a me
 
 ## Also consider
 
-- [Typographic index portfolio](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-designs/index-list-portfolio.md): The work is a list of large titles; pointing at one shows it and colours the page.
-- [Desk with scattered work](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-designs/desk-scatter-portfolio.md): The work lies loose on a cutting mat, seen from above; pick a piece up, or press it to read about it.
-- [Big type landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
+- [Typographic index portfolio](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-designs/index-list-portfolio.md): The work is a list of large titles; pointing at one shows it and colours the page.
+- [Desk with scattered work](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-designs/desk-scatter-portfolio.md): The work lies loose on a cutting mat, seen from above; pick a piece up, or press it to read about it.
+- [Big type landing page](https://mj1618.github.io/handfeel-ux-library/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.

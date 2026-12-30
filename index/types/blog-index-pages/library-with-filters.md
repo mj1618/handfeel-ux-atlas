@@ -3,7 +3,7 @@
 
 Search and tick boxes at the side narrow a long list of posts.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Resource centres, guides and research with 100 posts and more, where people come with a question
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: Combines what people know: 2023 and Getting paid leave six posts, under five minutes leaves 93; Old posts are as easy to reach as new ones; The numbers beside the filters show at a glance what the blog is about
 - Costs: Feels like a tool. Nothing says "read this"; Every post needs correct labels for topic, type of business and language, for ever; The filters take the place where the first posts could be, and on a phone they are out of sight
 - Seen in: GOV.UK news and communications, Nielsen Norman Group articles
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/library-with-filters.html (add `?state=filtered`, `?state=nothing-found`, `?state=error`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/previews/library-with-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/previews/library-with-filters-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/files-content/blog-index-pages/library-with-filters.html (add `?state=filtered`, `?state=nothing-found`, `?state=error`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/files-content/blog-index-pages/previews/library-with-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/files-content/blog-index-pages/previews/library-with-filters-phone.jpg)
 
 ## Anatomy
 
@@ -83,18 +83,18 @@ The column goes away. A Filters button stands beside the search box and says how
 
 ## The same job elsewhere
 
-- phone: The filters in a sheet with a button that carries the number of posts. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
+- phone: The filters in a sheet with a button that carries the number of posts. See [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
 - tablet: On its side the column stays; upright it becomes the same sheet as on a phone.
-- voice: Ask in a sentence, "something short about tax for freelancers", and hear three titles. See [AI command bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
+- voice: Ask in a sentence, "something short about tax for freelancers", and hear three titles. See [AI command bar](https://mj1618.github.io/handfeel-ux-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
 - kiosk: Large topic buttons first, then one more question, then at most eight posts; starts again after a minute.
 
 ## Also consider
 
-- [Faceted filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
-- [Blog list by year](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/dated-text-list.md): All posts as plain dated rows under their year, with no pictures.
-- [Results with filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-filter-sidebar.md) in Search results pages: Filters with counts stay open beside the list; tick several to narrow it.
-- [Blog with category sections](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/sections-by-topic.md): Each category has its own row with three chosen posts and a link to all.
-- Alternative to [Resources section](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/resources-to-go-on-with.md) in Text and content sections on marketing pages: Three to eight guides, films and files, each with its kind, length and one press.
+- [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
+- [Blog list by year](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages/dated-text-list.md): All posts as plain dated rows under their year, with no pictures.
+- [Results with filter sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/search-results-pages/results-with-filter-sidebar.md) in Search results pages: Filters with counts stay open beside the list; tick several to narrow it.
+- [Blog with category sections](https://mj1618.github.io/handfeel-ux-library/index/types/blog-index-pages/sections-by-topic.md): Each category has its own row with three chosen posts and a link to all.
+- Alternative to [Resources section](https://mj1618.github.io/handfeel-ux-library/index/types/content-sections/resources-to-go-on-with.md) in Text and content sections on marketing pages: Three to eight guides, films and files, each with its kind, length and one press.
 
 ## Tested by agents, not by people
 

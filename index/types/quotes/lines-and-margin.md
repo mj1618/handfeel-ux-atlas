@@ -3,7 +3,7 @@
 
 Type the lines of a quote and see beside them what you earn. The customer never does.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/quotes.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams who price each job: trades, agencies, wholesale, B2B sales.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: A line below cost shows before it is sent; Says how much discount is left to give; Low margins go to the right person first
 - Costs: Costs have to be kept up to date; Wide: eight columns on a desktop; Private figures on a screen a customer may look at
 - Seen in: Jobber, Quotient, PandaDoc
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/lines-and-margin.html (add `?state=below-goal`, `?state=below-cost`, `?state=needs-approval`, `?state=sent`, `?state=empty`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/previews/lines-and-margin.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/quotes/previews/lines-and-margin-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/crm-support/quotes/lines-and-margin.html (add `?state=below-goal`, `?state=below-cost`, `?state=needs-approval`, `?state=sent`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/crm-support/quotes/previews/lines-and-margin.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/crm-support/quotes/previews/lines-and-margin-phone.jpg)
 
 ## Anatomy
 
@@ -90,12 +90,12 @@ Each line is a row with name, total, quantity and margin. Press it to open a she
 
 ## Also consider
 
-- [Line item grid](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
-- [Full-page invoice form](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/full-page-form.md) in Invoice editors: Fill in customer, dates and a wide table of lines on one page, then review and send.
-- [Good, better, best packages](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/good-better-best.md): Three versions side by side, extras to tick, and a total that follows.
-- Alternative to [Form with live summary](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
-- Alternative to [Line items with sections and subtotals](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/sections-and-extras.md) in Repeating rows and line items: Lines are grouped under headings with subtotals; some can be optional extras.
-- Alternative to [Calculation with working](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/calculation-with-working.md) in Checkers and calculators: The answer is a sum you can read; press a line to see its source or change it.
+- [Line item grid](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
+- [Full-page invoice form](https://mj1618.github.io/handfeel-ux-library/index/types/invoice-editors/full-page-form.md) in Invoice editors: Fill in customer, dates and a wide table of lines on one page, then review and send.
+- [Good, better, best packages](https://mj1618.github.io/handfeel-ux-library/index/types/quotes/good-better-best.md): Three versions side by side, extras to tick, and a total that follows.
+- Alternative to [Form with live summary](https://mj1618.github.io/handfeel-ux-library/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
+- Alternative to [Line items with sections and subtotals](https://mj1618.github.io/handfeel-ux-library/index/types/line-items/sections-and-extras.md) in Repeating rows and line items: Lines are grouped under headings with subtotals; some can be optional extras.
+- Alternative to [Calculation with working](https://mj1618.github.io/handfeel-ux-library/index/types/checkers-calculators/calculation-with-working.md) in Checkers and calculators: The answer is a sum you can read; press a line to see its source or change it.
 
 ## Tested by agents, not by people
 

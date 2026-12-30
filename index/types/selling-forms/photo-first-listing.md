@@ -3,7 +3,7 @@
 
 Take a photo. Title, category, text and price are written for you to check.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/selling-forms.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/selling-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phones, and people who sell now and then: clothes, furniture, gadgets.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Almost nothing to write; The price comes with its reason; It asks only for what a photo cannot show
 - Costs: A wrong guess can slip through; Needs good photos, and a second to look at them
 - Seen in: Depop: a listing from one photo, eBay: a barcode fills in the details
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/selling-forms/photo-first-listing.html (add `?state=start`, `?state=reading`, `?state=which-one`, `?state=unclear-photo`, `?state=listed`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/selling-forms/previews/photo-first-listing.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/selling-forms/previews/photo-first-listing-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/selling-forms/photo-first-listing.html (add `?state=start`, `?state=reading`, `?state=which-one`, `?state=unclear-photo`, `?state=listed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/selling-forms/previews/photo-first-listing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/selling-forms/previews/photo-first-listing-phone.jpg)
 
 ## Anatomy
 
@@ -79,7 +79,7 @@ The camera opens at once. The photo takes the top of the screen, the questions a
 
 ## Also consider
 
-- [Sell an item form](https://mj1618.github.io/handfeel-ui-library/index/types/selling-forms/sell-an-item-form.md): One page with photos, title, condition, price and delivery, and the buyer's view beside it.
-- [Product from photo](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/photo-first.md) in Product and variant editors: Drop photos in. Each becomes a filled-in draft that you correct and put on sale.
-- [Profile picture and photo fields](https://mj1618.github.io/handfeel-ui-library/index/types/picture-fields.md): Put the right picture in place, from a file, the camera or nothing at all.
-- Alternative to [Match the catalogue](https://mj1618.github.io/handfeel-ui-library/index/types/selling-forms/match-the-catalogue.md): Find the exact product by name or barcode, then add only its condition and your price.
+- [Sell an item form](https://mj1618.github.io/handfeel-ux-library/index/types/selling-forms/sell-an-item-form.md): One page with photos, title, condition, price and delivery, and the buyer's view beside it.
+- [Product from photo](https://mj1618.github.io/handfeel-ux-library/index/types/product-editors/photo-first.md) in Product and variant editors: Drop photos in. Each becomes a filled-in draft that you correct and put on sale.
+- [Profile picture and photo fields](https://mj1618.github.io/handfeel-ux-library/index/types/picture-fields.md): Put the right picture in place, from a file, the camera or nothing at all.
+- Alternative to [Match the catalogue](https://mj1618.github.io/handfeel-ux-library/index/types/selling-forms/match-the-catalogue.md): Find the exact product by name or barcode, then add only its condition and your price.

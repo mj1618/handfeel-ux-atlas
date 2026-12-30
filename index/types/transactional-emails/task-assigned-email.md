@@ -3,7 +3,7 @@
 
 Says who gave you which task and until when, shows its text, and has one button to open it.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams where people get work from others and are not in the product all day: projects, help desks, property, field work.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: The whole task can be read on the way, without signing in; “I cannot do it by then” is one reply away, while it can still be changed; The day in the subject lets people sort their inbox by it
 - Costs: One more email for each task, unless several are put together; Old as soon as the task is moved or taken by somebody else; The text of a task may hold things that should not be in an inbox
 - Seen in: Thomson Reuters HighQ: title, who made it, due day and a link; tasks given in bulk come in one email, Linear
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/task-assigned-email.html (add `?state=several-tasks`, `?state=date-changed`, `?state=not-yours-any-more`, `?state=page`, `?state=old-email-opened`, `?state=inbox`, `?state=plain-text`, `?state=dark-mode`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/task-assigned-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/transactional-emails/previews/task-assigned-email-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/task-assigned-email.html (add `?state=several-tasks`, `?state=date-changed`, `?state=not-yours-any-more`, `?state=page`, `?state=old-email-opened`, `?state=inbox`, `?state=plain-text`, `?state=dark-mode`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/previews/task-assigned-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/messaging/transactional-emails/previews/task-assigned-email-phone.jpg)
 
 ## Anatomy
 
@@ -84,15 +84,15 @@ The task box goes across with 16 px inside. The button goes across under the fac
 
 ## The same job elsewhere
 
-- phone: A notification with the title and the day. A long press offers Done and Later. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/)
+- phone: A notification with the title and the day. A long press offers Done and Later. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-library/components/phone/notification-centres-on-phone/)
 - chat: A message from the product with the same facts and the same button.
-- web page: The page behind the button. See [Task detail page](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/a-page-for-a-task.md) in Task lists and task pages: One page for one task: description, subtasks, files, comments and history.
-- watch: Title and day, with Done and Later. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
+- web page: The page behind the button. See [Task detail page](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/a-page-for-a-task.md) in Task lists and task pages: One page for one task: description, subtasks, files, comments and history.
+- watch: Title and day, with Done and Later. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/confirmations-on-watch/)
 
 ## Also consider
 
-- [Comment email you can reply to](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/comment-email-with-reply.md): Shows the whole comment. Reply from your inbox, and the answer appears in the product.
-- [Approve or decline by email](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/approval-email.md): The facts and two buttons, Approve and Decline. One more press on a page confirms.
-- [Daily or weekly digest](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/digest-email.md): Many updates in one email: what waits for you on top, the rest grouped by topic.
-- [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md): Show people what is new, and take them to it.
-- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
+- [Comment email you can reply to](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/comment-email-with-reply.md): Shows the whole comment. Reply from your inbox, and the answer appears in the product.
+- [Approve or decline by email](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/approval-email.md): The facts and two buttons, Approve and Decline. One more press on a page confirms.
+- [Daily or weekly digest](https://mj1618.github.io/handfeel-ux-library/index/types/transactional-emails/digest-email.md): Many updates in one email: what waits for you on top, the rest grouped by topic.
+- [Notification centres](https://mj1618.github.io/handfeel-ux-library/index/types/notification-centres.md): Show people what is new, and take them to it.
+- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.

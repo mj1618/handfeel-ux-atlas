@@ -3,7 +3,7 @@
 
 Each person as a bar of working hours: billable, not billable and not logged, with a target.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/hours-reports.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/hours-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners and team leads of firms that live from billed hours, once a month.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Shows hours nobody logged, which a report of entries cannot; A target per person, so a manager and a developer are not measured alike; Opens to where the time went
 - Costs: Sensitive: decide who may see it; Needs contracts, leave and holidays to be right; High figures look good even when people are overloaded
 - Seen in: Microsoft Dynamics 365, Projectworks
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/billable-share.html (add `?state=opened`, `?state=of-logged-hours`, `?state=all-on-target`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/previews/billable-share.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/hours-reports/previews/billable-share-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/billable-share.html (add `?state=opened`, `?state=of-logged-hours`, `?state=all-on-target`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/previews/billable-share.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/projects/hours-reports/previews/billable-share-phone.jpg)
 
 ## Anatomy
 
@@ -68,9 +68,9 @@ Name and percentage on one line, the bar at full width, the verdict below. The c
 ## The same job elsewhere
 
 - phone: My own share this month and what counts as billable.
-- desktop: The same people looking ahead: who has room next week. See [Workload heatmap](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/who-has-too-much.md) in Gantt charts, roadmaps and goals: People down, weeks across, hours in each square. Press a red one and give work to somebody with room.
+- desktop: The same people looking ahead: who has room next week. See [Workload heatmap](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/who-has-too-much.md) in Gantt charts, roadmaps and goals: People down, weeks across, hours in each square. Press a red one and give work to somebody with room.
 
 ## Also consider
 
-- [Hours report by client, project and person](https://mj1618.github.io/handfeel-ui-library/index/types/hours-reports/grouped-hours-report.md): Group hours by client, project or person, then open a row to see what is in it.
-- [Workload heatmap](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/who-has-too-much.md) in Gantt charts, roadmaps and goals: People down, weeks across, hours in each square. Press a red one and give work to somebody with room.
+- [Hours report by client, project and person](https://mj1618.github.io/handfeel-ux-library/index/types/hours-reports/grouped-hours-report.md): Group hours by client, project or person, then open a row to see what is in it.
+- [Workload heatmap](https://mj1618.github.io/handfeel-ux-library/index/types/gantt/who-has-too-much.md) in Gantt charts, roadmaps and goals: People down, weeks across, hours in each square. Press a red one and give work to somebody with room.

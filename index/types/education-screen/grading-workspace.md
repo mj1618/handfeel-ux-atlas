@@ -3,7 +3,7 @@
 
 One student's work beside the criteria. Give points, comment on the words, go to the next.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/education-screen.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/education-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Essays, letters, reports, designs, recordings: work that needs reading and an answer
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Work, criteria and points are in view together; Comments sit on the exact words, saved ones are one press; Keys 1 to 4 mark a letter without the mouse
 - Costs: One student at a time: hard to compare two letters; Tiring from about 20 on, and the first ones are judged differently from the last; On a phone the letter and the points are two tabs
 - Seen in: Canvas, Google Classroom, Moodle
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/education-screen/grading-workspace.html (add `?state=commenting`, `?state=late-work`, `?state=nothing-handed-in`, `?state=names-hidden`, `?state=all-marked`, `?state=released`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/education-screen/previews/grading-workspace.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/education-screen/previews/grading-workspace-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/education-screen/grading-workspace.html (add `?state=commenting`, `?state=late-work`, `?state=nothing-handed-in`, `?state=names-hidden`, `?state=all-marked`, `?state=released`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/education-screen/previews/grading-workspace.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/education-screen/previews/grading-workspace-phone.jpg)
 
 ## Anatomy
 
@@ -83,15 +83,15 @@ Student with arrows on top, below it two tabs: Letter and Marks. Below the lette
 
 ## The same job elsewhere
 
-- tablet: The work fills the screen, the pen writes on it, criteria come in from the side. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/list-and-detail-on-tablet/)
+- tablet: The work fills the screen, the pen writes on it, criteria come in from the side. See [List and detail on a tablet](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/component.json): List and item side by side. Pull a second item out of the list and set it down next to the first to compare them. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tablet/list-and-detail-on-tablet/)
 - phone: For a few late ones on the way: letter, then points, saved comments in place of typing.
-- eink: Read and write on the letters with the pen. The points are typed in later. See [Two-Finger Hold Pen Eraser and Star Marks](https://mj1618.github.io/handfeel-ui-library/components/eink/two-finger-hold-pen-eraser/component.json): Write with the pen, rest two fingers to turn it into an eraser, lift to write again, and draw a star to index a page. [Demo](https://mj1618.github.io/handfeel-ui-library/components/eink/two-finger-hold-pen-eraser/)
+- eink: Read and write on the letters with the pen. The points are typed in later. See [Two-Finger Hold Pen Eraser and Star Marks](https://mj1618.github.io/handfeel-ux-library/components/eink/two-finger-hold-pen-eraser/component.json): Write with the pen, rest two fingers to turn it into an eraser, lift to write again, and draw a star to index a page. [Demo](https://mj1618.github.io/handfeel-ux-library/components/eink/two-finger-hold-pen-eraser/)
 - voice: Speak the comment instead of typing it. It is written down and can be changed.
 
 ## Also consider
 
-- [Grade by question](https://mj1618.github.io/handfeel-ui-library/index/types/education-screen/grade-by-question.md): One question, all answers. Those that say the same are in one group and get points together.
-- [Review with pinned comments](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/review-with-pinned-comments.md) in Approvals: Press a place on the drawing to comment there, then approve that version or request changes.
-- [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
-- [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
-- Alternative to [Gradebook table](https://mj1618.github.io/handfeel-ui-library/index/types/education-screen/gradebook-table.md): Students down the side, assignments across the top. Type a mark, press Enter, go down.
+- [Grade by question](https://mj1618.github.io/handfeel-ux-library/index/types/education-screen/grade-by-question.md): One question, all answers. Those that say the same are in one group and get points together.
+- [Review with pinned comments](https://mj1618.github.io/handfeel-ux-library/index/types/approvals/review-with-pinned-comments.md) in Approvals: Press a place on the drawing to comment there, then approve that version or request changes.
+- [One-at-a-time review](https://mj1618.github.io/handfeel-ux-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
+- Alternative to [Gradebook table](https://mj1618.github.io/handfeel-ux-library/index/types/education-screen/gradebook-table.md): Students down the side, assignments across the top. Type a mark, press Enter, go down.

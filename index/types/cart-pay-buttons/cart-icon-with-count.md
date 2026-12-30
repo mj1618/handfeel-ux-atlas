@@ -3,7 +3,7 @@
 
 The number on the icon says how much is inside. Press it for a short look.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/cart-pay-buttons.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/cart-pay-buttons.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The header of every page in a shop
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Always in the same place; Proves that adding worked; A look inside without leaving the page
 - Costs: A small target far from the add button; The number says nothing about the money; A panel to build besides the cart page
 - Seen in: NN/g cart examples, Most shops
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/cart-pay-buttons/cart-icon-with-count.html (add `?state=empty`, `?state=many`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/cart-pay-buttons/previews/cart-icon-with-count.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/cart-pay-buttons/previews/cart-icon-with-count-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/storefront/cart-pay-buttons/cart-icon-with-count.html (add `?state=empty`, `?state=many`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/storefront/cart-pay-buttons/previews/cart-icon-with-count.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/storefront/cart-pay-buttons/previews/cart-icon-with-count-phone.jpg)
 
 ## Anatomy
 
@@ -77,6 +77,6 @@ The panel is as wide as the screen less 16 px at each side. If the cart is short
 
 ## Also consider
 
-- [Number badge](https://mj1618.github.io/handfeel-ui-library/index/types/count-badges/number-badge.md) in Count badges, unread and new marks: A small number on an icon or button says how many are waiting.
-- [Added-to-cart popup](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/added-popup.md) in Shopping carts: A small note under the cart button shows what was added, then goes away.
-- [Full cart page](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/page-to-check.md) in Shopping carts: All lines on one page, with delivery, discount code and total beside them.
+- [Number badge](https://mj1618.github.io/handfeel-ux-library/index/types/count-badges/number-badge.md) in Count badges, unread and new marks: A small number on an icon or button says how many are waiting.
+- [Added-to-cart popup](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/added-popup.md) in Shopping carts: A small note under the cart button shows what was added, then goes away.
+- [Full cart page](https://mj1618.github.io/handfeel-ux-library/index/types/baskets/page-to-check.md) in Shopping carts: All lines on one page, with delivery, discount code and total beside them.

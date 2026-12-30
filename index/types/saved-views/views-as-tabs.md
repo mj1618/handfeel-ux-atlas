@@ -3,7 +3,7 @@
 
 Saved views stand as tabs above the table. A dot marks one you changed.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/saved-views.md
 Rebuild it with the product's own components. 
 
 - Best for: Three to eight views that a team uses every day.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: One press to switch; Newcomers see which questions the team asks; Counts show where work is
 - Costs: Takes a row on every list page; Only a few fit, one or two on a phone; Looks like page sections, so changes and saving need clear words
 - Seen in: HubSpot, GitHub Projects, Notion, Stripe
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/views-as-tabs.html (add `?state=changed`, `?state=not-yours`, `?state=updated`, `?state=many`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/previews/views-as-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/previews/views-as-tabs-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/tables/saved-views/views-as-tabs.html (add `?state=changed`, `?state=not-yours`, `?state=updated`, `?state=many`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/tables/saved-views/previews/views-as-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/tables/saved-views/previews/views-as-tabs-phone.jpg)
 
 ## Anatomy
 
@@ -80,20 +80,20 @@ One or two tabs fit, always with the open one; the rest are under "more" with se
 
 ## The same job elsewhere
 
-- phone: The title opens a sheet with all views. Better than tabs from four views up. See [Saved views dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-in-a-menu.md): The page title is a button that opens all views, with search and who made each.
+- phone: The title opens a sheet with all views. Better than tabs from four views up. See [Saved views dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/views-in-a-menu.md): The page title is a button that opens all views, with search and who made each.
 - tablet: The same row of tabs. Holding a tab opens its menu, as there is no drag from a tap.
-- watch: Two or three views as pages of a short list, chosen on the phone. See [List on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/)
-- tv: Each view is a row or a screen of its own; views are made elsewhere. See [List on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/stacked-lists-on-tv/)
+- watch: Two or three views as pages of a short list, chosen on the phone. See [List on a watch](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ux-library/components/watch/stacked-lists-on-watch/)
+- tv: Each view is a row or a screen of its own; views are made elsewhere. See [List on a TV](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/stacked-lists-on-tv/)
 
 ## Also consider
 
-- [Saved views dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-in-a-menu.md): The page title is a button that opens all views, with search and who made each.
-- [Saved views sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-in-the-sidebar.md): All views are listed on the left with live counts: favourites, mine and shared.
-- [Quick filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/one-press-chips.md) in Filters: Ready filters as chips, like "Owned by me"; press to turn on, press again to turn off.
-- [Tabs with a More menu](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/rest-under-more.md) in Tabs: Tabs that do not fit go into a More menu at the end of the row.
-- Alternative to [Table with saved view tabs](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-with-saved-view-tabs.md) in List pages (index pages): Tabs over the table hold the filters people use every day, each with its count.
-- Alternative to [Status tabs with counts above the search row](https://mj1618.github.io/handfeel-ui-library/index/types/list-toolbars/tabs-with-counts.md) in Toolbars over tables and lists: All, Draft, Sent, Overdue and Paid as tabs with a number each, and the search row below.
-- Alternative to [Customer accounts list (tenants)](https://mj1618.github.io/handfeel-ui-library/index/types/admin-panels/customer-accounts-list.md) in Admin panels and customer accounts: One row per client firm: plan, state, seats used, monthly price and last activity.
+- [Saved views dropdown](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/views-in-a-menu.md): The page title is a button that opens all views, with search and who made each.
+- [Saved views sidebar](https://mj1618.github.io/handfeel-ux-library/index/types/saved-views/views-in-the-sidebar.md): All views are listed on the left with live counts: favourites, mine and shared.
+- [Quick filter chips](https://mj1618.github.io/handfeel-ux-library/index/types/table-filters/one-press-chips.md) in Filters: Ready filters as chips, like "Owned by me"; press to turn on, press again to turn off.
+- [Tabs with a More menu](https://mj1618.github.io/handfeel-ux-library/index/types/tabs/rest-under-more.md) in Tabs: Tabs that do not fit go into a More menu at the end of the row.
+- Alternative to [Table with saved view tabs](https://mj1618.github.io/handfeel-ux-library/index/types/index-pages/table-with-saved-view-tabs.md) in List pages (index pages): Tabs over the table hold the filters people use every day, each with its count.
+- Alternative to [Status tabs with counts above the search row](https://mj1618.github.io/handfeel-ux-library/index/types/list-toolbars/tabs-with-counts.md) in Toolbars over tables and lists: All, Draft, Sent, Overdue and Paid as tabs with a number each, and the search row below.
+- Alternative to [Customer accounts list (tenants)](https://mj1618.github.io/handfeel-ux-library/index/types/admin-panels/customer-accounts-list.md) in Admin panels and customer accounts: One row per client firm: plan, state, seats used, monthly price and last activity.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Choose how long to stop paying, and see each date and what still works before you do.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/subscription-changes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/subscription-changes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Monthly plans used in seasons: trades, courses, memberships, small teams.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Keeps people who would cancel over a quiet month; The date of the next charge is known before the press; Coming back needs no action
 - Costs: Every function needs a rule for "paused"; Some use it to pay every second month: limit it; Income stops while storage does not
 - Seen in: YouTube Premium: 1 to 6 months, Dabble: 1, 2 or 3 months, GetProspect: free amounts during the pause
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/subscription-changes/pause-subscription.html (add `?state=open-ended`, `?state=scheduled`, `?state=paused`, `?state=yearly-plan`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/subscription-changes/previews/pause-subscription.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/subscription-changes/previews/pause-subscription-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/billing/subscription-changes/pause-subscription.html (add `?state=open-ended`, `?state=scheduled`, `?state=paused`, `?state=yearly-plan`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/billing/subscription-changes/previews/pause-subscription.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/billing/subscription-changes/previews/pause-subscription-phone.jpg)
 
 ## Anatomy
 
@@ -80,6 +80,6 @@ One column: lengths, buttons, then what happens. The question before paying is a
 
 ## Also consider
 
-- [Cancel subscription flow](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/leave-without-a-fight.md) in Billing, payment methods and cancelling: One page with the end date, what changes, a pause as the other choice, and the button.
-- [Auto-renew switch](https://mj1618.github.io/handfeel-ui-library/index/types/subscription-changes/auto-renew-switch.md): A switch beside each subscription, with a sentence that says when it renews or ends.
-- [Subscription management page](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/subscription-control-page.md) in My account pages: Opens on the next delivery: swap, skip, reschedule or pause it, and see the price.
+- [Cancel subscription flow](https://mj1618.github.io/handfeel-ux-library/index/types/billing-pages/leave-without-a-fight.md) in Billing, payment methods and cancelling: One page with the end date, what changes, a pause as the other choice, and the button.
+- [Auto-renew switch](https://mj1618.github.io/handfeel-ux-library/index/types/subscription-changes/auto-renew-switch.md): A switch beside each subscription, with a sentence that says when it renews or ends.
+- [Subscription management page](https://mj1618.github.io/handfeel-ux-library/index/types/customer-account-pages/subscription-control-page.md) in My account pages: Opens on the next delivery: swap, skip, reschedule or pause it, and see the price.

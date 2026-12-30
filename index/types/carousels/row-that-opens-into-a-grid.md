@@ -3,7 +3,7 @@
 
 A row of cards with Show all: one press unfolds it into a grid, right where it is.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/carousels.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/carousels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: 8 to 24 things that some people skip and others want to compare, such as related products or apps.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: Nothing is out of reach behind swiping; No new page, so nobody loses their place; Short for those who do not care, complete for those who do
 - Costs: Pushes the rest of the page down; All cards have to be loaded, or fetched at the press; See all is usually a link, so people may expect a page
 - Seen in: Framer marketplace components
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/carousels/row-that-opens-into-a-grid.html (add `?state=open`, `?state=end`, `?state=few`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/carousels/previews/row-that-opens-into-a-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/carousels/previews/row-that-opens-into-a-grid-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/data-display/carousels/row-that-opens-into-a-grid.html (add `?state=open`, `?state=end`, `?state=few`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/data-display/carousels/previews/row-that-opens-into-a-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/data-display/carousels/previews/row-that-opens-into-a-grid-phone.jpg)
 
 ## Anatomy
 
@@ -66,10 +66,10 @@ Row: two cards and a quarter, moved with the thumb. Open: two columns. The butto
 
 - phone: The row opens into two columns.
 - tablet: Three columns.
-- tv: No unfolding: pressing Down on the row leads to the next one. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/)
+- tv: No unfolding: pressing Down on the row leads to the next one. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ux-library/components/tv/immersive-focus-rail/)
 
 ## Also consider
 
-- [Scrolling shelf with See all](https://mj1618.github.io/handfeel-ui-library/index/types/carousels/shelf-that-scrolls-sideways.md): A titled row of cards that runs off the edge; swipe along it, or press See all.
-- [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
-- [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md): Let people skim what there is and open only what they need.
+- [Scrolling shelf with See all](https://mj1618.github.io/handfeel-ux-library/index/types/carousels/shelf-that-scrolls-sideways.md): A titled row of cards that runs off the edge; swipe along it, or press See all.
+- [Card grids](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
+- [Accordions and show more](https://mj1618.github.io/handfeel-ux-library/index/types/accordions.md): Let people skim what there is and open only what they need.

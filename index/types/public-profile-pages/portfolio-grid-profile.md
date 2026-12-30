@@ -3,7 +3,7 @@
 
 A page full of work pictures, with the person in one slim line on top.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Photographers, illustrators, makers, architects, and anybody whose work can be judged by eye.
@@ -11,8 +11,8 @@ Rebuild it with the product's own components.
 - Gains: The work can be judged at first sight; One press opens a picture large, and previous and next keep people looking; Uses any width, from two columns to six; Little to write
 - Costs: Says nothing about how it is to work with this person: every proof is at the bottom of the About panel; The grid has no dates, so whether somebody is still active shows only in an opened picture; Weak with fewer than about six pictures; Needs good pictures of one shape, or it looks untidy
 - Seen in: Glass
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/portfolio-grid-profile.html (add `?state=one-work`, `?state=own`, `?state=new`, `?state=private`, `?state=left`, `?state=company`)
-- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/portfolio-grid-profile.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/portfolio-grid-profile-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ux-library/web/page-examples/public-profile-pages/portfolio-grid-profile.html (add `?state=one-work`, `?state=own`, `?state=new`, `?state=private`, `?state=left`, `?state=company`)
+- See it: [picture](https://mj1618.github.io/handfeel-ux-library/web/page-examples/public-profile-pages/previews/portfolio-grid-profile.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-library/web/page-examples/public-profile-pages/previews/portfolio-grid-profile-phone.jpg)
 
 ## Anatomy
 
@@ -82,7 +82,7 @@ Name and line on top, then Follow, Message and About in one row. The filters scr
 
 ## The same job elsewhere
 
-- phone: Two columns with the first piece across the full width, the person as a short header. See [Bento grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/planned-mosaic.md) in Card grids: A few tiles of different sizes; the biggest one matters most.
+- phone: Two columns with the first piece across the full width, the person as a short header. See [Bento grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/planned-mosaic.md) in Card grids: A few tiles of different sizes; the biggest one matters most.
 - tablet: The strongest form: pictures edge to edge, swiped through when one is open.
 - tv: A wall moved through with the arrow keys. The chosen piece grows, and its name appears below.
 - kiosk: In a gallery: the grid without Follow, back to the start after a minute, and a code to scan for the page.
@@ -90,10 +90,10 @@ Name and line on top, then Follow, Message and About in one row. The filters scr
 
 ## Also consider
 
-- [Project thumbnail grid](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/project-thumbnail-grid.md) in Portfolio pages: All projects as pictures of one size, each opening its own page.
-- [Bento grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/planned-mosaic.md) in Card grids: A few tiles of different sizes; the biggest one matters most.
-- [Storefront with product grid](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/seller-storefront-with-product-grid.md) in Seller pages in a marketplace: A slim header with the seller, then all their products with kinds beside them.
-- [Link in bio page](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/link-in-bio-page.md): One narrow column: picture, one line and a short list of large links.
+- [Project thumbnail grid](https://mj1618.github.io/handfeel-ux-library/index/types/portfolio-pages/project-thumbnail-grid.md) in Portfolio pages: All projects as pictures of one size, each opening its own page.
+- [Bento grid](https://mj1618.github.io/handfeel-ux-library/index/types/card-grids/planned-mosaic.md) in Card grids: A few tiles of different sizes; the biggest one matters most.
+- [Storefront with product grid](https://mj1618.github.io/handfeel-ux-library/index/types/seller-shop-pages/seller-storefront-with-product-grid.md) in Seller pages in a marketplace: A slim header with the seller, then all their products with kinds beside them.
+- [Link in bio page](https://mj1618.github.io/handfeel-ux-library/index/types/public-profile-pages/link-in-bio-page.md): One narrow column: picture, one line and a short list of large links.
 
 ## Tested by agents, not by people
 
