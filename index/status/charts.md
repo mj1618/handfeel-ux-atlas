@@ -335,19 +335,19 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Radial bar chart `radial-bar-chart` | component | 18 | mapped |  | 0 of 2 | Bars bent round a circle, or standing on it |
 | Stickiness chart `stickiness-chart` | component | 18 | mapped |  | 0 of 2 | On how many days of a period people come back |
 | Streamgraph `streamgraph` | component | 18 | mapped |  | 0 of 2 | Flowing bands around a middle line |
-| Strip plot `strip-plot` | component | 18 | mapped |  | 0 of 3 | Every value as one dot, moved a little so none hide |
+| Strip plot `strip-plot` | component | 18 | built | `distribution-charts` | 3 of 3 | Every value as one dot, moved a little so none hide |
 | Survival curve `survival-curve` | component | 18 | built | `funnel-retention-charts` | 0 of 2 | Share still alive or working as time passes |
 | Audiogram `audiogram` | component | 17 | built | `medical-charts` | 1 of 1 | Hearing level by pitch for both ears |
-| Chart drawing tools `chart-drawing-tools` | component | 17 | mapped |  | 0 of 5 | Draw lines, levels, shapes and notes on a price chart |
+| Chart drawing tools `chart-drawing-tools` | component | 17 | built | `technical-analysis-charts` | 5 of 5 | Draw lines, levels, shapes and notes on a price chart |
 | Competitor price calendar `competitor-price-calendar` | component | 17 | mapped |  | 0 of 3 | Your price among rivals, by day |
 | Contour plot `contour-plot` | component | 17 | built | `multivariate-charts` | 2 of 2 | Lines of equal value over two scales |
-| Cumulative distribution curve `cumulative-distribution-curve` | component | 17 | mapped |  | 0 of 3 | Share of items at or below each value |
+| Cumulative distribution curve `cumulative-distribution-curve` | component | 17 | built | `distribution-charts` | 2 of 3 | Share of items at or below each value |
 | ECG viewer `ecg-viewer` | component | 17 | built | `medical-charts` | 2 of 5 | ECG on gridded paper with measuring lines |
 | Machine state strip `machine-state-strip` | component | 17 | built | `equipment-status` | 1 of 3 | Running, stopped and waiting over a shift |
 | Prerequisite map `prerequisite-map` | component | 17 | mapped |  | 0 of 3 | Which courses must come before which, and which are open to you now |
 | Proportional area chart `proportional-area-chart` | component | 17 | built | `proportional-area-charts` | 3 of 3 | Compare amounts by size of circles or squares |
-| Ridgeline chart `ridgeline-chart` | component | 17 | mapped |  | 0 of 2 | Many spreads, one behind the other |
-| Technical indicators `technical-indicators` | component | 17 | mapped |  | 0 of 3 | Averages and oscillators over or under a price |
+| Ridgeline chart `ridgeline-chart` | component | 17 | built | `distribution-charts` | 1 of 2 | Many spreads, one behind the other |
+| Technical indicators `technical-indicators` | component | 17 | built | `technical-analysis-charts` | 2 of 3 | Averages and oscillators over or under a price |
 | Tide chart `tide-chart` | component | 17 | mapped |  | 0 of 3 | High and low water through the day |
 | Training load chart `training-load-chart` | component | 17 | mapped |  | 0 of 2 | Fitness against tiredness over weeks |
 | Usage compared with neighbours `usage-compared-with-neighbours` | component | 17 | mapped |  | 0 of 2 | You beside the average and the best homes |

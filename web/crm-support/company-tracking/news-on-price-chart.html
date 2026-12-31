@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News marked on the price chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 960px; margin: 0 auto; }
+.top { display: flex; align-items: end; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; } .top h1 { margin: 0; font-size: var(--fs-16); font-weight: 600; } .top .p { font-size: var(--fs-32); line-height: 40px; font-weight: 600; font-variant-numeric: tabular-nums; } .top .p small { font-size: var(--fs-16); font-weight: 400; } .up { color: var(--good); } .down { color: var(--bad); } .top p { margin: 0; }
+#c { position: relative; } #c > svg { width: 100%; height: 320px; display: block; overflow: visible; } #c .line { fill: none; stroke: var(--text); stroke-width: 2; } #c .grid { stroke: var(--line); } #c text { font-size: 12px; fill: var(--text-muted); font-variant-numeric: tabular-nums; }
+.mk { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; border: 2px solid var(--surface); background: var(--accent); color: var(--on-accent); font: inherit; font-size: var(--fs-13); font-weight: 600; display: grid; place-items: center; cursor: pointer; padding: 0; } .mk::after { content: ""; position: absolute; inset: -8px; } .mk[aria-pressed=true] { outline: 3px solid var(--accent); outline-offset: 1px; z-index: 1; }
+.story { display: grid; grid-template-columns: 36px minmax(0, 1fr) 36px; gap: 8px 16px; align-items: start; border-top: 1px solid var(--line-press); padding-top: 20px; min-height: 170px; } .story h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .story p { margin: 6px 0 0; } .story ul { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.eff { font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 639px) { #c > svg { height: 240px; } .story { grid-template-columns: 1fr 1fr; } .story > div { grid-column: 1 / -1; grid-row: 1; } .story .ui-btn { justify-self: start; width: 44px; } .story .ui-btn:last-child { justify-self: end; } .story h2 { font-size: var(--fs-16); line-height: 24px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><div><h1>Verrin Mining, VRNM</h1><p class="p">$10.24 <small id="chg"></small></p></div><span class="ui-segment" role="group" aria-label="Period" id="r"><button data-value="1" aria-pressed="false">1 month</button><button data-value="3" aria-pressed="true">3 months</button><button data-value="12" aria-pressed="false">1 year</button></span></header>
+  <div id="c"></div>
+  <section class="story" id="story" aria-live="polite"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Earlier news"><i data-ui-icon="chevron-left"></i></button><div id="txt"></div><button class="ui-btn ui-btn--icon" id="next" aria-label="Later news"><i data-ui-icon="chevron-right"></i></button></section>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example shares and news, not financial advice.</footer>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], D = ui.date;
+const END = D.fromIso('2026-12-28');
+// [days ago, change that day in %, headline, source, text, more headlines of the same day]
+const NEWS = [[312, 5.2, 'Verrin finds more copper than expected in the north', 'Company notice', 'Tests in 40 places show enough for eight more years.'], [214, -4.1, 'Copper falls to its lowest price in two years', 'Market Wire', 'All mining shares fell that day.'], [131, 3.6, 'Half-year profit up 18%', 'Results', 'The dividend rises to 22 cents.'], [76, -3.2, 'Workers at the Karrow mine vote for a strike', 'Business Ledger', 'It ended after six days with a pay rise of 4%.'], [47, 4.4, 'Three-year contract with a cable maker', 'Company notice', 'It takes about a fifth of the copper at a fixed price.', ['Two banks raise their price target', 'Copper at its highest since May']], [20, 1.9, 'New chief financial officer starts in February', 'Company notice', 'She comes from an energy company.'], [0, -6.4, 'Work stops at the largest mine after a wall gave way', 'Market Wire', 'Nobody was hurt. The mine makes about a third of the copper. The company will know in ten days how long the stop lasts.']];
+let news, range, cur;
+function series() { let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, out = [10.24]; for (let i = 0; i < 365; i++) { const n = news0[i], pct = n ?? (rnd() - 0.487) * 2; out.push(out[i] / (1 + pct / 100)); } return out; }
+const news0 = Object.fromEntries(NEWS.map((n) => [n[0], n[1]])), P = series();
+const vis = () => news.map((n, i) => i).filter((i) => news[i][0] <= days());
+const days = () => ({ 1: 30, 3: 91, 12: 365 })[range];
+function draw() {
+  const n = days(), w = $('#c').clientWidth, h = innerWidth < 640 ? 240 : 320, R = 44, B = 24, T = 20, a = P.slice(0, n + 1), lo = Math.min(...a), hi = Math.max(...a), pad = (hi - lo) * .08, y = (v) => T + (hi + pad - v) / (hi - lo + 2 * pad) * (h - T - B), x = (d) => 8 + (1 - d / n) * (w - R - 24), st = [.1, .5, .9].map((k) => lo + (hi - lo) * k);
+  const ticks = [n * .92, n * .5, n * .08].map(Math.round);
+  $('#c').innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Price over ${n === 30 ? '1 month' : n === 91 ? '3 months' : '1 year'}: from $${a[n].toFixed(2)} to $10.24">${st.map((v) => `<path class="grid" d="M0 ${y(v)}H${w - R}"/><text x="${w}" y="${y(v) + 4}" text-anchor="end">${v.toFixed(2)}</text>`).join('')}<path class="line" d="M${a.map((v, d) => `${x(d).toFixed(1)} ${y(v).toFixed(1)}`).join('L')}"/>${ticks.map((d) => { const t = D.addDays(END, -d); return `<text x="${x(d)}" y="${h - 4}" text-anchor="middle">${t.getDate()} ${D.MONTHS[t.getMonth()].slice(0, 3)}</text>`; }).join('')}</svg>` + vis().map((i) => { const m = news[i], c = 1 + (m[5]?.length || 0), up = m[1] > 0; return `<button class="mk" data-i="${i}" aria-pressed="${i === cur}" style="left:${x(m[0])}px;top:${y(P[m[0]]) + (up ? -24 : y(P[m[0]]) > h - B - 48 ? -24 : 24)}px" aria-label="${date(m[0])}: ${m[2]}${c > 1 ? `, and ${c - 1} more` : ''}">${c > 1 ? c : ui.icon('file', 'sm')}</button>`; }).join('');
+  const ch = (10.24 / a[n] - 1) * 100; $('#chg').textContent = `${ch > 0 ? '+' : '−'}${Math.abs(ch).toFixed(1)}% in ${n === 30 ? '1 month' : n === 91 ? '3 months' : '1 year'}`; $('#chg').className = ch > 0 ? 'up' : 'down';
+}
+const date = (d) => { const t = D.addDays(END, -d); return d ? `${t.getDate()} ${D.MONTHS[t.getMonth()]}` : 'Today'; };
+function story() {
+  const v = vis(), k = v.indexOf(cur), n = news[cur]; $('#prev').disabled = k <= 0; $('#next').disabled = k < 0 || k === v.length - 1; $('#prev').hidden = $('#next').hidden = !v.length;
+  $('#txt').innerHTML = n && v.length ? `<span class="ui-small ui-muted">${date(n[0])}, ${n[3]}</span><h2>${n[2]}</h2><p><span class="eff ${n[1] > 0 ? 'up' : 'down'}">${n[1] > 0 ? '+' : '−'}${Math.abs(n[1]).toFixed(1)}%</span> that day. ${n[4]}</p>${n[5] ? `<ul>${n[5].map((t) => `<li><a class="ui-link" href="#s">${t}</a></li>`).join('')}</ul>` : ''}` : `<h2>No news in this time</h2><p class="ui-muted">Choose a longer period to see earlier news.</p>`;
+}
+function go(i, f) { cur = i; $$('.mk').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.i === cur)); story(); if (f) $(`.mk[data-i="${i}"]`).focus({ preventScroll: true }); }
+$('#r').addEventListener('ui:change', (e) => { range = +e.detail.value; const v = vis(); if (!v.includes(cur)) cur = v[v.length - 1]; draw(); story(); });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (e.target.closest('a[href="#s"]')) e.preventDefault(); if (!b) return; if (b.dataset.i) go(+b.dataset.i); const v = vis(), k = v.indexOf(cur); if (b.id === 'prev' && k > 0) go(v[k - 1]); if (b.id === 'next' && k < v.length - 1) go(v[k + 1]); });
+document.addEventListener('keydown', (e) => { if (!e.target.closest('.mk') || !/^Arrow(Left|Right)$/.test(e.key)) return; const v = vis(), k = v.indexOf(+e.target.dataset.i) + (e.key === 'ArrowLeft' ? -1 : 1); if (v[k] != null) go(v[k], true); e.preventDefault(); });
+let W = 0; new ResizeObserver(() => { const w = $('#c').clientWidth; if (w && w !== W && news) { W = w; const f = document.activeElement?.dataset?.i; draw(); if (f) $(`.mk[data-i="${f}"]`)?.focus({ preventScroll: true }); } }).observe($('#c'));
+document.addEventListener('ui:state', () => { const s = ui.state; news = s === 'no-news' ? [] : NEWS; range = s === 'one-year' ? 12 : s === 'no-news' ? 1 : 3; cur = s === 'no-news' ? -1 : s === 'three-on-one-day' ? 4 : 6; $$('#r button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === range)); draw(); story(); });
+</script>
+</body>
+</html>

@@ -80,3 +80,4 @@ List first. A press opens the visit as its own page with a way back to the same 
 - [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md): Find out what went wrong in a system, when it began and whom it hit.
 - [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md): Find out who changed what and when, see the old value, and go back if needed.
 - [Firewall rules table](https://mj1618.github.io/handfeel-ux-atlas/index/types/firewall-and-bot-rules/firewall-rules-table.md): Rules in order, the first that fits decides. Test a visitor and see which rule that is.
+- Alternative to [Ask before an app connects (connection alert)](https://mj1618.github.io/handfeel-ux-atlas/index/types/devices-on-a-network/ask-before-connecting.md) in Devices on a network: An app that calls a new address has to wait until you press Allow or Block.

@@ -80,6 +80,7 @@ This is a phone screen. In the demo the settings are a second tab beside it.
 - car: The car asks through its speakers and takes the answer by voice.
 - wearable tag: A button on a cord: hold it to stop the call.
 - phone: The people chosen get a message with a map, and Call as the first button.
+- Equivalent to [Safety check (roll call)](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-planning/safety-roll-call.md) in Emergency and business continuity plans: Ask everybody “Are you safe?” and watch who needs help and who has not answered.
 
 ## Also consider
 

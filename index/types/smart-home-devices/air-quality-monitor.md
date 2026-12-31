@@ -78,3 +78,4 @@ Everything in one column: rooms, word, cause, button, values, chart. The word an
 
 - [Air quality map](https://mj1618.github.io/handfeel-ux-atlas/index/types/hazard-and-crime-maps/air-quality-map.md) in Hazard, air quality and crime maps: Numbered dots show air, pollen or noise. Your place gets one number, one word and advice.
 - [Building controls screen by floor](https://mj1618.github.io/handfeel-ux-atlas/index/types/heating-controls/building-by-floor.md) in Heating and building controls: Alarms with their cause on top, then every room by floor with its temperature.
+- Alternative to [Weather station console](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-wall-and-bedside-screens/weather-station-console.md) in Always-on screens for the wall and the bedside: Outside, inside, wind, rain and pressure, each always in the same place.

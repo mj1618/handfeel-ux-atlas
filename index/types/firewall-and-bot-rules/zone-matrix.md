@@ -76,3 +76,4 @@ No matrix. Choose From, and the other zones stand below with Allowed, Blocked or
 - [Firewall rules table](https://mj1618.github.io/handfeel-ux-atlas/index/types/firewall-and-bot-rules/firewall-rules-table.md): Rules in order, the first that fits decides. Test a visitor and see which rule that is.
 - [Access grid by device and place](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules/access-grid.md) in Company devices and access rules: Devices down, places across. Each cell says let in, ask for a code or block.
 - [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md): Decide who may see and do what, and check that it is right.
+- Alternative to [Internet access by device](https://mj1618.github.io/handfeel-ux-atlas/index/types/devices-on-a-network/internet-access-by-device.md) in Devices on a network: Devices in groups with one rule each: internet, office only or no access. Some differ.

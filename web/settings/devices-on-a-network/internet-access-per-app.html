@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internet access per app</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul { padding: 0; list-style: none; }
+  main { width: min(var(--w, 1000px), 100% - 64px); margin-inline: auto; padding-block: 28px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { min-width: 0; } .head p { color: var(--text-muted); }
+  .kind { flex: none; color: var(--text-muted); display: inline-flex; } .warnc { color: var(--warn); } .badc { color: var(--bad); }
+  @media (max-width: 640px) { main { width: calc(100% - 32px); padding-block: 20px 40px; gap: var(--sp-4); } }
+
+  /* this option */
+  main { --w: 760px; } .cols { display: grid; grid-template-columns: minmax(0, 1fr) 72px 72px; align-items: center; gap: var(--sp-3); } .lh { color: var(--text-muted); font-size: var(--fs-13); padding: 0 var(--sp-4); } .lh span:not(:first-child), .sw { text-align: center; justify-self: center; }
+  .apps { border: 1px solid var(--line); border-radius: var(--r-lg); } .apps > li + li { border-top: 1px solid var(--line); } .app { padding: 6px var(--sp-4); min-height: 48px; } .go { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; padding: 6px 0; cursor: pointer; } .go .ui-icon--sm, .go > svg:last-child { flex: none; color: var(--text-muted); transition: rotate var(--dur-2); } .go[aria-expanded=true] > svg:last-child { rotate: 90deg; }
+  .mk { flex: none; width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; background: var(--surface-2); color: var(--text-muted); } .sw { display: grid; place-items: center; min-width: 48px; min-height: 40px; }
+  .more { padding: 0 var(--sp-4) var(--sp-4) 60px; display: grid; gap: var(--sp-3); color: var(--text-muted); } .more .ui-choice { color: var(--text); } .tools { display: flex; gap: var(--sp-3); } .tools .ui-control { flex: 1; } .new { background: var(--surface-2); border-radius: var(--r-lg); }
+  @media (max-width: 640px) { .cols { grid-template-columns: minmax(0, 1fr) 52px 52px; gap: 4px; } .app, .lh { padding-inline: var(--sp-3); } .more { padding-left: var(--sp-3); } }
+</style>
+</head>
+<body>
+<main>
+  <header class="head"><div><h1>Internet access</h1><p id="sub"></p></div></header>
+  <div class="tools"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" placeholder="Find an app" aria-label="Find an app" autocomplete="off"></div></div>
+  <div><div class="cols lh" aria-hidden="true"><span>App</span><span>Wi-Fi</span><span>Mobile</span></div><ul class="apps" id="apps" style="margin-top:6px"></ul><p id="none" class="ui-muted" hidden></p></div>
+  <div class="cols app new"><span class="ui-two ui-two--wrap"><span>New apps</span><small>What an app may do until you decide</small></span><span class="sw"><input class="ui-switch" type="checkbox" role="switch" id="nw" checked aria-label="New apps on Wi-Fi"></span><span class="sw"><input class="ui-switch" type="checkbox" role="switch" id="nm" aria-label="New apps on mobile data"></span></div>
+</main>
+<script>
+  /* An invented office, Pellrowe: one router, one switch with 24 sockets, three access points. Every option of this type shows the same network. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+  const kind = (k) => `<span class="kind">${ui.icon({ laptop: 'laptop', phone: 'mobile', tablet: 'tablet', screen: 'monitor', printer: 'printer', camera: 'video', desk: 'phone', disk: 'layers', desktop: 'monitor', radio: 'globe', unknown: 'help', alarm: 'bell', globe: 'globe' }[k] || 'plug')}</span>`;
+  const gb = (n) => n >= 1 ? `${n.toFixed(1)} GB` : `${Math.round(n * 1000)} MB`;
+  const make = () => [['Team chat', 'chat', 1, 1, 2.1, 1.4], ['Video meetings', 'video', 1, 0, 9.6, 0], ['Photo backup', 'image', 1, 0, 6.8, 0, 1, 14], ['Mail', 'mail', 1, 1, .9, .5], ['Maps', 'map-pin', 1, 1, .2, .7], ['Files', 'folder', 1, 0, 3.7, 0], ['Calendar', 'calendar', 1, 1, .02, .01], ['Expenses', 'receipt', 1, 1, .05, .03], ['Voice notes', 'mic', 0, 0, 0, 0], ['Word puzzles', 'grid', 0, 0, 0, 0, 1, 212], ['Flashlight', 'bulb', 0, 0, 0, 0, 1, 38]].map((x, i) => ({ id: i, n: x[0], i: x[1], w: x[2], m: x[3], uw: x[4], um: x[5], bg: 1, tries: x[7] || 0 }));
+  let A, q = '', open = -1; const sw = (a, k) => `<span class="sw"><input class="ui-switch" type="checkbox" role="switch" data-id="${a.id}" data-k="${k}" aria-label="${esc(a.n)} on ${k === 'w' ? 'Wi-Fi' : 'mobile data'}"${a[k] ? ' checked' : ''}></span>`;
+  const line = (a) => !a.w && !a.m ? `No internet${a.tries ? `, tried ${a.tries} times this week` : ''}` : `${gb(a.uw + a.um)} this month${a.um ? `, ${gb(a.um)} of it mobile` : ''}`;
+  const more = (a) => `<div class="more" id="m${a.id}">${a.w || a.m ? `<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-id="${a.id}" data-k="bg"${a.bg ? ' checked' : ''}><span class="ui-choice__text"><span>Also when it is not open</span><span class="ui-small ui-muted">Off: it loads nothing until you open it, and sends you no messages</span></span></label>` : ''}<p>${a.tries ? `Stopped ${a.tries} times this week, last at 9:32 am. It tried to reach ${a.n === 'Photo backup' ? 'sync.photobackup.example' : 'ads.gameserver.example'}${a.w ? ' over mobile data' : ''}.` : a.w || a.m ? `Mostly reaches ${a.n.toLowerCase().replace(/ /g, '')}.example.` : 'It has not tried to go online this week.'}</p></div>`;
+  function sub() { const off = A.filter((a) => !a.w && !a.m).length, mob = A.filter((a) => a.m).length; $('#sub').textContent = `${plural(mob, 'app')} may use mobile data, ${off} ${off === 1 ? 'has' : 'have'} no internet at all`; }
+  function draw() { const l = A.filter((a) => ui.matches(a.n, q)); $('#apps').hidden = $('.lh').hidden = !l.length; $('#none').hidden = !!l.length; $('#none').textContent = `No app called “${q}”.`; $('#apps').innerHTML = l.map((a) => `<li data-a="${a.id}"><div class="cols app"><button class="go" type="button" data-open="${a.id}" aria-expanded="${open === a.id}"><span class="mk">${ui.icon(a.i)}</span><span class="ui-two ui-two--wrap"><span>${ui.mark(a.n, q)}</span><small>${line(a)}</small></span>${ui.icon('chevron-right', 'sm')}</button>${sw(a, 'w')}${sw(a, 'm')}</div>${open === a.id ? more(a) : ''}</li>`).join(''); sub(); }
+  $('#apps').addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (!b) return; const id = +b.dataset.open; open = open === id ? -1 : id; draw(); $(`[data-open="${id}"]`).focus(); });
+  /* The switch works at once; only the words of its row change, so the list stays still. */
+  $('#apps').addEventListener('change', (e) => { const { id, k } = e.target.dataset, a = A[+id]; if (!k) return; a[k] = +e.target.checked; const li = e.target.closest('li'); $('small', li).textContent = line(a); if (open === a.id && k !== 'bg') { $('.more', li).outerHTML = more(a); } sub(); if (!a[k] && k !== 'bg') ui.toast(`${a.n} is off ${k === 'w' ? 'Wi-Fi' : 'mobile data'}.`, { action: 'Undo', onAction() { a[k] = 1; draw(); } }); });
+  $('#apps').addEventListener('keydown', (e) => { const c = e.target.closest('.ui-switch, .go'), d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!c || !d) return; const s = c.classList.contains('go') ? '.go' : `[data-k="${c.dataset.k}"]`, l = $$(`#apps ${s}`), n = l[l.indexOf(c) + d]; if (n) { e.preventDefault(); n.focus(); } });
+  $('#q').addEventListener('input', (e) => { q = e.target.value.trim(); draw(); }); for (const [i, t] of [['nw', 'Wi-Fi'], ['nm', 'mobile data']]) $(`#${i}`).addEventListener('change', (e) => ui.toast(`New apps ${e.target.checked ? 'may' : 'may not'} use ${t}.`));
+  document.addEventListener('ui:state', () => { const s = ui.state; A = make(); open = s === 'app-open' ? 2 : -1; q = s === 'nothing-found' ? 'radio' : ''; $('#q').value = q; if (s === 'all-off') A.forEach((a) => { a.w = a.m = 0; }); draw(); });
+</script>
+</body>
+</html>

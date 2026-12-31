@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-11-30">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Books that move today</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: var(--w, 760px); margin-inline: auto; padding: 40px 24px 72px; display: grid; gap: 28px; }
+main > *, main section > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; } h1:focus, h2:focus { outline: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty { display: none; }
+.g { display: grid; gap: 12px; align-content: start; } .g > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+@media (max-width: 640px) { main { padding: 24px 16px 56px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } }
+/* This option */
+main { --w: 820px; gap: 24px; }
+.scan .ui-control { max-width: 460px; }
+.bk { display: grid; grid-template-columns: 24px 72px minmax(0, 1fr) auto; gap: 2px 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); min-height: 56px; } .bk:last-child { border-bottom: 1px solid var(--line); } .bk > * { min-width: 0; overflow-wrap: anywhere; } .bk .mk { font-weight: var(--fw-strong); } .bk.in label, .bk.in .mk { color: var(--text-muted); font-weight: var(--fw-regular); } .bk label { cursor: pointer; }
+.plain li { padding: 10px 0; border-top: 1px solid var(--line); }
+.end { position: sticky; bottom: 0; background: var(--surface); padding: 14px 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+@media (max-width: 640px) { .bk { grid-template-columns: 24px minmax(0, 1fr) auto; } .bk .mk { grid-column: 2; } .bk label { grid-column: 2; grid-row: 2; } .bk .ui-btn { grid-column: 3; grid-row: 1 / 3; } .bk .ui-check { grid-row: 1 / 3; } .end .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main>
+<header><h1 id="h" tabindex="-1"></h1><p class="lead" id="lead"></p></header>
+<div class="ui-tabs" role="tablist" aria-label="Moves" id="tabs"><button class="ui-tab" role="tab" aria-controls="body" data-value="out">Leaving <span class="ui-tab__n" id="n-out"></span></button><button class="ui-tab" role="tab" aria-controls="body" data-value="in">Arriving <span class="ui-tab__n" id="n-in"></span></button></div>
+<div id="body" class="g" style="gap:24px"><form class="scan" id="scan"><div class="ui-field"><label class="ui-label" for="code">Scan a book, or tick it</label><div class="ui-control"><i data-ui-icon="barcode"></i><input class="ui-input" id="code" autocomplete="off" placeholder="B30501" aria-describedby="code-e"></div><p class="ui-error" id="code-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></form>
+<section><h2 class="ui-sr" id="list-h">Books</h2><ul id="list"></ul></section>
+<section class="g plain" id="loan" style="gap:8px"><h2>On loan: they go when they come back</h2><ul id="loan-l"></ul></section>
+<section class="g plain" id="miss" style="gap:8px"><h2>Not on the shelf</h2><ul id="miss-l"></ul></section></div>
+<div class="ui-empty" id="none" hidden><i data-ui-art="done"></i><h3 id="none-h"></h3><p id="none-p"></p></div>
+<div class="end" id="end" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="close"></button><span class="q" id="end-q"></span></div>
+</main>
+<script>
+const $ = id => document.getElementById(id), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const D = ui.date, F = D.fromIso, add = (iso, n) => D.iso(D.addDays(F(iso), n));
+const day = (iso, long) => { const d = F(iso), w = D.DAYS[d.getDay()], m = D.MONTHS[d.getMonth()]; return `${long ? w : w.slice(0, 3)} ${d.getDate()} ${long ? m : m.slice(0, 3)}`; };
+const TODAY = D.iso(D.today());
+const OUT = [['B30501', 'F ADE', 'The Ferry Did Not Wait'], ['B30502', 'F BRA', 'Eleven Kinds of Rain'], ['B30503', 'F CAR', 'Salt and Other Cousins'], ['B30504', 'F HOL', 'The Long Table at the End of the Garden'], ['B30505', 'F KIN', 'A Good Day for Moving Pianos'], ['B30506', 'F OSE', 'Letters to a Late Train'], ['B30507', 'F WHI', 'Nobody Minds the Lighthouse']];
+const IN = [['B30611', 'F DEV', 'Winter Timetable'], ['B30612', 'F GRA', 'A House in the Wrong Street'], ['B30613', 'F LOW', 'What the Archivist Kept'], ['B30614', 'F TAN', 'The Second Owner']];
+let tab, out, inn, loan, miss, sent;
+const L = () => tab === 'out' ? out : inn, cnt = () => L().filter(b => b.in).length;
+function draw() { const l = L(), n = cnt(), left = out.length, isOut = tab === 'out', doneAll = !l.length;
+  $('h').textContent = !out.length && !inn.length ? 'Nothing more to move today' : isOut ? (left ? `${left} book${left > 1 ? 's' : ''} leave for Riverside today` : 'Everything for Riverside has left') : inn.length ? `${inn.length} books to unpack from Hillside` : 'Everything is unpacked';
+  $('lead').textContent = !out.length && !inn.length && !sent ? 'The next move is on Monday 28 December.' : isOut ? (left ? 'City branch, New fiction. The van comes at 2 pm.' : `${sent} in the box by the door.`) : inn.length ? 'City branch, New fiction. They stay until Sunday 27 December.' : 'They can be borrowed now.';
+  $('n-out').textContent = out.length; $('n-in').textContent = inn.length; $('scan').hidden = doneAll; $('list').hidden = doneAll; $('none').hidden = !doneAll; $('end').hidden = doneAll; $('list-h').textContent = isOut ? 'Take from the shelf' : 'Unpack';
+  if (doneAll) { $('none-h').textContent = isOut ? (sent ? 'Box closed' : 'No books leave today') : 'No books to unpack'; $('none-p').textContent = isOut ? (sent ? `${sent} book${sent > 1 ? 's' : ''} on the way to Riverside. Put the slip on top.` : 'We put them here on the morning of the day.') : 'They appear here when Hillside closes its box.'; }
+  $('list').innerHTML = l.map((b, i) => `<li class="bk ${b.in ? 'in' : ''}"><input class="ui-check" type="checkbox" id="c${i}" data-i="${i}" ${b.in ? 'checked' : ''}><span class="mk">${b.m}</span><label for="c${i}">${esc(b.t)}</label>${isOut && !b.in ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-miss="${i}" aria-label="Not there: ${esc(b.t)}">Not there</button>` : '<span></span>'}</li>`).join('');
+  $('loan').hidden = !isOut || !loan.length; $('loan-l').innerHTML = loan.map(b => `<li class="ui-spread"><span>${esc(b[0])}</span><span class="q">Due ${b[1]}</span></li>`).join('');
+  $('miss').hidden = !isOut || !miss.length; $('miss-l').innerHTML = miss.map((b, i) => `<li class="ui-spread"><span>${b.m} ${esc(b.t)}<br><span class="q">We look again tomorrow, then mark it missing</span></span><button class="ui-btn ui-btn--sm" type="button" data-found="${i}">Found it</button></li>`).join('');
+  foot(); }
+function foot() { const n = cnt(), isOut = tab === 'out'; $('close').disabled = !n; $('close').textContent = isOut ? (n ? `Close the box: ${n} book${n > 1 ? 's' : ''}` : 'Close the box') : n ? `Put ${n} on the shelf` : 'Put on the shelf'; $('end-q').textContent = `${n} of ${L().length} ${isOut ? 'in the box' : 'unpacked'}`; }
+function tick(i, on) { L()[i].in = on; draw(); ui.say(`${L()[i].t}, ${cnt()} of ${L().length}`); }
+$('list').addEventListener('change', e => { const i = +e.target.dataset.i; tick(i, e.target.checked); $('c' + i).focus({ preventScroll: true }); });
+$('list').addEventListener('click', e => { const b = e.target.closest('[data-miss]'); if (!b) return; const i = +b.dataset.miss, x = out.splice(i, 1)[0]; miss.push(x); draw(); ($$('[data-miss]')[i] || $('code')).focus({ preventScroll: true }); ui.toast(`“${x.t}” is not on the shelf`, { action: 'Undo', onAction() { miss.pop(); out.splice(i, 0, x); draw(); } }); });
+$('miss-l').addEventListener('click', e => { const b = e.target.closest('[data-found]'); if (b) { const x = miss.splice(+b.dataset.found, 1)[0]; x.in = true; out.push(x); out.sort((a, b) => a.m < b.m ? -1 : 1); draw(); $('close').focus(); } });
+const err = t => { $('code-e').hidden = !t; if (t) $('code-e').lastElementChild.textContent = t; };
+$('scan').addEventListener('submit', e => { e.preventDefault(); const v = $('code').value.trim().toUpperCase(); if (!v) return; const i = L().findIndex(b => b.c === v); $('code').value = ''; if (i < 0) { err(`${v} does not move today. Put it back on its shelf.`); return; } err(''); tick(i, true); $('code').focus(); });
+$('code').addEventListener('input', () => err(''));
+$('tabs').addEventListener('ui:change', e => { if (tab === e.detail.value) return; tab = e.detail.value; err(''); draw(); });
+$('close').onclick = () => { const n = cnt(), isOut = tab === 'out'; const old = [out, inn, sent]; if (isOut) { out = out.filter(b => !b.in); sent += n; } else inn = inn.filter(b => !b.in); draw(); ui.settle($('body')); $('h').focus({ preventScroll: true }); scrollTo(0, 0); ui.toast(isOut ? `Slip for ${n} book${n > 1 ? 's' : ''} is printing` : `${n} book${n > 1 ? 's' : ''} can be borrowed now`, { action: 'Undo', onAction() { [out, inn, sent] = old; draw(); } }); };
+document.addEventListener('ui:state', () => { const s = ui.state, mk = a => a.map(([c, m, t]) => ({ c, m, t })); out = mk(OUT); inn = mk(IN); miss = []; sent = 0; tab = s === 'unpack' ? 'in' : 'out'; loan = [['Three Sisters and a Bakery', 'Fri 4 Dec'], ['The Map Was Wrong', 'Mon 14 Dec']];
+  if (s === 'default') { out[0].in = out[1].in = true; } if (s === 'not-on-the-shelf') { out[0].in = out[1].in = true; miss = out.splice(3, 1); } if (s === 'box-closed') { sent = 7; out = []; } if (s === 'nothing-today') { out = []; inn = []; loan = []; }
+  draw(); queueMicrotask(() => $$('[role=tab]').forEach(t => t.setAttribute('aria-selected', t.dataset.value === tab))); });
+</script>
+</body>
+</html>

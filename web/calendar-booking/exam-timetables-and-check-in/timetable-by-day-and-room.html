@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-06-07">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam timetable by day and room</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } legend { padding: 0; } h1:focus, h2:focus { outline: 0; }
+  .page { width: min(var(--wide, 960px), 100% - 64px); margin-inline: auto; padding-block: 32px 48px; } .page > * { min-width: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 24px; margin-bottom: 24px; } .top > div:first-child { min-width: 0; } .top h1 { font: var(--fw-strong) 24px/32px var(--font-display); letter-spacing: -.015em; } .top p { color: var(--text-muted); }
+  .muted { color: var(--text-muted); } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; } .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 700px) { .page { width: calc(100% - 32px); padding-block: 20px 32px; } .top { margin-bottom: 20px; } .top h1 { font-size: 22px; line-height: 28px; } }
+  p > .ui-icon { display: inline-block; vertical-align: -3px; margin-inline-end: 4px; }
+  .page { --wide: 1200px; } .ui-tabs { margin-bottom: 16px; }
+  .probs { margin-bottom: 20px; } .probs li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; padding: 10px 0; border-bottom: 1px solid var(--line); } .probs li > span { flex: 1 1 260px; min-width: 0; } .probs b { color: var(--bad); }
+  .grid { position: relative; border-top: 1px solid var(--line); } .hrs, .rm { display: grid; grid-template-columns: 132px minmax(0, 1fr); } .hrs > div { position: relative; height: 28px; } .hrs span { position: absolute; top: 5px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; transform: translateX(-50%); white-space: nowrap; }
+  .rm { border-top: 1px solid var(--line); } .rm > p { padding: 14px 12px 14px 0; } .rm > p b { display: block; } .rm > p small { font-size: var(--fs-13); color: var(--text-muted); }
+  .lane { position: relative; height: 76px; background-image: linear-gradient(to right, var(--line) 1px, transparent 1px); background-size: calc(100% / 9) 100%; } .lane.is-over { background-color: var(--wash-accent); }
+  .ex { position: absolute; top: 6px; bottom: 6px; display: block; min-width: 0; padding: 4px 10px; overflow: hidden; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface-2); color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: start; cursor: grab; touch-action: none; } .ex:hover { border-color: var(--line-field); } .ex b, .ex span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ex.is-bad { border-color: var(--bad); background: color-mix(in oklab, var(--bad) 9%, var(--surface)); } .ex.is-bad span:last-child { color: var(--bad); font-weight: var(--fw-medium); } .ex.is-drag { z-index: 3; cursor: grabbing; box-shadow: var(--shadow); }
+  .rooms { display: none; } .rooms h2 { margin: 20px 0 4px; font-size: var(--fs-16); line-height: 24px; } .rooms h2 small { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); } .rooms button { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 0 12px; width: 100%; min-height: 60px; padding: 10px 0; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: start; } .rooms span { min-width: 0; } .rooms small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .rooms .is-bad small { color: var(--bad); }
+  #verdict { display: flex; gap: 8px; align-items: flex-start; min-height: 40px; } #verdict .ui-icon { flex: none; margin-top: 1px; } #verdict.is-bad { color: var(--bad); }
+  @media (max-width: 760px) { .grid { display: none; } .rooms { display: block; } .top .ui-btn { width: 100%; } .probs li .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top"><div><h1>Exam timetable, June</h1><p id="sub"></p></div><button class="ui-btn ui-btn--primary" id="pub">Publish timetable</button></header>
+  <div class="ui-tabs" role="tablist" aria-label="Day" id="days"></div>
+  <div id="day"><ul class="probs" id="probs"></ul><div class="grid" id="grid"></div><div class="rooms" id="rooms"></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ed" aria-labelledby="ed-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ed-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p class="muted" id="ed-s"></p><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="f-room">Room</label><span class="ui-select"><select id="f-room"></select></span></div><div class="ui-field is-half is-keep"><label class="ui-label" for="f-day">Day</label><span class="ui-select"><select id="f-day"></select></span></div><div class="ui-field is-half is-keep"><label class="ui-label" for="f-at">Starts</label><span class="ui-select"><select id="f-at"></select></span></div></div><p id="verdict" role="status"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="ed-ok">Move exam</button></div></dialog>
+<dialog class="ui-dialog" id="stop" aria-labelledby="stop-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="stop-t"></h2></div><div class="ui-dialog__body"><ul class="ui-stack ui-stack--sm" id="stop-b"></ul></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close>Go to the first one</button></div></dialog>
+<script>
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, D = ui.date, S = ui.state;
+  const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+  const ROOMS = [['Hall A', 300], ['Hall B', 180], ['Room 2.04', 40], ['Room 2.05', 40], ['Computer lab', 60]], cap = Object.fromEntries(ROOMS), DAYS = ['Mon 7', 'Tue 8', 'Wed 9', 'Thu 10', 'Fri 11'], T0 = 540, T1 = 1080;
+  const time = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+  /* code, name, students, day, start in minutes, length, room */
+  let ex = [['ACC1101', 'Accounting Basics', 264, 0, 555, 130, 'Hall A'], ['HRM2100', 'People at Work', 96, 0, 825, 130, 'Hall B'], ['DES1010', 'Design Basics', 34, 0, 600, 100, 'Room 2.04'],
+    ['STA1150', 'Statistics for Business', 171, 1, 555, 130, 'Hall B'], ['MGT2200', 'Project Management', 208, 1, 825, 130, 'Hall A'], ['CSC1500', 'Databases', 52, 1, 600, 120, 'Computer lab'],
+    ['ECO1200', 'Introductory Economics', 246, 3, 555, 130, 'Hall A'], ['LAW1300', 'Business Law', 118, 3, 600, 130, 'Hall B'], ['FIN2300', 'Corporate Finance', 142, 3, 840, 130, 'Hall B'], ['TAX3100', 'Tax for Small Business', 52, 3, 840, 100, 'Room 2.04'], ['JPN2010', 'Japanese 3', 22, 3, 570, 90, 'Room 2.05'], ['CSC2400', 'Web Development', 44, 3, 840, 120, 'Computer lab'],
+    ['MKT1210', 'Marketing Principles', 233, 4, 825, 100, 'Hall A'], ['ACC2200', 'Auditing', 88, 4, 555, 130, 'Hall B']].map(([code, name, n, day, at, len, room]) => ({ code, name, n, day, at, len, room }));
+  const both = { 'ECO1200 LAW1300': 14, 'FIN2300 LAW1300': 61, 'ECO1200 FIN2300': 38, 'FIN2300 TAX3100': 9, 'CSC2400 LAW1300': 3, 'MGT2200 STA1150': 74 };
+  if (S === 'solved' || S === 'published') { get('LAW1300').at = 690; get('LAW1300').room = 'Hall A'; Object.assign(get('TAX3100'), { room: 'Computer lab', at: 600 }); }
+  if (S === 'empty') ex = [];
+  function get(c) { return ex.find((x) => x.code === c); }
+  let day = 3, published = S === 'published';
+  const meet = (a, b) => a.day === b.day && a.at < b.at + b.len && b.at < a.at + a.len;
+  function wrong(x, all = ex) { const out = []; if (x.n > cap[x.room]) out.push({ k: 'room', short: `${x.n - cap[x.room]} seats too few`, text: `${x.room} has ${cap[x.room]} seats for ${x.n} students` });
+    for (const o of all) { if (o.code === x.code || !meet(x, o)) continue; if (o.room === x.room) out.push({ k: 'taken', o, short: `Room taken by ${o.code}`, text: `${o.name} is in ${x.room} at the same time` }); const n = both[[x.code, o.code].sort().join(' ')]; if (n) out.push({ k: 'both', o, short: `${n} students also sit ${o.code}`, text: `${n} students sit ${x.name} and ${o.name} at the same time` }); } return out; }
+  function problems(d) { const seen = new Set(), out = []; ex.filter((x) => d === undefined || x.day === d).forEach((x) => wrong(x).forEach((w) => { const key = w.k + (w.o ? [x.code, w.o.code].sort().join() : x.code); if (!seen.has(key)) { seen.add(key); out.push({ ...w, x: w.o && w.o.n < x.n ? w.o : x }); } })); /* one line per exam that has to move */ return out.reduce((l, w) => { const at = l.find((o) => o.x === w.x); if (at) at.parts.push(w); else l.push({ x: w.x, parts: [w] }); return l; }, []); }
+  const pc = (m) => `${(m / (T1 - T0)) * 100}%`;
+  function draw() {
+    const all = problems(), here = problems(day), list = ex.filter((x) => x.day === day);
+    $('#sub').textContent = published ? 'Published today at 10:12 am to 1,769 students' : ex.length ? `Draft. ${all.length ? `${many(all.length, 'exam')} still to move` : 'No problems left'}` : 'Draft';
+    const pub = $('#pub'); pub.hidden = !ex.length; pub.classList.toggle('ui-btn--primary', !published && !all.length); pub.textContent = published ? 'Published' : 'Publish timetable'; pub.setAttribute('aria-disabled', published);
+    $$('#days .ui-tab').forEach((t, i) => { const n = problems(i).length; t.innerHTML = `${DAYS[i]} June${n ? ` <span class="ui-count ui-count--bad" aria-label="${many(n, 'exam')} to move">${n}</span>` : ''}`; });
+    $('#probs').hidden = !here.length; $('#probs').innerHTML = here.map((w, i) => `<li><span><b>${esc(w.x.name)}</b><br>${w.parts.map((q) => esc(q.text)).join('. ')}.</span><button class="ui-btn ${i ? '' : 'ui-btn--primary'}" data-edit="${w.x.code}">Move ${w.x.code}</button></li>`).join('');
+    const label = (x, w) => `${x.code} ${x.name}, ${x.room}, ${time(x.at)} to ${time(x.at + x.len)}, ${x.n} students${w ? `. Problem: ${w.text}` : ''}`;
+    $('#grid').innerHTML = list.length ? `<div class="hrs"><div></div><div>${Array.from({ length: 8 }, (_, i) => `<span style="left:${pc((i + 1) * 60)}">${(i + 9) % 12 + 1} ${i + 10 < 12 ? 'am' : 'pm'}</span>`).join('')}</div></div>${ROOMS.map(([r, c]) => `<div class="rm"><p><b>${r}</b><small>${c} seats</small></p><div class="lane" data-room="${r}">${list.filter((x) => x.room === r).map((x) => { const w = wrong(x)[0]; return `<button type="button" class="ex ${w ? 'is-bad' : ''}" data-edit="${x.code}" style="left:${pc(x.at - T0)};width:${pc(x.len)}" aria-label="${esc(label(x, w))}"><b>${x.code} ${x.name}</b><span>${time(x.at)} to ${time(x.at + x.len)}</span><span>${w ? w.short : `${x.n} students`}</span></button>`; }).join('')}</div></div>`).join('')}` : '<div class="ui-empty"><h3>No exams on this day</h3><p>Press an exam on another day to move it here.</p></div>';
+    $('#rooms').innerHTML = list.length ? ROOMS.map(([r, c]) => { const l = list.filter((x) => x.room === r).sort((a, b) => a.at - b.at); return l.length ? `<h2>${r} <small>${c} seats</small></h2>${l.map((x) => { const w = wrong(x)[0]; return `<button type="button" data-edit="${x.code}" class="${w ? 'is-bad' : ''}"><span class="num">${time(x.at)}</span><span>${x.name}<small>${w ? w.short : `${x.code}, ${x.n} students`}</small></span></button>`; }).join('')}` : ''; }).join('') : '<div class="ui-empty"><h3>No exams on this day</h3></div>';
+  }
+  $('#days').innerHTML = DAYS.map((d, i) => `<button class="ui-tab" role="tab" aria-controls="day" data-value="${i}" aria-selected="${i === day}">${d} June</button>`).join('');
+  $('#days').addEventListener('ui:change', (e) => { day = +e.detail.value; draw(); });
+  function move(x, to, back = x.code) { const was = { ...x }; Object.assign(x, to); const w = wrong(x)[0]; if (x.day !== day) $$('#days .ui-tab')[x.day].click(); draw(); $(`.ex[data-edit="${back}"]`)?.focus(); ui.toast(`${x.code} is now in ${x.room}, ${DAYS[x.day]} June, ${time(x.at)}${w ? `. ${w.short}` : ''}`, { kind: w ? 'warn' : 'good', action: 'Undo', onAction() { Object.assign(x, was); draw(); } }); }
+  /* press to edit, drag to move */
+  let cur, drag;
+  const opt = (v, t, on) => `<option value="${v}" ${on ? 'selected' : ''}>${t}</option>`;
+  function fill() { const t = { ...cur, day: +$('#f-day').value, at: +$('#f-at').value, room: $('#f-room').value }, w = wrong(t); $('#verdict').className = w.length ? 'is-bad' : ''; $('#verdict').innerHTML = ui.icon(w.length ? 'alert' : 'check') + `<span>${w.length ? w.map((q) => esc(q.text)).join('. ') : `Fits. ${cap[t.room] - t.n} seats stay free, and nobody has another exam then`}.</span>`; }
+  function rooms() { const t = { ...cur, day: +$('#f-day').value, at: +$('#f-at').value }, pick = $('#f-room').value || cur.room; $('#f-room').innerHTML = ROOMS.map(([r, c]) => { const taken = ex.some((o) => o.code !== cur.code && o.room === r && meet(t, o)); return opt(r, `${r}: ${c} seats${taken ? ', taken' : c < cur.n ? ', too small' : ', free'}`, r === pick); }).join(''); }
+  function edit(code, by) { cur = get(code); $('#ed-t').textContent = `${cur.code} ${cur.name}`; $('#ed-s').textContent = `${cur.n} students, ${Math.floor(cur.len / 60)} h ${cur.len % 60} min`; $('#f-day').innerHTML = DAYS.map((d, i) => opt(i, `${d} June`, i === cur.day)).join(''); $('#f-at').innerHTML = Array.from({ length: 37 }, (_, i) => T0 + i * 15).filter((m) => m + cur.len <= T1 || m === cur.at).map((m) => opt(m, time(m), m === cur.at)).join(''); $('#f-room').innerHTML = ''; rooms(); fill(); ui.open('ed', by); }
+  $('#ed').addEventListener('change', () => { rooms(); fill(); });
+  $('#ed-ok').addEventListener('click', () => { const to = { day: +$('#f-day').value, at: +$('#f-at').value, room: $('#f-room').value }; ui.close('ed'); if (to.day !== cur.day || to.at !== cur.at || to.room !== cur.room) move(cur, to); });
+  $('#day').addEventListener('click', (e) => { const b = e.target.closest('[data-edit]'); if (b && !drag?.moved) edit(b.dataset.edit, b); drag = null; });
+  $('#grid').addEventListener('pointerdown', (e) => { const b = e.target.closest('.ex'); if (!b || e.button) return; const r = b.getBoundingClientRect(); drag = { b, x: get(b.dataset.edit), sx: e.clientX, sy: e.clientY, w: b.parentElement.clientWidth, left: r.left, moved: false }; });
+  addEventListener('pointermove', (e) => { if (!drag || !drag.b.isConnected) return; const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy; if (!drag.moved && Math.hypot(dx, dy) < 5) return; if (!drag.moved) { drag.moved = true; drag.b.setPointerCapture(e.pointerId); drag.b.classList.add('is-drag'); } drag.b.style.transform = `translate(${dx}px, ${dy}px)`; const lanes = $$('.lane'), cy = drag.b.getBoundingClientRect().top + 32; drag.to = lanes.find((l) => { const q = l.getBoundingClientRect(); return cy >= q.top && cy < q.bottom; }); lanes.forEach((l) => l.classList.toggle('is-over', l === drag.to)); drag.at = Math.max(T0, Math.min(T1 - drag.x.len, Math.round((drag.x.at + (dx / drag.w) * (T1 - T0)) / 15) * 15)); drag.b.children[1].textContent = `${time(drag.at)} to ${time(drag.at + drag.x.len)}`; });
+  addEventListener('pointerup', () => { if (!drag?.moved) return; const { x, to, at } = drag; if (to && (to.dataset.room !== x.room || at !== x.at)) move(x, { room: to.dataset.room, at }); else draw(); setTimeout(() => { drag = null; }); });
+  addEventListener('pointercancel', () => { if (drag) { drag = null; draw(); } });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && drag?.moved) { drag = null; draw(); } });
+  $('#pub').addEventListener('click', () => { if (published) return; const all = problems(); if (all.length) { $('#stop-t').textContent = `Move ${many(all.length, 'exam')} before you publish`; $('#stop-b').innerHTML = all.map((w) => `<li><b>${w.x.code}, ${DAYS[w.x.day]} June.</b> ${w.parts.map((q) => esc(q.text)).join('. ')}.</li>`).join(''); ui.open('stop'); $('#stop').onclose = () => { $$('#days .ui-tab')[all[0].x.day].click(); $('#probs button')?.focus(); }; return; } published = true; draw(); ui.toast('Published. Emails to students go out in 5 minutes.', { kind: 'good', action: 'Undo', onAction() { published = false; draw(); } }); });
+  draw(); if (S === 'empty') $('#day').innerHTML = '<div class="ui-empty"><i data-ui-art="calendar"></i><h3>No exams in June yet</h3><p>Bring in the list of courses with their student numbers. You place them on days and rooms here.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" onclick="ui.setState(\'default\'); location.search = \'\'">Bring in 14 courses</button></div></div>'; $('#days').hidden = S === 'empty';
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internet access by device</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul { padding: 0; list-style: none; }
+  main { width: min(var(--w, 1000px), 100% - 64px); margin-inline: auto; padding-block: 28px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { min-width: 0; } .head p { color: var(--text-muted); }
+  .kind { flex: none; color: var(--text-muted); display: inline-flex; } .warnc { color: var(--warn); } .badc { color: var(--bad); }
+  @media (max-width: 640px) { main { width: calc(100% - 32px); padding-block: 20px 40px; gap: var(--sp-4); } }
+
+  /* this option */
+  main { --w: 820px; } .grp > .gh { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); padding-bottom: var(--sp-3); } .gh p { color: var(--text-muted); } .gh > div { min-width: 0; flex: 1 1 260px; } .grp + .grp { margin-top: var(--sp-8); }
+  .list { border-top: 1px solid var(--line-press); } .dev { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 56px; border-bottom: 1px solid var(--line); } .dev .ui-btn { min-width: 128px; justify-content: space-between; } .dev .as { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .new { display: grid; gap: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5); } .new p { color: var(--text-muted); } .new .ui-choices { gap: 0; } .new__f { display: flex; gap: var(--sp-2); justify-content: flex-end; } .what { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  @media (max-width: 640px) { .gh .ui-segment { width: 100%; } .gh .ui-segment button { flex: 1; } .what .ui-btn { flex: 1 1 40%; } .dev .ui-btn { min-width: 112px; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="head"><div><h1>Who may use the internet</h1></div></header>
+  <section class="new" id="new" aria-labelledby="nh"><div><h2 id="nh">A new device waits: “espressif-4F21”</h2><p>It joined at 9:41 am and has no internet until you say what it is.</p></div><div class="what" id="what"></div></section>
+  <div id="groups"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="lvl" popover></div>
+<script>
+  /* An invented office, Pellrowe: one router, one switch with 24 sockets, three access points. Every option of this type shows the same network. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+  const kind = (k) => `<span class="kind">${ui.icon({ laptop: 'laptop', phone: 'mobile', tablet: 'tablet', screen: 'monitor', printer: 'printer', camera: 'video', desk: 'phone', disk: 'layers', desktop: 'monitor', radio: 'globe', unknown: 'help', alarm: 'bell', globe: 'globe' }[k] || 'plug')}</span>`;
+  const gb = (n) => n >= 1 ? `${n.toFixed(1)} GB` : `${Math.round(n * 1000)} MB`;
+  const LV = { net: ['Internet', 'Internet and everything in the office'], home: ['Office only', 'Printer, storage and screens, but no internet'], off: ['No access', 'Connected, but reaches nothing'] };
+  const make = () => [{ id: 'staff', n: 'Phones and computers', t: 'Of people who work here', lv: 'net', d: [['Priya’s laptop', 'laptop', 'Priya Raghunathan'], ['Tomasz’s laptop', 'laptop', 'Tomasz Wieczorkowski-Bell'], ['Malik’s phone', 'phone', 'Malik Osei'], ['Old reception laptop', 'laptop', 'Gets no more updates', 'home']] }, { id: 'things', n: 'Cameras, printers and screens', t: 'Things without a person', lv: 'home', d: [['Front door camera', 'camera', 'Port 5'], ['Loading dock camera', 'camera', 'Port 6'], ['Printer, ground floor', 'printer', 'Port 12'], ['Meeting room screen', 'screen', 'Port 17, plays video calls', 'net']] }, { id: 'guests', n: 'Guests', t: 'Cannot see the office network', lv: 'net', d: [['Courier’s phone', 'phone', 'Joined 9:05 am'], ['Visitor’s tablet', 'tablet', 'Joined yesterday']] }].map((g) => ({ ...g, d: g.d.map((x, i) => ({ id: `${g.id}${i}`, n: x[0], k: x[1], t: x[2], own: x[3] || '' })) }));
+  let G, wait, cur; const find = (id) => { for (const g of G) { const d = g.d.find((x) => x.id === id); if (d) return [d, g]; } };
+  const words = (g, k) => g.id === 'guests' && k === 'home' ? '' : LV[k][0];
+  function draw() {
+    $('#new').hidden = !wait; $('#what').innerHTML = G.map((g) => `<button class="ui-btn" type="button" data-in="${g.id}">${{ staff: 'Phone or computer', things: 'Camera, printer or screen', guests: 'A guest’s' }[g.id]}</button>`).join('') + '<button class="ui-btn ui-btn--danger-quiet" type="button" data-in="out">Not ours, keep it out</button>';
+    $('#groups').innerHTML = G.map((g) => `<section class="grp" aria-labelledby="g-${g.id}"><div class="gh"><div><h2 id="g-${g.id}">${g.n}</h2><p>${g.t}</p></div><span class="ui-segment" role="group" aria-label="${g.n} may use" data-g="${g.id}">${Object.keys(LV).filter((k) => words(g, k)).map((k) => `<button type="button" data-value="${k}" aria-pressed="${g.lv === k}">${LV[k][0]}</button>`).join('')}</span></div><ul class="list">${g.d.map((d) => `<li class="dev">${kind(d.k)}<span class="ui-two"><span>${esc(d.n)}</span><small>${esc(d.t)}</small></span><button class="ui-btn ui-btn--sm${d.own ? '' : ' ui-btn--ghost'}" type="button" data-ui-menu="lvl" data-d="${d.id}" aria-label="${esc(d.n)}: ${LV[d.own || g.lv][0]}${d.own ? ', differs from its group' : ', like its group'}"><span class="${d.own ? '' : 'as'}">${LV[d.own || g.lv][0]}</span>${ui.icon('chevron-down', 'sm')}</button></li>`).join('') || '<li class="dev" style="grid-template-columns:1fr"><span class="ui-muted">No device yet</span></li>'}</ul></section>`).join('');
+  }
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (!b) return; const [d, g] = find(b.dataset.d); cur = d.id; $('#lvl').innerHTML = `<div class="ui-menu__label">${esc(d.n)}</div><button class="ui-menu__item" role="menuitemradio" data-lv="" aria-checked="${!d.own}">${ui.icon('check')}<span class="ui-two"><span>Like its group</span><small>Now: ${LV[g.lv][0].toLowerCase()}</small></span></button><div class="ui-menu__sep"></div>${Object.keys(LV).filter((k) => words(g, k)).map((k) => `<button class="ui-menu__item" role="menuitemradio" data-lv="${k}" aria-checked="${d.own === k}">${ui.icon('check')}<span class="ui-two ui-two--wrap"><span>${LV[k][0]}</span><small>${LV[k][1]}</small></span></button>`).join('')}`; }, true);
+  $('#lvl').addEventListener('click', (e) => { const b = e.target.closest('[data-lv]'); if (!b) return; const [d, g] = find(cur), was = d.own; d.own = b.dataset.lv === g.lv ? '' : b.dataset.lv; ui.hide($('#lvl')); draw(); $(`[data-d="${d.id}"]`).focus(); if (was !== d.own) ui.toast(`${d.n}: ${LV[d.own || g.lv][0].toLowerCase()}.`, { action: 'Undo', onAction() { d.own = was; draw(); } }); });
+  $('#groups').addEventListener('ui:change', (e) => { const g = G.find((x) => x.id === e.target.closest('[data-g]')?.dataset.g), v = e.detail.value; if (!g) return; queueMicrotask(() => { const was = g.lv, own = g.d.map((d) => d.own); g.lv = v; g.d.forEach((d) => { if (d.own === v) d.own = ''; }); draw(); $(`[data-g="${g.id}"] [data-value="${v}"]`).focus(); const n = g.d.filter((d) => d.own).length; ui.toast(`${g.n}: ${LV[v][0].toLowerCase()}.${n ? ` ${plural(n, 'device')} with an own rule ${n === 1 ? 'stays' : 'stay'} as before.` : ''}`, { action: 'Undo', ms: 10000, onAction() { g.lv = was; g.d.forEach((d, i) => { d.own = own[i]; }); draw(); } }); }); });
+  $('#what').addEventListener('click', (e) => { const w = e.target.closest('[data-in]')?.dataset.in; if (!w) return; wait = false; const g = G.find((x) => x.id === w), d = { id: 'new', n: 'espressif-4F21', k: 'unknown', t: 'Added just now', own: '' }; if (g) g.d.unshift(d); draw(); if (g) $('[data-d="new"]').focus(); else $('[data-g="staff"] button').focus(); ui.toast(g ? `Added to ${g.n.toLowerCase()}: ${LV[g.lv][0].toLowerCase()}.` : 'Kept out. It cannot join again.', { action: 'Undo', ms: 10000, onAction() { if (g) g.d.shift(); wait = true; draw(); } }); });
+  document.addEventListener('ui:state', () => { const s = ui.state; G = make(); wait = s === 'default'; if (s === 'guests-off') G[2].lv = 'off'; if (s === 'no-guests') G[2].d = []; draw(); });
+</script>
+</body>
+</html>

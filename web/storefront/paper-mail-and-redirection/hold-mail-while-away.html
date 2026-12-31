@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold mail while away</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: var(--w, 760px); margin-inline: auto; padding: 40px 24px 72px; display: grid; gap: 28px; }
+main > *, main section > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; } h1:focus, h2:focus { outline: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty { display: none; }
+.g { display: grid; gap: 12px; align-content: start; } .g > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+@media (max-width: 640px) { main { padding: 24px 16px 56px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } }
+/* This option */
+main { --w: 820px; }
+.dates { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; max-width: 560px; }
+.weeks { display: grid; gap: 6px; } .wk { display: grid; grid-template-columns: 72px repeat(5, minmax(0, 1fr)); gap: 6px; align-items: center; }
+.wk > span:first-child { color: var(--text-muted); font-size: var(--fs-13); }
+.d { min-height: 52px; padding: 6px 8px; border-radius: var(--r-sm); border: 1px solid var(--line); display: grid; align-content: center; gap: 0; font-size: var(--fs-13); line-height: 18px; }
+.d b { font-weight: var(--fw-medium); } .d.held { background: var(--surface-2); border-color: transparent; color: var(--text-muted); } .d.back { background: var(--wash-accent); border-color: var(--accent); } .d.off { border-style: dashed; color: var(--text-muted); }
+.d.back b { font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .dates { grid-template-columns: minmax(0, 1fr); } .wk { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; } .wk > span:first-child { grid-column: 1 / -1; } .wk > span:first-child:empty { display: none; } .d { padding: 6px 4px; text-align: center; font-size: 12px; line-height: 16px; } .acts > .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main>
+<form data-view="edit" id="form" class="g" style="gap:28px" novalidate>
+  <h1 tabindex="-1">Hold your mail while you are away</h1>
+  <div class="g"><div class="dates">
+    <div class="ui-field"><label class="ui-label" for="a">First day away</label><div class="ui-control" data-ui-date id="a-box"><input class="ui-input" id="a" data-value="2027-01-11" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <div class="ui-field"><label class="ui-label" for="b">First day home</label><div class="ui-control" data-ui-date id="b-box"><input class="ui-input" id="b" data-value="2027-01-26" data-min="2026-12-30"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div>
+    <p class="ui-error" id="bad" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+  <section class="g" id="pic"><h2 id="sum" aria-live="polite"></h2><div class="weeks" id="weeks"></div></section>
+  <div class="ui-cols" style="--min:260px;--gap:28px">
+    <fieldset class="ui-choices"><legend>Hold mail for</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="all" checked><span>Everybody at 14 Marlow Street</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="me"><span>Only Priya Raghunathan</span></label></fieldset>
+    <fieldset class="ui-choices"><legend>When you are home</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="then" value="bring" checked><span>Bring it all to my door</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="then" value="fetch"><span>I collect it at Fitzroy post office</span></label></fieldset></div>
+  <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="save"></button></div></form>
+<div data-view="on" hidden class="g" style="gap:24px"><div><h1 tabindex="-1" id="o-h"></h1><p class="lead" id="o-l"></p></div><div class="weeks" id="o-weeks"></div>
+  <div class="acts"><button class="ui-btn ui-btn--lg" type="button" id="home" data-ui-dialog="end">I am home early</button><button class="ui-btn ui-btn--lg" type="button" id="edit">Change the dates</button></div></div>
+<div data-view="ended" hidden class="g" style="gap:20px"><div><h1 tabindex="-1">Your mail comes again</h1><p class="lead" id="n-l"></p></div><div class="acts"><button class="ui-btn ui-btn--lg" type="button" id="again">Plan another hold</button></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="end"><div class="ui-dialog__head"><h2 class="ui-dialog__title">End the hold?</h2></div><div class="ui-dialog__body"><p id="end-t"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep holding</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">End the hold</button></div></dialog>
+<script>
+const $ = id => document.getElementById(id), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const D = ui.date, F = D.fromIso, add = (iso, n) => D.iso(D.addDays(F(iso), n));
+const day = (iso, long) => { const d = F(iso), w = D.DAYS[d.getDay()], m = D.MONTHS[d.getMonth()]; return `${long ? w : w.slice(0, 3)} ${d.getDate()} ${long ? m : m.slice(0, 3)}`; };
+const TODAY = D.iso(D.today());
+// One view at a time. After a press the heading of the new view gets the focus, and a double press does nothing.
+const view = (name, pressed) => { $$('[data-view]').forEach(v => { v.hidden = !v.dataset.view.split(' ').includes(name); }); if (pressed) { const v = $$('[data-view]').find(v => !v.hidden && v.querySelector('h1')); scrollTo(0, 0); v.querySelector('h1').focus(); ui.settle(v); } };
+const MIN = 3, MAX = 60, HOL = { '2027-01-01': 'Holiday', '2027-01-26': 'Holiday' };
+let a, b;
+const wkend = iso => [0, 6].includes(F(iso).getDay()), runs = iso => !wkend(iso) && !HOL[iso];
+const days = () => Math.round((F(b) - F(a)) / 864e5), back = () => { let d = b; while (!runs(d)) d = add(d, 1); return d; };
+const held = () => { let n = 0; for (let d = a; d < b; d = add(d, 1)) if (runs(d)) n++; return n; };
+const pick = n => document.querySelector(`[name=${n}]:checked`).value, cost = () => 18 + 6 * Math.ceil(days() / 7);
+const wrong = () => !a || !b ? 'Pick both days.' : b <= a ? 'The first day home has to be after the first day away.' : days() < MIN ? `We hold mail for at least ${MIN} days. Ask a neighbour to empty the box.` : days() > MAX ? `We hold mail for up to ${MAX} days. This is ${days()}. For longer, redirect it to where you are.` : '';
+function weeks() { let m = a; while (F(m).getDay() !== 1) m = add(m, -1); const out = [], R = back(); if (m === a) m = add(m, -7);
+  let was = -1; for (; m <= R; m = add(m, 7)) { const mo = F(m).getMonth(); out.push(`<div class="wk"><span>${mo === was ? '' : D.MONTHS[mo]}</span>${[0, 1, 2, 3, 4].map(i => { const d = add(m, i), w = D.DAYS[F(d).getDay()].slice(0, 3); const [c, t] = d < a ? (HOL[d] ? ['off', HOL[d]] : ['', d === lastBefore() ? 'Last mail' : 'Mail']) : d === R ? ['back', pick('then') === 'bring' ? 'All of it' : 'Collect'] : HOL[d] ? ['off', HOL[d]] : d < R ? ['held', 'Held'] : ['', 'Mail']; return `<div class="d ${c}"><b>${w} ${F(d).getDate()}</b><span>${t}</span></div>`; }).join('')}</div>`); was = mo; } return out.join(''); }
+const lastBefore = () => { let d = add(a, -1); while (!runs(d)) d = add(d, -1); return d; };
+function draw() { const w = wrong(); $('bad').hidden = !w; if (w) $('bad').lastElementChild.textContent = w; $('pic').hidden = !!w; $('save').disabled = !!w; if (w) { $('save').textContent = 'Hold my mail'; return; }
+  $('sum').textContent = pick('then') === 'bring' ? `Everything comes on ${day(back(), true)}` : `Collect it from ${day(back(), true)}`; $('weeks').innerHTML = weeks(); $('save').textContent = `Hold my mail for ${ui.money(cost())}`; }
+for (const id of ['a', 'b']) $(id + '-box').addEventListener('ui:change', e => { const v = e.detail.bad ? '' : e.detail.value; if (id === 'a') a = v; else b = v; draw(); });
+$$('[name=then],[name=who]').forEach(r => r.addEventListener('change', draw));
+function on(p) { $('o-h').textContent = `No mail from ${day(a, true)}`; $('o-l').textContent = `${pick('then') === 'bring' ? `Everything comes on ${day(back(), true)}.` : `Collect it from ${day(back(), true)} at Fitzroy post office, with photo ID.`} ${pick('who') === 'all' ? 'For everybody at 14 Marlow Street.' : 'Only for Priya Raghunathan. Other mail still comes.'}`; $('o-weeks').innerHTML = weeks(); $('end-t').textContent = pick('then') === 'bring' ? 'What we hold comes tomorrow, Tuesday 29 December, with the day’s mail.' : 'What we hold can be collected from tomorrow, Tuesday 29 December.'; view('on', p); }
+$('form').addEventListener('submit', e => { e.preventDefault(); if (!wrong()) on(true); });
+$('edit').onclick = $('again').onclick = () => { draw(); view('edit', true); };
+$('end').addEventListener('close', () => { if ($('end').returnValue === 'yes') { $('n-l').textContent = $('end-t').textContent + ' Weeks you did not use are paid back.'; view('ended', true); } });
+document.addEventListener('ui:state', () => { const s = ui.state; a = '2027-01-11'; b = '2027-01-26'; if (s === 'too-long') b = '2027-04-12'; if (s === 'too-short') b = '2027-01-13';
+  queueMicrotask(() => { $('a-box').uiSet?.(a); $('b-box').uiSet?.(b); }); addEventListener('load', () => { $('b-box').uiSet?.(b); draw(); if (ui.state === 'held') on(); }, { once: true }); draw(); view('edit'); if (s === 'held') on(); });
+</script>
+</body>
+</html>

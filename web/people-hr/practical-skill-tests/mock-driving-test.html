@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock driving test sheet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 760px; margin: 0 auto; }
+.score { position: sticky; top: 0; z-index: 3; background: var(--surface); padding: 12px 0; border-bottom: 1px solid var(--line-press); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; align-items: center; } .score h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; } .score p { margin: 0; } .score.bad h1 { color: var(--bad); } .score .ui-btn { grid-row: 1 / 3; grid-column: 2; }
+.legend { display: grid; grid-template-columns: minmax(0, 1fr) 88px 64px 64px; gap: 8px; font-size: var(--fs-13); color: var(--text-muted); text-align: center; }
+.rows { margin: 0; padding: 0; list-style: none; } .rows li { display: grid; grid-template-columns: minmax(0, 1fr) 88px 64px 64px; gap: 8px; align-items: center; min-height: 60px; border-bottom: 1px solid var(--line); padding: 6px 0; }
+.f { height: 48px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; display: grid; place-items: center; } .f:hover { background: var(--wash-1); } .f:active { background: var(--wash-3); } .f .ui-icon { color: var(--text-muted); } .f.on { background: var(--wash-accent); border-color: var(--accent); font-size: var(--fs-20); } .f.hit { background: var(--bad); border-color: var(--bad); color: var(--surface); font-size: var(--fs-20); } .f.sd { font-weight: 500; color: var(--text-muted); }
+.g { margin: 20px 0 0; font-size: var(--fs-16); }
+.bar { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; background: var(--surface); border-top: 1px solid var(--line); z-index: 2; min-height: 60px; } .bar p { margin: 0; min-width: 0; }
+.res { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .res li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 639px) { .legend, .rows li { grid-template-columns: minmax(0, 1fr) 68px 48px 48px; gap: 6px; } .legend { font-size: var(--fs-12); } .score h1 { font-size: var(--fs-20); line-height: 28px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <section id="test" class="ui-stack">
+    <div class="score" id="score"><h1 id="now" aria-live="polite"></h1><p class="ui-muted" id="cnt"></p><button class="ui-btn" id="end">End test</button></div>
+    <div class="legend" aria-hidden="true"><span></span><span>Driving</span><span>Serious</span><span>Danger</span></div>
+    <div id="rows" style="margin-top:-24px"></div>
+    <div class="bar" data-ui-foot><p id="lastf" class="ui-muted"></p><button class="ui-btn" id="undo"><i data-ui-icon="undo"></i>Undo</button></div>
+  </section>
+  <section id="result" class="ui-stack ui-stack--lg" hidden>
+    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="r-h" tabindex="-1"></h1></div><p class="ui-pagehead__lead" id="r-l"></p></header>
+    <div id="r-m"></div>
+    <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="send">Send to Ella</button><button class="ui-btn" id="goon">Back to the sheet</button></div>
+    <p class="ui-small ui-muted" style="margin:0">Pass mark as on gov.uk for cars: up to 15 driving faults, none serious or dangerous.</p>
+  </section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const G = [['Moving', ['Moving off: safety', 'Moving off: control', 'Steering', 'Gears', 'Speed']], ['Looking and signalling', ['Mirrors: signalling', 'Mirrors: changing direction', 'Signals', 'Response to signs and lights']], ['Junctions', ['Junctions: looking', 'Junctions: turning right', 'Junctions: turning left']], ['Road use', ['Distance to the car ahead', 'Lane position', 'Crossings', 'Reverse parking']]], ALL = G.flatMap((g) => g[1]), KIND = { d: 'driving fault', s: 'serious fault', x: 'dangerous fault' }, MAX = 15;
+let L, sent;
+const n = (i, k) => L.filter((f) => f[0] === i && f[1] === k).length, tot = (k) => L.filter((f) => f[1] === k).length, bad = () => tot('s') + tot('x') > 0 || tot('d') > MAX;
+const words = (c, w) => `${c} ${w}${c === 1 ? '' : 's'}`;
+function build() { let i = 0; $('#rows').innerHTML = G.map(([g, a]) => `<h2 class="g">${g}</h2><ul class="rows">${a.map((t) => `<li><span id="n${i}">${t}</span>${['d', 's', 'x'].map((k) => `<button class="f" data-i="${i}" data-k="${k}"></button>`).join('')}${(i++, '')}</li>`).join('')}</ul>`).join(''); $$('.f').forEach(cell); head(); }
+function cell(b) { const i = +b.dataset.i, k = b.dataset.k, c = n(i, k); b.className = 'f' + (k === 'd' ? (c ? ' on' : '') : c ? ' hit' : ' sd'); b.innerHTML = c || (k === 'd' ? ui.icon('plus', 'sm') : k === 's' ? 'S' : 'D'); b.setAttribute('aria-label', `${ALL[i]}: add a ${KIND[k]}, ${c} so far`); }
+function head() {
+  const d = tot('d'), b = bad(), s = tot('s') + tot('x'); $('#score').classList.toggle('bad', b); const t = b ? 'Would not pass' : 'Would pass so far'; if ($('#now').textContent !== t) $('#now').textContent = t;
+  $('#cnt').textContent = `${words(d, 'driving fault')}, ${MAX} allowed${s ? `. ${s} serious or dangerous` : ''}`; const f = L[L.length - 1]; $('#lastf').textContent = f ? `Last: ${ALL[f[0]].toLowerCase()}, ${KIND[f[1]]}, ${f[2]}` : 'Press a box when you see a fault'; $('#undo').disabled = !f;
+}
+function result() {
+  const b = bad(), d = tot('d'); $('#r-h').textContent = b ? 'Ella would not have passed' : 'Ella would have passed'; const s = [tot('s') && words(tot('s'), 'serious fault'), tot('x') && words(tot('x'), 'dangerous fault')].filter(Boolean);
+  $('#r-l').textContent = `${words(d, 'driving fault')}${s.length ? ', ' + s.join(', ') : ''}. Mon 28 Dec 2026, 38 minutes.`;
+  const by = ALL.map((t, i) => [t, n(i, 'd'), n(i, 's'), n(i, 'x')]).filter((x) => x[1] + x[2] + x[3]).sort((a, c) => c[3] - a[3] || c[2] - a[2] || c[1] - a[1]);
+  $('#r-m').innerHTML = by.length ? `<h2 class="ui-heading" style="margin:0 0 8px">Practise first</h2><ul class="res">${by.map((x) => `<li><span>${x[0]}</span><span>${x[3] ? `<b>${x[3]} dangerous</b> ` : ''}${x[2] ? `<b>${x[2]} serious</b> ` : ''}${x[1] ? `<span class="ui-muted ui-num">${x[1]} driving</span>` : ''}</span></li>`).join('')}</ul>` : '<p>No faults at all.</p>';
+  $('#send').disabled = sent; $('#send').textContent = sent ? 'Sent to Ella' : 'Send to Ella';
+}
+const view = (r) => { $('#test').hidden = r; $('#result').hidden = !r; if (r) result(); };
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.k) { L.push([+b.dataset.i, b.dataset.k, '2:31 pm']); cell(b); head(); ui.say(`${ALL[b.dataset.i]}, ${KIND[b.dataset.k]}`); navigator.vibrate?.(15); }
+  if (b.id === 'undo' && L.length) { const f = L.pop(); cell($(`[data-i="${f[0]}"][data-k="${f[1]}"]`)); head(); ui.say('Removed: ' + ALL[f[0]]); if (!L.length) $('.f').focus({ preventScroll: true }); }
+  if (b.id === 'end') { view(true); ui.settle($('#result')); window.scrollTo(0, 0); $('#r-h').focus(); }
+  if (b.id === 'goon') { view(false); $('#end').focus(); }
+  if (b.id === 'send') { sent = true; result(); ui.toast('Ella has the list', { kind: 'good' }); $('#goon').focus(); } });
+document.addEventListener('ui:state', () => { const s = ui.state, a = (i, k, c = 1) => Array.from({ length: c }, () => [i, k, '2:24 pm']); sent = false; L = [...a(5, 'd', 2), ...a(11, 'd'), ...a(3, 'd'), ...a(6, 'd', 2)]; if (s === 'start') L = []; if (s === 'serious-fault' || s === 'result') L.push([9, 's', '2:29 pm']); if (s === 'too-many') L.push(...a(9, 'd', 4), ...a(4, 'd', 3), ...a(13, 'd', 3)); if (s === 'would-pass') L = [...a(5, 'd', 2), ...a(3, 'd')]; build(); view(s === 'result' || s === 'would-pass'); });
+</script>
+</body>
+</html>

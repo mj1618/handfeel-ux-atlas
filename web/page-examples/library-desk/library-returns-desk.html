@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-11-30">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Returns desk</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: var(--w, 760px); margin-inline: auto; padding: 40px 24px 72px; display: grid; gap: 28px; }
+main > *, main section > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; } h1:focus, h2:focus { outline: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty { display: none; }
+.g { display: grid; gap: 12px; align-content: start; } .g > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+@media (max-width: 640px) { main { padding: 24px 16px 56px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } }
+/* This option */
+main { --w: 1000px; gap: 24px; }
+.tray { display: grid; gap: 8px; padding: 14px 16px; border: 1px dashed var(--line-press); border-radius: var(--r-md); } .tray > div { display: flex; flex-wrap: wrap; gap: 8px; } .tray .ui-btn { white-space: normal; height: auto; min-height: 32px; text-align: left; } @media (max-width: 640px) { .tray .ui-btn { min-height: 44px; } }
+.bar { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: end; } .bar form { flex: 1 1 280px; max-width: 460px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px 40px; align-items: start; }
+.big { min-height: 250px; padding: 28px; border-radius: var(--r-lg); background: var(--wash-accent); display: grid; gap: 8px; align-content: center; } .big .to { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.015em; overflow-wrap: anywhere; text-wrap: balance; } .big .where { font-size: var(--fs-20); line-height: 28px; } .big .bk { margin-top: 12px; color: var(--text-muted); } .big.stop { background: color-mix(in oklab, var(--bad) 10%, var(--surface)); }
+.late { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.piles li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: var(--r-md); } .piles li[aria-current] { background: var(--wash-accent); font-weight: var(--fw-strong); }
+.last li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; padding: 10px 0; border-top: 1px solid var(--line); align-items: center; } .last li > * { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .piles { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; } }
+@media (max-width: 640px) { .big { min-height: 200px; padding: 20px; } .big .to { font-size: 26px; line-height: 32px; } .big .where { font-size: var(--fs-16); line-height: 24px; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Returns</h1>
+<div class="bar"><form id="scan"><div class="ui-field"><label class="ui-label" for="code">Scan a book</label><div class="ui-control ui-control--xl"><i data-ui-icon="barcode"></i><input class="ui-input" id="code" autocomplete="off" spellcheck="false" placeholder="B30117"></div></div></form>
+<div class="ui-field"><span class="ui-label" id="w-l">Came back</span><span class="ui-segment" role="group" aria-labelledby="w-l" id="when" style="justify-self:start"><button type="button" aria-pressed="true" data-value="now">Now</button><button type="button" aria-pressed="false" data-value="drop">In the book drop, Fri 27 Nov</button></span></div></div>
+<div class="two"><div class="g" style="gap:16px"><div class="big" id="big" role="status"></div><div id="late"></div><section class="last g" style="gap:4px"><h2 id="last-h">Before that</h2><ul id="last"></ul></section></div>
+<aside class="g" style="gap:8px"><h2>Piles</h2><ul class="piles" id="piles"></ul></aside></div>
+<section class="tray" aria-label="Things to scan"><span class="q">No scanner here: press what you would scan, or type its code</span><div id="tray"></div></section>
+</main>
+<script>
+const $ = id => document.getElementById(id), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const D = ui.date, F = D.fromIso, add = (iso, n) => D.iso(D.addDays(F(iso), n));
+const day = (iso, long) => { const d = F(iso), w = D.DAYS[d.getDay()], m = D.MONTHS[d.getMonth()]; return `${long ? w : w.slice(0, 3)} ${d.getDate()} ${long ? m : m.slice(0, 3)}`; };
+const TODAY = D.iso(D.today());
+const BOOKS = { B30201: { t: 'The Quiet Vaccine', to: 'shelf', w: '614.4 DEV, second floor' }, B30135: { t: 'The Lighthouse Accounts', to: 'hold', w: 'Hold shelf, letter N, until Mon 7 Dec', p: 'Priya Nair' }, B30214: { t: 'Bridges and What Holds Them', to: 'river', w: 'It belongs there. Van at 2 pm.' }, B30166: { t: 'How Cities Drink', to: 'shelf', w: '628.1 HAR, first floor', by: 'Tom Whitford', due: '2026-11-26' }, B30222: { t: 'Painting with Leftovers', to: 'hill', w: 'Reserved there by Leo Santos. Van at 2 pm.' }, X88: null };
+const PILES = [['shelf', 'Shelves here'], ['hold', 'Hold shelf'], ['river', 'Riverside'], ['hill', 'Hillside'], ['repair', 'Repair']];
+let n, log, when;
+const to = x => x.repair ? 'Put it in the repair box' : { shelf: 'Back to the shelf', hold: `Hold for ${x.p}`, river: 'Send to Riverside', hill: 'Send to Hillside' }[x.to];
+const pile = x => x.repair ? 'repair' : x.to, short = x => x.bad ? 'Not ours' : PILES.find(p => p[0] === pile(x))[1];
+const lateDays = x => { if (!x.due || x.forgiven) return 0; const back = x.when === 'drop' ? '2026-11-27' : TODAY; return Math.max(0, Math.round((F(back) - F(x.due)) / 864e5)); };
+function draw() { const x = log[0], b = $('big'); b.classList.toggle('stop', !!x?.bad);
+  b.innerHTML = !x ? '<p class="to">Scan the first book</p><p class="where">We say where it goes next.</p>' : x.bad ? `<p class="to">Put it aside</p><p class="where">No book has the code ${esc(x.code)}.</p><p class="bk">It may belong to another library.</p>` : `<p class="to">${esc(to(x))}</p><p class="where">${esc(x.repair ? 'Off the catalogue until it is mended.' : x.w)}</p><p class="bk">${esc(x.t)}</p>`;
+  const l = x && !x.bad ? lateDays(x) : 0; $('late').innerHTML = !x || x.bad ? '' : (l || x.forgiven ? `<div class="late"><span>${x.forgiven ? `Charge taken off for ${esc(x.by)}.` : `<b>${l} day${l > 1 ? 's' : ''} late.</b> ${esc(x.by)} owes ${ui.money(l * .5)}.`}</span>${x.forgiven ? '' : '<button class="ui-btn ui-btn--sm" type="button" data-a="forgive">Take it off</button>'}</div>` : '') + `<div class="acts" style="margin-top:12px">${x.to === 'hold' && !x.repair ? '<button class="ui-btn" type="button" data-a="slip">Print the slip again</button>' : ''}<button class="ui-btn" type="button" data-a="repair">${x.repair ? 'Not damaged after all' : 'It is damaged'}</button><button class="ui-btn ui-btn--ghost" type="button" data-a="undo">Undo this return</button></div>`;
+  $('last-h').parentElement.hidden = log.length < 2; $('last').innerHTML = log.slice(1, 5).map(x => `<li><span>${esc(x.t || x.code)}</span><span class="q">${esc(short(x))}</span></li>`).join('');
+  $('piles').innerHTML = PILES.map(([k, t]) => `<li ${x && !x.bad && pile(x) === k ? 'aria-current="true"' : ''}><span>${t}</span><span class="ui-num">${n[k]}</span></li>`).join('');
+  $('tray').innerHTML = Object.entries(BOOKS).filter(([k]) => !log.some(x => x.code === k)).map(([k, b]) => `<button class="ui-btn ui-btn--sm" type="button" data-code="${k}">${esc(b ? b.t : 'A book from somewhere else')}</button>`).join('') || '<span>All scanned. <button class="ui-btn ui-btn--sm" type="button" data-code="again">Start over</button></span>'; }
+function scan(code) { code = code.trim().toUpperCase(); $('code').value = ''; if (!code) return; if (code === 'AGAIN') { reset(); draw(); return; } const old = log.findIndex(x => x.code === code); if (old >= 0) { const x = log.splice(old, 1)[0]; log.unshift(x); draw(); return; }
+  const b = BOOKS[code]; log.unshift(b ? { code, when, ...b } : { code, bad: true }); if (b) n[b.to]++; draw(); }
+$('scan').addEventListener('submit', e => { e.preventDefault(); scan($('code').value); $('code').focus(); });
+$('tray').addEventListener('click', e => { const b = e.target.closest('[data-code]'); if (b) { scan(b.dataset.code); $('code').focus({ preventScroll: true }); scrollTo(0, 0); } });
+$('when').addEventListener('ui:change', e => { when = e.detail.value; if (log[0] && !log[0].bad) { log[0].when = when; draw(); } $('code').focus({ preventScroll: true }); });
+$('late').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; const x = log[0]; if (b.dataset.a === 'forgive') x.forgiven = true; if (b.dataset.a === 'slip') ui.toast(`Slip for ${x.p} is printing`); if (b.dataset.a === 'repair') { n[pile(x)]--; x.repair = !x.repair; n[pile(x)]++; } if (b.dataset.a === 'undo') { n[pile(x)]--; log.shift(); ui.toast(`“${x.t}” is on loan again`); } draw(); $('code').focus({ preventScroll: true }); });
+const reset = () => { n = { shelf: 14, hold: 2, river: 5, hill: 3, repair: 0 }; log = []; when = 'now'; };
+document.addEventListener('ui:state', () => { const s = ui.state; reset(); if (s !== 'nothing-scanned') { scan('B30201'); scan('B30222'); if (s === 'late') scan('B30166'); else if (s === 'back-to-the-shelf') { log.splice(1, 1); log.reverse(); log = [{ ...log[0] }]; } else if (s === 'not-ours') scan('X88'); else if (s === 'reserved') scan('B30135'); else scan('B30214'); } draw(); if (s === 'back-to-the-shelf') { reset(); scan('B30214'); scan('B30201'); draw(); } });
+</script>
+</body>
+</html>

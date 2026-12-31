@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Body measurements form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-8); display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-4); min-width: 0; } .stack > * { min-width: 0; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3) var(--sp-6); } .top > * { min-width: 0; }
+.bad { color: var(--bad); } .n { font-variant-numeric: tabular-nums; }
+.foot { padding: var(--sp-6) var(--sp-4) var(--sp-8); text-align: center; color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4); gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 1000px; }
+.cols { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--sp-12); align-items: start; } .cols > * { min-width: 0; }
+.fig { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-3); } .fig svg { width: 100%; height: 440px; background: var(--surface-2); border-radius: var(--r-lg); padding: var(--sp-3); } .body { fill: var(--surface); stroke: var(--line-field); stroke-width: 1.5; stroke-linejoin: round; } .tp { fill: none; stroke: var(--line-field); stroke-width: 1.5; stroke-dasharray: 3 3; } .tp.on { stroke: var(--accent); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; }
+.m { display: grid; grid-template-columns: minmax(0, 1fr) 148px 168px; gap: var(--sp-2) var(--sp-5); align-items: center; padding: 10px var(--sp-3); margin: 0 calc(var(--sp-3) * -1); border-bottom: 1px solid var(--line); } .m > * { min-width: 0; } .m.on { background: var(--wash-accent); } .m label { font-weight: var(--fw-medium); font-size: var(--fs-16); } .m .ui-input { font-size: var(--fs-16); font-weight: var(--fw-strong); } .m .was { color: var(--text-muted); font-variant-numeric: tabular-nums; font-size: var(--fs-13); } .m .was b { color: var(--text); font-size: var(--fs-14); } .m .odd { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; }
+.go { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; padding-top: var(--sp-5); } .tools { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+@media (max-width: 760px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } .fig { top: 0; z-index: 2; background: var(--surface); padding: var(--sp-2) 0; grid-template-columns: 132px minmax(0, 1fr); align-items: center; } .fig svg { height: 190px; padding: var(--sp-1); } .m { grid-template-columns: minmax(0, 1fr) 132px; } .m .was { grid-column: 1; grid-row: 2; } .m .bx { grid-row: 1 / 3; grid-column: 2; } .go .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1 class="h1" id="h">Measure Marcus Bellweather</h1><p class="quiet" id="sub"></p></div><div class="tools"><span class="ui-segment" role="group" aria-label="For" id="set"><button data-value="Shirt">Shirt</button><button data-value="Jacket">Jacket</button><button data-value="Trousers">Trousers</button></span><span class="ui-segment" role="group" aria-label="Unit" id="unit"><button data-value="cm">cm</button><button data-value="in">inch</button></span></div></header>
+  <div class="cols"><div class="fig"><svg viewBox="0 0 240 505" role="img" aria-label="Where the tape goes" id="fig"></svg><p class="p" id="how" aria-live="polite"></p></div>
+    <form id="f" novalidate><div id="ms"></div><div class="go"><button class="ui-btn ui-btn--primary" id="save">Save measurements</button><p class="quiet" id="left"></p></div><p class="ui-error" id="e" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p></form></div>
+</main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+const num = (t) => { const s = String(t).trim().replace(',', '.').replace('−', '-'); return s === '' ? NaN : Number(s); };
+const cm = (n) => (Math.round(n * 10) / 10).toFixed(1), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, err = (id = 'e') => `<p class="ui-error" id="${id}" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p>`;
+const fail = (t, el, id = 'e') => { $(id).hidden = !t; $(id).lastElementChild.textContent = t ?? ''; el?.focus(); return false; };
+
+/* ---- this option ---- */
+const EL = (y, r) => `M${120 - r} ${y}A${r} 9 0 0 0 ${120 + r} ${y}`;
+const M = { neck: ['Neck', EL(78, 13), 'Around the base of the neck. One finger under the tape.', 39.5, 28, 60], chest: ['Chest', EL(146, 41), 'Around the widest part, under the arms. Arms hang down.', 104, 60, 170], waist: ['Waist', EL(206, 40), 'Where the trousers sit, not at the belt loop. Belt off.', 92, 50, 170], hips: ['Hips', EL(258, 45), 'Around the widest part of the seat. Pockets empty.', 103, 60, 180], shoulder: ['Shoulders', 'M70 99Q120 86 170 99', 'From shoulder bone to shoulder bone, across the back.', 46, 30, 65], sleeve: ['Sleeve', 'M171 104Q184 150 191 258', 'From the shoulder bone to the wrist bone. Arm slightly bent.', 64, 40, 85], thigh: ['Thigh', 'M77 318A20 7 0 0 0 117 318', 'Around the widest part of the right thigh.', 60, 35, 100], inside: ['Inside leg', 'M121 296L126 484', 'From the crotch seam to where the trousers should end. Shoes on.', 81, 50, 100] };
+const SET = { Shirt: ['neck', 'chest', 'waist', 'shoulder', 'sleeve'], Jacket: ['chest', 'waist', 'hips', 'shoulder', 'sleeve'], Trousers: ['waist', 'hips', 'thigh', 'inside'] };
+let set = 'Shirt', u = S === 'inches' ? 'in' : 'cm', V = {}, sure = {}, on = 'neck', saved = false; const first = S === 'first-time';
+if (['default', 'inches', 'big-jump'].includes(S)) V = { neck: 40, chest: 106 }; if (S === 'big-jump') V.waist = 98.5; if (S === 'complete') V = { neck: 40, chest: 106, waist: 94, shoulder: 46, sleeve: 64 }; on = S === 'big-jump' || S === 'default' || S === 'inches' ? 'waist' : 'neck';
+const F = () => u === 'in' ? 2.54 : 1, sh = (c) => u === 'in' ? (Math.round(c / 2.54 * 4) / 4).toFixed(2).replace(/0$/, '').replace(/\.0$/, '') : cm(c), odd = (k) => !first && V[k] && Math.abs(V[k] - M[k][3]) > 4 && !sure[k], rng = (k) => V[k] && (V[k] < M[k][4] || V[k] > M[k][5]);
+const was = (k) => { if (first) return 'First time'; const d = V[k] ? V[k] - M[k][3] : 0; return `March: ${sh(M[k][3])}${V[k] ? Math.abs(d) < .25 ? ', <b>same</b>' : `, <b>${sh(Math.abs(d))} ${d > 0 ? 'more' : 'less'}</b>` : ''}`; };
+const ask = (k) => rng(k) ? `<p class="ui-error"><i data-ui-icon="alert sm"></i><span>${sh(M[k][4])} to ${sh(M[k][5])} ${u} is possible. Is the unit right?</span></p>` : odd(k) ? `<span class="p bad"><b>${sh(Math.abs(V[k] - M[k][3]))} ${u} ${V[k] > M[k][3] ? 'more' : 'less'} than in March. Measure again.</b></span><button type="button" class="ui-btn ui-btn--sm" data-sure="${k}">Measured twice, it is right</button>` : '';
+function fig() { $('fig').innerHTML = `<circle class="body" cx="120" cy="42" r="25"/><path class="body" d="M109 66L108 82Q80 88 70 100Q60 114 56 160L42 262L57 267L74 184L80 150Q83 196 80 212Q73 240 75 270L82 380L88 492H112L116 380L120 292L124 380L128 492H152L158 380L165 270Q167 240 160 212Q157 196 160 150L166 184L183 267L198 262L184 160Q180 114 170 100Q160 88 132 82L131 66Z"/>` + SET[set].filter((k) => k !== on).map((k) => `<path class="tp" d="${M[k][1]}"/>`).join('') + `<path class="tp on" d="${M[on][1]}"/>`; $('how').innerHTML = `<b>${M[on][0]}.</b> ${M[on][2]}`; }
+function rows() { $('ms').innerHTML = SET[set].map((k) => `<div class="m" data-m="${k}"><label for="i-${k}">${M[k][0]}</label><div class="ui-control bx"><input class="ui-input ui-input--num" id="i-${k}" data-k="${k}" inputmode="decimal" autocomplete="off" enterkeyhint="next" value="${V[k] ? sh(V[k]) : ''}"><span class="ui-control__affix">${u}</span></div><span class="was" id="w-${k}">${was(k)}</span><div class="odd" id="o-${k}"${ask(k) ? '' : ' hidden'}>${ask(k)}</div></div>`).join(''); ui.enhance($('ms')); mark(); }
+function mark() { document.querySelectorAll('.m').forEach((r) => r.classList.toggle('on', r.dataset.m === on)); const L = SET[set].filter((k) => !V[k]).length; $('left').textContent = saved ? '' : L ? `${L} to go` : ''; $('sub').textContent = `${set}, ${SET[set].length} measurements${first ? '. First visit' : '. Last measured 14 March 2026'}`; for (const [el, v] of [['set', set], ['unit', u]]) for (const b of $(el).children) b.setAttribute('aria-pressed', b.dataset.value === v); }
+const side = (k) => { const a = ask(k), o = $(`o-${k}`); $(`w-${k}`).innerHTML = was(k); if (o.innerHTML !== a) { o.innerHTML = a; ui.enhance(o); } o.hidden = !a; };
+$('ms').addEventListener('focusin', (e) => { const k = e.target.dataset.k; if (k && k !== on) { on = k; fig(); mark(); } });
+$('ms').addEventListener('input', (e) => { const k = e.target.dataset.k, v = num(e.target.value); V[k] = v > 0 ? v * F() : undefined; delete sure[k]; $(`w-${k}`).innerHTML = was(k); $(`o-${k}`).hidden = true; $('e').hidden = true; if (saved) { saved = false; $('save').className = 'ui-btn ui-btn--primary'; $('save').textContent = 'Save measurements'; } mark(); });
+$('ms').addEventListener('focusout', (e) => { const k = e.target.dataset.k; if (!k) return; if (V[k]) e.target.value = sh(V[k]); setTimeout(() => $(`o-${k}`) && side(k), 200); });
+$('ms').addEventListener('keydown', (e) => { const k = e.target.dataset.k; if (e.key !== 'Enter' || !k) return; const i = SET[set].indexOf(k); e.preventDefault(); side(k); if (odd(k) || rng(k)) { e.target.select(); return ui.say('Measure again'); } (SET[set][i + 1] ? $(`i-${SET[set][i + 1]}`) : $('save')).focus(); });
+$('ms').addEventListener('click', (e) => { const b = e.target.closest('[data-sure]'); if (b) { const k = b.dataset.sure; sure[k] = 1; side(k); const nx = SET[set].find((x) => !V[x]); (nx ? $(`i-${nx}`) : $('save')).focus(); } });
+$('f').addEventListener('submit', (e) => { e.preventDefault(); if (saved) return; const m = SET[set].find((k) => !V[k]), o = SET[set].find((k) => rng(k) || odd(k)); if (m) return fail(`${M[m][0]} is still missing`, $(`i-${m}`)); if (o) { side(o); return fail(`Check ${M[o][0].toLowerCase()} once more`, $(`i-${o}`)); } fail(''); saved = true; $('save').className = 'ui-btn ui-btn--done'; $('save').innerHTML = `${ui.icon('check')}Saved for ${set.toLowerCase()}`; mark(); ui.toast('Saved with today’s date. The March ones are kept', { kind: 'good' }); });
+$('set').addEventListener('ui:change', (e) => { set = e.detail.value; saved = false; $('save').className = 'ui-btn ui-btn--primary'; $('save').textContent = 'Save measurements'; on = SET[set].find((k) => !V[k]) ?? SET[set][0]; rows(); fig(); }); $('unit').addEventListener('ui:change', (e) => { u = e.detail.value; rows(); });
+rows(); fig();
+</script>
+</body>
+</html>

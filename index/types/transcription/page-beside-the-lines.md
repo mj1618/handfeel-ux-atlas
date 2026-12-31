@@ -78,6 +78,7 @@ The picture takes the upper third and moves to the current line by itself; the l
 - phone: Picture above, one line at a time below, good for five minutes on the train.
 - tablet: Side by side in landscape; write unclear words with a pen.
 - voice: Read the line aloud and correct what comes out.
+- Equivalent to [Text coding with stripes beside the text](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-and-document-tagging/passages-with-code-stripes.md) in Document review and text coding: Select words, pick a theme; coloured stripes in the margin show where each theme is.
 
 ## Also consider
 

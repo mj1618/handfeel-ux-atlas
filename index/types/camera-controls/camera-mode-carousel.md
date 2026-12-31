@@ -73,6 +73,8 @@ The same, with the picture filling the screen above the strip. The strip fades o
 - phone: The same strip under the thumb.
 - tablet: The strip stands upright beside the shutter, at the edge where the thumb is.
 - watch: No strip: the watch presses the shutter and shows the phone's picture.
+- Equivalent to [Panorama sweep in the camera](https://mj1618.github.io/handfeel-ux-atlas/index/types/merge-photos/panorama-sweep.md) in Merging several photos into one: Press the button and turn. An arrow has to stay on the line while the picture grows.
+- Equivalent to [Bracket shooting](https://mj1618.github.io/handfeel-ux-atlas/index/types/merge-photos/bracket-shooting.md) in Merging several photos into one: One press takes a row of photos from dark to bright. You set how many and how far apart.
 
 ## Also consider
 

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-08">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a work injury by phone</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 760px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 112px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.wide { max-width: 1080px; }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { line-height: 21px; text-wrap: pretty; }
+.big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-width: 0; }
+.stack--2 { gap: var(--sp-2); } .stack--4 { gap: var(--sp-4); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > :first-child { flex: 1 1 260px; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.line { display: flex; align-items: flex-start; gap: 8px; min-width: 0; } .line .ui-icon { flex: none; margin-top: 1px; }
+.h1.line .ui-icon { margin-top: 6px; }
+.good .ui-icon { color: var(--good); } .bad, .bad .ui-icon { color: var(--bad); } .warn .ui-icon { color: var(--warn); }
+.rows { padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.rows > li { padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
+.box { padding: var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); }
+.foot { color: var(--text-muted); font-size: var(--fs-12); line-height: 18px; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 112px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } .box { padding: var(--sp-4); } .main-btn { width: 100%; } }
+.orders > li { display: flex; justify-content: space-between; gap: var(--sp-4); } .orders .end { flex: none; text-align: right; }
+
+/* ---- this option ---- */
+.num { display: inline-block; font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.02em; color: inherit; text-decoration: none; font-variant-numeric: tabular-nums; }
+.say > li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 4px var(--sp-4); align-items: center; min-height: 56px; }
+.say b { font-weight: var(--fw-strong); }
+.live .say b { font-size: var(--fs-20); line-height: 28px; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
+@media (max-width: 640px) { .num { font-size: 34px; line-height: 42px; } .say > li { grid-template-columns: minmax(0, 1fr); gap: 2px; } .two { grid-template-columns: minmax(0, 1fr); } .top .acts .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="page">
+  <section class="stack stack--4 top" id="top"></section>
+  <section class="stack stack--2"><h2 class="h2" id="ask-h">They will ask you this</h2>
+    <ul class="rows say">
+      <li><span class="ui-muted">Your name and job</span><b>Daniel Moreau, warehouse picker</b></li>
+      <li><span class="ui-muted">Who you work for</span><b>Coastline Homewares, Priya Raman</b></li>
+      <li><label class="ui-muted" for="a-when">When it happened</label><input class="ui-input" id="a-when" value="Today, 8 December, about 10:20 am"></li>
+      <li><label class="ui-muted" for="a-what">What happened</label><input class="ui-input" id="a-what" placeholder="Lifting, falling, a machine"></li>
+      <li><label class="ui-muted" for="a-part">What hurts</label><input class="ui-input" id="a-part" placeholder="Such as right shoulder"></li>
+      <li><label class="ui-muted" for="a-doc">Your doctor, if you saw one</label><input class="ui-input" id="a-doc" placeholder="Name and place"></li>
+    </ul><p class="quiet" id="ask-p">Write it down now, then read it out. Nothing here is sent.</p></section>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data. Rules differ by country.</footer>
+<dialog class="ui-dialog ui-dialog--sheet" id="back" aria-labelledby="b-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="b-t">Have them call you</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="mine">Your number</label><input class="ui-input" id="mine" type="tel" value="0491 570 156" autofocus></div>
+  <fieldset class="ui-choices"><legend>When</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="slot" value="today, 2 to 3 pm" checked><span>Today, 2 to 3 pm</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="slot" value="today, 4 to 5 pm"><span>Today, 4 to 5 pm</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="slot" value="tomorrow, 8 to 9 am"><span>Tomorrow, 8 to 9 am</span></label></fieldset></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="book">Ask for the call</button></div></dialog>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, S = ui.state;
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3);
+const short = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${MON(d)}`; };
+const day = (s) => { const d = D.fromIso(s); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const plus = (s, n) => D.iso(D.addDays(D.fromIso(s), n));
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+/* Draw a part again and keep the focus where it was. When that control is gone, or with "to", go there or to the heading. */
+const paint = (el, html, to) => {
+  const had = document.activeElement, inside = el.contains(had), id = to || had?.id;
+  el.innerHTML = html;
+  if (inside || to) (id && $(id) || el.querySelector('h1, h2'))?.focus({ preventScroll: !to });
+};
+const text = (el, words) => { if (el.textContent !== words) el.textContent = words; };
+const DAN = { name: 'Daniel Moreau', first: 'Daniel', job: 'Warehouse picker' }, BOSS = 'Priya Raman', INSURER = 'Harbour Injury Insurance';
+const CLAIM = 'WI-204871', CONTACT = 'Ana Kovac', PHONE = '1800 975 711';
+
+/* ---- this option ---- */
+let at = { 'on-the-call': 'live', 'number-saved': 'done', 'call-back-booked': 'booked', closed: 'closed' }[S] || 'start', slot = 'today, 2 to 3 pm', got = { no: CLAIM, who: CONTACT };
+const TEL = `<a class="num" href="tel:1800975711">${PHONE}</a>`;
+const TOP = {
+  start: () => `<div class="stack"><h1 class="h1" tabindex="-1">Call to report your injury</h1>${TEL}<p class="p">Open until 6 pm. It takes about 15 minutes, and you get your claim number before you hang up.</p></div>
+    <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="call">${icon('phone')}Call now</button><button class="ui-btn ui-btn--lg" data-ui-dialog="back">Have them call me</button></div>`,
+  closed: () => `<div class="stack"><h1 class="h1" tabindex="-1">Closed now. Open tomorrow at 8 am</h1><p class="p">Ask for a call and you are first in line. Your report still counts from today.</p></div>
+    <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-ui-dialog="back">Have them call me</button></div>`,
+  booked: () => `<div class="stack"><h1 class="h1 line good" tabindex="-1"><span>They call you ${slot}</span></h1><p class="p">On ${esc($('mine').value)}. The number that calls is ${PHONE}. Keep this page open for the call.</p></div>
+    <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="call">They are calling</button><button class="ui-btn ui-btn--lg" data-ui-dialog="back">Change the time</button></div>`,
+  live: () => `<div class="stack"><h1 class="h1" tabindex="-1">On the call</h1><p class="p">Read out what stands below. Write these two down before you hang up.</p></div>
+    <form class="box stack stack--4" id="note" novalidate><div class="two"><div class="ui-field"><label class="ui-label" for="no">Claim number</label><input class="ui-input" id="no" autocomplete="off" placeholder="WI-000000" aria-describedby="no-e"><p class="ui-error" id="no-e" hidden>${icon('alert', 'sm')}<span>Ask for the number before you hang up</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="con">Who looks after it</label><input class="ui-input" id="con" autocomplete="off" placeholder="First and last name"></div></div>
+    <div class="acts"><button class="ui-btn ui-btn--primary">Save and finish</button><button class="ui-btn" type="button" id="cut">The call was cut off</button></div></form>`,
+  done: () => `<div class="stack"><p class="quiet">Your claim number</p><h1 class="big" tabindex="-1">${esc(got.no)}</h1><p class="p">${got.who ? `${esc(got.who)} looks after your claim. ` : ''}Say this number whenever you call, and give it to your doctor.</p></div>
+    <div class="acts"><button class="ui-btn ui-btn--primary" data-ui-copy="${esc(got.no)}">Copy number</button><button class="ui-btn" id="fix">Correct it</button></div>`,
+};
+const draw = (move) => {
+  $('page').classList.toggle('live', at === 'live'); $('top').innerHTML = TOP[at]();
+  text($('ask-h'), at === 'live' ? 'Read this out' : at === 'done' ? 'What you told them' : 'They will ask you this');
+  $('ask-p').hidden = at === 'done';
+  if (move) { (at === 'live' ? $('no') : $('top').querySelector('h1')).focus(); scrollTo(0, 0); ui.settle($('top')); }
+  if ($('call')) $('call').onclick = () => { at = 'live'; draw(true); };
+  if ($('cut')) $('cut').onclick = () => { at = 'start'; draw(true); ui.toast('Call again. What you wrote is still here'); };
+  if ($('fix')) $('fix').onclick = () => { at = 'live'; draw(true); $('no').value = got.no; $('con').value = got.who; };
+  if ($('note')) $('note').onsubmit = (e) => { e.preventDefault(); const no = $('no').value.trim(); $('no-e').hidden = !!no; if (!no) { $('no').setAttribute('aria-invalid', 'true'); return $('no').focus(); } got = { no, who: $('con').value.trim() }; at = 'done'; draw(true); };
+};
+$('book').onclick = () => { slot = document.querySelector('[name=slot]:checked').value; ui.close('back'); at = 'booked'; draw(true); };
+if (S !== 'default' && S !== 'closed') { $('a-what').value = 'A 22 kg box slipped from the top shelf, I caught it'; $('a-part').value = 'Right shoulder'; $('a-doc').value = 'Dr Nwosu, Harbour Family Practice'; }
+draw();
+</script>
+</body>
+</html>

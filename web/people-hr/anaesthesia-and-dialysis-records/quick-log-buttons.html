@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick drug and event buttons</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-8); display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-4); min-width: 0; } .stack > * { min-width: 0; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3) var(--sp-6); } .top > * { min-width: 0; }
+.bad { color: var(--bad); } .n { font-variant-numeric: tabular-nums; }
+.foot { padding: var(--sp-6) var(--sp-4) var(--sp-8); text-align: center; color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4); gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 1120px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--sp-10); align-items: start; } .cols > * { min-width: 0; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: var(--sp-3); }
+.t { min-height: 84px; padding: var(--sp-3); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; font: inherit; text-align: left; display: grid; align-content: space-between; gap: var(--sp-1); cursor: pointer; } .t:hover { background: var(--wash-1); } .t:active { background: var(--wash-3); } .t:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.t b { font-size: var(--fs-16); line-height: 20px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .t span { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .t .am { color: var(--text); font-size: var(--fs-14); }
+.t.ev { background: var(--surface-2); min-height: 60px; align-content: center; } .t.ev:hover { background: var(--wash-2); }
+.last { border-radius: var(--r-lg); background: var(--strong); color: var(--on-strong); padding: var(--sp-5); display: grid; gap: var(--sp-3); } .last > * { min-width: 0; } .last .big { margin: 0; font-size: 24px; line-height: 30px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .last p { margin: 0; }
+.last button { min-height: 40px; min-width: 44px; padding: 0 var(--sp-3); border: 1px solid color-mix(in oklab, var(--on-strong) 45%, var(--strong)); border-radius: var(--r-md); background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); cursor: pointer; font-variant-numeric: tabular-nums; } .last button:hover { background: color-mix(in oklab, var(--on-strong) 14%, var(--strong)); } .last button:focus-visible { outline: 2px solid var(--on-strong); outline-offset: 2px; }
+.bt { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .bt span { min-width: 52px; } .last .bt button { padding: 0 10px; }
+.log { list-style: none; margin: 0; padding: 0; } .log li { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: var(--sp-2); padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); align-items: center; font-variant-numeric: tabular-nums; } .log button { border: 0; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .side { display: contents; } .last { order: -1; position: sticky; top: var(--sp-2); z-index: 2; } .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); } .cols { display: flex; flex-direction: column; align-items: stretch; } .last .big { font-size: 20px; } .last { padding: var(--sp-4); gap: var(--sp-2); } .bt span { min-width: 50px; } .last .bt button { padding: 0 7px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1 class="h1">Press what you just did</h1><p class="quiet">Daniel Whitcombe, 82 kg, theatre 3. <b class="bad">Allergic to ketorolac</b></p></div><span class="ui-segment" role="group" aria-label="Part of the operation" id="seg"><button data-value="start">Start</button><button data-value="during">During</button><button data-value="end">Wake up</button></span></header>
+  <div class="ui-alert ui-alert--warn" id="off" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">No connection since 9:04 am</p><p id="offn"></p></div></div>
+  <div class="cols"><div class="stack"><div class="tiles" id="tiles"></div><div id="set"></div></div>
+    <div class="side stack"><section class="last" id="last" aria-live="polite"></section><section id="logbox"><h2 class="h2">So far</h2><ul class="log" id="log"></ul></section></div></div>
+</main>
+<footer class="foot">Example data, not medical advice.</footer>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Usual start</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body stack"><p class="p">Take off what you did not do. Each time can be changed later.</p><div class="ui-choices" id="ck"></div></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" id="logset"></button></div></dialog>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+/* times are minutes after midnight, so that every option counts the same way */
+const tm = (m, short) => { const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')}${short ? '' : h < 12 ? ' am' : ' pm'}`; };
+const readTime = (t, near) => { const x = String(t).trim().match(/^(\d{1,2})[:. ]?(\d{2})\s*(am|pm|a|p)?$/i); if (!x || +x[2] > 59 || +x[1] > 23) return NaN; let h = +x[1]; if (x[3]) h = h % 12 + (/^p/i.test(x[3]) ? 12 : 0); else if (h < 12 && Math.abs((h + 12) * 60 + +x[2] - near) < Math.abs(h * 60 + +x[2] - near)) h += 12; return h * 60 + +x[2]; };
+const num = (t) => { const s = String(t).trim().replace(',', '.'); return s === '' ? NaN : Number(s); };
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+/* ---- this option ---- */
+const D = { prop: ['Propofol', 160, 'mg', 10], fent: ['Fentanyl', 50, 'mcg', 25], rocu: ['Rocuronium', 50, 'mg', 5], cefa: ['Cefazolin', 2000, 'mg', 500], ephe: ['Ephedrine', 6, 'mg', 3], onda: ['Ondansetron', 4, 'mg', 1], para: ['Paracetamol', 1000, 'mg', 250], fluid: ['Hartmann’s', 500, 'mL', 100], suga: ['Sugammadex', 200, 'mg', 50], sevo: ['Sevoflurane', 2, '%', .2] };
+const TAB = { start: ['!Asleep', 'prop', 'fent', 'rocu', '!Tube in', 'cefa', 'sevo', 'fluid'], during: ['fent', 'ephe', 'rocu', 'sevo', 'fluid', '!First cut', '!Turned over', 'para'], end: ['onda', 'suga', 'sevo', '!Last stitch', '!Tube out', '!Awake', 'fluid', 'para'] };
+let tab = S === 'nothing-yet' ? 'start' : 'during', n = 0, twice = null, pressed = 0, NOW = S === 'nothing-yet' ? 503 : 552;
+let log = S === 'nothing-yet' ? [] : [[504, 'Asleep'], [504, 'prop', 160], [503, 'fent', 100], [505, 'rocu', 50], [508, 'Tube in'], [509, 'sevo', 2], [512, 'cefa', 2000], [525, 'First cut'], [524, 'fent', 50], [540, 'fluid', 500]].map(([t, k, a]) => ({ t, k, a, id: ++n }));
+let focus = 0;
+const name = (e) => D[e.k]?.[0] ?? e.k, amt = (e) => D[e.k] ? `${ui.money(e.a, '').replace(/\.00$/, '').replace(/(\.\d)0$/, '$1')} ${D[e.k][2]}` : '', wait = () => log.filter((e) => e.id > 10 && S === 'offline').length;
+function tiles() { $('tiles').innerHTML = TAB[tab].map((k) => { const ev = k[0] === '!', key = ev ? k.slice(1) : k, l = log.filter((e) => e.k === key).sort((a, b) => b.t - a.t)[0]; return ev ? `<button class="t ev" data-k="${key}"><b>${key}</b>${l ? `<span>${tm(l.t)}</span>` : ''}</button>` : `<button class="t" data-k="${key}"><b>${D[key][0]}</b><span class="am">${amt({ k: key, a: D[key][1] })}</span><span>${l ? `last ${tm(l.t)}` : 'none yet'}</span></button>`; }).join(''); $('set').innerHTML = tab === 'start' ? `<button class="ui-btn" data-ui-dialog="dlg">Log the usual start in one go</button>` : ''; }
+function rest() {
+  const e = log.find((x) => x.id === focus), ago = e ? NOW - e.t : 0;
+  $('last').innerHTML = !e ? `<p class="big">${tm(NOW)}</p><p>One press writes it down with this time.</p>` : `<p>${twice ? 'Pressed twice, counted once' : 'Written down'}</p><p class="big">${esc(name(e))}${D[e.k] ? ` ${amt(e)}` : ''}<br>${tm(e.t)}</p>
+  ${twice ? '<div class="bt"><button data-do="second">It was a second one</button></div>' : ''}${D[e.k] ? `<div class="bt"><span>Amount</span><button data-do="less" aria-label="Less">−</button><button data-do="more" aria-label="More">+</button></div>` : ''}<div class="bt"><span>Time</span>${[0, 1, 2, 5].map((m) => `<button data-ago="${m}" aria-label="${m ? `${m} min ago` : 'Now'}"${ago === m ? ' aria-pressed="true" style="background:var(--on-strong);color:var(--strong)"' : ' aria-pressed="false"'}>${m ? `−${m} min` : 'Now'}</button>`).join('')}</div><div class="bt"><button data-do="del">Remove</button></div>`;
+  $('log').innerHTML = [...log].sort((a, b) => b.t - a.t || b.id - a.id).map((x) => `<li><span class="ui-muted">${tm(x.t)}</span><span>${esc(name(x))} <b>${amt(x)}</b></span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-e="${x.id}" aria-label="Change ${esc(name(x))} at ${tm(x.t)}">Change</button></li>`).join('') || '<li style="display:block" class="ui-muted">Nothing yet</li>';
+  $('off').hidden = S !== 'offline'; if (S === 'offline') $('offn').textContent = `Keep going. ${plural(wait(), 'entry').replace('entrys', 'entries')} kept on this tablet, sent when it is back.`;
+}
+const draw = () => { tiles(); rest(); for (const b of $('seg').children) b.setAttribute('aria-pressed', b.dataset.value === tab); };
+$('tiles').addEventListener('click', (ev) => { const b = ev.target.closest('.t'); if (!b) return; const k = b.dataset.k, l = log.find((e) => e.id === focus), now = performance.now(); if (l?.k === k && now - pressed < 1500) { twice = k; pressed = now; return rest(); } pressed = now; twice = null; log.push({ t: NOW, k, a: D[k]?.[1], id: ++n }); focus = n; draw(); $('tiles').querySelector(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); });
+$('last').addEventListener('click', (ev) => { const b = ev.target.closest('button'), e = log.find((x) => x.id === focus); if (!b || !e) return; const w = b.dataset.do, sel = w ? `[data-do="${w}"]` : `[data-ago="${b.dataset.ago}"]`;
+  if (b.dataset.ago) { e.t = NOW - +b.dataset.ago; twice = null; } if (w === 'more' || w === 'less') { const s = D[e.k][3]; e.a = Math.max(s, +(e.a + (w === 'more' ? s : -s)).toFixed(2)); }
+  if (w === 'second') { twice = null; log.push({ ...e, id: ++n }); focus = n; } if (w === 'del') { log = log.filter((x) => x !== e); focus = 0; twice = null; ui.toast(`${name(e)} removed`, { action: 'Undo', onAction() { log.push(e); focus = e.id; draw(); } }); } draw(); $('last').querySelector(sel)?.focus({ preventScroll: true }); });
+$('log').addEventListener('click', (ev) => { const b = ev.target.closest('[data-e]'); if (b) { focus = +b.dataset.e; twice = null; draw(); $('last').querySelector('button')?.focus(); } });
+$('seg').addEventListener('ui:change', (e) => { tab = e.detail.value; draw(); });
+const USUAL = [['Asleep'], ['prop', 160], ['fent', 100], ['rocu', 50], ['Tube in']];
+const cnt = () => { const c = $('ck').querySelectorAll('input:checked').length; $('logset').textContent = `Log ${c} ${c === 1 ? 'entry' : 'entries'}, a minute apart`; $('logset').disabled = !c; };
+$('dlg').addEventListener('ui:open', () => { $('ck').innerHTML = USUAL.map(([k, a], i) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${i}" checked><span>${D[k] ? `${D[k][0]} ${a} ${D[k][2]}` : k}</span></label>`).join(''); cnt(); }); $('ck').addEventListener('change', cnt);
+$('logset').addEventListener('click', () => { const l = [...$('ck').querySelectorAll('input:checked')].map((x) => USUAL[x.value]), from = n; l.forEach(([k, a], i) => log.push({ t: Math.max(500, NOW - l.length + 1 + i), k, a, id: ++n })); focus = 0; ui.close('dlg'); draw(); ui.toast(`${l.length} entries written down`, { action: 'Undo', onAction() { log = log.filter((e) => e.id <= from); draw(); } }); });
+if (S === 'just-pressed' || S === 'pressed-twice') { log.push({ t: NOW, k: 'fent', a: 50, id: ++n }); focus = n; if (S === 'pressed-twice') twice = 'fent'; }
+if (S === 'offline') { log.push({ t: 546, k: 'ephe', a: 6, id: ++n }, { t: 549, k: 'fent', a: 50, id: ++n }); }
+draw();
+</script>
+</body>
+</html>

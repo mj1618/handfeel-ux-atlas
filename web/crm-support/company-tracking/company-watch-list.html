@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company watch list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 860px; margin: 0 auto; }
+.add { display: flex; gap: 8px; align-items: end; } .add .ui-field { flex: 1; min-width: 0; }
+.sec h2 { margin: 0 0 8px; font-size: var(--fs-16); }
+.rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .rows > li { border-bottom: 1px solid var(--line); }
+.head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px; }
+.open { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; width: 100%; min-height: 64px; padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .open:hover .t { text-decoration: underline; text-underline-offset: 3px; } .open .ui-avatar { grid-row: 1 / 3; } .open .n { font-size: var(--fs-13); color: var(--text-muted); grid-column: 2; } .open .t { grid-column: 2; font-weight: 600; } .open.quiet .t { font-weight: 400; color: var(--text-muted); font-size: var(--fs-13); } .open.quiet .n { color: var(--text); font-size: inherit; } .open time { grid-column: 3; grid-row: 1 / 3; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+.log { margin: 0 0 12px 48px; padding: 0; list-style: none; display: grid; gap: 12px; } .log li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; } .log time { color: var(--text-muted); font-size: var(--fs-13); padding-top: 1px; } .log p { margin: 0; }
+@media (max-width: 639px) { .open { grid-template-columns: 36px minmax(0, 1fr); } .open time { grid-column: 2; grid-row: 3; } .open .ui-avatar { grid-row: 1 / 4; } .log { margin-left: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h"></h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="ui-stack ui-stack--lg" id="view"></div>
+  <form class="add" id="add"><div class="ui-field"><label class="ui-label" for="name" id="name-l">Follow another company</label><input class="ui-input" id="name" placeholder="Name or web address" autocomplete="off" aria-describedby="name-e"><p class="ui-error" id="name-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><button class="ui-btn ui-btn--lg" id="fol">Follow</button></form>
+</main>
+<div class="ui-menu ui-menu--sheet" id="opt" popover aria-label="Options"></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+document.documentElement.dataset.uiToasts = 'top'; // the field to follow a company stands at the bottom
+const TELL = ['At once', 'Every Monday', 'Only here'];
+const DATA = () => [
+  { n: 'Crewfold', c: 1, k: 'Competitor', d: 'Today', o: 0, t: 'Raised its Business plan from $5 to $6 per person', new: 1, tell: 0, log: [['Today', 'Business plan up from $5 to $6 per person. Starter stays at $3.', 'crewfold.example/pricing'], ['11 Dec', 'New: shift swaps without a manager.', 'crewfold.example/whats-new'], ['2 Dec', '14 open jobs, 9 of them in sales.', 'crewfold.example/jobs']] },
+  { n: 'Harbour Logistics Group', c: 5, k: 'Customer', d: 'Sat', o: 2, t: 'Opens two warehouses in Geelong, about 180 new jobs', new: 1, tell: 0, log: [['26 Dec', 'Opens two warehouses in Geelong in March, about 180 new jobs.', 'Freight Daily'], ['30 Nov', 'New operations director: Imogen Karras.', 'harbourlogistics.example/news']] },
+  { n: 'Dayfern', c: 3, k: 'Competitor', d: 'Fri', o: 3, t: 'Raised $12 million from two investors', new: 1, tell: 1, log: [['25 Dec', 'Raised $12 million, wants to double its team in 2027.', 'Business Ledger']] },
+  { n: 'Shiftlark', c: 2, k: 'Competitor', d: '16 Dec', o: 12, t: 'Free plan now ends at 5 people instead of 10', tell: 1, log: [['16 Dec', 'Free plan now ends at 5 people instead of 10.', 'shiftlark.example/pricing']] },
+  { n: 'Bellbird Care Homes', c: 6, k: 'Customer', d: '9 Dec', o: 19, t: 'Took over a home in Ballarat', tell: 2, log: [['9 Dec', 'Took over a home with 60 beds in Ballarat.', 'bellbirdcare.example/news']] },
+  { n: 'Pennant Payroll', c: 4, k: 'Partner', d: '1 Dec', o: 27, t: 'New way to send hours to payroll', tell: 1, log: [['1 Dec', 'New way to send hours to payroll. The old one stops on 30 June 2027.', 'pennantpayroll.example/changes']] },
+  { n: 'Tallowby', c: 5, k: 'Competitor', d: '', o: 99, t: 'Nothing new since you followed it on 12 November', tell: 1, log: [] }];
+let D, open;
+const ini = (n) => n.split(/\s+/).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+function item(d) { const i = D.indexOf(d), o = open === d; return `<li data-i="${i}"><div class="head"><button class="open ${d.new ? '' : 'quiet'}" data-do="open" aria-expanded="${o}"><span class="ui-avatar ui-avatar--square ui-avatar--${d.c}" aria-hidden="true">${esc(ini(d.n))}</span><span class="n">${esc(d.n)}${d.new ? `, ${d.k.toLowerCase()}` : ''}</span><span class="t">${esc(d.t)}</span><time>${d.d}</time></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="opt" data-ui-align="end" data-do="opt" aria-label="Options for ${esc(d.n)}">${ui.icon('more')}</button></div>${o ? (d.log.length ? `<ol class="log">${d.log.map((l) => `<li><time>${l[0]}</time><p>${l[1]}<br><a class="ui-link ui-small" href="#source">${l[2]}</a></p></li>`).join('')}</ol>` : '<p class="log ui-muted">We look every day and tell you when something changes.</p>') : ''}</li>`; }
+function draw() {
+  const a = D.filter((d) => d.new), b = D.filter((d) => !d.new).sort((x, y) => x.o - y.o); a.sort((x, y) => x.o - y.o);
+  $('#h').textContent = !D.length ? 'Follow the companies that matter' : a.length ? `${a.length} of your ${D.length} companies ${a.length === 1 ? 'has' : 'have'} news` : 'Nothing new since Thursday';
+  $('#lead').textContent = !D.length ? 'Competitors, customers, partners. We watch their prices, news, jobs and people, and show here only what changed.' : 'Since you last looked on Thursday 24 December';
+  $('#view').innerHTML = (a.length ? `<section class="sec"><ul class="rows" aria-label="New">${a.map(item).join('')}</ul><div style="margin-top:12px"><button class="ui-btn ui-btn--sm" data-do="seen">Mark all as seen</button></div></section>` : '') + (b.length ? `<section class="sec">${a.length ? '<h2>Seen before</h2>' : ''}<ul class="rows" aria-label="Seen before">${b.map(item).join('')}</ul></section>` : ''); $('#view').hidden = !D.length; $('#name-l').textContent = D.length ? 'Follow another company' : 'Company'; $('#fol').classList.toggle('ui-btn--primary', !D.length);
+}
+const err = (t) => { $('#name-e').hidden = !t; $('#name-e span').textContent = t; $('#name').toggleAttribute('aria-invalid', !!t); if (t) $('#name').setAttribute('aria-invalid', 'true'); };
+$('#name').addEventListener('input', () => err(''));
+$('#add').addEventListener('submit', (e) => { e.preventDefault(); let v = $('#name').value.trim(); if (!v) { err('Write a name or a web address'); $('#name').focus(); return; }
+  if (/^\S+\.\S+$/.test(v)) { v = v.replace(/^https?:\/\//, '').replace(/^www\./, '').split(/[./]/)[0]; } v = v[0].toUpperCase() + v.slice(1);
+  if (D.some((d) => d.n.toLowerCase() === v.toLowerCase())) { err(`You follow ${v} already`); return; }
+  const d = { n: v, c: 1 + v.length % 6, k: 'Competitor', d: '', o: 98, t: 'Followed just now. The first look takes about an hour.', tell: 1, log: [] }; D.push(d); $('#name').value = ''; draw(); ui.toast(`You follow ${v}`, { kind: 'good', action: 'Undo', onAction: () => { D = D.filter((x) => x !== d); draw(); } }); $('#name').focus(); });
+let cur;
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-do=opt]'); if (!b) return; cur = D[b.closest('[data-i]').dataset.i]; $('#opt').innerHTML = `<div class="ui-menu__label">Tell me about ${esc(cur.n)}</div>${TELL.map((t, k) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${cur.tell === k}" data-tell="${k}">${ui.icon('check')}<span>${t}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-do="stop">${ui.icon('x')}<span>Stop following</span></button>`; }, true);
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.do === 'open') { const d = D[b.closest('[data-i]').dataset.i]; open = open === d ? null : d; draw(); $(`[data-i="${D.indexOf(d)}"] .open`).focus({ preventScroll: true }); }
+  if (b.dataset.do === 'seen') { const was = D.map((d) => d.new); D.forEach((d) => { d.new = 0; }); draw(); $('#view .open').focus({ preventScroll: true }); ui.toast('Marked as seen', { action: 'Undo', onAction: () => { D.forEach((d, i) => { d.new = was[i]; }); draw(); } }); }
+  if (b.dataset.tell) { cur.tell = +b.dataset.tell; ui.hide($('#opt')); ui.toast(`${cur.n}: ${['told at once', 'told every Monday', 'shown only here'][cur.tell]}`); }
+  if (b.dataset.do === 'stop') { ui.hide($('#opt')); const i = D.indexOf(cur), d = cur; D.splice(i, 1); draw(); ui.toast(`You no longer follow ${d.n}`, { action: 'Undo', ms: 10000, onAction: () => { D.splice(i, 0, d); draw(); } }); } });
+document.addEventListener('click', (e) => { if (e.target.closest('a[href="#source"]')) e.preventDefault(); });
+document.addEventListener('ui:state', () => { const s = ui.state; D = s === 'first-run' ? [] : DATA(); if (s === 'nothing-new') D.forEach((d) => { d.new = 0; }); open = s === 'one-open' ? D[0] : null; draw(); });
+</script>
+</body>
+</html>

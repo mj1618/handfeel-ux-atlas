@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What stops when something fails, and what must run again first</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { margin: 0; background: var(--surface); } .app { display: grid; grid-template-columns: 310px minmax(0, 1fr); min-height: 100vh; }
+  .left { padding: 24px 20px; border-right: 1px solid var(--line); } .left h2 { margin: 0 0 12px; font-size: var(--fs-16); line-height: var(--lh-16); } .s { border-top: 1px solid var(--line); padding: 4px 0; } .s .ui-choice { min-height: 40px; align-items: center; } .s .bk { display: flex; align-items: center; gap: 8px; padding: 0 0 10px 28px; font-size: var(--fs-13); } .s .bk[hidden] { display: none; }
+  .main { padding: 24px 32px 48px; min-width: 0; } .main h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); text-wrap: balance; } .lead { margin: 4px 0 20px; color: var(--text-muted); }
+  .ax, .r { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 0 16px; } .ax { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .ax > div, .tr { position: relative; } .ax > div { height: 24px; } .ax span { position: absolute; transform: translateX(-50%); white-space: nowrap; } .ax span:first-child { transform: none; }
+  .r { border-top: 1px solid var(--line); min-height: 76px; align-items: center; } .r p { margin: 0; } .r .nm b { display: block; } .r .nm small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .tr { height: 76px; background: linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 20% 100%; border-right: 1px solid var(--line); box-sizing: border-box; }
+  .b { position: absolute; top: 16px; height: 22px; box-sizing: border-box; } .b.hand { background: var(--surface-2); border: 1px solid var(--line-field); border-radius: var(--r-sm) 0 0 var(--r-sm); } .b.stop { background: var(--text); border-radius: 0 var(--r-sm) var(--r-sm) 0; } .is-late .b.stop { background: var(--bad); } .must { position: absolute; top: 8px; height: 38px; width: 0; border-left: 3px solid var(--text); } .cap { position: absolute; top: 46px; font-size: var(--fs-13); line-height: 18px; white-space: nowrap; } .is-late .cap { color: var(--bad); font-weight: var(--fw-strong); }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 12px 0 0; border-top: 1px solid var(--line); list-style: none; font-size: var(--fs-13); color: var(--text-muted); } .key li { display: flex; align-items: center; gap: 6px; } .key i { width: 18px; height: 10px; box-sizing: border-box; } .key .k1 { background: var(--surface-2); border: 1px solid var(--line-field); } .key .k2 { background: var(--text); } .key .k3 { width: 0; height: 16px; border-left: 3px solid var(--text); }
+  .ok { margin: 20px 0 0; } .ok b { font-weight: var(--fw-strong); }
+  @media (max-width: 859px) { .app { display: flex; flex-direction: column; } .app { padding: 16px 16px 48px; min-height: 0; } .left { order: 1; border: 0; padding: 0 0 16px; } .left h2 { margin-bottom: 4px; } .main { display: contents; } .main > h1, .main > .lead { order: 0; } .main > * { order: 2; } .lead { margin-bottom: 16px; } .main h1 { font-size: 22px; line-height: 28px; } .ax, .r { grid-template-columns: minmax(0, 1fr); } .ax > :first-child { display: none; } .r { padding-top: 12px; } .tr { height: 72px; } .ax span { font-size: 12px; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <section class="left"><h2>What is down?</h2><div id="sys"></div></section>
+  <section class="main"><h1 id="h"></h1><p class="lead" id="lead"></p><div class="ax" id="ax" aria-hidden="true"><div></div><div></div></div><div id="rows"></div><ul class="key" id="key"><li><i class="k1"></i>Goes on by hand</li><li><i class="k2"></i>Stands still</li><li><i class="k3"></i>Must run again</li></ul><p class="ok" id="ok"></p></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+/* what the work leans on, and how long it takes to get it back, in hours */
+const SYS = { wh: ['Warehouse building', 72], shop: ['Online shop', 8], net: ['Internet at head office', 24], pay: ['Card payments provider', 4], truck: ['Northline Freight', 48], roll: ['Payroll service', 48] };
+/* activity, what it needs, must run again after, goes on by hand for, how */
+const ACT = [['Card payments in the shops', ['pay'], 24, 8, 'Cash, and card numbers on paper'], ['Taking orders online', ['shop', 'pay'], 72, 0, ''], ['Packing and sending orders', ['wh', 'truck'], 48, 8, 'From the Fitzroy shop, 40 a day'], ['Taking returns', ['wh'], 168, 72, 'Customers keep the parcel for now'], ['Answering customers', ['net'], 48, 24, 'From home, on mobile phones'], ['Paying staff', ['roll', 'net'], 168, 48, 'Same amount as last month']];
+const STEP = [0, 4, 24, 72, 168, 336], NAME = ['0', '4 hours', '1 day', '3 days', '1 week', '2 weeks'], BACK = [4, 8, 24, 48, 72, 120, 168, 240];
+const x = (h) => { const i = Math.max(1, STEP.findIndex((s) => s >= h)); return (i - 1 + (h - STEP[i - 1]) / (STEP[i] - STEP[i - 1])) * 20; }, say = (h) => (h < 24 ? `${h} hours` : h % 168 === 0 ? `${h / 168} ${h === 168 ? 'week' : 'weeks'}` : `${h / 24} ${h === 24 ? 'day' : 'days'}`);
+const back = Object.fromEntries(Object.entries(SYS).map(([k, v]) => [k, v[1]])); let down = new Set({ nothing: [], several: ['wh', 'net', 'pay'], 'in-time': ['shop'] }[ui.state] ?? ['wh']);
+$('#sys').innerHTML = Object.entries(SYS).map(([k, [n]]) => `<div class="s" data-k="${k}"><label class="ui-choice"><input class="ui-check" type="checkbox"${down.has(k) ? ' checked' : ''}><span>${n}</span></label><div class="bk"${down.has(k) ? '' : ' hidden'}><label for="b-${k}">Back in</label><span class="ui-select ui-select--sm"><select id="b-${k}">${BACK.map((h) => `<option value="${h}"${h === back[k] ? ' selected' : ''}>${say(h)}</option>`).join('')}</select></span></div></div>`).join('');
+$('#ax > div:last-child').innerHTML = NAME.map((n, i) => (i < 5 ? `<span style="left:${i * 20}%">${n}</span>` : '')).join('');
+function draw() {
+  const hit = ACT.map(([n, need, must, hand, how]) => { const by = need.filter((k) => down.has(k)), end = Math.max(0, ...by.map((k) => back[k])); return { n, by, must, hand: Math.min(hand, end), how, end, over: end - must }; }).filter((a) => a.by.length).sort((a, b) => a.must - b.must || b.over - a.over), late = hit.filter((a) => a.over > 0), safe = ACT.filter((a) => !hit.some((h) => h.n === a[0]));
+  $('#h').textContent = !down.size ? 'Choose what is down' : !hit.length ? 'Nothing has to stop' : late.length ? (late.length === 1 ? `${late[0].n} is back ${say(late[0].over)} too late` : `${late.length} activities are back too late`) : 'Everything is back in time'; $('#lead').textContent = hit.length ? `${hit.length} ${hit.length === 1 ? 'activity is' : 'activities are'} hit. The one that must run again first is on top.` : down.size ? '' : 'You see at once which work stops, and what to bring back first.';
+  $('#ax').hidden = $('#key').hidden = !hit.length; $('#ax').style.display = $('#key').style.display = hit.length ? '' : 'none';
+  $('#rows').innerHTML = hit.map((a) => `<div class="r${a.over > 0 ? ' is-late' : ''}"><p class="nm"><b>${a.n}</b><small>${a.how && a.hand ? `By hand: ${a.how.toLowerCase().replace('fitzroy', 'Fitzroy')}` : `Cannot be done by hand`}</small></p><div class="tr" role="img" aria-label="${a.hand ? `By hand for ${say(a.hand)}. ` : ''}Back after ${say(a.end)}, must run again after ${say(a.must)}">${a.hand ? `<span class="b hand" style="left:0;width:${x(a.hand)}%"></span>` : ''}${a.end > a.hand ? `<span class="b stop" style="left:${x(a.hand)}%;width:${x(a.end) - x(a.hand)}%"></span>` : ''}<span class="must" style="left:${x(a.must)}%"></span><span class="cap" style="left:0">${a.over > 0 ? `Back after ${say(a.end)}, ${say(a.over)} too late` : `Back after ${say(a.end)}, needed after ${say(a.must)}`}</span></div></div>`).join('');
+  $('#ok').innerHTML = safe.length && down.size ? `<b>Not hit:</b> ${safe.map((a, i) => (i ? a[0].toLowerCase() : a[0])).join(', ')}` : '';
+}
+$('#sys').addEventListener('change', (e) => { const s = e.target.closest('.s'), k = s.dataset.k; if (e.target.type === 'checkbox') { e.target.checked ? down.add(k) : down.delete(k); $('.bk', s).hidden = !e.target.checked; } else back[k] = +e.target.value; draw(); ui.say($('#h').textContent); });
+draw();
+</script>
+</body>
+</html>

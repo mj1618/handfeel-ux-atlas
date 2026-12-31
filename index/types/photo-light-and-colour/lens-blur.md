@@ -81,3 +81,4 @@ The photo stays at the top while the settings scroll under it. Start again and S
 - [Automatic masks: sky, house, garden](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-light-and-colour/automatic-masks.md): The parts of the photo are found already. Press one and change only that.
 - [Focal point with previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/focal-point.md) in Image editors: Put one point on what matters. Every shape of the photo is shown beside it.
 - [Background remover](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/background-remover.md) in Image editors: One press cuts the product out. Brush what went wrong, then choose a new background.
+- Alternative to [Focus stacking](https://mj1618.github.io/handfeel-ux-atlas/index/types/merge-photos/focus-stacking.md) in Merging several photos into one: Photos focused from near to far become one that is sharp everywhere.

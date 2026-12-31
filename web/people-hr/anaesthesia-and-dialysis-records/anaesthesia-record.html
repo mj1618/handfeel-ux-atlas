@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anaesthesia record</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-8); display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-4); min-width: 0; } .stack > * { min-width: 0; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3) var(--sp-6); } .top > * { min-width: 0; }
+.bad { color: var(--bad); } .n { font-variant-numeric: tabular-nums; }
+.foot { padding: var(--sp-6) var(--sp-4) var(--sp-8); text-align: center; color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4); gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { gap: var(--sp-4); }
+.ends { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); overscroll-behavior-x: contain; scroll-padding-left: 170px; }
+.g { border-collapse: separate; border-spacing: 0; width: 100%; table-layout: fixed; min-width: calc(168px + var(--cols) * 52px); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+.g th, .g td { padding: 0; border-bottom: 1px solid var(--line); height: 40px; font-weight: var(--fw-regular); }
+.g tr:last-child > * { border-bottom: 0; }
+.g thead th { height: 32px; color: var(--text-muted); font-size: var(--fs-12); text-align: left; }
+.g thead th.quarter { color: var(--text); font-weight: var(--fw-strong); }
+.g th:first-child { position: sticky; left: 0; z-index: 2; width: 168px; background: var(--surface); text-align: left; padding: 4px var(--sp-3); border-right: 1px solid var(--line); overflow-wrap: anywhere; line-height: 17px; }
+.g th small { display: block; color: var(--text-muted); font-size: var(--fs-12); }
+.g td { position: relative; border-left: 1px solid color-mix(in oklab, var(--line) 45%, transparent); }
+.g td.quarter, .g th.quarter { border-left: 1px solid var(--line); }
+.g .grp th { height: 28px; background: var(--surface-2); font-size: var(--fs-12); font-weight: var(--fw-strong); color: var(--text); } .g .grp td { height: 28px; background: var(--surface-2); border-left: 0; }
+.c { position: absolute; inset: 0; width: 100%; border: 0; padding: 0 2px; background: none; color: inherit; font: inherit; cursor: pointer; display: grid; place-items: center; line-height: 15px; }
+.c:hover { background: var(--wash-1); } .c:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; z-index: 1; }
+.c b { font-weight: var(--fw-strong); font-size: var(--fs-14); } .c.ev { font-size: var(--fs-12); font-weight: var(--fw-strong); }
+.run::before { content: ''; position: absolute; inset: 8px 0; background: var(--wash-accent); } .run.first::before { border-radius: var(--r-sm) 0 0 var(--r-sm); left: 4px; } .run.last::before { border-radius: 0 var(--r-sm) var(--r-sm) 0; } .c > * { position: relative; }
+.later { background: repeating-linear-gradient(135deg, transparent 0 5px, var(--surface-2) 5px 7px); }
+td.now, th.now { box-shadow: inset -2px 0 0 var(--accent); } .g thead th.now { color: var(--text); font-weight: var(--fw-strong); }
+.g .vit td, .g .vit th { height: 176px; } .g .vit td { background: linear-gradient(var(--line), var(--line)) 0 25% / 100% 1px no-repeat, linear-gradient(var(--line), var(--line)) 0 50% / 100% 1px no-repeat, linear-gradient(var(--line), var(--line)) 0 75% / 100% 1px no-repeat; }
+.vit .c { display: block; } .vit svg.pl { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .pl line { stroke: var(--c2); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.dot { position: absolute; left: 22%; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: var(--c2); } .c > .bar, .c > .dot { position: absolute; }
+.bar { left: 60%; width: 12px; margin-left: -6px; } .bar svg { position: absolute; left: 0; width: 12px; height: 7px; fill: none; stroke: var(--text); stroke-width: 2; } .bar::after { content: ''; position: absolute; left: 5.5px; top: 5px; bottom: 5px; width: 1px; background: var(--text-muted); }
+.off .bar, .off .dot { display: none; } .c.off::after { content: 'Not real'; position: absolute; left: 0; right: 0; top: 78px; font-size: 12px; color: var(--text-muted); text-decoration: line-through; } .c.miss::after { content: '?'; position: absolute; inset: 60px 6px; border: 1px dashed var(--warn); border-radius: var(--r-sm); display: grid; place-items: center; font-weight: 600; color: var(--warn); }
+.ax { position: absolute; right: 6px; transform: translateY(-50%); color: var(--text-muted); font-size: 12px; } .vit th { vertical-align: middle; }
+.key { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--c2); margin-right: 5px; }
+.pop { width: 288px; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); } .two > * { min-width: 0; }
+.evs { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .have { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-2); }
+@media (max-width: 640px) { .g { min-width: calc(112px + var(--cols) * 54px); } .g th:first-child { width: 112px; padding: 4px var(--sp-2); } .pop { width: auto; } .g .vit th { vertical-align: bottom; } .g .vit td, .g .vit th { height: 204px; } .vit th small:first-of-type { display: none; } .ends { width: 100%; } .g td, .g th { height: 48px; } .ends .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1 class="h1" id="h">Daniel Whitcombe</h1><p class="quiet">54 years, 82 kg. Gallbladder removal, theatre 3. <b class="bad">Allergic to ketorolac</b></p></div>
+    <div class="ends"><span class="p" id="clock"></span><button class="ui-btn ui-btn--primary" id="add"><i data-ui-icon="plus"></i>Add drug</button></div></header>
+  <div class="ui-alert ui-alert--warn" id="lost" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">No readings from the monitor since 8:55 am</p><p>Press a question mark to type what you see on the monitor.</p></div></div>
+  <div class="scroll" id="scroll"><table class="g" id="g"></table></div>
+</main>
+<footer class="foot">Example data, not medical advice.</footer>
+<div class="ui-popover ui-popover--sheet pop" id="pop" popover aria-label="Entry"></div>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+/* times are minutes after midnight, so that every option counts the same way */
+const tm = (m, short) => { const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')}${short ? '' : h < 12 ? ' am' : ' pm'}`; };
+const readTime = (t, near) => { const x = String(t).trim().match(/^(\d{1,2})[:. ]?(\d{2})\s*(am|pm|a|p)?$/i); if (!x || +x[2] > 59 || +x[1] > 23) return NaN; let h = +x[1]; if (x[3]) h = h % 12 + (/^p/i.test(x[3]) ? 12 : 0); else if (h < 12 && Math.abs((h + 12) * 60 + +x[2] - near) < Math.abs(h * 60 + +x[2] - near)) h += 12; return h * 60 + +x[2]; };
+const num = (t) => { const s = String(t).trim().replace(',', '.'); return s === '' ? NaN : Number(s); };
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+/* ---- this option ---- */
+const T0 = 500, STEP = 5, done = S === 'finished', NOW = S === 'just-started' ? 503 : done ? 582 : 552, N = 17;
+const COL = Array.from({ length: N }, (_, i) => T0 + i * STEP), col = (t) => Math.floor((t - T0) / STEP);
+let R = [
+  { id: 'ev', kind: 'event', name: 'Events', list: [[504, 'Asleep'], [508, 'Tube in'], [525, 'First cut']] },
+  { id: 'vit', kind: 'vital', name: 'Blood pressure' }, { id: 'spo2', kind: 'read', name: 'Oxygen', unit: '%' }, { id: 'co2', kind: 'read', name: 'Breath CO₂', unit: 'mmHg' },
+  { group: 'Drugs' },
+  { id: 'prop', kind: 'dose', name: 'Propofol', unit: 'mg', list: [[504, 160]] }, { id: 'fent', kind: 'dose', name: 'Fentanyl', unit: 'mcg', list: [[503, 100], [524, 50]] },
+  { id: 'rocu', kind: 'dose', name: 'Rocuronium', unit: 'mg', list: [[505, 50]] }, { id: 'cefa', kind: 'dose', name: 'Cefazolin', unit: 'mg', list: [[512, 2000]] },
+  { group: 'Pump and gases' },
+  { id: 'remi', kind: 'run', name: 'Remifentanil', unit: 'mcg/kg/min', step: .05, list: [[506, .1], [526, .15], [541, .1]] }, { id: 'sevo', kind: 'run', name: 'Sevoflurane', unit: '%', step: .1, list: [[509, 2], [527, 2.2]] }, { id: 'oxy', kind: 'run', name: 'Oxygen in the gas', unit: '%', step: 5, list: [[501, 100], [510, 50]] },
+  { group: 'Fluids' },
+  { id: 'hart', kind: 'dose', name: 'Hartmann’s', unit: 'mL', list: [[508, 500], [540, 500]] }, { id: 'loss', kind: 'dose', name: 'Blood lost', unit: 'mL', list: [[545, 50]] },
+];
+const MORE = [['onda', 'Ondansetron', 'mg', 4], ['dexa', 'Dexamethasone', 'mg', 8], ['para', 'Paracetamol', 'mg', 1000], ['ephe', 'Ephedrine', 'mg', 6], ['ketor', 'Ketorolac', 'mg', 30]];
+const V = [[148, 88, 82, 97, 0], [104, 62, 68, 99, 34], [112, 66, 72, 100, 36], [110, 64, 66, 100, 35], [108, 62, 64, 99, 35], [132, 80, 84, 99, 36], [126, 76, 80, 99, 37], [122, 74, 76, 99, 38], [118, 70, 72, 98, 38], [116, 70, 70, 99, 38], [114, 68, 71, 99, 37], [116, 70, 73, 99, 36], [118, 71, 74, 99, 36], [122, 74, 78, 99, 35], [130, 78, 84, 99, 36], [134, 80, 88, 98, 38], [136, 82, 86, 98, 0]].map(([s, d, p, spo2, co2]) => ({ s, d, p, spo2, co2 }));
+if (S === 'just-started') for (const r of R) if (r.list) r.list = r.id === 'oxy' ? [[501, 100]] : [];
+if (S === 'no-monitor') for (const i of [8, 9, 10]) V[i] = null;
+if (S === 'false-reading') { V[7] = { s: 196, d: 168, p: 76, spo2: 99, co2: 38 }; }
+if (done) { row('ev').list.push([571, 'Last stitch'], [576, 'Tube out'], [580, 'Awake']); row('remi').list.push([568, 0]); row('sevo').list.push([572, 0]); row('oxy').list.push([573, 100], [582, 0]); }
+function row(id) { return R.find((r) => r.id === id); }
+const last = () => Math.min(N - 1, col(NOW)), fmt = (n, r) => r.step === .05 ? n.toFixed(2) : r.step === .1 ? n.toFixed(1) : ui.money(n, '').replace('.00', '');
+const sum = (r) => r.list.reduce((a, [, n]) => a + n, 0), Y = (n) => (200 - n) / 160 * 100;
+const rate = (r, t) => { let v = null; for (const [at, n] of r.list) if (at <= t) v = n; return v; };
+let cur = ['ev', 0];
+function cell(r, i) {
+  const t = COL[i], q = `${i === last() ? ' now' : ''}${t % 15 === 0 ? ' quarter' : ''}`; if (i > last()) return `<td class="later${q}"></td>`;
+  let inner = '', cls = '', say = '', extra = '';
+  if (r.kind === 'dose' || r.kind === 'event') { const l = r.list.filter(([at]) => col(at) === i); inner = l.map(([, n]) => r.kind === 'event' ? esc(n) : `<b>${fmt(n, r)}</b>`).join(r.kind === 'event' ? '<br>' : ' '); if (l.length > 1 && r.kind === 'dose') inner = `<b>${l.map(([, n]) => fmt(n, r)).join('+')}</b>`; cls = r.kind === 'event' ? 'ev' : ''; inner = `<span>${inner}</span>`; say = l.length ? l.map(([at, n]) => `${tm(at)}: ${r.kind === 'event' ? n : `${fmt(n, r)} ${r.unit}`}`).join(', ') : `${tm(t)}, nothing`; }
+  if (r.kind === 'run') { const ch = r.list.filter(([at]) => col(at) === i), end = Math.min(NOW, t + STEP - 1), v = rate(r, end), on = v > 0 || (ch.length && rate(r, ch[0][0] - 1) > 0); if (on) extra = ` run${!(rate(r, t - 1) > 0) ? ' first' : ''}${v === 0 || i === last() ? ' last' : ''}`; if (ch.length) inner = `<b>${ch.at(-1)[1] === 0 ? 'Off' : fmt(ch.at(-1)[1], r)}</b>`; say = `${tm(t)}: ${v > 0 ? `${fmt(v, r)} ${r.unit}` : 'off'}${ch.length ? ', changed' : ''}`; }
+  if (r.kind === 'read') { const v = V[i]; inner = v ? v[r.id] || '–' : '?'; say = `${tm(t)}: ${v ? `${v[r.id] || 'no reading'} ${r.unit}` : 'missing'}`; }
+  if (r.kind === 'vital') { const v = V[i], o = V[i - 1]; cls = !v ? 'miss' : v.off ? 'off' : ''; say = !v ? `${tm(t)}: missing` : `${tm(t)}: ${v.s} over ${v.d}, pulse ${v.p}${v.off ? ', marked as not real' : ''}`;
+    if (v && !v.off) inner = `${o && !o.off ? `<svg class="pl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="-78" y1="${Y(o.p)}" x2="22" y2="${Y(v.p)}"/></svg>` : ''}<span class="bar" style="top:${Y(v.s)}%;height:${Y(v.d) - Y(v.s)}%"><svg style="top:-1px" viewBox="0 0 12 7"><path d="M1 1l5 5 5-5"/></svg><svg style="bottom:-1px" viewBox="0 0 12 7"><path d="M1 6l5-5 5 5"/></svg></span><span class="dot" style="top:${Y(v.p)}%"></span>`; }
+  const at = cur[0] === r.id && cur[1] === i; return `<td class="${extra}${q}"><button class="c ${cls}" data-r="${r.id}" data-i="${i}" tabindex="${at ? 0 : -1}" aria-label="${esc(`${r.name}, ${say}`)}">${inner}</button></td>`;
+}
+function draw() {
+  $('g').style.setProperty('--cols', N);
+  $('g').innerHTML = `<caption class="ui-sr">Anaesthesia record, five minutes a column</caption><thead><tr><th><span class="ui-sr">Entry</span></th>${COL.map((t, i) => `<th scope="col" class="${i === last() ? 'now ' : ''}${t % 15 === 0 ? 'quarter' : ''}"><span style="padding-left:4px">${i === last() && !done ? 'Now' : tm(t, true)}</span></th>`).join('')}</tr></thead><tbody>${R.map((r) => r.group ? `<tr class="grp"><th scope="rowgroup">${r.group}</th><td colspan="${N}"></td></tr>` : `<tr class="${r.kind === 'vital' ? 'vit' : ''}"><th scope="row">${r.kind === 'vital' ? `Blood pressure<small>v upper, ʌ lower</small><small style="margin-top:6px"><span class="key"></span>Pulse</small><span class="ax" style="top:25%">160</span><span class="ax" style="top:50%">120</span><span class="ax" style="top:75%">80</span>` : `${esc(r.name)}<small>${r.kind === 'dose' ? r.list.length ? `${fmt(sum(r), r)} ${r.unit} in all` : r.unit : r.unit ?? ''}</small>`}</th>${COL.map((_, i) => cell(r, i)).join('')}</tr>`).join('')}</tbody>`;
+  $('clock').innerHTML = done ? 'Finished 9:42 am' : `<b class="n">${tm(NOW)}</b>, ${NOW - T0} min under way`; $('add').hidden = done; $('lost').hidden = !(S === 'no-monitor' && V.slice(0, last() + 1).includes(null));
+}
+const btn = (id, i) => $('g').querySelector(`[data-r="${id}"][data-i="${i}"]`);
+function change(fn, text, id, i) { const keep = structuredClone(R), kv = structuredClone(V); fn(); for (const r of R) r.list?.sort((a, b) => a[0] - b[0]); ui.hide($('pop')); cur = [id, i]; draw(); btn(id, i)?.focus({ preventScroll: true }); ui.toast(text, { action: 'Undo', onAction() { R = keep; V.splice(0, V.length, ...kv); draw(); } }); }
+const field = (id, l, v, unit) => `<div class="ui-field"><label class="ui-label" for="${id}">${l}</label><div class="ui-control"><input class="ui-input ui-input--num" id="${id}" inputmode="decimal" value="${v}" autocomplete="off">${unit ? `<span class="ui-control__affix">${unit}</span>` : ''}</div></div>`;
+const timeField = (t) => `<div class="ui-field"><label class="ui-label" for="at">Time</label><input class="ui-input" id="at" value="${tm(t)}" autocomplete="off"></div>`, err = '<p class="ui-error" id="e" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p>';
+const fail = (t) => { $('e').hidden = false; $('e').lastElementChild.textContent = t; return false; };
+const okTime = () => { const t = readTime($('at').value, NOW); if (Number.isNaN(t)) return fail('Write the time like 9:05 am'), 0; if (t < T0 || t > NOW) return fail(t > NOW ? `That is later than now, ${tm(NOW)}` : `The record starts at ${tm(T0)}`), 0; return t; };
+function openCell(id, i, by) {
+  const r = row(id), p = $('pop'), t = i === last() ? NOW : COL[i]; cur = [id, i]; $('g').querySelectorAll('.c').forEach((b) => { b.tabIndex = b === by ? 0 : -1; });
+  const have = r.list?.map((x, k) => [x, k]).filter(([[at]]) => col(at) === i) ?? [];
+  const lines = have.map(([[at, n], k]) => `<div class="have"><span class="n">${tm(at)} <b>${r.kind === 'event' ? esc(n) : n === 0 ? 'off' : `${fmt(n, r)} ${r.unit}`}</b></span>${done ? '' : `<button type="button" class="ui-btn ui-btn--sm" data-del="${k}">Remove</button>`}</div>`).join('');
+  const head = `<h2 class="h2">${esc(r.name)}</h2>`; if (done && !lines && r.kind !== 'vital') return;
+  if (done) p.innerHTML = `<div class="stack">${head}${lines || `<p class="p n">${tm(COL[i])}: ${V[i].s}/${V[i].d}, pulse ${V[i].p}</p>`}<p class="quiet">The record is finished. Ask for it to be opened again to change it.</p></div>`;
+  else if (r.kind === 'event') p.innerHTML = `<form class="stack">${head}${lines}${timeField(t)}<div class="evs">${['Turned over', 'Tourniquet on', 'Last stitch', 'Tube out', 'Awake'].map((e) => `<button type="button" class="ui-btn ui-btn--sm" data-ev="${e}">${e}</button>`).join('')}</div>${err}</form>`;
+  else if (r.kind === 'dose') { const d = r.list.at(-1)?.[1] ?? r.usual ?? ''; p.innerHTML = `<form class="stack" data-go="dose">${head}${lines}<div class="two">${field('am', lines ? 'Another' : 'Amount', d, r.unit)}${timeField(t)}</div>${err}<button class="ui-btn ui-btn--primary">Add ${esc(r.name)}</button></form>`; }
+  else if (r.kind === 'run') { const v = rate(r, t) ?? 0; p.innerHTML = `<form class="stack" data-go="run">${head}${lines}<div class="two">${field('am', v ? 'New rate' : 'Rate', v || r.list.find(([, n]) => n)?.[1] || '', '')}${timeField(t)}</div><p class="quiet">${r.unit}</p>${err}<div class="ui-row"><button class="ui-btn ui-btn--primary">${v ? 'Change' : 'Start'}</button>${v ? '<button type="button" class="ui-btn" id="stop">Turn off</button>' : ''}</div></form>`; }
+  else { const v = V[i]; p.innerHTML = v ? `<div class="stack"><h2 class="h2">${tm(COL[i])} from the monitor</h2><p class="p n">${v.s}/${v.d}, pulse ${v.p}, oxygen ${v.spo2} %</p><p class="quiet">${v.off ? `Marked as not real: ${esc(v.off)}` : 'The figures stay. You can only say that they are not real.'}</p>${v.off ? '<button type="button" class="ui-btn" id="real">It is real after all</button>' : `<div class="evs">${['Leaned on the cuff', 'Cable came off', 'Blood sample taken'].map((e) => `<button type="button" class="ui-btn ui-btn--sm" data-off="${e}">${e}</button>`).join('')}</div>`}</div>` : `<form class="stack" data-go="vit"><h2 class="h2">Readings at ${tm(COL[i])}</h2><div class="two">${field('s', 'Upper', '')}${field('d', 'Lower', '')}${field('pp', 'Pulse', '')}${field('ox', 'Oxygen', '', '%')}</div>${err}<button class="ui-btn ui-btn--primary">Save readings</button></form>`; }
+  if (p.matches(':popover-open')) ui.hide(p); ui.show(p, by); ui.enhance(p); (p.querySelector('input') ?? p.querySelector('button'))?.focus();
+}
+$('g').addEventListener('click', (e) => { const b = e.target.closest('.c'); if (b) openCell(b.dataset.r, +b.dataset.i, b); });
+$('g').addEventListener('keydown', (e) => { const b = e.target.closest('.c'), d = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0], Home: [0, -99], End: [0, 99] }[e.key]; if (!b || !d) return; e.preventDefault(); const rows = R.filter((r) => r.id), k = rows.findIndex((r) => r.id === b.dataset.r); cur = [rows[Math.max(0, Math.min(rows.length - 1, k + d[0]))].id, Math.max(0, Math.min(last(), +b.dataset.i + d[1]))]; b.tabIndex = -1; const n = btn(...cur); n.tabIndex = 0; n.focus(); });
+$('pop').addEventListener('submit', (e) => {
+  e.preventDefault(); const go = e.target.dataset.go, i = cur[1];
+  if (go === 'new') { const [id, name, unit] = MORE.find(([x]) => x === $('dr').value) ?? [], r = id ? null : row($('dr').value), n = num($('am').value); if (id === 'ketor') return fail('Daniel is allergic to ketorolac. Choose another drug'); if (!(n > 0)) return fail('Type an amount'); const t = okTime(); if (!t) return; return change(() => { if (r) row(r.id).list.push([t, n]); else { const have = row(id); if (have) have.list.push([t, n]); else R.splice(R.findIndex((x) => x.group === 'Pump and gases'), 0, { id, kind: 'dose', name, unit, list: [[t, n]] }); } }, `${name ?? r.name} ${n} ${unit ?? r.unit} added at ${tm(t)}`, id ?? r.id, col(t)); }
+  if (go === 'vit') { const [s, d, p, o] = ['s', 'd', 'pp', 'ox'].map((x) => num($(x).value)); if (!(s > d && d > 20 && s < 280)) return fail('The upper figure has to be above the lower one'); if (!(p > 15 && p < 250)) return fail('Type the pulse'); if (!(o > 40 && o <= 100)) return fail('Type the oxygen, up to 100'); return change(() => { V[i] = { s, d, p, spo2: o, co2: 0 }; }, `Readings saved for ${tm(COL[i])}`, cur[0], i); }
+  const r = row(cur[0]), n = num($('am').value); if (!(n > 0)) return fail(go === 'run' ? 'Type a rate, or press Turn off' : 'Type an amount'); const t = okTime(); if (t) change(() => row(r.id).list.push([t, n]), `${r.name} ${fmt(n, r)} ${r.unit} at ${tm(t)}`, r.id, col(t));
+});
+$('pop').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const [id, i] = cur, r = row(id);
+  if (b.dataset.del) { const x = r.list[+b.dataset.del]; change(() => row(id).list.splice(+b.dataset.del, 1), `${r.name} at ${tm(x[0])} removed`, id, i); }
+  if (b.dataset.ev) { const t = okTime(); if (t) change(() => row(id).list.push([t, b.dataset.ev]), `${b.dataset.ev} at ${tm(t)}`, id, col(t)); }
+  if (b.id === 'stop') { const t = okTime(); if (t) change(() => row(id).list.push([t, 0]), `${r.name} off at ${tm(t)}`, id, col(t)); }
+  if (b.dataset.off) change(() => { V[i].off = b.dataset.off; }, `Reading at ${tm(COL[i])} marked as not real`, id, i); if (b.id === 'real') change(() => { delete V[i].off; }, 'Reading counts again', id, i);
+});
+$('add').addEventListener('click', () => { const p = $('pop'); if (p.matches(':popover-open')) return ui.hide(p); const opt = [...R.filter((r) => r.kind === 'dose').map((r) => [r.id, r.name, r.unit, r.list.at(-1)?.[1] ?? '']), ...MORE.filter(([id]) => !row(id))]; p.innerHTML = `<form class="stack" data-go="new"><h2 class="h2">Add drug or fluid</h2><div class="ui-field"><label class="ui-label" for="dr">Which</label><span class="ui-select"><select id="dr">${opt.map(([id, n]) => `<option value="${id}"${id === 'onda' ? ' selected' : ''}>${n}</option>`).join('')}</select></span></div><div class="two">${field('am', 'Amount', '', 'mg')}${timeField(NOW)}</div>${err}<button class="ui-btn ui-btn--primary">Add</button></form>`;
+  const set = () => { const o = opt.find(([id]) => id === $('dr').value); $('am').value = o[3]; $('am').nextElementSibling.textContent = o[2]; $('e').hidden = true; }; ui.show(p, $('add'), { align: 'end' }); ui.enhance(p); $('dr').onchange = set; set(); $('dr').focus(); });
+cur = ['fent', last()]; draw(); const sc = $('scroll'); sc.scrollLeft = sc.scrollWidth * (last() + 2) / N - sc.clientWidth;
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mail for someone who died</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: var(--w, 760px); margin-inline: auto; padding: 40px 24px 72px; display: grid; gap: 28px; }
+main > *, main section > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; } h1:focus, h2:focus { outline: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty { display: none; }
+.g { display: grid; gap: 12px; align-content: start; } .g > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+@media (max-width: 640px) { main { padding: 24px 16px 56px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } }
+/* This option */
+main { --w: 720px; }
+.ans { display: grid; gap: 20px; padding-top: 28px; border-top: 1px solid var(--line); }
+.paper { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; padding: 14px 0; border-top: 1px solid var(--line); } .paper:last-child { border-bottom: 1px solid var(--line); } .paper > .ui-choice { grid-column: 1 / -1; }
+.paper .q, .paper .ui-btn--link { grid-column: 1 / -1; justify-self: start; margin-left: 28px; }
+.times { display: flex; flex-wrap: wrap; gap: 8px; } .code { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: .04em; }
+.steps { counter-reset: s; display: grid; gap: 12px; } .steps li { counter-increment: s; display: grid; grid-template-columns: 24px minmax(0, 1fr); } .steps li::before { content: counter(s) "."; font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .ans { padding-top: 24px; } .acts > .ui-btn { flex: 1 1 100%; } .times .ui-btn { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main>
+<form data-view="edit" id="form" class="g" style="gap:28px" novalidate>
+  <div><h1 tabindex="-1">Mail for someone who has died</h1><p class="lead">Tell us who you are to them, and we say what you can do.</p></div>
+  <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Who are you to them?">
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="exec"><span class="ui-choice__text"><span>I am named in the will</span><span class="ui-small ui-muted">As the executor</span></span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="admin"><span class="ui-choice__text"><span>A court appointed me</span><span class="ui-small ui-muted">As the administrator, when there is no will</span></span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="home"><span class="ui-choice__text"><span>We lived at the same address</span><span class="ui-small ui-muted">Partner, family or housemate</span></span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="other"><span class="ui-choice__text"><span>Somebody else</span><span class="ui-small ui-muted">Neighbour, landlord, new owner</span></span></label></div>
+  <section class="ans" id="can" hidden aria-live="polite">
+    <div><h2 id="can-h">Bring these papers to a post office</h2><p class="q">The original or a certified copy. The first 12 months are free.</p></div>
+    <div id="papers"></div>
+    <div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="nm">Their full name</label><input class="ui-input" id="nm" autocomplete="off" value="Margaret Okafor"></div>
+      <div class="ui-field is-half"><label class="ui-label" for="old">Their address</label><input class="ui-input" id="old" autocomplete="off" value="5 Bellbird Avenue, Ballarat VIC 3350"></div>
+      <div class="ui-field"><label class="ui-label" for="to">Send their mail to</label><input class="ui-input" id="to" autocomplete="off" value="Daniel Okafor, 8/220 Harbour Road, Newcastle NSW 2300"><p class="ui-error" id="to-e" hidden><i data-ui-icon="alert sm"></i><span>Write a name, street and postcode</span></p></div></div>
+    <div class="g" style="gap:8px"><h2 id="t-h">When can you come?</h2><p class="q">Newcastle post office, about 15 minutes. You will not queue.</p><div class="times" id="times" role="group" aria-labelledby="t-h"></div></div>
+    <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="book"></button></div></section>
+  <section class="ans" id="home" hidden aria-live="polite"><div><h2>You do not need to do anything</h2><p>Their mail keeps coming to your address, and you may open it.</p></div>
+    <div class="g"><h2>To send one letter on</h2><ol class="steps"><li>Cross out the address.</li><li>Write “Forward to” and the new address on the front.</li><li>Put it in any post box. It needs no new stamp.</li></ol></div></section>
+  <section class="ans" id="other" hidden aria-live="polite"><div><h2>Only the executor or administrator can redirect their mail</h2><p>Send them this page. Until then, please do not open the letters.</p></div>
+    <div class="g"><h2>What you can do with letters that come to you</h2><ol class="steps"><li>Cross out the address.</li><li>Write “Return to sender, deceased” on the front.</li><li>Put it in any post box.</li></ol></div><div class="acts"><button class="ui-btn ui-btn--lg" type="button" id="send" data-ui-copy="northpost.example/mail-after-a-death">Copy the link to this page</button></div></section>
+  <p class="q">Example service. The papers follow one national post office. Yours may ask for others.</p></form>
+<div data-view="done" hidden class="g" style="gap:24px"><div><h1 tabindex="-1" id="d-h"></h1><p class="lead">Newcastle post office, 96 Hunter Street. Show this code at the counter.</p></div><p class="code ui-num">MO 4417</p>
+  <div class="g"><h2>Bring</h2><ul class="g" id="bring" style="gap:8px"></ul></div><p id="after"></p>
+  <div class="acts"><button class="ui-btn ui-btn--lg" type="button" onclick="print()"><i data-ui-icon="printer"></i>Print this page</button><button class="ui-btn ui-btn--lg" type="button" id="move">Change the time</button></div></div>
+</main>
+<script>
+const $ = id => document.getElementById(id), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const D = ui.date, F = D.fromIso, add = (iso, n) => D.iso(D.addDays(F(iso), n));
+const day = (iso, long) => { const d = F(iso), w = D.DAYS[d.getDay()], m = D.MONTHS[d.getMonth()]; return `${long ? w : w.slice(0, 3)} ${d.getDate()} ${long ? m : m.slice(0, 3)}`; };
+const TODAY = D.iso(D.today());
+// One view at a time. After a press the heading of the new view gets the focus, and a double press does nothing.
+const view = (name, pressed) => { $$('[data-view]').forEach(v => { v.hidden = !v.dataset.view.split(' ').includes(name); }); if (pressed) { const v = $$('[data-view]').find(v => !v.hidden && v.querySelector('h1')); scrollTo(0, 0); v.querySelector('h1').focus(); ui.settle(v); } };
+const ID = ['id', 'Your own photo ID', 'Passport or driver licence'];
+const P = { exec: [['probate', 'Grant of probate that names you', 'From the court', ['dec', 'The will that names you, and a signed statutory declaration', 'The declaration gives their name, the date they died, their address and who you are to them']], ID], admin: [['letters', 'Letters of administration that name you', 'From the court', ['dec', 'The death certificate, and a signed statutory declaration', 'The declaration says who you are to them and that you may deal with the estate']], ID] };
+const T = [['Tue 29 Dec', '10:20 am'], ['Tue 29 Dec', '3:40 pm'], ['Wed 30 Dec', '9:20 am'], ['Mon 4 Jan', '11:00 am']];
+let who = '', alt = false, have = {}, t = 0;
+const list = () => (P[who] || []).map(p => alt && p[3] ? p[3] : p);
+function draw() { $('can').hidden = !P[who]; $('home').hidden = who !== 'home'; $('other').hidden = who !== 'other'; if (!P[who]) return;
+  $('papers').innerHTML = list().map((p, i) => `<div class="paper"><label class="ui-choice"><input class="ui-check" type="checkbox" data-p="${p[0]}" ${have[p[0]] ? 'checked' : ''}><span>${p[1]}</span></label><p class="q">${p[2]}</p>${i === 0 ? `<button class="ui-btn ui-btn--link" type="button" id="alt">${alt ? 'I have the court paper after all' : 'I do not have this yet'}</button>` : ''}</div>`).join('');
+  $('times').innerHTML = T.map((x, i) => `<button class="ui-btn ui-btn--toggle" type="button" data-t="${i}" aria-pressed="${i === t}">${x[0]}, ${x[1]}</button>`).join(''); $('book').textContent = `Book ${T[t][0]}, ${T[t][1]}`; }
+$$('[name=who]').forEach(r => r.addEventListener('change', () => { who = r.value; alt = false; draw(); }));
+$('papers').addEventListener('change', e => { have[e.target.dataset.p] = e.target.checked; });
+$('papers').addEventListener('click', e => { if (e.target.closest('#alt')) { alt = !alt; draw(); $('alt').focus(); ui.say(list()[0][1]); } });
+$('times').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { t = +b.dataset.t; draw(); $$('[data-t]')[t].focus(); } });
+const bad = x => { $('to-e').hidden = !x; if (x) $('to').setAttribute('aria-invalid', 'true'); else $('to').removeAttribute('aria-invalid'); };
+$('to').addEventListener('input', () => bad(false));
+function done(p) { $('d-h').textContent = `See you on ${T[t][0].replace('Tue', 'Tuesday').replace('Wed', 'Wednesday').replace('Mon', 'Monday').replace('Dec', 'December').replace('Jan', 'January')} at ${T[t][1]}`;
+  $('bring').innerHTML = list().map(x => `<li><b>${x[1]}</b><br><span class="q">${have[x[0]] ? 'You have this' : x[2]}</span></li>`).join(''); $('after').textContent = `After that, mail for ${$('nm').value} goes to ${$('to').value.split(',')[0]} within 5 working days, free until December 2027.`; view('done', p); }
+$('form').addEventListener('submit', e => { e.preventDefault(); if (!P[who]) return; if ($('to').value.trim().length < 12) { bad(true); $('to').focus(); return; } done(true); });
+$('move').onclick = () => { view('edit', true); $$('[data-t]')[t].focus(); };
+document.addEventListener('ui:state', () => { const s = ui.state; who = { default: 'exec', booked: 'exec', 'no-court-paper': 'exec', 'same-address': 'home', 'somebody-else': 'other', 'not-chosen': '' }[s] ?? 'exec'; alt = s === 'no-court-paper'; have = {}; t = 0; $$('[name=who]').forEach(r => { r.checked = r.value === who; }); draw(); view('edit'); if (s === 'booked') done(); });
+</script>
+</body>
+</html>

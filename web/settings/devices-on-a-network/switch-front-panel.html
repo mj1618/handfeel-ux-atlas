@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch front panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul { padding: 0; list-style: none; }
+  main { width: min(var(--w, 1000px), 100% - 64px); margin-inline: auto; padding-block: 28px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { min-width: 0; } .head p { color: var(--text-muted); }
+  .kind { flex: none; color: var(--text-muted); display: inline-flex; } .warnc { color: var(--warn); } .badc { color: var(--bad); }
+  @media (max-width: 640px) { main { width: calc(100% - 32px); padding-block: 20px 40px; gap: var(--sp-4); } }
+
+  /* this option */
+  main { --w: 1080px; } .tools { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; } .tools .ui-control { width: 220px; }
+  .panel { background: var(--surface-2); border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; grid-template-columns: 6fr 6fr 1.15fr; gap: var(--sp-6); }
+  .blk { display: grid; grid-template-rows: auto auto; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--sp-2) 6px; } .port { display: grid; justify-items: center; gap: 2px; padding: 6px 0; min-width: 0; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-size: var(--fs-12); line-height: 16px; font-variant-numeric: tabular-nums; cursor: pointer; } .port:nth-child(odd) .no { order: -1; } .port:hover { background: var(--wash-2); } .port[aria-selected=true] { background: var(--surface); box-shadow: 0 0 0 2px var(--accent); } .port.is-hit { box-shadow: 0 0 0 2px var(--accent); } .port.is-dim .sock { opacity: .3; }
+  .in { position: relative; display: grid; place-items: center; width: 100%; } .in b { position: absolute; font-size: var(--fs-12); font-weight: var(--fw-strong); color: var(--surface); } .no { color: var(--text-muted); } .port[aria-selected=true] .no { color: var(--text); font-weight: 600; }
+  .sock { width: min(100%, 46px); height: auto; } .sock .o { fill: color-mix(in oklab, var(--text) 72%, var(--surface)); stroke: color-mix(in oklab, var(--text) 72%, var(--surface)); stroke-width: 1.5; } .sock.is-empty .o, .sock.is-off .o { fill: none; stroke: var(--line-field); } .sock .x { stroke: var(--text-muted); stroke-width: 2; } .sock.is-slow .o { fill: var(--warn); stroke: var(--warn); } .sock.is-bad .o { fill: var(--bad); stroke: var(--bad); } .sock.is-wait .o { fill: none; stroke: var(--text); stroke-dasharray: 4 3; }
+  @media (prefers-reduced-motion: no-preference) { .is-blink .sock { animation: bl .5s steps(2, jump-none) infinite alternate; } } @keyframes bl { to { opacity: .15; } }
+  .key { display: flex; flex-wrap: wrap; gap: 6px var(--sp-5); color: var(--text-muted); font-size: var(--fs-13); } .key span { display: inline-flex; align-items: center; gap: 6px; } .key .sock { width: 20px; }
+  .info { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4) var(--sp-6); align-items: start; border-top: 1px solid var(--line-press); padding-top: var(--sp-5); min-height: 150px; } .info h2 { font-size: var(--fs-20); line-height: 28px; } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--sp-3) var(--sp-6); } .facts dt { font-size: var(--fs-13); color: var(--text-muted); } .facts dd { font-weight: var(--fw-strong); }
+  @media (max-width: 760px) { .panel { grid-template-columns: minmax(0, 1fr); padding: var(--sp-3); gap: var(--sp-4); } .blk + .blk { border-top: 1px solid var(--line); padding-top: var(--sp-3); } .blk.up { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: auto; grid-auto-flow: row; } .up .no { order: -1; } .info { grid-template-columns: minmax(0, 1fr); } .tools { width: 100%; } .tools .ui-control, .tools .ui-segment { width: 100%; } .tools .ui-segment button { flex: 1; } .acts .ui-btn { flex: 1 1 140px; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="head"><div><h1>Switch in the storeroom</h1><p id="sub"></p></div><div class="tools"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" placeholder="Where is…" aria-label="Find a device on the switch" autocomplete="off"></div><span class="ui-segment" id="mode" role="group" aria-label="Write in the sockets"><button type="button" data-value="state" aria-pressed="true">State</button><button type="button" data-value="speed" aria-pressed="false">Speed</button><button type="button" data-value="power" aria-pressed="false">Power</button></span></div></header>
+  <div class="panel" id="panel" role="listbox" aria-label="Front of the switch"></div>
+  <div class="key" id="key"></div>
+  <section class="info" id="info" aria-live="polite"></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="sure"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Turn off the uplink?</h2></div><div class="ui-dialog__body"><p>The router hangs on this port. The whole office loses its internet, and so does this page. You would have to go to the switch to turn it on again.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it on</button><button class="ui-btn ui-btn--danger" data-ui-close="off">Turn off the uplink</button></div></dialog>
+<script>
+  /* An invented office, Pellrowe: one router, one switch with 24 sockets, three access points. Every option of this type shows the same network. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+  const kind = (k) => `<span class="kind">${ui.icon({ laptop: 'laptop', phone: 'mobile', tablet: 'tablet', screen: 'monitor', printer: 'printer', camera: 'video', desk: 'phone', disk: 'layers', desktop: 'monitor', radio: 'globe', unknown: 'help', alarm: 'bell', globe: 'globe' }[k] || 'plug')}</span>`;
+  const gb = (n) => n >= 1 ? `${n.toFixed(1)} GB` : `${Math.round(n * 1000)} MB`;
+  /* s: on, slow (works, but slower than it could), bad (power, no answer), off (turned off), empty. w: power it draws from the socket, in watts. */
+  const ports = () => [['Front desk access point', 'radio', 'on', '1G', 11.0, 'Office', 38.2], ['Meeting room access point', 'radio', 'on', '1G', 10.6, 'Office', 12.4], ['Workshop access point', 'radio', 'slow', '100M', 11.2, 'Office', 6.1], 0, ['Front door camera', 'camera', 'on', '100M', 4.8, 'Cameras', 9.7], ['Loading dock camera', 'camera', 'bad', '', 1.2, 'Cameras', 0], ['Car park camera', 'camera', 'on', '100M', 5.1, 'Cameras', 10.3], ['Reception phone', 'desk', 'on', '1G', 3.1, 'Phones', .2], ['Priya’s desk phone', 'desk', 'on', '1G', 2.9, 'Phones', .1], ['Meeting room phone', 'desk', 'on', '1G', 3.4, 'Phones', .1], 0, ['Printer, ground floor', 'printer', 'on', '1G', 0, 'Office', .4], ['Label printer', 'printer', 'on', '100M', 0, 'Office', .02], ['Malik’s desktop', 'desktop', 'on', '1G', 0, 'Office', 21.6], ['Imogen’s laptop dock', 'laptop', 'on', '1G', 0, 'Office', 14.9], 0, ['Meeting room screen', 'screen', 'on', '1G', 0, 'Office', 3.3], ['Old fax line', 'plug', 'off', '', 0, 'Phones', 0], 0, 0, ['File storage', 'disk', 'on', '1G', 0, 'Office', 64.8], ['Backup drive', 'disk', 'on', '1G', 0, 'Office', 52.0], 0, ['Alarm panel', 'alarm', 'on', '100M', 0, 'Office', .01], ['Router', 'globe', 'on', '10G', 0, 'All groups', 188.4], 0]
+    .map((x, i) => x ? { p: i + 1, n: x[0], k: x[1], s: x[2], sp: x[3], w: x[4], g: x[5], gb: x[6] } : { p: i + 1, n: '', k: '', s: 'empty', sp: '', w: 0, g: i > 23 ? 'All groups' : 'Office', gb: 0 });
+  const SPEED = { '10G': '10 Gbit/s', '1G': '1 Gbit/s', '100M': '100 Mbit/s' }, STATE = { on: 'Works', slow: 'Slower than it could be', bad: 'Gets power, does not answer', off: 'Turned off', empty: 'Nothing plugged in', wait: 'Starting again' }, nameOf = (x) => x.p > 24 ? `Uplink ${x.p - 24}` : `Port ${x.p}`;
+  const socket = (x) => `<svg class="sock is-${x.s}" viewBox="0 0 40 34" aria-hidden="true"><path class="o" d="M3 3H37V31H27V26H13V31H3Z" transform="${x.p % 2 || x.p > 24 ? 'rotate(180 20 17)' : ''}"/>${x.s === 'off' ? '<path class="x" d="M13 11L27 23M27 11L13 23"/>' : ''}</svg>`;
+  let P, cur, mode, q = '', blink = 0, timer; const panel = $('#panel'), get = (p) => P[p - 1];
+  const inside = (x) => mode === 'speed' ? x.sp : mode === 'power' && x.w ? `${Math.round(x.w)}W` : '';
+  const say = (x) => `${nameOf(x)}, ${x.n || 'empty'}, ${STATE[x.s]}${x.sp ? `, ${SPEED[x.sp]}` : ''}${x.w ? `, ${x.w} watts` : ''}`, hits = () => q ? P.filter((x) => x.n && ui.matches(`${x.n} ${x.g}`, q)) : [];
+  const port = (x) => `<button class="port" type="button" role="option" data-p="${x.p}" tabindex="-1"><span class="in">${socket(x)}<b>${inside(x)}</b></span><span class="no">${x.p > 24 ? `U${x.p - 24}` : x.p}</span></button>`;
+  function draw() {
+    const f = document.activeElement, act = f?.closest?.('#info [data-a]')?.dataset.a, held = act || f?.closest?.('.port');
+    panel.innerHTML = [[1, 12], [13, 24], [25, 26]].map(([a, b]) => `<div class="blk${a > 24 ? ' up' : ''}" role="presentation">${P.slice(a - 1, b).map(port).join('')}</div>`).join('');
+    const bad = P.filter((x) => x.s === 'bad' || x.s === 'slow').length, used = P.slice(0, 24).filter((x) => !['empty', 'off'].includes(x.s)).length, w = P.reduce((t, x) => t + x.w, 0);
+    $('#sub').textContent = mode === 'power' ? `Gives ${Math.round(w)} of 190 watts to what is plugged in` : `${bad ? `${plural(bad, 'port')} ${bad === 1 ? 'needs' : 'need'} a look, ` : 'All is well, '}${used} of 24 in use`;
+    const K = (s, t) => `<span>${socket({ s, p: 2 })}${t}</span>`; $('#key').innerHTML = K('on', 'Works') + K('slow', 'Slow') + K('bad', 'No answer') + K('off', 'Turned off') + K('empty', 'Empty'); marks(); info(); if (held) (act && $(`#info [data-a="${act}"]`) || $(`.port[data-p="${cur}"]`)).focus({ preventScroll: true });
+  }
+  function marks() { const h = hits(); $$('.port').forEach((b) => { const x = get(+b.dataset.p), on = x.p === cur; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; b.setAttribute('aria-label', say(x)); b.classList.toggle('is-hit', h.includes(x)); b.classList.toggle('is-dim', !!q && !h.includes(x)); b.classList.toggle('is-blink', blink === x.p); }); }
+  const WHY = { slow: (x) => `Runs at ${SPEED[x.sp]}, but could do 1 Gbit/s. Most often a damaged cable: try another one.`, bad: () => 'It gets power but sends nothing. Restarting its power often helps.', off: () => 'Turned off by Malik on 3 November.', empty: () => 'Nothing plugged in.', wait: () => 'Power was cut and is back. This takes about 20 seconds.', on: (x) => `${SPEED[x.sp]}, no faults today.` };
+  function info() { const x = get(cur), nb = q && !hits().length; if (nb) { $('#info').innerHTML = `<div><h2>Nothing called “${esc(q)}” on this switch</h2><p class="ui-muted">It may be on the Wi-Fi.</p></div>`; return; }
+    $('#info').innerHTML = `<div><h2>${nameOf(x)}${x.n ? `: ${esc(x.n)}` : ''}</h2><p class="${x.s === 'slow' ? 'warnc' : x.s === 'bad' ? 'badc' : 'ui-muted'}">${WHY[x.s](x)}</p></div><div class="acts">${x.w && x.s !== 'wait' && x.s !== 'off' ? `<button class="ui-btn${x.s === 'bad' ? ' ui-btn--primary' : ''}" data-a="cycle">Restart its power</button>` : ''}<button class="ui-btn" data-a="blink">${blink === x.p ? 'Stop blinking' : 'Blink its light'}</button><button class="ui-btn" data-a="power">${x.s === 'off' ? 'Turn port on' : 'Turn port off'}</button></div>${['empty', 'off'].includes(x.s) ? '' : `<dl class="facts"><div><dt>Speed</dt><dd>${SPEED[x.sp] || 'None'}</dd></div><div><dt>Moved today</dt><dd class="ui-num">${gb(x.gb)}</dd></div><div><dt>Power from the switch</dt><dd class="ui-num">${x.w ? `${x.w.toFixed(1)} watts` : 'None'}</dd></div><div><dt>Group</dt><dd>${x.g}</dd></div></dl>`}`; }
+  const pick = (p, focus) => { cur = p; marks(); info(); if (focus) $(`.port[data-p="${p}"]`).focus(); };
+  panel.addEventListener('click', (e) => { const b = e.target.closest('.port'); if (b) pick(+b.dataset.p, true); });
+  /* As on the real front: odd numbers above, even below. Left and right stay in the row. */
+  panel.addEventListener('keydown', (e) => { const up = cur % 2, k = { ArrowRight: cur + 2, ArrowLeft: cur - 2, ArrowDown: up ? cur + 1 : cur, ArrowUp: up ? cur : cur - 1, Home: 1, End: 26 }[e.key]; if (k === undefined) return; e.preventDefault(); if (k >= 1 && k <= 26) pick(k, true); });
+  const redo = (a) => { draw(); $(`#info [data-a="${a}"]`)?.focus(); };
+  function flip(x) { const was = { ...x }; if (x.s === 'off') Object.assign(x, x.was || { s: x.n ? 'on' : 'empty', sp: x.n ? '100M' : '' }); else { x.was = { s: x.s, sp: x.sp, w: x.w }; Object.assign(x, { s: 'off', sp: '', w: 0 }); } redo('power'); ui.toast(`${nameOf(x)} is ${x.s === 'off' ? 'off' : 'on'}.`, { action: 'Undo', onAction() { Object.assign(x, was); draw(); } }); }
+  $('#info').addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a, x = get(cur); if (!a) return;
+    if (a === 'blink') { blink = blink === x.p ? 0 : x.p; clearTimeout(timer); if (blink) timer = setTimeout(() => { blink = 0; marks(); info(); }, 60000); marks(); info(); $('#info [data-a="blink"]').focus(); if (blink) ui.toast(`The light of ${nameOf(x).toLowerCase()} blinks for 1 minute.`); }
+    if (a === 'cycle') { const w = x.w, was = x.s; x.s = 'wait'; x.w = 0; draw(); setTimeout(() => { Object.assign(x, { s: was === 'slow' ? 'slow' : 'on', sp: x.sp || '100M', w: Math.max(w, 4.6) }); draw(); ui.toast(was === 'bad' ? `${x.n} answers again.` : `${x.n} is back.`, { kind: 'good' }); }, 2500); }
+    if (a === 'power') { if (x.p === 25 && x.s !== 'off') ui.open('sure', e.target); else flip(x); } });
+  $('#sure').addEventListener('close', (e) => { if (e.target.returnValue === 'off') flip(get(25)); });
+  $('#mode').addEventListener('ui:change', (e) => { mode = e.detail.value; draw(); }); $('#q').addEventListener('input', (e) => { q = e.target.value.trim(); const h = hits(); if (h.length) cur = h[0].p; marks(); info(); }); $('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter' && hits().length) { e.preventDefault(); $(`.port[data-p="${cur}"]`).focus(); } });
+  document.addEventListener('ui:state', () => { const s = ui.state; P = ports(); mode = s === 'speed' ? 'speed' : s === 'power' ? 'power' : 'state'; $$('#mode button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === mode)); q = s === 'find-a-device' ? 'printer' : ''; $('#q').value = q; cur = s === 'empty-port' ? 4 : s === 'speed' ? 3 : q ? 12 : 6; blink = 0; draw(); });
+</script>
+</body>
+</html>

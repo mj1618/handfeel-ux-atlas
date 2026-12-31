@@ -72,7 +72,6 @@ One ticket fills the width, with the code in the upper half. The full screen cov
 - watch: Only the code, bright, and the seat after a scan. It comes up by itself near the start time.
 - phone: A pass in the phone’s own wallet, which shows on the locked screen on the day. See [Add to wallet button](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards/add-to-wallet-button.md) in Loyalty and membership cards: One button on the ticket, after buying or in the email puts the pass in the phone.
 - kiosk: The scanner at the door: a large yes or no, and the seat. See [Scan people in at the door](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/scan-at-the-door.md) in Checking people in at the door: Scan a card and the screen says "Come in" in green, or in red why not.
-- Equivalent to [Cinema ticket kiosk](https://mj1618.github.io/handfeel-ux-atlas/index/types/self-service-kiosks/cinema-ticket-kiosk.md) in Self-service kiosks: Press a film time, take the seats it picked, add snacks, pay, and the tickets print.
 
 ## Also consider
 
@@ -81,3 +80,4 @@ One ticket fills the width, with the code in the upper half. The full screen cov
 - [Transit ticket with time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/mobile-tickets/time-left-ticket.md): A ring shows the time left on your ticket. The code for the inspector is beside it.
 - Alternative to [Moving ticket to show the driver](https://mj1618.github.io/handfeel-ux-atlas/index/types/mobile-tickets/moving-ticket.md): A running clock and a moving tram prove the ticket is live. No scanner needed.
 - Alternative to [Hold the phone to the lock](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-keys/hold-to-the-lock.md) in Unlocking with your phone: A key card on the phone: hold it near the lock and the door opens.
+- Alternative to [My exam timetable (list by day)](https://mj1618.github.io/handfeel-ux-atlas/index/types/exam-timetables-and-check-in/my-exam-list.md) in Exam timetables and online exam check-in: Your next exam stands on top with time, room and seat; the others follow by date.

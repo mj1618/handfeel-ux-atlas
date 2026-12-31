@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kennel run chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-5); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.nm { font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { max-width: 1280px; gap: var(--sp-4); }
+.tray { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.tray p { flex: 1 1 240px; min-width: 0; margin: 0; }
+.tray small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.tl { --who: 124px; --d: calc(100% / var(--n)); overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); overscroll-behavior-x: contain; }
+.in { min-width: calc(var(--who) + var(--n) * 62px); }
+.tr { display: grid; grid-template-columns: var(--who) minmax(0, 1fr); border-top: 1px solid var(--line); }
+.tr:first-child { border-top: 0; }
+.who { position: sticky; left: 0; z-index: 4; display: flex; align-items: center; padding: 0 12px; border-right: 1px solid var(--line); background: var(--surface); font-weight: var(--fw-medium); white-space: nowrap; }
+.grp .who { grid-column: 1 / -1; min-height: 30px; border-right: 0; background: var(--bg); font-size: var(--fs-13); font-weight: var(--fw-strong); gap: 8px; } .grp small { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); }
+.days { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.days span { display: grid; place-content: center; justify-items: center; height: 46px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .days b { color: var(--text); font-weight: var(--fw-medium); }
+.days .now, .days .now b { color: var(--accent); font-weight: var(--fw-strong); }
+.nights { position: relative; height: 28px; } .nights span { position: absolute; top: 0; width: var(--d); text-align: center; font-size: var(--fs-13); line-height: 26px; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nights .full { color: var(--bad); font-weight: var(--fw-strong); } .nights .ton { color: var(--text); font-weight: var(--fw-strong); }
+.who.lo { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); }
+.lane { position: relative; height: 42px; min-width: 0; background: repeating-linear-gradient(to right, transparent 0 calc(var(--d) - 1px), var(--line) calc(var(--d) - 1px) var(--d)); }
+.lane.ok { background-color: var(--wash-accent); } .lane.no { background-color: color-mix(in oklab, var(--bad) 10%, var(--surface)); }
+.bk, .gap, .slot { position: absolute; top: 4px; bottom: 4px; min-width: 0; overflow: hidden; border: 0; border-radius: 6px; font: inherit; font-size: var(--fs-13); line-height: 18px; white-space: nowrap; text-overflow: ellipsis; text-align: left; color: var(--text); }
+.bk { padding: 0 9px; background: color-mix(in oklab, var(--accent) 11%, var(--surface)); cursor: grab; touch-action: pan-x pan-y; user-select: none; } .bk:hover { background: color-mix(in oklab, var(--accent) 20%, var(--surface)); } .bk b { font-weight: var(--fw-medium); } .br { color: color-mix(in oklab, var(--text) 84%, var(--surface)); }
+.bk.in-now { background: color-mix(in oklab, var(--accent) 27%, var(--surface)); } .in-now .br { color: var(--text); }
+.bk.shut { background: repeating-linear-gradient(-45deg, color-mix(in oklab, var(--text) 10%, var(--surface)) 0 5px, color-mix(in oklab, var(--text) 5%, var(--surface)) 5px 10px); cursor: default; display: flex; align-items: center; }
+.bk.cutl { border-top-left-radius: 0; border-bottom-left-radius: 0; } .bk.cutr { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.gap { background: none; cursor: pointer; } .gap:hover, .gap:focus-visible { background: var(--wash-1); } .gap span { position: absolute; top: 8px; left: var(--x, 8px); padding: 0 6px; opacity: 0; font-weight: var(--fw-medium); color: var(--accent); background: var(--surface); border-radius: 4px; } .gap:hover span, .gap:focus-visible span { opacity: 1; }
+.slot { z-index: 2; border: 1.5px dashed var(--accent); padding: 0 9px; background: color-mix(in oklab, var(--accent) 8%, var(--surface)); color: var(--accent); font-weight: var(--fw-strong); cursor: pointer; } .slot:hover { background: color-mix(in oklab, var(--accent) 18%, var(--surface)); border-style: solid; }
+.ghost { position: fixed; z-index: 50; pointer-events: none; padding: 6px 12px; border-radius: 6px; background: var(--surface-float); box-shadow: var(--shadow); font-size: var(--fs-13); font-weight: var(--fw-medium); }
+.lift { opacity: .45; } body.drag, body.drag * { cursor: grabbing !important; user-select: none; }
+.pop { display: grid; gap: var(--sp-3); width: 288px; } .pop p { margin: 0; } .pop .ui-row { flex-wrap: wrap; }
+.phone { display: none; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); color: var(--text-muted); } .key li { display: flex; align-items: center; gap: 6px; } .key i { position: static; width: 20px; height: 12px; border-radius: 3px; padding: 0; }
+@media (max-width: 700px) {
+  .tl, .key, .navs { display: none; } .phone { display: grid; gap: var(--sp-3); } .pop { width: auto; }
+  .step { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; text-align: center; } .step b { font-size: var(--fs-16); }
+  .phone ul { margin: 0; padding: 0; list-style: none; } .phone li { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 56px; border-top: 1px solid var(--line); } .phone li.t { display: block; min-height: 0; padding: 14px 0 6px; border: 0; font-size: var(--fs-13); font-weight: var(--fw-strong); } .phone li > span:first-child { color: var(--text-muted); font-size: var(--fs-13); } .phone .fr { color: var(--good); font-weight: var(--fw-strong); }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1" id="h" tabindex="-1"></h1><p class="quiet" id="sub"></p></div>
+    <div class="ui-row"><span class="ui-btn-group navs" role="group" aria-label="Move the dates"><button class="ui-btn ui-btn--icon" data-go="-7" aria-label="A week back"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn" data-go="0">Today</button><button class="ui-btn ui-btn--icon" data-go="7" aria-label="A week on"><i data-ui-icon="chevron-right"></i></button></span><button class="ui-btn" id="new"><i data-ui-icon="plus"></i>New stay</button></div></header>
+  <div id="tray"></div>
+  <div class="tl" id="tl" role="region" aria-label="Runs by night" tabindex="0"><div class="in" id="in"></div></div>
+  <ul class="key" aria-label="Key"><li><i class="bk in-now"></i>Here now</li><li><i class="bk"></i>Booked</li><li><i class="bk shut"></i>Out of use</li></ul>
+  <div class="phone" id="phone"></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover><div class="pop" id="pop-in"></div></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="book" aria-labelledby="book-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="book-t">New stay</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="form" novalidate><div class="ui-dialog__body ui-stack">
+    <div class="ui-field"><label class="ui-label" for="pet">Pet</label><input class="ui-input" id="pet" autocomplete="off" placeholder="Name" aria-describedby="pet-e"><p class="ui-error" id="pet-e" hidden><i data-ui-icon="alert sm"></i><span>Type the pet’s name</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="run">Run</label><span class="ui-select"><select id="run"></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="span">Arrives and leaves</label><div class="ui-control" data-ui-date="range" id="spanbox"><input class="ui-input" id="span" data-min="2026-12-28" data-value="2026-12-28/2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <p class="ui-error" id="clash" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+  </div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="save">Book the stay</button></div></form></dialog>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, S = ui.state;
+const day = (n) => D.addDays(D.today(), n), wd = (n) => D.DAYS[day(n).getDay()].slice(0, 3), dm = (n) => `${day(n).getDate()} ${D.MONTHS[day(n).getMonth()].slice(0, 3)}`, wdm = (n) => `${wd(n)} ${dm(n)}`;
+const off = (iso) => Math.round((D.fromIso(iso) - D.today()) / 864e5), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const DOG = '<path d="M5.5 6.5C4 5 2.5 6 2.5 8.5S4 12 5.2 11M14.5 6.5c1.5-1.500 3-.5 3 2s-1.500 3.500-2.700 2.500M5.500 6.500C6.700 4.600 8.200 4 10 4s3.300.6 4.500 2.500c.6 2 .7 3.500.3 5-.6 2.700-2.300 4.500-4.800 4.500s-4.200-1.800-4.800-4.500c-.4-1.500-.3-3 .3-5Z"/><path d="M8 9v.01M12 9v.01M8.900 12h2.200L10 13.100Z"/>', CAT = '<path d="M4 9V3.500L7.500 6a8 8 0 0 1 5 0L16 3.500V9c.6 4-2 7-6 7s-6.600-3-6-7Z"/><path d="M7.500 9.500v.01M12.500 9.500v.01M9.200 12h1.600L10 12.800ZM2 11.500l3 .3M18 11.500l-3 .3"/>';
+const face = (cat) => `<svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${cat ? CAT : DOG}</svg>`;
+/* ---- this option ---- */
+const N = 14, KINDS = { L: 'Large runs', S: 'Standard runs', C: 'Cat rooms' };
+const RUNS = [['1', 'L'], ['2', 'L'], ['3', 'L'], ['4', 'L'], ['5', 'S'], ['6', 'S'], ['7', 'S'], ['8', 'S'], ['C1', 'C'], ['C2', 'C'], ['C3', 'C'], ['C4', 'C']].map(([id, kind]) => ({ id, kind, name: kind === 'C' ? `Room ${id}` : `Run ${id}` }));
+/* run, pet, breed, size it needs, arrives, leaves (days from today), owner, phone, here now */
+let stays = [
+  ['1', 'Duke', 'Great Dane', 'L', -2, 3, 'Priya Raghunathan', '0491 570 156', 1], ['1', 'Bear', 'Newfoundland', 'L', 3, 8, 'Tom Whitlock', '0491 570 157'],
+  ['2', 'Biscuit', 'Labrador', 'L', -4, 1, 'Imogen Kessler', '0491 570 158', 1], ['2', 'Hugo', 'Boxer', 'L', 6, 10, 'Malik Osei', '0491 570 159'],
+  ['3', 'Luna', 'Greyhound', 'L', 0, 5, 'Ailsa McKinnon', '0491 570 110'], ['3', 'Ziggy', 'Husky', 'L', 7, 11, 'Dana Petrov', '0491 570 313'],
+  ['4', 'Gate being repaired', '', 'X', 0, 2], ['4', 'Scout', 'German Shepherd', 'L', 5, 12, 'Rosa Lindqvist', '0491 570 737'],
+  ['5', 'Moss', 'Border Collie', 'S', -1, 2, 'Walter Okonkwo-Hale', '0491 571 266', 1], ['5', 'Tilly', 'Cavoodle', 'S', 3, 7, 'Ellen Fairweather', '0491 571 491'],
+  ['6', 'Pepper and Olive', 'Dachshunds, share', 'S', 0, 6, 'Nikolai Brandvold', '0491 571 804', 1], ['7', 'Banjo', 'Beagle', 'S', 2, 9, 'Harriet Osei', '0491 572 549'],
+  ['8', 'Juno', 'Kelpie', 'S', -3, 0, 'Jamal Whitcombe', '0491 572 665', 1], ['8', 'Captain Fluffington the Third', 'Pomeranian', 'S', 1, 4, 'Tobias Marchetti', '0491 572 983'], ['8', 'Pip', 'Jack Russell', 'S', 6, 9, 'Grace Adeyemi', '0491 573 770'],
+  ['C1', 'Miso', 'Burmese', 'C', -5, 2, 'Aaliyah Brennan', '0491 573 087', 1], ['C2', 'Professor Whiskerton', 'Ragdoll', 'C', 0, 7, 'Margaret Wu', '0491 574 118'], ['C3', 'Clementine', 'Ginger cat', 'C', 3, 8, 'Owen Tran', '0491 574 632'], ['C4', 'Pudding', 'British Shorthair', 'C', 8, 12, 'Sofia Bianchi', '0491 575 254'],
+].map(([run, pet, breed, need, a, b, owner, tel, here], id) => ({ id, run, pet, breed, need, a, b, owner, tel, here: !!here }));
+let wait = [{ pet: 'Rosie', breed: 'Golden Retriever', need: 'L', a: 1, b: 5, owner: 'Felix Brandt', tel: '0491 575 789' }], choosing = false, start = -1, night = 0, nextId = 50, target = null;
+if (S === 'no-run-for-the-whole-stay') Object.assign(stays.find((s) => s.pet === 'Hugo'), { a: 2, b: 7 });
+if (S === 'nobody-waiting') wait = [];
+if (/choosing|no-run/.test(S)) choosing = true;
+const runOf = (id) => RUNS.find((r) => r.id === id), free = (run, a, b, not) => !stays.some((s) => s !== not && s.run === run && s.a < b && s.b > a), nights = (s) => plural(s.b - s.a, 'night');
+const suits = (need, kind) => need === 'C' ? kind === 'C' : need === 'L' ? kind === 'L' : kind !== 'C';
+const why = (s, r) => !suits(s.need, r.kind) ? (s.need === 'C' ? `${r.name} is for dogs` : r.kind === 'C' ? `${r.name} is for cats` : `${r.name} is too small for a ${s.breed}`) : free(r.id, s.a, s.b, s) ? '' : `${r.name} is taken on some of those nights`;
+const span = (s) => `${wdm(s.a)} to ${wdm(s.b)}`, freeOn = (n) => RUNS.filter((r) => free(r.id, n, n + 1)).length;
+const left = (d) => `${Math.max(0, (d - start + .5) / N * 100)}%`, width = (a, b) => `${(Math.min(N, b - start + .5) - Math.max(0, a - start + .5)) / N * 100}%`;
+/* the longest first part, then a second run for the rest */
+function split(w) { const l = RUNS.filter((r) => suits(w.need, r.kind)); for (let m = w.b - 1; m > w.a; m--) for (const p of l) if (free(p.id, w.a, m)) for (const q of l) if (q !== p && free(q.id, m, w.b)) return [p, q, m]; }
+function draw() {
+  const n0 = freeOn(0), w = choosing && wait[0], fit = w ? RUNS.filter((r) => !why(w, r)) : [];
+  $('h').textContent = `${n0 || 'No'} ${n0 === 1 ? 'place' : 'places'} free tonight`;
+  const dogs = RUNS.filter((r) => r.kind !== 'C' && free(r.id, 0, 1)); $('sub').textContent = `${wdm(0)}. For dogs: ${dogs.map((r) => r.name).join(', ') || 'none'}. For cats: ${RUNS.filter((r) => r.kind === 'C' && free(r.id, 0, 1)).map((r) => r.name).join(', ') || 'none'}.`;
+  $('tray').innerHTML = wait.map((p) => { const sp = w && !fit.length && split(p); return `<div class="tray"><p><b>${w ? fit.length ? `Choose a run for ${p.pet}` : `No large run is free for all ${p.b - p.a} nights` : `${p.pet} has no run yet`}</b><small>${w && sp ? `${p.pet} could sleep in ${sp[0].name} until ${wdm(sp[2])}, then in ${sp[1].name}.` : `${p.breed}, ${span(p)}, needs a large run`}</small></p>${w && sp ? '<button class="ui-btn ui-btn--primary" id="split">Use both runs</button>' : ''}<button class="ui-btn${w ? '' : ' ui-btn--primary'}" id="choose">${w ? 'Cancel' : 'Find a run'}</button></div>`; }).join('');
+  let h = `<div class="tr"><div class="who"></div><div class="days">${Array.from({ length: N }, (_, i) => `<span class="${start + i === 0 ? 'now' : ''}">${start + i === 0 ? 'Today' : wd(start + i)}<b>${dm(start + i)}</b></span>`).join('')}</div></div>
+  <div class="tr" style="border-top:0"><div class="who lo">Free that night</div><div class="nights">${Array.from({ length: N - 1 }, (_, i) => { const f = freeOn(start + i); if (start + i < 0) return ''; return `<span class="${f ? start + i === 0 ? 'ton' : '' : 'full'}" style="left:${(i + .5) / N * 100}%">${f || 'Full'}</span>`; }).join('')}</div></div>`, g = '';
+  for (const r of RUNS) {
+    if (g !== r.kind) h += `<div class="tr grp"><div class="who">${KINDS[g = r.kind]}</div></div>`;
+    const mine = stays.filter((s) => s.run === r.id && s.b > start - .5 && s.a < start + N).sort((a, b) => a.a - b.a);
+    let bars = mine.map((s) => { const c = `bk${s.here ? ' in-now' : ''}${s.need === 'X' ? ' shut' : ''}${s.a < start ? ' cutl' : ''}${s.b > start + N - 1 ? ' cutr' : ''}`, st = `left:${left(s.a)};width:calc(${width(s.a, s.b)} - 3px)`; return s.need === 'X' ? `<div class="${c}" style="${st}">${s.pet}</div>` : `<button class="${c}" style="${st}" data-stay="${s.id}" aria-label="${esc(s.pet)}, ${r.name}, ${span(s)}${s.here ? ', here now' : ''}"><b>${esc(s.pet)}</b> <span class="br">${s.breed}</span></button>`; }).join('');
+    if (w) { if (fit.includes(r)) bars += `<button class="slot" style="left:${left(w.a)};width:calc(${width(w.a, w.b)} - 3px)" data-put="${r.id}">Put ${w.pet} here</button>`; }
+    else { let a = Math.max(0, start); for (const s of [...mine, { a: start + N, b: 0 }]) { if (s.a > a) bars += `<button class="gap" style="left:${left(a)};width:calc(${width(a, s.a)} - 3px)" data-gap="${r.id}" data-a="${a}" data-b="${s.a}" aria-label="Book ${r.name}, free from ${wdm(a)}"><span>Book</span></button>`; a = Math.max(a, s.b); } }
+    h += `<div class="tr"><div class="who">${r.name}</div><div class="lane" data-lane="${r.id}">${bars}</div></div>`;
+  }
+  $('in').innerHTML = h; $('tl').style.setProperty('--n', N);
+  /* phone: one night, one line per run */
+  g = ''; $('phone').innerHTML = w ? fit.length ? `<h2 class="h2">Free from ${span(w)}</h2><ul>${fit.map((r) => `<li><span>${r.name}</span><span class="fr">Free for all ${w.b - w.a} nights</span><button class="ui-btn" data-put="${r.id}">Put here</button></li>`).join('')}</ul>` : '' : `<div class="step"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-night="-1" aria-label="Night before"${night ? '' : ' disabled'}>${ui.icon('chevron-left')}</button><b aria-live="polite">${night ? `Night of ${wdm(night)}` : `Tonight, ${wdm(0)}`}</b><button class="ui-btn ui-btn--ghost ui-btn--icon" data-night="1" aria-label="Night after">${ui.icon('chevron-right')}</button></div><ul>${RUNS.map((r) => { const s = stays.find((x) => x.run === r.id && x.a <= night && x.b > night), nx = Math.min(...stays.filter((x) => x.run === r.id && x.a > night).map((x) => x.a), 99), t = g !== r.kind ? `<li class="t">${KINDS[g = r.kind]}</li>` : '';
+    return `${t}<li><span>${r.name}</span>${s ? `<span class="ui-two ui-two--wrap"><span class="${s.need === 'X' ? '' : 'nm'}">${esc(s.pet)}</span><small>${s.need === 'X' ? 'Out of use' : s.a === night ? 'Arrives' : 'Here'}, until ${wdm(s.b)}</small></span>${s.need === 'X' ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-stay="${s.id}" aria-label="Open ${esc(s.pet)}">${ui.icon('chevron-right')}</button>`}` : `<span class="ui-two"><span class="fr">Free</span><small>${nx > 90 ? 'No end' : `${plural(nx - night, 'night')}, until ${wdm(nx)}`}</small></span><button class="ui-btn" data-gap="${r.id}" data-a="${night}" data-b="${Math.min(nx, 90)}" aria-label="Book ${r.name}">Book</button>`}</li>`; }).join('')}</ul>`;
+}
+function put(s, run, said) { const was = s.run; s.run = run; draw(); focusStay(s.id); ui.toast(said, { action: 'Undo', onAction() { s.run = was; draw(); } }); }
+const focusStay = (id) => [...document.querySelectorAll(`[data-stay="${id}"]`)].find((e) => e.offsetParent)?.focus();
+function openStay(s, by) {
+  const can = RUNS.filter((r) => r.id !== s.run && !why(s, r));
+  $('pop-in').innerHTML = `<div><h2 class="h2">${esc(s.pet)}</h2><p class="quiet">${s.breed ? s.breed + ', ' : ''}${runOf(s.run).name}</p></div><p>${span(s)}, ${nights(s)}<br>${s.owner ? `${s.owner}, <a class="ui-link" href="tel:${s.tel.replace(/ /g, '')}">${s.tel}</a>` : '<span class="ui-muted">No owner’s number yet</span>'}</p>
+    ${can.length ? `<div class="ui-field"><label class="ui-label" for="to">Move to</label><span class="ui-select"><select id="to"><option value="">Stay in ${runOf(s.run).name}</option>${can.map((r) => `<option value="${r.id}">${r.name}, free all ${nights(s)}</option>`).join('')}</select></span></div>` : `<p class="quiet">No other run is free for the whole stay.</p>`}
+    ${s.a === 0 && !s.here ? `<button class="ui-btn ui-btn--primary" id="in-now">Check in</button>` : s.b === 0 && s.here ? `<button class="ui-btn ui-btn--primary" id="out-now">Check out</button>` : ''}`;
+  target = s; ui.show($('pop'), by, { align: 'start' });
+}
+function openBook(run, a, b) { $('form').reset(); $('pet').removeAttribute('aria-invalid'); $('pet-e').hidden = $('clash').hidden = true; $('run').innerHTML = RUNS.map((r) => `<option value="${r.id}">${r.name}${r.kind === 'L' ? ', large' : ''}</option>`).join(''); $('run').value = run; ui.open('book'); $('spanbox').uiSet(`${D.iso(day(a))}/${D.iso(day(b))}`); $('pet').focus(); }
+document.addEventListener('click', (e) => {
+  const q = (s) => e.target.closest(s); let b;
+  if (moved) { moved = false; return; }
+  if (b = q('[data-go]')) { const g = Number(b.dataset.go); start = g ? Math.max(-29, start + g) : -1; draw(); }
+  if (b = q('[data-night]')) { const d = b.dataset.night; night = Math.max(0, night + Number(d)); draw(); (document.querySelector(`[data-night="${d}"]:not(:disabled)`) ?? document.querySelector('[data-night="1"]')).focus(); }
+  if (q('#choose')) { choosing = !choosing; if (choosing) { night = wait[0].a; start = -1; } draw(); $('choose').focus(); }
+  if (q('#split')) { const w = wait.shift(), [p, r, m] = split(w); const x = [{ ...w, id: nextId++, run: p.id, b: m }, { ...w, id: nextId++, run: r.id, a: m }]; stays.push(...x); choosing = false; draw(); focusStay(x[0].id); ui.toast(`Rosie booked: ${p.name}, then ${r.name} from ${wdm(m)}`, { action: 'Undo', onAction() { stays = stays.filter((s) => !x.includes(s)); wait.unshift(w); draw(); } }); }
+  if (b = q('[data-put]')) { const w = wait.shift(), s = { ...w, id: nextId++, run: b.dataset.put }; stays.push(s); choosing = false; draw(); focusStay(s.id); ui.toast(`${s.pet} booked in ${runOf(s.run).name}, ${span(s)}`, { action: 'Undo', onAction() { stays = stays.filter((x) => x !== s); wait.unshift(w); draw(); } }); }
+  if (b = q('[data-stay]')) openStay(stays.find((s) => s.id === Number(b.dataset.stay)), b);
+  if (b = q('[data-gap]')) { const a = Number(b.dataset.a), end = Number(b.dataset.b); let n = a; if (e.detail && b.classList.contains('gap')) { const r = b.getBoundingClientRect(); n = Math.min(end - 1, a + Math.floor((e.clientX - r.left) / (b.parentElement.clientWidth / N) - (a < start ? .5 : 0))); } openBook(b.dataset.gap, Math.max(a, n), Math.max(a, n) + 1); }
+  if (q('#new')) openBook((RUNS.find((r) => free(r.id, 0, 1)) ?? RUNS[0]).id, 0, 1);
+  if (q('#in-now')) { const s = target; ui.hide($('pop')); s.here = true; draw(); focusStay(s.id); ui.toast(`${s.pet} is in ${runOf(s.run).name}`, { action: 'Undo', onAction() { s.here = false; draw(); } }); }
+  if (q('#out-now')) { const s = target; ui.hide($('pop')); stays = stays.filter((x) => x !== s); draw(); $('h').focus(); ui.toast(`${s.pet} went home`, { action: 'Undo', onAction() { stays.push(s); draw(); } }); }
+});
+document.addEventListener('change', (e) => { if (e.target.id === 'to' && e.target.value) { ui.hide($('pop')); put(target, e.target.value, `${target.pet} moved to ${runOf(e.target.value).name}`); } });
+document.addEventListener('pointermove', (e) => { const g = e.target.closest?.('.gap'); if (g) g.style.setProperty('--x', `${Math.max(0, Math.min(g.clientWidth - 48, Math.floor((e.clientX - g.getBoundingClientRect().left) / (g.parentElement.clientWidth / N)) * g.parentElement.clientWidth / N + 6))}px`); });
+$('form').addEventListener('submit', (e) => {
+  e.preventDefault(); const pet = $('pet').value.trim(), [x, y] = ($('spanbox').uiValue || '').split('/'), a = x && off(x), b = y && off(y), r = runOf($('run').value);
+  $('pet').setAttribute('aria-invalid', String(!pet)); $('pet-e').hidden = !!pet; const say = (t) => { $('clash').lastElementChild.textContent = t; $('clash').hidden = !t; };
+  say(''); if (!pet) return $('pet').focus(); if (!y || b <= a) return say('Choose the day it arrives and the day it leaves');
+  const hit = stays.filter((s) => s.run === r.id && s.a < b && s.b > a).sort((p, q) => p.a - q.a)[0], o = RUNS.find((q) => q.kind === r.kind && free(q.id, a, b));
+  if (hit) return say(`${r.name} is taken from ${wdm(Math.max(a, hit.a))}. ${o ? `${o.name} is free for the whole stay.` : 'No run of this kind is free for the whole stay.'}`);
+  const s = { id: nextId++, run: r.id, pet, breed: '', need: r.kind === 'C' ? 'C' : 'S', a, b }; stays.push(s); ui.close('book'); draw(); focusStay(s.id); ui.toast(`${pet} booked in ${r.name}, ${span(s)}`, { action: 'Undo', onAction() { stays = stays.filter((q) => q !== s); draw(); } });
+});
+/* dragging a stay changes the run, never the dates */
+let moved = false;
+$('in').addEventListener('pointerdown', (e) => {
+  const el = e.target.closest('[data-stay]'); if (!el || e.button || e.pointerType === 'touch') return; moved = false;
+  const s = stays.find((x) => x.id === Number(el.dataset.stay)), x0 = e.clientX, y0 = e.clientY; let gh, to, no;
+  const mv = (m) => { if (!gh) { if (Math.hypot(m.clientX - x0, m.clientY - y0) < 6) return; gh = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'ghost' })); el.classList.add('lift'); document.body.classList.add('drag'); }
+    const l = document.elementFromPoint(m.clientX, m.clientY)?.closest('.tr')?.querySelector('[data-lane]'); document.querySelectorAll('.lane.ok,.lane.no').forEach((q) => q.classList.remove('ok', 'no')); to = l && l.dataset.lane !== s.run ? runOf(l.dataset.lane) : null; no = to && why(s, to); if (to) l.classList.add(no ? 'no' : 'ok');
+    gh.textContent = to ? no || `${s.pet} to ${to.name}` : s.pet; gh.style.left = `${Math.min(m.clientX + 12, innerWidth - 240)}px`; gh.style.top = `${m.clientY + 12}px`; };
+  const end = (u) => { removeEventListener('pointermove', mv); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); removeEventListener('keydown', key); if (!gh) return; gh.remove(); document.body.classList.remove('drag'); moved = u.type === 'pointerup'; setTimeout(() => { moved = false; }, 50); if (to && !no && u.type === 'pointerup') put(s, to.id, `${s.pet} moved to ${to.name}`); else { draw(); if (no && u.type === 'pointerup') ui.toast(no, { kind: 'warn' }); } };
+  const key = (k) => { if (k.key === 'Escape') end({ type: 'esc' }); };
+  addEventListener('pointermove', mv); addEventListener('pointerup', end); addEventListener('pointercancel', end); addEventListener('keydown', key);
+});
+draw(); if (S === 'stay-open') addEventListener('load', () => { const s = stays.find((x) => x.pet === 'Luna'); openStay(s, [...document.querySelectorAll(`[data-stay="${s.id}"]`)].find((e) => e.offsetParent)); });
+</script>
+</body>
+</html>

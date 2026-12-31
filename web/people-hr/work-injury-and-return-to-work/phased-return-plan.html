@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phased return plan</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 760px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 112px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.wide { max-width: 1080px; }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { line-height: 21px; text-wrap: pretty; }
+.big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-width: 0; }
+.stack--2 { gap: var(--sp-2); } .stack--4 { gap: var(--sp-4); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > :first-child { flex: 1 1 260px; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.line { display: flex; align-items: flex-start; gap: 8px; min-width: 0; } .line .ui-icon { flex: none; margin-top: 1px; }
+.h1.line .ui-icon { margin-top: 6px; }
+.good .ui-icon { color: var(--good); } .bad, .bad .ui-icon { color: var(--bad); } .warn .ui-icon { color: var(--warn); }
+.rows { padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.rows > li { padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
+.box { padding: var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); }
+.foot { color: var(--text-muted); font-size: var(--fs-12); line-height: 18px; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 112px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } .box { padding: var(--sp-4); } .main-btn { width: 100%; } }
+.orders > li { display: flex; justify-content: space-between; gap: var(--sp-4); } .orders .end { flex: none; text-align: right; }
+
+/* ---- this option ---- */
+.plan { padding: 0; margin: 0; list-style: none; border-top: 1px solid var(--line); }
+.plan > li { display: grid; grid-template-columns: 128px minmax(0, 1fr) 150px; gap: var(--sp-2) var(--sp-5); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); align-items: center; }
+.days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-2); }
+.days label { display: grid; gap: 2px; font-size: var(--fs-12); color: var(--text-muted); text-align: center; }
+.days select { width: 100%; min-height: 40px; padding: 0 2px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-14); text-align: center; text-align-last: center; appearance: none; cursor: pointer; }
+.days select.none { background: var(--surface-2); color: var(--text-muted); }
+.days select[aria-invalid=true] { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
+.days select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tot { display: grid; gap: 6px; } .tot b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.plan .work { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px var(--sp-3); align-items: center; } .plan .err { grid-column: 2 / -1; }
+.work .ui-select { flex: 0 1 260px; }
+.start { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+@media (max-width: 700px) { .plan > li { grid-template-columns: minmax(0, 1fr) auto; } .days, .plan .work, .plan .err { grid-column: 1 / -1; } .days { grid-row: 2; } .tot progress { display: none; } .days select { min-height: 48px; font-size: 16px; } .work .ui-select { flex: 1 1 100%; } .ui-segment { width: 100%; } .days { gap: 6px; } }
+</style>
+</head>
+<body>
+<main class="wrap wide">
+  <div class="stack"><p class="quiet">Return plan for Daniel Moreau</p><h1 class="h1" id="ttl" tabindex="-1"></h1><p class="p">The doctor allows 4 hours a day until 24 January, and lifting up to 5 kg until 7 February.</p></div>
+  <div id="msg" hidden></div>
+  <div class="start" id="start"><span id="s-l">Start with</span><span class="ui-segment" role="group" aria-labelledby="s-l" id="way"><button type="button" aria-pressed="true" data-value="half">Half days</button><button type="button" aria-pressed="false" data-value="second">Every second day</button><button type="button" aria-pressed="false" data-value="slow">2 hours a day</button></span></div>
+  <ol class="plan" id="plan"></ol>
+  <div class="acts" id="more"><button class="ui-btn" id="add"><i data-ui-icon="plus sm"></i>Add a week</button><button class="ui-btn" id="cut">Remove the last week</button></div>
+  <label class="ui-choice"><input class="ui-check" type="checkbox" id="fri" checked><span>Talk for 10 minutes every Friday, and change the plan if needed</span></label>
+  <div class="acts" id="foot"><button class="ui-btn ui-btn--primary ui-btn--lg main-btn" id="send">Send plan to Daniel</button></div>
+  <p class="foot">Example data, not medical advice.</p>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, S = ui.state;
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3);
+const short = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${MON(d)}`; };
+const day = (s) => { const d = D.fromIso(s); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const plus = (s, n) => D.iso(D.addDays(D.fromIso(s), n));
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+/* Draw a part again and keep the focus where it was. When that control is gone, or with "to", go there or to the heading. */
+const paint = (el, html, to) => {
+  const had = document.activeElement, inside = el.contains(had), id = to || had?.id;
+  el.innerHTML = html;
+  if (inside || to) (id && $(id) || el.querySelector('h1, h2'))?.focus({ preventScroll: !to });
+};
+const text = (el, words) => { if (el.textContent !== words) el.textContent = words; };
+const DAN = { name: 'Daniel Moreau', first: 'Daniel', job: 'Warehouse picker' }, BOSS = 'Priya Raman', INSURER = 'Harbour Injury Insurance';
+const CLAIM = 'WI-204871', CONTACT = 'Ana Kovac', PHONE = '1800 975 711';
+
+/* ---- this option ---- */
+const FROM = '2027-01-11', FULL = 8, CAP = { hours: 4, until: '2027-01-24' }, LIFT = '2027-02-07', DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+const WORK = ['Packing and scanning, up to 5 kg', 'Picking small items, up to 5 kg', 'Usual work'];
+const SETS = { half: [[4, 4, 4, 4, 4], [4, 4, 4, 4, 4], [6, 6, 6, 6, 6], [8, 8, 8, 8, 8]], second: [[4, 0, 4, 0, 4], [4, 0, 4, 0, 4], [8, 0, 8, 0, 8], [8, 8, 0, 8, 8], [8, 8, 8, 8, 8]], slow: [[2, 2, 2, 2, 2], [4, 4, 4, 4, 4], [6, 6, 6, 6, 6], [8, 8, 8, 8, 8]] };
+let weeks, sent = '', set = 'half';
+const load = (k) => { set = k; weeks = SETS[k].map((h, i) => ({ h: [...h], w: i > 1 ? 1 : 0 })); };
+load('half');
+const mon = (i) => plus(FROM, i * 7), sum = (w) => w.h.reduce((a, b) => a + b, 0);
+const err = (w, i) => {
+  const over = mon(i) <= CAP.until ? DAYS.filter((_, d) => w.h[d] > CAP.hours) : [];
+  return over.length ? `${over.join(', ')}: the doctor allows 4 hours a day until 24 January.` : w.w === 2 && mon(i) <= LIFT ? 'Usual work means lifting up to 22 kg. The doctor allows 5 kg until 7 February.' : '';
+};
+const head = () => {
+  let i = weeks.length; while (i && weeks[i - 1].h.every((h) => h === FULL)) i--;
+  text($('ttl'), i < weeks.length ? `Full hours again from ${day(mon(i))}` : `No full week yet by ${day(plus(mon(weeks.length - 1), 4))}`);
+};
+const row = (w, i) => `<li data-w="${i}"><div class="stack"><b>Week ${i + 1}</b><span class="quiet">${short(mon(i))} to ${short(plus(mon(i), 4))}</span></div>
+  <div class="days">${DAYS.map((d, x) => `<label>${d}<select id="h-${i}-${x}" data-d="${x}" aria-label="${D.DAYS[x + 1]} ${short(plus(mon(i), x))}" ${sent ? 'disabled' : ''}>${Array.from({ length: FULL + 1 }, (_, n) => `<option value="${n}" ${n === w.h[x] ? 'selected' : ''}>${n ? n + ' h' : 'Off'}</option>`).join('')}</select></label>`).join('')}</div>
+  <div class="tot"><b></b><progress class="ui-progress" max="40" aria-hidden="true"></progress></div>
+  <div class="work"><span class="ui-select ui-select--sm"><select id="w-${i}" data-work aria-label="Work in week ${i + 1}" ${sent ? 'disabled' : ''}>${WORK.map((t, n) => `<option value="${n}" ${n === w.w ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div>
+  <p class="ui-error err" id="e-${i}" hidden>${icon('alert', 'sm')}<span></span></p></li>`;
+const mark = () => {
+  weeks.forEach((w, i) => {
+    const li = $('plan').children[i], e = err(w, i);
+    text(li.querySelector('.tot b'), `${sum(w)} hours`); li.querySelector('progress').value = sum(w);
+    $(`e-${i}`).hidden = !e; text($(`e-${i}`).querySelector('span'), e);
+    li.querySelectorAll('.days select').forEach((s, d) => { s.classList.toggle('none', !w.h[d]); s.setAttribute('aria-invalid', mon(i) <= CAP.until && w.h[d] > CAP.hours); });
+    li.querySelector('[data-work]').setAttribute('aria-invalid', w.w === 2 && mon(i) <= LIFT);
+  });
+  $('cut').disabled = weeks.length < 2; $('add').disabled = weeks.length > 11; head();
+};
+const draw = () => { paint($('plan'), weeks.map(row).join('')); mark(); };
+$('plan').addEventListener('change', (e) => { const w = weeks[e.target.closest('li').dataset.w]; if (e.target.dataset.d) w.h[e.target.dataset.d] = +e.target.value; else w.w = +e.target.value; [...$('way').children].forEach((b) => b.setAttribute('aria-pressed', 'false')); mark(); });
+$('way').addEventListener('ui:change', (e) => { const old = weeks; load(e.detail.value); draw(); if (old) ui.toast('Weeks filled in again', { action: 'Undo', onAction: () => { weeks = old; [...$('way').children].forEach((b) => b.setAttribute('aria-pressed', 'false')); draw(); } }); });
+$('add').onclick = () => { weeks.push({ h: [...weeks.at(-1).h], w: weeks.at(-1).w }); draw(); $(`h-${weeks.length - 1}-0`).focus(); };
+$('cut').onclick = () => { const w = weeks.pop(); draw(); ui.toast(`Week ${weeks.length + 1} removed`, { action: 'Undo', onAction: () => { weeks.push(w); draw(); } }); };
+const stage = (s, move) => {
+  sent = s; draw(); ['start', 'more'].forEach((id) => { $(id).hidden = !!s; }); $('fri').disabled = !!s; $('msg').hidden = !s;
+  const M = { sent: ['', 'Sent to Daniel at 10:46 am. He has not answered yet.', '<button class="ui-btn" id="edit">Change the plan</button>'], asks: ['', 'Daniel asks for Wednesdays off in week 1 and 2. “I have physiotherapy then.”', '<button class="ui-btn ui-btn--primary" id="yes">Change it for him</button><button class="ui-btn" id="edit">Something else</button>'], agreed: ['good', 'Daniel agreed today, 11:20 am. The insurer and the roster have the hours.', '<button class="ui-btn" id="edit">Change the plan</button>'] }[s];
+  if (M) $('msg').innerHTML = `<div class="box stack stack--4"><p class="p line ${M[0]}">${M[0] ? icon('check-circle') : ''}<span>${M[1]}</span></p><div class="acts">${M[2]}</div></div>`;
+  $('foot').hidden = !!s;
+  if ($('edit')) $('edit').onclick = () => { stage(''); $('ttl').focus(); scrollTo(0, 0); };
+  if ($('yes')) $('yes').onclick = () => { weeks[0].h[2] = weeks[1].h[2] = 0; stage('sent', true); ui.toast('Wednesdays are off, sent to Daniel', { kind: 'good' }); };
+  if (move) { $('ttl').focus(); scrollTo(0, 0); ui.settle($('msg')); }
+};
+$('send').onclick = () => { const i = weeks.findIndex((w, n) => err(w, n)); if (i >= 0) { ui.say(err(weeks[i], i)); return ($('plan').children[i].querySelector('[aria-invalid=true]')).focus(); } stage('sent', true); };
+draw();
+if (S === 'over-the-limit') { weeks[0].h[1] = 6; weeks[0].h[2] = 6; draw(); }
+if (S === 'sent') stage('sent'); if (S === 'change-asked') stage('asks'); if (S === 'agreed') stage('agreed');
+</script>
+</body>
+</html>

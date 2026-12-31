@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirm machine readings</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-8); display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-4); min-width: 0; } .stack > * { min-width: 0; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3) var(--sp-6); } .top > * { min-width: 0; }
+.bad { color: var(--bad); } .n { font-variant-numeric: tabular-nums; }
+.foot { padding: var(--sp-6) var(--sp-4) var(--sp-8); text-align: center; color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4); gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 720px; }
+.from { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0; } .from div { padding: var(--sp-3) var(--sp-3) var(--sp-3) 0; } .from dt { font-size: var(--fs-13); color: var(--text-muted); } .from dd { margin: 0; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .from dd small { font-weight: 400; color: var(--text-muted); font-size: var(--fs-12); }
+.bp { display: grid; gap: 2px; } .bp b { font-size: 40px; line-height: 48px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.bp.low { background: color-mix(in oklab, var(--bad) 10%, var(--surface)); border-radius: var(--r-lg); padding: var(--sp-4) var(--sp-5); } .bp.low b { color: var(--bad); }
+.q { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3) var(--sp-4); align-items: center; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); } .q > * { min-width: 0; } .q .more { grid-column: 1 / 3; }
+.did { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .typed { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); }
+.go { position: sticky; bottom: 0; background: var(--surface); padding: var(--sp-3) 0; display: grid; gap: var(--sp-2); }
+@media (max-width: 640px) { .from { grid-template-columns: repeat(2, minmax(0, 1fr)); } .from div:nth-child(-n+2) { border-bottom: 1px solid var(--line); } .typed { grid-template-columns: repeat(2, minmax(0, 1fr)); } .go .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><h1 class="h1" id="h" tabindex="-1"></h1><p class="quiet">Ruth Adeyemi-Clarke, chair 4. 1 hour to go</p></header>
+  <div id="m" class="stack"></div>
+  <section id="qs" aria-label="What only you can see"></section>
+  <div class="go" id="go" data-ui-foot><p class="ui-error" id="e" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p><div><button class="ui-btn ui-btn--primary ui-btn--lg" id="ok"></button></div></div>
+</main>
+<footer class="foot">Example data, not medical advice.</footer>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+/* times are minutes after midnight, so that every option counts the same way */
+const tm = (m, short) => { const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')}${short ? '' : h < 12 ? ' am' : ' pm'}`; };
+const readTime = (t, near) => { const x = String(t).trim().match(/^(\d{1,2})[:. ]?(\d{2})\s*(am|pm|a|p)?$/i); if (!x || +x[2] > 59 || +x[1] > 23) return NaN; let h = +x[1]; if (x[3]) h = h % 12 + (/^p/i.test(x[3]) ? 12 : 0); else if (h < 12 && Math.abs((h + 12) * 60 + +x[2] - near) < Math.abs(h * 60 + +x[2] - near)) h += 12; return h * 60 + +x[2]; };
+const num = (t) => { const s = String(t).trim().replace(',', '.'); return s === '' ? NaN : Number(s); };
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+/* ---- this option ---- */
+const low = S === 'low-blood-pressure', typed = S === 'no-connection'; let saved = S === 'saved', did = [];
+const M = { s: low ? 92 : 118, d: low ? 50 : 66, p: low ? 98 : 80, was: '126/70', at: 575, off: 2.2, goal: 3, flow: 300, art: -180, ven: 160 };
+const Q = [{ id: 'needle', t: 'Needles and lines', good: 'Seen, dry', bad: 'Problem', opts: ['Bleeding', 'Swollen', 'Tape loose', 'Covered, she refused to show it'] }, { id: 'feel', t: 'How she feels', good: 'Well', bad: 'Not well', opts: ['Dizzy', 'Cramp', 'Sick', 'Chest pain', 'Cold'] }];
+if (S === 'problem') { Q[0].v = 'bad'; Q[0].what = ['Tape loose']; } if (low) { Q[1].v = 'bad'; Q[1].what = ['Dizzy']; }
+const DID = ['Legs up', 'Fluid removal paused', 'Saline given', 'Doctor called'];
+const inp = (id, l, u) => `<div class="ui-field"><label class="ui-label" for="${id}">${l}</label><div class="ui-control"><input class="ui-input ui-input--num" id="${id}" inputmode="decimal" autocomplete="off">${u ? `<span class="ui-control__affix">${u}</span>` : ''}</div></div>`;
+function machine() {
+  $('m').innerHTML = typed ? `<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The machine sends nothing since 10:12 am</p><p>Read these six from its screen.</p></div></div><div class="typed">${inp('t0', 'Upper pressure')}${inp('t1', 'Lower pressure')}${inp('t2', 'Fluid off', 'L')}${inp('t3', 'Blood flow')}${inp('t4', 'Arterial')}${inp('t5', 'Venous')}</div>`
+    : `<div class="bp${low ? ' low' : ''}"><span>${low ? 'Blood pressure fell' : 'Blood pressure'}</span><b>${M.s}/${M.d}</b><span class="n${low ? '' : ' ui-muted'}">Was ${M.was} at ${tm(M.at)}. Pulse ${M.p}</span></div>${low ? `<div class="stack"><h2 class="h2">What did you do?</h2><div class="did">${DID.map((d) => `<button class="ui-btn" data-did="${d}" aria-pressed="false">${d}</button>`).join('')}</div></div>` : ''}<dl class="from"><div><dt>Fluid off</dt><dd>${M.off} of ${M.goal.toFixed(1)} L</dd></div><div><dt>Blood flow</dt><dd>${M.flow} <small>as ordered</small></dd></div><div><dt>Arterial</dt><dd>−180 <small>same</small></dd></div><div><dt>Venous</dt><dd>${M.ven} <small>same</small></dd></div></dl>`; ui.enhance($('m'));
+}
+function qs() { $('qs').innerHTML = Q.map((q) => `<div class="q"><h2 class="h2">${q.t}</h2><span class="ui-segment" role="group" aria-label="${q.t}"><button data-q="${q.id}" data-v="good" aria-pressed="${q.v === 'good'}">${q.good}</button><button data-q="${q.id}" data-v="bad" aria-pressed="${q.v === 'bad'}">${q.bad}</button></span>${q.v === 'bad' ? `<div class="more did">${q.opts.map((o) => `<button class="ui-btn ui-btn--sm" data-o="${o}" data-of="${q.id}" aria-pressed="${!!q.what?.includes(o)}">${o}</button>`).join('')}</div>` : ''}</div>`).join(''); }
+const style = () => document.querySelectorAll('[data-did],[data-o]').forEach((b) => b.classList.toggle('ui-btn--toggle', true));
+function draw() {
+  $('h').textContent = saved ? (low ? 'Saved. Look again at 10:40 am' : 'Saved. Next check at the end, 11:35 am') : low ? 'Act first, then write it down' : '10:35 am check: do these look right?';
+  $('m').hidden = $('qs').hidden = saved; $('ok').textContent = saved ? 'Back to my chairs' : typed ? 'Save my readings' : low ? 'Save, look again in 5 minutes' : 'They are right, save check'; $('e').hidden = true;
+  if (!saved) { qs(); style(); }
+}
+function flash(t, el) { $('e').hidden = false; $('e').lastElementChild.textContent = t; el?.focus(); }
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.q) { const q = Q.find((x) => x.id === b.dataset.q); q.v = b.dataset.v; if (q.v === 'good') q.what = []; qs(); style(); $('e').hidden = true; $('qs').querySelector(`[data-q="${q.id}"][data-v="${q.v}"]`).focus({ preventScroll: true }); }
+  if (b.dataset.o) { const q = Q.find((x) => x.id === b.dataset.of); q.what = q.what ?? []; q.what = q.what.includes(b.dataset.o) ? q.what.filter((x) => x !== b.dataset.o) : [...q.what, b.dataset.o]; b.setAttribute('aria-pressed', q.what.includes(b.dataset.o)); $('e').hidden = true; if (b.dataset.o === 'Chest pain' && q.what.includes('Chest pain')) flash('Chest pain: call the doctor now'); }
+  if (b.dataset.did) { did = did.includes(b.dataset.did) ? did.filter((x) => x !== b.dataset.did) : [...did, b.dataset.did]; b.setAttribute('aria-pressed', did.includes(b.dataset.did)); $('e').hidden = true; }
+  if (b.id === 'ok') { if (saved) return ui.toast('The list of your chairs opens here');
+    if (typed) { const v = [0, 1, 2, 3, 4, 5].map((i) => num($(`t${i}`).value.replace('−', '-'))), i = v.findIndex(Number.isNaN); if (i >= 0) return flash('Read all six from the machine', $(`t${i}`)); if (v[0] <= v[1]) return flash('The upper pressure has to be higher than the lower one', $('t0')); }
+    if (low && !did.length) return flash('Say what you did about the low pressure', $('m').querySelector('[data-did]'));
+    const o = Q.find((q) => !q.v), w = Q.find((q) => q.v === 'bad' && !q.what?.length); if (o) return flash(o.id === 'needle' ? 'Look at the needles and lines, then say what you saw' : 'Ask how she feels', $('qs').querySelector(`[data-q="${o.id}"]`)); if (w) return flash(`What is the problem with ${w.id === 'needle' ? 'the needles or lines' : 'how she feels'}?`, $('qs').querySelector(`[data-of="${w.id}"]`));
+    saved = true; draw(); ui.settle($('go')); $('h').focus(); ui.toast('Check saved with your name', { action: 'Undo', onAction() { saved = false; draw(); } }); } });
+machine(); draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connected devices list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul { padding: 0; list-style: none; }
+  main { width: min(var(--w, 1000px), 100% - 64px); margin-inline: auto; padding-block: 28px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { min-width: 0; } .head p { color: var(--text-muted); }
+  .kind { flex: none; color: var(--text-muted); display: inline-flex; } .warnc { color: var(--warn); } .badc { color: var(--bad); }
+  @media (max-width: 640px) { main { width: calc(100% - 32px); padding-block: 20px 40px; gap: var(--sp-4); } }
+
+  /* this option */
+  .bars { display: inline-flex; align-items: end; gap: 2px; height: 14px; margin-right: 8px; vertical-align: -1px; } .bars i { width: 4px; border-radius: 1px; background: var(--line-press); } .bars i.on { background: currentColor; }
+  .new { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .new > div:nth-child(2) { flex: 1 1 280px; min-width: 0; } .new p { color: var(--text-muted); }
+  tbody tr { cursor: pointer; } .open { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; display: flex; align-items: center; gap: var(--sp-3); min-width: 0; width: 100%; } .tools { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; justify-content: space-between; } .tools .ui-control { flex: 0 1 280px; }
+  .hours { display: flex; align-items: end; gap: 3px; height: 72px; border-bottom: 1px solid var(--line-press); } .hours i { flex: 1; background: color-mix(in oklab, var(--c1) 70%, var(--surface)); border-radius: 2px 2px 0 0; } .hours i.w { background: var(--warn); } .hours i.z { height: 2px !important; background: var(--line); } .ends { display: flex; justify-content: space-between; font-size: var(--fs-12); color: var(--text-muted); padding-top: 4px; }
+  #body { display: grid; gap: var(--sp-6); align-content: start; } #body h3 { font-size: var(--fs-14); font-weight: var(--fw-strong); margin-bottom: var(--sp-2); } .name { display: flex; gap: var(--sp-2); } .name .ui-input { flex: 1; }
+  @media (max-width: 640px) { .tools .ui-control, .tools .ui-segment { flex: 1 1 100%; } .tools .ui-segment button { flex: 1; } .new .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="head"><div><h1>Devices</h1><p id="sub"></p></div></header>
+  <div class="ui-alert ui-alert--bad" id="lost" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The router does not answer</p><p>This is the list from 9:12 am. Nothing can be blocked until it is back.</p></div><button class="ui-btn ui-btn--sm" id="retry">Try again</button></div>
+  <section class="new" id="new" aria-labelledby="nh"></section>
+  <div class="tools"><span class="ui-segment" id="tab" role="group" aria-label="Show"></span><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" placeholder="Name, person or address" aria-label="Find a device" autocomplete="off"></div></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr id="hd"></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="ui-empty" id="none" hidden></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="dev" aria-labelledby="dt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="body"></div><div class="ui-dialog__foot" id="foot"></div></dialog>
+<script>
+  /* An invented office, Pellrowe: one router, one switch with 24 sockets, three access points. Every option of this type shows the same network. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+  const kind = (k) => `<span class="kind">${ui.icon({ laptop: 'laptop', phone: 'mobile', tablet: 'tablet', screen: 'monitor', printer: 'printer', camera: 'video', desk: 'phone', disk: 'layers', desktop: 'monitor', radio: 'globe', unknown: 'help', alarm: 'bell', globe: 'globe' }[k] || 'plug')}</span>`;
+  const gb = (n) => n >= 1 ? `${n.toFixed(1)} GB` : `${Math.round(n * 1000)} MB`;
+  const make = () => [['Priya’s laptop', 'Priya Raghunathan', 'laptop', 'Front desk', 82, 46, 6.2], ['Malik’s phone', 'Malik Osei', 'phone', 'Front desk', 71, 2, .4], ['Tomasz’s laptop', 'Tomasz Wieczorkowski-Bell', 'laptop', 'Workshop', 24, 3, 1.8], ['Imogen’s laptop', 'Imogen Kerr', 'laptop', 'Meeting room', 77, 18, 3.1], ['Imogen’s phone', 'Imogen Kerr', 'phone', 'Meeting room', 64, 0, .2], ['Workshop tablet', 'Shared', 'tablet', 'Workshop', 58, 1, .6], ['Stock scanner 1', 'Shared', 'phone', 'Workshop', 49, 0, .05], ['Stock scanner 2', 'Shared', 'phone', 'Workshop', 31, 0, .04], ['Card reader', 'Shared', 'phone', 'Front desk', 88, 0, .01], ['Tomasz’s phone', 'Tomasz Wieczorkowski-Bell', 'phone', 'Workshop', 52, 4, .9], ['Printer, ground floor', 'Shared', 'printer', 'Switch, port 12', 0, 0, .4], ['Meeting room screen', 'Shared', 'screen', 'Switch, port 17', 0, 12, 3.3], ['File storage', 'Shared', 'disk', 'Switch, port 21', 0, 85, 64.8]]
+    .map((x, i) => ({ id: i, n: x[0], who: x[1], k: x[2], ap: x[3], sig: x[4], now: x[5], gb: x[6], st: 'online', ip: `192.168.20.${31 + i * 3}`, mac: `3c:5a:${(18 + i * 7).toString(16)}:0e:${(160 + i).toString(16)}:${(64 + i * 11).toString(16)}` })).concat([['Priya’s phone', 'Priya Raghunathan', 'phone', 'yesterday, 5:48 pm'], ['Old reception laptop', 'Shared', 'laptop', '3 November']].map((x, i) => ({ id: 20 + i, n: x[0], who: x[1], k: x[2], last: x[3], ap: 'Front desk', sig: 0, now: 0, gb: 0, st: 'offline', ip: `192.168.20.${90 + i}`, mac: `3c:5a:7f:0e:b${i}:21` })), [{ id: 30, n: 'Unknown phone', who: 'Blocked by Malik, 14 December', k: 'phone', st: 'blocked', ap: '', sig: 0, now: 0, gb: 0, last: '14 December', ip: '', mac: 'd6:11:9c:40:7e:02' }]);
+  let D, tab, q, sort, fresh, cur, lost; const word = (s) => s >= 60 ? 'Strong' : s >= 35 ? 'Fair' : 'Weak', wifi = (d) => !d.ap.startsWith('Switch');
+  const signal = (d) => d.st !== 'online' ? '' : !wifi(d) ? '<span class="ui-muted">Cable</span>' : `<span class="ui-num${d.sig < 35 ? ' warnc' : ''}"><span class="bars" aria-hidden="true">${[5, 8, 11, 14].map((h, i) => `<i class="${d.sig > [0, 34, 47, 69][i] ? 'on' : ''}" style="height:${h}px"></i>`).join('')}</span>${word(d.sig)}</span>`;
+  const COLS = [['n', 'Device'], ['sig', 'Signal'], ['ap', 'Connected to'], ['now', 'Now', 1], ['gb', 'Today', 1]];
+  function draw() {
+    const count = (s) => D.filter((d) => d.st === s).length, on = D.filter((d) => d.st === 'online'), weak = on.filter((d) => wifi(d) && d.sig < 35).length;
+    $('#sub').innerHTML = `${count('online')} online${weak ? `, <span class="warnc">${weak} with a weak signal</span>` : ''}`; $('#lost').hidden = !lost; $('#new').hidden = !fresh;
+    if (fresh && !$('#new').innerHTML) $('#new').innerHTML = `${kind('unknown')}<div><h2 id="nh">A new phone joined at 9:41 am</h2><p>Nobody has given it a name. It is near the workshop.</p></div><button class="ui-btn" data-new="block">Block</button><button class="ui-btn ui-btn--primary" data-new="keep">Name and keep</button>`;
+    $$('#new button').forEach((b) => { b.disabled = lost; });
+    $('#tab').innerHTML = ['online', 'offline', 'blocked'].map((s) => `<button type="button" data-value="${s}" aria-pressed="${tab === s}">${s[0].toUpperCase() + s.slice(1)} ${count(s)}</button>`).join('');
+    const l = D.filter((d) => d.st === tab && ui.matches(`${d.n} ${d.who} ${d.ip} ${d.mac} ${d.ap}`, q)).sort((a, b) => { const [k, dir] = sort; return (typeof a[k] === 'string' ? a[k].localeCompare(b[k]) : a[k] - b[k]) * dir || a.id - b.id; });
+    $('#hd').innerHTML = tab === 'online' ? COLS.map(([k, t, n]) => `<th${n ? ' class="is-num"' : ''} aria-sort="${sort[0] !== k ? 'none' : sort[1] > 0 ? 'ascending' : 'descending'}"><button class="ui-sort" data-k="${k}">${t}${ui.icon(sort[0] === k && sort[1] > 0 ? 'arrow-up' : 'arrow-down')}</button></th>`).join('') : `<th>Device</th><th>${tab === 'offline' ? 'Last seen' : 'Blocked since'}</th><th></th>`;
+    $('#rows').innerHTML = l.map((d) => `<tr data-id="${d.id}"><td data-m="title"><button class="open" type="button" data-open="${d.id}">${kind(d.k)}<span class="ui-two"><span>${ui.mark(d.n, q)}</span><small>${ui.mark(d.who, q)}</small></span></button></td>${tab === 'online' ? `<td data-m="end">${signal(d)}</td><td data-m="meta">${esc(d.ap)}</td><td class="is-num">${d.now ? `${d.now} Mbit/s` : '<span class="ui-muted">quiet</span>'}</td><td class="is-num" data-m="meta-end">${gb(d.gb)}</td>` : `<td data-m="meta">${d.last}</td><td class="is-num" data-m="end">${tab === 'blocked' ? `<button class="ui-btn ui-btn--sm" data-un="${d.id}"${lost ? ' disabled' : ''}>Unblock</button>` : ''}</td>`}</tr>`).join('');
+    $('.ui-tablewrap').hidden = !l.length; const e = $('#none'); e.hidden = !!l.length; if (!l.length) e.innerHTML = q ? `<h3>No ${tab} device fits “${esc(q)}”</h3><div class="ui-empty__actions"><button class="ui-btn" id="clear">Clear the search</button></div>` : `<h3>${tab === 'blocked' ? 'Nothing is blocked' : 'Nothing here'}</h3><p>${tab === 'blocked' ? 'A blocked device cannot join again, even with the right password.' : ''}</p>`;
+  }
+  /* 24 hours of signal: office hours only, so night is empty. A device that moved shows where it was. */
+  const hist = (d) => Array.from({ length: 24 }, (_, h) => { const t = (h + 10) % 24; if (t < 8 && t > -1 || t > 17) return 0; const s = d.sig + ((d.id * 13 + h * 29) % 17) - 8; return d.id === 2 && h < 23 ? 74 + (h * 11 % 9) : Math.max(12, Math.min(98, s)); });
+  function open(id) {
+    const d = cur = D.find((x) => x.id === id); if (!d) return; const on = d.st === 'online', w = on && wifi(d), weak = w && d.sig < 35; $('#dt').textContent = d.n;
+    $('#body').innerHTML = `${weak ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Weak signal since 9:20 am</p><p>${d.id === 2 ? 'It moved to the workshop. At the front desk it was strong.' : 'It is far from the access point.'}</p></div></div>` : ''}
+      <form class="ui-field" id="nf"><label class="ui-label" for="nn">Name</label><div class="name"><input class="ui-input" id="nn" value="${esc(d.n)}" maxlength="60" autocomplete="off"><button class="ui-btn ui-btn--lg" type="submit">Rename</button></div></form>
+      ${w ? `<div><h3>Signal, last 24 hours</h3><div class="hours" role="img" aria-label="${weak ? 'Strong during yesterday, weak since 9:20 am' : `${word(d.sig)} during office hours, away at night`}">${hist(d).map((s) => `<i class="${!s ? 'z' : s < 35 ? 'w' : ''}" style="height:${s}%"></i>`).join('')}</div><div class="ends"><span>10 am yesterday</span><span>now</span></div></div>` : ''}
+      ${on ? `<div><h3>Today</h3><ol class="ui-timeline">${d.id === 2 ? '<li class="is-now"><b>Moved to Workshop, weak</b><time>9:20 am</time></li><li class="is-done"><span>Joined at Front desk, strong</span><time>8:04 am</time></li>' : `<li class="is-now"><b>${w ? `Joined at ${esc(d.ap)}, ${word(d.sig).toLowerCase()}` : `Plugged into the ${esc(d.ap.toLowerCase())}`}</b><time>${w ? `8:${String(10 + d.id * 3).padStart(2, '0')} am` : 'since 2 November'}</time></li>`}</ol></div>` : ''}
+      <dl class="ui-dl ui-dl--rows"><div><dt>Used by</dt><dd>${esc(d.who)}</dd></div>${on ? `<div><dt>Used today</dt><dd class="ui-num">${gb(d.gb)}</dd></div>` : `<div><dt>${d.st === 'blocked' ? 'Blocked since' : 'Last seen'}</dt><dd>${d.last}</dd></div>`}${d.ip ? `<div><dt>Address</dt><dd class="ui-num">${d.ip}</dd></div>` : ''}<div><dt>Hardware address</dt><dd class="ui-num">${d.mac}</dd></div></dl>`;
+    $('#foot').innerHTML = d.st === 'blocked' ? '<button class="ui-btn" data-act="unblock">Unblock</button>' : `<button class="ui-btn ui-btn--danger-quiet is-start" data-act="block">Block</button>${w ? '<button class="ui-btn" data-act="kick">Reconnect</button>' : ''}`; $$('#foot button').forEach((b) => { b.disabled = lost; });
+    if (!$('#dev').open) ui.open('dev', $(`[data-open="${id}"]`));
+  }
+  const move = (d, st, text) => { const was = { st: d.st, last: d.last }; d.st = st; if (st === 'blocked') d.last = 'today, 9:46 am'; draw(); ui.toast(text, { action: 'Undo', ms: 10000, onAction() { Object.assign(d, was); draw(); ($(`[data-open="${d.id}"]`) || $('#tab [aria-pressed="true"]')).focus(); } }); };
+  const block = (d) => move(d, 'blocked', `${d.n} is blocked. It cannot join again.`), unblock = (d) => move(d, d.ap ? 'online' : 'offline', `${d.n} may join again.`);
+  $('#rows').addEventListener('click', (e) => { const u = e.target.closest('[data-un]'); if (u) { unblock(D.find((d) => d.id === +u.dataset.un)); return $('#tab [aria-pressed="true"]').focus(); } const r = e.target.closest('tr'); if (r) open(+r.dataset.id); });
+  $('#hd').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; sort = sort[0] === k ? [k, -sort[1]] : [k, k === 'gb' || k === 'now' ? -1 : 1]; draw(); $(`[data-k="${k}"]`).focus(); });
+  $('#tab').addEventListener('ui:change', (e) => { const v = e.detail.value; queueMicrotask(() => { tab = v; draw(); $(`#tab [data-value="${v}"]`).focus(); }); }); $('#q').addEventListener('input', (e) => { q = e.target.value.trim(); draw(); }); $('#none').addEventListener('click', (e) => { if (e.target.id === 'clear') { q = $('#q').value = ''; draw(); $('#q').focus(); } });
+  $('#new').addEventListener('click', (e) => { const w = e.target.closest('[data-new]')?.dataset.new; if (!w) return; const d = { id: 40, n: 'New phone', who: 'No person yet', k: 'phone', ap: 'Workshop', sig: 44, now: 1, gb: .03, st: 'online', ip: '192.168.20.112', mac: '9a:40:c2:5d:13:e8' }; D.push(d); fresh = false; if (w === 'block') { d.n = 'Unknown phone'; d.who = 'Blocked by you'; d.st = 'blocked'; d.last = 'today, 9:46 am'; draw(); ui.toast('The new phone is blocked. It cannot join again.', { action: 'Undo', ms: 10000, onAction() { D.pop(); fresh = true; draw(); } }); $('#tab [aria-pressed="true"]').focus(); } else { tab = 'online'; q = $('#q').value = ''; draw(); open(40); $('#nn').select(); } });
+  $('#dev').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#nn').value.trim(); if (!v) return $('#nn').focus(); const old = cur.n; cur.n = v; $('#dt').textContent = v; draw(); ui.close('dev'); if (v !== old) ui.toast(`Renamed to ${v}.`); });
+  $('#foot').addEventListener('click', (e) => { const a = e.target.closest('[data-act]')?.dataset.act; if (!a) return; ui.close('dev'); if (a === 'block') block(cur); else if (a === 'unblock') unblock(cur); else ui.toast(`${cur.n} was asked to join again. That takes about 10 seconds.`); });
+  $('#retry').addEventListener('click', (e) => { const b = e.currentTarget; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); lost = false; draw(); ui.toast('The router answers again.', { kind: 'good' }); $('#q').focus(); }, 900); });
+  document.addEventListener('ui:state', () => { const s = ui.state; D = make(); tab = s === 'blocked' ? 'blocked' : 'online'; q = s === 'nothing-found' ? 'fridge' : ''; $('#q').value = q; sort = ['gb', -1]; fresh = s !== 'router-lost'; lost = s === 'router-lost'; draw(); if (s === 'device-open') queueMicrotask(() => open(2)); });
+</script>
+</body>
+</html>

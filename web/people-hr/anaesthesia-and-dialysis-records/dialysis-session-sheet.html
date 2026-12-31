@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dialysis session sheet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-8); display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-4); min-width: 0; } .stack > * { min-width: 0; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3) var(--sp-6); } .top > * { min-width: 0; }
+.bad { color: var(--bad); } .n { font-variant-numeric: tabular-nums; }
+.foot { padding: var(--sp-6) var(--sp-4) var(--sp-8); text-align: center; color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4); gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 1000px; }
+.part { border-top: 2px solid var(--text); padding-top: var(--sp-4); display: grid; gap: var(--sp-5); } .part.shut { border-top: 1px solid var(--line-press); } .part > * { min-width: 0; }
+.ph { display: grid; grid-template-columns: 90px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: baseline; } .ph .sum { font-variant-numeric: tabular-nums; }
+.calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6) var(--sp-10); align-items: start; }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin: 0; }
+.res { background: var(--surface-2); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-2); } .res.over { background: color-mix(in oklab, var(--bad) 10%, var(--surface)); }
+.fs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); } .fs.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.set { display: grid; grid-template-columns: minmax(0, 1.4fr) 110px 150px minmax(0, 1.2fr); gap: var(--sp-2) var(--sp-4); align-items: center; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); } .set.hd { color: var(--text-muted); font-size: var(--fs-13); } .set b { font-weight: var(--fw-strong); }
+.chk th, .chk td { white-space: nowrap; } .chk td.low { color: var(--bad); font-weight: var(--fw-strong); }
+.next { display: grid; gap: var(--sp-4); background: var(--surface-2); border-radius: var(--r-lg); padding: var(--sp-5); } .next > * { min-width: 0; }
+.left { text-align: right; } .fluid { display: grid; gap: var(--sp-2); }
+@media (max-width: 640px) { .ph { grid-template-columns: minmax(0, 1fr) auto; } .ph .sum { grid-column: 1 / 3; grid-row: 2; } .calc { grid-template-columns: minmax(0, 1fr); } .fs.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } .set { grid-template-columns: minmax(0, 1fr) 120px; } .set.hd { display: none; } .set > :nth-child(2) { grid-column: 1; grid-row: 2; font-size: var(--fs-13); color: var(--text-muted); } .set > :nth-child(3) { grid-column: 2; grid-row: 1 / 3; } .set > :nth-child(4) { grid-column: 1 / 3; } .set > :nth-child(4):empty { display: none; } .left { text-align: left; } .res, .next { padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1 class="h1">Ruth Adeyemi-Clarke</h1><p class="quiet">Chair 4, Monday morning. Target weight 69.2 kg. Fistula, left arm</p></div><div class="left" id="left"></div></header>
+  <section class="part" id="p0"></section><section class="part" id="p1"></section><section class="part" id="p2"></section>
+</main>
+<footer class="foot">Example data, not medical advice.</footer>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+/* times are minutes after midnight, so that every option counts the same way */
+const tm = (m, short) => { const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')}${short ? '' : h < 12 ? ' am' : ' pm'}`; };
+const readTime = (t, near) => { const x = String(t).trim().match(/^(\d{1,2})[:. ]?(\d{2})\s*(am|pm|a|p)?$/i); if (!x || +x[2] > 59 || +x[1] > 23) return NaN; let h = +x[1]; if (x[3]) h = h % 12 + (/^p/i.test(x[3]) ? 12 : 0); else if (h < 12 && Math.abs((h + 12) * 60 + +x[2] - near) < Math.abs(h * 60 + +x[2] - near)) h += 12; return h * 60 + +x[2]; };
+const num = (t) => { const s = String(t).trim().replace(',', '.'); return s === '' ? NaN : Number(s); };
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+/* ---- this option ---- */
+/* most fluid an hour: 2.0 L, as in the policy named in the sources */
+const TARGET = 69.2, MAX = 2, LOW = 100;
+const P = { w: '71.8', extra: '0.4', h: '4', bp: '142/78', pulse: '76', temp: '36.4' };
+const SET = [['Blood flow', 'mL/min', 300], ['Dialysate flow', 'mL/min', 500], ['Potassium in the dialysate', 'mmol/L', 2], ['Dialysate temperature', '°C', 36], ['Conductivity', 'mS/cm', 14]].map(([n, u, o]) => ({ n, u, o, v: String(o), why: '' }));
+let checks = [[455, 142, 78, 76, 300, -170, 150, 0.1, 'Lan Pham'], [515, 134, 74, 78, 300, -175, 155, 0.8, 'Lan Pham'], [575, 126, 70, 80, 300, -180, 160, 1.5, 'Lan Pham']];
+const START = 455; let leave = 0, phase = 1, open = 1, A = { w: '', s: '', d: '' }, ended = false, NOW = 636;
+if (['before', 'too-much-fluid', 'different-setting'].includes(S)) { phase = open = 0; checks = []; NOW = 450; if (S === 'before') P.w = ''; if (S === 'too-much-fluid') P.w = '77.4'; if (S === 'different-setting') SET[0].v = '250'; }
+if (S === 'after') { phase = open = 2; checks.push([635, 118, 68, 82, 300, -180, 165, 2.3, 'Lan Pham'], [694, 116, 66, 82, 300, -185, 165, 3, 'Lan Pham']); NOW = 700; }
+const goal = () => { const w = num(P.w), e = num(P.extra) || 0, h = num(P.h); if (!(w > 25 && w < 250)) return null; const L = Math.max(0, w - TARGET + e - leave); return { L, h, r: L / h, need: Math.ceil(L / MAX * 2) / 2 }; };
+const f1 = (n) => n.toFixed(1), inp = (id, l, v, u, h = '') => `<div class="ui-field"><label class="ui-label" for="${id}">${l}</label><div class="ui-control"><input class="ui-input ui-input--num" id="${id}" value="${esc(v)}" autocomplete="off" inputmode="${id === 'bp' ? 'text' : 'decimal'}">${u ? `<span class="ui-control__affix">${u}</span>` : ''}</div>${h}</div>`;
+const head = (i, t, sum) => `<div class="ph"><h2 class="h2">${t}</h2><span class="sum${open === i ? ' quiet' : ''}">${sum}</span>${i < phase || (i === phase && open !== i) || ended ? `<button class="ui-btn ui-btn--sm" data-open="${i}" aria-expanded="${open === i}">${open === i ? 'Close' : 'Show'}</button>` : '<span></span>'}</div>`;
+function calc() { const g = goal(), o = $('res'); if (!o) return; const over = g && g.r > MAX + .001; o.className = `res${over ? ' over' : ''}`;
+  o.innerHTML = !g ? '<p class="p">Weigh her first. The fluid to take off is worked out from it.</p>' : `<p class="p">Take off</p><p class="big">${f1(g.L)} L</p><p class="p n">${f1(num(P.w))} kg now, less ${TARGET} kg target${num(P.extra) ? `, plus ${f1(num(P.extra))} L to drink and rinse` : ''}${leave ? `, less ${f1(leave)} L left for next time` : ''}</p><p class="p n${over ? ' bad' : ''}"><b>${g.r.toFixed(2)} L an hour.</b> ${over ? `More than ${f1(MAX)} L an hour is not allowed here.` : ''}</p>${over ? `<div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--sm" id="longer">Make it ${g.need} hours</button><button class="ui-btn ui-btn--sm" id="less">Take ${f1(MAX * g.h)} L, tell the doctor</button></div>` : ''}`; }
+const gap = (s) => { const v = num(s.v); return s.v.trim() === '' || Number.isNaN(v) ? 'empty' : s.n === 'Conductivity' ? Math.abs(v - s.o) / s.o > .05 : v !== s.o; };
+const setNote = (s, i) => { const g = gap(s); return g === 'empty' ? '<span class="quiet">Not read yet</span>' : g ? `<input class="ui-input ui-input--sm" data-why="${i}" value="${esc(s.why)}" placeholder="Why not as ordered?" aria-label="Why is ${esc(s.n)} not as ordered?">` : ''; };
+function draw() {
+  const g = goal(), l = checks.at(-1), end = START + num(P.h) * 60;
+  $('left').innerHTML = phase === 0 ? '<b>Not started</b>' : ended ? '<b>Finished</b>' : phase === 1 ? `<b class="n" style="font-size:20px">${end - NOW > 60 ? `${Math.floor((end - NOW) / 60)} h ` : ''}${(end - NOW) % 60 || 60} min left</b><p class="quiet">Ends at ${tm(end)}</p>` : '<b>Blood given back</b>';
+  $('p0').className = `part${open === 0 ? '' : ' shut'}`; $('p0').innerHTML = head(0, 'Before', open === 0 ? '' : `${f1(num(P.w))} kg, take off <b>${f1(g.L)} L</b> in ${P.h} hours, blood pressure ${esc(P.bp)}`) + (open !== 0 ? '' : `<div class="calc"><div class="stack">${inp('w', 'Weight now', P.w, 'kg')}<div class="fs">${inp('extra', 'Drinks and rinse', P.extra, 'L')}${inp('h', 'Length', P.h, 'hours')}</div><div class="fs">${inp('bp', 'Blood pressure, sitting', P.bp, '')}${inp('pulse', 'Pulse', P.pulse, '')}</div></div><div id="res" class="res" role="status"></div></div>
+    <div><h3 class="h2" style="margin-bottom:8px">Machine settings</h3><div class="set hd"><span>Setting</span><span>Ordered</span><span>On the machine</span><span></span></div>${SET.map((s, i) => `<div class="set"><span>${s.n}</span><span class="n">${s.o} ${s.u}</span><div class="ui-control ui-control--sm"><input class="ui-input ui-input--num" data-set="${i}" value="${esc(s.v)}" inputmode="decimal" autocomplete="off" aria-label="${s.n} on the machine"><span class="ui-control__affix">${s.u}</span></div><span id="n${i}">${setNote(s, i)}</span></div>`).join('')}</div>
+    <div class="stack"><p class="ui-error" id="e0" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p>${phase === 0 ? '<div><button class="ui-btn ui-btn--primary" id="start">Start session</button></div>' : ''}</div>`); calc();
+  $('p1').className = `part${open === 1 ? '' : ' shut'}`; const step = l?.[1] < LOW ? 5 : 60, late = NOW - ((l?.[0] ?? NOW) + step), nextAt = l ? l[0] + step : START;
+  $('p1').innerHTML = head(1, 'During', phase < 1 ? '<span class="ui-muted">A check every hour</span>' : open === 1 ? '' : `${plural(checks.length, 'check')}, lowest blood pressure ${Math.min(...checks.map((c) => c[1]))}, <b>${f1(l[7])} L</b> taken off`) + (open !== 1 ? '' : `<div class="fluid"><div class="ui-spread"><span class="p n"><b style="font-size:20px">${f1(l?.[7] ?? 0)} of ${f1(g.L)} L</b> taken off</span></div><progress class="ui-progress ui-progress--thick" max="${g.L}" value="${l?.[7] ?? 0}" aria-label="Fluid taken off"></progress></div>
+    ${phase === 1 ? `<form class="next" id="nf"><h3 class="h2">${checks.length ? `Check of ${tm(nextAt)}` : 'First check, right after the start'} ${late > 4 && checks.length ? `<span class="ui-badge ui-badge--warn">${late} min late</span>` : ''}</h3><div class="fs four">${inp('cs', 'Upper pressure', '', '')}${inp('cd', 'Lower pressure', '', '')}${inp('cp', 'Pulse', '', '')}${inp('cu', 'Fluid off', '', 'L')}${inp('cb', 'Blood flow', l?.[4] ?? 300, '')}${inp('ca', 'Arterial pressure', '', '')}${inp('cv', 'Venous pressure', '', '')}</div><label class="ui-choice"><input class="ui-check" type="checkbox" id="acc"><span>Needles and lines seen, dry and firm</span></label><p class="ui-error" id="e1" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary">Save check</button><button type="button" class="ui-btn" id="endit">End session</button></div></form>` : ''}
+    ${checks.length ? `<div class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="Checks so far"><table class="ui-table ui-table--compact chk"><thead><tr><th class="is-pin">Time</th><th class="is-num">Blood pressure</th><th class="is-num">Pulse</th><th class="is-num">Fluid off</th><th class="is-num">Blood flow</th><th class="is-num">Arterial</th><th class="is-num">Venous</th><th>By</th></tr></thead><tbody>${[...checks].reverse().map((c) => `<tr><td class="is-pin n">${tm(c[0])}</td><td class="is-num${c[1] < LOW ? ' low' : ''}">${c[1]}/${c[2]}</td><td class="is-num">${c[3]}</td><td class="is-num">${f1(c[7])} L</td><td class="is-num">${c[4]}</td><td class="is-num">${ui.money(c[5], '').replace('.00', '')}</td><td class="is-num">${c[6]}</td><td>${c[8]}</td></tr>`).join('')}</tbody></table></div>` : ''}`);
+  const aw = num(A.w); $('p2').className = `part${open === 2 ? '' : ' shut'}`; $('p2').innerHTML = head(2, 'After', phase < 2 ? '<span class="ui-muted">Weight and blood pressure once more</span>' : open === 2 ? '' : `${f1(aw)} kg, <b>${f1(num(P.w) - aw)} kg lost</b>, blood pressure ${A.s}/${A.d}`) + (open !== 2 ? '' : `<div class="calc"><form class="stack" id="af">${inp('aw', 'Weight after', A.w, 'kg')}<div class="fs">${inp('as', 'Upper pressure, sitting', A.s, '')}${inp('ad', 'Lower pressure', A.d, '')}</div><p class="ui-error" id="e2" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p>${ended ? '' : '<div><button class="ui-btn ui-btn--primary">Finish and sign</button></div>'}</form><div class="res" id="ares" role="status"></div></div>`); after();
+  ui.enhance(document.body);
+}
+function after() { const o = $('ares'); if (!o) return; const w = num(A.w), b = num(P.w), took = checks.at(-1)[7], lost = b - w, expect = took - num(P.extra), odd = Math.abs(lost - expect) > .5; if (!(w > 25)) { o.innerHTML = `<p class="p">The machine took off <b class="n">${f1(took)} L</b>. With ${f1(num(P.extra))} L given back or drunk, expect about <b class="n">${f1(b - expect)} kg</b>.</p>`; return; }
+  o.innerHTML = `<p class="p">Lost</p><p class="big">${f1(lost)} kg</p><p class="p n">${Math.abs(w - TARGET) < .05 ? 'Exactly the target weight' : `${f1(Math.abs(w - TARGET))} kg ${w > TARGET ? 'above' : 'below'} the target weight`}</p>${odd ? `<p class="p bad"><b>Weigh again.</b> The machine took off ${f1(took)} L, so about ${f1(b - expect)} kg was expected.</p>` : ''}`; }
+const bad = (id, t, focus) => { $(id).hidden = false; $(id).lastElementChild.textContent = t; $(focus)?.focus(); };
+document.addEventListener('input', (e) => { const t = e.target; if (t.id in P) { P[t.id] = t.value; if (t.id === 'w' || t.id === 'h') leave = 0; calc(); } if (t.dataset.set) { const s = SET[t.dataset.set], was = String(gap(s)); s.v = t.value; if (was !== String(gap(s))) $(`n${t.dataset.set}`).innerHTML = setNote(s, t.dataset.set); } if (t.dataset.why) SET[t.dataset.why].why = t.value; if (t.id === 'aw') { A.w = t.value; after(); } if (t.id === 'as') A.s = t.value; if (t.id === 'ad') A.d = t.value; });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.open) { const i = +b.dataset.open; open = open === i ? (ended ? -1 : phase) : i; if (!ended && b.textContent === 'Close') open = phase; draw(); document.querySelector(`[data-open="${i}"]`)?.focus(); }
+  if (b.id === 'longer') { P.h = String(goal().need); $('h').value = P.h; calc(); $('h').focus(); }
+  if (b.id === 'less') { const g = goal(); leave = +(leave + g.L - MAX * g.h).toFixed(2); calc(); $('w').focus(); ui.toast(`Dr Ferreira is told that ${f1(leave)} L stays in`, { action: 'Undo', onAction() { leave = 0; calc(); } }); }
+  if (b.id === 'start') { const g = goal(); if (!g) return bad('e0', 'Type the weight', 'w'); if (!(g.h >= 1 && g.h <= 10)) return bad('e0', 'Type the length in hours, 1 to 10', 'h'); if (g.r > MAX + .001) return bad('e0', `More than ${f1(MAX)} L an hour. Make the session longer or take off less`, 'h'); if (!/^\d{2,3}\s*\/\s*\d{2,3}$/.test(P.bp.trim())) return bad('e0', 'Type the blood pressure like 142/78', 'bp'); const i = SET.findIndex((s) => gap(s) === 'empty' || (gap(s) && !s.why.trim())); if (i >= 0) { bad('e0', gap(SET[i]) === 'empty' ? `Read ${SET[i].n.toLowerCase()} from the machine` : `${SET[i].n} is not as ordered. Set it to ${SET[i].o}, or say why`); return (document.querySelector(`[data-why="${i}"]`) ?? document.querySelector(`[data-set="${i}"]`)).focus(); } phase = open = 1; NOW = START; draw(); ui.settle($('p1')); $('cs').focus(); ui.say('Session started'); }
+  if (b.id === 'endit') { if (!checks.length) return bad('e1', 'Save the first check before you end', 'cs'); phase = open = 2; draw(); ui.settle($('p2')); $('aw').focus(); ui.toast('Session ended', { action: 'Undo', onAction() { phase = open = 1; ended = false; draw(); } }); }
+});
+document.addEventListener('submit', (e) => { e.preventDefault();
+  if (e.target.id === 'nf') { const [s, d, p, u, b, a, v] = ['cs', 'cd', 'cp', 'cu', 'cb', 'ca', 'cv'].map((x) => num($(x).value.replace('−', '-'))), prev = checks.at(-1)?.[7] ?? 0; if (!(s > d && d > 20 && s < 280)) return bad('e1', 'Type both pressures, the upper one higher', 'cs'); if (!(p > 20 && p < 250)) return bad('e1', 'Type the pulse', 'cp'); if (!(u >= prev && u < 8)) return bad('e1', `Fluid off cannot be less than ${f1(prev)} L, the check before`, 'cu'); if (Number.isNaN(a) || Number.isNaN(v)) return bad('e1', 'Read both line pressures from the machine', Number.isNaN(a) ? 'ca' : 'cv'); if (!$('acc').checked) return bad('e1', 'Look at the needles and lines, then tick the box', 'acc');
+    const at = checks.length ? NOW : START; checks.push([at, s, d, p, b, -Math.abs(a), v, u, 'Imogen Kerr']); NOW = at + (checks.length > 1 ? 1 : 0); draw(); $('p1').querySelector('h2').tabIndex = -1; ui.toast(s < LOW ? `Saved. ${s}/${d} is low: check again in 5 minutes` : `Check saved. Next at ${tm(at + 60)}`, { kind: s < LOW ? 'warn' : 'good', action: 'Undo', onAction() { checks.pop(); draw(); } }); }
+  if (e.target.id === 'af') { if (!(num(A.w) > 25 && num(A.w) < 250)) return bad('e2', 'Type the weight after', 'aw'); if (!(num(A.s) > num(A.d) && num(A.d) > 20)) return bad('e2', 'Type both pressures, the upper one higher', 'as'); ended = true; open = -1; draw(); ui.toast('Session signed by Imogen Kerr', { action: 'Undo', onAction() { ended = false; open = 2; draw(); } }); }
+});
+draw();
+</script>
+</body>
+</html>

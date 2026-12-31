@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vertical timeline beside the video</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { padding: 24px; background: var(--bg); }
+  .cam { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .view { position: relative; aspect-ratio: 16 / 9; background: var(--strong); overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .view > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .view:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .chip { position: absolute; z-index: 1; padding: 4px 10px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; pointer-events: none; max-width: calc(100% - 24px); }
+  .chip--name { left: 12px; top: 12px; } .chip--time { right: 12px; top: 12px; }
+  .thumb { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r-sm); background: var(--strong); }
+  .msg { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 8px; padding: 16px; text-align: center; background: var(--surface-2); } .msg[hidden] { display: none; } .msg p { margin: 0; max-width: 380px; }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .cam { border: 0; border-radius: 0; } }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; } .left { min-width: 0; } .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 14px 24px; } .bar h1 { flex: 1 1 200px; margin: 0; min-width: 0; font-size: var(--fs-20); line-height: var(--lh-20); } .bar h1 small { display: block; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-regular); color: var(--text-muted); }
+  .right { position: relative; border-left: 1px solid var(--line); min-width: 0; } .strip { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; } .strip:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; } .in { position: relative; } .rail { position: absolute; left: 76px; width: 2px; background: var(--border); top: 0; bottom: 0; }
+  .hr { position: absolute; left: 0; width: 64px; text-align: right; transform: translateY(-50%); font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .card { position: absolute; left: 72px; right: 12px; display: grid; grid-template-columns: 10px 104px minmax(0, 1fr); gap: 10px; align-items: center; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border-radius: var(--r-md); } .card i { align-self: stretch; width: 10px; border-radius: 5px; background: var(--text-muted); } .card--person i { background: var(--accent); } .card--vehicle i { background: var(--text); } .card span { min-width: 0; font-size: var(--fs-13); line-height: 18px; } .card b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-weight: var(--fw-medium); } .card small { font-size: var(--fs-12); color: var(--text-muted); font-variant-numeric: tabular-nums; } .card:hover { background: var(--wash-1); }
+  .needle { position: absolute; left: 0; width: 84px; top: 200px; height: 0; border-top: 2px solid var(--bad); pointer-events: none; z-index: 2; } .needle b { position: absolute; left: 6px; top: -13px; padding: 2px 7px; border-radius: var(--r-sm); background: var(--bad); color: var(--surface); font-size: var(--fs-12); line-height: 20px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 859px) { .two { display: flex; flex-direction: column; height: 100dvh; min-height: 560px; } .bar { padding: 12px 16px; } .bar h1 { flex-basis: 180px; } .right { flex: 1; border-left: 0; border-top: 1px solid var(--line); } .needle { top: 110px; } }
+</style>
+</head>
+<body>
+<main class="cam"><div class="two">
+  <div class="left"><div class="view"><canvas id="pic" role="img" aria-label="Loading dock"></canvas><span class="chip chip--name">Loading dock</span><span class="chip chip--time" id="time"></span></div>
+    <div class="bar"><h1 id="what"></h1><span class="ui-row"><button class="ui-btn ui-btn--primary" id="play" type="button"></button><button class="ui-btn" id="live" type="button">Live</button><button class="ui-btn ui-btn--icon" type="button" data-ui-menu="kinds" aria-label="Show only"><i data-ui-icon="filter"></i></button></span></div></div>
+  <div class="right"><div class="strip" id="strip" tabindex="0" role="region" aria-label="Timeline, newest at the top. Scroll to go back in time"><div class="in" id="in"></div></div><div class="needle" aria-hidden="true"><b id="mini"></b></div></div>
+</div>
+<div class="ui-menu" id="kinds" popover><button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-k="all"><i data-ui-icon="check"></i><span>Everything</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-k="person"><i data-ui-icon="check"></i><span>People</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-k="vehicle"><i data-ui-icon="check"></i><span>Vehicles</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-k="animal"><i data-ui-icon="check"></i><span>Animals</span></button></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, ease = (t) => t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
+/* Time is counted in seconds from Sunday 27 December, 6 pm. Now is Monday, 9:12 am. */
+const H = 3600, NOW = 15.2 * H, FROM = 18 * H;
+const clock = (s, sec = false) => { const t = Math.floor(s + FROM) % 86400, h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60; return `${h % 12 || 12}:${String(m).padStart(2, '0')}${sec ? ':' + String(t % 60).padStart(2, '0') : ''} ${h < 12 ? 'am' : 'pm'}`; };
+const day = (s) => s + FROM >= 86400 ? 'Today' : 'Yesterday', long = (s) => s < 60 ? `${Math.round(s)} s` : s < H ? `${Math.floor(s / 60)} min${s % 60 >= 5 && s < 600 ? ` ${Math.round(s % 60)} s` : ''}` : `${Math.floor(s / H)} h ${Math.round(s % H / 60)} min`;
+/* One yard, 3200 by 1200, seen by four cameras. Each camera is a frame on it: middle x, middle y, width. */
+const CAMS = { gate: ['Front gate', 470, 640, 1000], dock: ['Loading dock', 1330, 600, 940], door: ['Back door', 1900, 610, 620], park: ['Car park', 2660, 660, 1020] };
+/* What the cameras saw. x: where it comes from, where it stops, where it goes. y: where the feet are. */
+const EV = [
+  { id: 1, cam: 'gate', at: .2 * H, len: 24, kind: 'vehicle', what: 'Car drives out', x: [900, 400, -260], y: 860, look: 'car', c: 1 },
+  { id: 2, cam: 'dock', at: 1.35 * H, len: 16, kind: 'person', what: 'Person walks past', x: [800, 1330, 1860], y: 800, look: 'person', c: 2 },
+  { id: 3, cam: 'park', at: 2.1 * H, len: 38, kind: 'person', what: 'Person with a dog', x: [3260, 2650, 2050], y: 930, look: 'dogwalk', c: 1 },
+  { id: 4, cam: 'gate', at: 3.43 * H, len: 42, kind: 'vehicle', what: 'Car stops at the gate and leaves', x: [-260, 420, -260], y: 860, look: 'car', c: 0 },
+  { id: 5, cam: 'dock', at: 5.05 * H, len: 14, kind: 'animal', what: 'Cat', x: [1880, 1300, 800], y: 790, look: 'cat', c: 0 },
+  { id: 6, cam: 'dock', at: 8.235 * H, len: 80, kind: 'person', what: 'Person tries roller door 2', x: [800, 1290, 1880], y: 745, look: 'person', c: 0, key: true },
+  { id: 7, cam: 'door', at: 8.27 * H, len: 46, kind: 'person', what: 'Person at the back door', x: [1560, 1850, 2260], y: 745, look: 'person', c: 0, key: true },
+  { id: 8, cam: 'dock', at: 10.4 * H, len: 12, kind: 'motion', what: 'Movement, nobody seen', look: 'none' },
+  { id: 9, cam: 'gate', at: 11.8 * H, len: 55, kind: 'vehicle', what: 'Van waits at the gate', x: [-300, 420, 1000], y: 860, look: 'van', c: 1 },
+  { id: 10, cam: 'dock', at: 12.08 * H, len: 840, kind: 'vehicle', what: 'Van unloads at door 1', x: [780, 1120, 700], y: 850, look: 'van', c: 1 },
+  { id: 11, cam: 'dock', at: 12.45 * H, len: 40, kind: 'person', what: 'Person carries boxes', x: [1250, 1420, 1250], y: 770, look: 'person', c: 1 },
+  { id: 12, cam: 'door', at: 13.52 * H, len: 18, kind: 'person', what: 'Person opens the back door', x: [2240, 1850, 1850], y: 745, look: 'person', c: 2 },
+  { id: 13, cam: 'park', at: 14.1 * H, len: 30, kind: 'vehicle', what: 'Car parks', x: [3400, 2700, 2700], y: 900, look: 'car', c: 2 },
+  { id: 14, cam: 'dock', at: 14.6 * H, len: 26, kind: 'vehicle', what: 'Forklift', x: [820, 1500, 1860], y: 820, look: 'lift', c: 0 },
+];
+const KIND = { person: ['People', 'user'], vehicle: ['Vehicles', 'truck'], animal: ['Animals', 'eye'], motion: ['Movement', 'bolt'] };
+/* The yard is a drawing made in code. Its colours belong to the picture, not to the page. light: 0 is night, 1 is day. */
+const INK = { sky0: [[17, 24, 40], [150, 186, 214]], sky1: [[44, 56, 76], [214, 226, 232]], far: [[28, 37, 54], [146, 160, 172]], wall: [[62, 72, 84], [196, 192, 182]], wall2: [[46, 55, 67], [168, 163, 152]], shut: [[84, 95, 107], [222, 222, 216]], line: [[36, 44, 55], [140, 138, 130]], floor0: [[42, 49, 58], [140, 143, 144]], floor1: [[26, 31, 39], [112, 115, 118]], paint: [[120, 128, 130], [226, 226, 218]], tree: [[24, 40, 38], [78, 108, 76]], dark: [[14, 18, 25], [44, 48, 54]], glass: [[36, 50, 66], [96, 120, 136]], sign: [[176, 188, 194], [38, 66, 84]] };
+const BODY = [[[70, 78, 92], [58, 66, 80]], [[190, 194, 196], [232, 232, 228]], [[104, 62, 56], [156, 70, 58]]], COAT = [[[26, 30, 38], [40, 44, 54]], [[176, 128, 52], [222, 158, 50]], [[70, 96, 122], [66, 104, 146]]];
+const lightAt = (s) => { const h = (s + FROM) / 3600 % 24; return h > 5 && h < 6.6 ? (h - 5) / 1.6 : h >= 6.6 && h < 19.4 ? 1 : h >= 19.4 && h < 21 ? 1 - (h - 19.4) / 1.6 : 0; };
+function yard(canvas, { cx, cy, w: span }, { light = 0, actors = [], extra } = {}) {
+  const W = canvas.clientWidth || 320, HH = canvas.clientHeight || 180, r = Math.min(2, devicePixelRatio || 1); if (canvas.width !== Math.round(W * r) || canvas.height !== Math.round(HH * r)) { canvas.width = Math.round(W * r); canvas.height = Math.round(HH * r); }
+  const g = canvas.getContext('2d'), z = W / span * r, col = (p, a = 1) => `rgb(${[0, 1, 2].map((i) => Math.round(mix(p[0][i], p[1][i], light))).join(' ')} / ${a})`, box = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); }, rr = (x, y, w, h, q, c) => { g.fillStyle = c; g.beginPath(); g.roundRect(x, y, w, h, q); g.fill(); };
+  g.setTransform(z, 0, 0, z, canvas.width / 2 - cx * z, canvas.height / 2 - cy * z); const x0 = cx - span / 2 - 5, x1 = cx + span / 2 + 5, see = (a, b) => b > x0 && a < x1;
+  let k = g.createLinearGradient(0, 0, 0, 560); k.addColorStop(0, col(INK.sky0)); k.addColorStop(1, col(INK.sky1)); box(-400, -300, 4000, 900, k);
+  [[-100, 300], [130, 380], [330, 260], [560, 360], [2080, 340], [2330, 250], [2520, 390], [2800, 300], [3060, 360]].forEach(([x, y], n) => { box(x, y, 190, 300, col(INK.far)); for (let i = 0; i < 8; i++) if ((n * 5 + i * 3) % 7 < 2) box(x + 24 + i % 4 * 40, y + 30 + (i >> 2) * 50, 14, 20, `rgb(240 206 130 / ${.75 * (1 - light)})`); });
+  k = g.createLinearGradient(0, 560, 0, 1200); k.addColorStop(0, col(INK.floor0)); k.addColorStop(1, col(INK.floor1)); box(-400, 560, 4000, 900, k);
+  /* road, gate and fence */
+  if (see(-400, 960)) { box(-400, 800, 1255, 150, col(INK.floor1)); for (let x = -380; x < 860; x += 120) box(x, 872, 60, 6, col(INK.paint, .7)); g.strokeStyle = col(INK.paint, .55); g.lineWidth = 4; g.beginPath(); for (let x = -390; x < 950; x += 26) if (x < 230 || x > 640) { g.moveTo(x, 520); g.lineTo(x, 740); } g.moveTo(-400, 530); g.lineTo(230, 530); g.moveTo(-400, 726); g.lineTo(230, 726); g.moveTo(640, 530); g.lineTo(950, 530); g.moveTo(640, 726); g.lineTo(950, 726); g.stroke(); box(222, 490, 22, 262, col(INK.dark)); box(628, 490, 22, 262, col(INK.dark)); g.strokeStyle = col(INK.paint, .9); g.lineWidth = 6; g.strokeRect(250, 540, 372, 190); g.beginPath(); g.moveTo(250, 730); g.lineTo(622, 540); g.stroke(); rr(690, 590, 46, 60, 4, col(INK.shut)); }
+  /* the warehouse */
+  if (see(930, 2060)) {
+    box(950, 230, 1090, 420, col(INK.wall)); box(935, 212, 1120, 26, col(INK.wall2)); box(950, 610, 1090, 40, col(INK.wall2)); g.strokeStyle = col(INK.wall2, .5); g.lineWidth = 2; g.beginPath(); for (let x = 980; x < 2040; x += 34) { g.moveTo(x, 240); g.lineTo(x, 610); } g.stroke();
+    g.fillStyle = col(INK.sign); g.font = '700 44px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('HARBOUR SUPPLIES', 1330, 292);
+    [1060, 1290, 1520].forEach((x, i) => { box(x - 92, 398, 184, 252, col(INK.dark)); box(x - 84, 406, 168, 244, col(INK.shut)); g.strokeStyle = col(INK.line, .5); g.lineWidth = 2; g.beginPath(); for (let y = 426; y < 648; y += 22) { g.moveTo(x - 84, y); g.lineTo(x + 84, y); } g.stroke(); g.fillStyle = col(INK.dark); g.font = '700 40px system-ui, sans-serif'; g.fillText(i + 1, x, 480); box(x - 92, 640, 184, 14, col(INK.dark)); });
+    box(1796, 446, 108, 204, col(INK.dark)); box(1803, 453, 94, 197, col(INK.wall2)); rr(1822, 476, 56, 60, 3, col(INK.glass)); rr(1880, 556, 9, 24, 3, col(INK.paint)); box(1780, 644, 140, 16, col(INK.floor0)); rr(1960, 560, 60, 96, 4, col(INK.tree));
+  }
+  /* the car park */
+  if (see(2040, 3600)) { [[2130, 520], [3010, 500], [3150, 530]].forEach(([x, y]) => { box(x - 8, y, 16, 130, col(INK.dark)); g.fillStyle = col(INK.tree); [[0, -30, 70], [-46, 10, 52], [48, 6, 54]].forEach(([a, b, q]) => { g.beginPath(); g.arc(x + a, y + b, q, 0, 7); g.fill(); }); }); g.strokeStyle = col(INK.paint, .8); g.lineWidth = 6; g.beginPath(); for (let x = 2180; x < 3400; x += 210) { g.moveTo(x, 700); g.lineTo(x - 34, 850); } g.moveTo(2170, 700); g.lineTo(3400, 700); g.stroke(); box(2560, 330, 12, 380, col(INK.dark)); box(2520, 324, 92, 14, col(INK.dark)); car(g, 2285, 800, 0, 1, light); }
+  /* lamps */
+  if (light < 1) { const glow = (x, y, w, h, a) => { g.save(); g.translate(x, y); g.scale(1, h / w); const q = g.createRadialGradient(0, 0, 0, 0, 0, w); q.addColorStop(0, `rgb(255 224 160 / ${a * (1 - light)})`); q.addColorStop(1, 'rgb(255 224 160 / 0)'); g.fillStyle = q; g.beginPath(); g.arc(0, 0, w, 0, 7); g.fill(); g.restore(); }; [[1175, 372], [1405, 372], [1850, 420], [2540, 340], [2592, 340], [430, 500]].forEach(([x, y]) => { glow(x, y, 60, 60, .85); }); [[1175, 700, 260, 90], [1405, 700, 260, 90], [1850, 700, 210, 80], [2566, 780, 420, 150], [430, 800, 380, 120]].forEach(([x, y, w, h]) => glow(x, y, w, h, .5)); [[1290, 510, 330, 190], [1850, 540, 170, 160]].forEach(([x, y, w, h]) => glow(x, y, w, h, .22)); }
+  extra?.(g, light); actors.forEach((a) => { if (see(a.x - 200, a.x + 200)) figure(g, a, light); });
+  return { at: (x, y) => [((x - cx) / span + .5) * W, (y - cy) / span * W + HH / 2], z: W / span };
+}
+const tint = (p, light) => `rgb(${[0, 1, 2].map((i) => Math.round(mix(p[0][i], p[1][i], light))).join(' ')})`;
+function wheel(g, x, y, r, light) { g.fillStyle = tint(INK.dark, light); g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.fillStyle = tint(INK.shut, light); g.beginPath(); g.arc(x, y, r * .45, 0, 7); g.fill(); }
+function car(g, x, y, c, dir, light) { g.save(); g.translate(x, y); g.scale(dir, 1); g.fillStyle = 'rgb(0 0 0 / .3)'; g.beginPath(); g.ellipse(0, 2, 128, 12, 0, 0, 7); g.fill(); g.fillStyle = tint(BODY[c], light); g.beginPath(); g.moveTo(-120, -18); g.lineTo(-120, -48); g.quadraticCurveTo(-116, -62, -84, -64); g.lineTo(-52, -100); g.quadraticCurveTo(-46, -106, -36, -106); g.lineTo(26, -106); g.quadraticCurveTo(38, -106, 46, -98); g.lineTo(76, -64); g.quadraticCurveTo(118, -60, 121, -42); g.lineTo(121, -18); g.closePath(); g.fill(); g.fillStyle = tint(INK.glass, light); g.beginPath(); g.moveTo(-68, -66); g.lineTo(-42, -96); g.lineTo(-10, -96); g.lineTo(-10, -66); g.closePath(); g.moveTo(0, -66); g.lineTo(0, -96); g.lineTo(30, -96); g.lineTo(58, -66); g.closePath(); g.fill(); g.fillStyle = 'rgb(255 236 180)'; g.fillRect(112, -50, 9, 12); g.fillStyle = 'rgb(200 60 50)'; g.fillRect(-120, -50, 8, 12); wheel(g, -72, -16, 21, light); wheel(g, 74, -16, 21, light); g.restore(); }
+function van(g, x, y, c, dir, light) { g.save(); g.translate(x, y); g.scale(dir, 1); g.fillStyle = 'rgb(0 0 0 / .3)'; g.beginPath(); g.ellipse(0, 2, 158, 14, 0, 0, 7); g.fill(); g.fillStyle = tint(BODY[c], light); g.beginPath(); g.moveTo(-150, -20); g.lineTo(-150, -168); g.quadraticCurveTo(-150, -178, -140, -178); g.lineTo(60, -178); g.quadraticCurveTo(76, -178, 86, -164); g.lineTo(116, -104); g.lineTo(146, -90); g.quadraticCurveTo(154, -86, 154, -74); g.lineTo(154, -20); g.closePath(); g.fill(); g.fillStyle = tint(INK.glass, light); g.beginPath(); g.moveTo(48, -156); g.lineTo(74, -156); g.lineTo(100, -104); g.lineTo(48, -104); g.closePath(); g.fill(); g.strokeStyle = tint(INK.line, light); g.lineWidth = 2; g.beginPath(); g.moveTo(36, -170); g.lineTo(36, -26); g.moveTo(-60, -170); g.lineTo(-60, -26); g.stroke(); g.fillStyle = 'rgb(255 236 180)'; g.fillRect(144, -74, 10, 16); g.fillStyle = 'rgb(200 60 50)'; g.fillRect(-150, -80, 8, 26); wheel(g, -96, -20, 27, light); wheel(g, 100, -20, 27, light); g.restore(); }
+function person(g, x, y, c, dir, step, light, s = 1, reach = false) {
+  g.save(); g.translate(x, y); g.scale(dir * s, s); g.fillStyle = 'rgb(0 0 0 / .3)'; g.beginPath(); g.ellipse(0, 2, 36, 8, 0, 0, 7); g.fill(); const q = Math.sin(step) * 20; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.strokeStyle = tint(INK.dark, light); g.lineWidth = 17; g.beginPath(); g.moveTo(-2, -78); g.lineTo(q * .5 + 3, -40); g.lineTo(q, -5); g.moveTo(2, -78); g.lineTo(-q * .5 + 3, -40); g.lineTo(-q, -5); g.stroke();
+  g.fillStyle = tint(COAT[c], light); g.beginPath(); g.roundRect(-20, -142, 40, 74, 15); g.fill(); g.strokeStyle = tint(COAT[c], light); g.lineWidth = 13; g.beginPath(); g.moveTo(3, -128); if (reach) { g.lineTo(26, -112); g.lineTo(46, -124); } else { g.lineTo(-q * .4 + 3, -100); g.lineTo(-q * .8 + 8, -78); } g.stroke();
+  g.fillStyle = tint(COAT[c], light); g.beginPath(); g.arc(0, -160, 17, 0, 7); g.fill(); g.fillStyle = 'rgb(196 154 124)'; g.beginPath(); g.ellipse(7, -159, 9, 12, 0, 0, 7); g.fill(); g.restore();
+}
+function beast(g, x, y, dir, step, s) { g.save(); g.translate(x, y); g.scale(dir * s, s); g.strokeStyle = g.fillStyle = 'rgb(150 128 104)'; g.lineCap = 'round'; g.lineWidth = 6; const q = Math.sin(step) * 7; g.beginPath(); [[-20, q], [-14, -q], [16, -q], [22, q]].forEach(([a, b]) => { g.moveTo(a, -22); g.lineTo(a + b, -2); }); g.moveTo(-26, -32); g.quadraticCurveTo(-44, -38, -44, -56); g.stroke(); g.beginPath(); g.roundRect(-28, -42, 54, 22, 11); g.fill(); g.beginPath(); g.arc(32, -46, 11, 0, 7); g.moveTo(24, -52); g.lineTo(26, -66); g.lineTo(34, -56); g.lineTo(41, -65); g.lineTo(42, -50); g.fill(); g.restore(); }
+function lift(g, x, y, dir, light) { g.save(); g.translate(x, y); g.scale(dir, 1); g.fillStyle = 'rgb(214 160 44)'; g.beginPath(); g.roundRect(-62, -64, 104, 48, 8); g.fill(); g.strokeStyle = tint(INK.dark, light); g.lineWidth = 7; g.strokeRect(-48, -138, 70, 76); g.beginPath(); g.moveTo(50, -146); g.lineTo(50, -8); g.lineTo(108, -8); g.stroke(); g.fillStyle = 'rgb(176 136 92)'; g.fillRect(58, -66, 50, 54); wheel(g, -40, -14, 16, light); wheel(g, 26, -14, 18, light); g.restore(); }
+function figure(g, a, light) { const { look, x, y, c = 0, dir = 1, step = 0 } = a; if (look === 'person') person(g, x, y, c, dir, step, light, a.s || 1, a.reach); if (look === 'dogwalk') { person(g, x, y, c, dir, step, light); beast(g, x + dir * 86, y + 4, dir, step * 1.6, .9); } if (look === 'cat') beast(g, x, y, dir, step * 1.6, .8); if (look === 'car') car(g, x, y, c, dir, light); if (look === 'van') van(g, x, y, c, dir, light); if (look === 'lift') lift(g, x, y, dir, light); }
+/* Where the one in this clip is at the moment p of it, 0 to 1 */
+function actor(e, p, len = e.len) { if (e.look === 'none' || p < 0 || p > 1) return null; const quick = Math.min(.3, 9 / len), [a, b, c] = e.x, stay = (e.look === 'person' && e.len > 30) || e.look === 'car' || e.look === 'van' || e.id === 12, [i, o] = stay ? [quick, 1 - quick] : [.5, .5], x = p < i ? mix(a, b, p / i) : p > o ? mix(b, c, (p - o) / (1 - o)) : b, moving = p < i || p > o && c !== b; return { look: e.look, c: e.c, y: e.y, x, dir: (p <= o ? b - a : c - b) < 0 ? -1 : 1, step: moving ? x / 24 : .25, reach: !moving && stay }; }
+const HIGH = { person: [58, 184], dogwalk: [170, 184], cat: [88, 64], car: [258, 118], van: [318, 190], lift: [190, 156] };
+/* One camera at one moment, with a thin frame around whoever is there */
+function shot(canvas, cam, s, { frame = true, view } = {}) {
+  const [, cx, cy, w] = CAMS[cam], who = EV.filter((e) => e.cam === cam && s >= e.at && s <= e.at + e.len).map((e) => ({ e, a: actor(e, (s - e.at) / e.len) })).filter((x) => x.a), out = yard(canvas, view || { cx, cy, w }, { light: lightAt(s), actors: who.map((x) => x.a) });
+  if (frame) { const g = canvas.getContext('2d'), r = canvas.width / (canvas.clientWidth || 320); g.setTransform(r, 0, 0, r, 0, 0); g.lineWidth = 2; g.strokeStyle = 'rgb(255 214 92)'; who.forEach(({ a }) => { const [bw, bh] = HIGH[a.look], off = a.look === 'dogwalk' ? a.dir * 45 : 0, [x, y] = out.at(a.x + off - bw / 2, a.y - bh), k = out.z; g.beginPath(); g.roundRect(x - 6, y - 6, bw * k + 12, bh * k + 12, 6); g.stroke(); }); } return who.map((x) => x.e);
+}
+/* The best moment of a clip for its small picture */
+const best = (e) => e.at + e.len * (e.look === 'none' ? .5 : .47);
+const each = (fn) => { let last = 0; const step = (n) => { requestAnimationFrame(step); const dt = Math.min(.1, (n - last) / 1000); last = n; if (!window.hf?.paused) fn(dt, n); }; requestAnimationFrame((n) => { last = n; step(n); }); };
+const label = (b, icon, word) => { const h = `${ui.icon(icon)}<span>${word}</span>`; if (b._h !== h) { b._h = h; b.innerHTML = h; } };
+/* Quiet hours are 56 px each, a clip is always 84 px, however short it is. So nothing is missed and nothing is long to scroll. */
+const strip = $('#strip'), CARD = 84, HOUR = 56; let kind = 'all', all = [], segs = [], t = 0, on = false, live = false, want = -1, total = 0;
+const needle = () => $('.needle').offsetTop;
+function build() {
+  const l = all.filter((e) => kind === 'all' || e.kind === kind).sort((a, b) => b.at - a.at); segs = []; let y = 0, at = NOW; const add = (from, to, h, e) => { segs.push({ from, to, y, h, e }); y += h; };
+  l.forEach((e) => { add(at, e.at + e.len, Math.max(20, (at - e.at - e.len) / H * HOUR)); add(e.at + e.len, e.at, CARD, e); at = e.at; }); add(at, 0, at / H * HOUR); total = y;
+  const box = $('#in'), n = needle(); box.style.height = `${total + strip.clientHeight}px`; let o = `<i class="rail" style="top:${n}px;bottom:${strip.clientHeight - n}px"></i>`, last = 0; for (let h = 15; h >= 0; h--) { const s = h * H, g = segs.find((q) => s <= q.from && s >= q.to), yy = Y(s); if (g && !g.e && yy - last > 24 && s < NOW) { o += `<span class="hr" style="top:${n + yy}px">${h === 6 ? 'Midnight' : clock(s).replace(':00', '')}</span>`; last = yy; } }
+  box.innerHTML = o + segs.filter((s) => s.e).map(({ y, e }) => `<button type="button" class="card card--${e.kind}" data-id="${e.id}" style="top:${n + y + 4}px;height:${CARD - 8}px"><i></i><canvas class="thumb"></canvas><span><b>${e.what}</b><small>${clock(e.at)}, ${long(e.len)}</small></span></button>`).join('');
+  $$('.card').forEach((b) => { const e = EV.find((x) => x.id === +b.dataset.id); shot($('canvas', b), 'dock', best(e), { frame: false }); });
+}
+const Y = (s) => { const g = segs.find((q) => s <= q.from && s >= q.to) || segs.at(-1); return g.y + (g.from - s) / Math.max(1, g.from - g.to) * g.h; }, back = (y) => { const g = segs.find((q) => y <= q.y + q.h) || segs.at(-1); return g.from - (y - g.y) / g.h * (g.from - g.to); };
+const follow = () => { const y = Math.round(Y(t)); if (Math.abs(strip.scrollTop - y) >= 1) { strip.scrollTop = y; want = strip.scrollTop; } };
+function draw() {
+  shot($('#pic'), 'dock', t, { frame: all.length > 0 }); const hit = segs.find((s) => s.e && t >= s.to && t <= s.from)?.e, h = live ? `Live<small>${all.length ? 'Scroll the timeline to look back' : 'Nothing has moved since yesterday, 6 pm'}</small>` : hit ? `${hit.what}<small>${long(hit.len)}</small>` : `Nothing here<small>${day(t)}, ${clock(t)}</small>`; if ($('#what')._h !== h) $('#what').innerHTML = $('#what')._h = h;
+  $('#time').textContent = `${day(t)}, ${clock(t, true)}`; $('#mini').textContent = live ? 'Live' : clock(t); label($('#play'), on && !live ? 'pause' : 'play', on && !live ? 'Pause' : 'Play'); $('#live').classList.add('ui-btn--toggle'); $('#live').setAttribute('aria-pressed', live);
+}
+strip.addEventListener('scroll', () => { if (Math.abs(strip.scrollTop - want) < 2) return; want = -1; on = false; live = strip.scrollTop < 1; t = live ? NOW : clamp(back(strip.scrollTop), 0, NOW); draw(); });
+const go = (s, play) => { live = false; on = play; t = s; follow(); draw(); };
+$('#in').addEventListener('click', (e) => { const b = e.target.closest('.card'); if (b) go(EV.find((x) => x.id === +b.dataset.id).at, true); });
+$('#play').onclick = () => { if (live) return go(NOW - 60, true); on = !on; draw(); }; $('#live').onclick = () => { live = true; on = false; t = NOW; follow(); draw(); };
+const only = (k) => { kind = k; $$('#kinds [data-k]').forEach((b) => b.setAttribute('aria-checked', b.dataset.k === k)); build(); want = -1; const y = Math.round(Y(t)); strip.scrollTop = y; want = strip.scrollTop; draw(); };
+$('#kinds').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) { ui.hide($('#kinds')); only(b.dataset.k); } });
+function start() { const s = ui.state; all = s === 'nothing-happened' ? [] : EV.filter((e) => e.cam === 'dock'); live = s === 'live' || !all.length; on = false; t = live ? NOW : 8.235 * H + 34; only(s === 'people-only' ? 'person' : 'all'); }
+document.addEventListener('ui:state', start); start(); let wide = 0; new ResizeObserver(() => { const w = strip.clientWidth * 1e4 + strip.clientHeight; if (w !== wide) { wide = w; only(kind); } }).observe(strip);
+each((dt) => { if (on && !live) { t += dt; if (t >= NOW) { t = NOW; live = true; } follow(); draw(); } });
+</script>
+</body>
+</html>

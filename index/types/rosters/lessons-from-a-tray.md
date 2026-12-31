@@ -80,3 +80,4 @@ One day at a time with five day buttons that count the free places. The tray is 
 - [Timetable made from rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/draft-from-rules.md): Say what must hold and what would be nice. You get 3 complete plans and see which wishes each one breaks.
 - [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md): See what is on which day, find a gap, and move things.
 - [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md): Decide who, or which room, vehicle or machine, takes each piece of work and when, without booking anybody twice
+- Alternative to [Exam timetable by day and room (grid)](https://mj1618.github.io/handfeel-ux-atlas/index/types/exam-timetables-and-check-in/timetable-by-day-and-room.md) in Exam timetables and online exam check-in: Rooms down the side, hours across: drag an exam, and see which students or seats do not fit.

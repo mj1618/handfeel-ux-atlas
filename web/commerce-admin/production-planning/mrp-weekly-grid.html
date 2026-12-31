@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-01-11">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MRP grid by week</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset, legend { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; } [hidden] { display: none !important; } p { text-wrap: pretty; }
+.wrap { max-width: 1040px; margin-inline: auto; padding: 40px 32px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-content: start; }
+.head { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; } .head > div { min-width: 0; flex: 1 1 320px; } .head h1, .h1 { font-size: 28px; line-height: 36px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; } .head p { margin-top: 4px; color: var(--text-muted); }
+.eg { color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 48px; gap: 20px; } .head h1, .h1 { font-size: 24px; line-height: 32px; } .head > .ui-btn { width: 100%; } }
+.wrap { max-width: 1160px; }
+.scroll { overflow-x: auto; border-block: 1px solid var(--line-press); } .g { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 900px; } .g :is(th, td) { border-bottom: 1px solid var(--line); padding: 0; } .g tr:last-child > * { border-bottom: 0; } .g thead th { font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); text-align: right; padding: 10px 12px; white-space: nowrap; } .g .p { position: sticky; left: 0; z-index: 1; background: var(--surface); text-align: left; width: 220px; padding: 8px 12px 8px 0; font-weight: var(--fw-medium); } .g .p small { display: block; font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); }
+.c { display: grid; align-content: center; justify-items: end; width: 100%; min-height: 60px; padding: 6px 12px; border: 0; background: none; color: inherit; font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; } .c:hover { background: var(--wash-1); } .c small { font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-weight: var(--fw-regular); } .c.neg { color: var(--bad); } .c.gap { background: color-mix(in oklab, var(--bad) 13%, var(--surface)); color: var(--bad); font-weight: var(--fw-strong); font-size: var(--fs-16); } .c:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.pop { width: 320px; display: grid; gap: 14px; } .pop table { width: 100%; border-collapse: collapse; } .pop :is(th, td) { padding: 4px 0; text-align: left; font-weight: var(--fw-regular); } .pop td { text-align: right; } .pop tr:last-child > * { border-top: 1px solid var(--line-press); font-weight: var(--fw-strong); } .pop h2 { font-size: var(--fs-16); } .pop .ui-input { width: 100%; }
+@media (max-width: 640px) { .g .p { width: 132px; min-width: 132px; max-width: 132px; } .g { min-width: 760px; } .pop { width: auto; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="head"><div><h1 id="h" tabindex="-1" aria-live="polite"></h1><p id="p"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="all"></button></header>
+<div class="scroll" id="sc"><table class="g" aria-label="Pieces left at the end of each week"><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+<p class="eg">Pieces left at the end of the week. + is what arrives in that week.</p>
+</main>
+<div class="ui-popover ui-popover--sheet" id="cell" popover aria-label="One week of one part"><div class="pop" id="in" tabindex="-1" style="outline:0"></div></div>
+<script>
+const $ = (id) => document.getElementById(id), num = (n) => String(n).replace('-', '\u2212'), day = (iso) => { const d = ui.date.fromIso(iso); return ui.date.iso(ui.date.today()) === iso ? 'Today' : `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const W = ['2027-01-11', '2027-01-18', '2027-01-25', '2027-02-01', '2027-02-08', '2027-02-15', '2027-02-22', '2027-03-01'];
+const ORDERS = [{ no: 321, n: 24, w: 1 }, { no: 318, n: 40, w: 2 }, { no: 325, n: 30, w: 4 }, { no: 330, n: 36, w: 6 }];
+const PARTS = [
+  { id: 'ctrl', name: 'Control box', per: 1, stock: 10, lead: 2, pack: 1, buy: 'Order', come: { 4: 30, 6: 36 } },
+  { id: 'motor', name: 'Desk motor', per: 2, stock: 98, lead: 2, pack: 10, buy: 'Order', come: { 4: 60, 6: 80 } },
+  { id: 'tray', name: 'Cable tray', per: 1, stock: 30, lead: 2, pack: 20, buy: 'Order', come: { 4: 40 } },
+  { id: 'frame', name: 'Steel frame', per: 1, stock: 30, lead: 1, pack: 1, buy: 'Make', come: { 4: 30 } },
+  { id: 'top', name: 'Oak desktop', per: 1, stock: 24, lead: 3, pack: 5, buy: 'Order', come: { 2: 40, 4: 30, 5: 40 } },
+  { id: 'screw', name: 'Screw, M6 × 16', per: 12, stock: 2400, lead: 1, pack: 500, buy: 'Order', come: {} },
+  { id: 'carton', name: 'Carton with inserts', per: 1, stock: 150, lead: 1, pack: 50, buy: 'Order', come: {} },
+];
+const need = (p, w) => ORDERS.filter((o) => o.w === w).reduce((t, o) => t + o.n * p.per, 0);
+const line = (p) => { let s = p.stock; return W.map((_, w) => { const was = s; s += (p.come[w] || 0) - need(p, w); return { w, was, left: s, gap: s < 0 && s < Math.min(was, 0) }; }); };
+const gaps = () => PARTS.flatMap((p) => line(p).filter((c) => c.gap).map((c) => ({ p, ...c }))), wk = (w) => day(W[w]) === 'Today' ? 'Mon 11 Jan' : day(W[w]), short = (w) => wk(w).slice(4);
+const fits = (p, w) => w - p.lead >= 0, packs = (p, n) => Math.ceil(n / p.pack) * p.pack;
+let focus = ['ctrl', 1], now = null;
+function draw() {
+  $('all').hidden = !PARTS.some((p) => line(p).some((c) => c.w >= p.lead && c.left < 0)); const g = gaps(), names = [...new Set(g.map((x) => x.p.name))], first = [...g].sort((a, b) => a.w - b.w)[0];
+  $('h').textContent = g.length ? `${names.length} of ${PARTS.length} parts ${names.length === 1 ? 'runs' : 'run'} short` : 'No part runs short before March'; $('p').textContent = first ? `${names.length > 1 ? 'First: ' : ''}${names.length > 1 ? first.p.name.toLowerCase() : first.p.name}, in the week of ${short(first.w)}.${$('all').hidden ? ' It is too late to order more for that week.' : ''}` : 'Four desk orders, 130 desks, all covered.'; $('all').hidden = !PARTS.some((p) => line(p).some((c) => c.w >= p.lead && c.left < 0)); $('all').textContent = 'Fill the gaps';
+  $('th').innerHTML = `<tr><th class="p" scope="col">Part</th>${W.map((_, w) => `<th scope="col">${short(w)}</th>`).join('')}</tr>`;
+  $('tb').innerHTML = PARTS.map((p) => `<tr><th class="p" scope="row">${p.name}<small>${num(p.stock.toLocaleString('en-AU'))} in stock</small></th>${line(p).map((c) => `<td><button class="c${c.gap ? ' gap' : c.left < 0 ? ' neg' : ''}" data-p="${p.id}" data-w="${c.w}" tabindex="${focus[0] === p.id && focus[1] === c.w ? 0 : -1}" aria-label="${p.name}, week of ${short(c.w)}: ${c.left < 0 ? `${-c.left} short` : `${c.left} left`}${p.come[c.w] ? `, ${p.come[c.w]} arrive` : ''}">${num(c.left.toLocaleString('en-AU'))}${p.come[c.w] ? `<small>+${p.come[c.w]}</small>` : ''}</button></td>`).join('')}</tr>`).join('');
+}
+const btn = (id, w) => $('tb').querySelector(`[data-p=${id}][data-w="${w}"]`);
+function go(id, w) { btn(...focus)?.setAttribute('tabindex', -1); focus = [id, w]; const b = btn(id, w); b.tabIndex = 0; b.focus(); b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); const r = b.getBoundingClientRect(), s = $('sc').getBoundingClientRect(), pw = $('tb').querySelector('.p').offsetWidth; if (r.left < s.left + pw) $('sc').scrollLeft -= s.left + pw - r.left; }
+$('tb').addEventListener('keydown', (e) => { const d = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key]; if (!d) return; e.preventDefault(); const i = PARTS.findIndex((p) => p.id === focus[0]) + d[0], w = focus[1] + d[1]; if (PARTS[i] && w >= 0 && w < W.length) go(PARTS[i].id, w); });
+$('tb').addEventListener('click', (e) => { const b = e.target.closest('.c'); if (!b) return; go(b.dataset.p, +b.dataset.w); card(b); });
+function card(b) {
+  const p = PARTS.find((x) => x.id === b.dataset.p), w = +b.dataset.w, c = line(p)[w], ok = fits(p, w), at = ok ? w : p.lead, lack = c.left < 0 ? -c.left : 0, from = at - p.lead; now = { p, w: at };
+  $('in').innerHTML = `<h2>${p.name}, week of ${short(w)}</h2><table><tr><th scope="row">Left from the week before</th><td class="ui-num">${num(c.was)}</td></tr>${p.come[w] ? `<tr><th scope="row">Arrives</th><td class="ui-num">${p.come[w]}</td></tr>` : ''}${ORDERS.filter((o) => o.w === w).map((o) => `<tr><th scope="row">Desk order ${o.no}, ${o.n} desks</th><td class="ui-num">${num(-o.n * p.per)}</td></tr>`).join('')}<tr><th scope="row">${lack ? 'Short' : 'Left'}</th><td class="ui-num">${lack || c.left}</td></tr></table><div class="ui-field"><label class="ui-label" for="q">${p.buy}</label><input class="ui-input ui-input--num" id="q" inputmode="numeric" value="${packs(p, lack || p.pack)}" aria-describedby="qh"><p class="ui-help" id="qh">${ok ? `${from ? `${p.buy === 'Make' ? 'Start' : 'Order'} in the week of ${short(from)}` : `Has to ${p.buy === 'Make' ? 'start' : 'go out'} this week`}. ${p.pack > 1 ? `Packs of ${p.pack}.` : ''}` : `Too late for this week: here in the week of ${short(at)} at the earliest.`}</p></div><button class="ui-btn ui-btn--primary" id="put">${ok ? 'Add to the plan' : `Add for the week of ${short(at)}`}</button>`;
+  ui.show($('cell'), b, { align: 'end' }); (innerWidth > 640 ? $('q') : $('in')).focus();
+}
+$('cell').addEventListener('toggle', (e) => { if (e.newState === 'closed' && [document.body, null].includes(document.activeElement)) btn(...focus).focus(); });
+const undoable = (fn, text) => { const was = PARTS.map((p) => ({ ...p.come })); fn(); draw(); ui.toast(text, { kind: 'good', ms: 10000, action: 'Undo', onAction() { PARTS.forEach((p, i) => { p.come = was[i]; }); draw(); btn(...focus).focus(); } }); };
+$('in').addEventListener('click', (e) => { if (e.target.id !== 'put') return; const n = packs(now.p, Math.max(0, parseInt($('q').value, 10) || 0)); if (!n) { $('q').focus(); return; } ui.hide($('cell')); undoable(() => { now.p.come[now.w] = (now.p.come[now.w] || 0) + n; }, `${n} × ${now.p.name.toLowerCase()} planned for the week of ${short(now.w)}`); go(now.p.id, now.w); });
+$('in').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'q') { e.preventDefault(); $('put').click(); } });
+const fill = () => PARTS.reduce((k, p) => { for (let w = p.lead; w < W.length; w += 1) { const l = line(p)[w].left; if (l < 0) { p.come[w] = (p.come[w] || 0) + packs(p, -l); k += 1; } } return k; }, 0);
+$('all').onclick = () => { let k = 0; undoable(() => { k = fill(); }, 'Orders planned for every gap that can still be filled'); $('h').focus({ preventScroll: true }); };
+if (ui.state === 'covered') { PARTS[0].stock = 24; fill(); }
+draw(); if (ui.state === 'week-open' || ui.state === 'too-late') addEventListener('load', () => { const a = ui.state === 'too-late' ? ['ctrl', 1] : ['motor', 2]; go(...a); card(btn(...a)); });
+</script>
+</body>
+</html>

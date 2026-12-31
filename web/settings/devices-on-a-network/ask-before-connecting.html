@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask before an app connects</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul { padding: 0; list-style: none; }
+  main { width: min(var(--w, 1000px), 100% - 64px); margin-inline: auto; padding-block: 28px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { min-width: 0; } .head p { color: var(--text-muted); }
+  .kind { flex: none; color: var(--text-muted); display: inline-flex; } .warnc { color: var(--warn); } .badc { color: var(--bad); }
+  @media (max-width: 640px) { main { width: calc(100% - 32px); padding-block: 20px 40px; gap: var(--sp-4); } }
+
+  /* this option */
+  main { --w: 820px; } .ask { border-radius: var(--r-lg); background: var(--surface-float); box-shadow: 0 0 0 1px var(--line-press), var(--shadow); padding: var(--sp-6); display: grid; gap: var(--sp-4); } .ask h2 { font-size: var(--fs-20); line-height: 28px; } .ask h2, .ask p { overflow-wrap: anywhere; } .ask__t { display: flex; justify-content: space-between; gap: var(--sp-4); } .ask__t > div { min-width: 0; } .ask .ui-muted { color: var(--text-muted); }
+  .opt { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3) var(--sp-4); } .ask .go { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3) var(--sp-4); } .left { white-space: nowrap; color: var(--text-muted); font-size: var(--fs-13); padding-top: 5px; }
+  .live { border-top: 1px solid var(--line-press); } .live li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto auto; gap: var(--sp-3); align-items: center; min-height: 56px; border-bottom: 1px solid var(--line); } .live .no { color: var(--text-muted); } .live .ui-num { min-width: 74px; text-align: right; } .mini { width: 100%; } .calm { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap; border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5) var(--sp-6); }
+  @media (max-width: 640px) { .ask { padding: var(--sp-4); } .opt { grid-template-columns: minmax(0, 1fr); } .live li { grid-template-columns: 24px minmax(0, 1fr) auto; padding-block: 6px; } .live li .ui-num { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">Connections of your apps</h1>
+  <div id="ask"></div>
+  <section><div class="ui-heading"><h2>Connections today</h2></div><ul class="live" id="live"></ul></section>
+</main>
+<script>
+  /* An invented office, Pellrowe: one router, one switch with 24 sockets, three access points. Every option of this type shows the same network. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+  const kind = (k) => `<span class="kind">${ui.icon({ laptop: 'laptop', phone: 'mobile', tablet: 'tablet', screen: 'monitor', printer: 'printer', camera: 'video', desk: 'phone', disk: 'layers', desktop: 'monitor', radio: 'globe', unknown: 'help', alarm: 'bell', globe: 'globe' }[k] || 'plug')}</span>`;
+  const gb = (n) => n >= 1 ? `${n.toFixed(1)} GB` : `${Math.round(n * 1000)} MB`;
+  const REQ = [['Photo backup', 'image', 'sync.photobackup.example', 'It wants to send your pictures. You installed it yesterday.', 3], ['Word puzzles', 'grid', 'ads.gameserver.example', 'This address is known for adverts. The game works without it.', 0], ['Label printer helper', 'printer', '203.0.113.48', 'This address has no name, so nobody can say who runs it.', 0]];
+  let Q, L, note; const main = $('#ask');
+  const make = () => [['Team chat', 'chat', 'teamchat.example', 4.2, 1], ['Mail', 'mail', 'mail.pellrowe.example', 1.1, 1], ['Calendar', 'calendar', 'calendar.pellrowe.example', .1, 1], ['Flashlight', 'bulb', 'track.lamp.example', 0, 0, 'always']].map((x) => ({ n: x[0], i: x[1], to: x[2], mb: x[3], ok: x[4], how: x[5] || 'always', id: x[2] }));
+  const FOR = { once: 'this time', hour: 'for 1 hour', always: '' };
+  function ask() {
+    const r = Q[0]; if (!r) { main.innerHTML = `<div class="calm"><div><h2>${note === 'off' ? 'New apps connect without asking' : 'No app is waiting'}</h2><p class="ui-muted">${note === 'off' ? 'You can still stop each one below.' : 'You are asked as soon as an app tries a new address.'}</p></div><button class="ui-btn" id="again">${note === 'off' ? 'Ask me again' : 'Show an example'}</button></div>`; return; }
+    main.innerHTML = `<section class="ask" aria-labelledby="h"><div class="ask__t"><div><h2 id="h">Let ${esc(r[0])} connect to ${esc(r[2])}?</h2><p class="ui-muted" id="w">${esc(r[3])}</p></div>${Q.length > 1 ? `<span class="left">1 of ${Q.length}</span>` : ''}</div>
+      <div class="opt"><div class="ui-field"><label class="ui-label" for="f">For how long</label><span class="ui-select"><select id="f"><option value="once">Until the app is closed</option><option value="hour">1 hour</option><option value="always" selected>Always</option></select></span></div><div class="ui-field"><label class="ui-label" for="t">Which addresses</label><span class="ui-select"><select id="t"><option value="one">Only ${esc(r[2])}</option><option value="any">Any address</option></select></span></div></div>
+      <div class="go"><button class="ui-btn ui-btn--lg" data-a="0">Block</button><button class="ui-btn ui-btn--lg" data-a="1">Allow</button></div></section>`; ui.settle($('.ask'));
+  }
+  const live = () => { $('#live').innerHTML = L.map((x) => `<li data-id="${esc(x.id)}">${kind('')}<span class="ui-two"><span>${esc(x.n)}</span><small>${esc(x.to)}</small></span><span class="ui-num" data-mb>${x.ok ? `${x.mb.toFixed(1)} MB` : ''}</span><button class="ui-btn ui-btn--sm${x.ok ? '' : ' ui-btn--soft'}" type="button">${x.ok ? 'Block' : 'Allow'}</button></li>`).join(''); $$('#live li').forEach((li, k) => { $('.kind', li).innerHTML = ui.icon(L[k].i); if (!L[k].ok) $('small', li).textContent = `Blocked${FOR[L[k].how] && ` ${FOR[L[k].how]}`}, ${L[k].to}`; else if (L[k].how !== 'always') $('small', li).textContent = `Allowed ${FOR[L[k].how]}, ${L[k].to}`; }); };
+  main.addEventListener('click', (e) => { if (e.target.id === 'again') { note = ''; Q = [REQ[0]]; ask(); $('.ask [data-a="0"]').focus(); return; } const b = e.target.closest('[data-a]'); if (!b) return; const r = Q.shift(), ok = +b.dataset.a, how = $('#f').value, any = $('#t').value === 'any', x = { n: r[0], i: r[1], to: any ? 'any address' : r[2], mb: 0, ok, how, id: r[2] }; L = L.filter((y) => y.id !== x.id); L.unshift(x); ask(); live(); ($('.ask [data-a="0"]') || $('#again')).focus(); ui.toast(`${r[0]} is ${ok ? 'allowed' : 'blocked'}${FOR[how] && ` ${FOR[how]}`}.`, { action: 'Undo', ms: 10000, onAction() { L = L.filter((y) => y !== x); Q.unshift(r); ask(); live(); } }); });
+  $('#live').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const id = b.closest('li').dataset.id, x = L.find((y) => y.id === id); x.ok = +!x.ok; x.how = 'always'; live(); $(`#live li[data-id="${CSS.escape(id)}"] button`).focus(); ui.say(`${x.n} is ${x.ok ? 'allowed' : 'blocked'}`); });
+  /* Figures count up while a connection is open. Only the number changes, never the order. */
+  setInterval(() => { if (window.hf?.paused) return; L.forEach((x, k) => { if (!x.ok) return; x.mb += [.1, .3, 0, .2][(k + Math.floor(x.mb * 10)) % 4]; const el = $(`#live li[data-id="${CSS.escape(x.id)}"] [data-mb]`); if (el) el.textContent = `${x.mb.toFixed(1)} MB`; }); }, 1500);
+  document.addEventListener('ui:state', () => { const s = ui.state; L = make(); note = s === 'asking-off' ? 'off' : ''; Q = s === 'nothing-waiting' || note ? [] : s === 'no-name' ? [REQ[2]] : [...REQ]; ask(); live(); });
+</script>
+</body>
+</html>

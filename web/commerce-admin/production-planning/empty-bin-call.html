@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-01-11">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empty bin call (two-bin kanban)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset, legend { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; } [hidden] { display: none !important; } p { text-wrap: pretty; }
+.wrap { max-width: 1040px; margin-inline: auto; padding: 40px 32px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-content: start; }
+.head { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; } .head > div { min-width: 0; flex: 1 1 320px; } .head h1, .h1 { font-size: 28px; line-height: 36px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; } .head p { margin-top: 4px; color: var(--text-muted); }
+.eg { color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 48px; gap: 20px; } .head h1, .h1 { font-size: 24px; line-height: 32px; } .head > .ui-btn { width: 100%; } }
+.wrap { max-width: 1120px; } .bins { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 16px; }
+.bin { display: grid; grid-template-rows: auto 1fr auto; gap: 12px; min-height: 196px; padding: 18px; text-align: left; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-lg); cursor: pointer; } .bin:hover { background: color-mix(in oklab, var(--text) 4%, var(--surface)); } .bin b { font-size: var(--fs-20); line-height: 26px; } .bin small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .bin .s { align-self: end; display: grid; } .bin .s strong { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .bin .call { align-self: end; display: flex; align-items: center; gap: 6px; font-weight: var(--fw-medium); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 92px; } .two i { height: 26px; border: 2px solid var(--line-field); border-top-width: 0; border-radius: 0 0 5px 5px; background: linear-gradient(to top, var(--line-field) var(--v), transparent var(--v)); } .two i.none { border-style: dashed; border-top-width: 0; background: none; }
+.bin.come { background: var(--wash-accent); border-color: var(--accent); } .bin.here { background: var(--primary); color: var(--on-primary); border-color: var(--primary); } .bin.here small { color: inherit; } .bin.here .two i { border-color: currentColor; } .bin.no { border-color: var(--bad); } .bin.no strong { color: var(--bad); }
+@media (max-width: 640px) { .bins { gap: 12px; } .bin { min-height: 0; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; padding: 16px; } .bin .two { grid-column: 2; grid-row: 1; } .bin .s, .bin .call { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="head"><div><h1 id="h" aria-live="polite"></h1><p>Assembly bench 2. One full bin comes each time.</p></div></header>
+<div class="bins" id="bins"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), num = (n) => String(n).replace('-', '\u2212'), day = (iso) => { const d = ui.date.fromIso(iso); return ui.date.iso(ui.date.today()) === iso ? 'Today' : `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const B = [
+  { id: 'motor', name: 'Desk motors', size: 10, last: '11:20 am', eta: '10:40 am' }, { id: 'ctrl', name: 'Control boxes', size: 10, last: '11:50 am', eta: '10:40 am' }, { id: 'tray', name: 'Cable trays', size: 20, last: '1:15 pm', eta: '10:45 am' }, { id: 'screw', name: 'Screws, M6 × 16', size: 500, last: '2:30 pm', eta: '10:45 am' },
+  { id: 'foot', name: 'Levelling feet', size: 80, last: '12:10 pm', eta: '10:40 am' }, { id: 'tie', name: 'Cable ties', size: 200, last: '3 pm', eta: '10:45 am' }, { id: 'pad', name: 'Edge pads', size: 50, last: '1:40 pm', eta: '10:45 am' }, { id: 'glove', name: 'Work gloves, L', size: 12, last: 'tomorrow', eta: '10:45 am' },
+].map((b) => ({ ...b, st: 'full' }));
+if (ui.state === 'default' || ui.state === 'not-in-the-store' || ui.state === 'arrived') { B[2].st = 'come'; } if (ui.state === 'not-in-the-store') B[1].st = 'no'; if (ui.state === 'arrived') B[2].st = 'here';
+const text = { full: (b) => `<span class="call">${ui.icon('bell', 'sm')} Call a full bin</span>`, come: (b) => `<span class="s"><strong>Here about ${b.eta}</strong><small>Your other bin lasts until ${b.last}</small></span>`, here: () => '<span class="s"><strong>It is here</strong><small>Press when it is in the rack</small></span>', no: (b) => `<span class="s"><strong>None in the store</strong><small>Next Thu 21 Jan. Your other bin lasts until ${b.last}. Planning knows</small></span>` };
+const html = (b) => `<button class="bin ${b.st}" data-id="${b.id}"><span><b>${b.name}</b><small>${b.size} in a bin</small></span><span class="two" aria-hidden="true"><i class="${b.st === 'full' ? '' : 'none'}" style="--v:90%"></i><i style="--v:90%"></i></span>${text[b.st](b)}</button>`;
+function draw(b) { const el = b && $('bins').querySelector(`[data-id=${b.id}]`); if (el) { const f = document.activeElement === el; el.outerHTML = html(b); if (f) $('bins').querySelector(`[data-id=${b.id}]`).focus(); } else $('bins').innerHTML = B.map(html).join(''); const c = B.filter((x) => x.st === 'come').length, h = B.filter((x) => x.st === 'here').length, n = B.filter((x) => x.st === 'no').length; $('h').textContent = h ? `${h} ${h === 1 ? 'bin has' : 'bins have'} arrived` : c ? `${c} ${c === 1 ? 'bin is' : 'bins are'} on the way` : n ? `${n} ${n === 1 ? 'part is' : 'parts are'} not in the store` : 'Press a part when its bin is empty'; }
+$('bins').addEventListener('click', (e) => { const b = B.find((x) => x.id === e.target.closest('.bin')?.dataset.id); if (!b) return;
+  if (b.st === 'full') { b.st = b.id === 'ctrl' ? 'no' : 'come'; draw(b); ui.settle($('bins').querySelector(`[data-id=${b.id}]`)); if (b.st === 'no') { ui.say('None in the store'); return; } clearTimeout(b.t); b.t = setTimeout(() => { if (b.st === 'come') { b.st = 'here'; draw(b); } }, 12000); ui.toast(`${b.name} called`, { action: 'Undo', onAction() { clearTimeout(b.t); b.st = 'full'; draw(b); } }); }
+  else if (b.st === 'here') { b.st = 'full'; draw(b); ui.settle($('bins').querySelector(`[data-id=${b.id}]`)); ui.toast(`${b.name}: two full bins again`, { kind: 'good' }); }
+  else if (b.st === 'come') ui.toast(`Sam brings ${b.name.toLowerCase()} about ${b.eta}`, { action: 'Take back', onAction() { clearTimeout(b.t); b.st = 'full'; draw(b); } });
+  else ui.toast(`Planning was told at 10:12 am. Next delivery Thu 21 Jan`); });
+draw();
+</script>
+</body>
+</html>

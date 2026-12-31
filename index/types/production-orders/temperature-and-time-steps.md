@@ -85,3 +85,4 @@ The curve stays on top in full width. Each step is a block: name, then four smal
 
 - [Step-by-step work order](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/shop-floor-work-order.md): One step fills the screen: picture, three lines, and a large button for each piece done.
 - [Production order](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/production-order-page.md): One batch on a page: how many are made, which parts are missing, what to do next.
+- Alternative to [Routing editor (operations table)](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-planning/routing-table-editor.md) in Production and material planning: Operations in order, each with station, set-up and time per piece; drag to reorder.

@@ -606,7 +606,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Automatic camera framing `automatic-camera-framing` | component | 18 | mapped |  | 0 of 2 | The camera moves and zooms by itself so that everybody in the room stays in the picture |
 | Blind and shutter control `blind-and-shutter-control` | component | 18 | built | `light-blind-and-fan-controls` | 2 of 2 | Drag to how open it should be |
 | Camera control overlay `camera-control-overlay` | component | 18 | mapped |  | 0 of 0 | Slide on a hardware button to change a camera setting |
-| Camera event timeline `camera-event-timeline` | component | 18 | mapped |  | 0 of 3 | Past clips to scrub, by person or car |
+| Camera event timeline `camera-event-timeline` | component | 18 | built | `security-cameras` | 3 of 3 | Past clips to scrub, by person or car |
 | Captured screens library `captured-screens-library` | screen | 18 | mapped |  | 0 of 2 | Screenshots and voice notes collect in one place, get sorted, and turn into summaries and tasks |
 | Cast and trivia while paused `cast-and-trivia-while-paused` | component | 18 | mapped |  | 0 of 0 | Shows actors and music in the current scene |
 | Channel zap banner `channel-zap-banner` | component | 18 | mapped |  | 0 of 0 | Shows channel and programme for a few seconds after switching |
@@ -681,11 +681,11 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Automatic cooking programme `automatic-cooking-programme` | flow | 17 | mapped |  | 0 of 0 | Food, weight, how done, start |
 | Automatic rep and lap count `automatic-rep-and-lap-count` | component | 17 | mapped |  | 0 of 0 | Counts swim lengths or lifts by movement and lets you correct it |
 | Backtrack compass `backtrack-compass` | screen | 17 | mapped |  | 0 of 2 | Compass that points back along your path |
-| Bedside charging clock `bedside-charging-clock` | screen | 17 | mapped |  | 0 of 0 | Clock and alarm shown while charging on its side |
+| Bedside charging clock `bedside-charging-clock` | screen | 17 | built | `home-wall-and-bedside-screens` | 1 of 1 | Clock and alarm shown while charging on its side |
 | Bike share dock screen `bike-share-dock-screen` | flow | 17 | built | `self-service-kiosks` | 1 of 1 | Choose bike, unlock code, dock number |
 | Blind spot warning `blind-spot-warning` | element | 17 | mapped |  | 0 of 0 | Light in mirror that flashes if you signal |
 | Border e-gate `border-e-gate` | flow | 17 | mapped |  | 0 of 0 | Scan, step in, face match, go |
-| Camera pan and tilt control `camera-pan-and-tilt-control` | component | 17 | mapped |  | 0 of 2 | Move, zoom, saved views |
+| Camera pan and tilt control `camera-pan-and-tilt-control` | component | 17 | built | `security-cameras` | 3 of 3 | Move, zoom, saved views |
 | Car long message `car-long-message` | screen | 17 | mapped |  | 0 of 0 | Long text that can be read only when parked |
 | Car sectioned items `car-sectioned-items` | screen | 17 | mapped |  | 0 of 0 | Mixed rows, grids and chips under headings |
 | Cinema and event ticket kiosk `cinema-and-event-ticket-kiosk` | flow | 17 | built | `self-service-kiosks` | 1 of 1 | Film, time, seats, snacks, pay, print |
@@ -695,7 +695,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Curved text on a round screen `curved-text-on-a-round-screen` | element | 17 | mapped |  | 0 of 0 | Text that follows the round edge of the screen |
 | Disk use browser `disk-use-browser` | screen | 17 | built | `storage-and-backups` | 1 of 1 | Folders by size with bars |
 | Dog mode and camp mode `dog-mode-and-camp-mode` | screen | 17 | mapped |  | 0 of 1 | Keeps the cabin comfortable while parked and tells people outside |
-| E-ink wall calendar `e-ink-wall-calendar` | screen | 17 | mapped |  | 0 of 0 | Day's events updated few times a day |
+| E-ink wall calendar `e-ink-wall-calendar` | screen | 17 | built | `home-wall-and-bedside-screens` | 2 of 2 | Day's events updated few times a day |
 | Emergency stop state `emergency-stop-state` | screen | 17 | built | `machine-controls` | 1 of 1 | What is stopped and how to reset |
 | Faceplate `faceplate` | component | 17 | built | `machine-controls` | 1 of 4 | Small panel to set mode, set point and output of one device |
 | Furthest page sync `furthest-page-sync` | component | 17 | mapped |  | 0 of 0 | Asks to jump to where another device is |
@@ -712,8 +712,8 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Motorcycle dash `motorcycle-dash` | screen | 17 | mapped |  | 0 of 0 | Speed, gear and turn arrows readable in sun and gloves |
 | Moving analogue indicator `moving-analogue-indicator` | component | 17 | reviewed | `stat-tiles-on-panel` | 0 of 0 | Bar with pointer showing normal, warning and set point |
 | Paper jam guide `paper-jam-guide` | flow | 17 | built | `office-printing-and-scanning` | 1 of 1 | Moving picture of which door and where |
-| Parked car guard events `parked-car-guard-events` | screen | 17 | mapped |  | 0 of 0 | Clips of who came near while you were away |
-| Photo frame settings `photo-frame-settings` | screen | 17 | mapped |  | 0 of 0 | Choose albums and what overlays |
+| Parked car guard events `parked-car-guard-events` | screen | 17 | built | `security-cameras` | 1 of 1 | Clips of who came near while you were away |
+| Photo frame settings `photo-frame-settings` | screen | 17 | built | `home-wall-and-bedside-screens` | 1 of 1 | Choose albums and what overlays |
 | Physical button hints `physical-button-hints` | component | 17 | mapped |  | 0 of 0 | Label drawn next to a real button telling what it does now |
 | Play area setup `play-area-setup` | flow | 17 | mapped |  | 0 of 3 | Paint the safe floor area with a pointer |
 | Prescription pick-up machine `prescription-pick-up-machine` | flow | 17 | built | `self-service-kiosks` | 1 of 1 | Code or ID, check the name, pay, take the bag |
@@ -740,7 +740,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Volume (bounded 3D box) `volume` | layout | 17 | mapped |  | 0 of 0 | Bounded box holding a 3D thing seen from all sides |
 | Volume overlay on TV `volume-overlay-on-tv` | component | 17 | mapped |  | 0 of 0 | Small bar that shows level then goes |
 | Waiting mail read out `waiting-mail-read-out` | component | 17 | reviewed | `mail-inbox-on-home` | 0 of 0 | Only says that mail waits, then one message at a time on request |
-| Weather station console `weather-station-console` | screen | 17 | mapped |  | 0 of 0 | Many small values in fixed places |
+| Weather station console `weather-station-console` | screen | 17 | built | `home-wall-and-bedside-screens` | 1 of 1 | Many small values in fixed places |
 | Window grab bar `window-grab-bar` | component | 17 | mapped |  | 0 of 0 | Handle under a window to move, close or resize |
 | 360 video player `360-video-player` | screen | 16 | mapped |  | 0 of 0 | Controls that stay in view while looking about |
 | Alarm help panel `alarm-help-panel` | component | 16 | mapped |  | 0 of 0 | Why it happens and what to do |

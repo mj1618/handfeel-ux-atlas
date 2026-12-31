@@ -75,3 +75,4 @@ The three cards become rows with the date at the right. Times share the width.
 
 - [Next visit prompt at checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/filling-appointment-gaps/next-visit-prompt.md): While the card goes through, one date for the next visit is ready to book.
 - [Preferred days and times first](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/your-times-first.md) in Booking pages and time slots: Tick the days and hours that suit you; only free times that fit are listed, soonest first.
+- Alternative to [Same as last time](https://mj1618.github.io/handfeel-ux-atlas/index/types/alteration-and-grooming-tickets/same-as-last-time.md) in Tailor and groomer job tickets: The last visit is filled in. Say yes, or change one part. What the owner said after it is asked first.

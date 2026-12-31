@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All-day counts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+  h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .mute { color: var(--text-muted); } .bad { color: var(--bad); } [tabindex="-1"]:focus { outline: 0; } .n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); min-height: 64px; padding: var(--sp-2) var(--sp-5); border-bottom: 1px solid var(--line); box-sizing: border-box; } .bar .end { margin-left: auto; }
+  .page { padding: var(--sp-5); box-sizing: border-box; } .art { display: block; } .art * { vector-effect: non-scaling-stroke; }
+  @media (max-width: 640px) { .bar { padding: var(--sp-2) var(--sp-4); } .page { padding: var(--sp-4); } }
+/* this option */
+.page { max-width: 1040px; margin: 0 auto; } .st { display: flex; gap: var(--sp-2); flex-wrap: wrap; } .rows { margin-top: var(--sp-4); border-top: 1px solid var(--line); } .rw { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto auto; gap: 0 var(--sp-4); align-items: center; min-height: 104px; border-bottom: 1px solid var(--line); }
+  .big { font-size: 56px; line-height: 64px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; text-align: right; } .rw h2 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.012em; } .ways { display: flex; flex-wrap: wrap; gap: 2px var(--sp-4); font-size: var(--fs-16); line-height: 24px; } .ways b { font-weight: var(--fw-strong); }
+  .who { display: grid; gap: var(--sp-1); padding: 0 0 var(--sp-4) 104px; border-bottom: 1px solid var(--line); } .rw:has(+ .who) { border-bottom: 0; } .who li { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: var(--sp-3); min-height: 28px; align-items: center; } .rw[data-none] { min-height: 64px; }
+  @media (max-width: 640px) { .st { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--sp-4) * -1); padding: 2px var(--sp-4); } .st .ui-btn { flex: none; } .rw { grid-template-columns: 56px minmax(0, 1fr); padding: var(--sp-3) 0; gap: 0 var(--sp-3); } .big { font-size: 40px; line-height: 48px; grid-row: 1; } .rw h2 { font-size: var(--fs-20); line-height: 28px; } .rw .ui-btn { grid-column: 2; justify-self: start; margin-top: var(--sp-2); } .rw .tog { grid-row: 3; justify-self: end; } .rw .one { grid-row: 3; } .who { padding-left: 0; } .who li { grid-template-columns: 96px minmax(0, 1fr) auto; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="bar"><h1>All day</h1><span class="mute">Still to cook, all tables together</span><span class="mute n end">7:42 pm</span></header>
+<main class="page"><div class="st" role="group" aria-label="Station" id="st"></div><div id="rows"></div></main>
+<!-- handfeel:component:end -->
+<script>
+{
+/* ---- the same in every option of this type ---- */
+/* One restaurant, one evening: 7:42 pm, four kitchen stations, a bar, and what each table still waits for */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, escape: esc } = ui;
+  const ST = { grill: 'Grill', pans: 'Pans', fryer: 'Fryer', cold: 'Cold' }, LATE = 15;
+  /* name, station, minutes to cook */
+  const DISH = { rib: ['Rib eye 300 g', 'grill', 14], lamb: ['Lamb cutlets', 'grill', 12], burger: ['Beef burger', 'grill', 9], barra: ['Barramundi', 'pans', 10], riso: ['Mushroom risotto', 'pans', 12], gnoc: ['Gnocchi, sage butter', 'pans', 7],
+    schnitz: ['Chicken schnitzel', 'fryer', 8], squid: ['Salt and pepper squid', 'fryer', 5], fries: ['Fries', 'fryer', 4], caesar: ['Caesar salad', 'cold', 4], burrata: ['Burrata and tomato', 'cold', 3], salad: ['Green salad', 'cold', 2] };
+  let uid = 0;
+  /* how many, dish, done / cook / wait, minutes left, note */
+  const line = ([q, k, st, left = 0, note = '']) => ({ id: ++uid, q, k, st, left, note, name: DISH[k][0], at: DISH[k][1], min: DISH[k][2] });
+  const ticket = (t, guests, waiter, age, ...lines) => ({ t, name: /^\d{3}$/.test(t) ? `Takeaway ${t}` : `Table ${t}`, guests, waiter, age, lines: lines.map(line) });
+  const TICKETS = () => [
+    ticket('3', 2, 'Malik', 18, [1, 'riso', 'cook', 3], [1, 'lamb', 'done', 0, 'Medium'], [1, 'fries', 'done']),
+    ticket('12', 4, 'Imogen', 14, [2, 'rib', 'cook', 2, 'Medium rare'], [1, 'barra', 'done'], [1, 'schnitz', 'done'], [1, 'salad', 'done']),
+    ticket('7', 3, 'Imogen', 11, [2, 'burger', 'done', 0, 'One without onion'], [1, 'caesar', 'done', 0, 'Fish allergy: no anchovies'], [2, 'fries', 'done']),
+    ticket('118', 1, 'Pick-up 7:50 pm', 9, [1, 'schnitz', 'cook', 4], [1, 'fries', 'wait']),
+    ticket('9', 5, 'Priya', 8, [1, 'rib', 'cook', 6, 'Rare'], [2, 'barra', 'cook', 4], [1, 'gnoc', 'cook', 3], [1, 'burrata', 'wait', 0, 'Nut allergy'], [1, 'fries', 'wait']),
+    ticket('15', 2, 'Malik', 5, [1, 'lamb', 'cook', 8, 'Well done'], [1, 'riso', 'cook', 9], [1, 'salad', 'wait']),
+    ticket('4', 4, 'Priya', 3, [2, 'squid', 'wait'], [1, 'caesar', 'wait'], [1, 'burger', 'wait', 0, 'No bun'], [1, 'gnoc', 'wait'])];
+  const open = (t) => t.lines.filter((l) => l.st !== 'done'), ready = (t) => !open(t).length;
+  const waitsFor = (t) => [...new Set(open(t).map((l) => l.at))], names = (a) => a.length < 2 ? a[0] || '' : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+  const isAllergy = (note) => /allerg/i.test(note);
+  /* draws a part again and keeps the focus on the same thing (data-k) */
+  const draw = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.closest('[data-k]')?.dataset.k; el.innerHTML = html; if (k) (el.querySelector(`[data-k="${CSS.escape(k)}"]`) || el.querySelector('[data-next]'))?.focus({ preventScroll: true }); };
+  /* a key press that takes its own button away: go on at the next thing to do */
+  document.addEventListener('click', (e) => { if (e.detail === 0) setTimeout(() => { if (document.activeElement !== document.body) return; const a = ['main .ui-btn--primary', 'main [aria-expanded="true"]', 'main button'].flatMap((q) => $$(q)).find((x) => !x.disabled && x.offsetParent && !x.closest('[inert]')); a?.focus({ preventScroll: true }); }); });
+/* ---- this option ---- */
+let T, station, opened;
+  const todo = (s) => T.flatMap((t) => open(t).filter((l) => !s || l.at === s).map((l) => ({ ...l, t, ref: l }))).sort((a, b) => b.t.age - a.t.age), sum = (a) => a.reduce((x, l) => x + l.q, 0);
+  function render() { draw($('#st'), ['', ...Object.keys(ST)].map((s) => `<button class="ui-btn ui-btn--lg ui-btn--toggle" data-st="${s || 'all'}" data-k="st${s}" aria-pressed="${station === s}">${s ? ST[s] : 'Whole kitchen'} <span class="n">${sum(todo(s))}</span></button>`).join(''));
+    const by = {}; todo(station).forEach((l) => { (by[l.k] ||= []).push(l); }); const list = Object.entries(by).sort((a, b) => sum(b[1]) - sum(a[1]) || b[1][0].t.age - a[1][0].t.age);
+    draw($('#rows'), list.length ? `<div class="rows">${list.map(([k, l]) => { const cook = sum(l.filter((x) => x.st === 'cook')), wait = sum(l) - cook, notes = {}; l.forEach((x) => { if (x.note) notes[x.note] = (notes[x.note] || 0) + x.q; }); const next = l.find((x) => x.st === 'cook') || l[0];
+      return `<div class="rw"><span class="big">${sum(l)}</span><div><h2>${DISH[k][0]}</h2><p class="ways">${cook ? `<span><b>${cook}</b> on the heat</span>` : ''}${wait ? `<span class="${cook ? 'mute' : ''}"><b>${wait}</b> not begun</span>` : ''}${Object.entries(notes).map(([n, q]) => `<span class="${isAllergy(n) ? 'bad' : ''}"><b>${q}</b> ${esc(n.toLowerCase())}</span>`).join('')}</p></div><button class="ui-btn ui-btn--ghost tog" data-open="${k}" data-k="w${k}" aria-expanded="${opened === k}">${l.length} ${l.length === 1 ? 'table' : 'tables'}${icon(opened === k ? 'chevron-up' : 'chevron-down', 'sm')}</button><button class="ui-btn ui-btn--xl one" data-one="${next.ref.id}" data-k="one${k}" aria-label="One ${DISH[k][0]} ready">One ready</button></div>${opened === k ? `<ul class="who">${l.map((x) => `<li><b>${x.t.name}</b><span>${x.q}${x.note ? `, ${esc(x.note.toLowerCase())}` : ''}</span><span class="mute n">${x.st === 'cook' ? `${x.left} min left` : `ordered ${x.t.age} min ago`}</span></li>`).join('')}</ul>` : ''}`; }).join('')}</div>` : `<div class="ui-empty"><i data-ui-icon="check-circle"></i><h3>Nothing to cook${station ? ` at ${ST[station]}` : ''}</h3><p>New orders add up here by themselves.</p></div>`); }
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.st) { station = d.st === 'all' ? '' : d.st; opened = ''; render(); } else if (d.open) { opened = opened === d.open ? '' : d.open; render(); }
+    /* one plate goes to the table that ordered first */
+    else if (d.one) { const t = T.find((x) => x.lines.some((l) => l.id === +d.one)), l = t.lines.find((x) => x.id === +d.one); const was = { q: l.q, st: l.st }; let made; if (l.q > 1) { l.q--; made = { ...l, id: `x${l.id}${l.q}`, q: 1, st: 'done' }; t.lines.push(made); } else l.st = 'done'; render(); ui.settle($('#rows'), 250);
+      toast(`${l.name} for ${t.name.toLowerCase()}${l.note ? `, ${l.note.toLowerCase()}` : ''}`, { action: 'Undo', onAction() { l.q = was.q; l.st = was.st; if (made) t.lines = t.lines.filter((x) => x !== made); render(); } }); if (e.detail === 0 && document.activeElement === document.body) $('[data-one]')?.focus(); } });
+  function start() { const s = ui.state; T = s === 'nothing-to-cook' ? [] : TICKETS(); station = s === 'one-station' ? 'grill' : ''; opened = s === 'tables-open' ? 'rib' : ''; if (s === 'tables-open') station = 'grill'; render(); }
+  document.addEventListener('ui:state', start); start();
+}
+</script>
+</body>
+</html>

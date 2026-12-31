@@ -65,6 +65,6 @@ When an app adds itself, the system asks once: every time, or only when I open i
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [About and version pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version.md), [Storage, backups and deletion](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md), [Company devices looked after from afar](https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management.md), [Repair bookings](https://mj1618.github.io/handfeel-ux-atlas/index/types/repair-bookings.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [About and version pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version.md), [Storage, backups and deletion](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups.md), [Company devices looked after from afar](https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management.md), [Repair bookings](https://mj1618.github.io/handfeel-ux-atlas/index/types/repair-bookings.md), [Devices on a network](https://mj1618.github.io/handfeel-ux-atlas/index/types/devices-on-a-network.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=device-check-ups. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/device-check-ups.json

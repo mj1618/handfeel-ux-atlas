@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health declaration checklist</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset, legend { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; } [hidden] { display: none !important; } p { text-wrap: pretty; }
+.wrap { max-width: 1040px; margin-inline: auto; padding: 40px 32px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-content: start; }
+.head { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; } .head > div { min-width: 0; flex: 1 1 320px; } .head h1, .h1 { font-size: 28px; line-height: 36px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; } .head p { margin-top: 4px; color: var(--text-muted); }
+.eg { color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 48px; gap: 20px; } .head h1, .h1 { font-size: 24px; line-height: 32px; } .head > .ui-btn { width: 100%; } }
+.wrap { max-width: 1080px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 32px 56px; align-items: start; } .two > * { min-width: 0; } .grps { columns: 2; column-gap: 32px; margin-top: 20px; } .grps fieldset { break-inside: avoid; margin-bottom: 22px; } .grps .ui-choice { padding-block: 5px; } legend { font-weight: var(--fw-strong); margin-bottom: 4px; } .none { align-items: center; margin-top: 8px; padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-md); } .none:has(:checked) { border-color: var(--accent); background: var(--wash-accent); }
+.det { display: grid; gap: 14px; position: sticky; top: 24px; } .det h2 { font-size: var(--fs-20); line-height: 28px; } .d { display: grid; gap: 12px; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .d.is-new { border-color: var(--accent); } .d h3 { font-size: var(--fs-16); } .d .ui-btn { margin: -6px -8px -6px 0; } .hid { position: relative; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .det { position: static; } } @media (max-width: 640px) { .grps { columns: 1; } .send .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="head"><div><h1>Tick what you have had in the last 5 years</h1><p>Only our medical team reads this. Not sure? Tick it, and we will call you.</p></div></header>
+<div class="two">
+<form id="f"><div class="ui-field"><label class="ui-label" for="s">Find a condition or a medicine</label><div class="ui-combo" data-ui-combo id="cb"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="s" placeholder="Such as asthma, bad back or Ventolin"></div><div class="ui-listbox" role="listbox" aria-label="Conditions" id="opts"></div></div></div><div class="grps" id="g"></div><label class="ui-choice none"><input class="ui-check ui-check--lg" type="checkbox" id="none"><span>None of these</span></label></form>
+<section class="det" aria-label="Details"><h2 id="dh" aria-live="polite"></h2><div id="d" class="ui-stack"></div><p class="ui-error" id="err" hidden><i data-ui-icon="alert sm"></i><span></span></p><div class="send"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Send</button></div></section>
+</div>
+</main>
+<main class="wrap" id="done" hidden><div class="ui-stack"><h1 class="h1" id="ok" tabindex="-1"></h1><p>You hear from us by Mon 4 January. Until then you can still change it.</p><div><button class="ui-btn" id="edit">Change my answers</button></div></div></main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example questions, not an offer.</footer>
+<script>
+const $ = (id) => document.getElementById(id);
+const G = { 'Heart and blood': [['bp', 'High blood pressure', 'ramipril tablets pressure'], ['chol', 'High cholesterol', 'statin atorvastatin'], ['heart', 'Heart trouble or stroke', 'attack angina stent'], ['dia', 'Diabetes', 'metformin insulin sugar']], 'Lungs': [['asthma', 'Asthma', 'ventolin inhaler puffer'], ['apnea', 'Sleep apnoea', 'cpap snoring']], 'Mind': [['anx', 'Anxiety or stress', 'panic burnout sertraline'], ['dep', 'Depression', 'low mood sertraline']], 'Back and joints': [['back', 'Back or neck trouble', 'bad back slipped disc sciatica'], ['joint', 'Arthritis or joint trouble', 'knee hip gout']], 'Stomach and liver': [['bowel', 'Crohn’s or colitis', 'bowel ibd'], ['liver', 'Liver or kidney trouble', 'hepatitis stones']], 'Anything else': [['cancer', 'Cancer or a growth', 'tumour lump melanoma mole'], ['epi', 'Epilepsy or fits', 'seizure'], ['test', 'Waiting for a test or result', 'scan biopsy specialist']] };
+const all = Object.values(G).flat(), name = (id) => all.find((x) => x[0] === id)[1]; let on = {}, fresh = '';
+$('opts').innerHTML = all.map(([id, n, w]) => `<div class="ui-option" role="option" data-value="${id}" data-label="${n}"><span class="ui-two"><span>${n}</span><small>${w.split(' ').slice(0, 3).join(', ')}</small></span></div>`).join('');
+$('g').innerHTML = Object.entries(G).map(([g, xs]) => `<fieldset class="ui-choices"><legend>${g}</legend>${xs.map(([id, n]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${id}"><span>${n}</span></label>`).join('')}</fieldset>`).join('');
+const card = (id) => { const o = on[id]; return `<div class="d${fresh === id ? ' is-new' : ''}" data-d="${id}"><div class="ui-spread"><h3>${name(id)}</h3><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-x aria-label="Take off ${name(id)}">${ui.icon('x', 'sm')}</button></div><div class="ui-field"><label class="ui-label" for="t-${id}">How is it now?</label><span class="ui-select"><select id="t-${id}" data-k="now"><option value="">Choose</option>${['Gone, no treatment', 'Under control with treatment', 'Still bothers me', 'Not sure, please call me'].map((x) => `<option${o.now === x ? ' selected' : ''}>${x}</option>`).join('')}</select></span></div><div class="ui-field"><label class="ui-label" for="m-${id}">Medicine or treatment <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="m-${id}" data-k="med" value="${ui.escape(o.med || '')}"></div></div>`; };
+function top2() { const k = Object.keys(on), open = k.filter((id) => !on[id].now).length; $('dh').textContent = $('none').checked ? 'Nothing to add' : !k.length ? 'Nothing ticked yet' : open ? `${open} ${open === 1 ? 'needs' : 'need'} an answer` : `${k.length} ticked, all answered`; }
+function sync(id) { document.querySelector(`#g [value=${id}]`).checked = !!on[id]; }
+function set(id, v) { if (v) { $('none').checked = false; on[id] = on[id] || {}; fresh = id; $('d').querySelectorAll('.is-new').forEach((x) => x.classList.remove('is-new')); if (!$('d').querySelector(`[data-d=${id}]`)) $('d').insertAdjacentHTML('afterbegin', card(id)); } else { delete on[id]; $('d').querySelector(`[data-d=${id}]`)?.remove(); } sync(id); $('err').hidden = true; top2(); }
+$('g').addEventListener('change', (e) => set(e.target.value, e.target.checked));
+$('none').onchange = () => { if ($('none').checked) { const was = on; Object.keys(on).forEach((id) => { delete on[id]; sync(id); }); $('d').innerHTML = ''; } $('err').hidden = true; top2(); };
+$('d').addEventListener('input', (e) => { const id = e.target.closest('[data-d]').dataset.d; on[id][e.target.dataset.k] = e.target.value; e.target.removeAttribute('aria-invalid'); top2(); });
+$('d').addEventListener('click', (e) => { if (!e.target.closest('[data-x]')) return; const id = e.target.closest('[data-d]').dataset.d, was = on[id]; set(id, false); document.querySelector(`#g [value=${id}]`).focus(); ui.toast(`${name(id)} taken off`, { action: 'Undo', onAction() { on[id] = was; set(id, true); } }); });
+$('s').addEventListener('input', () => { const q = $('s').value.trim(); $('opts').querySelectorAll('.ui-option').forEach((o) => { const x = all.find((y) => y[0] === o.dataset.value); o.dataset.words = x[2]; }); });
+$('cb').addEventListener('ui:change', (e) => { const v = e.detail.value; if (!v || !all.some((x) => x[0] === v)) return; set(v, true); setTimeout(() => { $('cb').uiSet(''); $(`t-${v}`).focus(); }); });
+$('f').onsubmit = (e) => e.preventDefault();
+const fail = (t, el) => { $('err').hidden = false; $('err').querySelector('span').textContent = t; el.focus(); ui.say(t); };
+$('go').onclick = () => { const k = Object.keys(on), miss = k.find((id) => !on[id].now); if (!k.length && !$('none').checked) return fail('Tick what fits, or "None of these"', $('none')); if (miss) { $(`t-${miss}`).setAttribute('aria-invalid', 'true'); return fail(`Say how ${name(miss).toLowerCase()} is now`, $(`t-${miss}`)); } document.querySelector('main').hidden = true; $('done').hidden = false; $('ok').textContent = k.length ? `Sent: ${k.length} ${k.length === 1 ? 'condition' : 'conditions'}` : 'Sent: none of these'; $('ok').focus(); };
+$('edit').onclick = () => { $('done').hidden = true; document.querySelector('main').hidden = false; $('s').focus(); };
+if (['default', 'answered', 'sent'].includes(ui.state)) { on.bp = { now: 'Under control with treatment', med: 'Ramipril, once a day' }; on.anx = ui.state === 'default' ? {} : { now: 'Gone, no treatment' }; $('d').innerHTML = ['anx', 'bp'].map(card).join(''); ['bp', 'anx'].forEach(sync); } if (ui.state === 'none') $('none').checked = true; top2(); if (ui.state === 'sent') $('go').click();
+</script>
+</body>
+</html>

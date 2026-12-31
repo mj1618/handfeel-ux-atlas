@@ -75,3 +75,5 @@ The answers stand below the change, and the button in the box is as wide as it.
 
 - [Change or cancel approved leave](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/change-or-cancel-approved-leave.md) in Leave and absence: Open leave that was already agreed, press the days you give back, and see what returns to you.
 - [Sick note form](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-certificates/sick-note-form.md): Say if she can work and for how long; the paper fills in beside the form.
+- Alternative to [Return to work form](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-injury-and-return-to-work/return-to-work-form.md) in Work injury and return to work: Manager and employee answer one big question together, then the employee reads and confirms.
+- Alternative to [Suitable duties list](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-injury-and-return-to-work/suitable-duties-list.md) in Work injury and return to work: Set what the person can do. Their tasks sort into can do, with a change, and not yet.

@@ -80,3 +80,4 @@ One column: fields, budget, then the button. The manager gets Approve over the f
 - [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - [Staff training list](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-training/staff-training-list.md): One row per course: day, trainer, who joins, places left, and a Join button.
 - [Leave and absence](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md): Ask for time off, answer requests, see who is away, and set the rules.
+- Alternative to [Sign-off request](https://mj1618.github.io/handfeel-ux-atlas/index/types/practical-skill-tests/sign-off-request.md) in Practical skill tests and levels: The learner says “I am ready”, picks who and when, or sends proof. The assessor signs or sends it back.

@@ -722,7 +722,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | On-picture adjustment `on-picture-adjustment` | component | 18 | mapped |  | 0 of 0 | Drag on a spot to change the slider that belongs to it |
 | Overlay and alert editor for streams `overlay-and-alert-editor-for-streams` | component | 18 | mapped |  | 0 of 0 | Place chat and thank-you messages over the picture |
 | Palette editor for indexed colour `palette-editor-for-indexed-colour` | component | 18 | built | `limited-colour-palettes` | 3 of 3 | A fixed list of colours the picture may use |
-| Panorama stitching `panorama-stitching` | component | 18 | mapped |  | 0 of 0 | Join shots into a wide one |
+| Panorama stitching `panorama-stitching` | component | 18 | built | `merge-photos` | 2 of 2 | Join shots into a wide one |
 | Parking sign explainer `parking-sign-explainer` | component | 18 | mapped |  | 0 of 0 | Reads a sign and says if you may park |
 | Party frames `party-frames` | component | 18 | built | `team-play-in-games` | 2 of 2 | Life and state of team mates |
 | Patch notes page `patch-notes-page` | page | 18 | reviewed | `changelog-pages` | 0 of 0 | All changes, by figure or part |
@@ -731,14 +731,14 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Photo stack `photo-stack` | component | 18 | mapped |  | 0 of 0 | Near-identical shots folded under one |
 | Picture in picture layout `picture-in-picture-layout` | component | 18 | mapped |  | 0 of 0 | Several films in one frame |
 | Pipe and instrument drawing `pipe-and-instrument-drawing` | screen | 18 | built | `technical-schematics` | 4 of 4 | A plant drawn with standard signs |
-| Pitch correction editor `pitch-correction-editor` | component | 18 | mapped |  | 0 of 0 | Sung notes as shapes to drag |
+| Pitch correction editor `pitch-correction-editor` | component | 18 | built | `pitch-and-tempo-editors` | 2 of 2 | Sung notes as shapes to drag |
 | Play time limits for children `play-time-limits-for-children` | component | 18 | built | `parental-controls` | 1 of 1 | How long a child may play, and a warning before the end |
 | Point cloud viewer `point-cloud-viewer` | screen | 18 | built | `3d-view-modes` | 2 of 2 | Turn and colour millions of scanned points |
 | Practice mode `practice-mode` | screen | 18 | mapped |  | 0 of 0 | Try moves with numbers shown |
 | Pressure curve editor `pressure-curve-editor` | component | 18 | built | `drawing-tablet-settings` | 3 of 3 | Bend a curve until the pen feels right |
 | Previous view `previous-view` | element | 18 | mapped |  | 0 of 0 | Go back to the part and zoom of a drawing seen before |
 | Pronunciation editor `pronunciation-editor` | component | 18 | mapped |  | 0 of 0 | Tell a voice how to say a name |
-| Property measure from air `property-measure-from-air` | component | 18 | mapped |  | 0 of 0 | Trace a lawn or roof to get a price |
+| Property measure from air `property-measure-from-air` | component | 18 | built | `aerial-site-planners` | 3 of 3 | Trace a lawn or roof to get a price |
 | Quick chat `quick-chat` | component | 18 | built | `team-play-in-games` | 3 of 4 | Ready phrases while playing |
 | Raw photo developing `raw-photo-developing` | screen | 18 | built | `raw-photo-developing` | 1 of 1 | Edit full camera data with profile and noise settings |
 | Reading speed warning `reading-speed-warning` | component | 18 | mapped |  | 0 of 0 | Marks captions too fast or too long to read |
@@ -757,7 +757,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Source and program monitors `source-and-program-monitors` | layout | 18 | built | `film-timeline-editing` | 1 of 1 | Raw clip on one side, the edit on the other |
 | Species sightings map `species-sightings-map` | page | 18 | mapped |  | 0 of 0 | Where animals or plants were seen or move |
 | Spectator view `spectator-view` | screen | 18 | built | `game-replays-and-spectating` | 2 of 2 | Watch others play |
-| Spectrum analyser `spectrum-analyser` | component | 18 | mapped |  | 0 of 0 | Live curve from low to high |
+| Spectrum analyser `spectrum-analyser` | component | 18 | built | `sound-spectrum-views` | 2 of 2 | Live curve from low to high |
 | Spot colour library `spot-colour-library` | component | 18 | built | `limited-colour-palettes` | 3 of 3 | Search printed ink codes |
 | Spot the difference `spot-the-difference` | screen | 18 | mapped |  | 0 of 0 | Two pictures, press what is not the same |
 | Spring settings `spring-settings` | component | 18 | mapped |  | 0 of 0 | Set a bouncy movement by feel |
@@ -783,13 +783,13 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Waypoint editor `waypoint-editor` | component | 18 | mapped |  | 0 of 0 | Add named marks to a route |
 | Weapon wheel that slows time `weapon-wheel-that-slows-time` | component | 18 | reviewed | `slow-time-radial-wheel` | 0 of 0 | Hold to slow the game, flick to a slot, release to equip |
 | Dot density map `dot-density-map` | component | 17 | mapped |  | 0 of 2 | One dot per so many |
-| Drone flight planner `drone-flight-planner` | screen | 17 | mapped |  | 0 of 0 | Draw an area; flight lines and height follow |
-| Bracket shooting `exposure-bracketing` | component | 17 | mapped |  | 0 of 1 | Takes a row of shots at different brightness; you set how many and how far apart |
+| Drone flight planner `drone-flight-planner` | screen | 17 | built | `aerial-site-planners` | 2 of 2 | Draw an area; flight lines and height follow |
+| Bracket shooting `exposure-bracketing` | component | 17 | built | `merge-photos` | 1 of 1 | Takes a row of shots at different brightness; you set how many and how far apart |
 | Golf hole map `golf-hole-map` | screen | 17 | reviewed | `green-flag-yardage-drag` | 0 of 0 | Distance to front, middle and back |
-| Change pitch or length `pitch-and-time-stretch` | component | 17 | mapped |  | 0 of 3 | Shift a recording by notes, or fit it to a length, without changing the other |
+| Change pitch or length `pitch-and-time-stretch` | component | 17 | built | `pitch-and-tempo-editors` | 4 of 4 | Shift a recording by notes, or fit it to a length, without changing the other |
 | Shot chart `shot-chart` | component | 17 | mapped |  | 0 of 3 | Where shots were taken and which went in |
-| Solar roof designer `solar-roof-designer` | screen | 17 | mapped |  | 0 of 0 | Outline a roof, place panels, see the yield |
-| Spectrogram `spectrogram` | component | 17 | mapped |  | 0 of 2 | Sound as colour over time and pitch |
+| Solar roof designer `solar-roof-designer` | screen | 17 | built | `aerial-site-planners` | 1 of 1 | Outline a roof, place panels, see the yield |
+| Spectrogram `spectrogram` | component | 17 | built | `sound-spectrum-views` | 4 of 4 | Sound as colour over time and pitch |
 | Tile grid map `tile-grid-map` | component | 17 | mapped |  | 0 of 4 | One equal tile per region |
 | Vertical text `vertical-text` | component | 17 | mapped |  | 0 of 0 | Words set along a side |
 | Channel mixer `channel-mixer` | component | 16 | mapped |  | 0 of 0 | Set how much red, green and blue feed each colour of a photo |

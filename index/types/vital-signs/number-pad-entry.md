@@ -71,6 +71,7 @@ Keys over the full width in the lower half, a progress line instead of the list.
 - phone: This is the phone version.
 - watch: Too small for keys: say the value, or turn the crown from the last one.
 - voice: “Pulse ninety-six” fills the value and repeats it.
+- Equivalent to [Case report form with checks (eCRF)](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinical-trials/case-report-form.md) in Clinical trial forms: Type the values of a visit; one outside the expected range asks for a correction or a reason.
 
 ## Also consider
 

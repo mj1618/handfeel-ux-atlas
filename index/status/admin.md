@@ -366,8 +366,8 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Rules check-up `rule-check-up` | screen | 18 | mapped |  | 0 of 4 | Finds rules that never fire, hide behind another or contradict each other |
 | Screen saver settings `screen-saver-settings` | component | 18 | mapped |  | 0 of 3 | What shows when nobody uses the screen, and after how long |
 | Search scope settings `search-indexing` | page | 18 | mapped |  | 0 of 1 | What search looks in and what it leaves out |
-| Switch port view `switch-port-view` | component | 18 | mapped |  | 0 of 3 | Front of a network switch with each socket's state, speed and use |
-| Network access per app `app-firewall` | page | 17 | mapped |  | 0 of 3 | Which apps or devices may reach the net |
+| Switch port view `switch-port-view` | component | 18 | built | `devices-on-a-network` | 2 of 3 | Front of a network switch with each socket's state, speed and use |
+| Network access per app `app-firewall` | page | 17 | built | `devices-on-a-network` | 3 of 3 | Which apps or devices may reach the net |
 | Backup status board `backup-jobs-board` | screen | 17 | mapped |  | 0 of 2 | Every protected thing with last good copy, size, failures and what has none |
 | Data breach assistant `breach-assistant` | flow | 17 | mapped |  | 0 of 2 | Facts, whom to tell and the time left |
 | Right-click menu settings `context-menu-settings` | screen | 17 | built | `menus` | 1 of 1 | Choose which actions show in the right-click menu |
@@ -376,7 +376,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Missing updates by device `patch-compliance` | page | 17 | mapped |  | 0 of 2 | Which devices lack updates, by risk |
 | SIM activation `sim-activation` | flow | 17 | built | `wifi-and-vpn` | 1 of 1 | Scan, keep number, done |
 | Web filter for children `web-filter-for-children` | screen | 17 | mapped |  | 0 of 3 | Block sites by kind, allow single ones and answer a child's request for a page |
-| Clients on the Wi-Fi `wifi-clients-list` | screen | 17 | mapped |  | 0 of 0 | Every joined device with signal, access point, speed, history and block |
+| Clients on the Wi-Fi `wifi-clients-list` | screen | 17 | built | `devices-on-a-network` | 1 of 1 | Every joined device with signal, access point, speed, history and block |
 | DHCP leases and fixed addresses `address-leases-list` | screen | 16 | mapped |  | 0 of 0 | Devices with their network address, until when, and a button to keep it fixed |
 | Move a plan from an app store to direct billing `app-store-to-direct-billing` | flow | 16 | mapped |  | 0 of 2 | Pay the maker instead of the app store, and end the old plan so that nothing is charged twice |
 | Auto-sharing setting `auto-share-setting` | component | 16 | mapped |  | 0 of 0 | Let a product tell others what you do, or not |

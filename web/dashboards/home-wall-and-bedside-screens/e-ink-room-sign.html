@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-ink room sign</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html, body { height: 100%; } body { margin: 0; background: var(--surface-2); } :is(h1, h2, p, ul) { margin: 0; padding: 0; } ul { list-style: none; } .wall { min-height: 100dvh; box-sizing: border-box; display: grid; align-content: center; justify-items: center; gap: var(--sp-4); padding: var(--sp-5); }
+  .sign { --paper: oklch(93% .006 95); --ink: oklch(20% .005 95); --hair: oklch(72% .005 95); box-sizing: border-box; width: min(100%, 1040px, (100dvh - 100px) * 1.6); aspect-ratio: 1.6; padding: 18px; border-radius: 16px; background: oklch(32% .005 95); box-shadow: var(--shadow); } .paper { container-type: size; height: 100%; background: var(--paper); color: var(--ink); } .paper.is-flash { background: var(--ink); } .paper.is-flash * { visibility: hidden; }
+  .in { height: 100%; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1.7fr) minmax(0, 1fr); } .now { padding: 6cqh 4cqw 4cqh; display: flex; flex-direction: column; min-width: 0; } .busy .now { background: var(--ink); color: var(--paper); } .room { font-size: max(15px, 4.6cqh); font-weight: 500; } .now h1 { font-size: min(23cqh, 13cqw); line-height: .95; letter-spacing: -.04em; margin-top: auto; } .until { font-size: min(9.5cqh, 6cqw); line-height: 1.1; font-weight: 600; letter-spacing: -.02em; margin-top: 1.5cqh; } .what { margin-top: 3cqh; font-size: max(16px, 4.6cqh); line-height: 1.3; overflow-wrap: anywhere; }
+  .next { padding: 6cqh 3cqw 0; border-left: 2px solid var(--ink); font-size: max(15px, 4cqh); line-height: 1.3; min-width: 0; } .next h2 { font-size: 1em; } .next li { padding: .7em 0; border-bottom: 1px solid var(--hair); overflow-wrap: anywhere; } .next li b { display: block; font-variant-numeric: tabular-nums; }
+  .acts { line-height: 1.25; grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 2.6cqh 4cqw; border-top: 2px solid var(--ink); font-size: max(15px, 3.6cqh); min-height: 48px; } .acts span { margin-right: 6px; } .acts button { min-height: max(44px, 11cqh); padding: 0 1.3em; border: 2px solid var(--ink); border-radius: 8px; background: var(--paper); color: var(--ink); font: 600 1em/1.2 var(--font-ui); cursor: pointer; } .acts button:active { background: var(--ink); color: var(--paper); } .acts button:focus-visible { outline: 4px solid var(--accent); outline-offset: 3px; } .acts .warn { font-weight: 600; }
+  .try { display: flex; align-items: center; gap: var(--sp-3); font-size: var(--fs-13); color: var(--text-muted); } @media (max-width: 640px) { .wall { padding: var(--sp-3); align-content: start; } .sign { width: 100%; aspect-ratio: auto; height: calc(100dvh - 76px); min-height: 600px; padding: 10px; } .in { grid-template: minmax(0, 1.5fr) minmax(0, 1fr) auto / minmax(0, 1fr); } .now { padding: 22px; } .now h1 { font-size: 21cqw; } .until { font-size: 9.4cqw; } .next { border-left: 0; border-top: 2px solid var(--ink); padding: 16px 22px 0; font-size: 15px; } .acts { padding: 14px 22px; } .acts span { flex: 1 0 100%; } .acts button { flex: 1; padding: 0 .3em; min-height: 56px; } }
+</style>
+</head>
+<body>
+<main class="wall"><section class="sign" aria-label="Sign at the door of the study"><div class="paper" id="paper" aria-live="polite"></div></section>
+  <div class="try"><span id="tryL">Walk past at</span><span class="ui-segment" role="group" aria-labelledby="tryL" id="when"><button aria-pressed="true" data-value="620">10:20 am</button><button aria-pressed="false" data-value="665">11:05 am</button><button aria-pressed="false" data-value="775">12:55 pm</button></span></div></main>
+<script>
+const $ = (s) => document.querySelector(s), esc = ui.escape, at = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+let now = 620, all = [{ a: 600, b: 660, what: 'Supplier call', who: 'Nadia' }, { a: 780, b: 840, what: 'School forms', who: 'Tom' }, { a: 930, b: 990, what: 'Guitar lesson online', who: 'Ines' }]; if (ui.state === 'free') now = 665; if (ui.state === 'soon') now = 775; if (ui.state === 'free-all-day') all = []; if (ui.state === 'private') all[0] = { ...all[0], what: '', who: 'Nadia' };
+const lost = ui.state === 'no-connection';
+function draw() {
+  const cur = all.find((e) => e.a <= now && now < e.b), later = all.filter((e) => e.a > now).sort((a, b) => a.a - b.a), n = later[0], gap = n ? n.a - now : 1e9, soon = !cur && gap <= 10; $('#when').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === now));
+  const head = cur ? ['In use', `until ${at(cur.b)}`, [cur.what, cur.who].filter(Boolean).join(', ')] : soon ? ['Free', `for ${gap} more minutes`, `Then ${n.what}, ${n.who}`] : ['Free', n ? `until ${at(n.a)}` : 'all day', n ? '' : 'Nothing is booked today'];
+  const room = Math.min(gap, 24 * 60), fits = [15, 30, 60].filter((m) => m <= room); const acts = cur ? (cur.own ? `<button data-do="end">I’m done</button>${!n || n.a - cur.b >= 15 ? '<button data-do="more">15 more minutes</button>' : `<span>${at(n.a)} is taken</span>`}` : `<button data-do="end">End it early</button>`) : fits.length ? `<span>Use it now for</span>${fits.map((m) => `<button data-do="${m}">${m === 60 ? '1 hour' : `${m} min`}</button>`).join('')}` : `<span>Too short to book. ${esc(n.who)} is next.</span>`;
+  $('#paper').innerHTML = `<div class="in ${cur ? 'busy' : ''}"><div class="now"><p class="room">Study</p><h1>${head[0]}</h1><p class="until">${head[1]}</p><p class="what">${esc(head[2])}</p></div><div class="next"><h2>Later today</h2>${later.length ? `<ul>${later.slice(0, 3).map((e) => `<li><b>${at(e.a)} to ${at(e.b)}</b>${esc(e.what)}${e.who ? `, ${esc(e.who)}` : ''}</li>`).join('')}</ul>` : '<p style="margin-top:.7em">Nothing more</p>'}</div><div class="acts">${lost ? '<span class="warn">No connection since 8:10 am. The plan may have changed, please knock.</span>' : acts}</div></div>`;
+}
+let wait = 0; function redraw(focus) { clearTimeout(wait); $('#paper').classList.add('is-flash'); wait = setTimeout(() => { draw(); $('#paper').classList.remove('is-flash'); if (focus) { ui.settle($('#paper')); $('.acts button')?.focus({ preventScroll: true }); } }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320); }
+$('#when').addEventListener('ui:change', (e) => { now = +e.detail.value; redraw(); });
+$('#paper').onclick = (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const cur = all.find((q) => q.a <= now && now < q.b), k = b.dataset.do; if (k === 'end') cur.b = now; else if (k === 'more') cur.b += 15; else all.push({ a: now, b: now + +k, what: 'Booked at the door', who: '', own: true }); all = all.filter((q) => q.b > q.a); redraw(true); };
+draw();
+</script>
+</body>
+</html>

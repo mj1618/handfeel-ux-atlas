@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kennel map</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-5); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.nm { font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { max-width: 1160px; }
+.plan { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 0; border: 3px solid var(--line-field); border-radius: 6px; background: var(--bg); }
+.dogs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto auto; }
+.cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 1fr auto 1fr; border-left: 3px solid var(--line-field); }
+.pen { position: relative; display: grid; align-content: start; gap: 2px; min-width: 0; min-height: 184px; padding: 14px; border: 1px solid var(--line-press); border-radius: 0; background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; user-select: none; touch-action: manipulation; }
+.pen:hover { background: color-mix(in oklab, var(--text) 4%, var(--surface)); } .pen:focus-visible { z-index: 3; }
+.pen .no { display: flex; justify-content: space-between; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; margin-bottom: 6px; }
+.pen b { font-size: var(--fs-16); line-height: 21px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .pen small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.pen.here { background: color-mix(in oklab, var(--accent) 13%, var(--surface)); } .pen.here:hover { background: color-mix(in oklab, var(--accent) 19%, var(--surface)); } .pen.here small, .pen.here .no { color: color-mix(in oklab, var(--text) 80%, var(--surface)); }
+.pen.free b { color: var(--good); } .pen.dirty b { color: var(--warn); }
+.pen.shut { background: repeating-linear-gradient(-45deg, color-mix(in oklab, var(--text) 8%, var(--surface)) 0 6px, var(--surface) 6px 12px); } .pen.shut b, .pen.shut small, .pen.shut .no { color: var(--text); }
+.pen.bad { box-shadow: inset 0 0 0 2px var(--bad); }
+.pen.can { box-shadow: inset 0 0 0 2px var(--accent); background: var(--surface); } .pen.can b { color: var(--accent); } .pen[aria-disabled="true"] { cursor: default; } .pen.lift { opacity: .5; } .pen.over { background: var(--wash-accent); }
+.hall { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; min-height: 56px; color: var(--text-muted); font-size: var(--fs-13); text-align: center; } .hall span { padding: 4px; } .hall .fight { color: var(--bad); font-weight: var(--fw-strong); line-height: 18px; }
+.cats .hall { display: block; line-height: 56px; }
+.pop { display: grid; gap: var(--sp-3); width: 272px; } .pop p { margin: 0; } .pop .ui-btn { justify-content: center; }
+.ghost { position: fixed; z-index: 50; pointer-events: none; padding: 6px 12px; border-radius: 6px; background: var(--surface-float); box-shadow: var(--shadow); font-weight: var(--fw-medium); } body.drag, body.drag * { cursor: grabbing !important; user-select: none; }
+@media (max-width: 700px) {
+  .plan { grid-template-columns: minmax(0, 1fr); } .cats { border-left: 0; border-top: 3px solid var(--line-field); grid-template-rows: none; } .cats .hall { line-height: 36px; min-height: 36px; grid-row: 1; }
+  .dogs { grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr); grid-template-rows: repeat(4, auto); grid-auto-flow: column; } .dogs .hall { grid-column: 2; grid-row: 1 / -1; grid-template-columns: none; grid-template-rows: subgrid; min-height: 0; } .hall .fight { font-size: var(--fs-12); line-height: 16px; } .hall .lbl { writing-mode: vertical-rl; justify-self: center; }
+  .pen { min-height: 108px; padding: 10px; } .pop { width: auto; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1" id="h" tabindex="-1" aria-live="polite"></h1><p class="quiet" id="sub"></p></div><div id="acts"></div></header>
+  <div class="plan" id="plan"></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover><div class="pop" id="pop-in"></div></div>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, S = ui.state;
+const day = (n) => D.addDays(D.today(), n), wd = (n) => D.DAYS[day(n).getDay()].slice(0, 3), dm = (n) => `${day(n).getDate()} ${D.MONTHS[day(n).getMonth()].slice(0, 3)}`, wdm = (n) => `${wd(n)} ${dm(n)}`;
+const off = (iso) => Math.round((D.fromIso(iso) - D.today()) / 864e5), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const DOG = '<path d="M5.5 6.5C4 5 2.5 6 2.5 8.5S4 12 5.2 11M14.5 6.5c1.5-1.500 3-.5 3 2s-1.500 3.500-2.700 2.500M5.500 6.500C6.700 4.600 8.200 4 10 4s3.300.6 4.500 2.500c.6 2 .7 3.500.3 5-.6 2.700-2.300 4.500-4.800 4.500s-4.200-1.800-4.800-4.500c-.4-1.500-.3-3 .3-5Z"/><path d="M8 9v.01M12 9v.01M8.900 12h2.200L10 13.100Z"/>', CAT = '<path d="M4 9V3.500L7.500 6a8 8 0 0 1 5 0L16 3.500V9c.6 4-2 7-6 7s-6.600-3-6-7Z"/><path d="M7.500 9.500v.01M12.500 9.500v.01M9.200 12h1.600L10 12.800ZM2 11.500l3 .3M18 11.500l-3 .3"/>';
+const face = (cat) => `<svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${cat ? CAT : DOG}</svg>`;
+/* ---- this option ---- */
+/* pen, size, where: opposite pens face each other over the corridor, neighbours share a wall */
+const pens = [['1', 'L'], ['2', 'L'], ['3', 'L'], ['4', 'L'], ['5', 'S'], ['6', 'S'], ['7', 'S'], ['8', 'S'], ['C1', 'C'], ['C2', 'C'], ['C3', 'C'], ['C4', 'C']].map(([id, kind]) => ({ id, kind, name: kind === 'C' ? `Room ${id}` : `Run ${id}`, pet: null, state: 'clean' }));
+const P = (name, breed, need, leaves, owner, extra = {}) => ({ name, breed, need, leaves, owner, ...extra }), at = (id) => pens.find((p) => p.id === id);
+at('1').pet = P('Duke', 'Great Dane', 'L', 3, 'Priya Raghunathan'); at('2').pet = P('Biscuit', 'Labrador', 'L', 1, 'Imogen Kessler'); at('4').state = 'shut'; at('5').pet = P('Moss', 'Border Collie', 'S', 2, 'Walter Okonkwo-Hale'); at('6').pet = P('Pepper and Olive', 'Dachshunds', 'S', 6, 'Nikolai Brandvold'); at('8').state = 'dirty'; at('C1').pet = P('Miso', 'Burmese', 'C', 2, 'Aaliyah Brennan');
+at('3').next = P('Luna', 'Greyhound', 'L', 5, 'Ailsa McKinnon', { time: '3 pm' }); at('C2').next = P('Professor Whiskerton', 'Ragdoll', 'C', 7, 'Margaret Wu', { time: '4:30 pm' });
+const FIGHT = [['Duke', 'Moss']];
+if (S === 'all-taken') { at('7').pet = P('Banjo', 'Beagle', 'S', 2, 'Harriet Osei'); at('8').state = 'clean'; at('8').pet = P('Tilly', 'Cavoodle', 'S', 4, 'Ellen Fairweather'); at('C3').pet = P('Clementine', 'Ginger cat', 'C', 5, 'Owen Tran'); at('C4').pet = P('Pudding', 'British Shorthair', 'C', 3, 'Sofia Bianchi'); at('5').pet = P('Pip', 'Jack Russell', 'S', 2, 'Grace Adeyemi'); }
+let moving = null, target = null, moved = false;
+const near = (a) => { if (a.kind === 'C') return []; const i = Number(a.id) - 1, r = i % 4; return [[at(String((i + 4) % 8 + 1)), 'faces'], r && [at(String(i)), 'is beside'], r < 3 && [at(String(i + 2)), 'is beside']].filter(Boolean); };
+const who = (p) => p.pet ?? p.next, hates = (a, b) => FIGHT.some((f) => f.includes(a) && f.includes(b) && a !== b);
+const clash = (pet, pen, from) => near(pen).find(([q]) => q !== from && who(q) && hates(pet.name, who(q).name));
+const no = (pet, p) => p.state === 'shut' ? 'Out of use' : p.pet ? 'Taken' : p.next ? `Kept for ${p.next.name}` : pet.need === 'C' !== (p.kind === 'C') ? (p.kind === 'C' ? 'For cats' : 'For dogs') : pet.need === 'L' && p.kind !== 'L' ? 'Too small' : '';
+const isFree = (p) => !p.pet && !p.next && p.state === 'clean';
+function draw(focus) {
+  const f = pens.filter(isFree), d = pens.filter((p) => p.state === 'dirty'), fight = pens.filter((p) => p.pet).flatMap((p) => near(p).filter(([q, h]) => h === 'faces' && q.pet && hates(p.pet.name, q.pet.name)).map(([q]) => [p, q]))[0];
+  const mv = moving?.pet;
+  $('h').textContent = mv ? `Where should ${mv.name} go?` : f.length ? `${plural(f.length, 'place')} free now` : 'Every place is taken';
+  $('sub').textContent = mv ? pens.some((p) => !no(mv, p)) ? 'Press one of the marked runs.' : 'No other run suits this pet at the moment.' : `${wdm(0)}, 2:10 pm.${d.length ? ` ${d.map((p) => p.name).join(' and ')} ${d.length > 1 ? 'are' : 'is'} free after cleaning.` : ''}`;
+  $('acts').innerHTML = mv ? '<button class="ui-btn" id="stop">Cancel</button>' : fight ? `<button class="ui-btn ui-btn--primary" id="fix">Move ${fight[1].pet.name} away from ${fight[0].pet.name}</button>` : '';
+  const pen = (p) => { const x = p.pet, n = mv && no(mv, p), can = mv && p !== moving && !n, cl = can && clash(mv, p, moving), opp = can && near(p).find(([q, h]) => h === 'faces' && who(q));
+    const c = x ? 'here' : p.state === 'shut' ? 'shut' : p.state === 'dirty' ? 'dirty' : p.next ? 'next' : 'free', bad = !mv && fight?.includes(p);
+    const [t, s] = can ? [cl ? 'Better not' : 'Move here', cl ? `${who(cl[0]).name} ${cl[1]} it` : p.state === 'dirty' ? 'Clean it first' : opp ? `Faces ${who(opp[0]).name}` : 'Quiet corner'] : x ? [x.name, `Leaves ${x.leaves === 1 ? 'tomorrow' : wdm(x.leaves)}`] : p.state === 'shut' ? ['Out of use', 'Gate, until Wed 30 Dec'] : p.state === 'dirty' ? ['To clean', 'Juno left at 1 pm'] : p.next ? [p.next.name, `Arrives ${p.next.time}`] : ['Free', p.kind === 'C' ? 'Cat room' : p.kind === 'L' ? 'Large run' : 'Standard run'];
+    return `<button class="pen ${c}${can ? ' can' : ''}${bad ? ' bad' : ''}" data-pen="${p.id}"${mv && !can ? ' aria-disabled="true"' : ''} aria-label="${p.name}: ${esc(t)}, ${s}${bad ? ', does not get on with the dog opposite' : ''}"><span class="no">${p.name}${x || p.next ? face(p.kind === 'C') : ''}</span><b>${esc(t)}</b><small>${s}</small></button>`; };
+  const col = fight && (Number(fight[0].id) - 1) % 4 + 1, l = col === 2 ? 3 : 2;
+  $('plan').innerHTML = `<div class="dogs">${pens.slice(0, 4).map(pen).join('')}<div class="hall">${[1, 2, 3, 4].map((i) => i === col && !mv ? '<span class="fight">Do not get on</span>' : i === l ? '<span class="lbl">Corridor</span>' : i === 4 ? '<span>Yard</span>' : '<span></span>').join('')}</div>${pens.slice(4, 8).map(pen).join('')}</div><div class="cats">${pens.slice(8, 10).map(pen).join('')}<div class="hall">Cats, behind a door</div>${pens.slice(10).map(pen).join('')}</div>`;
+  if (focus) (document.querySelector(`[data-pen="${focus}"]`) ?? $('h')).focus();
+}
+function snap() { return pens.map((p) => ({ ...p })); } function back(s) { s.forEach((o, i) => { for (const k of ['pet', 'next', 'state']) pens[i][k] = o[k]; }); draw(); }
+function act(fn, said, f) { const s = snap(); fn(); moving = null; draw(f); ui.toast(said, { action: 'Undo', onAction() { back(s); } }); }
+const go = (from, to) => act(() => { to.pet = from.pet; to.state = 'clean'; from.pet = null; from.state = 'dirty'; }, `${from.pet.name} moved to ${to.name}. ${from.name} is now to clean.`, to.id);
+function open(p, el) {
+  target = p; const x = p.pet, n = p.next, f = x && near(p).find(([q]) => q.pet && hates(x.name, q.pet.name));
+  $('pop-in').innerHTML = `<div><h2 class="h2">${esc(x?.name ?? n?.name ?? p.name)}</h2><p class="quiet">${x || n ? `${(x ?? n).breed}, ${p.name}` : p.kind === 'L' ? 'Large run' : p.kind === 'C' ? 'Cat room' : 'Standard run'}</p></div>${x ? `<p>Leaves ${wdm(x.leaves)}<br>${x.owner}</p>${f ? `<p>Does not get on with ${f[0].pet.name}, who ${f[1]} this run.</p>` : ''}<button class="ui-btn ui-btn--primary" data-do="move">Move to another run</button><button class="ui-btn" data-do="left">Has gone home</button>` : n ? `<p>Arrives today at ${n.time}<br>${n.owner}</p><button class="ui-btn ui-btn--primary" data-do="in">Has arrived</button>` : p.state === 'dirty' ? '<p>Juno left at 1 pm.</p><button class="ui-btn ui-btn--primary" data-do="clean">Cleaned</button>' : p.state === 'shut' ? '<p>The gate is being repaired until Wed 30 Dec.</p><button class="ui-btn" data-do="clean">Repaired, use it again</button>' : '<p>Clean and empty.</p><button class="ui-btn" data-do="shut">Take out of use</button>'}`;
+  ui.show($('pop'), el, { align: 'start' });
+}
+document.addEventListener('click', (e) => {
+  if (moved) { moved = false; return; } const q = (s) => e.target.closest(s); let b;
+  if (q('#stop')) { const f = moving.id; moving = null; draw(f); }
+  if (q('#fix')) { moving = pens.find((p) => p.pet && FIGHT.some((f) => f[1] === p.pet.name)); draw(); (document.querySelector('.can') ?? $('stop')).focus(); ui.settle($('plan')); }
+  if (b = q('[data-pen]')) { const p = at(b.dataset.pen); if (!moving) open(p, b); else if (p !== moving && !no(moving.pet, p)) go(moving, p); }
+  if (b = q('[data-do]')) { const p = target, k = b.dataset.do; ui.hide($('pop'));
+    if (k === 'move') { moving = p; draw(); (document.querySelector('.can') ?? $('stop')).focus(); }
+    if (k === 'left') act(() => { p.pet = null; p.state = 'dirty'; }, `${p.pet.name} went home. ${p.name} is to clean.`, p.id);
+    if (k === 'in') act(() => { p.pet = p.next; p.next = null; }, `${p.next.name} is in ${p.name}`, p.id);
+    if (k === 'clean') act(() => { p.state = 'clean'; }, `${p.name} is free`, p.id);
+    if (k === 'shut') act(() => { p.state = 'shut'; }, `${p.name} is out of use`, p.id); }
+});
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && moving) { const f = moving.id; moving = null; draw(f); } });
+$('plan').addEventListener('pointerdown', (e) => {
+  const el = e.target.closest('.pen.here'); if (!el || moving || e.button || e.pointerType === 'touch') return; const from = at(el.dataset.pen), x0 = e.clientX, y0 = e.clientY; let gh, to; moved = false;
+  const mv = (m) => { if (!gh) { if (Math.hypot(m.clientX - x0, m.clientY - y0) < 6) return; gh = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'ghost', textContent: from.pet.name })); moving = from; draw(); document.querySelector(`[data-pen="${from.id}"]`).classList.add('lift'); document.body.classList.add('drag'); }
+    const t = document.elementFromPoint(m.clientX, m.clientY)?.closest('.pen'); document.querySelectorAll('.over').forEach((o) => o.classList.remove('over')); to = t?.classList.contains('can') ? at(t.dataset.pen) : null; if (to) t.classList.add('over'); gh.style.left = `${m.clientX + 12}px`; gh.style.top = `${m.clientY + 12}px`; };
+  const end = (u) => { removeEventListener('pointermove', mv); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); if (!gh) return; gh.remove(); document.body.classList.remove('drag'); moved = true; setTimeout(() => { moved = false; }, 50); if (to && u.type === 'pointerup') go(from, to); else { moving = null; draw(from.id); } };
+  addEventListener('pointermove', mv); addEventListener('pointerup', end); addEventListener('pointercancel', end);
+});
+if (S === 'moving') moving = at('5');
+draw(); if (S === 'run-open') addEventListener('load', () => open(at('1'), document.querySelector('[data-pen="1"]')));
+</script>
+</body>
+</html>

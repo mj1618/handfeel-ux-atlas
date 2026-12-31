@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pins on a garment drawing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-8); display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-4); min-width: 0; } .stack > * { min-width: 0; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3) var(--sp-6); } .top > * { min-width: 0; }
+.bad { color: var(--bad); } .n { font-variant-numeric: tabular-nums; }
+.foot { padding: var(--sp-6) var(--sp-4) var(--sp-8); text-align: center; color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4); gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.cols { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .cols > * { min-width: 0; }
+.stage { background: var(--surface-2); border-radius: var(--r-lg); padding: var(--sp-4); display: grid; gap: var(--sp-2); } .draw { position: relative; width: min(100%, 430px); margin: 0 auto; aspect-ratio: 300 / 410; } .draw svg.g { width: 100%; height: 100%; display: block; }
+.g path { fill: var(--surface); stroke: var(--text); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; } .g .l { fill: none; stroke: var(--text-muted); stroke-width: 1.25; } .g .d { stroke-dasharray: 5 4; } .g circle { fill: var(--text-muted); }
+.pin { position: absolute; width: 44px; height: 44px; margin: -22px; border: 0; padding: 0; background: none; display: grid; place-items: center; cursor: pointer; border-radius: 50%; font: inherit; } .pin span { width: 22px; height: 22px; border-radius: 50%; border: 1.5px dashed var(--line-field); background: var(--surface); color: var(--text-muted); display: grid; place-items: center; font-weight: 600; font-size: 14px; line-height: 1; } .pin:hover span { border-style: solid; border-color: var(--accent); color: var(--accent); } .pin:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.pin.set span { width: 30px; height: 30px; background: var(--primary); color: var(--on-primary); border: 2px solid var(--surface); font-size: 15px; } .pin.set:hover span { color: var(--on-primary); } .pin.free span { background: var(--strong); color: var(--on-strong); }
+.sides { display: flex; justify-content: space-between; color: var(--text-muted); font-size: var(--fs-13); } .marking .draw { cursor: crosshair; outline: 2px dashed var(--accent); outline-offset: 4px; border-radius: var(--r-md); } .marking .pin { pointer-events: none; }
+.lst { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-press); } .lst li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); } .lst .k { width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; font-weight: 600; } .lst .k.f { background: var(--strong); color: var(--on-strong); } .lst b { font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .lst small { display: block; color: var(--text-muted); font-size: var(--fs-13); overflow-wrap: anywhere; }
+.pop { width: 300px; } .bar { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); justify-content: space-between; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .pop { width: auto; } .draw { width: min(100%, 330px); } .stage { padding: var(--sp-3); } .act .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1 class="h1">Press where the pin is</h1><p class="quiet">Marcus Bellweather, navy suit</p></div><span class="ui-segment" role="group" aria-label="Garment" id="kind"><button data-value="trousers">Trousers</button><button data-value="jacket">Jacket</button><button data-value="dress">Dress</button></span></header>
+  <div class="cols"><section class="stage" id="stage" aria-label="Drawing"><div class="bar"><span class="ui-segment" role="group" aria-label="Side" id="face"><button data-value="front">Front</button><button data-value="back">Back</button></span><button class="ui-btn" id="mark" aria-pressed="false">Mark a hole or stain</button></div><div class="draw" id="draw"></div><div class="sides" aria-hidden="true"><span id="sl"></span><span id="sr"></span></div></section>
+    <section class="stack"><h2 class="h2" id="lh"></h2><ul class="lst" id="lst"></ul><div class="act"><button class="ui-btn ui-btn--primary" id="save">Save to ticket</button></div></section></div>
+</main>
+<div class="ui-popover ui-popover--sheet pop" id="pop" popover aria-label="What to change"></div>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+const num = (t) => { const s = String(t).trim().replace(',', '.').replace('−', '-'); return s === '' ? NaN : Number(s); };
+const cm = (n) => (Math.round(n * 10) / 10).toFixed(1), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, err = (id = 'e') => `<p class="ui-error" id="${id}" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p>`;
+const fail = (t, el, id = 'e') => { $(id).hidden = !t; $(id).lastElementChild.textContent = t ?? ''; el?.focus(); return false; };
+
+/* ---- this option ---- */
+const mir = (d) => `<g transform="matrix(-1 0 0 1 300 0)">${d}</g>`, SL = '<path d="M90 60Q66 72 60 112L38 296L70 302L97 160Z"/><path class="l" d="M41 278l31 6"/>';
+const ART = {
+  trousers: { front: '<path d="M96 24H204L222 140L238 392H174L152 170H148L126 392H62L78 140Z"/><path class="l" d="M94 44H206M150 44V120Q150 134 138 134M98 46L82 92M202 46L218 92"/>', back: '<path d="M96 24H204L222 140L238 392H174L152 170H148L126 392H62L78 140Z"/><path class="l" d="M94 44H206M150 24V168M102 74H138M162 74H198M116 44V74M184 44V74"/>' },
+  jacket: { front: `${SL}${mir(SL)}<path d="M112 34L90 58L98 160L88 340Q150 354 212 340L202 160L210 58L188 34Z"/><path d="M112 34L150 180L188 34L172 26H128Z"/><path class="l" d="M150 180V348M96 262H128M172 262H204M112 34L104 86L124 92M188 34L196 86L176 92"/><circle cx="144" cy="200" r="3.5"/><circle cx="144" cy="236" r="3.5"/>`, back: `${SL}${mir(SL)}<path d="M112 34L90 58L98 160L88 340Q150 354 212 340L202 160L210 58L188 34Q150 24 112 34Z"/><path class="l" d="M114 40Q150 54 186 40M150 48V290"/><path class="l d" d="M150 290V348"/>` },
+  dress: { front: '<path d="M112 26L104 26L92 74L106 128L104 170L56 384Q150 402 244 384L196 170L194 128L208 74L196 26L188 26Q184 74 150 76Q116 74 112 26Z"/><path class="l" d="M104 170Q150 178 196 170M124 178L108 388M176 178L192 388M150 180V396"/>', back: '<path d="M112 26L104 26L92 74L106 128L104 170L56 384Q150 402 244 384L196 170L194 128L208 74L196 26L188 26Q184 54 150 56Q116 54 112 26Z"/><path class="l" d="M104 170Q150 178 196 170M124 178L108 388M176 178L192 388"/><path class="l d" d="M150 56V230"/>' } };
+/* id, name, [x, y in the front view as seen], pair, what can be done, most cm. The wearer's right is on the left of the front view */
+const SP = { trousers: [['waist', 'Waist', [150, 34], 0, ['Take in', 'Let out'], 3.8, 'More than 3.8 cm brings the back pockets too close'], ['thigh', 'Thigh', [92, 170], 1, ['Take in', 'Let out']], ['knee', 'Leg at the knee', [92, 268], 1, ['Take in', 'Let out']], ['hem', 'Leg', [94, 390], 1, ['Shorten', 'Lengthen']]], jacket: [['shoulder', 'Shoulder', [98, 50], 1, ['Take in', 'Let out']], ['side', 'Side', [97, 190], 1, ['Take in', 'Let out']], ['sleeve', 'Sleeve', [53, 298], 1, ['Shorten', 'Lengthen']], ['length', 'Jacket', [150, 346], 0, ['Shorten', 'Lengthen'], 2.5, 'More than 2.5 cm brings the pockets too low']], dress: [['strap', 'Strap', [106, 34], 1, ['Shorten', 'Lengthen']], ['bust', 'Bust', [106, 122], 1, ['Take in', 'Let out']], ['dwaist', 'Waist', [104, 170], 1, ['Take in', 'Let out']], ['dhem', 'Hem', [150, 393], 0, ['Shorten', 'Lengthen']]] };
+let kind = S === 'jacket' ? 'jacket' : 'trousers', face = S === 'back' ? 'back' : 'front', n = 0, at = null;
+let P = S === 'no-pins' ? [] : kind === 'jacket' ? [{ s: 'sleeve', side: 'both', do: 'Shorten', cm: 2 }, { s: 'side', side: 'both', do: 'Take in', cm: 1.5 }] : [{ s: 'hem', side: 'both', do: 'Shorten', cm: 4.5 }, { s: 'waist', side: '', do: 'Take in', cm: 3 }];
+if (S === 'legs-differ') P = [{ s: 'hem', side: 'left', do: 'Shorten', cm: 4.5 }, { s: 'hem', side: 'right', do: 'Shorten', cm: 5 }]; P.push(...(S === 'default' || S === 'back' ? [{ free: 1, x: 190, y: 240, face: 'back', note: 'Small hole, 1 cm' }] : [])); P.forEach((p) => { p.id = ++n; p.kind = kind; });
+const mine = () => P.filter((p) => p.kind === kind), spot = (id) => SP[kind].find(([s]) => s === id), sides = (sp) => sp[3] ? ['right', 'left'] : [''];
+const xy = (sp, side) => { let x = sp[2][0]; if (side === 'left') x = 300 - x; if (face === 'back' && side) x = 300 - x; return [x, sp[2][1]]; };
+const has = (id, side) => mine().find((p) => p.s === id && (p.side === side || p.side === 'both')), label = (p) => { const sp = spot(p.s); return p.side === 'both' ? { Leg: 'Both legs', Sleeve: 'Both sleeves', Side: 'Both sides', Shoulder: 'Both shoulders', Strap: 'Both straps', Thigh: 'Both thighs', Bust: 'Bust, both sides', Waist: 'Waist, both sides' }[sp[1]] ?? `${sp[1]}, both` : p.side ? `${p.side === 'left' ? 'Left' : 'Right'} ${sp[1].toLowerCase()}` : sp[1]; };
+const pos = ([x, y]) => `left:${x / 3}%;top:${y / 4.1}%`;
+function draw() {
+  const L = mine(); L.forEach((p, i) => { p.no = i + 1; }); for (const [el, v] of [['kind', kind], ['face', face]]) for (const b of $(el).children) b.setAttribute('aria-pressed', b.dataset.value === v);
+  $('draw').innerHTML = `<svg class="g" viewBox="0 0 300 410" role="img" aria-label="${kind}, ${face}">${ART[kind][face]}</svg>` + SP[kind].flatMap((sp) => sides(sp).map((side) => { const p = has(sp[0], side), nm = `${side ? `${side === 'left' ? 'Left' : 'Right'} ` : ''}${side ? sp[1].toLowerCase() : sp[1]}`; return `<button class="pin${p ? ' set' : ''}" style="${pos(xy(sp, side))}" data-s="${sp[0]}" data-side="${side}" aria-label="${nm}${p ? `: pin ${p.no}, ${p.do.toLowerCase()} ${cm(p.cm)} cm` : ', no pin'}"><span>${p ? p.no : '+'}</span></button>`; })).join('') + L.filter((p) => p.free && p.face === face).map((p) => `<button class="pin set free" style="${pos([p.x, p.y])}" data-free="${p.id}" aria-label="Mark ${p.no}: ${esc(p.note || 'no note')}"><span>${p.no}</span></button>`).join('');
+  const w = kind === 'dress' ? 'Her' : 'His'; $('sl').textContent = `${w} ${face === 'front' ? 'right' : 'left'}`; $('sr').textContent = `${w} ${face === 'front' ? 'left' : 'right'}`;
+  $('lh').textContent = L.length ? `${plural(L.length, 'change')} on the ${kind}` : 'No pins yet'; $('save').hidden = !L.length; $('lst').hidden = !L.length;
+  $('lst').innerHTML = L.map((p) => `<li><span class="k${p.free ? ' f' : ''}">${p.no}</span><span><b>${p.free ? esc(p.note) : `${p.do} ${cm(p.cm)} cm`}</b><small>${p.free ? `Marked on the ${p.face}` : label(p)}${p.note && !p.free ? `. ${esc(p.note)}` : ''}</small></span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ed="${p.id}" aria-label="Change ${p.no}">Change</button></li>`).join('');
+}
+function edit(o, by) {
+  at = o; const p = $('pop'), sp = o.s && spot(o.s), h = o.p;
+  p.innerHTML = o.free ? `<form class="stack"><h2 class="h2">What is here?</h2><div class="ui-field"><label class="ui-label" for="note">Note</label><input class="ui-input" id="note" value="${esc(o.free.note ?? '')}" placeholder="Small hole" autocomplete="off" maxlength="60"></div>${err()}<div class="ui-row"><button class="ui-btn ui-btn--primary">Save mark</button><button type="button" class="ui-btn ui-btn--danger-quiet" data-rm>Remove</button></div></form>`
+    : `<form class="stack"><h2 class="h2">${h ? label(h) : o.side ? `${o.side === 'left' ? 'Left' : 'Right'} ${sp[1].toLowerCase()}` : sp[1]}</h2><span class="ui-segment" role="group" aria-label="What to do" id="do">${sp[4].map((d, i) => `<button type="button" data-value="${d}" aria-pressed="${h ? h.do === d : !i}">${d}</button>`).join('')}</span><div class="ui-field"><label class="ui-label" for="am">By how much, cm</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Less"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="am" type="number" min="0.5" max="30" step="0.5" value="${h?.cm ?? ''}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="More"><i data-ui-icon="plus sm"></i></button></div></div>${o.side ? `<label class="ui-choice"><input class="ui-check" type="checkbox" id="both"${!h && !has(o.s, o.side === 'left' ? 'right' : 'left') || h?.side === 'both' ? ' checked' : ''}><span>The same on the ${o.side === 'left' ? 'right' : 'left'}</span></label>` : ''}<div class="ui-field"><label class="ui-label" for="note">Note <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="note" value="${esc(h?.note ?? '')}" autocomplete="off" maxlength="60"></div>${err()}<div class="ui-row"><button class="ui-btn ui-btn--primary">${h ? 'Save pin' : 'Set pin'}</button>${h ? '<button type="button" class="ui-btn ui-btn--danger-quiet" data-rm>Remove</button>' : ''}</div></form>`;
+  if (p.matches(':popover-open')) ui.hide(p); ui.show(p, by); ui.enhance(p); (p.querySelector('#am') ?? $('note')).focus();
+}
+const keepUndo = (t, keep, sel) => { ui.hide($('pop')); draw(); $('draw').querySelector(sel)?.focus({ preventScroll: true }); ui.toast(t, { action: 'Undo', onAction() { P = keep; draw(); } }); };
+$('pop').addEventListener('submit', (e) => { e.preventDefault(); const keep = structuredClone(P), note = $('note').value.trim();
+  if (at.free) { if (!note) return fail('Write what it is, such as “stain”', $('note')); const f = P.find((x) => x.id === at.free.id); f.note = note; return keepUndo('Mark saved', keep, `[data-free="${f.id}"]`); }
+  const v = num($('am').value), sp = spot(at.s), doing = $('do').querySelector('[aria-pressed="true"]').dataset.value; if (!(v > 0 && v <= 30)) return fail('Type how many centimetres', $('am')); if (sp[5] && v > sp[5] && doing !== 'Lengthen') return fail(sp[6], $('am'));
+  const both = $('both')?.checked, other = at.side === 'left' ? 'right' : 'left', old = at.p, place = old ? P.findIndex((x) => x.id === old.id) : P.length; const gone = (x) => (old && x.id === old.id) || (both && x.kind === kind && x.s === at.s), put = P.slice(0, place).filter((x) => !gone(x)).length; P = P.filter((x) => !gone(x)); const add = [], base = { kind, s: at.s, do: doing, cm: v, note };
+  if (old?.side === 'both' && !both) add.push({ ...old, side: other, id: ++n }); add.push({ ...base, side: at.side ? both ? 'both' : at.side : '', id: old?.id ?? ++n }); P.splice(put, 0, ...add); keepUndo(`${doing} ${cm(v)} cm`, keep, `[data-s="${at.s}"][data-side="${at.side}"]`); });
+$('pop').addEventListener('click', (e) => { if (e.target.closest('[data-rm]')) { const keep = structuredClone(P), id = at.free?.id ?? at.p.id; P = P.filter((x) => x.id !== id); keepUndo('Removed', keep, `[data-s="${at.s}"]`); } });
+$('pop').addEventListener('toggle', (e) => { if (e.newState === 'closed' && at?.free && !P.find((x) => x.id === at.free.id)?.note) { P = P.filter((x) => x.id !== at.free.id); draw(); } });
+const marking = (on) => { $('stage').classList.toggle('marking', on); $('mark').setAttribute('aria-pressed', on); $('mark').textContent = on ? 'Press the place, or stop' : 'Mark a hole or stain'; };
+const addFree = (x, y) => { const p = { free: 1, x, y, face, kind, note: '', id: ++n }; P.push(p); marking(false); draw(); edit({ free: p }, $('draw').querySelector(`[data-free="${p.id}"]`)); };
+$('mark').addEventListener('click', (e) => { if (e.detail === 0 && !$('stage').classList.contains('marking')) return addFree(150, 210); marking(!$('stage').classList.contains('marking')); });
+$('draw').addEventListener('click', (e) => { if ($('stage').classList.contains('marking')) { const r = $('draw').getBoundingClientRect(); return addFree((e.clientX - r.left) / r.width * 300, (e.clientY - r.top) / r.height * 410); } const b = e.target.closest('.pin'); if (!b) return; if (b.dataset.free) return edit({ free: P.find((x) => x.id === +b.dataset.free) }, b); edit({ s: b.dataset.s, side: b.dataset.side, p: has(b.dataset.s, b.dataset.side) }, b); });
+$('draw').addEventListener('keydown', (e) => { const b = e.target.closest('[data-free]'), d = { ArrowLeft: [-6, 0], ArrowRight: [6, 0], ArrowUp: [0, -6], ArrowDown: [0, 6] }[e.key]; if (!b || !d) return; e.preventDefault(); const p = P.find((x) => x.id === +b.dataset.free); p.x = Math.max(10, Math.min(290, p.x + d[0])); p.y = Math.max(10, Math.min(400, p.y + d[1])); b.style.cssText = pos([p.x, p.y]); });
+$('lst').addEventListener('click', (e) => { const b = e.target.closest('[data-ed]'); if (!b) return; const p = P.find((x) => x.id === +b.dataset.ed); if (p.free && p.face !== face) { face = p.face; draw(); } const el = $('lst').querySelector(`[data-ed="${p.id}"]`); edit(p.free ? { free: p } : { s: p.s, side: p.side === 'both' ? 'right' : p.side, p }, el); });
+$('kind').addEventListener('ui:change', (e) => { kind = e.detail.value; marking(false); draw(); }); $('face').addEventListener('ui:change', (e) => { face = e.detail.value; marking(false); draw(); });
+$('save').addEventListener('click', () => { const b = $('save'); b.className = 'ui-btn ui-btn--done'; b.innerHTML = `${ui.icon('check')}On ticket 2046`; setTimeout(() => { b.className = 'ui-btn ui-btn--primary'; b.textContent = 'Save to ticket'; }, 2500); ui.say('Saved to ticket 2046'); });
+draw();
+</script>
+</body>
+</html>

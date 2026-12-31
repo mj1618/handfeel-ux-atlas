@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign-off request</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 760px; margin: 0 auto; }
+.as { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .as .ui-segment { flex: none; }
+.group { margin: 0; font-size: var(--fs-16); font-weight: 600; }
+.items { margin: 8px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.items > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; min-height: 64px; padding: 12px 0; border-bottom: 1px solid var(--line); } .items p { margin: 0; } .items b { font-weight: 600; } .items .quote { grid-column: 1 / -1; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); }
+.items .ok { display: flex; gap: 8px; align-items: center; color: var(--text-muted); font-size: var(--fs-13); } .items .ok .ui-icon { color: var(--good); }
+.acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.pic { display: flex; gap: 12px; align-items: center; grid-column: 1 / -1; } .pic svg { width: 132px; height: 88px; flex: none; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-2); }
+fieldset { min-width: 0; }
+@media (max-width: 639px) { .items > li:has(.acts) { grid-template-columns: minmax(0, 1fr); } .items .acts { order: 3; } .acts .ui-btn { flex: 1; } .pic { flex-direction: column; align-items: start; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div class="as"><span class="ui-small ui-muted" id="as-l">Seen by</span><span class="ui-segment" role="group" aria-labelledby="as-l" id="as"><button aria-pressed="true" data-value="noah">Noah, learner</button><button aria-pressed="false" data-value="priya">Priya, assessor</button></span></div>
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1"></h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="ui-stack ui-stack--lg" id="view"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask"><button class="ui-sheet__grip" type="button"></button><form id="askf"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--lg">
+    <fieldset class="ui-choices"><legend>How do you want to show it?</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="watch" checked autofocus><span class="ui-choice__text"><span>Watch me at work</span><span class="ui-small ui-muted">On a shift you both have</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="proof"><span class="ui-choice__text"><span>Look at my proof</span><span class="ui-small ui-muted">A photo and a few words</span></span></label></fieldset>
+    <div class="ui-field"><label class="ui-label" for="who">Who signs off?</label><span class="ui-select"><select id="who"><option value="Priya">Priya Raghunathan, shop manager</option><option value="Malik">Malik Osei, senior assistant</option></select></span></div>
+    <div class="ui-field" id="f-when"><label class="ui-label" for="when">Shift</label><span class="ui-select"><select id="when"></select></span></div>
+    <div id="f-proof" class="ui-stack" hidden><label class="ui-drop ui-drop--sm"><i data-ui-icon="image"></i><b id="file-n">Add a photo</b><input type="file" accept="image/*" id="file" aria-label="Add a photo"></label><div class="ui-field"><label class="ui-label" for="text">What did you do?</label><textarea class="ui-textarea" id="text" aria-describedby="text-e"></textarea><p class="ui-error" id="text-e" hidden><i data-ui-icon="alert sm"></i><span>Add a photo or a few words</span></p></div></div>
+  </div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="send"></button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="back"><button class="ui-sheet__grip" type="button"></button><form id="backf"><div class="ui-dialog__head"><h2 class="ui-dialog__title">What should Noah do first?</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="why">Noah reads this</label><textarea class="ui-textarea" id="why" autofocus aria-describedby="why-e"></textarea><p class="ui-error" id="why-e" hidden><i data-ui-icon="alert sm"></i><span>One line is enough, such as “Count the pallets first”</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send back</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const FULL = { Priya: 'Priya Raghunathan', Malik: 'Malik Osei' }, SHIFTS = { Priya: ['Tue 29 Dec, 2 to 6 pm', 'Thu 31 Dec, 9 am to 1 pm', 'Sat 2 Jan, 10 am to 4 pm'], Malik: ['Wed 30 Dec, 9 am to 1 pm', 'Sat 2 Jan, 10 am to 4 pm'] };
+const SHELF = '<svg viewBox="0 0 132 88" role="img" aria-label="Photo of a window display with three shelves"><path d="M12 28h108M12 54h108M12 80h108" stroke="var(--text-muted)" stroke-width="3"/><path d="M20 12h16v16H20zM44 18h22v10H44zM78 8h14v20H78zM24 36h26v18H24zM60 42h12v12H60zM82 34h24v20H82zM20 62h18v18H20zM50 66h30v14H50zM92 60h16v20H92z" fill="var(--c1)" opacity=".7"/></svg>';
+let D, me, cur;
+const DATA = () => [
+  { t: 'Close the till', s: 'ready', n: 'Done 4 times with somebody beside you' },
+  { t: 'Receive a delivery', s: 'back', by: 'Priya', n: 'Count the pallets before you sign the note. Then ask again.' },
+  { t: 'Set up the window display', s: 'wait', by: 'Priya', how: 'proof', n: 'I moved the new mugs to eye level and put prices on everything.', pic: 1, sent: 'Sat 26 Dec' },
+  { t: 'Handle a return', s: 'wait', by: 'Malik', how: 'watch', when: 'Wed 30 Dec, 9 am to 1 pm', sent: 'Sun 27 Dec' },
+  { t: 'Open the shop', s: 'soon', n: '1 of 3 tries done. Ask after 2 more.' },
+  { t: 'Take payments', s: 'done', by: 'Priya', on: '12 Dec' }, { t: 'Answer the phone', s: 'done', by: 'Malik', on: '4 Dec' }];
+const li = (d, i, end, extra = '') => `<li data-i="${i}"><span><p><b>${d.t}</b></p>${end[1] ? `<p class="ui-small ui-muted">${end[1]}</p>` : ''}</span>${end[0]}${extra}</li>`;
+const sec = (h, rows) => rows.length ? `<section><h2 class="group">${h}</h2><ul class="items">${rows.join('')}</ul></section>` : '';
+function draw() {
+  const at = (s) => D.map((d, i) => [d, i]).filter(([d]) => s.includes(d.s)); $$('#as button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === me));
+  if (me === 'noah') {
+    const n = at('done').length; $('#h').textContent = n === D.length ? 'You are signed off for everything' : 'Ask to be signed off'; $('#lead').textContent = `${n} of ${D.length} tasks signed off`;
+    $('#view').innerHTML = sec('Your turn', at(['ready', 'back']).map(([d, i], k) => li(d, i, [`<span class="acts"><button class="ui-btn ${k ? '' : 'ui-btn--primary'}" data-do="ask">${d.s === 'back' ? 'Ask again' : 'Ask for sign-off'}</button></span>`, d.s === 'back' ? `Sent back by ${FULL[d.by]}` : esc(d.n)], d.s === 'back' ? `<p class="quote">${esc(d.n)}</p>` : '')))
+      + sec('Waiting for an answer', at(['wait']).map(([d, i]) => li(d, i, ['<span class="acts"><button class="ui-btn ui-btn--ghost" data-do="undo">Take back</button></span>', d.how === 'watch' ? `${FULL[d.by]} watches on ${d.when}` : `${FULL[d.by]} looks at your proof, asked ${d.sent}`])))
+      + sec('Not yet', at(['soon']).map(([d, i]) => li(d, i, ['', esc(d.n)]))) + sec('Signed off', at(['done']).map(([d, i]) => li(d, i, [`<span class="ok">${ui.icon('check', 'sm')}${d.by}, ${d.on}</span>`, ''])));
+  } else {
+    const q = at(['wait']).filter(([d]) => d.by === 'Priya'); $('#h').textContent = q.length ? `${q.length} ${q.length === 1 ? 'person asks' : 'requests ask'} for your sign-off` : 'Nobody is waiting for you'; $('#lead').textContent = q.length ? 'Sign off, or say what is still missing.' : 'New requests turn up here and in your messages.';
+    $('#view').innerHTML = q.length ? `<ul class="items">${q.map(([d, i], k) => `<li data-i="${i}"><span><p><b>${d.t}</b></p><p class="ui-small ui-muted">Noah Whitfield, ${d.how === 'watch' ? 'wants you to watch on ' + d.when : 'sent proof on ' + d.sent}</p></span><span class="acts"><button class="ui-btn" data-do="back">Send back</button><button class="ui-btn ${k ? '' : 'ui-btn--primary'}" data-do="sign">Sign off</button></span>${d.how === 'proof' ? `<div class="pic">${d.pic ? SHELF : ''}<p>${esc(d.n)}</p></div>` : ''}</li>`).join('')}</ul>` : '';
+  }
+}
+function form() { const w = $('#who').value, p = $('[name=how]:checked').value === 'proof'; $('#f-when').hidden = p; $('#f-proof').hidden = !p; const h = SHIFTS[w].map((x) => `<option>${x}</option>`).join(''); if ($('#when').innerHTML !== h) $('#when').innerHTML = h; if ($('#send').textContent !== `Ask ${w}`) $('#send').textContent = `Ask ${w}`; }
+function ask(i) { cur = i; $('#ask-t').textContent = D[i].t; $('#askf').reset(); $('#file-n').textContent = 'Add a photo'; $('#text-e').hidden = true; $('#text').removeAttribute('aria-invalid'); form(); ui.open('ask'); }
+const put = (i, v, text) => { const was = D[i]; D[i] = { ...was, ...v }; draw(); ui.toast(text, { action: 'Undo', ms: 10000, onAction: () => { D[i] = was; draw(); } }); $('#h').focus({ preventScroll: true }); };
+$('#as').addEventListener('ui:change', (e) => { if (!e.detail.value || e.detail.value === me) return; me = e.detail.value; draw(); });
+$('#askf').addEventListener('change', (e) => { if (e.target.id === 'file') { $('#file-n').textContent = e.target.files[0]?.name || 'Add a photo'; $('#text-e').hidden = true; } form(); });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const i = +b.closest('[data-i]').dataset.i, d = D[i];
+  if (b.dataset.do === 'ask') ask(i);
+  if (b.dataset.do === 'undo') put(i, { s: 'ready', n: 'Taken back just now' }, 'Request taken back');
+  if (b.dataset.do === 'sign') put(i, { s: 'done', on: '28 Dec' }, `Signed off: ${d.t.toLowerCase()}. Noah gets a message.`);
+  if (b.dataset.do === 'back') { cur = i; $('#why').value = ''; $('#why-e').hidden = true; ui.open('back'); } });
+$('#text').addEventListener('input', () => { $('#text').removeAttribute('aria-invalid'); });
+$('#askf').addEventListener('submit', (e) => { e.preventDefault(); const p = $('[name=how]:checked').value === 'proof', by = $('#who').value, t = $('#text').value.trim(), f = $('#file').files.length;
+  if (p && !t && !f) { $('#text-e').hidden = false; $('#text').setAttribute('aria-invalid', 'true'); $('#text').focus(); return; }
+  ui.close('ask'); put(cur, { s: 'wait', by, how: p ? 'proof' : 'watch', when: $('#when').value, n: t || 'Photo without words', pic: f, sent: 'today' }, `${by} has your request`); });
+$('#backf').addEventListener('submit', (e) => { e.preventDefault(); const t = $('#why').value.trim(); if (!t) { $('#why-e').hidden = false; $('#why').setAttribute('aria-invalid', 'true'); $('#why').focus(); return; } ui.close('back'); put(cur, { s: 'back', n: t }, 'Sent back to Noah'); });
+document.addEventListener('ui:state', () => { const s = ui.state; D = DATA(); me = s === 'assessor' || s === 'nobody-waiting' ? 'priya' : 'noah'; if (s === 'nobody-waiting') D[2] = { ...D[2], s: 'done', on: '28 Dec' }; if (s === 'all-signed-off') D = D.map((d) => ({ ...d, s: 'done', by: d.by || 'Priya', on: d.on || '28 Dec' })); draw(); if (s === 'asking') queueMicrotask(() => ask(0)); });
+</script>
+</body>
+</html>

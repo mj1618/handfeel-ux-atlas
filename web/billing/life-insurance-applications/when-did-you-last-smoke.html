@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When did you last smoke?</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset, legend { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; } [hidden] { display: none !important; } p { text-wrap: pretty; }
+.wrap { max-width: 1040px; margin-inline: auto; padding: 40px 32px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-content: start; }
+.head { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; } .head > div { min-width: 0; flex: 1 1 320px; } .head h1, .h1 { font-size: 28px; line-height: 36px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; } .head p { margin-top: 4px; color: var(--text-muted); }
+.eg { color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 48px; gap: 20px; } .head h1, .h1 { font-size: 24px; line-height: 32px; } .head > .ui-btn { width: 100%; } }
+.wrap { max-width: 1000px; padding-top: 72px; gap: 32px; } .h1 { font-size: 32px; line-height: 40px; } .hint { color: var(--text-muted); margin-top: 8px; font-size: var(--fs-16); }
+.line { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 36px; } .line::before { content: ''; position: absolute; top: 13px; left: 8.33%; right: 25%; height: 2px; background: var(--line-field); } .pt { position: relative; display: grid; justify-items: center; align-content: start; gap: 12px; padding: 0 8px 12px; text-align: center; cursor: pointer; font-size: var(--fs-16); line-height: 22px; min-height: 92px; } .pt input { width: 28px; height: 28px; margin: 0; background-color: var(--surface); box-shadow: 0 0 0 6px var(--surface); } .pt:has(:checked) { font-weight: var(--fw-strong); }
+.then { display: grid; gap: 20px; padding-top: 28px; border-top: 1px solid var(--line-press); } .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; } .big { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+@media (max-width: 760px) { .wrap { padding-top: 28px; } .h1 { font-size: 24px; line-height: 32px; } .line { grid-template-columns: minmax(0, 1fr); margin-top: 20px; } .line::before { left: 13px; right: auto; width: 2px; height: auto; top: 26px; bottom: 82px; } .pt { grid-template-columns: 28px 1fr; justify-items: start; align-items: center; text-align: left; min-height: 56px; padding: 0; gap: 18px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<form id="f" novalidate><fieldset aria-describedby="hint"><legend><h1 class="h1">When did you last smoke, vape or use nicotine?</h1></legend><p class="hint" id="hint">One cigarette at a party counts. So do patches and gum.</p><div class="line" id="line"></div></fieldset></form>
+<div class="then" id="then" hidden><fieldset id="wf"><legend class="ui-label">What was it?</legend><div class="chips" id="chips"></div></fieldset><div aria-live="polite"><p class="big" id="r"></p><p class="ui-muted" id="rs"></p></div></div>
+<div><p class="ui-error" id="err" hidden style="margin-bottom:12px"><i data-ui-icon="alert sm"></i><span></span></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Continue</button></div>
+<p class="eg">Example rules, not insurance advice.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const T = ['Today or this week', 'This month', 'In the last 12 months', '1 to 5 years ago', 'Longer ago', 'Never'], WHAT = ['Cigarettes', 'Vape', 'Cigars or pipe', 'Patches or gum']; let t = -1, what = new Set();
+$('line').innerHTML = T.map((x, i) => `<label class="pt"><input class="ui-radio" type="radio" name="t" value="${i}"><span>${x}</span></label>`).join(''); $('chips').innerHTML = WHAT.map((w) => `<button class="ui-btn ui-btn--toggle" type="button" data-ui-press aria-pressed="false">${w}</button>`).join('');
+function out() { const near = t >= 0 && t < 3; $('then').hidden = t < 0; $('wf').hidden = !near; $('r').textContent = t < 0 ? '' : near ? 'This gives the smoker price for now' : 'This gives the non-smoker price'; $('rs').textContent = near ? `${t === 2 ? 'Twelve months after your last one' : 'If this was your last one, in January 2028'} you can ask us for the non-smoker price.` : ''; $('err').hidden = true; }
+$('line').addEventListener('change', (e) => { t = +e.target.value; out(); });
+$('chips').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setTimeout(() => { b.getAttribute('aria-pressed') === 'true' ? what.add(b.textContent) : what.delete(b.textContent); $('err').hidden = true; }); });
+$('f').onsubmit = (e) => e.preventDefault(); $('go').onclick = () => { const m = t < 0 ? 'Choose a point on the line. Roughly is fine' : t < 3 && !what.size ? 'Say what it was' : ''; $('err').hidden = !m; if (m) { $('err').querySelector('span').textContent = m; ui.say(m); (t < 0 ? $('line').querySelector('input') : $('chips').firstElementChild).focus(); } else ui.toast('Saved', { kind: 'good' }); };
+const pick = { default: -1, 'this-month': 1, 'years-ago': 3, never: 5 }[ui.state]; if (pick >= 0) { $('line').querySelectorAll('input')[pick].checked = true; t = pick; out(); if (pick === 1) { $('chips').children[1].setAttribute('aria-pressed', 'true'); what.add('Vape'); } } if (ui.state === 'error') { $('err').hidden = false; $('err').querySelector('span').textContent = 'Choose a point on the line. Roughly is fine'; }
+</script>
+</body>
+</html>

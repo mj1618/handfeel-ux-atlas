@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rating sheet with debits and credits</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset, legend { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; } [hidden] { display: none !important; } p { text-wrap: pretty; }
+.wrap { max-width: 1040px; margin-inline: auto; padding: 40px 32px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-content: start; }
+.head { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; } .head > div { min-width: 0; flex: 1 1 320px; } .head h1, .h1 { font-size: 28px; line-height: 36px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; } .head p { margin-top: 4px; color: var(--text-muted); }
+.eg { color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 48px; gap: 20px; } .head h1, .h1 { font-size: 24px; line-height: 32px; } .head > .ui-btn { width: 100%; } }
+.wrap { max-width: 1120px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px 56px; align-items: start; } .two > * { min-width: 0; }
+.f { display: grid; grid-template-columns: minmax(0, 1fr) 110px 132px 36px; gap: 4px 16px; align-items: center; padding-block: 12px; border-top: 1px solid var(--line); min-height: 64px; } .f.cap { border: 0; min-height: 0; padding: 0 0 8px; color: var(--text-muted); font-size: var(--fs-13); } .f b { font-weight: var(--fw-medium); display: block; } .f small { color: var(--text-muted); font-size: var(--fs-13); } .g { color: var(--text-muted); text-align: right; white-space: nowrap; } .f.cap :nth-child(3) { text-align: center; } .f .why { grid-column: 1 / -1; padding-top: 6px; } .f .ui-stepper { width: 132px; } .f.base .n { text-align: center; }
+.tot { border-top: 2px solid var(--text); display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-top: 14px; font-size: var(--fs-16); font-weight: var(--fw-strong); } .tot output { font-size: 32px; line-height: 40px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.lad { display: grid; gap: 4px; } .lad li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 9px 14px; border-radius: var(--r-md); color: var(--text-muted); } .lad small { font-size: var(--fs-13); } .lad .on { background: var(--primary); color: var(--on-primary); padding-block: 14px; font-weight: var(--fw-strong); font-size: var(--fs-16); } .lad .on small { font-weight: var(--fw-regular); } .side { display: grid; gap: 16px; position: sticky; top: 24px; } .side h2 { font-size: var(--fs-16); }
+@media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); } .side { position: static; } } @media (max-width: 640px) { .f { grid-template-columns: minmax(0, 1fr) 132px; } .f.cap { display: none; } .g { grid-column: 1; text-align: left; grid-row: 2; font-size: var(--fs-13); } .g::before { content: 'Guide '; } .f .ui-stepper, .f .n { grid-column: 2; grid-row: 1 / span 2; } .f .x { display: none; } .side .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="head"><div><h1 id="h" tabindex="-1" aria-live="polite"></h1><p>Nora Whitfield, 41. Life cover of $500,000 for 25 years.</p></div></header>
+<div class="two">
+<section aria-label="Points"><div class="f cap" aria-hidden="true"><span>What counts</span><span class="g">Guide</span><span>Points</span><span></span></div><div id="fs"></div><div class="tot"><span>Total</span><output id="t"></output></div><div class="ui-field" style="margin-top:20px;max-width:340px"><label class="ui-label" for="add">Add something that counts</label><span class="ui-select"><select id="add"></select></span></div></section>
+<aside class="side" aria-label="Price class"><h2>Price a month</h2><ol class="lad" id="lad"></ol><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button><p class="ui-error" id="err" hidden><i data-ui-icon="alert sm"></i><span></span></p></aside>
+</div>
+<p class="eg">Example points, readings and prices. Not medical or insurance advice.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const BASE = 38.4, MORE = [{ id: 'dive', t: 'Dives below 30 metres', d: 'Six dives a year', lo: 25, hi: 50, p: 25 }, { id: 'apnea', t: 'Sleep apnoea', d: 'Treated', lo: 25, hi: 75, p: 50 }, { id: 'job', t: 'Works at heights', d: 'Roofs, most days', lo: 25, hi: 50, p: 25 }];
+let F = [{ id: 'bp', t: 'Blood pressure 148/92', d: 'Treated since 2023', lo: 25, hi: 75, p: 50 }, { id: 'bmi', t: 'Body mass index 33', d: 'Same weight for two years', lo: 0, hi: 50, p: 25 }, { id: 'fam', t: 'Father had a heart attack at 58', d: 'From her answers', lo: 0, hi: 25, p: 25 }, { id: 'chol', t: 'Good cholesterol', d: 'Lab result of 12 December', lo: -25, hi: 0, p: -15 }, { id: 'care', t: 'Yearly check-ups', d: 'Doctor’s report', lo: -10, hi: 0, p: -10 }];
+const C = [['Standard', 0, 112], ['Table 1', 113, 137], ['Table 2', 138, 162], ['Table 3', 163, 187], ['Table 4', 188, 212], ['Two people decide', 213, 9999]], sg = (n) => n > 0 ? `+${n}` : String(n).replace('-', '\u2212'), off = (f) => f.p < f.lo || f.p > f.hi;
+const row = (f) => `<div class="f" data-id="${f.id}" role="group" aria-label="${f.t}"><div><b>${f.t}</b><small>${f.d}</small></div><span class="g">${sg(f.lo)} to ${sg(f.hi)}</span><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Fewer points">${ui.icon('minus', 'sm')}</button><input class="ui-input" type="number" step="5" min="-50" max="300" value="${f.p}" aria-label="Points for ${f.t}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="More points">${ui.icon('plus', 'sm')}</button></div>${f.new ? `<button class="ui-btn ui-btn--ghost ui-btn--icon x" data-x aria-label="Take off ${f.t}">${ui.icon('x', 'sm')}</button>` : '<span class="x"></span>'}<div class="why" ${off(f) ? '' : 'hidden'}><div class="ui-field"><label class="ui-label" for="w-${f.id}">Outside the guide. Why?</label><input class="ui-input" id="w-${f.id}" value="${ui.escape(f.why || '')}"></div></div></div>`;
+const total = () => 100 + F.reduce((s, f) => s + f.p, 0), cls = () => C.findIndex((c) => total() <= c[2]), price = (i) => ui.money(BASE * (1 + i * .25));
+function sum() { const t = total(), i = cls(); $('t').textContent = `${t}%`; $('h').textContent = i > 4 ? `${t}% needs a second person` : i ? `${t}% of the usual risk, ${C[i][0]}` : `${t}% of the usual risk, standard price`; $('lad').innerHTML = C.map((c, k) => `<li class="${k === i ? 'on' : ''}" ${k === i ? 'aria-current="true"' : ''}><span>${c[0]}</span><span class="ui-num">${k > 4 ? '' : price(k)}</span><small>${k ? k > 4 ? `${c[1]}% and more` : `${c[1]} to ${c[2]}%` : `up to ${c[2]}%`}</small></li>`).join(''); $('go').textContent = i > 4 ? 'Send to Mei Tan' : `Offer ${price(i)} a month`; $('err').hidden = true; }
+function list() { $('fs').innerHTML = `<div class="f base"><div><b>Everybody starts here</b></div><span class="g" style="visibility:hidden"></span><span class="n ui-num">100</span><span class="x"></span></div>${F.map(row).join('')}`; const left = MORE.filter((m) => !F.some((f) => f.id === m.id)); $('add').innerHTML = `<option value="">Choose</option>${left.map((m) => `<option value="${m.id}">${m.t}</option>`).join('')}`; sum(); }
+$('fs').addEventListener('input', (e) => { const s = e.target.closest('[data-id]'), f = F.find((x) => x.id === s.dataset.id); if (e.target.type === 'number') { f.p = parseInt(e.target.value, 10) || 0; s.querySelector('.why').hidden = !off(f); } else f.why = e.target.value; sum(); });
+$('fs').addEventListener('click', (e) => { if (!e.target.closest('[data-x]')) return; const id = e.target.closest('[data-id]').dataset.id, was = F; F = F.filter((f) => f.id !== id); list(); $('add').focus(); ui.toast('Taken off', { action: 'Undo', onAction() { F = was; list(); } }); });
+$('add').onchange = () => { const m = MORE.find((x) => x.id === $('add').value); if (!m) return; F = [...F, { ...m, new: true }]; list(); $('fs').lastElementChild.querySelector('input').focus(); };
+$('go').onclick = () => { const f = F.find((x) => off(x) && !(x.why || '').trim()); if (f) { $('err').hidden = false; $('err').querySelector('span').textContent = `Say why ${f.t.toLowerCase()} is outside the guide`; $(`w-${f.id}`).focus(); return; } const t = $('go').textContent; ui.toast(cls() > 4 ? 'With Mei Tan. She sees every line and your reasons' : `Offer sent: ${price(cls())} a month`, { kind: 'good', action: 'Take back', ms: 10000, onAction() {} }); };
+if (ui.state === 'outside-the-guide') F[0].p = 100; if (ui.state === 'standard') { F[0].p = 25; F[1].p = 0; F[2].p = 10; } if (ui.state === 'second-person') { F.push({ ...MORE[1], new: true }); F[0].p = 75; } list();
+</script>
+</body>
+</html>

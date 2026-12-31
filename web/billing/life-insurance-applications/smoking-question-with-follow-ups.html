@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smoking question</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset, legend { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; } [hidden] { display: none !important; } p { text-wrap: pretty; }
+.wrap { max-width: 1040px; margin-inline: auto; padding: 40px 32px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-content: start; }
+.head { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; } .head > div { min-width: 0; flex: 1 1 320px; } .head h1, .h1 { font-size: 28px; line-height: 36px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; } .head p { margin-top: 4px; color: var(--text-muted); }
+.eg { color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 48px; gap: 20px; } .head h1, .h1 { font-size: 24px; line-height: 32px; } .head > .ui-btn { width: 100%; } }
+.wrap { max-width: 1160px; padding-top: 48px; } .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 48px; align-items: start; } .cap { color: var(--text-muted); font-size: var(--fs-13); padding-bottom: 12px; margin-bottom: 20px; border-bottom: 1px solid var(--line); } .q { display: grid; gap: 20px; } .q legend { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .q .hint { color: var(--text-muted); margin: 4px 0 14px; } .q .ui-choice { padding-block: 9px; font-size: var(--fs-16); } .sub { display: grid; gap: 18px; padding: 4px 0 4px 18px; margin-left: 9px; border-left: 2px solid var(--line-press); } .sub legend { font-size: var(--fs-14); font-weight: var(--fw-medium); } .sub .ui-choice { font-size: var(--fs-14); padding-block: 5px; } .sub .ui-stepper { width: 140px; } .out { padding-top: 16px; border-top: 1px solid var(--line); }
+@media (max-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 40px; } .wrap { padding-top: 24px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><h1 class="ui-sr">Smoking question</h1><div class="cols" id="cols"></div><p class="eg">Example rules, not insurance advice.</p></main>
+<script>
+const $ = (id) => document.getElementById(id);
+const K = [['never', 'No, never'], ['past', 'Not now, but I used to'], ['some', 'Yes, now and then'], ['daily', 'Yes, every day']], USE = ['Cigarettes', 'Vape', 'Cigars or pipe', 'Patches or gum'], LAST = ['In the last 12 months', '1 to 5 years ago', 'More than 5 years ago'];
+const SET = [{ cap: 'Not answered', a: {} }, { cap: 'Used to smoke', a: { k: 'past', last: '1 to 5 years ago' } }, { cap: 'Smokes', a: { k: 'daily', use: ['Cigarettes'], n: 8 } }];
+if (ui.state === 'never') SET[0] = { cap: 'Never smoked', a: { k: 'never' } }; if (ui.state === 'error') SET[0] = { cap: 'Not answered, after Continue', a: {}, err: true }; if (ui.state === 'quit-this-year') SET[1] = { cap: 'Stopped this year', a: { k: 'past', last: LAST[0] } };
+const say = (a) => a.k === 'never' ? 'Non-smoker price.' : a.k === 'past' ? (a.last === LAST[0] ? 'Smoker price for now. Ask us again when it has been 12 months.' : a.last ? 'Non-smoker price.' : '') : a.k && a.use?.length ? 'Smoker price. If you stop for 12 months, ask us to look at it again.' : '';
+const sub = (a, i) => a.k === 'past' ? `<fieldset class="ui-choices"><legend>When was the last time?</legend>${LAST.map((l) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="l${i}" value="${l}" ${a.last === l ? 'checked' : ''}><span>${l}</span></label>`).join('')}</fieldset>` : ['some', 'daily'].includes(a.k) ? `<fieldset class="ui-choices"><legend>What do you use?</legend>${USE.map((u) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${u}" ${a.use?.includes(u) ? 'checked' : ''}><span>${u}</span></label>`).join('')}</fieldset>${a.use?.includes('Cigarettes') ? num(a, i) : ''}` : '';
+const num = (a, i) => `<div class="ui-field" data-num><label class="ui-label" for="n${i}">Cigarettes, about how many ${a.k === 'daily' ? 'a day' : 'a week'}?</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer">${ui.icon('minus', 'sm')}</button><input class="ui-input" id="n${i}" type="number" min="1" max="200" value="${a.n || 5}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more">${ui.icon('plus', 'sm')}</button></div></div>`;
+$('cols').innerHTML = SET.map((s, i) => `<section aria-label="${s.cap}"><p class="cap">${s.cap}</p><form class="q" data-i="${i}" novalidate><fieldset><legend>Do you smoke or use nicotine?</legend><p class="hint">Cigarettes, vapes, cigars, patches and gum. Now and then counts too.</p><div class="ui-choices" data-main>${K.map(([k, l]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="k${i}" value="${k}" ${s.a.k === k ? 'checked' : ''}><span>${l}</span></label>${`<div class="sub" data-sub="${k}" ${s.a.k === k && sub(s.a, i) ? '' : 'hidden'}>${s.a.k === k ? sub(s.a, i) : ''}</div>`}`).join('')}</div></fieldset><p class="ui-error" ${s.err ? '' : 'hidden'}>${ui.icon('alert', 'sm')}<span>Choose the answer that fits best today</span></p><p class="out" aria-live="polite" ${say(s.a) ? '' : 'hidden'}>${say(s.a)}</p><div><button class="ui-btn${i ? '' : ' ui-btn--primary'}">Continue</button></div></form></section>`).join('');
+$('cols').addEventListener('change', (e) => { const f = e.target.closest('form'), i = +f.dataset.i, a = SET[i].a, box = () => f.querySelector(`[data-sub="${a.k}"]`);
+  if (e.target.name === `k${i}`) { a.k = e.target.value; f.querySelectorAll('[data-sub]').forEach((s) => { s.hidden = true; s.innerHTML = ''; }); const h = sub(a, i); box().innerHTML = h; box().hidden = !h; }
+  else if (e.target.name === `l${i}`) a.last = e.target.value; else if (e.target.type === 'checkbox') { a.use = [...f.querySelectorAll('[data-sub] input:checked')].map((x) => x.value); const n = f.querySelector('[data-num]'); if (a.use.includes('Cigarettes') && !n) box().insertAdjacentHTML('beforeend', num(a, i)); if (!a.use.includes('Cigarettes')) n?.remove(); } else a.n = +e.target.value;
+  f.querySelector('.ui-error').hidden = true; const o = f.querySelector('.out'); o.textContent = say(a); o.hidden = !say(a); });
+$('cols').addEventListener('submit', (e) => { e.preventDefault(); const f = e.target, a = SET[+f.dataset.i].a, er = f.querySelector('.ui-error'), need = !a.k ? 'Choose the answer that fits best today' : a.k === 'past' && !a.last ? 'Say when the last time was, roughly' : ['some', 'daily'].includes(a.k) && !a.use?.length ? 'Tick what you use' : ''; er.hidden = !need; er.querySelector('span').textContent = need; if (need) { (f.querySelector('.sub:not([hidden]) input') || f.querySelector('input')).focus(); ui.say(need); } else { const b = f.querySelector('.ui-btn:not([data-ui-step])'); ui.toast('Saved', { kind: 'good' }); } });
+</script>
+</body>
+</html>

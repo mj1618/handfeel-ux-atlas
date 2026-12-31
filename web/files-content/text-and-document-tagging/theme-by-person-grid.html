@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Themes across, people down</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { margin: 0; background: var(--surface); }
+  .app { display: grid; grid-template-columns: minmax(0, 1fr) 350px; height: 100vh; min-height: 620px; }
+  .main { overflow: auto; } .main h1 { margin: 0; padding: 20px 24px 16px; font-size: var(--fs-24); line-height: var(--lh-24); position: sticky; left: 0; }
+  table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 860px; table-layout: fixed; } th { text-align: left; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); padding: 10px 12px; vertical-align: top; } thead th { position: sticky; top: 0; z-index: 2; background: var(--surface); border-bottom: 1px solid var(--line-press); } th:first-child { width: 150px; padding-left: 24px; position: sticky; left: 0; background: var(--surface); z-index: 1; border-right: 1px solid var(--line); } thead th:first-child { z-index: 3; } th small { display: block; font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); }
+  tbody th, td { border-bottom: 1px solid var(--line); } td { padding: 0; border-right: 1px solid var(--line); vertical-align: top; height: 92px; }
+  .cell { display: block; width: 100%; height: 100%; min-height: 92px; box-sizing: border-box; padding: 10px 12px; border: 0; background: none; color: var(--text); font: 14px/20px var(--font-ui); text-align: left; vertical-align: top; cursor: pointer; } td { position: relative; } td .cell { position: relative; display: flex; } .cell:hover { background: var(--wash-1); } .cell[aria-pressed=true] { background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); } .cell:focus-visible { outline: 2px solid var(--accent); outline-offset: -5px; } .cell .mute { color: var(--text-muted); }
+  .side { border-left: 1px solid var(--line); overflow-y: auto; padding: 24px 20px; } #cellF > h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); } #cellF > p { margin: 2px 0 20px; color: var(--text-muted); } #cellF h3 { margin: 24px 0 4px; font-size: var(--fs-14); line-height: var(--lh-14); } #cellF blockquote { margin: 0; padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 23px; } #cellF blockquote small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  .small { display: none; }
+  @media (max-width: 859px) { .app { display: block; height: auto; min-height: 0; } .side, .main table { display: none; } .main { overflow: visible; } .main h1 { padding: 16px 16px 12px; font-size: 22px; line-height: 28px; } .small { display: block; padding: 0 16px 64px; } .small .ui-segment { display: flex; } .small .ui-segment button { flex: 1; } .small .ui-field { margin: 16px 0 8px; } .card { border-top: 1px solid var(--line); } .card h2 { margin: 0; padding: 14px 0 0; font-size: var(--fs-14); line-height: var(--lh-14); } .card .cell { min-height: 44px; padding: 4px 0 14px; font-size: 15px; line-height: 22px; } .card .cell[aria-pressed=true] { background: none; box-shadow: none; } #cellF > h2 { display: none; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <main class="main"><h1>Deliveries: who said what</h1><table id="grid" aria-label="People down, themes across"></table>
+    <div class="small"><span class="ui-segment" role="group" aria-label="Read by" id="by"><button aria-pressed="true" data-value="who">One person</button><button aria-pressed="false" data-value="theme">One theme</button></span><div class="ui-field"><label class="ui-label" for="one" id="oneL">Person</label><span class="ui-select"><select id="one"></select></span></div><div id="cards"></div></div></main>
+  <aside class="side" id="side" aria-label="The marked box"><div id="cellF"><h2 id="cT"></h2><p id="cS"></p><div class="ui-field" id="sumF"><label class="ui-label" for="sum">Summary in your words</label><textarea class="ui-textarea" id="sum" rows="4" maxlength="160"></textarea><p class="ui-help">Shown in the grid. Saved as you type.</p></div><div id="cQ"></div></div></aside>
+</div>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sT"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="sheetB"></div></dialog>
+<script>
+/* Six interviews about deliveries: who said what, and the theme it was marked with. */
+const GROUPS = [{ id: 'when', name: 'Waiting for the delivery', c: 1 }, { id: 'goods', name: 'What arrived', c: 2 }, { id: 'help', name: 'Getting it put right', c: 3 }, { id: 'cost', name: 'Delivery cost', c: 4 }];
+const CODES = [
+  { id: 'late', name: 'Came late', in: 'when', use: 'The order came after the promised day.' },
+  { id: 'news', name: 'No news in between', in: 'when', use: 'Nobody told the customer what was going on.' },
+  { id: 'window', name: 'Time window too long', in: 'when', use: 'The customer had to stay at home for hours.' },
+  { id: 'damaged', name: 'Damaged', in: 'goods', use: 'Something was broken, scratched or dented.' },
+  { id: 'parts', name: 'Parts missing', in: 'goods', use: 'Screws, legs or other pieces were not in the box.' },
+  { id: 'reach', name: 'Hard to reach anyone', in: 'help', use: 'Long waits on the phone, or no answer to an email.' },
+  { id: 'quick', name: 'Solved quickly', in: 'help', use: 'Praise: the customer got help within a day or two.' },
+];
+const PEOPLE = [{ id: 'rosa', name: 'Rosa Lindqvist', what: 'Dining table' }, { id: 'daniel', name: 'Daniel Achterberg', what: 'Wardrobe' }, { id: 'mei', name: 'Mei Tanaka', what: 'Two armchairs' }, { id: 'samuel', name: 'Samuel Okafor', what: 'Bookshelf' }, { id: 'ines', name: 'Ines Carvalho', what: 'Bed' }, { id: 'grace', name: 'Grace Whitfield-Oyelaran', what: 'Desk and chair' }];
+/* who, theme, before, the quote, after */
+const QUOTES = [
+  ['rosa', 'late', 'It was promised for the 31st of July.', 'It came two weeks after the day they had given me.', 'By then we had eaten on the floor for a while.'],
+  ['rosa', 'news', 'The worst thing was not the waiting.', 'Nobody told me anything in between. I only found out when I called.', 'And then they said it was still in the warehouse.'],
+  ['rosa', 'window', '', 'They say between 8 and 6. I took two days off work for that.', 'On the first day nobody came.'],
+  ['rosa', 'reach', 'So I called.', 'I was on hold for 40 minutes, twice.', 'The second time I gave up.'],
+  ['daniel', 'late', 'I ordered the wardrobe in June.', 'It was only three days late, I can live with that.', ''],
+  ['daniel', 'damaged', 'Then we opened the boxes.', 'One door had a deep scratch, right at the front.', 'You see it as soon as you come in.'],
+  ['daniel', 'quick', 'I sent them a photo in the evening.', 'The next morning a new door was on its way. That was really good.', ''],
+  ['mei', 'news', '', 'The tracking page said “on its way” for nine days.', 'I stopped looking at it.'],
+  ['mei', 'late', 'My parents came to visit on the Saturday.', 'The armchairs arrived the week after they had left.', ''],
+  ['mei', 'cost', 'And I had paid extra.', 'I paid $89 for delivery on a fixed day, and it was not that day.', 'Nobody offered to give that back.'],
+  ['samuel', 'parts', 'I wanted to put it up on Sunday.', 'There were 12 screws in the bag and the drawing says 16.', 'So I went to the hardware shop.'],
+  ['samuel', 'reach', '', 'I wrote two emails about the screws. I am still waiting for an answer.', ''],
+  ['samuel', 'cost', '', 'Free delivery was the reason I bought it from them.', ''],
+  ['ines', 'window', 'We live on the fourth floor.', 'A whole day at home, and at ten past six they rang the bell.', ''],
+  ['ines', 'news', '', 'A text message in the morning would have been enough.', 'Other shops do that.'],
+  ['ines', 'late', '', 'We slept on the mattress on the floor for eight nights.', 'With a small child, that is not funny.'],
+  ['ines', 'quick', 'I complained in the chat.', 'She answered at once and gave us the delivery cost back.', ''],
+  ['grace', 'damaged', '', 'The chair was fine, but the corner of the desk was dented.', ''],
+  ['grace', 'parts', '', 'One of the four legs was not in the box.', 'You cannot use a desk with three legs.'],
+  ['grace', 'reach', 'I tried the phone first.', 'The number on the website just rings.', ''],
+  ['grace', 'quick', 'Then I went to the shop in Fitzroy.', 'They took a leg from the display desk and gave it to me.', 'I had not expected that.'],
+].map(([who, code, a, text, b], i) => ({ i, who, code, a, text, b }));
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const SUM = { 'rosa when': 'Two weeks late, and had to call to find out. Lost two days of work.', 'rosa help': 'On hold for 40 minutes, twice. Gave up.', 'daniel when': 'Three days late. Does not mind.', 'daniel goods': 'Scratch on the front of a door.', 'daniel help': 'New door sent the next morning. Very happy with that.', 'mei when': 'Tracking stood still for nine days. Came after the visit it was bought for.', 'samuel goods': 'Four screws short, bought them himself.', 'samuel help': 'Two emails, no answer yet.', 'samuel cost': 'Chose the shop because delivery is free.', 'ines when': 'Eight nights on the floor with a small child. No text message on the day.', 'ines help': 'Chat answered at once and paid the delivery back.', 'grace goods': 'Dented corner, and one leg missing.' };
+if (ui.state === 'empty') Object.keys(SUM).forEach((k) => delete SUM[k]);
+let at = { default: 'mei cost', 'nothing-said': 'daniel cost' }[ui.state] ?? 'mei cost', by = 'who', one = { who: 'mei', theme: 'when' };
+const inn = (id) => CODES.find((c) => c.id === id)?.in ?? 'cost', of = (k) => { const [w, g] = k.split(' '); return QUOTES.filter((q) => q.who === w && inn(q.code) === g); }, person = (k) => PEOPLE.find((p) => p.id === k.split(' ')[0]), group = (k) => GROUPS.find((g) => g.id === k.split(' ')[1]);
+const words = (k) => { const n = of(k).length; return SUM[k]?.trim() ? esc(SUM[k]) : n ? `<span class="mute"><b>${n} ${n === 1 ? 'quote' : 'quotes'}</b>, no summary yet</span>` : '<span class="mute">Nothing said</span>'; };
+const cell = (k) => `<button class="cell" type="button" data-k="${k}" aria-pressed="${k === at}" tabindex="${k === at || phone.matches ? 0 : -1}"><span>${words(k)}</span></button>`, phone = matchMedia('(max-width: 859px)');
+$('#grid').innerHTML = `<thead><tr><th scope="col">Person</th>${GROUPS.map((g) => `<th scope="col">${g.name}</th>`).join('')}</tr></thead><tbody>${PEOPLE.map((p) => `<tr><th scope="row">${p.name}<small>${p.what}</small></th>${GROUPS.map((g) => `<td>${cell(`${p.id} ${g.id}`)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+function side() {
+  const q = of(at), p = person(at), g = group(at); $('#cT').textContent = g.name; $('#cS').textContent = phone.matches ? '' : `${p.name}, ${p.what.toLowerCase()}`; $('#sT').textContent = `${p.name}: ${g.name.toLowerCase()}`; $('#sumF').hidden = !q.length; if ($('#sum').value !== (SUM[at] ?? '')) $('#sum').value = SUM[at] ?? '';
+  $('#cQ').innerHTML = q.length ? `<h3>${q.length === 1 ? '1 quote' : `${q.length} quotes`}</h3>${q.map((x) => `<blockquote>${esc(x.text)}<small>${esc(CODES.find((c) => c.id === x.code)?.name ?? 'Delivery cost')}</small></blockquote>`).join('')}` : `<p>${esc(p.name)} said nothing about this. Mark words in the interview, and they are listed here.</p>`;
+}
+function cards() { const w = by === 'who'; $('#oneL').textContent = w ? 'Person' : 'Theme'; $('#one').innerHTML = (w ? PEOPLE : GROUPS).map((x) => `<option value="${x.id}">${esc(x.name)}</option>`).join(''); $('#one').value = one[by]; list(); }
+const list = () => { $('#cards').innerHTML = (by === 'who' ? GROUPS : PEOPLE).map((x) => `<section class="card"><h2>${esc(x.name)}</h2>${cell(by === 'who' ? `${one.who} ${x.id}` : `${x.id} ${one.theme}`)}</section>`).join(''); };
+function choose(k, focus) { at = k; $$('.cell').forEach((c) => { const me = c.dataset.k === k; c.setAttribute('aria-pressed', me); if (!phone.matches) c.tabIndex = me ? 0 : -1; }); side(); if (focus) $(`#grid [data-k="${k}"]`).focus(); }
+document.addEventListener('click', (e) => { const c = e.target.closest('.cell'); if (!c) return; choose(c.dataset.k); if (phone.matches) ui.open('sheet', c); });
+$('#grid').addEventListener('keydown', (e) => { const c = e.target.closest('.cell'); if (!c) return; let [p, g] = c.dataset.k.split(' '), y = PEOPLE.findIndex((x) => x.id === p), x = GROUPS.findIndex((z) => z.id === g); const d = { ArrowDown: [1, 0], ArrowUp: [-1, 0], ArrowRight: [0, 1], ArrowLeft: [0, -1] }[e.key]; if (d) { e.preventDefault(); y += d[0]; x += d[1]; if (PEOPLE[y] && GROUPS[x]) choose(`${PEOPLE[y].id} ${GROUPS[x].id}`, true); } else if (e.key === 'Enter' && !$('#sumF').hidden) { e.preventDefault(); choose(c.dataset.k); $('#sum').focus(); } });
+$('#sum').addEventListener('input', () => { SUM[at] = $('#sum').value; $$(`.cell[data-k="${at}"] > span`).forEach((s) => { s.innerHTML = words(at); }); }); $('#sum').addEventListener('keydown', (e) => { if (e.key === 'Escape' && !phone.matches) { e.preventDefault(); $(`#grid [data-k="${at}"]`).focus(); } });
+$('#by').addEventListener('ui:change', (e) => { by = e.detail.value; cards(); }); $('#one').onchange = () => { one[by] = $('#one').value; list(); };
+const put = () => { if (!phone.matches && $('#sheet').open) ui.close('sheet'); $(phone.matches ? '#sheetB' : '#side').append($('#cellF')); cards(); side(); }; phone.onchange = put; put(); if (ui.state === 'nothing-said') { one.who = 'daniel'; cards(); if (phone.matches) addEventListener('load', () => ui.open('sheet')); }
+</script>
+</body>
+</html>

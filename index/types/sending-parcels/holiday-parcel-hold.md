@@ -76,3 +76,4 @@ Calendar on top, then the sentence, parcels and button. The calendar fills the w
 
 - [Change delivery with a list of choices](https://mj1618.github.io/handfeel-ux-atlas/index/types/sending-parcels/change-delivery-options.md): The arrival time on top, below it four ways to change it, each with its day and its catch.
 - [Year planner](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/year-planner.md) in Calendars: Twelve months in twelve rows, with a bar for everything that lasts days or weeks.
+- Alternative to [Holiday mail hold](https://mj1618.github.io/handfeel-ux-atlas/index/types/paper-mail-and-redirection/hold-mail-while-away.md) in Mail redirection and virtual mailboxes: Pick first day away and first day home; each delivery day shows what happens.

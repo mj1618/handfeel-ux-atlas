@@ -76,3 +76,4 @@ Two by two figures, fields below, the button full width.
 
 - [Vital signs form](https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs/vital-signs-form.md): One row per sign: type the value, see the last one and the points beside it, and the score below.
 - [Number pad, one reading at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs/number-pad-entry.md): One question and large keys. It goes to the next reading by itself when the number is complete.
+- Alternative to [Confirm machine readings](https://mj1618.github.io/handfeel-ux-atlas/index/types/anaesthesia-and-dialysis-records/confirm-machine-readings.md) in Anaesthesia and dialysis records: The machine fills in the figures. You look at the needles, ask how she feels, and confirm.

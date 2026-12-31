@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-06-07">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find your exams by course code</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } legend { padding: 0; } h1:focus, h2:focus { outline: 0; }
+  .page { width: min(var(--wide, 960px), 100% - 64px); margin-inline: auto; padding-block: 32px 48px; } .page > * { min-width: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 24px; margin-bottom: 24px; } .top > div:first-child { min-width: 0; } .top h1 { font: var(--fw-strong) 24px/32px var(--font-display); letter-spacing: -.015em; } .top p { color: var(--text-muted); }
+  .muted { color: var(--text-muted); } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; } .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 700px) { .page { width: calc(100% - 32px); padding-block: 20px 32px; } .top { margin-bottom: 20px; } .top h1 { font-size: 22px; line-height: 28px; } }
+  p > .ui-icon { display: inline-block; vertical-align: -3px; margin-inline-end: 4px; }
+  .page { --wide: 1080px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px 48px; align-items: start; } .two > * { min-width: 0; }
+  .find .ui-input { font-size: var(--fs-16); } .find .ui-control { max-width: none; } .group { margin: 24px 0 0; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .ex { display: grid; grid-template-columns: 74px minmax(0, 1fr) 160px 92px; gap: 0 16px; align-items: center; min-height: 56px; padding-block: 8px; border-bottom: 1px solid var(--line); } .ex > * { min-width: 0; } .ex small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .ex .ui-btn { justify-self: end; } .ex .at { font-variant-numeric: tabular-nums; }
+  .mine { position: sticky; top: 24px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .mine h2 { font-size: var(--fs-16); line-height: 24px; } .mine li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; padding: 12px 0; border-bottom: 1px solid var(--line); } .mine li b { display: block; } .mine li .clash { display: block; color: var(--bad); font-size: var(--fs-13); line-height: 18px; } .mine .acts { margin-top: 16px; } .mine > p { margin-top: 6px; color: var(--text-muted); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .find { display: contents; } .find > .ui-field { order: 0; } .mine { order: 1; position: static; padding: 16px; } #res { order: 2; min-width: 0; } }
+  @media (max-width: 560px) { .ex { grid-template-columns: 70px minmax(0, 1fr) auto; } .ex .room { grid-column: 2; grid-row: 2; font-size: var(--fs-13); color: var(--text-muted); } .ex .room small { display: inline; } .ex .ui-btn { grid-column: 3; grid-row: 1 / 3; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top"><div><h1>Find your exams</h1><p>7 to 18 June. No sign-in needed.</p></div></header>
+  <div class="two"><div class="find"><div class="ui-field"><label class="ui-label" for="q">Course code or name</label><div class="ui-control ui-control--xl"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="ECO1200, or economics" autocomplete="off" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div><div id="res"></div></div>
+  <aside class="mine" id="mine" aria-label="Your exams"></aside></div>
+  <p class="ui-sr" id="say" role="status"></p>
+</main>
+<script>
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, D = ui.date, S = ui.state;
+  const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+  const all = `STA1150|Statistics for Business|8|555|130|Hall B|A to Z
+CSC1500|Databases|8|600|120|Computer lab|A to Z
+MGT2200|Project Management|8|825|130|Hall A|A to Z
+ACC2200|Auditing|9|555|130|Hall B|A to Z
+HIS1400|Modern History|9|825|130|Hall A|A to Z
+LAW1300|Business Law|10|840|130|Online|Check in from 1:30 pm
+JPN2010|Japanese 3|10|570|90|Room 2.05|A to Z
+TAX3100|Tax for Small Business|11|600|100|Computer lab|A to Z
+ECO1200|Introductory Economics|14|555|130|Hall A|Names A to M
+ECO1200|Introductory Economics|14|555|130|Hall B|Names N to Z
+ACC1101|Accounting Basics|14|555|130|Sports hall|A to Z
+FIN2300|Corporate Finance|15|825|130|Hall B|A to Z
+MKT1210|Marketing Principles|16|825|100|Room 2.04|A to Z
+ECO2400|Economics of Health and Ageing|16|555|130|Hall A|A to Z
+HRM2100|People at Work|17|825|130|Hall B|A to Z
+ENG1010|Academic Writing for Students from Other Countries|18|555|130|Hall A|A to Z`.split('\n').map((l) => { const [code, name, d, at, len, room, who] = l.split('|'); return { code, name, d: +d, at: +at, len: +len, room, who }; }).sort((a, b) => a.d - b.d || a.at - b.at);
+  const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], day = (d) => DAY[(d - 6) % 7], short = (d) => `${day(d).slice(0, 3)} ${d} June`, time = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+  let mine = { default: ['STA1150', 'LAW1300'], 'two-at-once': ['STA1150', 'ACC1101', 'ECO1200'] }[S] || [];
+  const where = (code) => all.filter((x) => x.code === code), room = (x) => `<b>${x.room}</b>${x.who === 'A to Z' ? '' : ` <small>${x.who}</small>`}`;
+  function list() {
+    const q = $('#q').value.trim(), hit = all.filter((x) => ui.matches(`${x.code} ${x.code.replace(/(\D+)/, '$1 ')} ${x.name}`, q)); let last = 0;
+    $('#res').innerHTML = hit.length ? hit.map((x) => { const on = mine.includes(x.code), h = x.d === last ? '' : `<h2 class="group">${day(x.d)} ${x.d} June</h2>`; last = x.d; return `${h}<div class="ex"><span class="at">${time(x.at)}</span><span>${ui.mark(x.name, q)}<small>${ui.mark(x.code, q)}</small></span><span class="room">${room(x)}</span><button class="ui-btn ${on ? 'ui-btn--ghost' : ''}" type="button" data-code="${x.code}" aria-pressed="${on}" aria-label="${on ? 'Take off' : 'Add'} ${esc(x.name)}, ${x.room}">${on ? `${ui.icon('check', 'sm')}Added` : 'Add'}</button></div>`; }).join('') : `<div class="ui-empty"><h3>No exam for “${esc(q)}”</h3><p>Check the code in your course outline. Some courses have no exam, or hold it in class: ask your teacher.</p></div>`;
+    $('#say').textContent = q ? many(hit.length, 'exam') : '';
+  }
+  function my() {
+    const l = [...new Set(mine)].map((c) => where(c)[0]).sort((a, b) => a.d - b.d || a.at - b.at), clash = (x) => l.find((o) => o !== x && o.d === x.d && o.at < x.at + x.len && x.at < o.at + o.len);
+    $('#mine').innerHTML = `<h2>Your exams${l.length ? ` (${l.length})` : ''}</h2>${l.length ? `<ul>${l.map((x) => { const c = clash(x), w = where(x.code); return `<li><span><b class="num">${short(x.d)}, ${time(x.at)}</b>${x.name}${c ? `<span class="clash">Same time as ${c.name}</span>` : `<small class="fine" style="display:block">${w.map((r) => `${r.room}${r.who === 'A to Z' ? '' : `, ${r.who.replace('Names', 'names').replace('Check', 'check')}`}`).join('<br>')}</small>`}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-off="${x.code}" aria-label="Take off ${x.name}">${ui.icon('x', 'sm')}</button></li>`; }).join('')}</ul>${l.some(clash) ? '<p style="color:var(--text)">Two exams at once? Write to <a class="ui-link" href="mailto:exams@westbrook.example">exams@westbrook.example</a> by Friday 11 June.</p>' : ''}<div class="acts"><button class="ui-btn ui-btn--primary" data-ui-copy="https://exams.westbrook.example/?c=${mine.join('+')}">Copy link to my list</button><button class="ui-btn" type="button" onclick="print()">Print</button></div>` : '<p>Add the courses you take. This list stays on this computer.</p>'}`;
+  }
+  function toggle(code, by) { const on = mine.includes(code), x = where(code)[0]; mine = on ? mine.filter((c) => c !== code) : [...mine, code]; const i = by ? $$('#res [data-code]').indexOf(by) : -1; list(); my(); if (i >= 0) $$('#res [data-code]')[i].focus(); else ($('#mine [data-off]') || $('#q')).focus(); $('#say').textContent = `${x.name} ${on ? 'taken off' : 'added'}`; }
+  $('#q').addEventListener('input', list);
+  $('#q').addEventListener('keydown', (e) => { if (e.key !== 'Enter' || !$('#q').value.trim()) return; const left = [...new Set($$('#res [data-code]').map((b) => b.dataset.code))]; if (left.length === 1 && !mine.includes(left[0])) { toggle(left[0]); $('#q').focus(); $('#q').select(); } });
+  $('#res').addEventListener('click', (e) => { const b = e.target.closest('[data-code]'); if (b) toggle(b.dataset.code, b); });
+  $('#mine').addEventListener('click', (e) => { const b = e.target.closest('[data-off]'); if (b) toggle(b.dataset.off); });
+  if (S === 'searching') $('#q').value = 'eco'; if (S === 'not-found') $('#q').value = 'BIO1100';
+  list(); my();
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live reverse auction, buyer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 760px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 112px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.wide { max-width: 1080px; }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { line-height: 21px; text-wrap: pretty; }
+.big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-width: 0; }
+.stack--2 { gap: var(--sp-2); } .stack--4 { gap: var(--sp-4); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > :first-child { flex: 1 1 260px; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.line { display: flex; align-items: flex-start; gap: 8px; min-width: 0; } .line .ui-icon { flex: none; margin-top: 1px; }
+.h1.line .ui-icon { margin-top: 6px; }
+.good .ui-icon { color: var(--good); } .bad, .bad .ui-icon { color: var(--bad); } .warn .ui-icon { color: var(--warn); }
+.rows { padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.rows > li { padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
+.box { padding: var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); }
+.foot { color: var(--text-muted); font-size: var(--fs-12); line-height: 18px; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 112px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } .box { padding: var(--sp-4); } .main-btn { width: 100%; } }
+.orders > li { display: flex; justify-content: space-between; gap: var(--sp-4); } .orders .end { flex: none; text-align: right; }
+
+/* ---- this option ---- */
+.top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4) var(--sp-8); align-items: end; }
+.price { font-size: 48px; line-height: 56px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.left { text-align: right; } .left .big.soon { color: var(--bad); }
+.plot { position: relative; height: 230px; margin-right: 0; border-bottom: 1px solid var(--line); }
+.plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.plot path { fill: none; stroke: color-mix(in oklab, var(--text) 26%, var(--surface)); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.plot path.lead { stroke: var(--primary); stroke-width: 3; } .plot path.hot { stroke: var(--text); stroke-width: 2.5; }
+.plot .last { position: absolute; left: 0; right: 0; border-bottom: 1px dashed var(--line-press); transform: translateY(-100%); text-align: right; font-size: var(--fs-12); line-height: 18px; color: var(--text-muted); }
+.plot .now { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line-press); } .axis { display: flex; justify-content: space-between; }
+.rank > li { display: grid; grid-template-columns: 28px minmax(0, 1fr) 110px 120px; gap: 2px var(--sp-4); align-items: center; min-height: 52px; } .rank > li.first b { font-weight: var(--fw-strong); }
+.rank b { font-weight: var(--fw-regular); } .rank .r { text-align: right; }
+@media (max-width: 640px) { .price { font-size: 38px; line-height: 46px; } .plot { height: 160px; } .rank > li { grid-template-columns: 20px minmax(0, 1fr) auto; } .rank .gap { display: none; } .acts .ui-btn { flex: 1 1 auto; } }
+@media (max-width: 440px) { .top { grid-template-columns: minmax(0, 1fr); } .left { text-align: left; display: flex; align-items: baseline; gap: 8px; } }
+</style>
+</head>
+<body>
+<main class="wrap wide">
+  <div class="head"><div class="stack"><h1 class="h2" tabindex="-1" id="ttl">Packaging for 2027, live auction</h1></div><div class="acts" id="acts"></div></div>
+  <section class="top"><div class="stack"><p class="ui-muted" id="p-l">Lowest price now</p><p class="price" id="price"></p><p class="p" id="save"></p></div><div class="left stack"><p class="big" id="time"></p><p class="ui-muted" id="t-l">left</p></div></section>
+  <p class="p" id="news" role="status"></p>
+  <div id="live" class="stack stack--4"><div class="stack stack--2" id="chart"><div class="plot" id="plot" role="img"></div><div class="axis quiet"><span>10:30</span><span id="ax"></span></div></div>
+    <ol class="rows rank" id="rank"></ol></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="msg" aria-labelledby="m-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="m-t">Message to all four</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="m">Everybody gets the same words</label><textarea class="ui-textarea" id="m" rows="3" autofocus></textarea></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="m-go">Send to all</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="who" aria-labelledby="w-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="w-t">Who gets the order?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Who gets the order" id="w-l"></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary" id="w-go"></button></div></dialog>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, S = ui.state;
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3);
+const short = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${MON(d)}`; };
+const day = (s) => { const d = D.fromIso(s); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const plus = (s, n) => D.iso(D.addDays(D.fromIso(s), n));
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+/* Draw a part again and keep the focus where it was. When that control is gone, or with "to", go there or to the heading. */
+const paint = (el, html, to) => {
+  const had = document.activeElement, inside = el.contains(had), id = to || had?.id;
+  el.innerHTML = html;
+  if (inside || to) (id && $(id) || el.querySelector('h1, h2'))?.focus({ preventScroll: !to });
+};
+const text = (el, words) => { if (el.textContent !== words) el.textContent = words; };
+const $$ = (n) => ui.money(n), whole = (n) => ui.money(n).replace(/\.00$/, ''), num = (n) => n.toLocaleString('en-AU');
+/* One tender in every option: packaging for 2027. Price per piece from each bidder, delivery included. */
+const LINES = [{ id: 'small', n: 'Small shipping box', u: 'pieces', q: 24000 }, { id: 'large', n: 'Large shipping box', u: 'pieces', q: 12000 }, { id: 'tape', n: 'Paper tape', u: 'rolls', q: 3600 }, { id: 'tissue', n: 'Tissue paper', u: 'reams', q: 900 }];
+const BIDS = [
+  { id: 'obi', n: 'Obi and Sons Packaging Supplies', s: 'Obi and Sons', days: 6, p: { small: .44, large: .89, tape: 1.95, tissue: 13.9 } },
+  { id: 'north', n: 'Northgate Paper and Board', s: 'Northgate', days: 12, p: { small: .45, large: .84, tape: 2.35, tissue: 12.8 } },
+  { id: 'lark', n: 'Larkfield Packaging', s: 'Larkfield', days: 5, p: { small: .42, large: .88, tape: 2.1, tissue: 14.2 } },
+  { id: 'tandem', n: 'Tandem Cartons', s: 'Tandem', days: 8, max: { small: 15000 }, p: { small: .39, large: .91, tape: 2.6, tissue: 15.1 } },
+];
+const cap = (b, l) => Math.min(l.q, b.max?.[l.id] ?? l.q), cents = (n) => Math.round(n * 100) / 100;
+const total = (b) => cents(LINES.reduce((a, l) => a + l.q * b.p[l.id], 0)), LAST_YEAR = 44200;
+const by = (id) => BIDS.find((b) => b.id === id), clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+/* Turn "who gets how many of what" into one order for each supplier. give = { small: { obi: 24000 } } */
+const orders = (give) => BIDS.map((b) => ({ b, lines: LINES.filter((l) => give[l.id]?.[b.id] > 0).map((l) => ({ l, q: give[l.id][b.id], v: cents(give[l.id][b.id] * b.p[l.id]) })) })).filter((o) => o.lines.length).map((o, i) => ({ ...o, no: `PO-33${String(18 + i)}`, v: cents(o.lines.reduce((a, x) => a + x.v, 0)) }));
+const orderList = (list, done) => `<ul class="rows orders">${list.map((o) => `<li><span class="stack"><b class="ui-strong">${o.b.n}</b><span class="quiet">${o.lines.map((x) => `${x.l.n}, ${num(x.q)} ${x.l.u}`).join('<br>')}</span></span><span class="stack end"><b class="ui-num ui-strong">${$$(o.v)}</b><span class="quiet">${done ? `${o.no}, ${done}` : `Here in ${o.b.days} days`}</span></span></li>`).join('')}</ul>`;
+/* After the award: the orders exist as drafts, nothing has been sent. Sending is a press of its own. */
+const awarded = (el, give, undo) => {
+  const list = orders(give), others = BIDS.length - list.length;
+  el.innerHTML = `<div class="stack"><h1 class="h1 line good" tabindex="-1">${icon('check-circle')}<span>Awarded. ${count(list.length, 'order')} ready to check</span></h1><p class="p">Nothing has been sent yet, neither the orders nor a word to the bidders.</p></div>${orderList(list, 'draft')}<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send ${count(list.length, 'order')}</button><button class="ui-btn ui-btn--lg" id="undo">Undo the award</button></div>`;
+  $('undo').onclick = undo;
+  $('send').onclick = () => {
+    el.innerHTML = `<div class="stack"><h1 class="h1 line good" tabindex="-1">${icon('check-circle')}<span>${count(list.length, 'order')} sent</span></h1><p class="p">${others ? `${count(others, 'bidder')} got a message that we did not choose them.` : 'All four bidders have a part of it.'} Nobody has confirmed yet.</p></div>${orderList(list, 'sent 10:46 am')}`;
+    el.querySelector('h1').focus(); scrollTo(0, 0);
+  };
+};
+
+/* ---- this option ---- */
+const M = 60, H = { obi: [[3, 43700], [8, 42400], [15, 41300], [25, 40770]], north: [[2, 44000], [9, 43100], [17, 41700], [24, 40860]], lark: [[1, 43900], [6, 42800], [13, 41900], [22, 40980]], tandem: [[4, 43900], [11, 43500], [19, 43230]] };
+Object.values(H).forEach((h) => h.forEach((x) => { x[0] *= M; }));
+const NEXT = [['lark', 40500], ['north', 40300], ['obi', 40000], ['lark', 39800], ['obi', 39600], ['north', 39400], ['obi', 39100]];
+let now = 25 * M + 30, end = 30 * M, run = 'on', next = 0, wait = 6, ext = 0, hot = '', away = '';
+const price = (id) => H[id]?.at(-1)?.[1], order = () => BIDS.filter((b) => H[b.id].length).sort((a, b) => price(a.id) - price(b.id));
+const at = (s) => { const m = 10 * 60 + 30 + Math.floor(s / 60); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; };
+const ago = (s) => { const d = now - s; return d < 5 ? 'just now' : d < 60 ? `${d} s ago` : `${Math.floor(d / 60)} min ago`; };
+const chart = () => {
+  const list = order(), low = Math.min(...list.map((b) => price(b.id))) - 700, high = LAST_YEAR + 500, X = (s) => s / end * 1000, Y = (v) => (high - v) / (high - low) * 230;
+  $('plot').setAttribute('aria-label', `Bids over time. Lowest ${whole(price(list[0].id))} from ${list[0].n}`);
+  $('plot').innerHTML = `<span class="last" style="top:${Y(LAST_YEAR) / 2.3}%">Last year ${whole(LAST_YEAR)}</span><span class="now" style="left:${X(now) / 10}%"></span><svg viewBox="0 0 1000 230" preserveAspectRatio="none" aria-hidden="true">${[...list].reverse().map((b) => { const h = H[b.id]; return `<path class="${b.id === list[0].id ? 'lead' : ''} ${b.id === hot ? 'hot' : ''}" d="M${X(h[0][0])} ${Y(h[0][1])}${h.slice(1).map(([s, v]) => `H${X(s)}V${Y(v)}`).join('')}H${X(now)}"/>`; }).join('')}</svg>`;
+  text($('ax'), at(end));
+};
+const table = () => {
+  const list = order(), low = price(list[0]?.id);
+  $('rank').innerHTML = [...list, ...BIDS.filter((b) => !list.includes(b))].map((b, i) => { const h = H[b.id].at(-1); return `<li data-b="${b.id}" class="${h && !i ? 'first' : ''}"><span class="ui-muted">${h ? i + 1 : ''}</span><span class="stack"><b>${b.n}</b><span class="quiet ${away === b.id ? 'bad' : ''}">${away === b.id ? 'Lost connection 2 min ago' : h ? `Bid ${ago(h[0])}` : run === 'before' ? (b.id === 'tandem' ? 'Has not signed in yet' : 'Signed in, ready') : 'No bid yet'}</span></span><span class="r gap ui-muted ui-num">${h && i ? `+ ${whole(h[1] - low)}` : ''}</span><span class="r ui-num"><b>${h ? whole(h[1]) : ''}</b></span></li>`; }).join('');
+};
+const draw = () => {
+  const list = order(), lead = list[0], p = lead && price(lead.id), left = end - now;
+  $('chart').hidden = !lead;
+  text($('p-l'), run === 'done' ? 'Lowest price' : lead ? 'Lowest price now' : 'Highest price you accept'); text($('price'), whole(lead ? p : LAST_YEAR));
+  text($('save'), lead ? `${lead.n}. ${whole(LAST_YEAR - p)} under last year.` : 'What you paid last year. Bids go down in steps of $200 or more.');
+  text($('time'), run === 'done' ? 'Closed' : run === 'before' ? '4:12' : clock(left)); $('time').classList.toggle('soon', run === 'on' && left < 60);
+  text($('t-l'), run === 'done' ? `at ${at(end)}` : run === 'before' ? 'until it opens at 10:30' : run === 'paused' ? 'paused' : ext ? `left, extended ${ext === 1 ? 'once' : ext + ' times'}` : 'left');
+  if (lead) chart(); table();
+};
+const ACTS = () => {
+  const b = { before: '<button class="ui-btn" data-ui-dialog="msg">Message to all</button><button class="ui-btn" data-do="call">Call Tandem Cartons</button>', on: '<button class="ui-btn" data-do="pause">Pause</button><button class="ui-btn" data-do="add">Add 5 minutes</button><button class="ui-btn" data-ui-dialog="msg">Message to all</button>', paused: '<button class="ui-btn ui-btn--primary" data-do="go">Go on</button><button class="ui-btn" data-do="add">Add 5 minutes</button><button class="ui-btn" data-ui-dialog="msg">Message to all</button>', done: '<button class="ui-btn ui-btn--primary" data-ui-dialog="who">Decide who gets it</button>' }[run];
+  $('acts').innerHTML = b;
+};
+const NEWS = { before: 'Three of four are signed in.', on: 'A bid in the last 2 minutes gives everybody 2 minutes more.', paused: 'Nobody can bid. All four see that you paused it.', done: 'You are not bound to the lowest price. The bidders know that you decide.' };
+const set = (r) => { run = r; ACTS(); $('news').textContent = NEWS[r]; draw(); };
+const bid = (id, v) => { H[id].push([now, v]); if (end - now < 120) { end = now + 120; ext++; $('news').textContent = `${by(id).n} bid in the last 2 minutes. The clock is back at 2:00.`; } draw(); };
+setInterval(() => {
+  if (run !== 'on' || window.hf?.paused) return;
+  now++; if (now >= end) return set('done');
+  if (--wait <= 0 && next < NEXT.length) { const [id, v] = NEXT[next++]; wait = 7 + next * 2; bid(id, v); } else draw();
+}, 1000);
+$('acts').addEventListener('click', (e) => {
+  const k = e.target.closest('[data-do]')?.dataset.do; if (!k) return;
+  if (k === 'pause' || k === 'go') { set(k === 'pause' ? 'paused' : 'on'); $('acts').querySelector('button').focus(); ui.settle($('acts')); }
+  if (k === 'add') { end += 300; draw(); ui.toast(`Ends at ${at(end)} now. All four were told`, { action: 'Undo', onAction: () => { end = Math.max(now + 30, end - 300); draw(); } }); }
+  if (k === 'call') ui.toast('Tandem Cartons: 0491 570 156');
+});
+$('rank').addEventListener('pointerover', (e) => { hot = e.target.closest('li')?.dataset.b || ''; if (order().length) chart(); }); $('rank').addEventListener('pointerleave', () => { hot = ''; if (order().length) chart(); });
+$('m-go').onclick = () => { if (!$('m').value.trim()) return $('m').focus(); $('m').value = ''; ui.close('msg'); ui.toast('Sent to all four', { kind: 'good' }); };
+const picked = () => by(document.querySelector('[name=w]:checked').value);
+$('who').addEventListener('ui:open', () => { $('w-l').innerHTML = order().map((b, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="${b.id}" ${i ? '' : 'checked'}><span class="ui-choice__text"><span>${b.n}</span><span class="ui-small ui-muted">${whole(price(b.id))}, here in ${b.days} days</span></span></label>`).join(''); text($('w-go'), `Award ${whole(price(picked().id))}`); });
+$('w-l').addEventListener('change', () => text($('w-go'), `Award ${whole(price(picked().id))}`));
+$('w-go').onclick = () => { const b = picked(); ui.close('who'); $('news').textContent = `Awarded to ${b.n} for ${whole(price(b.id))}. Nobody has been told yet.`; $('acts').innerHTML = '<button class="ui-btn" id="un">Undo the award</button>'; $('un').onclick = () => { set('done'); $('ttl').focus(); }; setTimeout(() => $('un').focus(), 0); };
+if (S === 'before-start' || S === 'no-bids') { Object.values(H).forEach((h) => { h.length = 0; }); now = 4 * M; next = 99; }
+if (S === 'last-minute') { now = 29 * M + 20; wait = 8; }
+if (S === 'ended') { [[25.8, 'lark', 40500], [26.4, 'north', 40300], [27.5, 'obi', 40000], [28.9, 'lark', 39800], [30.5, 'obi', 39600], [31.2, 'north', 39400], [32, 'obi', 39100]].forEach(([m, b, v]) => H[b].push([m * M, v])); ext = 3; end = 34 * M; now = end; }
+if (S === 'connection-lost') away = 'north';
+set({ 'before-start': 'before', paused: 'paused', ended: 'done', 'connection-lost': 'paused' }[S] || 'on');
+if (S === 'connection-lost') $('news').textContent = 'Paused by itself, because Northgate Paper and Board lost the connection.';
+if (S === 'no-bids') $('news').textContent = 'Nobody has bid for 4 minutes. If the highest price is too low, end it and ask for offers instead.';
+</script>
+</body>
+</html>

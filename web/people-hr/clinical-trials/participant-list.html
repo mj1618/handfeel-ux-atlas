@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-02-09">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Participant list for a study</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } legend { padding: 0; } h1:focus, h2:focus { outline: 0; }
+  .page { width: min(var(--wide, 960px), 100% - 64px); margin-inline: auto; padding-block: 32px 48px; } .page > * { min-width: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 24px; margin-bottom: 24px; } .top > div:first-child { min-width: 0; } .top h1 { font: var(--fw-strong) 24px/32px var(--font-display); letter-spacing: -.015em; } .top p { color: var(--text-muted); }
+  .muted { color: var(--text-muted); } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; } .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 700px) { .page { width: calc(100% - 32px); padding-block: 20px 32px; } .top { margin-bottom: 20px; } .top h1 { font-size: 22px; line-height: 28px; } }
+  p > .ui-icon { display: inline-block; vertical-align: -3px; margin-inline-end: 4px; }
+  .page { --wide: 1160px; } .ui-figs { margin-bottom: 20px; }
+  .pbtn { padding: 4px 0; margin: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; min-height: 28px; } .pbtn:hover b { text-decoration: underline; text-underline-offset: 3px; } .bad { color: var(--bad); } td .ui-btn { white-space: nowrap; } .ui-table td { vertical-align: middle; }
+  .mw { display: none; } .side { display: flex; gap: 8px; justify-content: flex-end; } #dr .ui-timeline { margin-top: 20px; } .add { margin-top: 0; }
+  @media (max-width: 700px) { .mw { display: inline; } }
+  @media (max-width: 640px) { .top .ui-btn { width: 100%; } .ui-table--reflow .ui-btn { min-height: 40px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top"><div><h1>Participants</h1><p id="sub">Hay fever tablet study, Elm Street Clinic</p></div><button class="ui-btn" id="add"><i data-ui-icon="user-plus"></i>Add participant</button></header>
+  <div id="full"><div class="ui-figs" role="tablist" aria-label="Show" id="figs"></div>
+  <div id="panel"><div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Participant and status</th><th>Next visit</th><th>Appointment</th><th>Missed</th><th><span class="ui-sr">Do</span></th></tr></thead><tbody id="rows"></tbody></table></div></div></div>
+  <div id="none" hidden></div>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<dialog class="ui-dialog ui-dialog--sheet" id="bk" aria-labelledby="bk-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bk-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p id="bk-p"></p><div class="ui-fields"><div class="ui-field is-half is-keep"><label class="ui-label" for="bk-d">Day</label><span class="ui-select"><select id="bk-d"></select></span></div><div class="ui-field is-half is-keep"><label class="ui-label" for="bk-h">Time</label><span class="ui-select"><select id="bk-h"><option>9:00 am</option><option>10:30 am</option><option>1:15 pm</option><option>3:30 pm</option></select></span></div></div><p id="bk-w" class="fine" role="status"></p></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--ghost is-start" id="bk-miss">Visit will not happen</button><button class="ui-btn ui-btn--primary" id="bk-ok">Book visit</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--drawer" id="dr" aria-labelledby="dr-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dr-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="dr-b"></div></dialog>
+<script>
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, D = ui.date, S = ui.state;
+  const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+  /* One study, one clinic. Every visit has a target day counted from day 1, and 3 days of room on both sides. */
+  const VISITS = [['Screening', -14], ['Day 1', 0], ['Week 2', 14], ['Week 4', 28], ['Week 8', 56], ['Week 12', 84]], T = D.today();
+  const P = [
+    ['001', 'TR', '2026-11-10', 6], ['002', 'AK', '2026-11-16', 5, { book: '2027-02-10 9:00 am' }], ['003', 'JL', '2026-11-12', 5], ['004', 'SO', '2026-11-24', 5], ['005', 'BN', '2026-11-25', 3, { left: 'Moved away, 20 December' }],
+    ['006', 'ED', '2026-12-08', 4, { diary: 5 }], ['007', 'RF', '2026-12-15', 4, { book: '2027-02-09 2:00 pm' }], ['008', 'CP', '2026-12-16', 4, { missed: 2 }], ['009', 'HV', '2026-12-21', 4, { book: '2027-02-15 11:00 am' }], ['010', 'DM', '2027-01-11', 3, { diary: 3 }],
+    ['011', 'NS', '2027-01-18', 3], ['012', 'GA', '2027-01-14', 3, { book: '2027-02-11 3:30 pm', missed: 2 }], ['013', 'YT', '2027-01-13', 1, { left: 'Not eligible' }], ['014', 'MW', '2027-01-12', 3, { book: '2027-02-09 10:30 am' }],
+    ['015', 'KB', '2027-01-27', 2, { book: '2027-02-10 1:15 pm' }], ['016', 'LQ', '2027-02-02', 2], ['017', 'PE', '2027-02-12', 1, { book: '2027-02-12 9:45 am' }], ['018', 'IZ', '2027-02-25', 0, { book: '2027-02-11 8:30 am' }]]
+    .map(([no, who, d1, done, x = {}]) => ({ no, who, d1: D.fromIso(d1), done, book: '', missed: 0, diary: 0, left: '', out: '', ...x }));
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], dm = (d) => `${d.getDate()} ${MON[d.getMonth()]}`, gap = (a, b) => Math.round((a - b) / 864e5);
+  const target = (p, i) => D.addDays(p.d1, VISITS[i][1]), from = (p, i) => D.addDays(target(p, i), i > 1 ? -3 : 0), till = (p, i) => D.addDays(target(p, i), i > 1 ? 3 : 0);
+  const span = (p, i) => { const a = from(p, i), b = till(p, i); return a.getMonth() === b.getMonth() ? (a.getDate() === b.getDate() ? dm(a) : `${a.getDate()} to ${dm(b)}`) : `${dm(a)} to ${dm(b)}`; };
+  const when = (b) => { if (!b) return ''; const [d, ...t] = b.split(' '), x = D.fromIso(d), n = gap(x, T); return `${n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `${WD[x.getDay()]} ${dm(x)}`}, ${t.join(' ')}`; };
+  /** done, missed, booked, open (in its days, nothing booked), late (its days are over), later, off */
+  const cell = (p, i) => (p.missed && i === p.missed ? 'missed' : i < p.done ? 'done' : p.left ? 'off' : i > p.done ? 'later' : p.book ? 'booked' : gap(T, till(p, i)) > 0 ? 'late' : gap(T, from(p, i)) >= 0 ? 'open' : 'later');
+  const state = (p) => (p.left ? 'left' : p.done >= 6 ? 'finished' : cell(p, p.done));
+  const RANK = { late: 0, open: 1, booked: 2, later: 3, finished: 4, left: 5 }; let show = S === 'overdue-only' ? 'late' : 'all';
+  const LIST = S === 'first-day' ? [] : P, id = (p) => `${p.no} ${p.who}`, by = { late: (p) => state(p) === 'late', open: (p) => state(p) === 'open', all: () => true, on: (p) => p.done > 1 && p.done < 6 && !p.left };
+  const key = (p) => { const s = state(p); return RANK[s] * 1e6 + (s === 'booked' ? gap(D.fromIso(p.book.split(' ')[0]), T) * 1500 + (/pm/.test(p.book) ? 720 : 0) + (parseInt(p.book.split(' ')[1]) % 12) * 60 : p.done < 6 && !p.left ? gap(till(p, p.done), T) : +p.no); };
+  function row(p) {
+    const s = state(p), i = p.done, v = VISITS[i]?.[0], late = s === 'late' ? gap(T, till(p, i)) : 0, left = s === 'open' ? gap(till(p, i), T) : 0;
+    const next = s === 'finished' ? '<span class="muted">Last visit 2 Feb</span>' : s === 'left' ? `<span class="muted">${p.left}</span>` : `<span class="ui-two"><span>${v}</span><small>${i > 1 ? span(p, i) : i ? 'First tablets' : 'Can they take part?'}</small></span>`;
+    const appt = s === 'late' ? `<b class="bad">${many(late, 'day')} late</b>` : s === 'open' ? `<b>${left ? `${many(left, 'day')} left to book` : 'Today is the last day'}</b>` : s === 'booked' ? when(p.book) : s === 'later' ? `<span class="muted">Opens ${dm(from(p, i))}</span>` : '';
+    const miss = [p.missed ? VISITS[p.missed][0] : '', p.diary ? `${p.diary} diary days` : ''].filter(Boolean).join(', ');
+    return `<tr data-no="${p.no}"><td data-m="title"><button class="pbtn" type="button" data-open="${p.no}" aria-label="Participant ${id(p)}"><span class="ui-two"><span><b class="num">${p.no}</b> ${p.who}</span><small>${{ left: 'Left the study', finished: 'Finished' }[s] || (i > 1 ? 'Taking tablets' : i ? 'Screened' : 'New')}</small></span></button></td><td data-m="meta">${next}</td><td data-m="status">${appt}</td><td data-m="meta-end">${miss ? `<span class="${p.diary >= 5 ? 'bad' : ''}"><span class="mw">Missed: </span>${miss}</span>` : ''}</td><td data-m="end"><span class="side">${['late', 'open', 'booked', 'later'].includes(s) ? `<button class="ui-btn ui-btn--sm" type="button" data-book="${p.no}" aria-label="${s === 'booked' ? 'Move' : 'Book'} ${v} for ${id(p)}">${s === 'booked' ? 'Move' : 'Book'}</button>` : ''}</span></td></tr>`;
+  }
+  function draw() {
+    const n = Object.fromEntries(Object.entries(by).map(([k, f]) => [k, LIST.filter(f).length]));
+    $('#figs').innerHTML = [['all', 'All participants'], ['late', 'Visit overdue'], ['open', 'To book now'], ['on', 'Taking tablets']].map(([k, t]) => `<button class="ui-fig ${k === 'late' && n.late ? 'ui-fig--bad' : ''}" role="tab" aria-controls="panel" data-value="${k}" aria-selected="${k === show}"><b>${n[k]}</b><span>${t}</span></button>`).join('');
+    rows(); }
+  function rows() { const l = LIST.filter(by[show]).sort((a, b) => key(a) - key(b)); $('#rows').innerHTML = l.map(row).join('') || `<tr><td colspan="5" data-m="title"><p class="muted" style="padding:20px 0">${show === 'late' ? 'No visit is overdue.' : 'Nothing to book right now.'}</p></td></tr>`; }
+  $('#figs').addEventListener('ui:change', (e) => { show = e.detail.value; rows(); });
+  let cur; const get = (no) => P.find((p) => p.no === no);
+  const days = () => { const i = cur.done, a = new Date(Math.max(from(cur, i), T)), end = i > 1 ? till(cur, i) : D.addDays(T, 14), out = []; for (let d = a; d <= end; d = D.addDays(d, 1)) if (d.getDay() % 6) out.push(d); const extra = state(cur) === 'late' || out.length < 2 ? [1, 2, 3, 4, 5].map((k) => D.addDays(new Date(Math.max(end, T)), k)).filter((d) => d.getDay() % 6) : []; return [...out, ...extra]; };
+  const outside = () => cur.done > 1 && D.fromIso($('#bk-d').value) > till(cur, cur.done);
+  function warn() { const w = outside(); $('#bk-w').innerHTML = w ? `${ui.icon('info', 'sm')} After the planned days. It is written down as a change to the study plan.` : ''; }
+  function book(p, b) { cur = p; const i = p.done; $('#bk-t').textContent = `${state(p) === 'booked' ? 'Move' : 'Book'} ${VISITS[i][0]} for ${id(p)}`; $('#bk-p').innerHTML = i > 1 ? `Planned for <b>${span(p, i)}</b>${state(p) === 'late' ? `, now ${many(gap(T, till(p, i)), 'day')} late` : ''}. Phone (02) 5550 01${p.no.slice(1)}.` : `Phone (02) 5550 01${p.no.slice(1)}.`; $('#bk-d').innerHTML = days().map((d) => `<option value="${D.iso(d)}" ${p.book.startsWith(D.iso(d)) ? 'selected' : ''}>${WD[d.getDay()]} ${dm(d)}</option>`).join(''); $('#bk-ok').textContent = state(p) === 'booked' ? 'Move visit' : 'Book visit'; $('#bk-miss').hidden = i < 2; warn(); ui.open('bk', b); }
+  $('#bk-d').addEventListener('change', warn);
+  function change(p, to, text) { const was = { ...p }; Object.assign(p, to); draw(); $(`[data-open="${p.no}"]`)?.focus(); ui.toast(text, { action: 'Undo', onAction() { Object.assign(p, was); draw(); } }); }
+  $('#bk-ok').addEventListener('click', () => { const b = `${$('#bk-d').value} ${$('#bk-h').value}`; ui.close('bk'); change(cur, { book: b }, `${id(cur)}: ${VISITS[cur.done][0]}, ${when(b).replace('Today', 'today').replace('Tomorrow', 'tomorrow')}`); });
+  $('#bk-miss').addEventListener('click', () => { const v = cur.done; ui.close('bk'); change(cur, { missed: v, done: v + 1, book: '' }, `${VISITS[v][0]} of ${id(cur)} is marked as missed`); });
+  function open(p, b) { $('#dr-t').textContent = `Participant ${id(p)}`; $('#dr-b').innerHTML = `<p>${{ late: `<b class="bad">${VISITS[p.done]?.[0]} is ${many(gap(T, p.done < 6 ? till(p, p.done) : T), 'day')} late</b>`, finished: '<b>Finished the study</b>', left: `<b>Left the study.</b> ${p.left}` }[state(p)] || (p.done > 1 ? '<b>Taking tablets</b>' : '<b>Not taking tablets yet</b>')}${p.diary ? `<br>${p.diary} of the last 7 diary days are missing` : ''}</p><ol class="ui-timeline">${VISITS.map(([v], i) => { const c = cell(p, i); return c === 'off' ? '' : `<li class="${c === 'done' ? 'is-done' : c === 'missed' ? 'is-done' : i === p.done ? 'is-now' : 'is-next'}">${i === p.done ? `<b>${v}</b>` : `<span>${v}${c === 'missed' ? ', missed' : ''}</span>`}<time>${c === 'done' ? dm(target(p, i)) : c === 'booked' ? when(p.book) : span(p, i)}</time></li>`; }).join('')}</ol>`; ui.open('dr', b); }
+  $('#rows').addEventListener('click', (e) => { const o = e.target.closest('[data-open]'), b = e.target.closest('[data-book]'); if (o) open(get(o.dataset.open), o); if (b) book(get(b.dataset.book), b); });
+  let next = 19; $('#add').addEventListener('click', () => { const no = String(next++).padStart(3, '0'), p = { no, who: 'New', d1: D.addDays(T, 21), done: 0, book: '', missed: 0, diary: 0, left: '' }; P.push(p); if (LIST !== P) LIST.push(p); $('#none').hidden = true; $('#full').hidden = false; show = 'all'; draw(); book(p, $('#add')); });
+  if (S === 'first-day') { next = 1; $('#full').hidden = true; $('#none').hidden = false; $('#none').innerHTML = '<div class="ui-empty"><i data-ui-art="people"></i><h3>Nobody is in the study yet</h3><p>Add the first person when they have signed the consent form. They get the number 001.</p></div>'; $('#add').classList.add('ui-btn--primary'); }
+  draw(); if (S === 'one-participant') open(get('006')); if (S === 'book-a-visit') book(get('006'));
+</script>
+</body>
+</html>

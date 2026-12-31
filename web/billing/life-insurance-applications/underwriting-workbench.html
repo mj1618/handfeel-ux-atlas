@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Underwriting workbench for life insurance</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset, legend { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; } [hidden] { display: none !important; } p { text-wrap: pretty; }
+.wrap { max-width: 1040px; margin-inline: auto; padding: 40px 32px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-content: start; }
+.head { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; } .head > div { min-width: 0; flex: 1 1 320px; } .head h1, .h1 { font-size: 28px; line-height: 36px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; } .head p { margin-top: 4px; color: var(--text-muted); }
+.eg { color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 48px; gap: 20px; } .head h1, .h1 { font-size: 24px; line-height: 32px; } .head > .ui-btn { width: 100%; } }
+.wrap { max-width: 1160px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px 56px; align-items: start; } .two > * { min-width: 0; }
+.r { padding-block: 20px 22px; border-top: 1px solid var(--line-press); display: grid; gap: 12px; } .r h2 { font-size: var(--fs-20); line-height: 28px; } .r p { color: var(--text-muted); } .r .say { color: var(--text); } .way { display: flex; flex-wrap: wrap; gap: 8px; } .in { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; } .in .ui-select { width: 200px; } .in .ui-input { flex: 1 1 260px; }
+details { border-block: 1px solid var(--line); } summary { cursor: pointer; padding: 14px 0; font-weight: var(--fw-medium); } details li { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; } details li span:last-child { color: var(--text-muted); text-align: right; } details ul { padding-bottom: 12px; }
+.pay { position: sticky; top: 24px; display: grid; gap: 16px; padding: 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .big small { font-size: var(--fs-14); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); } .pay dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; } .pay dd { text-align: right; } .pay .ui-btn { width: 100%; }
+@media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); } .pay { position: sticky; top: auto; bottom: 0; background: var(--surface); padding: 14px 16px; gap: 10px; margin-inline: -16px; border-width: 1px 0 0; border-radius: 0; } .pay dl { display: none; } .pay .ui-btn--danger-quiet { display: none; } .big { font-size: 24px; line-height: 32px; } } @media (min-width: 901px) { .narrow { display: none; } }
+@media (max-width: 640px) { .in .ui-select { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="case">
+<header class="head"><div><h1 id="h" tabindex="-1"></h1><p>Nora Whitfield, 41. Life cover of $500,000 for 25 years.</p></div></header>
+<div class="two">
+<div><div id="rs"></div><details><summary>11 rules passed</summary><ul><li><span>Age and length of cover</span><span>41, until 66</span></li><li><span>Smoking</span><span>Never</span></li><li><span>Heart, stroke, cancer, diabetes</span><span>No</span></li><li><span>Mental health</span><span>Talking therapy in 2022, ended</span></li><li><span>Cover compared with income</span><span>6 times</span></li><li><span>Six more</span><span>No remarks</span></li></ul></details><p class="narrow" style="margin-top:16px"><button class="ui-btn ui-btn--danger-quiet" data-ui-dialog="no">Decline</button></p><p class="eg" style="margin-top:20px">Example rules, readings and prices. Not medical or insurance advice.</p></div>
+<aside class="pay" aria-label="Decision"><div aria-live="polite"><p class="ui-muted" id="lab"></p><p class="big" id="big"></p></div><dl id="dl"></dl><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button><button class="ui-btn ui-btn--danger-quiet" data-ui-dialog="no">Decline</button></aside>
+</div>
+</main>
+<main class="wrap" id="done" hidden><div class="ui-stack"><h1 class="h1" id="dh" tabindex="-1"></h1><p id="dp"></p><ul class="ui-stack ui-stack--sm" id="dl2"></ul><div><button class="ui-btn" id="undo">Take it back</button></div></div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="no"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Decline Nora Whitfield?</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="why">Reason, in words she can read</label><textarea class="ui-textarea" id="why" aria-describedby="wh"></textarea><p class="ui-help" id="wh">It goes into her letter, with how to ask for a second look.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Keep looking</button><button class="ui-btn ui-btn--danger" id="nogo">Decline</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id);
+const BASE = 38.4, R = [
+  { id: 'bp', t: 'Blood pressure is 148/92', rule: 'Above 140/90 a person looks at it. Guide: 25 to 50% more.', say: 'She says: treated since 2023, one tablet a day.', def: 50, ask: 'Reading from the last 30 days, taken by a nurse', short: 'Blood pressure' },
+  { id: 'bmi', t: 'Body mass index is 33', rule: 'Above 32 a person looks at it. Guide: up to 25% more.', say: '167 cm, 92 kg. Same weight as in 2024.', def: 25, ask: 'Height and weight from her doctor', short: 'Weight' },
+  { id: 'dive', t: 'She dives below 30 metres', rule: 'Guide: 25% more, or leave diving out if she asks for it.', say: 'She says: six dives a year, always with a guide.', def: 25, ask: 'Diving certificate and last ten dives', short: 'Diving', out: true },
+];
+let A = {}; const pct = () => R.reduce((s, r) => s + (A[r.id]?.do === 'more' ? A[r.id].p : 0), 0), LIMIT = 125;
+const opts = (r) => [['ok', 'No extra'], ['more', 'Raise price'], ['ask', 'Ask for proof'], ...(r.out ? [['out', 'Leave out diving']] : [])];
+const extra = (r) => { const a = A[r.id]; return a?.do === 'more' ? `<label for="p-${r.id}">How much</label><span class="ui-select"><select id="p-${r.id}">${[25, 50, 75, 100].map((p) => `<option value="${p}" ${a.p === p ? 'selected' : ''}>${p}% more, ${ui.money(BASE * p / 100)}</option>`).join('')}</select></span>` : a?.do === 'ask' ? `<label for="a-${r.id}">Ask for</label><input class="ui-input" id="a-${r.id}" value="${ui.escape(a.q)}">` : a?.do === 'out' ? '<p>No payment if she dies while diving. She has to agree in writing.</p>' : ''; };
+function draw() { $('rs').innerHTML = R.map((r) => `<section class="r" data-id="${r.id}" aria-labelledby="t-${r.id}"><div><h2 id="t-${r.id}">${r.t}</h2><p class="say">${r.say}</p><p>${r.rule}</p></div><div class="way" role="group" aria-labelledby="t-${r.id}">${opts(r).map(([k, l]) => `<button class="ui-btn ui-btn--toggle" aria-pressed="${A[r.id]?.do === k}" data-value="${k}">${l}</button>`).join('')}</div><div class="in" ${extra(r) ? '' : 'hidden'}>${extra(r)}</div></section>`).join(''); sum(); }
+function sum() {
+  const open = R.filter((r) => !A[r.id]).length, ask = R.filter((r) => A[r.id]?.do === 'ask'), p = pct(), price = BASE * (1 + p / 100), over = p > LIMIT;
+  $('h').textContent = open ? `${open} ${open === 1 ? 'thing needs' : 'things need'} your decision` : ask.length ? 'Ready to ask Nora' : 'Ready to offer'; $('lab').textContent = p ? `${p}% above the standard price` : 'Standard price'; $('big').innerHTML = `${ui.money(price)} <small>a month</small>`;
+  $('dl').innerHTML = `<dt>Standard</dt><dd class="ui-num">${ui.money(BASE)}</dd>${R.filter((r) => A[r.id]?.do === 'more').map((r) => `<dt>${r.short}, ${A[r.id].p}%</dt><dd class="ui-num">${ui.money(BASE * A[r.id].p / 100)}</dd>`).join('')}${A.dive?.do === 'out' ? '<dt>Without diving</dt><dd class="ui-num">$0.00</dd>' : ''}`;
+  const t = open ? `${open} still open` : ask.length ? `Ask for ${ask.length} ${ask.length === 1 ? 'thing' : 'things'}` : over ? 'Send to Mei Tan to agree' : p || A.dive?.do === 'out' ? `Offer ${ui.money(price)} a month` : 'Accept at standard price'; $('go').textContent = t; $('go').disabled = open > 0;
+}
+$('rs').addEventListener('click', (e) => { const c = e.target.closest('.way button'); if (!c) return; const s = c.closest('[data-id]'), r = R.find((x) => x.id === s.dataset.id), k = c.dataset.value; if (A[r.id]?.do === k) return; s.querySelectorAll('.way button').forEach((x) => x.setAttribute('aria-pressed', String(x === c))); A[r.id] = { do: k, p: r.def, q: r.ask }; const box = s.querySelector('.in'), h = extra(r); box.innerHTML = h; box.hidden = !h; sum(); });
+$('rs').addEventListener('input', (e) => { const a = A[e.target.closest('[data-id]').dataset.id]; if (e.target.matches('select')) { a.p = +e.target.value; sum(); } else if (e.target.matches('input')) a.q = e.target.value; });
+const end = (h, p, li = []) => { $('case').hidden = true; $('done').hidden = false; $('dh').textContent = h; $('dp').textContent = p; $('dl2').innerHTML = li.map((x) => `<li>${x}</li>`).join(''); ui.settle($('done')); $('dh').focus(); };
+$('go').onclick = () => { const ask = R.filter((r) => A[r.id].do === 'ask'), p = pct(), price = ui.money(BASE * (1 + p / 100)); if (ask.length) end('Waiting for Nora', 'The case comes back to you when it arrives, with only these points open. A reminder goes out on Mon 11 January.', ask.map((r) => ui.escape(A[r.id].q))); else if (p > LIMIT) end('With Mei Tan', `${p}% more is above your limit of ${LIMIT}%. She sees your three decisions and agrees or asks you.`); else end(p ? `Offer sent: ${price} a month` : A.dive.do === 'out' ? 'Offer sent, without diving' : 'Accepted at the standard price', 'Nora has 30 days to say yes. Her letter gives these reasons.', R.map((r) => `${r.short}: ${{ ok: 'no extra', more: `${A[r.id].p}% more`, out: 'left out of the cover' }[A[r.id].do]}`)); };
+$('nogo').onclick = () => { const v = $('why').value.trim(); if (!v) { $('why').setAttribute('aria-invalid', 'true'); $('wh').textContent = 'Write the reason first. She has a right to know it.'; $('why').focus(); return; } ui.close('no'); setTimeout(() => end('Declined', 'The letter goes out tomorrow at 8 am, so you can still take it back.', [ui.escape(v)])); }; $('undo').onclick = () => { $('done').hidden = true; $('case').hidden = false; $('h').focus(); };
+const pre = { 'offer-ready': { bp: { do: 'more', p: 50 }, bmi: { do: 'ok' }, dive: { do: 'out' } }, 'ask-first': { bp: { do: 'ask', q: R[0].ask }, bmi: { do: 'ok' }, dive: { do: 'more', p: 25 } }, 'above-your-limit': { bp: { do: 'more', p: 75 }, bmi: { do: 'more', p: 50 }, dive: { do: 'more', p: 25 } } }[ui.state]; if (pre) A = pre; draw(); if (ui.state === 'waiting') { A = { bp: { do: 'ask', q: R[0].ask }, bmi: { do: 'ok' }, dive: { do: 'ok' } }; draw(); $('go').click(); }
+</script>
+</body>
+</html>

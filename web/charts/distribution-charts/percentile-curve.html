@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percentile curve: what the slow ones wait</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 320px; min-width: 0; }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .tools .ui-segment button { white-space: nowrap; }
+  .plot { position: relative; min-width: 0; } .plot svg { display: block; width: 100%; overflow: visible; }
+  .plot text { font-size: 12px; fill: var(--text-muted); font-variant-numeric: tabular-nums; } .plot text.k { fill: var(--text); font-size: 14px; font-weight: 600; } .plot text.halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+  .g { stroke: var(--line); stroke-width: 1; shape-rendering: crispEdges; } .b { stroke: var(--line-press); stroke-width: 1; shape-rendering: crispEdges; } .lim { stroke: var(--text-muted); stroke-width: 1.5; stroke-dasharray: 5 4; } .mid { stroke: var(--text); stroke-width: 3; stroke-linecap: round; }
+  .dot { fill: color-mix(in oklab, var(--c1) 62%, transparent); } .dot.late { fill: color-mix(in oklab, var(--bad) 85%, transparent); } .ring { fill: none; stroke: var(--text); stroke-width: 2; }
+  .ui-chart__tip { min-width: 0; width: max-content; max-width: 240px; z-index: 4; pointer-events: none; transform: none; } .ui-chart__tip p { margin: 0; color: var(--text-muted); } .ui-chart__tip b { font-weight: var(--fw-strong); }
+  [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-md); }
+  .ticket { border-top: 1px solid var(--line-press); padding-top: var(--sp-4); display: flex; align-items: start; justify-content: space-between; gap: var(--sp-3); } .ticket h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .ticket p { margin: 2px 0 0; color: var(--text-muted); }
+  .none { border: 1px solid var(--line); border-radius: var(--r-lg); min-height: 300px; display: grid; place-items: center; padding: var(--sp-6) var(--sp-4); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); gap: var(--sp-4); } }
+
+  /* this option */
+  .now { fill: none; stroke: var(--c1); stroke-width: 3; stroke-linecap: round; } .was { fill: none; stroke: var(--text-muted); stroke-width: 1.75; stroke-dasharray: 5 4; } .under { fill: color-mix(in oklab, var(--c1) 12%, transparent); }
+  .p { cursor: pointer; } .p circle { fill: var(--surface); stroke: var(--c1); stroke-width: 2.5; } .p text { fill: var(--text); font-size: 13px; } .p.is-on circle { fill: var(--c1); } .p.is-on text { font-weight: 600; } .drop { fill: none; stroke: var(--text); stroke-width: 1.5; }
+  #curve { cursor: pointer; touch-action: pan-y; } .answer { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .key { display: flex; flex-wrap: wrap; gap: 6px var(--sp-5); font-size: var(--fs-13); color: var(--text-muted); } .key span { display: inline-flex; align-items: center; gap: 6px; }
+  @media (max-width: 640px) { .tools, .tools .ui-segment { width: 100%; } .tools .ui-segment button { flex: 1; padding-inline: 4px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1 id="t" aria-live="polite"></h1><p id="sub"></p></div><div class="tools"><span class="ui-segment" id="pick" role="group" aria-label="Customers out of 100"><button type="button" data-value="50" aria-pressed="false">Half</button><button type="button" data-value="75" aria-pressed="false">75%</button><button type="button" data-value="90" aria-pressed="true">90%</button><button type="button" data-value="95" aria-pressed="false">95%</button></span></div></header>
+  <div class="plot" id="curve" tabindex="0" role="slider" aria-label="Customers out of 100" aria-valuemin="1" aria-valuemax="99"></div>
+  <div class="key"><span><svg width="24" height="10" aria-hidden="true"><path class="now" d="M2 5H22"/></svg>December</span><span id="kw"><svg width="24" height="10" aria-hidden="true"><path class="was" d="M1 5H23"/></svg>November</span></div>
+</main>
+<script>
+  /* An invented help desk. Tickets from 1 January to 27 December 2026, made by rule, so every option of this type counts the same tickets. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, MON = ui.date.MONTHS;
+  const TEAMS = ['Orders', 'Returns', 'Billing', 'Technical'], LAST = 360, dateOf = (i) => ui.date.addDays(ui.date.fromIso('2026-01-01'), i);
+  const TICKETS = (() => {
+    let seed = 20261227; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const norm = () => Math.sqrt(-2 * Math.log(rnd() || .5)) * Math.cos(6.2832 * rnd()), pick = (a) => a[Math.floor(rnd() * a.length)], log = (m, s) => m * Math.exp(norm() * s);
+    const SLOW = [1.8, 1.75, 1.65, 1.5, 1.3, 1.12, 1, .95, .95, 1, 1.55, 1.05];
+    const ABOUT = [['Where is my order?', 'Change the delivery address', 'Two parcels, one arrived', 'Add an item to my order'], ['Return without the box', 'Wrong size, can I swap?', 'Return label does not open', 'When do I get my money back?'], ['Charged twice in December', 'Invoice needs our company name', 'Card refused at checkout', 'Refund is short by $18.40'], ['App signs me out', 'Import stops at row 4,012', 'Export has no headings', 'Two-step code never arrives']];
+    const FIRST = 'Margaux,Teodor,Aroha,Lachlan,Simone,Vikram,Petra,Gus,Halina,Omar,Bronte,Keiko,Ruben,Sadie,Winnie,Ilya,Noemi'.split(','), NAMES = 'Oyelaran,Brandt,Ngata,Fairweather,Castellanos,Menon,Hruska,Pemberton,Zielinska,Haddad,Ashworth,Mori,van der Westhuizen'.split(',');
+    const out = []; let no = 41200;
+    for (let i = 0; i <= LAST; i++) { const m = dateOf(i).getMonth(), wd = (i + 3) % 7, n = Math.round((m === 10 ? 34 : 24) * (wd > 4 ? .6 : 1.1) * (.85 + rnd() * .3));
+      for (let k = 0; k < n; k++) { const r = rnd(), c = r < .34 ? 0 : r < .58 ? 1 : r < .79 ? 2 : 3, h = [() => log(1.05, .5), () => log(2.1, .4), () => rnd() < .62 ? 1.2 + norm() * .4 : 6 + norm() * .8, () => log(3.3, .5)][c]() * SLOW[m];
+        out.push({ no: no++, i, c, h: Math.round(Math.max(.1, Math.min(23, h)) * 60) / 60, about: pick(ABOUT[c]), who: `${pick(FIRST)} ${pick(NAMES)}` }); } }
+    return out; })();
+  const week = () => TICKETS.filter((t) => t.i > LAST - 7), month = (m) => TICKETS.filter((t) => dateOf(t.i).getMonth() === m), MAX = 12;
+  const num = (n) => n.toLocaleString('en-AU'), clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n)), day = (i) => `${dateOf(i).getDate()} ${MON[dateOf(i).getMonth()].slice(0, 3)}`;
+  const wait = (h) => { const m = Math.round(h * 60); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`; };
+  const sorted = (l) => l.map((t) => t.h).sort((a, b) => a - b), quant = (v, p) => { const x = (v.length - 1) * p, a = Math.floor(x); return v[a] + (v[Math.min(a + 1, v.length - 1)] - v[a]) * (x - a); };
+  /* A smooth outline: how many tickets lie around each wait. */
+  const density = (v, bw, n = 97) => Array.from({ length: n }, (_, k) => { const at = k / (n - 1) * MAX; let s = 0; for (const x of v) { const z = (at - x) / bw; if (z > -4 && z < 4) s += Math.exp(-z * z / 2); } return s / v.length / bw / 2.5066; });
+  function tip(plot, x, y, html) { let t = $(':scope > .ui-chart__tip', plot); if (!t) { t = document.createElement('div'); t.className = 'ui-chart__tip'; plot.append(t); } t.hidden = !html; if (!html) return; t.innerHTML = html; const w = t.offsetWidth, h = t.offsetHeight; t.style.left = `${clamp(x - w / 2, 0, Math.max(0, plot.clientWidth - w))}px`; t.style.top = `${y - h - 12}px`; }
+  /* The chart is drawn for the width it has, and again when that changes. */
+  function fit(el, draw) { let was = 0; new ResizeObserver(() => { const w = el.clientWidth; if (w && w !== was) { was = w; draw(); } }).observe(el); }
+  const segment = (el, v) => $$('button', el).forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v));
+  const box = $('#curve'), MARKS = [50, 75, 90, 95]; let at = 90, few = false, now, was, X; const H = 350, TOP = 20, Y = (p) => TOP + (1 - p) * (H - TOP);
+  /* Smooth: the outline of the waits, added up. Good for a shape; the marked values are counted, not read off the line. */
+  const curve = (v) => { let t = 0; const d = density(v, .3, 145), c = d.map((x, i) => (t += i ? (x + d[i - 1]) / 2 * MAX / 144 : 0)), inside = v.filter((x) => x <= MAX).length / v.length; return c.map((x) => x / t * inside); };
+  const on = (c, h) => { const x = clamp(h, 0, MAX) / MAX * 144, a = Math.floor(x); return c[a] + ((c[a + 1] ?? c[a]) - c[a]) * (x - a); };
+  const load = () => { now = sorted(month(11)); was = sorted(month(10)); if (few) now = now.filter((_, k) => k % 45 === 7); now.c = curve(now); was.c = curve(was); };
+  const known = (p) => now.length * (100 - p) / 100 >= 1;
+  function draw() {
+    const w = box.clientWidth, L = 42, small = w < 560; X = (h) => L + Math.min(h, MAX) / MAX * (w - L - 8); X.back = (x) => (x - L) / (w - L - 8) * MAX;
+    const line = (c) => c.map((p, i) => `${X(i / 144 * MAX).toFixed(1)} ${Y(p).toFixed(1)}`).join('L');
+    box.innerHTML = `<svg viewBox="0 0 ${w} ${H + 26}" height="${H + 26}" aria-hidden="true">${[0, .25, .5, .75, 1].map((p) => `<path class="${p ? 'g' : 'b'}" d="M${L} ${Y(p)}H${w}"/><text x="${L - 8}" y="${Y(p) + 4}" text-anchor="end">${p * 100}%</text>`).join('')}${[0, 2, 4, 6, 8, 10, 12].map((v) => `<text x="${X(v)}" y="${H + 20}" text-anchor="${v === 12 ? 'end' : 'middle'}">${v}${v === 12 ? ' h' : ''}</text>`).join('')}<path class="under" id="under"/><path class="was" d="M${line(was.c)}"/><path class="now" d="M${line(now.c)}"/><path class="drop" id="drop"/>${MARKS.map((p) => { const h = quant(now, p / 100); return known(p) ? `<g class="p" data-p="${p}"><circle cx="${X(h)}" cy="${Y(on(now.c, h))}" r="6"/><text class="halo" x="${X(h) + (small && p < 90 ? 11 : -10)}" y="${Y(on(now.c, h)) + (small && p < 90 ? 16 : -8)}" text-anchor="${small && p < 90 ? 'start' : 'end'}">${small ? '' : `${p === 50 ? 'half' : `${p}%`} in `}${wait(h)}</text></g>` : ''; }).join('')}<circle class="ring" id="me" r="6" visibility="hidden"/></svg>`; move();
+  }
+  function move() {
+    const h = quant(now, at / 100), old = quant(was, at / 100), y = Y(on(now.c, h)), n = Math.min(144, Math.round(h / MAX * 144)), mark = MARKS.includes(at), ok = known(at);
+    $('#drop').setAttribute('d', ok ? `M${X(0)} ${y}H${X(h)}V${H}` : ''); $('#under').setAttribute('d', ok ? `M${X(0)} ${H}L${now.c.slice(0, n + 1).map((p, i) => `${X(i / 144 * MAX).toFixed(1)} ${Y(p).toFixed(1)}`).join('L')}V${H}Z` : ''); $$('.p').forEach((g) => g.classList.toggle('is-on', +g.dataset.p === at)); const me = $('#me'); me.setAttribute('visibility', mark || !ok ? 'hidden' : 'visible'); me.setAttribute('cx', X(h)); me.setAttribute('cy', y); segment($('#pick'), String(at));
+    const who = at === 50 ? 'Half of all customers' : `${at} of 100 customers`; $('#t').textContent = ok ? `${who} hear back within ${wait(h)}` : `Too few tickets to say what ${at} of 100 wait`; $('#sub').textContent = ok ? `In November it was ${wait(old)}. ${num(now.length)} tickets, 1 to 27 December` : `Only ${now.length} tickets so far in December. ${at}% needs ${Math.ceil(100 / (100 - at))}.`; box.setAttribute('aria-valuenow', at); box.setAttribute('aria-valuetext', ok ? `${who} within ${wait(h)}, November ${wait(old)}` : 'Too few tickets');
+  }
+  const set = (p) => { at = clamp(Math.round(p), 1, 99); move(); }; let held = false; const pull = (e) => { const p = on(now.c, X.back(e.clientX - box.getBoundingClientRect().left)) * 100, near = MARKS.find((m) => Math.abs(X(quant(now, m / 100)) - (e.clientX - box.getBoundingClientRect().left)) < 10); set(near ?? p); };
+  box.addEventListener('pointerdown', (e) => { held = true; box.setPointerCapture(e.pointerId); pull(e); }); box.addEventListener('pointermove', (e) => { if (held) pull(e); }); for (const n of ['pointerup', 'pointercancel']) box.addEventListener(n, () => { held = false; });
+  box.addEventListener('keydown', (e) => { const p = { ArrowRight: at + 1, ArrowUp: at + 1, ArrowLeft: at - 1, ArrowDown: at - 1, PageUp: MARKS.find((m) => m > at) ?? 99, PageDown: MARKS.findLast((m) => m < at) ?? 1, Home: 1, End: 99 }[e.key]; if (p !== undefined) { e.preventDefault(); set(p); } });
+  $('#pick').addEventListener('ui:change', (e) => set(+e.detail.value)); load(); fit(box, draw);
+  document.addEventListener('ui:state', () => { const s = ui.state; at = s === 'half' ? 50 : s === 'too-few' ? 95 : 90; few = s === 'too-few'; load(); if (box.clientWidth) draw(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One key for each document</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { margin: 0; background: var(--surface-2); }
+  .app { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100vh; min-height: 600px; }
+  .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 14px 24px; background: var(--surface); }
+  .bar h1 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .bar progress { grid-column: 1 / -1; width: 100%; }
+  .read { overflow-y: auto; padding: 32px 24px; display: grid; align-items: start; }
+  .doc { width: 100%; max-width: 760px; box-sizing: border-box; margin: 0 auto; padding: 36px 44px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .doc h2 { margin: 0 0 4px; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; }
+  .doc .who { margin: 0 0 24px; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); }
+  .doc .txt p { margin: 0 0 14px; font-size: 17px; line-height: 27px; }
+  .same { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; justify-content: space-between; margin: 24px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
+  .keys { background: var(--surface); border-top: 1px solid var(--line); padding: 16px 24px 12px; }
+  .keys__in { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 900px; margin: 0 auto; }
+  .k { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 6px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: var(--fw-strong) 16px/20px var(--font-ui); cursor: pointer; }
+  .k:hover { background: var(--wash-1); } .k:active, .k.is-hit { background: var(--primary); color: var(--on-primary); border-color: var(--primary); } .k.is-hit .ui-kbd { color: inherit; border-color: currentColor; background: none; }
+  .last { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 36px; margin: 8px 0 0; text-align: center; }
+  .end { padding: 64px 24px; background: var(--surface); border-radius: var(--r-lg); max-width: 760px; margin: 0 auto; width: 100%; box-sizing: border-box; } .end table { max-width: 420px; margin: 20px auto 0; text-align: left; }
+  @media (max-width: 640px) { .app { min-height: 560px; } .bar { padding: 12px 16px; } .read { padding: 0; background: var(--surface); } .doc { border: 0; border-radius: 0; padding: 20px 16px; } .doc h2 { font-size: 20px; line-height: 26px; } .doc .txt p { font-size: 16px; line-height: 25px; } .keys { padding: 12px 16px 8px; } .keys__in { grid-template-columns: 1fr 1fr; gap: 8px; } .k { min-height: 52px; } .keys .ui-kbd { display: none; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="bar"><h1>Northline dispute</h1><span class="ui-num" id="left"></span><progress class="ui-progress" id="prog" aria-label="Documents decided"></progress></header>
+  <main class="read" id="read"></main>
+  <footer class="keys" data-ui-foot><div class="keys__in" id="keys">
+    <button class="k" type="button" data-k="r" aria-keyshortcuts="r"><kbd class="ui-kbd">R</kbd>Relevant</button>
+    <button class="k" type="button" data-k="n" aria-keyshortcuts="n"><kbd class="ui-kbd">N</kbd>Not relevant</button>
+    <button class="k" type="button" data-k="p" aria-keyshortcuts="p"><kbd class="ui-kbd">P</kbd>Privileged</button>
+    <button class="k" type="button" data-k="l" aria-keyshortcuts="l"><kbd class="ui-kbd">L</kbd>Later</button></div>
+    <p class="last ui-small ui-muted"><span id="lastT"></span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="undo" aria-keyshortcuts="u">Undo <kbd class="ui-kbd">U</kbd></button></p></footer>
+</div>
+<script>
+/* The same twelve papers in both ways of reviewing documents. */
+const DOCS = [
+  { id: 'DOC-0101', kind: 'Email', title: 'Missed pick-ups last week', from: 'Imogen Kerr, Pell & Rowe', to: 'Dean Marsh, Northline Freight', date: '3 August 2026, 9:12 am', body: ['Hi Dean,', 'Your driver did not come on Tuesday or on Thursday last week. We had 46 orders standing at the dock both evenings, and all of them will now be late.', 'What happened, and what do you do so that it does not happen again?', 'Imogen'] },
+  { id: 'DOC-0102', kind: 'Email', title: 'Re: Missed pick-ups last week', from: 'Dean Marsh, Northline Freight', to: 'Imogen Kerr, Pell & Rowe', date: '4 August 2026, 4:40 pm', body: ['Hi Imogen,', 'Sorry about this. We are short of drivers in the west until the end of the month. I cannot promise the 5 pm pick-up before September.', 'I know the agreement says every weekday. Let me see what I can do about the penalty.', 'Dean'] },
+  { id: 'DOC-0103', kind: 'Email', title: 'Staff lunch on Friday', from: 'Malik Osei, Pell & Rowe', to: 'Everybody', date: '6 August 2026, 11:05 am', body: ['Hello all,', 'We are having lunch together on Friday at 12:30 in the big kitchen. Tell me by Wednesday if there is something you do not eat.', 'Malik'] },
+  { id: 'DOC-0104', kind: 'Email', title: 'Can we hold back the August invoice?', from: 'Imogen Kerr, Pell & Rowe', to: 'Hana Sato, Sato Whitlock Lawyers', date: '11 August 2026, 2:26 pm', body: ['Dear Hana,', 'Northline has missed seven pick-ups since July, and 112 customers got their order late. I would like your advice before I answer them.', 'Can we hold back part of the August invoice as a penalty? Schedule 2 of the agreement mentions one, but I am not sure that we gave notice in the right way.', 'I have not told Northline that we are asking you.', 'Kind regards,\nImogen'] },
+  { id: 'DOC-0105', kind: 'Contract', title: 'Carriage agreement, schedule 2: service levels', from: 'Pell & Rowe and Northline Freight', to: '', date: '1 February 2025', body: ['1. The carrier collects from the warehouse every weekday between 4 pm and 5 pm.', '2. An order is late when it reaches the customer more than two working days after the promised day.', '3. When more than 5% of the orders in a month are late, the customer may take a penalty of 10% off the invoice of that month. The customer gives notice in writing within 14 days.'] },
+  { id: 'DOC-0106', kind: 'Email', title: 'Table arrived two weeks late', from: 'Rosa Lindqvist', to: 'Customer care, Pell & Rowe', date: '14 August 2026, 7:48 pm', same: 3, body: ['Hello,', 'My dining table came two weeks late, and nobody told me anything in between. I took two days off work for nothing.', 'I would like the delivery cost back.', 'Rosa Lindqvist'] },
+  { id: 'DOC-0107', kind: 'Meeting note', title: 'Weekly operations meeting', from: 'Written by Priya Raghunathan', to: '', date: '17 August 2026', body: ['Late orders: 38 this week, 31 of them with Northline.', 'Imogen talks to two other carriers and brings prices on 31 August.', 'New shelves for aisle 4 come on Thursday.'] },
+  { id: 'DOC-0108', kind: 'Invoice', title: 'Northline invoice 8841', from: 'Northline Freight', to: 'Pell & Rowe', date: '31 August 2026', body: ['Carriage of 1,204 orders in August: $21,672.00', 'Fuel surcharge: $1,083.60', 'To pay by 14 September: $22,755.60', 'No penalty has been taken off.'] },
+  { id: 'DOC-0109', kind: 'Email', title: 'New packing tape', from: 'Theo Lindgren, Pell & Rowe', to: 'Warehouse team', date: '1 September 2026, 8:15 am', body: ['Morning,', 'The paper tape is here. Please use up the plastic tape first, it is on the shelf at packing table 2.', 'Theo'] },
+  { id: 'DOC-0110', kind: 'Email', title: 'Advice on ending the agreement', from: 'Hana Sato, Sato Whitlock Lawyers', to: 'Imogen Kerr, Pell & Rowe', date: '3 September 2026, 5:02 pm', body: ['Dear Imogen,', 'My advice: give notice about the August penalty this week, while the 14 days are still running. Do not hold back money before that.', 'I will write to you separately about ending the agreement early.', 'Hana'] },
+  { id: 'DOC-0111', kind: 'Email', title: 'Delivery figures for August', from: 'Priya Raghunathan, Pell & Rowe', to: 'Imogen Kerr, Pell & Rowe', date: '4 September 2026, 10:30 am', body: ['Hi Imogen,', 'August: 1,204 orders with Northline, 131 late. That is 10.9%, and it was 3.2% in May.', 'The list with all order numbers is on the shared drive.', 'Priya'] },
+  { id: 'DOC-0112', kind: 'Email', title: 'Fwd: Notice about the August invoice', from: 'Imogen Kerr, Pell & Rowe', to: 'Priya Raghunathan, Pell & Rowe', date: '7 September 2026, 9:20 am', body: ['Hi Priya,', 'Please pay invoice 8841 less 10%. Hana says below that we are safe to do that now.', 'From: Hana Sato\nThe notice went out in time. In my view you can take the penalty off this payment.'] },
+];
+const HITS = /\b(late|penalty|notice|agreement|missed|advice)\b/gi, para = (t) => ui.escape(t).replace(HITS, '<mark>$1</mark>').replace(/\n/g, '<br>');
+const $ = (s) => document.querySelector(s), WORD = { r: 'Relevant', n: 'Not relevant', p: 'Privileged', l: 'Later' };
+let done = [], alone = false;   /* done: one entry for each press, the newest last */
+const start = { default: 'rrn', done: 'rrnprrrrnprl', 'same-text': 'rrnpr' }[ui.state] ?? 'rrn'; let queue = DOCS.map((_, i) => i); [...start].forEach((k, i) => done.push({ i, k, n: DOCS[i].same ? DOCS[i].same + 1 : 1 })); queue = queue.slice(start.length);
+const total = DOCS.reduce((s, d) => s + 1 + (d.same || 0), 0), count = (k) => done.filter((x) => !k || x.k === k).reduce((s, x) => s + x.n, 0);
+function draw() {
+  const d = DOCS[queue[0]], l = done.at(-1), open = total - count();
+  $('#left').textContent = open ? `${open} left` : 'Done'; $('#prog').max = total; $('#prog').value = count(); $('.keys__in').hidden = !d; $('.keys__in').style.display = d ? '' : 'none';
+  $('#lastT').textContent = l ? `${DOCS[l.i].title}: ${WORD[l.k].toLowerCase()}${l.n > 1 ? `, ${l.n} emails` : ''}` : 'Press a key to decide. The next one comes at once'; $('#undo').hidden = !l;
+  if (!d) { const later = done.filter((x) => x.k === 'l'); $('#read').innerHTML = `<div class="ui-empty end"><h2 class="ui-title" tabindex="-1">Every document has an answer</h2><table class="ui-table ui-table--compact"><tbody>${['r', 'n', 'p', 'l'].map((k) => `<tr><td>${WORD[k]}</td><td class="is-num">${count(k)}</td></tr>`).join('')}</tbody></table>${later.length ? `<div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="later">${later.length === 1 ? "Decide the one left for later" : `Decide the ${later.length} left for later`}</button></div>` : ''}</div>`;
+    if (later.length) $('#later').onclick = () => { queue = later.map((x) => x.i); done = done.filter((x) => x.k !== 'l'); draw(); $('.k').focus(); }; return; }
+  $('#read').innerHTML = `<article class="doc"><h2>${ui.escape(d.title)}</h2><p class="who">${d.kind}, ${ui.escape(d.from)}${d.to ? ` to ${ui.escape(d.to)}` : ''}, ${d.date}</p><div class="txt">${d.body.map((p) => `<p>${para(p)}</p>`).join('')}</div>${d.same ? `<div class="same"><span><b>${alone ? 'Only this email' : `${d.same + 1} emails with the same text`}</b>${alone ? '' : '. Your answer counts for all'}</span><button class="ui-btn ui-btn--sm" type="button" id="alone">${alone ? `Decide all ${d.same + 1} together` : 'Only this one'}</button></div>` : ''}</article>`; $('#read').scrollTop = 0;
+  if (d.same) $('#alone').onclick = () => { alone = !alone; draw(); $('#alone').focus(); };
+}
+function decide(k) {
+  if (!queue.length) return; const i = queue.shift(), d = DOCS[i], n = d.same && !alone ? d.same + 1 : 1; done.push({ i, k, n });
+  if (d.same && alone) { DOCS.push({ ...d, same: d.same - 1 || 0, id: d.id + '-b' }); queue.unshift(DOCS.length - 1); } alone = false; draw(); ui.say(`${WORD[k]}. ${queue.length ? DOCS[queue[0]].title : 'All done'}`);
+  const b = document.querySelector(`[data-k="${k}"]`); b.classList.add('is-hit'); setTimeout(() => b.classList.remove('is-hit'), 160); if (!queue.length) $('#read h2').focus();
+}
+function undo() { const x = done.pop(); if (!x) return; if (DOCS[x.i].same && x.n === 1 && String(DOCS[queue[0]]?.id).endsWith('-b')) queue.shift(); queue.unshift(x.i); alone = false; draw(); ui.say(`Back to ${DOCS[x.i].title}`); if (document.activeElement === document.body) $('.k').focus({ preventScroll: true }); }
+$('#keys').onclick = (e) => { const b = e.target.closest('[data-k]'); if (b) decide(b.dataset.k); }; $('#undo').onclick = undo;
+/* a key that is held down counts once */
+document.addEventListener('keydown', (e) => { if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) { if (e.repeat && WORD[e.key.toLowerCase()]) e.preventDefault(); if (!(ui.isKey(e, 'mod+z') && !e.repeat)) return; e.preventDefault(); return undo(); } const k = e.key.toLowerCase(); if (WORD[k]) { e.preventDefault(); decide(k); } else if (k === 'u') { e.preventDefault(); undo(); } });
+draw();
+</script>
+</body>
+</html>

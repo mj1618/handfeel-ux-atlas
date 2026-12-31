@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-07">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book both crown visits</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-5); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.nm { font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { padding-bottom: 120px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 172px minmax(0, 1fr); gap: var(--sp-6); align-items: start; }
+.visit { display: grid; gap: var(--sp-3); min-width: 0; } .visit header p { margin: 0; } .at { margin: 4px 0 0 !important; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+.lab { position: relative; display: grid; gap: 4px; justify-items: center; padding-top: 2px; text-align: center; } .lab p { margin: 0; } .line { display: flex; align-items: center; width: 100%; color: var(--text-muted); } .line::before { content: ""; flex: 1; height: 2px; background: var(--line-press); } .lab b { font-size: var(--fs-16); line-height: 22px; }
+.days { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); } .days li { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 8px; min-height: 52px; padding: 8px 0; border-bottom: 1px solid var(--line); } .days li > span { font-weight: var(--fw-medium); } .days .ui-row { flex-wrap: wrap; } .days .off { color: var(--text-muted); font-weight: var(--fw-regular); grid-column: 1 / -1; }
+.foot { position: fixed; z-index: 5; inset: auto 0 0; border-top: 1px solid var(--line-press); background: var(--surface); } .foot > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; max-width: 1080px; margin: 0 auto; padding: 14px 32px calc(14px + env(safe-area-inset-bottom)); } .foot p { margin: 0; }
+.done { display: grid; gap: var(--sp-4); max-width: 560px; }
+@media (max-width: 760px) { html { --bar-bottom: 110px; } .two { grid-template-columns: minmax(0, 1fr); } .lab { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0 8px; padding: 10px 12px; border-radius: var(--r-md); background: var(--bg); text-align: left; } .lab p { flex: 1 0 100%; } .line { width: auto; } .line::before { display: none; } .foot > div { padding-inline: 16px; } .foot .ui-btn { width: 100%; justify-content: center; height: 48px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1" id="h" tabindex="-1">Crown for Harriet Osei-Lindqvist</h1><p class="quiet" id="sub">Tooth 46 with Dr Nwosu. Two visits, with the lab in between.</p></div></header>
+  <div id="body"></div>
+  <p class="quiet">Example data, not medical advice.</p>
+</main>
+<div class="foot" id="foot" data-ui-foot><div><p id="sum" aria-live="polite"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="book">Book both visits</button></div></div>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, S = ui.state;
+const day = (n) => D.addDays(D.today(), n), wd = (n) => D.DAYS[day(n).getDay()].slice(0, 3), dm = (n) => `${day(n).getDate()} ${D.MONTHS[day(n).getMonth()].slice(0, 3)}`, wdm = (n) => `${wd(n)} ${dm(n)}`;
+const off = (iso) => Math.round((D.fromIso(iso) - D.today()) / 864e5), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const money = (n) => ui.money(n).replace('.00', '');
+/* the lab works Monday to Friday and is closed from 24 December to 3 January */
+const LAB = 'Riverside Dental Lab', shut = (n) => { const d = day(n), w = d.getDay(), i = D.iso(d); return !w || w === 6 || (i >= '2026-12-24' && i <= '2027-01-03'); };
+const labDays = (from, n) => { let d = from; while (n) { d += 1; if (!shut(d)) n -= 1; } return d; }, workGap = (a, b) => { let n = 0; for (let d = a + 1; d <= b; d++) if (!shut(d)) n += 1; return n; };
+/* ---- this option ---- */
+const LABDAYS = 8, T1 = [['9:00 am', '1:30 pm'], ['11:00 am'], ['8:30 am', '3:00 pm'], ['9:30 am', '2:00 pm'], ['1:00 pm']], T2 = [['10:30 am', '4:00 pm'], ['8:30 am', '12:00 pm'], ['9:30 am'], ['11:30 am', '2:30 pm', '4:30 pm'], ['8:30 am', '3:30 pm']];
+const slots = (from, n, T) => { const l = []; for (let d = from; l.length < n; d++) if (!shut(d)) l.push([d, T[day(d).getDay() - 1]]); return l; };
+const back = (d) => labDays(d, LABDAYS), first2 = (d) => { let x = back(d) + 1; while (shut(x)) x += 1; return x; };
+let a = [2, '8:30 am'], b, more = 0, said = '', booked = S === 'booked'; if (S === 'over-the-holidays') a = [9, '8:30 am'];
+const earliest = () => { const d = first2(a[0]); return [d, T2[day(d).getDay() - 1][0]]; }; b = earliest();
+const L1 = () => slots(1, S === 'over-the-holidays' ? 8 : 6, T1);
+function list(l, now, k) { return l.map(([d, t]) => `<li><span>${wdm(d)}</span><div class="ui-row">${t.map((x) => `<button class="ui-btn ui-btn--toggle" data-${k}="${d}" data-t="${x}" aria-pressed="${now[0] === d && now[1] === x}" aria-label="${wdm(d)}, ${x}">${x}</button>`).join('')}</div></li>`).join(''); }
+function draw(f) {
+  if (booked) { $('foot').hidden = true; $('h').textContent = 'Both visits are booked'; $('sub').textContent = 'Harriet Osei-Lindqvist, crown on tooth 46, with Dr Nwosu.'; $('body').innerHTML = `<div class="done"><ol class="ui-timeline"><li class="is-now"><b>${wdm(a[0])}, ${a[1]}</b><time>Prepare the tooth, 60 min</time></li><li class="is-next"><span>Crown is back ${wdm(back(a[0]))}</span><time>${LAB}</time></li><li class="is-next"><b>${wdm(b[0])}, ${b[1]}</b><time>Fit the crown, 30 min</time></li></ol><div><button class="ui-btn" id="change">Change</button></div></div>`; return; }
+  $('foot').hidden = false; $('h').textContent = 'Crown for Harriet Osei-Lindqvist'; $('sub').textContent = 'Tooth 46 with Dr Nwosu. Two visits, with the lab in between.';
+  const bk = back(a[0]), f2 = first2(a[0]), hol = Array.from({ length: bk - a[0] }, (_, i) => D.iso(day(a[0] + i + 1))).some((i) => i >= '2026-12-24' && i <= '2027-01-03');
+  $('body').innerHTML = `<div class="two"><section class="visit" aria-labelledby="t1"><header><p id="t1">1. Prepare the tooth, 60 min</p><p class="at">${wdm(a[0])}, ${a[1]}</p></header><ul class="days">${list(L1(), a, 'a')}</ul></section>
+  <div class="lab"><span class="line">${ui.icon('truck')}${ui.icon('arrow-right', 'sm')}</span><b>Back ${wdm(bk)}</b><p class="quiet">${LABDAYS} working days at the lab${hol ? ', closed 24 Dec to 3 Jan' : ''}</p></div>
+  <section class="visit" aria-labelledby="t2"><header><p id="t2">2. Fit the crown, 30 min</p><p class="at">${wdm(b[0])}, ${b[1]}</p></header><ul class="days"><li><span class="off">Until ${wdm(bk)} the crown is at the lab</span></li>${list(slots(f2, 5 + more, T2), b, 'b')}</ul><div><button class="ui-btn ui-btn--ghost" id="later">Later days</button></div></section></div>`;
+  $('sum').innerHTML = `${said ? `<b>${said}</b> ` : ''}${plural(b[0] - a[0], 'day')} with a temporary crown.`;
+  if (f) document.querySelector(f)?.focus();
+}
+document.addEventListener('click', (e) => {
+  const q = (s) => e.target.closest(s); let x;
+  if (x = q('[data-a]')) { a = [Number(x.dataset.a), x.dataset.t]; said = ''; if (b[0] < first2(a[0])) { b = earliest(); said = `Second visit moved to ${wdm(b[0])}, ${b[1]}.`; } more = 0; const n = slots(first2(a[0]), 5, T2).at(-1)[0]; if (b[0] > n) { b = earliest(); said = `Second visit moved to ${wdm(b[0])}, ${b[1]}.`; } draw(`[data-a="${a[0]}"][data-t="${a[1]}"]`); }
+  if (x = q('[data-b]')) { b = [Number(x.dataset.b), x.dataset.t]; said = ''; draw(`[data-b="${b[0]}"][data-t="${b[1]}"]`); }
+  if (q('#later')) { const n = slots(first2(a[0]), 5 + more, T2).at(-1)[0]; more += 5; draw(); [...document.querySelectorAll('[data-b]')].find((y) => Number(y.dataset.b) > n).focus(); }
+  if (q('#book')) { booked = true; draw(); $('h').focus(); ui.settle($('body')); ui.toast('Both visits booked', { kind: 'good', action: 'Undo', onAction() { booked = false; draw(); } }); }
+  if (q('#change')) { booked = false; said = ''; draw(); $('h').focus(); }
+});
+draw();
+</script>
+</body>
+</html>

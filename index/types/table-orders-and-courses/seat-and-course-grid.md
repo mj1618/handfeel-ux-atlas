@@ -78,3 +78,4 @@ The same grid. Seats shrink to a number, names wrap, the list comes up from the 
 
 - [Order by seat](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-orders-and-courses/order-by-seat.md): Press a seat, then its dishes; the order lists them under seat headings.
 - [Hold and fire courses](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-orders-and-courses/hold-and-fire-courses.md): The order stands by course; the next one is on hold until you press Fire mains.
+- Alternative to [Tables by station](https://mj1618.github.io/handfeel-ux-atlas/index/types/kitchen-stations/tables-by-station-grid.md) in Kitchen pass and recipe screens: Tables down, stations across; the coloured field is the one thing a table still waits for.

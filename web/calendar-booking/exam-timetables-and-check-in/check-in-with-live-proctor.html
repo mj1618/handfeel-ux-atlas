@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-06-10">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check-in with a live proctor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } legend { padding: 0; } h1:focus, h2:focus { outline: 0; }
+  .page { width: min(var(--wide, 960px), 100% - 64px); margin-inline: auto; padding-block: 32px 48px; } .page > * { min-width: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 24px; margin-bottom: 24px; } .top > div:first-child { min-width: 0; } .top h1 { font: var(--fw-strong) 24px/32px var(--font-display); letter-spacing: -.015em; } .top p { color: var(--text-muted); }
+  .muted { color: var(--text-muted); } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; } .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 700px) { .page { width: calc(100% - 32px); padding-block: 20px 32px; } .top { margin-bottom: 20px; } .top h1 { font-size: 22px; line-height: 28px; } }
+  p > .ui-icon { display: inline-block; vertical-align: -3px; margin-inline-end: 4px; }
+  .page { --wide: 1120px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; align-items: start; } .two > * { min-width: 0; }
+  .stage { position: relative; } .pic { display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: var(--r-lg); } .self { position: absolute; right: 16px; bottom: 16px; width: 26%; min-width: 104px; } .self .pic { border-radius: var(--r-md); box-shadow: 0 0 0 2px var(--surface); } .self span, .cap { font-size: var(--fs-13); } .self span { position: absolute; left: 6px; bottom: 6px; padding: 0 6px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); }
+  .cap { position: absolute; left: 16px; bottom: 16px; max-width: calc(74% - 40px); padding: 8px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-16); line-height: 24px; }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .now { padding-bottom: 20px; } .now h2 { font: var(--fw-strong) 24px/32px var(--font-display); } .now p { margin-top: 6px; } .now .ui-btn { width: 100%; margin-top: 16px; }
+  .list li { display: flex; gap: 12px; align-items: center; min-height: 44px; border-top: 1px solid var(--line); color: var(--text-muted); } .list li[aria-current] { color: var(--text); font-weight: var(--fw-strong); } .list .ui-icon { color: var(--good); } .list i { flex: none; width: 20px; height: 20px; border: 2px solid var(--line-press); border-radius: 50%; } .list [aria-current] i { border-color: var(--primary); }
+  .chat { margin-top: 12px; } .chat .ui-chat { max-height: 200px; overflow: auto; margin-bottom: 12px; } .chat form { display: flex; gap: 8px; } .chat .ui-input { flex: 1; min-width: 0; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 20px; } .cap { font-size: var(--fs-14); line-height: 20px; left: 8px; bottom: 8px; padding: 6px 10px; } .self { right: 8px; bottom: 8px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top"><div><h1>Check in for Business Law</h1><p>Starts today at 2:00 pm. Your exam time begins when you press Start.</p></div></header>
+  <div class="two"><div><div class="stage" id="stage"></div><div class="tools"><button class="ui-btn ui-btn--toggle" data-ui-press aria-pressed="true" id="capb"><i data-ui-icon="chat"></i>Captions</button><button class="ui-btn" id="chatb" aria-expanded="false" aria-controls="chat"><i data-ui-icon="edit"></i>Write to the proctor</button></div><div class="chat" id="chat" hidden><div class="ui-chat" id="log" role="log" aria-label="Messages"></div><form id="form"><input class="ui-input" id="msg" aria-label="Message" placeholder="I have no sound" autocomplete="off"><button class="ui-btn">Send</button></form></div></div>
+  <div><div class="now" id="now" aria-live="polite"></div><ul class="list" id="list"></ul></div></div>
+</main>
+<script>
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, D = ui.date, S = ui.state;
+  const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+  /* Drawn stand-ins for what the camera sees. */
+  const mix = (a, n, b = '--surface') => `color-mix(in oklab, var(${a}) ${n}%, var(${b}))`;
+  const LOOK = [['--c4', 34, 'M52 54c-3-26 12-36 28-36s31 10 28 36c-4-12-12-18-28-18s-24 6-28 18z'], ['--c4', 52, 'M50 78c-6-44 8-60 30-60s36 16 30 60c-6-2-6-24-10-34-10-4-30-4-40 0-4 10-4 32-10 34z'], ['--c4', 60, 'M54 48c0-20 12-28 26-28s26 8 26 28c-6-10-14-13-26-13s-20 3-26 13z'], ['--c4', 18, 'M50 60c-4-32 12-42 30-42s34 10 30 42c-8-6-8-18-20-24-14 0-30 4-40 24z']];
+  const head = (k) => { const [c, n, hair] = LOOK[k % LOOK.length], skin = mix(c, n); return `<path d="M30 124c2-26 20-34 50-34s48 8 50 34z" fill="${mix('--c1', 45 + k * 8)}"/><path d="M70 74h20v18c-6 6-14 6-20 0z" fill="${skin}"/><ellipse cx="80" cy="56" rx="24" ry="29" fill="${skin}"/><path d="${hair}" fill="${mix('--text', 78)}"/><circle cx="71" cy="56" r="2.2" fill="${mix('--text', 85)}"/><circle cx="89" cy="56" r="2.2" fill="${mix('--text', 85)}"/><path d="M75 70q5 3 10 0" stroke="${mix('--text', 70)}" stroke-width="2" stroke-linecap="round" fill="none"/>`; };
+  const pic = (inner, name, box = '0 0 160 120') => `<svg class="pic" viewBox="${box}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(name)}"><rect width="100%" height="100%" fill="${mix('--text', 7)}"/>${inner}</svg>`;
+  const face = (k, name, extra = '') => pic(head(k) + extra, name);
+  const idCard = (k, person, name, glare) => pic(`<g><rect x="14" y="17" width="132" height="86" rx="7" fill="var(--surface)" stroke="${mix('--text', 30)}"/><path d="M14 24a7 7 0 0 1 7-7h118a7 7 0 0 1 7 7v7H14z" fill="${mix('--c1', 60)}"/><svg x="22" y="38" width="42" height="54" viewBox="42 14 76 98"><rect x="42" y="14" width="76" height="98" fill="${mix('--text', 10)}"/>${head(k)}</svg><text x="71" y="45" font-size="5" fill="${mix('--text', 65)}">Name</text><text x="71" y="54" font-size="8" font-weight="600" fill="var(--text)">${esc(person.split(' ')[0])}</text><text x="71" y="64" font-size="${person.length > 26 ? 5.6 : 8}" font-weight="600" fill="var(--text)">${esc(person.split(' ').slice(1).join(' '))}</text><text x="71" y="77" font-size="5" fill="${mix('--text', 65)}">Born</text><text x="71" y="86" font-size="7" fill="var(--text)">14 Mar 2005</text>${glare ? `<ellipse cx="98" cy="56" rx="40" ry="15" fill="var(--surface)" opacity=".94" transform="rotate(-14 102 58)"/>` : ''}</g>`, name);
+  const ROOM = {
+    Desk: (x) => `<path d="M0 78h160v42H0z" fill="${mix('--c4', 30)}"/><path d="M54 40h52v34H54z" fill="${mix('--text', 80)}"/><path d="M58 44h44v26H58z" fill="${mix('--c1', 30)}"/><path d="M46 76h68l6 10H40z" fill="${mix('--text', 40)}"/>${x ? `<g><rect x="126" y="82" width="14" height="24" rx="3" fill="${mix('--text', 88)}"/><rect x="121" y="76" width="24" height="36" rx="6" fill="none" stroke="var(--bad)" stroke-width="2.4"/></g>` : ''}`,
+    Left: () => `<path d="M0 96h160v24H0z" fill="${mix('--c4', 24)}"/><rect x="26" y="20" width="50" height="54" fill="${mix('--c1', 22)}" stroke="${mix('--text', 40)}" stroke-width="3"/><path d="M51 20v54M26 47h50" stroke="${mix('--text', 40)}" stroke-width="2"/><rect x="104" y="40" width="34" height="58" fill="${mix('--text', 28)}"/><path d="M104 58h34M104 77h34" stroke="var(--surface)" stroke-width="2"/>`,
+    Behind: () => `<path d="M0 96h160v24H0z" fill="${mix('--c4', 24)}"/><rect x="18" y="66" width="96" height="36" rx="5" fill="${mix('--c1', 34)}"/><rect x="24" y="58" width="30" height="16" rx="5" fill="var(--surface)" stroke="${mix('--text', 25)}"/><rect x="124" y="24" width="28" height="74" fill="${mix('--text', 24)}"/>`,
+    Right: () => `<path d="M0 96h160v24H0z" fill="${mix('--c4', 24)}"/><rect x="54" y="18" width="46" height="80" fill="${mix('--c4', 46)}"/><circle cx="92" cy="60" r="2.6" fill="${mix('--text', 80)}"/><rect x="116" y="34" width="26" height="20" fill="${mix('--c1', 26)}" stroke="${mix('--text', 40)}" stroke-width="2"/>` };
+  const room = (side, x) => pic(ROOM[side](x), x ? `${side}, with a phone on it` : side);
+  /* what the proctor asks for, what the person does, what the proctor says when it is right */
+  const ASK = [
+    { n: 'Face', t: 'Look into the camera', p: 'So Malik can see your whole face.', b: 'I am looking', say: 'Hello Priya, I am Malik. Please look straight into the camera.' },
+    { n: 'Photo ID', t: 'Hold up your student card', p: 'Close to the camera, until the name is sharp.', b: 'I am holding it up', say: 'Thank you. Now hold your student card up to the camera, please.' },
+    { n: 'Room', t: 'Turn the camera around the room', p: 'Slowly, once all the way round, then the desk.', b: 'I have turned all the way', say: 'That is you. Now please turn the camera slowly around the room.' },
+    { n: 'Desk', t: 'Clear your desk', p: 'Only the computer, your card and a glass of water stay.', b: 'My desk is clear', say: 'The room is fine. I still see a phone on your desk. Please put it away.' },
+    { n: 'Screen', t: 'Share your entire screen', p: 'Choose Entire screen, not one window.', b: 'Share my screen', say: 'Perfect. Last thing: please share your entire screen.' }];
+  let at = { 'room-check': 2, 'look-again': 1, 'connection-lost': 3 }[S] ?? 1, mode = { 'waiting-for-proctor': 'queue', ready: 'ready', 'look-again': 'again', 'connection-lost': 'lost' }[S] || 'ask', caps = true, timer; if (mode === 'ready') at = 5; if (mode === 'queue') at = 0;
+  const icon = (c) => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true">${c}</svg>`;
+  function self() { return mode === 'queue' || at === 0 || at > 3 ? face(0, 'You, as Malik sees you') : at === 1 ? idCard(0, 'Priya Raghunathan', 'Your card, as Malik sees it', mode === 'again') : at === 2 ? room('Left') : room('Desk', mode === 'ask'); }
+  function words() { return ['queue', 'lost', 'started'].includes(mode) ? '' : mode === 'look' ? 'One moment, I am looking.' : mode === 'again' ? 'The light shines on your name. Please tilt the card a little.' : mode === 'ready' ? 'All done. You can start when you are ready. I stay here if you need me.' : ASK[at].say; }
+  function draw(focus) {
+    const w = words();
+    $('#stage').innerHTML = `${mode === 'queue' ? pic(`<g opacity=".45">${head(2)}</g>`, 'No proctor yet') : mode === 'lost' ? pic(`<path d="M62 46q18-14 36 0M69 56q11-8 22 0" fill="none" stroke="${mix('--text', 55)}" stroke-width="4" stroke-linecap="round"/><circle cx="80" cy="66" r="3.4" fill="${mix('--text', 55)}"/><path d="M58 72l44-40" stroke="var(--bad)" stroke-width="4" stroke-linecap="round"/>`, 'Connection lost') : face(2, 'Malik Osei, your proctor')}${caps && w ? `<p class="cap">${w}</p>` : ''}<div class="self">${self()}<span>You</span></div>`;
+    const a = ASK[at], v = { queue: ['Malik joins in about 3 minutes', 'You are second in line. Have your student card ready and clear your desk.', ''], lost: ['Connecting again', 'Your internet dropped. Malik keeps your place, and what is done stays done.', 'Try now'], look: ['Malik is looking', a?.n === 'Photo ID' ? 'Keep holding it still.' : 'Stay where you are.', ''], again: ['Tilt the card a little', 'The light shines on your name.', 'I have tilted it'], ready: ['You can start', 'Business Law, 2 hours, 40 questions. Malik stays with you by message.', 'Start the exam'], started: ['Question 1 of 40', '2 hours left. Good luck.', ''] }[mode] || [a.t, a.p, a.b];
+    $('#now').innerHTML = `<h2 tabindex="-1">${v[0]}</h2><p>${v[1]}</p>${v[2] ? `<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="go">${v[2]}</button>` : mode === 'look' ? '<p><span class="ui-spinner ui-spinner--sm" role="img" aria-label="Waiting"></span></p>' : ''}`;
+    $('#list').innerHTML = (mode === 'started' ? [] : ASK).map((x, i) => `<li ${i === at && !['queue', 'ready'].includes(mode) ? 'aria-current="step"' : ''}>${i < at ? ui.icon('check') : '<i></i>'}<span>${x.n}${i < at ? '<span class="ui-sr">, done</span>' : ''}</span></li>`).join('');
+    if (focus) { ($('#go') || $('#now h2')).focus({ preventScroll: true }); ui.settle($('#now')); }
+  }
+  const later = (fn, ms) => { clearTimeout(timer); timer = setTimeout(fn, ms); };
+  $('#now').addEventListener('click', (e) => { if (!e.target.closest('#go')) return;
+    if (mode === 'ready') { mode = 'started'; draw(true); return; }
+    if (mode === 'lost') { mode = 'ask'; draw(true); return; }
+    const second = mode === 'again'; mode = 'look'; draw(true);
+    later(() => { if (at === 1 && !second) mode = 'again'; else { at++; mode = at > 4 ? 'ready' : 'ask'; } draw(true); }, 1600); });
+  $('#capb').addEventListener('click', () => { caps = !caps; draw(); });
+  const say = (t, me) => { $('#log').insertAdjacentHTML('beforeend', `<div class="ui-bubble ${me ? 'ui-bubble--me' : ''}">${esc(t)}</div>`); $('#log').scrollTop = 1e4; };
+  $('#chatb').addEventListener('click', () => { const c = $('#chat'); c.hidden = !c.hidden; $('#chatb').setAttribute('aria-expanded', !c.hidden); if (!c.hidden) { if (!$('#log').children.length) say(mode === 'queue' ? 'You can write now. The next free proctor answers.' : 'I can read this while you are on camera.'); $('#msg').focus(); } });
+  $('#form').addEventListener('submit', (e) => { e.preventDefault(); const m = $('#msg'), t = m.value.trim(); if (!t) return m.focus(); say(t, true); m.value = ''; setTimeout(() => say('Got it. I will type what I say from now on, and captions are on.'), 1400); });
+  if (S === 'waiting-for-proctor' ) $('#capb').hidden = true;
+  draw();
+</script>
+</body>
+</html>

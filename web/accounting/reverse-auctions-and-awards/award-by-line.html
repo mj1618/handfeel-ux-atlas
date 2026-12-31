@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Award a tender by line</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 760px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 112px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.wide { max-width: 1080px; }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { line-height: 21px; text-wrap: pretty; }
+.big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-width: 0; }
+.stack--2 { gap: var(--sp-2); } .stack--4 { gap: var(--sp-4); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > :first-child { flex: 1 1 260px; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.line { display: flex; align-items: flex-start; gap: 8px; min-width: 0; } .line .ui-icon { flex: none; margin-top: 1px; }
+.h1.line .ui-icon { margin-top: 6px; }
+.good .ui-icon { color: var(--good); } .bad, .bad .ui-icon { color: var(--bad); } .warn .ui-icon { color: var(--warn); }
+.rows { padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.rows > li { padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
+.box { padding: var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); }
+.foot { color: var(--text-muted); font-size: var(--fs-12); line-height: 18px; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 112px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } .box { padding: var(--sp-4); } .main-btn { width: 100%; } }
+.orders > li { display: flex; justify-content: space-between; gap: var(--sp-4); } .orders .end { flex: none; text-align: right; }
+
+/* ---- this option ---- */
+html { --bar-bottom: 88px; }
+.t { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.t th { padding: 0 var(--sp-2) var(--sp-3); font-weight: var(--fw-medium); font-size: var(--fs-13); line-height: 18px; text-align: right; vertical-align: bottom; } .t th:first-child { width: 22%; text-align: left; padding-left: 0; } .t th small, .t td small { display: block; font-weight: var(--fw-regular); font-size: var(--fs-12); line-height: 18px; color: var(--text-muted); }
+.t td { padding: var(--sp-2) 3px; border-top: 1px solid var(--line); vertical-align: middle; } .t td:first-child, .t tbody th { padding: var(--sp-3) var(--sp-2) var(--sp-3) 0; border-top: 1px solid var(--line); text-align: left; vertical-align: middle; font-size: var(--fs-14); } .t th.sp { width: 82px; }
+.c { width: 100%; min-height: 52px; padding: 6px 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; text-align: right; cursor: pointer; font-variant-numeric: tabular-nums; }
+.c:hover { background: var(--wash-1); } .c:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .c[aria-pressed=true] { border-color: var(--primary); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--primary); } .c b { font-weight: var(--fw-strong); } .c .bn { display: none; }
+.sp { text-align: right; }
+.split { padding: var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); display: grid; gap: var(--sp-4); } .split .f { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4); }
+.bar { position: sticky; bottom: 0; margin: 0 calc(-1 * var(--sp-4)); padding: var(--sp-4); background: var(--surface); border-top: 1px solid var(--line-press); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3) var(--sp-6); }
+.bar .sum { font-size: var(--fs-24); line-height: 30px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { .t, .t tbody, .t tr, .t td, .t tbody th { display: block; width: 100%; } .t thead { display: none; } .t tr { padding: var(--sp-4) 0; border-top: 1px solid var(--line); } .t td, .t tbody th, .t td:first-child { border: 0; padding: 0 0 var(--sp-2); } .c { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; } .c .bn { display: block; text-align: left; grid-row: 1 / 3; } .c small { grid-column: 2; } .t tbody th:first-child { width: 100%; font-size: var(--fs-16); } .sp { text-align: left !important; } .split .f { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bar .ui-btn { flex: 1 1 100%; } .t tr.ex { border: 0; padding: 0 0 var(--sp-3); } }
+</style>
+</head>
+<body>
+<main class="wrap wide" id="pick">
+  <div class="stack"><h1 class="h1" tabindex="-1">Packaging for 2027: who gets what?</h1><p class="p">Press a price to give that bidder the line. The lowest are chosen for you.</p></div>
+  <table class="t"><thead><tr id="hd"></tr></thead><tbody id="tb"></tbody></table>
+  <div class="bar" data-ui-foot><div class="stack"><span class="sum" id="sum"></span><span class="quiet" id="than" role="status"></span></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div>
+</main>
+<main class="wrap" id="done" hidden></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ok" aria-labelledby="o-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="o-t">Award to these bidders?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="o-b"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Go back</button><button class="ui-btn ui-btn--primary" id="o-go"></button></div></dialog>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, S = ui.state;
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3);
+const short = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${MON(d)}`; };
+const day = (s) => { const d = D.fromIso(s); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const plus = (s, n) => D.iso(D.addDays(D.fromIso(s), n));
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+/* Draw a part again and keep the focus where it was. When that control is gone, or with "to", go there or to the heading. */
+const paint = (el, html, to) => {
+  const had = document.activeElement, inside = el.contains(had), id = to || had?.id;
+  el.innerHTML = html;
+  if (inside || to) (id && $(id) || el.querySelector('h1, h2'))?.focus({ preventScroll: !to });
+};
+const text = (el, words) => { if (el.textContent !== words) el.textContent = words; };
+const $$ = (n) => ui.money(n), whole = (n) => ui.money(n).replace(/\.00$/, ''), num = (n) => n.toLocaleString('en-AU');
+/* One tender in every option: packaging for 2027. Price per piece from each bidder, delivery included. */
+const LINES = [{ id: 'small', n: 'Small shipping box', u: 'pieces', q: 24000 }, { id: 'large', n: 'Large shipping box', u: 'pieces', q: 12000 }, { id: 'tape', n: 'Paper tape', u: 'rolls', q: 3600 }, { id: 'tissue', n: 'Tissue paper', u: 'reams', q: 900 }];
+const BIDS = [
+  { id: 'obi', n: 'Obi and Sons Packaging Supplies', s: 'Obi and Sons', days: 6, p: { small: .44, large: .89, tape: 1.95, tissue: 13.9 } },
+  { id: 'north', n: 'Northgate Paper and Board', s: 'Northgate', days: 12, p: { small: .45, large: .84, tape: 2.35, tissue: 12.8 } },
+  { id: 'lark', n: 'Larkfield Packaging', s: 'Larkfield', days: 5, p: { small: .42, large: .88, tape: 2.1, tissue: 14.2 } },
+  { id: 'tandem', n: 'Tandem Cartons', s: 'Tandem', days: 8, max: { small: 15000 }, p: { small: .39, large: .91, tape: 2.6, tissue: 15.1 } },
+];
+const cap = (b, l) => Math.min(l.q, b.max?.[l.id] ?? l.q), cents = (n) => Math.round(n * 100) / 100;
+const total = (b) => cents(LINES.reduce((a, l) => a + l.q * b.p[l.id], 0)), LAST_YEAR = 44200;
+const by = (id) => BIDS.find((b) => b.id === id), clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+/* Turn "who gets how many of what" into one order for each supplier. give = { small: { obi: 24000 } } */
+const orders = (give) => BIDS.map((b) => ({ b, lines: LINES.filter((l) => give[l.id]?.[b.id] > 0).map((l) => ({ l, q: give[l.id][b.id], v: cents(give[l.id][b.id] * b.p[l.id]) })) })).filter((o) => o.lines.length).map((o, i) => ({ ...o, no: `PO-33${String(18 + i)}`, v: cents(o.lines.reduce((a, x) => a + x.v, 0)) }));
+const orderList = (list, done) => `<ul class="rows orders">${list.map((o) => `<li><span class="stack"><b class="ui-strong">${o.b.n}</b><span class="quiet">${o.lines.map((x) => `${x.l.n}, ${num(x.q)} ${x.l.u}`).join('<br>')}</span></span><span class="stack end"><b class="ui-num ui-strong">${$$(o.v)}</b><span class="quiet">${done ? `${o.no}, ${done}` : `Here in ${o.b.days} days`}</span></span></li>`).join('')}</ul>`;
+/* After the award: the orders exist as drafts, nothing has been sent. Sending is a press of its own. */
+const awarded = (el, give, undo) => {
+  const list = orders(give), others = BIDS.length - list.length;
+  el.innerHTML = `<div class="stack"><h1 class="h1 line good" tabindex="-1">${icon('check-circle')}<span>Awarded. ${count(list.length, 'order')} ready to check</span></h1><p class="p">Nothing has been sent yet, neither the orders nor a word to the bidders.</p></div>${orderList(list, 'draft')}<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send ${count(list.length, 'order')}</button><button class="ui-btn ui-btn--lg" id="undo">Undo the award</button></div>`;
+  $('undo').onclick = undo;
+  $('send').onclick = () => {
+    el.innerHTML = `<div class="stack"><h1 class="h1 line good" tabindex="-1">${icon('check-circle')}<span>${count(list.length, 'order')} sent</span></h1><p class="p">${others ? `${count(others, 'bidder')} got a message that we did not choose them.` : 'All four bidders have a part of it.'} Nobody has confirmed yet.</p></div>${orderList(list, 'sent 10:46 am')}`;
+    el.querySelector('h1').focus(); scrollTo(0, 0);
+  };
+};
+
+/* ---- this option ---- */
+const COL = ['lark', 'north', 'obi', 'tandem'].map(by); let open = '', unit = 'q';
+const cheap = (l) => { let r = l.q; const g = {}; [...BIDS].sort((a, b) => a.p[l.id] - b.p[l.id]).forEach((b) => { const q = Math.min(r, cap(b, l)); if (q) g[b.id] = q; r -= q; }); return g; };
+let give = Object.fromEntries(LINES.map((l) => [l.id, cheap(l)]));
+const used = (l) => Object.values(give[l.id]).reduce((a, b) => a + b, 0), rest = (l) => l.q - used(l), low = (l) => Math.min(...BIDS.map((b) => b.p[l.id]));
+$('hd').innerHTML = `<th scope="col">Item</th>${COL.map((b) => `<th scope="col">${b.n}<small>Here in ${b.days} days</small></th>`).join('')}<th class="sp" scope="col"><span class="ui-sr">Split</span></th>`;
+const small = (l, b) => { const q = give[l.id][b.id]; return q ? `gets ${num(q)}` : b.max?.[l.id] ? `up to ${num(b.max[l.id])}` : b.p[l.id] === low(l) ? 'lowest' : ''; };
+const left = (l) => { const r = rest(l); return r > 0 ? `${num(r)} left to give` : r < 0 ? `${num(-r)} too many` : `${num(l.q)} ${l.u}`; };
+const val = (l, b) => { const q = give[l.id][b.id] || 0; return unit === 'q' ? num(q) : String(cents(q / l.q * 100)); };
+const panel = (l) => `<tr class="ex"><td colspan="6"><div class="split"><div class="ui-spread"><b class="ui-strong">Split ${l.n.toLowerCase()} by</b><span class="ui-segment" role="group" aria-label="Split by" id="unit"><button aria-pressed="${unit === 'q'}" data-value="q">Amount</button><button aria-pressed="${unit === 'p'}" data-value="p">Percent</button></span></div><div class="f">${COL.map((b) => `<div class="ui-field"><label class="ui-label" for="q-${b.id}">${b.s}</label><div class="ui-control"><input class="ui-input ui-input--num" id="q-${b.id}" data-q="${b.id}" inputmode="decimal" value="${val(l, b)}"><span class="ui-control__affix">${unit === 'q' ? l.u === 'pieces' ? 'pcs' : l.u : '%'}</span></div></div>`).join('')}</div><p class="p" id="sp-m" role="status"></p></div></td></tr>`;
+const draw = (to) => {
+  paint($('tb'), LINES.map((l) => `<tr data-l="${l.id}"><th scope="row">${l.n}<small></small></th>${COL.map((b) => `<td><button class="c" id="c-${l.id}-${b.id}" data-b="${b.id}"><span class="bn">${b.n}</span><b>${$$(b.p[l.id])}</b><small></small></button></td>`).join('')}<td class="sp"><button class="ui-btn ui-btn--ghost ui-btn--sm" id="s-${l.id}" data-split aria-expanded="${open === l.id}" aria-label="${open === l.id ? 'Close the split of' : 'Split'} ${l.n.toLowerCase()}">${open === l.id ? 'Close' : 'Split'}</button></td></tr>${open === l.id ? panel(l) : ''}`).join(''), to); mark();
+};
+const overcap = () => LINES.flatMap((l) => BIDS.filter((b) => (give[l.id][b.id] || 0) > cap(b, l)).map((b) => [l, b]));
+const mark = () => {
+  LINES.forEach((l) => { const tr = $('tb').querySelector(`[data-l=${l.id}]`), s = tr.querySelector('th small'); text(s, left(l)); s.className = rest(l) ? 'bad' : ''; COL.forEach((b) => { const c = $(`c-${l.id}-${b.id}`), q = give[l.id][b.id]; c.setAttribute('aria-pressed', !!q); text(c.querySelector('small'), small(l, b)); }); });
+  const list = orders(give), sum = cents(list.reduce((a, o) => a + o.v, 0)), one = Math.min(...BIDS.filter((b) => !b.max).map(total)), off = LINES.filter((l) => rest(l)), over = overcap();
+  text($('sum'), $$(sum)); text($('than'), over.length ? `${over[0][1].s} can make ${num(cap(over[0][1], over[0][0]))} at most` : off.length ? `${off[0].n}: ${left(off[0])}` : sum < one ? `${$$(one - sum)} less than all from one bidder` : sum === one ? 'The lowest price from one bidder' : `${$$(sum - one)} more than the cheapest single bidder`);
+  $('than').classList.toggle('bad', !!(off.length || over.length)); text($('go'), `Award ${count(list.length, 'order')}`);
+  if (open) { const l = LINES.find((x) => x.id === open), r = rest(l), o = over.find(([x]) => x === l); text($('sp-m'), o ? `${o[1].s} can make ${num(cap(o[1], l))} at most.` : r ? `${left(l)}.` : `All ${num(l.q)} given.`); $('sp-m').className = `p ${r || o ? 'bad' : ''}`; }
+};
+$('tb').addEventListener('click', (e) => {
+  const tr = e.target.closest('tr[data-l]'), l = LINES.find((x) => x.id === tr?.dataset.l), b = e.target.closest('[data-b]'); if (!l) return;
+  if (e.target.closest('[data-split]')) { open = open === l.id ? '' : l.id; draw(); if (open) $('q-lark').focus(); return; }
+  if (!b) return; const id = b.dataset.b, r = rest(l), g = give[l.id];
+  if (r > 0 && !g[id]) g[id] = Math.min(r, cap(by(id), l)); else give[l.id] = { [id]: cap(by(id), l) };
+  if (open === l.id) COL.forEach((c) => { $(`q-${c.id}`).value = val(l, c); }); mark();
+});
+$('tb').addEventListener('input', (e) => { const id = e.target.dataset.q; if (!id) return; const l = LINES.find((x) => x.id === open), n = parseFloat(e.target.value.replace(/[^\d.]/g, '')) || 0; give[open][id] = unit === 'q' ? Math.round(n) : Math.round(n / 100 * l.q); if (!give[open][id]) delete give[open][id]; mark(); });
+$('tb').addEventListener('ui:change', (e) => { if (!e.target.closest('#unit') || !e.detail.value) return; unit = e.detail.value; draw(); $('unit').querySelector('[aria-pressed=true]').focus(); });
+$('go').onclick = () => {
+  const o = overcap()[0], l = o?.[0] || LINES.find((x) => rest(x)); if (l) { open = l.id; draw(); return $(`q-${o ? o[1].id : COL.find((b) => !give[l.id][b.id])?.id || 'lark'}`).focus(); }
+  const list = orders(give); $('o-b').innerHTML = orderList(list); text($('o-go'), `Award ${$('sum').textContent}`); ui.open('ok', $('go'));
+};
+const finish = (move) => { $('pick').hidden = true; $('done').hidden = false; awarded($('done'), give, () => { $('done').hidden = true; $('pick').hidden = false; document.querySelector('#pick h1').focus(); scrollTo(0, 0); }); if (move) setTimeout(() => { $('done').querySelector('h1').focus(); scrollTo(0, 0); }, 0); };
+$('o-go').onclick = () => { ui.close('ok'); finish(true); };
+if (S === 'split-open') open = 'small'; if (S === 'left-to-give') { give.small = { tandem: 15000 }; }
+draw(); if (S === 'awarded') finish();
+</script>
+</body>
+</html>

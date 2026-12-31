@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measure tool: change, percent and time between two points on a price chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .head h1 span { font-weight: var(--fw-regular); color: var(--text-muted); font-variant-numeric: tabular-nums; margin-left: var(--sp-2); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .plot { position: relative; height: 480px; user-select: none; -webkit-user-select: none; touch-action: pan-y; cursor: crosshair; border-radius: var(--r-sm); } .plot.is-armed { touch-action: none; } .plot:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .plot > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; } .plot > svg.top { pointer-events: none; }
+  .plot text { font: 12px var(--font-ui); font-variant-numeric: tabular-nums; } .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; fill: var(--text); } .halo.b { font-weight: var(--fw-strong); }
+  .up { stroke: var(--good); fill: var(--good); } .dn { stroke: var(--bad); fill: var(--bad); } .up, .dn { stroke-width: 1.25; } .pale .up, .pale .dn { stroke-opacity: .55; fill-opacity: .4; }
+  .av { fill: none; stroke: var(--_s); stroke-width: 2; stroke-linejoin: round; } .band { fill: color-mix(in oklab, var(--_s) 12%, transparent); stroke: none; } .bar { fill: var(--_s); fill-opacity: .5; }
+  .now { stroke: var(--text-muted); stroke-dasharray: 2 4; } .cross { stroke: var(--text-muted); stroke-dasharray: 3 3; shape-rendering: crispEdges; } .tag { fill: var(--strong); } .tagt { fill: var(--on-strong); font-weight: var(--fw-strong) !important; } .tag2 { fill: var(--surface); stroke: var(--line-press); }
+  .ax { fill: var(--text-muted); } .gridl { stroke: var(--border); shape-rendering: crispEdges; }
+  .dl { stroke: var(--_c, var(--accent)); stroke-width: 2; fill: none; } .dl.dash { stroke-dasharray: 7 5; } .df { fill: color-mix(in oklab, var(--_c, var(--accent)) 12%, transparent); stroke: var(--_c, var(--accent)); stroke-width: 1.5; } .hit { stroke: transparent; stroke-width: 18; fill: none; cursor: move; pointer-events: stroke; } .hit.full { fill: transparent; pointer-events: all; }
+  .handle { position: absolute; z-index: 3; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: grab; touch-action: none; border-radius: 50%; } .handle::before { content: ''; width: 11px; height: 11px; border-radius: 50%; background: var(--surface); border: 2px solid var(--_c, var(--accent)); } .handle:hover::before, .handle:active::before { background: var(--_c, var(--accent)); } .handle:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .handle:active { cursor: grabbing; }
+  @media (pointer: coarse), (max-width: 640px) { .handle { width: 44px; height: 44px; margin: -22px 0 0 -22px; } .handle::before { width: 15px; height: 15px; } }
+  @media (max-width: 640px) { .demo { padding: var(--sp-4) var(--sp-4) var(--sp-6); gap: var(--sp-3); } .plot { height: 360px; } }
+
+  /* this option */
+  .plot { height: 500px; } .mz { stroke-width: 1.5; } .mz.u { fill: var(--good); stroke: var(--good); } .mz.d { fill: var(--bad); stroke: var(--bad); } .mz rect { fill-opacity: .12; stroke: none; } .mz path { fill: none; } .lab { fill: var(--strong); } .labt { fill: var(--on-strong); font-weight: var(--fw-strong) !important; font-size: 14px !important; } .labt.s { font-weight: var(--fw-regular) !important; font-size: 12px !important; }
+  .res { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-8); min-height: 52px; } .res dl { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-8); margin: 0; flex: 1 1 320px; } .res dt { color: var(--text-muted); font-size: var(--fs-13); } .res dd { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 640px) { .plot { height: 380px; } .res dl { display: grid; grid-template-columns: 1fr 1fr; flex-basis: 100%; } .res .tools { width: 100%; } .res .tools button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><h1>Alder &amp; Pine Homewares<span id="px"></span></h1><button class="ui-btn ui-btn--toggle" type="button" id="go" aria-pressed="false" data-ui-key="m"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 13.5l11-11 4 4-11 11zM6 10l1.5 1.5M9 7l2 2M12 4l1.5 1.5" stroke-linejoin="round"/></svg>Measure</button></header>
+  <div class="plot" id="plot" tabindex="0" role="application" aria-label="Price chart. Press M, then use arrow keys and Enter to measure between two points"></div>
+  <div class="res" id="res"></div>
+</main>
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n)), money = (v) => `$${v.toFixed(2)}`, sign = (v, f) => `${v > 0.004 ? '+' : v < -0.004 ? '−' : ''}${f(Math.abs(v))}`, pct = (v) => `${v.toFixed(1)}%`;
+  const phone = () => innerWidth <= 640;
+
+  /* Invented shares: one candle for each trading day, 200 days up to today. The path runs through set points, with small noise between them. */
+  const TOTAL = 200, DAYS = (() => { const out = []; for (let d = ui.date.today(); out.length < TOTAL; d = ui.date.addDays(d, -1)) if (d.getDay() % 6 && !(d.getMonth() === 11 && d.getDate() === 25)) out.unshift(d); return out; })();
+  const make = (seed, path, wild) => {
+    let s = seed; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, bars = [];
+    for (let i = 0; i < TOTAL; i++) {
+      const k = Math.max(0, path.findIndex((p) => p[0] >= i) - 1), a = path[k], b = path[k + 1], t = (i - a[0]) / (b[0] - a[0]), off = Math.min(1, Math.min(i - a[0], b[0] - i) / 4);
+      const c = a[1] + (b[1] - a[1]) * t + (r() - .5) * wild * 2 * off, o = i ? bars[i - 1].c + (r() - .5) * wild * .5 : c - .2;
+      bars.push({ d: DAYS[i], o, c, h: Math.max(o, c) + r() * wild * .6, l: Math.min(o, c) - r() * wild * .6, v: Math.round((180 + r() * 160 + Math.abs(c - o) * 190) * 1000) });
+    }
+    return bars;
+  };
+  const SHARES = {
+    ALP: { name: 'Alder & Pine Homewares', bars: make(4242, [[0, 27], [20, 30.5], [34, 28.9], [50, 31], [62, 34.5], [72, 32.6], [90, 38.8], [102, 36], [120, 42.6], [130, 40.2], [142, 46.2], [151, 43.6], [163, 50.1], [174, 43.8], [184, 46.7], [192, 44.3], [199, 44.9]], .62) },
+    CRN: { name: 'Corner & Co Grocers', bars: make(977, [[0, 22], [30, 20.4], [55, 21.6], [80, 18.9], [104, 20.1], [128, 17.2], [150, 18.8], [170, 16.9], [185, 18.1], [199, 18.64]], .3) },
+    HBF: { name: 'Harbour Freight Lines', bars: make(3131, [[0, 61], [25, 66], [48, 62], [75, 70], [100, 63], [125, 71], [150, 63.5], [175, 71.4], [199, 66.2]], 1) },
+  };
+  const dateText = (i) => { const d = DAYS[clamp(i, 0, TOTAL - 1)]; return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+
+  /* The chart: candles, scales, a cross that follows mouse, finger and arrow keys, a way to place points, and round handles that move them. */
+  function Chart(el, opt) {
+    el.innerHTML = '<svg class="main" aria-hidden="true"></svg><svg class="top" aria-hidden="true"></svg>';
+    const svg = $('.main', el), top = $('.top', el), GAP = 54, FOOT = 24;
+    const c = { el, bars: SHARES.ALP.bars, n: 130, ahead: 8, armed: null, pts: [], at: null };
+    c.head = () => (typeof opt.top === 'function' ? opt.top() : opt.top ?? 10); c.clip = (s) => `<g clip-path="url(#plot-clip)">${s}</g>`; c.first = () => TOTAL - c.n;
+    c.x = (i) => (i - c.first() + .5) * c.step; c.ix = (px) => clamp(Math.floor(px / c.step) + c.first(), c.first(), TOTAL - 1 + c.ahead);
+    c.y = (p) => c.T + (c.hi - p) / (c.hi - c.lo) * c.PH; c.py = (py) => c.hi - (clamp(py, c.T, c.T + c.PH) - c.T) / c.PH * (c.hi - c.lo);
+    c.path = (values, y = c.y) => { let d = '', on = false; for (let i = c.first(); i < TOTAL; i++) { const v = values[i]; if (v == null) { on = false; continue; } d += `${on ? 'L' : 'M'}${c.x(i).toFixed(1)} ${y(v).toFixed(1)}`; on = true; } return d; };
+    c.tagAt = (y, text, cls = 'tag') => `<rect class="${cls}" x="${c.W - GAP + 3}" y="${y - 10}" width="${GAP - 3}" height="20" rx="4"/><text class="${cls === 'tag' ? 'tagt' : 'ax'}" x="${c.W - GAP / 2 + 1.5}" y="${y + 4}" text-anchor="middle">${text}</text>`;
+    c.draw = () => { c.ready = true;
+      const W = c.W = el.clientWidth, H = c.H = el.clientHeight; if (!W) return;
+      const panes = opt.panes?.(c) ?? []; c.T = +c.head(); c.PW = W - GAP; c.step = c.PW / (c.n + c.ahead); c.PH = H - c.T - FOOT - panes.reduce((t, p) => t + p.h, 0);
+      const seen = c.bars.slice(c.first()).filter(Boolean), more = (opt.fit?.(c) ?? []).filter((v) => v != null); let lo = Math.min(...seen.map((b) => b.l), ...more), hi = Math.max(...seen.map((b) => b.h), ...more); const room = (hi - lo) * .06; c.lo = lo - room; c.hi = hi + room;
+      const raw = (c.hi - c.lo) / (c.PH / 52), e = 10 ** Math.floor(Math.log10(raw)), t = [1, 2, 5, 10].map((k) => k * e).find((k) => k >= raw); c.tick = t;
+      let s = `<clipPath id="plot-clip"><rect x="0" y="${c.T}" width="${c.PW}" height="${c.PH}"/></clipPath>`; for (let p = Math.ceil(c.lo / t) * t; p < c.hi; p += t) s += `<line class="gridl" x1="0" x2="${c.PW}" y1="${Math.round(c.y(p))}" y2="${Math.round(c.y(p))}"/><text class="ax" x="${W - 4}" y="${c.y(p) + 4}" text-anchor="end">${p.toFixed(t < 1 ? 2 : 0)}</text>`;
+      let lastX = -99; for (let i = c.first() + 1; i < TOTAL; i++) if (DAYS[i].getMonth() !== DAYS[i - 1].getMonth() && c.x(i) - lastX > 44 && c.x(i) < c.PW - 14) { lastX = c.x(i); s += `<text class="ax" x="${lastX}" y="${H - 6}" text-anchor="middle">${ui.date.MONTHS[DAYS[i].getMonth()].slice(0, 3)}</text>`; }
+      s += opt.under?.(c) ?? '';
+      const w = Math.max(1.5, c.step * .62); s += `<g class="${opt.pale?.(c) ? 'pale' : ''}">`; for (let i = c.first(); i < TOTAL; i++) { const b = c.bars[i]; if (!b) continue; const X = c.x(i), y1 = c.y(Math.max(b.o, b.c)), y2 = c.y(Math.min(b.o, b.c)); s += `<g class="${b.c >= b.o ? 'up' : 'dn'}"><line x1="${X.toFixed(1)}" x2="${X.toFixed(1)}" y1="${c.y(b.h).toFixed(1)}" y2="${c.y(b.l).toFixed(1)}"/><rect stroke="none" x="${(X - w / 2).toFixed(1)}" y="${y1.toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(1, y2 - y1).toFixed(1)}"/></g>`; } s += '</g>';
+      const last = c.bars[TOTAL - 1].c; s += `<line class="now" x1="0" x2="${c.PW}" y1="${c.y(last)}" y2="${c.y(last)}"/>` + (opt.over?.(c) ?? '');
+      let y = c.T + c.PH; c.panes = panes.map((p) => { const from = y + 32, h = p.h - 40; y += p.h; const Y = (v) => from + (p.hi - clamp(v, p.lo, p.hi)) / (p.hi - p.lo) * h; s += `<line class="gridl" x1="0" x2="${W}" y1="${y - p.h + .5}" y2="${y - p.h + .5}"/>` + (p.ticks ?? []).map((v) => `<line class="gridl" stroke-dasharray="4 4" x1="0" x2="${c.PW}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${W - 4}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`).join('') + p.svg(Y, c); return { ...p, top: y - p.h }; });
+      svg.innerHTML = s + (opt.priceTag === false ? '' : c.tagAt(c.y(last), last.toFixed(2))); c.cross(); place(); opt.drawn?.(c);
+    };
+    /* The cross, and the shape being drawn, live in their own layer: nothing else is drawn again while the pointer moves. */
+    c.cross = () => { let s = ''; const a = c.at; if (a) { const X = c.x(a.i), Y = c.y(a.p); s += `<line class="cross" x1="${X}" x2="${X}" y1="${c.T}" y2="${c.H - FOOT}"/>`; if (opt.level !== false) s += `<line class="cross" x1="0" x2="${c.PW}" y1="${Y}" y2="${Y}"/>${c.tagAt(Y, a.p.toFixed(2), 'tag2')}`; if (a.i < TOTAL) s += `<rect class="tag2" x="${clamp(X - 28, 0, c.PW - 56)}" y="${c.H - 21}" width="56" height="20" rx="4"/><text class="halo" style="stroke:none" x="${clamp(X, 28, c.PW - 28)}" y="${c.H - 7}" text-anchor="middle">${dateText(a.i)}</text>`; } if (c.armed && (a || c.pts.length)) s += c.armed.preview?.(a ? [...c.pts, a] : c.pts, c) ?? ''; top.innerHTML = s; };
+    const near = (i, y) => { const b = c.bars[i]; if (!b || opt.magnet?.() === false) return null; return [b.h, b.l].map((p) => ({ p, d: Math.abs(c.y(p) - y) })).filter((q) => q.d < 14).sort((q, r) => q.d - r.d)[0]?.p ?? null; };
+    c.point = (px, py, snap = true) => { const i = c.ix(px); return { i, p: (snap && near(i, py)) || c.py(py) }; };
+    const from = (e) => { const r = el.getBoundingClientRect(); return c.point(e.clientX - r.left, e.clientY - r.top, !!c.armed); }, go = (a) => { c.at = a; c.cross(); opt.read?.(a); };
+    c.arm = (tool) => { c.armed = tool; c.pts = []; el.classList.toggle('is-armed', !!tool); c.cross(); opt.arm?.(tool); };
+    const add = (a) => { const t = c.armed; if (t.refuse?.(a, c.pts)) return; c.pts.push(a); if (c.pts.length === t.count) { const pts = c.pts; c.at = null; c.arm(null); t.done(pts); } else { t.step?.(c.pts); c.cross(); } };
+    let down = null;
+    el.addEventListener('pointerdown', (e) => {
+      if (e.button || e.target.closest('button,input,.ui-popover')) return; const a = from(e); down = { x: e.clientX, y: e.clientY, n: c.pts.length };
+      if (c.armed) { e.preventDefault(); el.focus({ preventScroll: true }); el.setPointerCapture(e.pointerId); go(a); if (e.pointerType === 'mouse' || (c.armed.count === 2 && !c.pts.length)) add(a); return; }
+      const g = e.target.closest('[data-id]'); if (g && opt.pick) { e.preventDefault(); el.setPointerCapture(e.pointerId); down.id = g.dataset.id; down.last = c.point(e.clientX - el.getBoundingClientRect().left, e.clientY - el.getBoundingClientRect().top, false); opt.pick(down.id); return; }
+      if (e.pointerType !== 'mouse') go(a); opt.pick?.(null);
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (e.target.closest('button') && !down) return e.pointerType === 'mouse' && c.at && !c.armed ? go(null) : undefined;
+      if (down?.id) { const r = el.getBoundingClientRect(), a = c.point(e.clientX - r.left, e.clientY - r.top, false); if (!down.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 4) return; if (!down.moved) { down.moved = true; opt.moveStart?.(down.id); } opt.move?.(down.id, a.i - down.last.i, a.p - down.last.p); down.last = a; return; }
+      go(from(e));
+    });
+    const up = (e) => { if (!down) return; const d = down; down = null; if (d.moved) return opt.moveEnd?.(d.id); if (!c.armed || d.id) return; const far = Math.hypot(e.clientX - d.x, e.clientY - d.y) > 10; if (e.pointerType === 'mouse' ? (c.armed.count === 2 && far && c.pts.length === 1 && d.n === 0) : (c.armed.count !== 2 || d.n > 0 || far)) add(from(e)); };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', () => { down = null; });
+    el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !down) go(null); });
+    document.addEventListener('pointerdown', (e) => { if (c.at && !c.armed && !el.contains(e.target)) go(null); });
+    el.addEventListener('blur', () => { if (!c.armed) go(null); });
+    el.addEventListener('keydown', (e) => {
+      if (e.target !== el || e.metaKey || e.ctrlKey || e.altKey) return; const a = c.at ?? { i: TOTAL - 1, p: c.bars[TOTAL - 1].c }, st = c.tick / 10, m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, st], ArrowDown: [0, -st], PageDown: [-10, 0], PageUp: [10, 0], Home: [-TOTAL, 0], End: [TOTAL, 0] }[e.key];
+      if (m) { e.preventDefault(); const i = clamp(a.i + m[0], c.first(), TOTAL - 1 + (c.armed ? c.ahead : 0)); go({ i, p: m[0] ? (c.bars[i]?.c ?? a.p) : clamp(a.p + m[1], c.lo, c.hi) }); ui.say(`${dateText(i)}, ${money(c.at.p)}`); }
+      else if (e.key === 'Enter' && c.armed) { e.preventDefault(); add({ ...a, p: near(a.i, c.y(a.p)) ?? a.p }); }
+      else if (e.key === 'Escape' && (c.armed || c.at)) { e.preventDefault(); c.at = null; if (c.armed) { const t = c.armed; c.arm(null); t.cancel?.(); } else go(null); }
+    });
+    /* Handles are real buttons that stay the same element while they move. */
+    const made = new Map(); let list = [];
+    const place = () => { list.forEach((h) => { const b = made.get(h.key); b.style.display = h.i < c.first() ? 'none' : ''; b.style.left = `${c.x(h.i)}px`; b.style.top = `${c.y(h.p)}px`; b.setAttribute('aria-label', `${h.label}: ${h.axis === 'y' ? '' : `${h.i < TOTAL ? dateText(h.i) : 'after today'}, `}${money(h.p)}. Arrow keys move it`); b.style.setProperty('--_c', h.colour ?? 'var(--accent)'); }); };
+    c.handles = (next) => {
+      list = next; const keys = new Set(next.map((h) => h.key)); made.forEach((b, k) => { if (!keys.has(k)) { b.remove(); made.delete(k); } });
+      next.forEach((h) => { if (made.has(h.key)) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'handle'; made.set(h.key, b); el.append(b); const me = () => list.find((q) => q.key === h.key); let hold = null;
+        b.addEventListener('pointerdown', (e) => { if (e.button) return; e.stopPropagation(); hold = { on: false }; b.setPointerCapture(e.pointerId); });
+        b.addEventListener('pointermove', (e) => { e.stopPropagation(); if (!hold) return; if (!hold.on) { hold.on = true; opt.moveStart?.(); } const r = el.getBoundingClientRect(), a = c.point(e.clientX - r.left, e.clientY - r.top); me().set(me().axis === 'y' ? me().i : a.i, a.p); go({ i: me().i, p: me().p }); });
+        const end = () => { if (hold?.on) { go(null); opt.moveEnd?.(); } hold = null; }; b.addEventListener('pointerup', end); b.addEventListener('pointercancel', end);
+        b.addEventListener('keydown', (e) => { const q = me(), st = c.tick / 20, m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, st], ArrowDown: [0, -st] }[e.key]; if (!m || e.metaKey || e.ctrlKey || e.altKey) return; e.preventDefault(); opt.moveStart?.(); q.set(q.axis === 'y' ? q.i : clamp(q.i + m[0], c.first(), TOTAL - 1 + c.ahead), clamp(q.p + m[1], c.lo, c.hi)); opt.moveEnd?.(); ui.say(`${dateText(me().i)}, ${money(me().p)}`); });
+      }); place();
+    };
+    new ResizeObserver(() => c.ready && c.draw()).observe(el); return c;
+  }
+  const span = (chart) => { chart.n = phone() ? 64 : 130; };
+
+  /* Drawings are a plain list. Every change is one step of undo, however long the drag was. */
+  const History = (get, set, changed) => { const past = [], next = []; let was = null; const h = { start: () => { was ??= JSON.stringify(get()); }, end: () => { if (was && was !== JSON.stringify(get())) { past.push(was); next.length = 0; } was = null; changed(); }, step: (fn) => { h.start(); fn(); h.end(); }, undo: () => { if (past.length) { next.push(JSON.stringify(get())); set(JSON.parse(past.pop())); changed(); } }, redo: () => { if (next.length) { past.push(JSON.stringify(get())); set(JSON.parse(next.pop())); changed(); } }, get can() { return [past.length > 0, next.length > 0]; } };
+    document.addEventListener('keydown', (e) => { if (e.target.matches('input,textarea,select')) return; if (ui.isKey(e, 'mod+z')) { e.preventDefault(); h.undo(); } else if (ui.isKey(e, 'mod+shift+z')) { e.preventDefault(); h.redo(); } }); return h; };
+  const slope = (d) => (d.b.p - d.a.p) / ((d.b.i - d.a.i) || 1), lineAt = (d, i) => d.a.p + slope(d) * (i - d.a.i);
+  const seg = (c, a, b, cls = 'dl', rest = '') => `<line class="${cls}" x1="${c.x(a.i).toFixed(1)}" y1="${c.y(a.p).toFixed(1)}" x2="${c.x(b.i).toFixed(1)}" y2="${c.y(b.p).toFixed(1)}" ${rest}/>`;
+  const days = (n) => `${n} trading day${n === 1 ? '' : 's'}`, wide = (chart) => { chart.n = phone() ? 104 : 130; };
+
+  /* this option */
+  const B = SHARES.ALP.bars, last = TOTAL - 1; let S = { m: null, kept: [] }; const hist = History(() => S, (v) => { S = v; }, () => all());
+  const work = ({ a, b }) => { const d = b.p - a.p, lo = Math.min(a.i, b.i), hi = Math.min(last, Math.max(a.i, b.i)), n = Math.abs(b.i - a.i); return { d, pc: d / a.p * 100, n, cal: Math.round((DAYS[hi] - DAYS[lo]) / 864e5), vol: B.slice(lo + 1, hi + 1).reduce((t, q) => t + q.v, 0), future: b.i > last || a.i > last }; };
+  const zone = (m, c) => { const w = work(m), x1 = c.x(m.a.i), x2 = c.x(m.b.i), y1 = c.y(m.a.p), y2 = c.y(m.b.p), X = Math.min(x1, x2), Y = Math.min(y1, y2), u = m.b.p >= m.a.p, cx = (x1 + x2) / 2, dir = u ? 1 : -1, lx = clamp(cx - 76, 2, c.PW - 154), below = !u, ly = clamp(below ? Y + Math.abs(y2 - y1) + 10 : Y - 60, 2, c.T + c.PH - 48), side = x2 >= x1 ? 1 : -1;
+    return `<g class="mz ${u ? 'u' : 'd'}"><rect x="${X}" y="${Y}" width="${Math.abs(x2 - x1)}" height="${Math.abs(y2 - y1)}"/><path d="M${cx} ${y1}V${y2}m-5 ${6 * dir}l5 ${-6 * dir}l5 ${6 * dir}M${x1} ${(y1 + y2) / 2}H${x2}m${-6 * side} -5l${6 * side} 5l${-6 * side} 5"/></g><rect class="lab" x="${lx}" y="${ly}" width="152" height="48" rx="6"/><text class="labt" x="${lx + 76}" y="${ly + 20}" text-anchor="middle">${sign(w.d, money)}\u2002${sign(w.pc, pct)}</text><text class="labt s" x="${lx + 76}" y="${ly + 38}" text-anchor="middle">${days(w.n)}</text>`; };
+  const chart = Chart($('#plot'), { top: 66, pale: () => !!(S.m || S.kept.length), over: (c) => [...S.kept, S.m].filter(Boolean).map((m) => zone(m, c)).join(''), arm: () => bar(), moveStart: () => hist.start(), moveEnd: () => hist.end(), pick: (id) => { if (id === null && S.m && !chart.armed) hist.step(() => { S.m = null; }); } });
+  const draw = () => { chart.draw(); chart.handles(S.m ? ['a', 'b'].map((k) => ({ key: k, i: S.m[k].i, p: S.m[k].p, label: k === 'a' ? 'Start' : 'End', colour: S.m.b.p >= S.m.a.p ? 'var(--good)' : 'var(--bad)', set: (i, p) => { S.m[k] = { i, p }; draw(); bar(); } })) : []); };
+  function bar() {
+    $('#go').setAttribute('aria-pressed', String(!!chart.armed)); const m = S.m; let s;
+    if (chart.armed) s = `<p style="margin:0"><b>Drag from one point to another.</b> <span class="ui-muted">Or press the start, then the end.</span></p>`;
+    else if (!m) s = `<p class="ui-muted" style="margin:0">Press Measure and drag on the chart${matchMedia('(pointer: fine)').matches ? ', or hold Shift and drag' : ''}.</p>`;
+    else { const w = work(m); s = `<dl><div><dt>Change</dt><dd>${sign(w.d, money)}</dd></div><div><dt>In percent</dt><dd>${sign(w.pc, pct)}</dd></div><div><dt>Time</dt><dd>${w.future ? days(w.n) : `${w.cal} day${w.cal === 1 ? '' : 's'}`}</dd></div><div><dt>Shares traded</dt><dd>${(w.vol / 1e6).toFixed(1)}m</dd></div></dl><div class="tools"><button class="ui-btn" type="button" data-r="keep">Keep on the chart</button><button class="ui-btn" type="button" data-r="clear">Clear</button></div>`; }
+    if (S.kept.length && !m && !chart.armed) s += `<button class="ui-btn" type="button" data-r="none">Remove ${S.kept.length === 1 ? 'the one' : `all ${S.kept.length}`} you kept</button>`; if ($('#res').innerHTML !== s) { const had = document.activeElement?.dataset?.r; $('#res').innerHTML = s; if (had) ($(`[data-r="${had}"]`) ?? $('#go')).focus(); }
+  }
+  const all = () => { draw(); bar(); };
+  const take = () => { chart.arm({ count: 2, cancel: all, preview: (p, c) => (p.length > 1 ? zone({ a: p[0], b: p[1] }, c) : ''), done: ([a, b]) => { if (a.i === b.i && Math.abs(a.p - b.p) < .01) return all(); hist.step(() => { S.m = { a, b }; }); const w = work(S.m); ui.say(`${sign(w.d, money)}, ${sign(w.pc, pct)}, ${days(w.n)}`); } }); };
+  $('#go').onclick = (e) => { if (chart.armed) { chart.arm(null); return all(); } if (S.m) S.m = null; draw(); take(); $('#plot').focus({ preventScroll: true, focusVisible: e.detail === 0 }); };
+  /* Shift and drag measures without choosing the tool first. */
+  $('#plot').addEventListener('pointerdown', (e) => { if (e.shiftKey && !chart.armed && !e.target.closest('button')) { S.m = null; draw(); take(); } }, true);
+  $('#res').addEventListener('click', (e) => { const r = e.target.closest('[data-r]')?.dataset.r; if (!r) return; if (r === 'keep') hist.step(() => { S.kept.push(S.m); S.m = null; }); if (r === 'clear') hist.step(() => { S.m = null; }); if (r === 'none') { hist.step(() => { S.kept = []; }); ui.toast('Measurements removed', { action: 'Undo', onAction: hist.undo }); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.m && !chart.armed) hist.step(() => { S.m = null; }); });
+  document.addEventListener('ui:state', () => { const s = ui.state, near = (i, k) => { let j = i; for (let n = i - 2; n <= i + 2; n++) if (k === 'l' ? B[n].l < B[j].l : B[n].h > B[j].h) j = n; return { i: j, p: B[j][k] }; }; $('#px').textContent = money(B[last].c); wide(chart);
+    if (s === 'default') S.m = { a: near(130, 'l'), b: near(163, 'h') }; if (s === 'a-fall') S.m = { a: near(163, 'h'), b: near(174, 'l') }; if (s === 'two-kept') S.kept = [{ a: near(130, 'l'), b: near(142, 'h') }, { a: near(163, 'h'), b: near(174, 'l') }]; all(); if (s === 'measuring') take(); });
+  addEventListener('resize', () => { if (!chart.ready) return; wide(chart); draw(); });
+</script>
+</body>
+</html>

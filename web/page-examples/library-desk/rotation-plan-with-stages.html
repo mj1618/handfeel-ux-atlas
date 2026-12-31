@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-11-30">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotation plan</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: var(--w, 760px); margin-inline: auto; padding: 40px 24px 72px; display: grid; gap: 28px; }
+main > *, main section > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; } h1:focus, h2:focus { outline: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty { display: none; }
+.g { display: grid; gap: 12px; align-content: start; } .g > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+@media (max-width: 640px) { main { padding: 24px 16px 56px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } }
+/* This option */
+main { --w: 1040px; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: start; }
+.gantt { display: grid; gap: 8px; } .ln { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: center; } .ln > span:first-child { font-size: var(--fs-13); line-height: 18px; }
+.track { position: relative; height: 44px; } .bar { position: absolute; top: 0; bottom: 0; padding: 0 10px; display: flex; align-items: center; border-radius: var(--r-sm); font-size: var(--fs-13); overflow: hidden; white-space: nowrap; border: 1px solid var(--c); background: color-mix(in oklab, var(--c) 16%, var(--surface)); } .bar span { overflow: hidden; text-overflow: ellipsis; }
+.ticks { position: relative; height: 18px; } .ticks span { position: absolute; font-size: 12px; color: var(--text-muted); white-space: nowrap; } .ticks span.now { color: var(--text); font-weight: var(--fw-strong); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 56px; align-items: start; }
+.st { display: grid; grid-template-columns: 20px minmax(0, 1fr) 128px auto; gap: 8px 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); } .st:last-child { border-bottom: 1px solid var(--line); } .st .mv { display: flex; } .st .ui-stepper { width: 128px; }
+.it { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .ln { grid-template-columns: minmax(0, 1fr); gap: 4px; } .st { grid-template-columns: 20px minmax(0, 1fr) auto; } .st .ui-stepper { grid-column: 2; grid-row: 2; } .st .mv { grid-column: 3; grid-row: 1 / 3; flex-wrap: wrap; max-width: 88px; } .bar { padding: 0 6px; } }
+</style>
+</head>
+<body>
+<main>
+<header class="head"><div><h1 id="h">New fiction, 27 books</h1><p class="lead" id="lead" aria-live="polite"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="save"></button></header>
+<section class="gantt" id="gantt" aria-label="Where each set is"></section>
+<div class="ui-empty" id="empty" hidden><i data-ui-art="shelf"></i><h3>Which branch gets the books first?</h3><p>Add at least two branches. The books go from one to the next.</p></div>
+<div class="two"><section class="g"><h2>Round of branches</h2><p class="ui-help">Days are how long the books stay there.</p><ol id="stages"></ol><div class="acts"><button class="ui-btn" type="button" data-ui-menu="addm" id="addb"><i data-ui-icon="plus"></i>Add a branch</button></div>
+<fieldset class="ui-choices" style="margin-top:12px"><legend>After the last branch</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="loop" value="yes" checked><span>Start again at the first</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="loop" value="no"><span>Stay there</span></label></fieldset>
+<label class="ui-choice" id="split-l" style="margin-top:12px"><input class="ui-check" type="checkbox" id="split" checked><span class="ui-choice__text"><span>Split into sets</span><span class="ui-small ui-muted">So every branch has something new at the same time</span></span></label></section>
+<section class="g"><h2>Books in the round</h2><form class="ui-field" id="addf"><label class="ui-label" for="code">Add by barcode</label><div class="ui-control"><i data-ui-icon="barcode"></i><input class="ui-input" id="code" autocomplete="off" placeholder="B30401"></div></form><ul id="items"></ul><p class="q" id="rest"></p></section></div>
+</main>
+<div class="ui-menu" id="addm" popover></div>
+<div class="ui-menu ui-menu--sheet" id="im" popover><button class="ui-menu__item" data-m="on"><i data-ui-icon="truck"></i><span>Move on now</span></button><button class="ui-menu__item" data-m="twice"><i data-ui-icon="clock"></i><span id="tw">Keep here twice as long</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-m="out"><i data-ui-icon="x"></i><span>Take out of the round</span></button></div>
+<script>
+const $ = id => document.getElementById(id), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const D = ui.date, F = D.fromIso, add = (iso, n) => D.iso(D.addDays(F(iso), n));
+const day = (iso, long) => { const d = F(iso), w = D.DAYS[d.getDay()], m = D.MONTHS[d.getMonth()]; return `${long ? w : w.slice(0, 3)} ${d.getDate()} ${long ? m : m.slice(0, 3)}`; };
+const TODAY = D.iso(D.today());
+const ALL = ['City', 'Riverside', 'Hillside', 'Harbour'], C = { City: 1, Riverside: 2, Hillside: 3, Harbour: 5 }, SPAN = innerWidth < 640 ? 84 : 140;
+let st, loop, split, items, dirty, running, start, cur;
+const setName = i => 'Set ' + 'ABCD'[i], sets = () => split && st.length > 1 ? st.length : 1;
+// Where set k is from day 0: a list of [branch, from, to]
+function route(k) { let d = start === TODAY ? 0 : -28, i = k, out = []; while (d < SPAN && st.length) { const s = st[i], last = !loop && i === st.length - 1; const e = last ? SPAN : d + s.d; if (e > 0) out.push([s.b, Math.max(0, d), Math.min(SPAN, e), last, d]); d = e; if (last) break; i = (i + 1) % st.length; } return out; }
+const at = (k, d = 0) => route(k).find(r => r[1] <= d && r[2] > d);
+function gap() { for (const s of st) for (let d = 0; d < SPAN; d += 1) if (![...Array(sets()).keys()].some(k => at(k, d)?.[0] === s.b)) { let e = d; while (e < SPAN && ![...Array(sets()).keys()].some(k => at(k, e)?.[0] === s.b)) e++; return [s.b, d, e]; } }
+function draw() { const ok = st.length > 1, per = Math.round(27 / sets()); $('empty').hidden = ok; $('gantt').hidden = !ok;
+  if (ok) { const pc = d => (d / SPAN * 100).toFixed(2) + '%', t = [`<span class="now" style="left:0">Today</span>`]; let m = D.addMonths(F(TODAY), 1); m = D.fromIso(D.iso(m).slice(0, 8) + '01'); while (true) { const d = Math.round((m - F(TODAY)) / 864e5); if (d > SPAN - 12) break; if (d > 18) t.push(`<span style="left:${pc(d)}">${D.MONTHS[m.getMonth()].slice(0, 3)}</span>`); m = D.addMonths(m, 1); }
+    $('gantt').innerHTML = [...Array(sets()).keys()].map(k => `<div class="ln"><span><b>${sets() > 1 ? setName(k) : 'All'}</b><br><span class="ui-muted">${per} books</span></span><div class="track">${route(k).map(r => `<div class="bar" style="--c:var(--c${C[r[0]]});left:${pc(r[1])};width:calc(${pc(r[2] - r[1])} - 3px)" title="${r[0]}: ${day(add(TODAY, r[1]))} to ${r[3] ? 'the end' : day(add(TODAY, r[2] - 1))}"><span>${r[0]}<span class="ui-sr">, ${day(add(TODAY, r[1]))} to ${r[3] ? 'the end' : day(add(TODAY, r[2] - 1))}</span></span></div>`).join('')}</div></div>`).join('') + `<div class="ln"><span></span><div class="ticks" aria-hidden="true">${t.join('')}</div></div>`; }
+  const g = ok && loop && split ? gap() : null, nx = ok ? Math.min(...[...Array(sets()).keys()].map(k => route(k)[0]).filter(r => !r[3]).map(r => r[2])) : 0;
+  $('lead').textContent = !ok ? 'Not started' : g ? `${g[0]} has no books from ${day(add(TODAY, g[1]))} to ${day(add(TODAY, g[2] - 1))}` : `${running ? 'Next move' : 'First move'} on ${day(add(TODAY, nx), true)}`;
+  $('save').hidden = running && !dirty; $('save').disabled = !ok; $('save').textContent = running ? 'Save the plan' : 'Start today';
+  $('items').innerHTML = items.map((x, i) => { const r = ok ? at(x.set % sets()) : null; return `<li class="it"><span class="ui-two ui-two--wrap"><span>${esc(x.t)}</span><small>${!r ? 'Waits for the round' : x.moved ? `On its way to ${x.moved}` : `${r[0]}, ${r[3] ? 'stays there' : `until ${day(add(TODAY, (x.twice ? r[2] + st.find(s => s.b === r[0]).d : r[2]) - 1))}`}${x.twice ? ', twice as long' : ''}`}</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-menu="im" data-ui-align="end" data-x="${i}" aria-label="More for ${esc(x.t)}">${ui.icon('more')}</button></li>`; }).join(''); $('rest').textContent = `and ${27 - 5} more`; $('split-l').hidden = !ok; }
+// Rows are drawn again only when a branch is added, moved or taken away, so typing days keeps its place.
+function rows() { $('stages').innerHTML = st.map((s, i) => `<li class="st"><span class="ui-num ui-muted">${i + 1}</span><b>${s.b}</b><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Fewer days">${ui.icon('minus', 'sm')}</button><input class="ui-input" type="number" min="7" max="180" step="7" value="${s.d}" data-d="${i}" aria-label="Days at ${s.b}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="More days">${ui.icon('plus', 'sm')}</button></div><span class="mv"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-up="${i}" ${i ? '' : 'disabled'} aria-label="Move ${s.b} up">${ui.icon('arrow-up', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-rm="${i}" aria-label="Take ${s.b} out">${ui.icon('x', 'sm')}</button></span></li>`).join('');
+  const left = ALL.filter(b => !st.some(s => s.b === b)); $('addb').hidden = !left.length; $('addm').innerHTML = left.map(b => `<button class="ui-menu__item" data-b="${b}"><span>${b}</span></button>`).join(''); draw(); }
+const change = () => { dirty = true; };
+$('stages').addEventListener('input', e => { const v = +e.target.value; if (e.target.dataset.d && v >= 1) { st[+e.target.dataset.d].d = Math.min(180, v); change(); draw(); } });
+$('stages').addEventListener('click', e => { const u = e.target.closest('[data-up]'), r = e.target.closest('[data-rm]'); if (u) { const i = +u.dataset.up; [st[i - 1], st[i]] = [st[i], st[i - 1]]; change(); rows(); ($$('[data-up]')[i - 1].disabled ? $$('[data-rm]')[i - 1] : $$('[data-up]')[i - 1]).focus(); ui.say(`${st[i - 1].b} is now number ${i}`); } if (r) { const old = st.map(s => ({ ...s })), b = st.splice(+r.dataset.rm, 1)[0]; change(); rows(); $('addb').focus(); ui.toast(`${b.b} taken out`, { action: 'Undo', onAction() { st = old; rows(); } }); } });
+$('addm').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (b) { ui.hide($('addm')); st.push({ b: b.dataset.b, d: 28 }); change(); rows(); $$('[data-d]').at(-1).focus(); } });
+$$('[name=loop]').forEach(r => r.addEventListener('change', () => { loop = r.value === 'yes'; change(); draw(); })); $('split').onchange = e => { split = e.target.checked; change(); draw(); };
+$('items').addEventListener('click', e => { const b = e.target.closest('[data-x]'); if (b) { cur = +b.dataset.x; $('tw').textContent = items[cur].twice ? 'Keep here the normal time' : 'Keep here twice as long'; } });
+$('im').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; ui.hide($('im')); const x = items[cur], old = items.map(i => ({ ...i })), undo = { action: 'Undo', onAction() { items = old; draw(); } }; if (b.dataset.m === 'twice') { x.twice = !x.twice; draw(); } if (st.length > 1 && b.dataset.m === 'on') { const r = at(x.set % sets()), i = st.findIndex(s => s.b === r[0]); x.moved = st[(i + 1) % st.length].b; draw(); ui.toast(`On today’s list for ${x.moved}`, undo); } if (b.dataset.m === 'out') { items.splice(cur, 1); draw(); ui.toast(`“${x.t}” is out of the round`, undo); } ($$('[data-x]')[cur] || $$('[data-x]').at(-1) || $('code')).focus(); });
+$('addf').addEventListener('submit', e => { e.preventDefault(); const v = $('code').value.trim().toUpperCase(); if (!v) return; items.unshift({ t: { B30401: 'Salt and Other Cousins' }[v] || `Book ${v}`, set: 0 }); $('code').value = ''; draw(); ui.say('Added to set A'); });
+$('save').onclick = () => { const was = running; running = true; dirty = false; draw(); ui.toast(was ? 'Plan saved. Books that are out keep their day.' : 'The round has started. The books are on today’s list.'); $('stages').querySelector('input').focus({ preventScroll: true }); };
+document.addEventListener('ui:state', () => { const s = ui.state; st = s === 'no-branches-yet' ? [] : [{ b: 'City', d: 28 }, { b: 'Riverside', d: s === 'branch-without-books' ? 56 : 28 }, { b: 'Hillside', d: 28 }]; loop = s !== 'ends-at-the-last'; split = s !== 'ends-at-the-last'; dirty = s === 'branch-without-books'; running = s !== 'no-branches-yet'; start = running ? '2026-11-02' : TODAY;
+  items = [['The Ferry Did Not Wait', 0], ['Eleven Kinds of Rain', 0], ['My Brother the Weather', 1], ['A House in the Wrong Street', 2], ['What the Archivist Kept', 2]].map(([t, set]) => ({ t, set })); if (s === 'default') items[2].twice = true;
+  document.querySelector(`[name=loop][value=${loop ? 'yes' : 'no'}]`).checked = true; $('split').checked = split; rows(); });
+</script>
+</body>
+</html>

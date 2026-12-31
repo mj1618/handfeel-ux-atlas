@@ -70,9 +70,11 @@ Starts with the first frames large enough to press. Next and previous are at the
 
 - phone: The same moving and zooming on a map. See [Map controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts/map-controls.md) in Markers, pop-ups and map controls: Buttons on the map to zoom, find yourself, turn north up and pick layers.
 - Equivalent to [Timeline zoom with overview strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/zoom-and-overview.md) in Gantt charts, roadmaps and goals: A strip shows the whole plan. Drag its window to move, its edges to zoom, or fit it all.
+- Equivalent to [Frames with a name and a colour](https://mj1618.github.io/handfeel-ux-atlas/index/types/large-flowchart-tools/named-frames.md) in Keeping a large flowchart readable: A coloured frame behind boxes says what they are together, and moves them as one.
 
 ## Also consider
 
 - [Whiteboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/whiteboard.md): An open surface for sticky notes, boxes and arrows that several people move at once.
 - [Map controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts/map-controls.md) in Markers, pop-ups and map controls: Buttons on the map to zoom, find yourself, turn north up and pick layers.
 - [Workflow canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/free-canvas.md) in Automation builders: Boxes and lines on a large map; drag from a box to link it, even where paths meet again.
+- Alternative to [Find a box, with an overview map](https://mj1618.github.io/handfeel-ux-atlas/index/types/large-flowchart-tools/find-box.md) in Keeping a large flowchart readable: Type a word: the chart moves to the box, fades the rest and shows all hits on a small map.

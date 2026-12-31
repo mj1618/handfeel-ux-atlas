@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatic dispatch: rides that need you</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+  h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .mute { color: var(--text-muted); } .bad { color: var(--bad); font-weight: var(--fw-medium); } .good { color: var(--good); } [tabindex="-1"]:focus { outline: 0; } .n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); min-height: 60px; padding: var(--sp-2) var(--sp-5); border-bottom: 1px solid var(--line); box-sizing: border-box; } .bar .end { margin-left: auto; }
+  :is(h2, .big, .sum span, .link span) > .ui-icon { display: inline-block; vertical-align: -3px; }
+  .no { display: inline-grid; place-items: center; min-width: 34px; height: 26px; padding: 0 6px; box-sizing: border-box; border: 1.5px solid var(--text); border-radius: var(--r-sm); font-size: var(--fs-14); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) { .bar { padding: var(--sp-2) var(--sp-4); } }
+/* this option */
+.page { max-width: 860px; margin: 0 auto; padding: var(--sp-6) var(--sp-5) var(--sp-10); } .page > h1 { font-size: var(--fs-32); line-height: 40px; } .lead { font-size: var(--fs-16); line-height: 24px; margin-top: var(--sp-1); }
+  .ex { padding: var(--sp-5) 0; border-bottom: 1px solid var(--line); display: grid; gap: var(--sp-1); } .ex:first-child { border-top: 1px solid var(--line); } .exs { margin-top: var(--sp-5); } .ex h2 { font-size: var(--fs-20); line-height: 28px; } .ex p { font-size: var(--fs-16); line-height: 24px; max-width: 64ch; } .ex .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); } .ex.is-done { padding: var(--sp-3) 0; } .ex.is-done p { display: flex; gap: var(--sp-2); align-items: center; max-width: none; color: var(--text-muted); } .ex.is-done .ui-btn { margin-left: auto; }
+  .run { margin-top: var(--sp-8); } .run summary { display: flex; align-items: center; gap: var(--sp-2); min-height: 44px; cursor: pointer; font-size: var(--fs-16); font-weight: var(--fw-strong); list-style: none; } .run summary::-webkit-details-marker { display: none; } .run summary .ui-icon { transition: rotate var(--dur-1); } .run[open] summary .ui-icon { rotate: 90deg; } .run li { display: grid; grid-template-columns: 52px minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 44px; border-top: 1px solid var(--line); }
+  @media (max-width: 640px) { .page { padding: var(--sp-4) var(--sp-4) var(--sp-8); } .page > h1 { font-size: var(--fs-24); line-height: 32px; } .ex .acts .ui-btn { flex: 1 1 auto; } .run li { grid-template-columns: 44px minmax(0, 1fr) auto; } .run .st { grid-column: 2; grid-row: 2; padding-bottom: var(--sp-2); } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="bar"><span class="ui-status ui-status--part" id="auto">Automatic</span><span class="mute n">4:12 pm</span><button class="ui-btn end" data-ui-popover="rules">Rule: <span id="rname">nearest car</span></button></header>
+<main class="page" id="page"></main>
+<div class="ui-popover ui-popover--sheet" id="rules" popover aria-label="Who gets a ride"><div class="ui-choices" role="radiogroup" aria-label="Who gets a ride"><label class="ui-choice"><input class="ui-radio" type="radio" name="rule" value="nearest car" checked><span class="ui-choice__text"><span>Nearest car</span><span class="ui-small ui-muted">Shortest wait for the passenger</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="rule" value="longest free"><span class="ui-choice__text"><span>Car that is free the longest</span><span class="ui-small ui-muted">Fair to drivers</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="rule" value="nearest, fairly"><span class="ui-choice__text"><span>Nearest, unless another waits long</span><span class="ui-small ui-muted">Up to 3 minutes further, if free 20 minutes longer</span></span></label></div></div>
+<!-- handfeel:component:end -->
+<script>
+{
+/* ---- the same in every option of this type ---- */
+/* Ellery Cars, Monday 28 December, 4:12 pm: taxis, chauffeur cars and tow trucks of one company */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, escape: esc } = ui, NOW = 972;
+  const clock = (m) => { m = Math.round(m); const h = Math.floor(m / 60) % 24; return `${(h + 11) % 12 + 1}:${String(((m % 60) + 60) % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+  const PLACE = { dentist: ['Osei Family Dentists', '92 Juniper Lane, Fairhaven', [700, 752]], hill: ['22 Hill Lane', 'Hillcrest', [700, 112]], hotel: ['Harbour Hotel', '12 Harbour Road, Harbour', [1035, 606]], airport: ['Ellery Airport, Terminal 2', 'Bridge Street, Stonebridge', [1262, 206]], station: ['Central Station', 'Station Square, City Centre', [836, 440]], mill: ['8 Weir Street', 'Mill End', [566, 470]], essex: ['36 Essex Road', 'Eastgate', [1106, 500]], uni: ['University Library', 'University', [730, 280]], conf: ['Northfield Conference Centre', '140 Ring Road, Northfield', [548, 182]], king: ['Kingsway Primary School', 'Kingsway', [396, 486]], west: ['51 Orchard Street', 'Westbrook', [322, 322]], shop: ['Fresh Market', '200 South Road, Ashgrove', [540, 650]], garage: ['Bright Street Garage', '14 Bright Street, Docklands', [880, 790]], yard: ['Our yard', '3 Depot Road, Weston', [545, 822]] };
+  const P = (id) => { const [name, addr, p] = PLACE[id]; return { id, name, addr, p }; };
+  /* free or busy until, where, zone, minutes free */
+  const CARS = [[14, 'Samir Haddad', 'Sedan', 'free', [760, 700], 'Fairhaven', 12], [22, 'Grace Tran', 'Sedan', 'free', [790, 520], 'City Centre', 21], [31, 'Leila Novak', 'Van, 7 seats', 'free', [905, 610], 'Docklands', 6], [18, 'Ana Ferreira', 'Sedan', 'free', [600, 240], 'Northfield', 34], [25, 'Joel Akande', 'Sedan', 'free', [420, 380], 'Westbrook', 9], [7, 'Owen Pritchard', 'Wheelchair van', 'busy', [980, 380], 'Eastgate', 980], [9, 'Tomasz Zielinski', 'Sedan', 'busy', [1120, 260], 'Stonebridge', 985], [12, 'Mei Lin Zhou', 'Sedan', 'busy', [660, 420], 'Mill End', 978], [28, 'Hassan Farah', 'Van, 7 seats', 'busy', [500, 560], 'Ashgrove', 994]].map(([no, name, kind, st, p, zone, t]) => ({ no, name, first: name.split(' ')[0], kind, st, p, zone, t }));
+  const RIDES = () => [{ id: 'a', who: 'Dolores Whitcombe', from: 'dentist', to: 'hill', at: 962, need: '', note: 'Walking frame', tel: '0491 570 156' }, { id: 'c', who: 'Marcus Bell', from: 'station', to: 'mill', at: 969, need: '', note: '', tel: '0491 570 157' }, { id: 'b', who: 'Harbour Hotel, for Mr Lindqvist', from: 'hotel', to: 'airport', at: 975, need: 'Van', note: '5 people, 6 bags', tel: '0491 570 158' }, { id: 'd', who: 'Farida Nasser', from: 'essex', to: 'uni', at: 985, need: 'Wheelchair', note: 'Wheelchair', tel: '0491 570 159' }, { id: 'e', who: 'Priya Raghunathan', from: 'conf', to: 'station', at: 992, need: '', note: '', tel: '0491 570 110' }];
+  const fits = (c, need) => !need || c.kind.includes(need), first = (s) => s.split(' ')[0];
+  /* draws a part again and keeps the focus on the same thing (data-k) */
+  const draw = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.closest('[data-k]')?.dataset.k; el.innerHTML = html; if (k) (el.querySelector(`[data-k="${CSS.escape(k)}"]`) || el.querySelector('[data-next]'))?.focus({ preventScroll: true }); };
+  /* a key press that takes its own button away: go on at the next thing to do */
+  document.addEventListener('click', (e) => { if (e.detail === 0) setTimeout(() => { if (document.activeElement !== document.body) return; const a = ['main .ui-btn--primary', 'main [aria-expanded="true"]', 'main button'].flatMap((q) => $$(q)).find((x) => !x.disabled && x.offsetParent && !x.closest('[inert]')); a?.focus({ preventScroll: true }); }); });
+/* ---- this option ---- */
+let X, open; const ALL = () => [
+    { id: 'a', h: 'Nobody takes Dolores Whitcombe', p: '10 minutes late at Osei Family Dentists. Three drivers said no: too short a trip. She has a walking frame.', acts: [['Send car 22 for $6 extra', 'Car 22 goes to Dolores Whitcombe for $6 extra, there at 4:19 pm'], ['Send car 14 without asking', 'Car 14 must go to Dolores Whitcombe, there at 4:15 pm'], ['Call her', 'Calling 0491 570 156']] },
+    { id: 'b', h: 'Car 12 has not moved for 6 minutes', p: 'Mei Lin should be at Fresh Market at 4:18 pm for Beatriz Moreno. She does not answer the app.', acts: [['Send car 25 instead', 'Car 25 goes to Beatriz Moreno, there at 4:20 pm. Car 12 is free'], ['Call Mei Lin', 'Calling Mei Lin Zhou'], ['Wait 3 more minutes', 'You hear again at 4:15 pm if car 12 stands still']] },
+    { id: 'c', h: 'Mr Lindqvist will miss his flight', p: 'Harbour Hotel, 4:15 pm. Roadworks on Bridge Street: he arrives 25 minutes before the gate closes, with 6 bags.', acts: [['Send the van now, by Coast Road', 'Car 31 leaves now and arrives at the airport at 4:36 pm'], ['Tell the hotel', 'Text sent to Harbour Hotel']] }];
+  const RUN = [[9, 'Henry Aldous Fitzgerald-Montgomery', 'Arrives in 2 min', '4:14 pm'], [18, 'Priya Raghunathan', 'Offered to Ana', '4:32 pm'], [7, 'Farida Nasser', 'Kept for her', '4:25 pm'], [28, 'Kerem Aydin', 'In the car', '4:22 pm'], [3, 'Anneke de Vries', 'In the car', '4:26 pm'], ['', 'Kingsway Primary School', 'Offered at 5:15 pm', '5:30 pm']];
+  const total = 28;
+  function render() { const left = X.filter((x) => !x.did).length, n = ['No', 'One', 'Two', 'Three'][left]; const f = X.find((x) => !x.did);
+    draw($('#page'), `<h1>${left ? `${n} ${left === 1 ? 'ride needs' : 'rides need'} you` : 'Every ride has a car'}</h1><p class="lead mute">${total + X.length - left} others run by themselves.</p>${X.length ? `<div class="exs">${X.map((x) => (x.did ? `<section class="ex is-done"><p>${icon('check', 'sm')}<span>${x.did}</span><button class="ui-btn ui-btn--sm" data-undo="${x.id}" data-k="u${x.id}" aria-label="Undo: ${x.did}">Undo</button></p></section>` : `<section class="ex"><h2>${x.h}</h2><p>${x.p}</p><div class="acts">${x.acts.map((a, i) => `<button class="ui-btn ui-btn--lg${i ? '' : x === f ? ' ui-btn--primary' : ''}" data-x="${x.id}" data-i="${i}" data-k="${x.id}${i}">${a[0]}</button>`).join('')}</div></section>`)).join('')}</div>` : ''}<details class="run" ${open ? 'open' : ''}><summary>${icon('chevron-right', 'sm')}Rides that run by themselves <span class="mute n">${total + X.length - left}</span></summary><ul>${RUN.map(([c, who, st, t]) => `<li>${c ? `<span class="no">${c}</span>` : '<span class="mute">None</span>'}<span class="ui-truncate">${who}</span><span class="mute st">${st}</span><span class="n">${t}</span></li>`).join('')}<li style="display:block;line-height:44px" class="mute">and ${total - RUN.length} more</li></ul></details>`); }
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.x) { const x = X.find((y) => y.id === d.x), a = x.acts[d.i]; if (/^Call|^Tell/.test(a[0])) { toast(a[1]); return; } x.did = a[1]; render(); ui.say(a[1]); ui.settle($('.exs')); $(`[data-undo="${x.id}"]`)?.focus({ preventScroll: true }); } else if (d.undo) { X.find((y) => y.id === d.undo).did = ''; render(); $(`[data-x="${d.undo}"]`)?.focus({ preventScroll: true }); } });
+  document.addEventListener('toggle', (e) => { if (e.target.matches('.run')) open = e.target.open; }, true);
+  $('#rules').addEventListener('change', (e) => { $('#rname').textContent = e.target.value; ui.say(`New rides go to the ${e.target.value}`); });
+  function start() { const s = ui.state; X = s === 'nothing-to-do' ? [] : ALL(); if (s === 'one-solved') X[0].did = X[0].acts[0][1]; open = s === 'all-rides-open'; render(); if (open) $('.run').scrollIntoView({ block: 'end' }); }
+  document.addEventListener('ui:state', start); start();
+}
+</script>
+</body>
+</html>

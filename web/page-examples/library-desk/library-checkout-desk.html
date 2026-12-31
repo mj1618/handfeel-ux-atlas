@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-11-30">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library checkout desk</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: var(--w, 760px); margin-inline: auto; padding: 40px 24px 72px; display: grid; gap: 28px; }
+main > *, main section > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; } h1:focus, h2:focus { outline: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty { display: none; }
+.g { display: grid; gap: 12px; align-content: start; } .g > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+@media (max-width: 640px) { main { padding: 24px 16px 56px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } }
+/* This option */
+main { --w: 1000px; gap: 24px; }
+.tray { display: grid; gap: 8px; padding: 14px 16px; border: 1px dashed var(--line-press); border-radius: var(--r-md); } .tray > div { display: flex; flex-wrap: wrap; gap: 8px; } .tray .ui-btn { white-space: normal; height: auto; min-height: 32px; text-align: left; } @media (max-width: 640px) { .tray .ui-btn { min-height: 44px; } }
+.scan .ui-control { max-width: 460px; }
+.who { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; } .who h1 { margin: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px 48px; align-items: start; }
+.bk { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); } .bk:last-child { border-bottom: 1px solid var(--line); } .bk > * { min-width: 0; } .bk .ti { overflow-wrap: anywhere; font-weight: var(--fw-medium); } .bk .q { grid-column: 1; } .bk .due { grid-row: 1 / 3; grid-column: 2; }
+.due .ui-btn { height: auto; min-height: 44px; font-size: var(--fs-16); } .bk .why { grid-column: 1 / -1; margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .bk .why p { flex: 1 1 220px; }
+.has li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); font-size: var(--fs-13); } .has .late { color: var(--bad); }
+.foot { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .foot .ui-btn--primary { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main>
+<div class="who"><div><h1 id="h" tabindex="-1" aria-live="polite"></h1><p class="q" id="sub"></p></div><button class="ui-btn" type="button" id="other" hidden>Another card</button></div>
+<div id="block" hidden></div>
+<form class="scan" id="scan"><div class="ui-field"><label class="ui-label" for="code" id="code-l"></label><div class="ui-control ui-control--xl"><i data-ui-icon="barcode"></i><input class="ui-input" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="code-e"></div><p class="ui-error" id="code-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></form>
+<div class="two" id="two" hidden><section class="g"><h2 class="ui-sr">Books in this loan</h2><ul id="books"></ul><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="done"></button><label class="ui-choice"><input class="ui-check" type="checkbox" id="slip"><span>Print a slip with the dates</span></label></div></section>
+<aside class="has g" style="gap:8px"><h2 id="has-h"></h2><ul id="has"></ul></aside></div>
+<section class="tray" aria-label="Things to scan"><span class="q">No scanner here: press what you would scan, or type its code</span><div id="tray"></div></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="due" popover><div class="ui-menu__label">Due back</div><button class="ui-menu__item" data-due="2026-12-07"><span>In a week</span><span class="ui-menu__end">Mon 7 Dec</span></button><button class="ui-menu__item" data-due="2026-12-21"><span>In 3 weeks</span><span class="ui-menu__end">Mon 21 Dec</span></button><button class="ui-menu__item" data-due="2027-02-26"><span>After the summer break</span><span class="ui-menu__end">Fri 26 Feb</span></button></div>
+<script>
+const $ = id => document.getElementById(id), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const D = ui.date, F = D.fromIso, add = (iso, n) => D.iso(D.addDays(F(iso), n));
+const day = (iso, long) => { const d = F(iso), w = D.DAYS[d.getDay()], m = D.MONTHS[d.getMonth()]; return `${long ? w : w.slice(0, 3)} ${d.getDate()} ${long ? m : m.slice(0, 3)}`; };
+const TODAY = D.iso(D.today());
+const CARDS = { S10482: { n: 'Nadia Brandt', k: 'Nursing, year 2', max: 10, owes: 0, has: [['Drug Calculations Step by Step', '2026-12-04', true], ['Caring in Plain Words', '2026-11-26', true], ['Anatomy Flash Cards, box 2', '2026-12-14', false]] }, S10771: { n: 'Oscar Devlin', k: 'Economics, year 1', max: 10, owes: 12.4, has: [['Reading a Balance Sheet', '2026-11-13', true]] } };
+const BOOKS = { B30117: { t: 'A Field Guide to Small Rivers', d: 21 }, B30150: { t: 'Statistics for Nurses and Other Busy People', d: 21 }, B30128: { t: 'Microeconomics: the Course Book', d: 3, note: 'Short loan' }, B30135: { t: 'The Lighthouse Accounts', d: 21, held: 'Priya Nair' }, B30142: { t: 'Desk Atlas of the Body', d: 0 }, B30166: { t: 'How Cities Drink', d: 21, on: 'Tom Whitford' } };
+let card, loan, dueFor, allowed;
+const lent = () => loan.filter(x => !x.stop).length, room = () => card.max - card.has.length - lent();
+const err = t => { $('code-e').hidden = !t; if (t) { $('code-e').lastElementChild.textContent = t; $('code').setAttribute('aria-invalid', 'true'); } else $('code').removeAttribute('aria-invalid'); };
+const blocked = () => card && card.owes > 10 && !allowed;
+function draw() { const c = card; $('other').hidden = !c; $('two').hidden = !c || blocked(); $('scan').hidden = !!blocked(); $('code-l').textContent = c ? 'Scan a book' : 'Scan a library card, or type a name'; $('code').placeholder = c ? 'B30117' : 'S10482';
+  $('h').textContent = c ? c.n : 'Lend books'; $('sub').textContent = c ? `${c.k}. Can take ${room()} more.` : 'Card first, then the books.'; if (blocked()) $('sub').textContent = c.k;
+  $('block').hidden = !blocked(); if (blocked()) $('block').innerHTML = `<div class="ui-alert ui-alert--bad">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Cannot borrow: owes ${ui.money(c.owes)}</p><p>The limit is $10.00. It is for “Reading a Balance Sheet”, back 17 days late.</p></div></div><div class="acts" style="margin-top:16px"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-b="pay">Take ${ui.money(c.owes)}</button><button class="ui-btn ui-btn--lg" type="button" data-b="allow">Lend anyway today</button></div>`;
+  if (c && !blocked()) { $('books').innerHTML = loan.length ? loan.map((x, i) => `<li class="bk"><span class="ti">${esc(x.t)}</span><span class="q">${x.code}${x.note ? ', ' + x.note.toLowerCase() : ''}</span>${x.stop ? `<div class="why"><p><b>Not lent.</b> ${esc(x.stop)}</p>${x.fix ? `<button class="ui-btn ui-btn--sm" type="button" data-fix="${i}">${esc(x.fix)}</button>` : ''}<button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-drop="${i}">Take off the list</button></div>` : `<span class="due"><button class="ui-btn" type="button" data-ui-menu="due" data-ui-align="end" data-i="${i}" aria-label="Due ${day(x.due, true)}, change: ${esc(x.t)}">Due ${day(x.due)}${ui.icon('chevron-down', 'sm')}</button></span>`}</li>`).join('') : '<li class="bk"><span class="ui-muted">No books yet</span></li>';
+    $('done').textContent = lent() ? `Finish: ${lent()} book${lent() > 1 ? 's' : ''} lent` : 'Finish'; $('has-h').textContent = `Already at home (${c.has.length})`;
+    $('has').innerHTML = c.has.map((b, i) => `<li><span class="ui-two ui-two--wrap"><span>${esc(b[0])}</span><small class="${b[1] < TODAY ? 'late' : ''}">${b[1] < TODAY ? 'Was due' : 'Due'} ${day(b[1])}</small></span>${b[2] ? `<button class="ui-btn ui-btn--sm" type="button" data-renew="${i}" aria-label="Renew ${esc(b[0])}">Renew</button>` : ''}</li>`).join(''); }
+  $('tray').innerHTML = (c ? Object.entries(BOOKS).filter(([k]) => !loan.some(x => x.code === k)).map(([k, b]) => [k, b.t]) : [...Object.entries(CARDS).map(([k, x]) => [k, `Card of ${x.n}`]), ['S99999', 'Unknown card']]).map(([k, t]) => `<button class="ui-btn ui-btn--sm" type="button" data-code="${k}">${esc(t)}</button>`).join(''); $('tray').parentElement.hidden = !!blocked(); }
+function scan(code) { code = code.trim().toUpperCase(); $('code').value = ''; if (!code) return; err('');
+  if (CARDS[code]) { card = structuredClone(CARDS[code]); loan = []; allowed = false; draw(); ui.say(blocked() ? `${card.n} cannot borrow` : `${card.n}. Scan a book`); return; }
+  if (!card) { const by = Object.keys(CARDS).filter(k => code.length > 2 && ui.matches(CARDS[k].n, code)); if (by.length === 1) { scan(by[0]); return; } err(/^B\d/.test(code) ? 'This is a book. Scan the card first.' : `No card or name fits ${code}. Try the last name.`); return; }
+  const b = BOOKS[code]; if (!b) { err(`No book with the code ${code}. Put it aside for cataloguing.`); return; } if (loan.some(x => x.code === code)) { err(`“${b.t}” is already in this loan.`); return; }
+  if (room() < 1) { err(`${card.n} already has ${card.max} books, the most for this card.`); return; }
+  const x = { code, t: b.t, note: b.note, due: add(TODAY, b.d) }; if (b.held) { x.stop = `It is reserved for ${b.held}.`; x.fix = 'Lend anyway'; } else if (!b.d) x.stop = 'It stays in the library.'; else if (b.on) { x.stop = `It is still on loan to ${b.on}.`; x.fix = 'Return it and lend it'; }
+  loan.unshift(x); draw(); ui.say(x.stop ? `Not lent. ${x.stop}` : `${b.t}, due ${day(x.due, true)}`); }
+$('scan').addEventListener('submit', e => { e.preventDefault(); scan($('code').value); $('code').focus(); }); $('code').addEventListener('input', () => err(''));
+$('tray').addEventListener('click', e => { const b = e.target.closest('[data-code]'); if (b) { scan(b.dataset.code); if (blocked()) $('h').focus(); else $('code').focus({ preventScroll: true }); } });
+$('block').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; if (b.dataset.b === 'pay') { ui.toast(`${ui.money(card.owes)} paid`); card.owes = 0; } else allowed = true; draw(); $('code').focus(); });
+$('books').addEventListener('click', e => { const f = e.target.closest('[data-fix],[data-drop]'), d = e.target.closest('[data-i]'); if (d) dueFor = +d.dataset.i; if (!f) return; if (f.dataset.drop) loan.splice(+f.dataset.drop, 1); else { const x = loan[+f.dataset.fix]; delete x.stop; ui.say(`${x.t}, due ${day(x.due, true)}`); } draw(); $('code').focus(); });
+$('due').addEventListener('click', e => { const b = e.target.closest('[data-due]'); if (b) { ui.hide($('due')); loan[dueFor].due = b.dataset.due; draw(); $$('[data-i]').find(x => +x.dataset.i === dueFor)?.focus(); } });
+$('has').addEventListener('click', e => { const b = e.target.closest('[data-renew]'); if (!b) return; const i = +b.dataset.renew, x = card.has[i], old = [...x]; x[1] = add(TODAY, 21); x[2] = false; draw(); $('code').focus({ preventScroll: true }); ui.toast(`Renewed until ${day(x[1])}`, { action: 'Undo', onAction() { card.has[i] = old; draw(); } }); });
+const start = () => { card = null; loan = []; allowed = false; err(''); draw(); };
+$('other').onclick = () => { start(); $('code').focus(); };
+$('done').onclick = () => { const n = lent(), who = card.n; start(); $('code').focus(); ui.toast(n ? `${n} book${n > 1 ? 's' : ''} lent to ${who}${$('slip').checked ? '. The slip is printing.' : ''}` : 'Nothing was lent'); $('slip').checked = false; };
+document.addEventListener('ui:state', () => { const s = ui.state; start(); if (s === 'waiting-for-a-card') return; if (s === 'cannot-borrow') { scan('S10771'); return; } if (s === 'unknown-card') { scan('S99999'); return; } scan('S10482'); if (s === 'card-scanned') return; if (s === 'book-is-reserved') { scan('B30117'); scan('B30135'); } else { scan('B30128'); scan('B30150'); scan('B30117'); } });
+</script>
+</body>
+</html>

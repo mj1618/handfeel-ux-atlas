@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Violin plot with dots (sina plot): wait by team</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 320px; min-width: 0; }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .tools .ui-segment button { white-space: nowrap; }
+  .plot { position: relative; min-width: 0; } .plot svg { display: block; width: 100%; overflow: visible; }
+  .plot text { font-size: 12px; fill: var(--text-muted); font-variant-numeric: tabular-nums; } .plot text.k { fill: var(--text); font-size: 14px; font-weight: 600; } .plot text.halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+  .g { stroke: var(--line); stroke-width: 1; shape-rendering: crispEdges; } .b { stroke: var(--line-press); stroke-width: 1; shape-rendering: crispEdges; } .lim { stroke: var(--text-muted); stroke-width: 1.5; stroke-dasharray: 5 4; } .mid { stroke: var(--text); stroke-width: 3; stroke-linecap: round; }
+  .dot { fill: color-mix(in oklab, var(--c1) 62%, transparent); } .dot.late { fill: color-mix(in oklab, var(--bad) 85%, transparent); } .ring { fill: none; stroke: var(--text); stroke-width: 2; }
+  .ui-chart__tip { min-width: 0; width: max-content; max-width: 240px; z-index: 4; pointer-events: none; transform: none; } .ui-chart__tip p { margin: 0; color: var(--text-muted); } .ui-chart__tip b { font-weight: var(--fw-strong); }
+  [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-md); }
+  .ticket { border-top: 1px solid var(--line-press); padding-top: var(--sp-4); display: flex; align-items: start; justify-content: space-between; gap: var(--sp-3); } .ticket h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .ticket p { margin: 2px 0 0; color: var(--text-muted); }
+  .none { border: 1px solid var(--line); border-radius: var(--r-lg); min-height: 300px; display: grid; place-items: center; padding: var(--sp-6) var(--sp-4); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); gap: var(--sp-4); } }
+
+  /* this option */
+  .cols { touch-action: pan-y; } .shape { fill: color-mix(in oklab, var(--c1) 15%, var(--surface)); stroke: color-mix(in oklab, var(--c1) 55%, var(--surface)); stroke-width: 1.5; } .cols .dot { fill: color-mix(in oklab, var(--c1) 70%, transparent); }
+  .band { fill: color-mix(in oklab, var(--text) 7%, var(--surface)); } .cols text.c { fill: var(--text); font-size: 13px; font-weight: 600; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px var(--sp-5); font-size: var(--fs-13); color: var(--text-muted); } .key span { display: inline-flex; align-items: center; gap: 6px; }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div><div class="tools"><span class="ui-segment" id="how" role="group" aria-label="Draw"><button type="button" data-value="both" aria-pressed="true">Both</button><button type="button" data-value="dots" aria-pressed="false">Dots</button><button type="button" data-value="shape" aria-pressed="false">Shape</button></span></div></header>
+  <div class="plot" id="plot"><div class="cols" id="cols" tabindex="0" role="slider" aria-orientation="vertical" aria-label="Count tickets at a wait of" aria-valuemin="0" aria-valuemax="11.5" aria-valuenow="0"></div></div>
+  <div class="key"><span id="kd"><svg width="12" height="12" aria-hidden="true"><circle class="dot" cx="6" cy="6" r="3.5"/></svg>One ticket</span><span id="ks">Wider: more tickets with that wait</span><span><svg width="22" height="12" aria-hidden="true"><path class="mid" d="M2 6H20"/></svg>Half are faster, half slower</span></div>
+</main>
+<script>
+  /* An invented help desk. Tickets from 1 January to 27 December 2026, made by rule, so every option of this type counts the same tickets. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, MON = ui.date.MONTHS;
+  const TEAMS = ['Orders', 'Returns', 'Billing', 'Technical'], LAST = 360, dateOf = (i) => ui.date.addDays(ui.date.fromIso('2026-01-01'), i);
+  const TICKETS = (() => {
+    let seed = 20261227; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const norm = () => Math.sqrt(-2 * Math.log(rnd() || .5)) * Math.cos(6.2832 * rnd()), pick = (a) => a[Math.floor(rnd() * a.length)], log = (m, s) => m * Math.exp(norm() * s);
+    const SLOW = [1.8, 1.75, 1.65, 1.5, 1.3, 1.12, 1, .95, .95, 1, 1.55, 1.05];
+    const ABOUT = [['Where is my order?', 'Change the delivery address', 'Two parcels, one arrived', 'Add an item to my order'], ['Return without the box', 'Wrong size, can I swap?', 'Return label does not open', 'When do I get my money back?'], ['Charged twice in December', 'Invoice needs our company name', 'Card refused at checkout', 'Refund is short by $18.40'], ['App signs me out', 'Import stops at row 4,012', 'Export has no headings', 'Two-step code never arrives']];
+    const FIRST = 'Margaux,Teodor,Aroha,Lachlan,Simone,Vikram,Petra,Gus,Halina,Omar,Bronte,Keiko,Ruben,Sadie,Winnie,Ilya,Noemi'.split(','), NAMES = 'Oyelaran,Brandt,Ngata,Fairweather,Castellanos,Menon,Hruska,Pemberton,Zielinska,Haddad,Ashworth,Mori,van der Westhuizen'.split(',');
+    const out = []; let no = 41200;
+    for (let i = 0; i <= LAST; i++) { const m = dateOf(i).getMonth(), wd = (i + 3) % 7, n = Math.round((m === 10 ? 34 : 24) * (wd > 4 ? .6 : 1.1) * (.85 + rnd() * .3));
+      for (let k = 0; k < n; k++) { const r = rnd(), c = r < .34 ? 0 : r < .58 ? 1 : r < .79 ? 2 : 3, h = [() => log(1.05, .5), () => log(2.1, .4), () => rnd() < .62 ? 1.2 + norm() * .4 : 6 + norm() * .8, () => log(3.3, .5)][c]() * SLOW[m];
+        out.push({ no: no++, i, c, h: Math.round(Math.max(.1, Math.min(23, h)) * 60) / 60, about: pick(ABOUT[c]), who: `${pick(FIRST)} ${pick(NAMES)}` }); } }
+    return out; })();
+  const week = () => TICKETS.filter((t) => t.i > LAST - 7), month = (m) => TICKETS.filter((t) => dateOf(t.i).getMonth() === m), MAX = 12;
+  const num = (n) => n.toLocaleString('en-AU'), clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n)), day = (i) => `${dateOf(i).getDate()} ${MON[dateOf(i).getMonth()].slice(0, 3)}`;
+  const wait = (h) => { const m = Math.round(h * 60); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`; };
+  const sorted = (l) => l.map((t) => t.h).sort((a, b) => a - b), quant = (v, p) => { const x = (v.length - 1) * p, a = Math.floor(x); return v[a] + (v[Math.min(a + 1, v.length - 1)] - v[a]) * (x - a); };
+  /* A smooth outline: how many tickets lie around each wait. */
+  const density = (v, bw, n = 97) => Array.from({ length: n }, (_, k) => { const at = k / (n - 1) * MAX; let s = 0; for (const x of v) { const z = (at - x) / bw; if (z > -4 && z < 4) s += Math.exp(-z * z / 2); } return s / v.length / bw / 2.5066; });
+  function tip(plot, x, y, html) { let t = $(':scope > .ui-chart__tip', plot); if (!t) { t = document.createElement('div'); t.className = 'ui-chart__tip'; plot.append(t); } t.hidden = !html; if (!html) return; t.innerHTML = html; const w = t.offsetWidth, h = t.offsetHeight; t.style.left = `${clamp(x - w / 2, 0, Math.max(0, plot.clientWidth - w))}px`; t.style.top = `${y - h - 12}px`; }
+  /* The chart is drawn for the width it has, and again when that changes. */
+  function fit(el, draw) { let was = 0; new ResizeObserver(() => { const w = el.clientWidth; if (w && w !== was) { was = w; draw(); } }).observe(el); }
+  const segment = (el, v) => $$('button', el).forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v));
+  const box = $('#cols'); let how = 'both', at = null, few = false, geo; const H = 400, TOP = 12, BASE = TOP + 350, Y = (h) => BASE - Math.min(h, MAX) / MAX * 350;
+  const sets = () => { const l = month(11); return TEAMS.map((name, c) => { let t = l.filter((x) => x.c === c); if (few && c === 3) t = t.slice(0, 7); const v = sorted(t); return { name, t, v, d: v.length >= 20 ? density(v, .32) : null }; }); };
+  function draw() {
+    const w = box.clientWidth, L = 30, cw = (w - L) / 4, s = sets(), peak = Math.max(...s.flatMap((x) => x.d || 0)), half = Math.min(cw * .46, 104), r = w < 560 ? 1.8 : 2.8;
+    const wide = (x, h) => { if (!x.d) return half * .3; const p = clamp(h, 0, MAX) / MAX * (x.d.length - 1), a = Math.floor(p); return (x.d[a] + ((x.d[a + 1] ?? x.d[a]) - x.d[a]) * (p - a)) / peak * half; };
+    geo = { s, L, cw };
+    box.innerHTML = `<svg viewBox="0 0 ${w} ${H}" height="${H}" aria-hidden="true">${[0, 2, 4, 6, 8, 10, 12].map((v) => `<path class="${v ? 'g' : 'b'}" d="M${L} ${Y(v)}H${w}"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${v === 12 ? '12+' : v}</text>`).join('')}<rect class="band" id="band" x="${L}" width="${w - L}" height="${350 / 12}" visibility="hidden"/>${s.map((x, c) => { const cx = L + cw * (c + .5), m = quant(x.v, .5), n = x.d?.length;
+      /* the shape ends with its slowest ticket */
+      const end = x.d ? Math.min(n - 1, Math.ceil(x.v.at(-1) / MAX * (n - 1)) + 1) : 0, side = (k) => x.d.slice(0, end + 1).map((d, i) => `${(cx + k * d / peak * half).toFixed(1)} ${Y(i / (n - 1) * MAX).toFixed(1)}`);
+      return `${x.d && how !== 'dots' ? `<path class="shape" d="M${side(1).join('L')}L${side(-1).reverse().join('L')}Z"/>` : ''}${how !== 'shape' || !x.d ? x.t.map((t) => `<circle class="dot" cx="${(cx + ((Math.imul(t.no, 2654435761) >>> 0) / 4294967296 * 2 - 1) * Math.max(0, wide(x, t.h) - r)).toFixed(1)}" cy="${Y(t.h).toFixed(1)}" r="${x.d ? r : 4}"/>`).join('') : ''}<path class="mid" d="M${cx - Math.max(9, half * .16)} ${Y(m)}h${2 * Math.max(9, half * .16)}"/><text class="k" x="${cx}" y="${H - 18}" text-anchor="middle">${x.name}</text><text x="${cx}" y="${H - 1}" text-anchor="middle">${num(x.v.length)} tickets</text><text class="c halo" data-c="${c}" x="${cx + cw * .47}" text-anchor="end"></text>`; }).join('')}</svg>`;
+    $('#t').textContent = 'Billing has two kinds of wait: about 1 hour, or about 6'; $('#sub').textContent = `Hours until the first reply, 1 to 27 December, ${num(s.reduce((t, x) => t + x.v.length, 0))} tickets`; $('#kd').hidden = how === 'shape'; $('#ks').hidden = how === 'dots'; read(at);
+  }
+  /* A band one hour high counts the tickets of every team beside each other. */
+  function read(h) { at = h; const b = $('#band'); if (!b) return; b.setAttribute('visibility', h === null ? 'hidden' : 'visible'); $$('.c', box).forEach((t) => { t.textContent = ''; }); if (h === null) return; b.setAttribute('y', Y(h + 1)); const n = geo.s.map((x) => x.v.filter((v) => v >= h && (v < h + 1 || h >= 11)).length); $$('.c', box).forEach((t, c) => { t.setAttribute('y', Y(h + .5) + 5); t.textContent = n[c]; }); const words = `${h} to ${h >= 11 ? '12 hours or more' : `${h + 1} hours`}`; box.setAttribute('aria-valuenow', h); box.setAttribute('aria-valuetext', `${words}: ${geo.s.map((x, c) => `${x.name} ${n[c]}`).join(', ')}`); const y = Y(h + 1); tip($('#plot'), 90, y < 60 ? y + 105 : y, `<b>${words}</b>`); }
+  const from = (e) => { const r = box.getBoundingClientRect(), y = e.clientY - r.top; return y > BASE + 4 ? null : clamp(Math.round(((BASE - y) / 350 * MAX - .5) * 2) / 2, 0, 11); }, off = () => { read(null); tip($('#plot'), 0, 0, ''); };
+  box.addEventListener('pointermove', (e) => { const h = from(e); h === null ? off() : read(h); }); box.addEventListener('pointerdown', (e) => { const h = from(e); if (h !== null) read(h); }); box.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') off(); });
+  box.addEventListener('focus', () => { if (box.matches(':focus-visible') && at === null) read(1); }); box.addEventListener('blur', off);
+  box.addEventListener('keydown', (e) => { const k = { ArrowUp: (at ?? 0) + .5, ArrowDown: (at ?? 1) - .5, Home: 0, End: 11 }[e.key]; if (k !== undefined) { e.preventDefault(); read(clamp(k, 0, 11)); } else if (e.key === 'Escape') off(); });
+  $('#how').addEventListener('ui:change', (e) => { how = e.detail.value; draw(); }); fit(box, draw);
+  document.addEventListener('ui:state', () => { const s = ui.state; how = s === 'shape-only' ? 'shape' : s === 'dots-only' ? 'dots' : 'both'; few = s === 'few-tickets'; at = s === 'counting' ? 5.5 : null; segment($('#how'), how); tip($('#plot'), 0, 0, ''); if (box.clientWidth) draw(); });
+</script>
+</body>
+</html>

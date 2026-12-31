@@ -89,6 +89,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - carbon-footprint-calculators (CO2 calculator; scope 1 2 3): checkers-calculators, bar-share-charts, relationship-charts, multi-step-forms
 - equipment-status (machine status board; shop floor dashboard): servers-and-services, asset-registers, parking-and-charging, court-and-equipment-booking, live-charts, long-jobs
 - production-dashboards (OEE dashboard; overall equipment effectiveness): stat-tiles, trend-charts, bar-share-charts, chart-legends-tooltips
+- home-wall-and-bedside-screens (ambient display; nightstand mode): weather-forecasts, calendars
 
 ## Marketing pages
 
@@ -284,6 +285,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - production-orders (bill of materials; BOM): stock-control, product-editors, tree-tables, editable-grids, job-sheets, change-history
 - expiring-and-blocked-stock (expiry dashboard; expired goods list): stock-control, price-lists, discounts, inspections
 - table-orders-and-courses (Restaurant orders by seat and course; seat numbers on order): restaurant-bills, till-setup, dish-costs-and-allergens, seat-maps
+- kitchen-stations (Kitchen pass and recipe; expo screen): dish-costs-and-allergens, till-and-table
 
 ## Accounting
 

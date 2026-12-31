@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medical questions for life cover, one at a time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset, legend { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; } [hidden] { display: none !important; } p { text-wrap: pretty; }
+.wrap { max-width: 1040px; margin-inline: auto; padding: 40px 32px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-content: start; }
+.head { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; } .head > div { min-width: 0; flex: 1 1 320px; } .head h1, .h1 { font-size: 28px; line-height: 36px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; } .head p { margin-top: 4px; color: var(--text-muted); }
+.eg { color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 48px; gap: 20px; } .head h1, .h1 { font-size: 24px; line-height: 32px; } .head > .ui-btn { width: 100%; } }
+.wrap { max-width: 640px; gap: 24px; } .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; color: var(--text-muted); font-size: var(--fs-13); } .bar .ui-btn { margin-block: -6px; }
+.opts { display: grid; gap: 10px; } .opts .ui-choice { padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-md); font-size: var(--fs-16); min-height: 52px; align-items: center; } .opts .ui-choice:has(:checked) { border-color: var(--accent); background: var(--wash-accent); } .opts .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.more { display: grid; gap: 20px; padding-top: 24px; border-top: 1px solid var(--line-press); } .h1 { outline: 0; } .hint { color: var(--text-muted); margin-top: 8px; } .priv { display: flex; gap: 10px; color: var(--text-muted); font-size: var(--fs-13); } .priv .ui-icon { flex: none; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .sum li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 14px 0; border-top: 1px solid var(--line); align-items: start; } .sum li:last-child { border-bottom: 1px solid var(--line); } .sum p { color: var(--text-muted); } .sum b { font-weight: var(--fw-medium); } .sum .said { color: var(--text); font-weight: var(--fw-strong); } .foot { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 640px) { .opts .row { grid-template-columns: minmax(0, 1fr); } .foot .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<script>
+const $ = (id) => document.getElementById(id);
+const Q = [
+  { id: 'heart', short: 'Heart or stroke', q: 'Have you ever had a heart attack, a stroke or heart surgery?', kind: 'What was it?', which: ['Heart attack', 'Stroke', 'Heart surgery', 'Something else'] },
+  { id: 'bp', short: 'Blood pressure or cholesterol', q: 'In the last 5 years, has a doctor treated you for high blood pressure or cholesterol?', hint: 'Tablets, advice to change what you eat, or regular checks all count.', kind: 'Which one?', which: ['Blood pressure', 'Cholesterol', 'Both'], read: true },
+  { id: 'dia', short: 'Diabetes', q: 'Have you ever been told you have diabetes?', hint: 'Also diabetes in pregnancy, and "borderline".', kind: 'Which kind?', which: ['Type 1', 'Type 2', 'In pregnancy', 'Borderline'] },
+  { id: 'cancer', short: 'Cancer', q: 'Have you ever had cancer?', hint: 'Including skin cancer. We are sorry to ask this so directly.', kind: 'Where was it?', which: ['Skin', 'Breast', 'Bowel', 'Somewhere else'] },
+  { id: 'mind', short: 'Mental health', q: 'In the last 5 years, have you had treatment for anxiety, depression or stress?', hint: 'Many people have, and most of them get cover.', kind: 'What helped?', which: ['Talking to someone', 'Medicine', 'Both'] },
+  { id: 'wait', short: 'Tests and appointments', q: 'Are you waiting for a test, a result or a specialist?', hint: 'You can leave out routine checks, such as eyes and teeth.', kind: 'What are you waiting for?', which: ['A test', 'A result', 'A specialist'], soon: true },
+];
+const A = {}; let at = 1, back = false, hide = false; const PRIV = `<p class="priv">${ui.icon('lock', 'sm')}<span>Only our medical team reads this. We never show it to your partner, your adviser or your employer.</span></p>`;
+const radio = (n, v, on, l = v) => `<label class="ui-choice"><input class="ui-radio ui-radio--lg" type="radio" name="${n}" value="${v}" ${on ? 'checked' : ''}><span>${l}</span></label>`;
+function follow(x, a) { return `<div class="ui-field"><fieldset class="ui-choices"><legend>${x.kind}</legend>${x.which.map((w) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="which" value="${w}" ${a.which === w ? 'checked' : ''}><span>${w}</span></label>`).join('')}</fieldset></div>${x.soon ? '' : `<div class="ui-field"><label class="ui-label" for="year">When did it start?</label><input class="ui-input" id="year" style="max-width:200px" value="${ui.escape(a.year || '')}" aria-describedby="yh"><p class="ui-help" id="yh">About right is fine, such as 2021 or "in my thirties".</p></div>`}${x.read ? `<div class="ui-field"><label class="ui-label" for="read">Last blood pressure reading <span class="ui-label__hint">If you know it</span></label><input class="ui-input" id="read" style="max-width:200px" placeholder="Such as 130/85" value="${ui.escape(a.read || '')}"></div>` : ''}`; }
+function page() {
+  const x = Q[at], a = A[x.id] || {};
+  $('app').innerHTML = `<div class="bar"><span>Your health, question ${at + 1} of ${Q.length}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" id="save">Finish later</button></div><form class="ui-stack ui-stack--lg" id="f" novalidate><fieldset aria-describedby="${x.hint ? 'hint' : ''}"><legend><h1 class="h1" id="h" tabindex="-1">${x.q}</h1></legend>${x.hint ? `<p class="hint" id="hint">${x.hint}</p>` : ''}<div class="opts" style="margin-top:20px"><div class="row">${radio('yn', 'yes', a.yn === 'yes', 'Yes')}${radio('yn', 'no', a.yn === 'no', 'No')}${radio('yn', 'unsure', a.yn === 'unsure', 'I am not sure')}</div></div><p class="ui-error" id="err" hidden style="margin-top:10px">${ui.icon('alert', 'sm')}<span>Choose yes, no or not sure</span></p></fieldset><div class="more" id="more" ${a.yn === 'yes' ? '' : 'hidden'}>${follow(x, a)}</div><p id="uns" class="ui-alert ui-alert--info" ${a.yn === 'unsure' ? '' : 'hidden'}><span>That is a good answer. We will call you about it, and ask your doctor only if you agree.</span></p><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg">Continue</button><button class="ui-btn ui-btn--lg" type="button" id="prev" ${at || back ? '' : 'hidden'}>Back</button></div></form>${PRIV}`;
+  $('f').onchange = (e) => { if (e.target.name === 'yn') { a.yn = e.target.value; $('more').hidden = a.yn !== 'yes'; $('uns').hidden = a.yn !== 'unsure'; $('err').hidden = true; A[x.id] = a; } if (e.target.name === 'which') a.which = e.target.value; }; $('f').oninput = (e) => { if (['year', 'read'].includes(e.target.id)) a[e.target.id] = e.target.value; };
+  $('f').onsubmit = (e) => { e.preventDefault(); if (!a.yn) { $('err').hidden = false; $('f').querySelector('input').focus(); ui.say('Choose yes, no or not sure'); return; } at = back ? Q.length : at + 1; back = false; go(); }; $('prev').onclick = () => { at = back ? Q.length : at - 1; back = false; go(); }; $('save').onclick = later;
+}
+const said = (x) => { const a = A[x.id] || {}; return a.yn === 'no' ? 'No' : a.yn === 'unsure' ? 'Not sure, we will call you' : a.yn === 'yes' ? ['Yes', a.which, a.year && `since ${a.year}`, a.read && `last reading ${a.read}`].filter(Boolean).join(', ') : 'No answer yet'; };
+function sum() {
+  const open = Q.filter((x) => !A[x.id]?.yn).length;
+  $('app').innerHTML = `<div><h1 class="h1" id="h" tabindex="-1">Check your answers</h1><p class="hint">Wrong or missing answers can mean that a claim is not paid. Change anything you like.</p></div><div><button class="ui-btn ui-btn--sm" id="eye">${ui.icon(hide ? 'eye' : 'eye-off', 'sm')}${hide ? 'Show my answers' : 'Hide my answers'}</button></div><ul class="sum">${Q.map((x, i) => `<li><div><b>${x.short}</b><p class="${!hide && A[x.id]?.yn !== 'no' ? 'said' : ''}">${hide ? '••••••' : ui.escape(said(x))}</p></div><button class="ui-btn ui-btn--sm" data-i="${i}" aria-label="Change ${x.short}">Change</button></li>`).join('')}</ul><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">${open ? `Answer ${open} more` : 'These are true, send them'}</button></div>${PRIV}`;
+  $('eye').onclick = () => { hide = !hide; sum(); $('eye').focus(); }; $('app').querySelector('.sum').onclick = (e) => { const b = e.target.closest('[data-i]'); if (b) { at = +b.dataset.i; back = true; go(); } }; $('send').onclick = () => { if (open) { at = Q.findIndex((x) => !A[x.id]?.yn); back = false; go(); } else end(); };
+}
+function end() { const u = Q.filter((x) => A[x.id]?.yn === 'unsure').length; $('app').innerHTML = `<div class="ui-stack"><h1 class="h1" id="h" tabindex="-1">Sent. You hear from us by Mon 4 January</h1><p>${u ? 'We will call you first about what you were not sure of.' : 'We may ask one or two things by letter.'} Your cover starts only when you have said yes to our offer.</p><p>If something changes before then, tell us. You can still correct an answer.</p><div><button class="ui-btn" id="again">See my answers</button></div></div>${PRIV}`; $('again').onclick = () => { at = Q.length; go(); }; $('h').focus(); }
+function later() { $('app').innerHTML = `<div class="ui-stack"><h1 class="h1" id="h" tabindex="-1">Your answers are kept for 30 days</h1><p>We sent a link to nora@whitfield.example. The message says only "Your application", nothing about your health.</p><div><button class="ui-btn ui-btn--primary ui-btn--lg" id="on">Carry on now</button></div></div>`; $('on').onclick = go; $('h').focus(); }
+function go() { at >= Q.length ? sum() : page(); ui.settle($('app')); $('h').focus({ preventScroll: true }); scrollTo(0, 0); }
+A.heart = { yn: 'no' }; if (ui.state === 'yes') A.bp = { yn: 'yes', which: 'Blood pressure', year: '2023' }; if (ui.state === 'not-sure') A.bp = { yn: 'unsure' };
+if (['check', 'hidden', 'sent'].includes(ui.state)) { Object.assign(A, { bp: { yn: 'yes', which: 'Blood pressure', year: '2023', read: '135/85' }, dia: { yn: 'no' }, cancer: { yn: 'no' }, mind: { yn: 'yes', which: 'Talking to someone', year: '2022' }, wait: { yn: 'unsure' } }); at = Q.length; hide = ui.state === 'hidden'; }
+if (ui.state === 'sent') end(); else at >= Q.length ? sum() : page();
+</script>
+</body>
+</html>

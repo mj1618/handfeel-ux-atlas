@@ -41,12 +41,12 @@ For somebody starting a product. These types have options made for that kind of 
 ## HR: staff, leave, rosters, pay
 
 - Screens: pay-runs, hiring, hr-screen, job-board-pages, course-home-pages, candidate-pages, course-builders, attendance
-- Parts: leave, rosters, performance-reviews, staff-news, staff-training, salary-bands-and-raises, timesheet-corrections, career-and-aptitude-tests
+- Parts: leave, performance-reviews, staff-news, staff-training, salary-bands-and-raises, timesheet-corrections, work-injury-and-return-to-work, career-and-aptitude-tests
 
 ## Analytics: reports, charts, metrics
 
 - Screens: dashboard-designs, docs-pages, analytics-report-pages, report-library-pages, analytics-screen, social-dashboards, daily-operations-dashboards, equipment-status
-- Parts: trend-charts, budgets-forecasts, funnel-retention-charts, session-replays, customer-paths, dashboard-filters, ad-spending, stock-tickers
+- Parts: trend-charts, budgets-forecasts, funnel-retention-charts, session-replays, customer-paths, dashboard-filters, ad-spending, text-and-document-tagging
 
 ## Content: articles, pages, media
 
@@ -61,7 +61,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Education: courses, lessons, students
 
 - Screens: video-pages, media-players, hiring, education-screen, course-home-pages, lesson-pages, course-builders, encyclopedia-pages
-- Parts: share-dialogs, student-records, parent-portals, practice-exercises, sports-fixtures, vocabulary-and-pronunciation, virtual-instruments, marking-with-rubrics
+- Parts: student-records, parent-portals, practice-exercises, sports-fixtures, vocabulary-and-pronunciation, virtual-instruments, marking-with-rubrics, exam-timetables-and-check-in
 
 ## Property: listings, tenants, viewings
 
@@ -71,4 +71,4 @@ For somebody starting a product. These types have options made for that kind of 
 ## Logistics: shipments, routes, warehouse
 
 - Screens: order-handling, stock-dashboards, logistics-screen, working-with-suppliers, production-orders, expiring-and-blocked-stock, equipment-status, product-passports-and-authenticity
-- Parts: stock-control, purchase-requests, inspections, sending-parcels, parcel-tracking, freight-shipping, driver-and-courier-work, driving-trip-history
+- Parts: stock-control, purchase-requests, inspections, sending-parcels, parcel-tracking, freight-shipping, driving-trip-history, production-planning

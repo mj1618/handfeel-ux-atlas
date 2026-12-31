@@ -85,3 +85,4 @@ Press the first word, then the last, then a kind. Dragging sideways works too, a
 
 - [Comments beside the text](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/margin-comments.md) in Comments and mentions: Select words and comment. The comment stands beside them in the margin.
 - [Correct a few scores](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-training/correct-a-few-scores.md): Press a wrong score and give the right one. The others follow, with the reason.
+- Alternative to [Text coding with stripes beside the text](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-and-document-tagging/passages-with-code-stripes.md) in Document review and text coding: Select words, pick a theme; coloured stripes in the margin show where each theme is.

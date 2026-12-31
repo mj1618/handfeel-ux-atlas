@@ -72,3 +72,4 @@ Date and balance share a line above the text. The search goes under the name.
 - [Lesson notes form](https://mj1618.github.io/handfeel-ux-atlas/index/types/tutor-lesson-records/lesson-notes-form.md): One page after the lesson: did they come, last homework, what you covered, what to do next.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md): Show what has happened to something, and what comes next.
 - [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md): Know who a customer is and what is going on with them, before you answer.
+- Alternative to [Driving lesson record](https://mj1618.github.io/handfeel-ux-atlas/index/types/practical-skill-tests/driving-lesson-record.md) in Practical skill tests and levels: Skills down, lessons across. After each lesson give a level from 1 to 5 to what was practised.

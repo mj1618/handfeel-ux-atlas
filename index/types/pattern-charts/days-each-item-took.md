@@ -88,3 +88,4 @@ The last six weeks instead of twelve, so that dots keep apart. Step names get sh
 - [Box plot by group](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/box-plot.md): One bar per group from low to high, the middle marked, so ranges can be compared.
 - [Histogram](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/histogram.md): Columns count how many values fall in each range, with the middle one marked.
 - [Scatter plot with four groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/scatter-plot.md): One dot per product, two numbers as its place, and a name for each corner.
+- Alternative to [Cumulative distribution curve (ECDF)](https://mj1618.github.io/handfeel-ux-atlas/index/types/distribution-charts/cumulative-curve.md) in Distribution charts: Drag a limit along the curve and read which share of each group is done by then.

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Best face for everyone in a group photo</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; min-width: 0; }
+  .ed__top { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; border-bottom: 1px solid var(--line); min-height: 56px; }
+  .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed canvas, .ed img { display: block; }
+  .ed p { margin: 0; min-width: 0; }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-radius: 0; } }
+  .ed { max-width: 900px; } .view { position: relative; background: var(--surface-2); overflow: clip; container-type: inline-size; } .view canvas { width: 100%; aspect-ratio: 1200 / 640; }
+  .face { position: absolute; padding: 0; border: 3px solid var(--surface); border-radius: 50%; background: none; box-shadow: 0 0 0 1px var(--scrim); cursor: pointer; aspect-ratio: 1; transform: translate(-50%, -50%); }
+  .face:hover { border-width: 4px; } .face[aria-pressed=true] { border: 4px solid var(--primary); box-shadow: 0 0 0 3px var(--surface); } .face:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; }
+  .face span { position: absolute; left: 50%; top: calc(100% + 8px); transform: translateX(-50%); padding: 2px 8px; border-radius: var(--r-sm); background: var(--bad); color: var(--surface); font-size: var(--fs-13); line-height: var(--lh-13); font-weight: var(--fw-medium); white-space: nowrap; }
+  .pick { padding: 16px 16px 20px; min-width: 0; } .pick h2 { margin: 0 0 12px; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); text-align: center; }
+  .row { display: flex; justify-content: center; gap: 28px; min-width: 0; }
+  .take { position: relative; display: grid; justify-items: center; gap: 8px; width: 116px; min-width: 0; cursor: pointer; font-size: var(--fs-13); line-height: var(--lh-13); text-align: center; } .take input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .take canvas { width: 100%; max-width: 104px; aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--line); } .take:has(:checked) canvas { outline: 4px solid var(--primary); outline-offset: 2px; } .take:has(:focus-visible) canvas { outline: 4px solid var(--text); outline-offset: 3px; } .take:has(:checked) { font-weight: var(--fw-strong); } .take:has(:disabled) { color: var(--text-muted); cursor: default; } .take:has(:disabled) canvas { filter: grayscale(1) contrast(.5) brightness(1.3); }
+  @media (max-width: 639px) { .view canvas { aspect-ratio: 1200 / 800; } .row { gap: 12px; } .take { width: auto; flex: 1; } .face { border-width: 2px; } .face::before { content: ''; position: absolute; inset: -4px; } .face span { font-size: var(--fs-12); padding: 1px 4px; } .face:nth-of-type(even) span { top: auto; bottom: calc(100% + 6px); } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1 class="ui-truncate">Best faces</h1><button class="ui-btn ui-btn--toggle" id="before" type="button" aria-pressed="false">Before</button><button class="ui-btn ui-btn--primary" id="save" type="button">Save photo</button></header>
+  <div class="view" id="view"><canvas id="pic" role="img" aria-label="Group photo of five colleagues on a terrace"></canvas></div>
+  <section class="pick" aria-labelledby="who"><h2 id="who"></h2><div class="row" id="row" role="radiogroup" aria-labelledby="who"></div></section>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+/* The place in the pictures: a roof terrace above a harbour, drawn here so nothing is loaded. PW x PH is the whole view, one photo shows a part of it. */
+const PW = 2800, PH = 800, HOR = 400, rgb = (...c) => `rgb(${c})`;
+const rand = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647;
+const sheet = (w, h) => { const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(h); return c; };
+const pen = (g) => ({
+  fill(c, d) { g.fillStyle = c; g.fill(new Path2D(d)); }, line(c, w, d, cap = 'round') { g.strokeStyle = c; g.lineWidth = w; g.lineCap = cap; g.lineJoin = 'round'; g.stroke(new Path2D(d)); },
+  oval(c, x, y, a, b = a, r = 0) { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, a, b, r, 0, 7); g.fill(); }, box(c, x, y, w, h, r = 0) { g.fillStyle = c; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); },
+  down(y0, y1, ...s) { const q = g.createLinearGradient(0, y0, 0, y1); s.forEach(([p, ...c]) => q.addColorStop(p, rgb(...c))); return q; }, across(x0, x1, ...s) { const q = g.createLinearGradient(x0, 0, x1, 0); s.forEach(([p, ...c]) => q.addColorStop(p, rgb(...c))); return q; },
+  glow(x, y, r, ...c) { const q = g.createRadialGradient(x, y, 0, x, y, r), a = c.pop(); [[0, 1], [.35, .45], [1, 0]].forEach(([p, k]) => q.addColorStop(p, rgb(...c, a * k))); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); },
+});
+const SUN = [1690, 296];
+function drawFar(g) {
+  const p = pen(g), rnd = rand(77);
+  g.fillStyle = p.down(0, HOR, [0, 82, 138, 200], [.5, 146, 188, 220], [.82, 226, 214, 200], [1, 250, 216, 176]); g.fillRect(0, 0, PW, HOR + 4);
+  p.glow(...SUN, 620, 255, 214, 150, .75); p.glow(...SUN, 150, 255, 244, 214, .95); p.oval(rgb(255, 251, 236), ...SUN, 25);
+  [[330, 130, 1.3], [760, 84, 1], [1130, 178, 1.15], [1480, 96, .9], [2060, 150, 1.4], [2500, 92, 1.1]].forEach(([x, y, s]) => { for (let i = 0; i < 46; i++) { const a = rnd() * 2 - 1, r = (26 + rnd() * 44) * s * (1 - Math.abs(a) * .6), q = g.createRadialGradient(0, 0, 0, 0, 0, r); q.addColorStop(0, rgb(255, 246, 236, .34)); q.addColorStop(1, rgb(255, 246, 236, 0)); g.save(); g.translate(x + a * 190 * s, y - rnd() * 34 * s * (1 - Math.abs(a))); g.scale(1.7, .62); g.fillStyle = q; g.fillRect(-r, -r, 2 * r, 2 * r); g.restore(); } });
+  const hill = (c, base, amp, k) => { let d = `M0 ${HOR + 6}`; for (let x = 0; x <= PW; x += 20) d += `L${x} ${(base - amp * (.5 + .5 * Math.sin(x * .0031 * k + k) + .3 * Math.sin(x * .0083 * k))).toFixed(1)}`; p.fill(c, `${d}V${HOR + 6}z`); };
+  hill(rgb(158, 178, 200), 372, 74, 1); hill(rgb(126, 152, 176), 392, 52, 1.7);
+  const town = (from, to, high, n) => { for (let i = 0; i < n; i++) { const m = (i + rnd() * .7) / n, x = from + (to - from) * m, h = (28 + rnd() * high) * (.35 + .65 * Math.sin(Math.PI * m)), w = 24 + rnd() * 34, k = 92 + rnd() * 46, y = HOR - h; p.box(rgb(k, k + 16, k + 34), x, y, w, h + 4); p.box(rgb(k + 62, k + 54, k + 46), x + w * .62, y, w * .38, h + 4); if (h > 96) { p.box(rgb(k, k + 16, k + 34), x + w * .3, y - 12, w * .3, 13); p.line(rgb(k, k + 10, k + 24), 2, `M${x + w * .45} ${y - 12}v-20`); } for (let a = y + 8; a < HOR - 8; a += 9) for (let b = x + 4; b < x + w - 5; b += 7) if (rnd() > .42) p.box(rnd() > .82 ? rgb(255, 226, 168) : rgb(k - 24, k - 6, k + 16), b, a, 3.4, 4.6); } };
+  town(120, 640, 40, 16); town(820, 1580, 190, 30); town(1780, 2020, 56, 9);
+  p.line(rgb(120, 106, 116), 7, `M2080 384H2700`, 'butt'); p.line(rgb(150, 98, 92), 8, 'M2130 396Q2380 210 2630 396'); let hang = ''; for (let x = 2160; x < 2620; x += 23) { const t = (x - 2130) / 500; hang += `M${x} ${396 - 372 * t * (1 - t)}V384`; } p.line(rgb(150, 98, 92), 2, hang);
+  p.fill(rgb(74, 104, 92), Array.from({ length: 141 }, (_, i) => `${i ? 'L' : 'M'}${i * 20} ${HOR - 6 - Math.abs(Math.sin(i * 1.7)) * 9 - Math.abs(Math.sin(i * .31)) * 7}`).join('') + `V${HOR + 4}H0z`);
+  g.fillStyle = p.down(HOR, 660, [0, 176, 190, 194], [.16, 124, 160, 182], [1, 52, 98, 130]); g.fillRect(0, HOR, PW, 270);
+  for (let i = 0; i < 420; i++) { const y = HOR + 4 + rnd() ** 1.6 * 240, x = rnd() * PW, w = 14 + (y - HOR) * .5 * rnd(); p.box(rgb(...(rnd() > .5 ? [214, 230, 236] : [34, 78, 110]), .26), x, y, w, 1 + (y - HOR) * .012, 1); }
+  for (let i = 0; i < 150; i++) { const y = HOR + 3 + rnd() * 230, s = 14 + (y - HOR) * .34, x = SUN[0] + (rnd() - .5) * 2 * s, w = 8 + rnd() * s * .7; p.box(rgb(255, 232, 186, .72), x - w / 2, y, w, 1.6 + (y - HOR) * .012, 1); }
+  drawBoat(g, 640, 446, .9); drawBoat(g, 2290, 452, 1.05); drawBoat(g, 2520, 432, .6);
+}
+function drawBoat(g, x, y, s) { g.save(); g.translate(x, y); g.scale(s, s); const p = pen(g); p.fill(rgb(30, 70, 100, .3), 'M-40 8H46L30 20H-24z'); p.fill(rgb(246, 244, 238), 'M-42-6H46Q40 10 28 10H-30z'); p.fill(rgb(168, 60, 52), 'M-38 3H38Q34 10 28 10H-30z'); p.line(rgb(112, 96, 84), 3, 'M2-6V-92'); p.fill(rgb(252, 250, 244), 'M-2-86V-14H-44Q-14-46-2-86z'); p.fill(rgb(226, 220, 208), 'M7-84Q34-46 38-14H7z'); g.restore(); }
+function shrub(g, x, y, s, seed = 5) { const p = pen(g), r = rand(seed * 991 + 7); g.save(); g.translate(x, y); g.scale(s, s); p.oval(rgb(30, 22, 16, .28), 6, 78, 70, 9); for (let i = 0; i < 120; i++) { const a = r() * 6.3, d = Math.sqrt(r()) * 62, u = Math.cos(a) * d, v = Math.sin(a) * d * .82 - 40, k = r(); p.oval(rgb(44 + k * 50 - v * .25, 88 + k * 50 - v * .3, 48 + k * 22), u, v, 14 + r() * 8, 6 + r() * 4, a); } p.box(p.across(-46, 46, [0, 92, 98, 104], [.35, 142, 148, 152], [1, 66, 72, 78]), -46, 6, 92, 72, 4); p.box(rgb(166, 172, 176), -50, 2, 100, 10, 3); g.restore(); }
+function chair(g, x, y, s, flip = 1) { const p = pen(g); g.save(); g.translate(x, y); g.scale(s * flip, s); p.oval(rgb(30, 22, 16, .25), 0, 62, 74, 8); p.line(rgb(66, 58, 52), 6, 'M-46-10L-56 60M46-4L56 60M-32 0L-40 56M34 0L40 54'); p.fill(rgb(196, 110, 74), 'M-62-104Q-66-112-54-112H-34Q-26-112-26-102L-22-14H-52z'); p.fill(rgb(222, 138, 98), 'M-34-112Q-26-112-26-102L-22-14H-32z'); p.box(rgb(214, 128, 90), -54, -20, 114, 22, 9); p.box(rgb(176, 94, 62), -52, -6, 110, 10, 5); p.line(rgb(66, 58, 52), 6, 'M-46-54H42V-16'); g.restore(); }
+function drawMid(g, lamps = true) {
+  const p = pen(g), deck = 640;
+  g.fillStyle = p.down(deck, PH, [0, 158, 118, 86], [1, 122, 84, 58]); g.fillRect(0, deck, PW, PH - deck);
+  for (let i = 0, y = deck, h = 9; y < PH; i++, y += h, h *= 1.27) { p.line(rgb(86, 56, 38, .8), 1 + i * .35, `M0 ${y}H${PW}`, 'butt'); p.line(rgb(206, 166, 128, .5), 1 + i * .2, `M0 ${y + 1.5 + i * .4}H${PW}`, 'butt'); for (let x = (i * 367) % 520; x < PW; x += 520) p.line(rgb(86, 56, 38, .7), 1.6, `M${x} ${y}v${h}`, 'butt'); }
+  g.fillStyle = rgb(226, 240, 246, .16); g.fillRect(240, 512, PW - 240, 124); for (let x = 290; x < PW; x += 210) { p.fill(rgb(255, 255, 255, .13), `M${x + 60} 514h36l-52 122h-36z`); p.box(p.across(x - 6, x + 6, [0, 82, 88, 94], [.4, 164, 170, 174], [1, 70, 76, 82]), x - 6, 500, 12, 148, 2); }
+  p.box(p.down(494, 510, [0, 196, 202, 206], [1, 96, 102, 108]), 236, 494, PW - 236, 15, 6);
+  p.box(p.across(0, 244, [0, 214, 200, 180], [1, 238, 226, 208]), 0, 0, 244, 668); p.box(rgb(176, 160, 138), 236, 0, 10, 668); p.box(rgb(70, 84, 92), 46, 214, 132, 446, 3); p.box(rgb(142, 170, 182), 58, 226, 108, 422, 2); p.fill(rgb(200, 220, 226, .5), 'M58 420L166 270V350L58 500z'); p.box(rgb(60, 60, 62), 200, 250, 16, 40, 5); p.glow(208, 296, 70, 255, 224, 160, .8);
+  if (lamps) drawLamps(g);
+  shrub(g, 372, 592, 1.05, 3); shrub(g, 880, 588, 1.02, 4); shrub(g, 1000, 600, .82, 5); shrub(g, 1960, 590, 1.05, 6); shrub(g, 2700, 590, 1.1, 8);
+  chair(g, 1236, 672, 1.02); chair(g, 1552, 672, 1.02, -1); p.oval(rgb(30, 22, 16, .3), 1394, 742, 96, 11); p.box(rgb(74, 70, 68), 1387, 640, 14, 98, 4); p.oval(rgb(74, 70, 68), 1394, 740, 50, 8); p.oval(rgb(196, 190, 180), 1394, 641, 104, 19); p.oval(rgb(236, 231, 222), 1394, 636, 104, 18); p.box(rgb(190, 214, 214), 1376, 594, 26, 42, 5); p.line(rgb(92, 138, 74), 3, 'M1389 600Q1384 566 1370 552M1389 600Q1394 560 1408 546M1389 600V544'); [[1369, 549], [1409, 543], [1389, 538]].forEach(([x, y]) => { p.oval(rgb(244, 196, 78), x, y, 9); p.oval(rgb(196, 120, 40), x, y, 3.5); });
+  p.box(p.across(2262, 2276, [0, 130, 92, 62], [1, 176, 132, 94]), 2262, 236, 14, 470); p.oval(rgb(70, 74, 78), 2269, 712, 52, 12); p.fill(rgb(232, 222, 202), 'M2269 176L2486 262Q2470 270 2440 262Q2420 282 2378 264Q2330 288 2269 266Q2210 288 2160 264Q2120 282 2098 262Q2066 270 2052 262z'); p.fill(rgb(206, 192, 168), 'M2269 176L2052 262Q2066 270 2098 262Q2120 282 2160 264z'); p.fill(rgb(244, 236, 220), 'M2269 176L2378 264Q2330 288 2269 266z');
+  chair(g, 2150, 676, .96); chair(g, 2410, 676, .96, -1);
+}
+/* On a table in front of the camera, for a single photo that starts at x */
+function drawPlant(g, x = 800) { const p = pen(g); g.save(); g.translate(x + 186, 716); p.oval(rgb(40, 22, 10, .35), 16, 58, 104, 13); [-78, 74, -56, 50, -34, 30, -14, 12].forEach((a, i) => { g.save(); g.rotate(a * Math.PI / 180); const l = 168 + (i * 37) % 62; p.fill(i % 2 ? rgb(66, 122, 70) : rgb(46, 98, 56), `M-6 0Q-25-${l * .5} 0-${l}Q25-${l * .5} 6 0z`); p.line(rgb(122, 170, 104), 2.4, `M0-4Q-2-${l * .5} 0-${l * .94}`); g.restore(); }); p.fill(p.across(-60, 60, [0, 168, 82, 52], [.4, 214, 122, 84], [1, 132, 62, 42]), 'M-56-14H56L42 58H-42z'); p.box(p.across(-62, 62, [0, 182, 94, 62], [.4, 230, 140, 100], [1, 146, 72, 50]), -62, -28, 124, 24, 4); g.restore(); }
+function drawTable(g, x = 800) { const p = pen(g); g.fillStyle = p.down(730, PH, [0, 206, 156, 108], [1, 168, 116, 74]); g.fillRect(x, 734, 1200, PH - 734); p.line(rgb(236, 194, 148), 4, `M${x} 735H${x + 1200}`, 'butt'); p.line(rgb(140, 92, 56, .5), 2, `M${x} 758Q${x + 600} 752 ${x + 1200} 760M${x} 782Q${x + 500} 776 ${x + 1200} 784`); }
+function drawCup(g, x = 800) { const p = pen(g); g.save(); g.translate(x + 1010, 702); p.oval(rgb(40, 22, 10, .35), 10, 62, 92, 11); p.line(rgb(212, 212, 208), 15, 'M62-26q46-6 40 34-8 34-52 34'); p.fill(p.across(-64, 64, [0, 220, 220, 216], [.35, 252, 251, 248], [1, 176, 176, 174]), 'M-64-66H64L55 50Q53 64 38 64H-38Q-53 64-55 50z'); p.oval(rgb(232, 231, 227), 0, -66, 64, 15); p.oval(rgb(92, 54, 34), 0, -63, 55, 11); p.oval(rgb(150, 98, 62), -8, -62, 24, 4.5); g.restore(); }
+/* How bright each part really is, in stops around the middle: the sky and the city are far brighter than the terrace. */
+function drawLight(g) { const v = (e) => { const n = Math.round(128 + e * 24); return rgb(n, n, n); }; g.fillStyle = v(2.5); g.fillRect(0, 0, PW, PH); const q = g.createRadialGradient(...SUN, 20, ...SUN, 380); q.addColorStop(0, v(4.2)); q.addColorStop(1, v(2.5)); g.fillStyle = q; g.fillRect(SUN[0] - 380, SUN[1] - 380, 760, 760); const s = g.createLinearGradient(0, HOR, 0, 650); s.addColorStop(0, v(2.5)); s.addColorStop(1, v(1.7)); g.fillStyle = s; g.fillRect(0, HOR, PW, 260); }
+function drawLamps(g) { const p = pen(g); let wire = 'M244 40', bulbs = []; for (let x = 244; x < PW; x += 426) { wire += `Q${x + 213} ${128} ${x + 426} 40`; for (let k = 1; k < 7; k++) { const t = k / 7; bulbs.push([x + 426 * t, 40 + 176 * t * (1 - t)]); } } p.line(rgb(52, 50, 52), 2.5, wire); bulbs.forEach(([x, y]) => { p.box(rgb(52, 50, 52), x - 4, y, 8, 9, 2); p.glow(x, y + 17, 30, 255, 220, 150, .7); p.oval(rgb(255, 242, 206), x, y + 17, 7.5, 9); }); }
+/* Five colleagues. eyes: open, shut, half, away. mouth: smile, grin, flat, talk. turn: -1 to 1 */
+const TEAM = [
+  { name: 'Priya', x: 250, y: 470, s: 1, skin: [176, 118, 82], hair: [38, 28, 28], cut: 'long', top: [198, 74, 92] },
+  { name: 'Tom', x: 432, y: 430, s: 1.06, skin: [240, 200, 172], hair: [150, 92, 50], cut: 'short', top: [70, 104, 140], beard: true },
+  { name: 'Mei', x: 612, y: 486, s: .96, skin: [240, 206, 172], hair: [30, 28, 34], cut: 'bob', top: [240, 236, 226], glasses: true },
+  { name: 'Kofi', x: 794, y: 424, s: 1.07, skin: [106, 70, 50], hair: [26, 22, 22], cut: 'crop', top: [62, 118, 96] },
+  { name: 'Hanna', x: 972, y: 478, s: .98, skin: [246, 212, 190], hair: [226, 184, 112], cut: 'bun', top: [232, 170, 72] },
+];
+const shade = (c, k) => rgb(...c.map((v) => clamp(Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k), 0, 255)));
+function body(g, m) {
+  const p = pen(g); g.save(); g.translate(m.x, m.y); g.scale(m.s, m.s);
+  if (m.cut === 'long') p.fill(shade(m.hair, -.1), 'M-62-70Q-74 10-66 92Q-30 110 0 104Q30 110 66 92Q74 10 62-70z');
+  p.fill(shade(m.top, 0), 'M-112 430Q-116 120-92 92Q-70 70-26 60H26Q70 70 92 92Q116 120 112 430z'); p.fill(shade(m.top, -.16), 'M58 74Q92 84 98 106Q116 130 112 430H74Q86 180 58 74z'); p.line(shade(m.top, -.26), 2.5, 'M-72 330Q-78 210-70 150M72 330Q80 210 70 150');
+  p.fill(shade(m.skin, -.14), 'M-22 14V60Q0 92 22 60V14z'); p.fill(shade(m.top, .22), 'M-28 58Q0 100 28 58L36 64Q0 118-36 64z'); g.restore();
+}
+function head(g, m, f) {
+  const p = pen(g), t = f.turn || 0, dx = t * 11, skin = shade(m.skin, 0), dark = shade(m.skin, -.2), ink = rgb(44, 30, 28); g.save(); g.translate(m.x, m.y); g.scale(m.s, m.s); g.translate(0, 26); g.rotate((f.tilt || 0) * Math.PI / 180); g.translate(0, -26);
+  if (m.cut === 'bun') { p.oval(shade(m.hair, -.08), -t * 8, -112, 27, 24); } if (m.cut === 'bob') p.fill(shade(m.hair, 0), 'M-60-40Q-66-100 0-102Q66-100 60-40L62 18Q40 30 30 18H-30Q-40 30-62 18z'); if (m.cut === 'long' || m.cut === 'bun') p.oval(shade(m.hair, 0), 0, -44, 58, 58);
+  p.oval(dark, -50 + dx * .3, -28, 9, 14); p.oval(dark, 50 + dx * .3, -28, 9, 14);
+  p.fill(skin, 'M-49-40Q-50-92 0-92Q50-92 49-40Q49-4 28 18Q12 32 0 32Q-12 32-28 18Q-49-4-49-40z'); p.fill(shade(m.skin, -.09), 'M24-86Q50-76 49-40Q49-4 28 18Q12 32 0 32Q30 4 34-36Q36-66 24-86z');
+  if (m.beard) p.fill(shade(m.hair, -.05), 'M-49-26Q-46-2-28 20Q-12 36 0 36Q12 36 28 20Q46-2 49-26Q38 2 22-4Q0-12-22-4Q-38 2-49-26z');
+  p.oval(rgb(232, 110, 90, .2), -30 + dx, -10, 11, 7); p.oval(rgb(232, 110, 90, .2), 30 + dx, -10, 11, 7);
+  const hc = shade(m.hair, 0), hl = shade(m.hair, .16);
+  if (m.cut === 'short') { p.fill(hc, 'M-52-38Q-62-106 2-106Q62-104 52-38Q48-62 36-72Q0-62-34-76Q-48-62-52-38z'); p.line(hl, 3, 'M-26-92Q0-100 26-92'); } if (m.cut === 'crop') p.fill(hc, 'M-51-44Q-54-100 0-100Q54-100 51-44Q46-72 32-78Q0-84-32-78Q-46-72-51-44z'); if (m.cut === 'long') { p.fill(hc, 'M-56-20Q-66-104 0-106Q66-104 56-20Q52-60 8-84Q-46-66-56-20z'); p.line(hl, 3, 'M-34-84Q-14-98 8-94'); } if (m.cut === 'bob') { p.fill(hc, 'M-56-24Q-62-102 0-104Q62-102 56-24Q52-48 44-58Q0-50-44-58Q-52-48-56-24z'); p.line(hl, 3, 'M-30-86Q0-96 30-86'); } if (m.cut === 'bun') { p.fill(hc, 'M-54-34Q-60-102 0-102Q60-102 54-34Q44-70 0-76Q-44-70-54-34z'); p.line(hl, 3, 'M-28-86Q0-96 28-86'); }
+  [-20, 20].forEach((ex) => { const x = ex + dx, y = -32; p.line(shade(m.hair, m.cut === 'bun' ? -.35 : -.1), 3.6, `M${x - 10} ${y - 16 - (f.up || 0)}Q${x} ${y - 21 - (f.up || 0)} ${x + 10} ${y - 16 - (f.up || 0)}`);
+    if (f.eyes === 'shut') p.line(ink, 3.2, `M${x - 9} ${y}Q${x} ${y + 6} ${x + 9} ${y}`); else { const h = f.eyes === 'half' ? 3.2 : 7, look = f.eyes === 'away' ? (f.look || 4.5) : t * 2; p.oval(rgb(252, 252, 250), x, y, 10, h); g.save(); g.beginPath(); g.ellipse(x, y, 10, h, 0, 0, 7); g.clip(); p.oval(rgb(62, 42, 34), x + look, y, 5.6); p.oval(rgb(255, 255, 255), x + look + 1.8, y - 2, 1.7); g.restore(); p.line(ink, 2.6, `M${x - 10} ${y - h * .4}Q${x} ${y - h * 1.5} ${x + 10} ${y - h * .4}`); } });
+  if (m.glasses) { p.line(rgb(60, 50, 60), 3, `M${-34 + dx}-32a14 13 0 1 0 28 0a14 13 0 1 0-28 0M${6 + dx}-32a14 13 0 1 0 28 0a14 13 0 1 0-28 0M${-6 + dx}-34h12`); }
+  p.line(shade(m.skin, -.32), 3, `M${dx * 1.4 - 1}-26Q${dx * 1.5 + 6}-14 ${dx * 1.4 - 2}-12`);
+  const mx = dx * 1.1, red = rgb(150, 56, 56); if (f.mouth === 'smile') p.line(red, 3.6, `M${mx - 15} 4Q${mx} 17 ${mx + 15} 4`); if (f.mouth === 'grin') { p.fill(rgb(120, 40, 44), `M${mx - 19} 1Q${mx} 5 ${mx + 19} 1Q${mx + 13} 21 ${mx} 21Q${mx - 13} 21 ${mx - 19} 1z`); p.fill(rgb(255, 254, 250), `M${mx - 16} 2.6Q${mx} 6 ${mx + 16} 2.6Q${mx + 13} 11 ${mx} 11Q${mx - 13} 11 ${mx - 16} 2.6z`); } if (f.mouth === 'flat') p.line(red, 3.4, `M${mx - 11} 8Q${mx} 6 ${mx + 11} 8`); if (f.mouth === 'talk') p.oval(rgb(120, 40, 44), mx, 9, 8, 7);
+  g.restore();
+}
+/* Four photos taken within three seconds. Per photo: the face of each person. bad: what is wrong with it. */
+const F = (eyes, mouth, o = {}) => ({ eyes, mouth, ...o }), SHUT = { bad: 'Eyes shut' }, AWAY = { bad: 'Looks away' };
+const FACES = [
+  [F('open', 'grin', { tilt: -3 }), F('half', 'flat', { bad: 'Blinks' }), F('away', 'smile', { turn: .8, ...AWAY }), F('open', 'smile', { tilt: -4 })],
+  [F('shut', 'smile', SHUT), F('open', 'grin', { tilt: 3 }), F('open', 'smile'), F('open', 'talk', { up: 3, bad: 'Talks' })],
+  [F('open', 'smile'), F('shut', 'flat', SHUT), F('open', 'grin', { tilt: 4 }), F('away', 'flat', { turn: -.8, look: -4.5, ...AWAY })],
+  [F('away', 'talk', { turn: .9, ...AWAY }), F('open', 'grin', { tilt: 2 }), F('shut', 'smile', SHUT), F('open', 'smile', { tilt: -2 })],
+  [F('open', 'smile', { tilt: 4 }), F('away', 'smile', { turn: -.9, look: -4.5, ...AWAY }), F('open', 'grin', { tilt: 5 }), F('shut', 'grin', SHUT)],
+];
+const BEST = [0, 1, 2, 1, 2]; let use = [...BEST], who = 1, before = false, hidden = false; const TOP = () => (innerWidth < 640 ? 0 : 120);
+const back = sheet(1200, 800); { const g = back.getContext('2d'); g.translate(-800, 0); drawFar(g); drawMid(g); }
+function group(g, faces) { g.drawImage(back, 0, 0); TEAM.forEach((m, i) => { body(g, m); head(g, m, FACES[i][faces[i]]); }); }
+function draw() {
+  const now = before ? [0, 0, 0, 0, 0] : use, c = $('#pic'), top = TOP(), H = innerWidth < 640 ? 800 : 640; c.width = 1200; c.height = H; const g = c.getContext('2d'); g.translate(0, -top); group(g, now);
+  $$('.face').forEach((b, i) => { const m = TEAM[i], f = FACES[i][now[i]]; Object.assign(b.style, { left: `${m.x / 12}%`, top: `${(m.y - 36 * m.s - top) / H * 100}%`, width: `${148 * m.s / 12}%` }); b.setAttribute('aria-pressed', i === who && !before); b.setAttribute('aria-label', `${m.name}${f.bad ? `, ${f.bad.toLowerCase()}` : ''}`); b.innerHTML = f.bad ? `<span>${f.bad}</span>` : ''; });
+  $('#before').setAttribute('aria-pressed', before); $$('#row input').forEach((r, i) => { r.checked = i === now[who]; });
+}
+function choices() {
+  const m = TEAM[who]; $('#who').textContent = `Which face for ${m.name}?`;
+  $('#row').innerHTML = FACES[who].map((f, i) => { const no = hidden && who === 3 && i > 1; return `<label class="take"><input type="radio" name="face" value="${i}" ${no ? 'disabled' : ''} aria-label="Photo ${i + 1}: ${no ? 'face hidden' : f.bad || (i === BEST[who] ? 'best' : 'good')}"><canvas width="208" height="208" aria-hidden="true"></canvas><span>${no ? 'Face hidden' : f.bad || (i === BEST[who] ? 'Best' : 'Good')}</span></label>`; }).join('');
+  $$('#row canvas').forEach((c, i) => { const g = c.getContext('2d'), k = 208 / (172 * m.s); g.scale(k, k); g.translate(-(m.x - 86 * m.s), -(m.y - 122 * m.s)); g.drawImage(back, 0, 0); body(g, m); head(g, m, FACES[who][i]); });
+  $$('#row input').forEach((r, i) => { r.onchange = () => { before = false; use[who] = i; again(); draw(); ui.say(`${m.name}: face from photo ${i + 1}`); }; });
+}
+TEAM.forEach((m, i) => { const b = document.createElement('button'); b.className = 'face'; b.type = 'button'; b.onclick = () => { who = i; before = false; choices(); draw(); }; $('#view').append(b); });
+$('#before').onclick = () => { before = !before; draw(); ui.say(before ? 'Photo 1 as it was taken' : 'With the chosen faces'); };
+const again = () => { const b = $('#save'); if (b.disabled) { b.disabled = false; b.textContent = 'Save photo'; } };
+$('#save').onclick = () => { $('#save').disabled = true; $('#save').innerHTML = `${ui.icon('check')}Saved`; ui.toast('Saved as a new photo. The four photos are still there.'); };
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'as-taken') before = true; if (s === 'bad-face-chosen') { who = 2; use[2] = 1; } if (s === 'face-hidden') { hidden = true; who = 3; } choices(); draw(); });
+let wide = innerWidth < 640; addEventListener('resize', () => { if (wide !== innerWidth < 640) { wide = !wide; draw(); } });
+</script>
+
+</body>
+</html>

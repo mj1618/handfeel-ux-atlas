@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual mailbox</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: var(--w, 760px); margin-inline: auto; padding: 40px 24px 72px; display: grid; gap: 28px; }
+main > *, main section > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; } h1:focus, h2:focus { outline: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty { display: none; }
+.g { display: grid; gap: 12px; align-content: start; } .g > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+@media (max-width: 640px) { main { padding: 24px 16px 56px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } }
+/* This option */
+main { --w: 1080px; gap: 20px; }
+.top { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between; }
+.box { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 32px; align-items: start; }
+.ui-tabs { margin-bottom: 4px; }
+.row { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px; align-items: center; width: 100%; padding: 10px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .row:hover { background: var(--wash-1); } .row[aria-current=true] { background: var(--wash-accent); }
+.row b, .row span { display: block; overflow-wrap: anywhere; } .row b { font-weight: var(--fw-strong); } .row.seen b { font-weight: var(--fw-regular); }
+.mini, .envl { position: relative; background: var(--surface); border: 1px solid var(--line-press); border-radius: 3px; } .mini { height: 50px; } .mini::before { content: ""; position: absolute; left: 8px; top: 9px; width: 18px; height: 3px; background: var(--line-press); box-shadow: 0 6px 0 var(--line); } .mini::after, .envl::after { content: ""; position: absolute; top: 6px; right: 6px; width: 11px; height: 14px; background: var(--s, var(--c1)); }
+.mini i { position: absolute; left: 28px; right: 14px; bottom: 9px; height: 9px; background: var(--wash-2); border-radius: 2px; } .big .mini, .mini.big { height: 58px; } .mini.scan { background: var(--surface-2); }
+.envl { min-height: 250px; padding: 20px 22px; display: grid; grid-template-rows: auto 1fr; gap: 28px; box-shadow: var(--shadow); } .envl::after { top: 18px; right: 18px; width: 40px; height: 50px; } .envl .s { font-size: var(--fs-13); line-height: 19px; padding-right: 60px; } .envl .r { justify-self: center; align-self: center; font-size: var(--fs-16); line-height: 24px; padding: 12px 18px; background: var(--surface-2); border-radius: 3px; min-width: 60%; overflow-wrap: anywhere; } .envl .m { position: absolute; left: 22px; bottom: 14px; font-size: var(--fs-13); font-weight: var(--fw-strong); }
+.det { display: grid; gap: 20px; max-width: 660px; } .det > * { min-width: 0; } .det .ui-paper { box-shadow: var(--shadow); display: grid; gap: 12px; } .det .ui-paper h3 { font-size: var(--fs-16); line-height: 24px; }
+.act3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .act3 .ui-btn { height: auto; min-height: 60px; flex-direction: column; gap: 0; padding: 8px; white-space: normal; } .act3 small { font-weight: var(--fw-regular); font-size: var(--fs-13); line-height: 18px; }
+.back { display: none; justify-self: start; } .sum { display: flex; justify-content: space-between; gap: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+@media (max-width: 900px) { .box { grid-template-columns: 320px minmax(0, 1fr); gap: 20px; } }
+@media (max-width: 860px) { .box { grid-template-columns: minmax(0, 1fr); } .box .det { display: none; } .open .det { display: grid; } .open .lst, .open .top { display: none; } .back { display: inline-flex; } .envl { min-height: 230px; padding: 16px 16px 44px; gap: 20px; } .envl .m { left: 16px; } .row { padding: 10px 4px; } }
+@media (max-width: 400px) { .act3 { gap: 8px; } }
+</style>
+</head>
+<body>
+<main id="m">
+<div class="top"><h1 id="h"></h1><p class="q">Priya Raghunathan, Suite 412, 90 Collins Road, Melbourne VIC 3000 <button class="ui-btn ui-btn--link ui-btn--sm" type="button" data-ui-copy="Priya Raghunathan, Suite 412, 90 Collins Road, Melbourne VIC 3000">Copy address</button></p></div>
+<div class="box"><section class="lst"><div class="ui-tabs" role="tablist" aria-label="Mail" id="tabs"><button class="ui-tab" role="tab" aria-controls="list" data-value="new">To decide</button><button class="ui-tab" role="tab" aria-controls="list" data-value="read">Scanned</button><button class="ui-tab" role="tab" aria-controls="list" data-value="gone">Sent or shredded</button></div><div id="list"></div></section>
+<section class="det" id="det" aria-label="Chosen letter"></section></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="fwd"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Forward the paper</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+<div class="ui-dialog__body g" style="gap:20px"><div class="ui-field"><label class="ui-label" for="where">Send to</label><span class="ui-select"><select id="where"><option>Home, 8/220 Harbour Road, Newcastle</option><option>Office, 41 King Street, Newcastle</option></select></span></div>
+<fieldset class="ui-choices" id="more"><legend>In the same envelope</legend><div id="also" class="g" style="gap:8px"></div></fieldset>
+<div class="ui-field"><span class="ui-label" id="sp-l">How fast</span><span class="ui-segment" role="group" aria-labelledby="sp-l" id="speed" style="justify-self:start"><button type="button" aria-pressed="true" data-value="std">3 to 5 days</button><button type="button" aria-pressed="false" data-value="exp">Next day</button></span></div></div>
+<div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" type="button" id="go"></button></div></dialog>
+<script>
+const $ = id => document.getElementById(id), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const D = ui.date, F = D.fromIso, add = (iso, n) => D.iso(D.addDays(F(iso), n));
+const day = (iso, long) => { const d = F(iso), w = D.DAYS[d.getDay()], m = D.MONTHS[d.getMonth()]; return `${long ? w : w.slice(0, 3)} ${d.getDate()} ${long ? m : m.slice(0, 3)}`; };
+const TODAY = D.iso(D.today());
+const ME = ['Priya Raghunathan', 'Suite 412, 90 Collins Road', 'Melbourne VIC 3000'];
+const SEED = [
+  { id: 1, from: 'State Revenue Office', at: 'GPO Box 1641, Melbourne', on: '2026-12-28', s: 'c4', g: 24, m: 'Reply needed', t: 'Land tax: check your details', b: ['You told us that you leave 14 Marlow Street on 11 January.', 'Tell us by Friday 29 January whether you will sell it or let it. If we hear nothing, we count it as let.'], k: 'Reply by Fri 29 Jan' },
+  { id: 2, from: 'Harbour Bank', at: 'PO Box 88, Sydney', on: '2026-12-28', s: 'c1', g: 18, t: 'Your new card is on its way', b: ['The card ending 4471 runs out in January. A new one comes in a separate letter.', 'You do not need to do anything.'], k: 'Nothing to do' },
+  { id: 3, from: 'Okafor and Daughters Solicitors', at: '12 Hunter Street, Newcastle', on: '2026-12-24', s: 'c2', g: 210, big: 1, m: 'Do not bend', t: 'Contract of sale, two copies', b: ['Please sign both copies where marked and send one back.', 'Settlement is planned for Monday 8 February.'], k: 'Sign and send back' },
+  { id: 4, from: 'Bellbird Books', at: '3 Smith Street, Fitzroy', on: '2026-12-23', s: 'c3', g: 46, t: 'Summer catalogue', b: ['Forty new titles for the holidays.', '10% off for members until the end of January.'], k: 'Advertising' },
+  { id: 5, from: 'Fitzroy Dental Clinic', at: '77 Gertrude Street, Fitzroy', on: '2026-12-21', s: 'c5', g: 16, t: 'Time for your check-up', b: ['It has been six months since your last visit.', 'Call 03 5550 0142 or book online.'], k: 'Book a visit', st: 'scan' },
+  { id: 6, from: 'Southern Water', at: 'PO Box 300, Melbourne', on: '2026-12-18', s: 'c1', g: 20, t: 'Final bill for 14 Marlow Street', b: ['Amount due: $84.20 by Monday 18 January.', 'This is the last bill for this address.'], k: 'Pay $84.20 by Mon 18 Jan', st: 'scan' },
+  { id: 7, from: 'Riverside Gym', at: '9 Bridge Road, Richmond', on: '2026-12-15', s: 'c3', g: 14, t: '', b: [], st: 'gone', how: 'Shredded on 16 December' }];
+let mail, tab, cur, speed, rules, timers = [];
+const get = id => mail.find(m => m.id === id), inTab = m => tab === 'new' ? !m.st || m.st === 'work' : tab === 'read' ? m.st === 'scan' : m.st === 'gone', left = m => add(m.on, 30);
+const words = m => m.st === 'work' ? 'Being opened now' : m.st === 'scan' ? m.k : m.st === 'gone' ? m.how : m.wrong ? 'Name not on your account' : 'Came ' + day(m.on);
+function list() { const l = mail.filter(inTab), n = mail.filter(m => !m.st || m.st === 'work').length; $('h').textContent = n ? `${n} letter${n > 1 ? 's' : ''} to decide on` : 'Nothing to decide on';
+  $('list').innerHTML = l.length ? l.map(m => `<button class="row ${m.st ? 'seen' : ''}" type="button" data-id="${m.id}" ${m.id === cur ? 'aria-current="true"' : ''}><span class="mini ${m.big ? 'big' : ''} ${m.st === 'scan' ? 'scan' : ''}" style="--s:var(--${m.s})" aria-hidden="true"><i></i></span><span><b>${esc(m.from)}</b><span class="q">${esc(words(m))}</span></span></button>`).join('') : `<p class="q" style="padding:16px 4px">${tab === 'new' ? 'We write to you when the next letter comes.' : tab === 'read' ? 'Letters we opened for you are kept here.' : 'Nothing sent on or shredded in the last 90 days.'}</p>`; }
+const env = m => `<div class="envl" role="img" aria-label="Photo of the envelope: from ${esc(m.from)}, to ${esc(m.wrong || ME[0])}${m.m ? ', marked ' + m.m : ''}" style="--s:var(--${m.s})"><div class="s">${esc(m.from)}<br>${esc(m.at)}</div><div class="r">${esc(m.wrong || ME[0])}<br>${ME[1]}<br>${ME[2]}</div>${m.m ? `<span class="m">${esc(m.m)}</span>` : ''}</div>`;
+function det() { const m = get(cur), d = $('det'); if (!m) { d.innerHTML = `<div class="ui-empty"><i data-ui-art="done"></i><h3>All done</h3><p>New letters appear here the day they arrive, with a photo of the envelope.</p></div>`; return; }
+  const back = `<button class="ui-btn ui-btn--ghost back" type="button" data-do="back">${ui.icon('chevron-left')}All mail</button>`, info = `<div><h2 tabindex="-1" id="dh">${esc(m.from)}</h2><p class="q">Came ${day(m.on, true)}, ${m.g} g. ${m.st === 'gone' ? esc(m.how) + '.' : `We keep the paper free until ${day(left(m))}.`}</p></div>`;
+  const three = open => `<div class="act3">${open ? `<button class="ui-btn ui-btn--primary" type="button" data-do="open">Open and scan<small>Today, $2.00</small></button>` : `<button class="ui-btn" type="button" data-do="pdf">Download<small>PDF, 1 page</small></button>`}<button class="ui-btn" type="button" data-do="fwd">Forward<small>From $4.50</small></button><button class="ui-btn" type="button" data-do="shred">Shred<small>Free</small></button></div>`;
+  d.innerHTML = back + info + (m.wrong ? env(m) + `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(m.wrong)} is not on your account</p><p>We may only open mail for names you have added.</p></div></div><div class="acts"><button class="ui-btn ui-btn--primary" type="button" data-do="add">Add this name</button><button class="ui-btn" type="button" data-do="return">Send it back</button></div>`
+    : m.st === 'work' ? env(m) + `<p role="status"><span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span> Being opened. We write to you when you can read it, by 3 pm.</p>`
+    : m.st === 'scan' ? `<article class="ui-paper" aria-label="The letter"><p class="q">${esc(m.from)}, ${esc(m.at)}</p><h3>${esc(m.t)}</h3>${m.b.map(x => `<p>${esc(x)}</p>`).join('')}</article>${three(false)}<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="rule" ${rules.has(m.from) ? 'checked' : ''}><span>Always open mail from ${esc(m.from)}</span></label>`
+    : m.st === 'gone' ? env(m) : env(m) + three(true)); }
+const draw = () => { list(); det(); };
+const nextId = () => (mail.find(inTab) || {}).id;
+function choose(id, focus) { cur = id; draw(); if (focus) { $('m').classList.add('open'); if (matchMedia('(max-width: 860px)').matches) { scrollTo(0, 0); $('dh')?.focus(); } else $$('[data-id]').find(x => +x.dataset.id === id)?.focus(); } }
+function after(text, undo) { cur = nextId(); $('m').classList.remove('open'); draw(); $$('[data-id]')[0]?.focus(); ui.settle($('det')); ui.toast(text, undo ? { action: 'Undo', onAction: undo, ms: 10000 } : {}); }
+$('list').addEventListener('click', e => { const r = e.target.closest('[data-id]'); if (r) choose(+r.dataset.id, true); });
+$('list').addEventListener('keydown', e => { const n = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!n) return; const all = $$('[data-id]'), i = all.indexOf(document.activeElement) + n; if (all[i]) { e.preventDefault(); const id = +all[i].dataset.id; cur = id; draw(); $$('[data-id]')[i].focus(); } });
+$('tabs').addEventListener('ui:change', e => { if (tab === e.detail.value) return; tab = e.detail.value; cur = nextId(); draw(); });
+$('det').addEventListener('change', e => { if (e.target.id === 'rule') { const m = get(cur); rules[e.target.checked ? 'add' : 'delete'](m.from); ui.say(e.target.checked ? 'Opened on arrival from now on' : 'We ask you again'); } });
+$('det').addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (!b) return; const m = get(cur), was = { ...m }, undo = () => { Object.assign(m, { st: undefined, how: undefined }, was); tab = m.st === 'scan' ? 'read' : 'new'; $$('[role=tab]').forEach(t => t.setAttribute('aria-selected', t.dataset.value === tab)); cur = m.id; draw(); };
+  switch (b.dataset.do) {
+    case 'back': $('m').classList.remove('open'); $$('[data-id]').find(x => +x.dataset.id === cur)?.focus(); break;
+    case 'open': m.st = 'work'; draw(); $('dh').tabIndex = -1; $('dh').focus({ preventScroll: true }); timers.push(setTimeout(() => { m.st = 'scan'; if (cur === m.id) { tab = 'read'; $$('[role=tab]').forEach(t => t.setAttribute('aria-selected', t.dataset.value === tab)); } draw(); ui.say(`The letter from ${m.from} can be read`); }, 2200)); break;
+    case 'shred': m.st = 'gone'; m.how = 'Will be shredded tonight'; after(`${m.from}: shredded tonight at 6 pm`, undo); break;
+    case 'return': m.st = 'gone'; m.how = 'Goes back to the sender'; after('It goes back to the sender tomorrow', undo); break;
+    case 'add': ui.toast('We asked for their consent. You can open it when they say yes.'); break;
+    case 'pdf': ui.toast('Saved ' + m.t.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.pdf'); break;
+    case 'fwd': { const o = mail.filter(x => x !== m && !x.wrong && x.st !== 'gone' && x.st !== 'work'); $('more').hidden = !o.length; $('also').innerHTML = o.map(x => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${x.id}"><span>${esc(x.from)}</span></label>`).join(''); price(); ui.open('fwd', b); } } });
+const chosen = () => [get(cur), ...$$('#also input:checked').map(i => get(+i.value))];
+const price = () => { const c = chosen(), g = c.reduce((n, x) => n + x.g, 0), p = (g <= 100 ? 4.5 : g <= 250 ? 6.8 : 9.4) + (speed === 'exp' ? 8 : 0); $('go').textContent = `Forward ${c.length === 1 ? 'it' : c.length + ' letters'} for ${ui.money(p)}`; };
+$('also').addEventListener('change', price); $('speed').addEventListener('ui:change', e => { speed = e.detail.value; price(); });
+$('go').onclick = () => { const c = chosen(), old = c.map(x => ({ ...x })); c.forEach(x => { x.st = 'gone'; x.how = `Leaves tomorrow for ${$('where').value.split(',')[0].toLowerCase()}`; }); ui.close('fwd'); after(`${c.length === 1 ? 'It leaves' : c.length + ' letters leave'} tomorrow at 10 am`, () => { c.forEach((x, i) => { delete x.st; delete x.how; Object.assign(x, old[i]); }); cur = c[0].id; tab = c[0].st === 'scan' ? 'read' : 'new'; $$('[role=tab]').forEach(t => t.setAttribute('aria-selected', t.dataset.value === tab)); draw(); }); };
+document.addEventListener('ui:state', () => { const s = ui.state; timers.forEach(clearTimeout); mail = SEED.map(m => ({ ...m })); tab = 'new'; cur = 1; speed = 'std'; rules = new Set(); $('m').classList.remove('open');
+  if (s === 'scanned') { get(1).st = 'scan'; tab = 'read'; $('m').classList.add('open'); } if (s === 'empty') { mail = []; cur = 0; }
+  if (s === 'other-name') { mail.unshift({ id: 9, from: 'City Library', at: '253 Flinders Lane, Melbourne', on: '2026-12-28', s: 'c5', g: 15, wrong: 'Jonathan Whitlam-Bartholomew' }); cur = 9; $('m').classList.add('open'); } if (s === 'letter') $('m').classList.add('open');
+  if (s === 'letter') cur = 3; draw(); queueMicrotask(() => $$('[role=tab]').forEach(t => t.setAttribute('aria-selected', t.dataset.value === tab))); if (s === 'forward') addEventListener('load', () => { cur = 3; det(); $('det').querySelector('[data-do=fwd]').click(); }, { once: true }); });
+</script>
+</body>
+</html>

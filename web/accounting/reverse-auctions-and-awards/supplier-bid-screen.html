@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier bid screen with rank</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 760px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 112px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.wide { max-width: 1080px; }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { line-height: 21px; text-wrap: pretty; }
+.big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-width: 0; }
+.stack--2 { gap: var(--sp-2); } .stack--4 { gap: var(--sp-4); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > :first-child { flex: 1 1 260px; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.line { display: flex; align-items: flex-start; gap: 8px; min-width: 0; } .line .ui-icon { flex: none; margin-top: 1px; }
+.h1.line .ui-icon { margin-top: 6px; }
+.good .ui-icon { color: var(--good); } .bad, .bad .ui-icon { color: var(--bad); } .warn .ui-icon { color: var(--warn); }
+.rows { padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.rows > li { padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
+.box { padding: var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); }
+.foot { color: var(--text-muted); font-size: var(--fs-12); line-height: 18px; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 112px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } .box { padding: var(--sp-4); } .main-btn { width: 100%; } }
+.orders > li { display: flex; justify-content: space-between; gap: var(--sp-4); } .orders .end { flex: none; text-align: right; }
+
+/* ---- this option ---- */
+.wrap { max-width: 640px; }
+.top { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--sp-4); }
+.place { font-size: 48px; line-height: 56px; font-weight: var(--fw-strong); letter-spacing: -.03em; }
+.left { text-align: right; } .left .big.soon { color: var(--bad); }
+.mine { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-2) var(--sp-6); }
+.quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); }
+#bid { font-size: var(--fs-20); font-weight: var(--fw-strong); } .floor { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .floor .ui-control { width: 150px; }
+.ui-btn--xl { width: 100%; }
+@media (max-width: 440px) { .place { font-size: 38px; line-height: 46px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="h2" tabindex="-1">Packaging for 2027, Coastline Homewares</h1>
+  <section class="top"><div class="stack"><p class="ui-muted" id="p-l">Your place</p><p class="place" id="place" role="status"></p></div><div class="left stack"><p class="big" id="time"></p><p class="ui-muted" id="t-l">left</p></div></section>
+  <p class="p" id="news"></p>
+  <div id="msg" hidden></div>
+  <form class="box stack stack--4" id="form" novalidate>
+    <div class="mine"><span>Your price now</span><b class="ui-num ui-strong" id="mine"></b></div>
+    <div class="ui-field"><label class="ui-label" for="bid">New price for everything</label><div class="ui-control ui-control--xl"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num ui-input--xl" id="bid" inputmode="numeric" autocomplete="off" aria-describedby="b-e b-w"></div>
+      <p class="ui-error" id="b-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="quick" role="group" aria-label="Go down by"><button class="ui-btn ui-btn--lg" type="button" data-less="200">− $200</button><button class="ui-btn ui-btn--lg" type="button" data-less="500">− $500</button><button class="ui-btn ui-btn--lg" type="button" data-less="1000">− $1,000</button></div>
+    <p class="p line warn" id="b-w" hidden><i data-ui-icon="alert"></i><span></span></p>
+    <button class="ui-btn ui-btn--primary ui-btn--xl" id="go"></button>
+    <p class="quiet">A bid counts at once and cannot be taken back.</p>
+  </form>
+  <div class="floor" id="floor-row"><label for="floor">Your lowest price, only you see it</label><div class="ui-control ui-control--sm"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num ui-input--sm" id="floor" inputmode="numeric" value="38,500"></div></div>
+  <section class="stack stack--2"><h2 class="h2">Your bids</h2><ul class="rows" id="log"></ul></section>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, S = ui.state;
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3);
+const short = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${MON(d)}`; };
+const day = (s) => { const d = D.fromIso(s); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const plus = (s, n) => D.iso(D.addDays(D.fromIso(s), n));
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+/* Draw a part again and keep the focus where it was. When that control is gone, or with "to", go there or to the heading. */
+const paint = (el, html, to) => {
+  const had = document.activeElement, inside = el.contains(had), id = to || had?.id;
+  el.innerHTML = html;
+  if (inside || to) (id && $(id) || el.querySelector('h1, h2'))?.focus({ preventScroll: !to });
+};
+const text = (el, words) => { if (el.textContent !== words) el.textContent = words; };
+const $$ = (n) => ui.money(n), whole = (n) => ui.money(n).replace(/\.00$/, ''), num = (n) => n.toLocaleString('en-AU');
+/* One tender in every option: packaging for 2027. Price per piece from each bidder, delivery included. */
+const LINES = [{ id: 'small', n: 'Small shipping box', u: 'pieces', q: 24000 }, { id: 'large', n: 'Large shipping box', u: 'pieces', q: 12000 }, { id: 'tape', n: 'Paper tape', u: 'rolls', q: 3600 }, { id: 'tissue', n: 'Tissue paper', u: 'reams', q: 900 }];
+const BIDS = [
+  { id: 'obi', n: 'Obi and Sons Packaging Supplies', s: 'Obi and Sons', days: 6, p: { small: .44, large: .89, tape: 1.95, tissue: 13.9 } },
+  { id: 'north', n: 'Northgate Paper and Board', s: 'Northgate', days: 12, p: { small: .45, large: .84, tape: 2.35, tissue: 12.8 } },
+  { id: 'lark', n: 'Larkfield Packaging', s: 'Larkfield', days: 5, p: { small: .42, large: .88, tape: 2.1, tissue: 14.2 } },
+  { id: 'tandem', n: 'Tandem Cartons', s: 'Tandem', days: 8, max: { small: 15000 }, p: { small: .39, large: .91, tape: 2.6, tissue: 15.1 } },
+];
+const cap = (b, l) => Math.min(l.q, b.max?.[l.id] ?? l.q), cents = (n) => Math.round(n * 100) / 100;
+const total = (b) => cents(LINES.reduce((a, l) => a + l.q * b.p[l.id], 0)), LAST_YEAR = 44200;
+const by = (id) => BIDS.find((b) => b.id === id), clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+/* Turn "who gets how many of what" into one order for each supplier. give = { small: { obi: 24000 } } */
+const orders = (give) => BIDS.map((b) => ({ b, lines: LINES.filter((l) => give[l.id]?.[b.id] > 0).map((l) => ({ l, q: give[l.id][b.id], v: cents(give[l.id][b.id] * b.p[l.id]) })) })).filter((o) => o.lines.length).map((o, i) => ({ ...o, no: `PO-33${String(18 + i)}`, v: cents(o.lines.reduce((a, x) => a + x.v, 0)) }));
+const orderList = (list, done) => `<ul class="rows orders">${list.map((o) => `<li><span class="stack"><b class="ui-strong">${o.b.n}</b><span class="quiet">${o.lines.map((x) => `${x.l.n}, ${num(x.q)} ${x.l.u}`).join('<br>')}</span></span><span class="stack end"><b class="ui-num ui-strong">${$$(o.v)}</b><span class="quiet">${done ? `${o.no}, ${done}` : `Here in ${o.b.days} days`}</span></span></li>`).join('')}</ul>`;
+/* After the award: the orders exist as drafts, nothing has been sent. Sending is a press of its own. */
+const awarded = (el, give, undo) => {
+  const list = orders(give), others = BIDS.length - list.length;
+  el.innerHTML = `<div class="stack"><h1 class="h1 line good" tabindex="-1">${icon('check-circle')}<span>Awarded. ${count(list.length, 'order')} ready to check</span></h1><p class="p">Nothing has been sent yet, neither the orders nor a word to the bidders.</p></div>${orderList(list, 'draft')}<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send ${count(list.length, 'order')}</button><button class="ui-btn ui-btn--lg" id="undo">Undo the award</button></div>`;
+  $('undo').onclick = undo;
+  $('send').onclick = () => {
+    el.innerHTML = `<div class="stack"><h1 class="h1 line good" tabindex="-1">${icon('check-circle')}<span>${count(list.length, 'order')} sent</span></h1><p class="p">${others ? `${count(others, 'bidder')} got a message that we did not choose them.` : 'All four bidders have a part of it.'} Nobody has confirmed yet.</p></div>${orderList(list, 'sent 10:46 am')}`;
+    el.querySelector('h1').focus(); scrollTo(0, 0);
+  };
+};
+
+/* ---- this option ---- */
+const STEP = 200, others = { obi: 40770, north: 40860, tandem: 43230 }, SOON = [['obi', 40500], ['north', 40300], ['obi', 39900], ['north', 39700], ['obi', 39300]];
+let mine = 40980, left = 270, run = 'on', next = 0, wait = 14, ask = 0, log = [['10:52', 40980], ['10:43', 41900], ['10:36', 42800], ['10:31', 43900]];
+const read = (id) => parseInt($(id).value.replace(/[^\d]/g, ''), 10) || 0, place = () => 1 + Object.values(others).filter((v) => v < mine).length, TH = ['', '1st', '2nd', '3rd', '4th'];
+let was = 0, hold = 0; /* the second half of a double press or a double Enter must not bid again */
+const face = () => {
+  const p = place(); text($('place'), run === 'done' ? `${TH[p]} of 4` : `${TH[p]} of 4`); text($('time'), run === 'done' ? 'Closed' : clock(left)); $('time').classList.toggle('soon', run === 'on' && left < 60);
+  text($('t-l'), run === 'done' ? 'at 11:00' : 'left'); text($('p-l'), run === 'done' ? 'You ended' : 'Your place');
+  text($('news'), run === 'done' ? (p === 1 ? 'You had the lowest price. Coastline Homewares decides by Wednesday 30 December, and price is not the only thing they look at.' : 'Coastline Homewares decides by Wednesday 30 December. A higher price can still win.') : p === 1 ? 'You have the lowest price. You only need to bid when somebody goes under it.' : was === 1 ? 'Somebody has just gone under your price.' : 'You see your place, never the prices or names of the others.');
+  was = p === 1 ? 1 : was; text($('mine'), whole(mine));
+};
+const label = () => { const v = read('bid'); text($('go'), ask && ask === v ? `Yes, bid ${whole(v)}` : v ? `Bid ${whole(v)}` : 'Bid'); };
+const quiet = () => { $('b-e').hidden = $('b-w').hidden = true; $('bid').removeAttribute('aria-invalid'); ask = 0; label(); };
+const put = (v) => { ui.write($('bid'), num(v)); quiet(); };
+const list = () => { $('log').innerHTML = log.map(([t, v], i) => `<li class="mine"><span class="${i ? 'ui-muted' : ''}">${t}</span><span class="ui-num">${whole(v)}</span></li>`).join(''); };
+const over = () => { run = 'done'; $('form').hidden = $('floor-row').hidden = true; face(); };
+$('bid').addEventListener('input', quiet);
+$('bid').addEventListener('change', () => { const v = read('bid'); if (v) ui.write($('bid'), num(v)); label(); });
+$('floor').addEventListener('change', () => { const v = read('floor'); if (v) ui.write($('floor'), num(v)); });
+document.querySelector('.quick').addEventListener('click', (e) => { const n = +e.target.closest('button')?.dataset.less; if (n) put(mine - n); });
+$('form').addEventListener('submit', (e) => {
+  e.preventDefault(); if (performance.now() < hold) return; const v = read('bid'), max = mine - STEP;
+  if (!v || v > max) { $('b-e').hidden = false; text($('b-e').querySelector('span'), `Bid ${whole(max)} or less. Each bid is at least ${whole(STEP)} lower.`); $('bid').setAttribute('aria-invalid', 'true'); return $('bid').focus(); }
+  const f = read('floor'), why = f && v < f ? `This is under your lowest price of ${whole(f)}.` : v < mine * .95 ? `This is ${whole(mine - v)} less than your last bid. Is a digit wrong?` : '';
+  if (why && ask !== v) { ask = v; hold = performance.now() + 600; $('b-w').hidden = false; text($('b-w').querySelector('span'), why); ui.say(why); label(); return ui.settle($('go')); }
+  mine = v; hold = performance.now() + 900; log.unshift([`10:${String(60 - Math.ceil(left / 60)).padStart(2, '0')}`, v]); if (left < 120) left = 120;
+  was = 0; put(mine - STEP); list(); face(); ui.settle($('go'), 900); ui.toast(`Bid ${whole(v)} is in. You are ${TH[place()]}`, { kind: 'good' });
+});
+setInterval(() => {
+  if (run !== 'on' || window.hf?.paused) return;
+  left--; if (left <= 0) return over();
+  if (--wait <= 0 && next < SOON.length) { const [b, v] = SOON[next++]; if (v < others[b]) others[b] = v; wait = 24; }
+  face();
+}, 1000);
+const gone = (on) => { $('msg').hidden = !on; $('go').disabled = on; if (on) { $('msg').innerHTML = `<div class="ui-alert ui-alert--bad">${icon('offline')}<div class="ui-alert__body"><p class="ui-alert__title">No connection. Your last bid of ${whole(mine)} counts</p><p>We try again by ourselves. In a hurry, call the buyer: <span class="ui-num">0491 570 156</span>.</p></div><button class="ui-btn ui-btn--sm" id="retry">Try now</button></div>`; $('retry').onclick = () => { run = 'on'; gone(false); face(); $('bid').focus(); }; } };
+if (S === 'first-place') { mine = 40500; log.unshift(['10:55', 40500]); next = 1; wait = 30; }
+if (S === 'last-minute') { left = 40; wait = 99; }
+$('bid').value = num(mine - STEP); label(); list(); face();
+if (S === 'too-high') { $('bid').value = '40,900'; $('form').requestSubmit(); }
+if (S === 'under-your-lowest') { $('bid').value = '38,000'; $('form').requestSubmit(); }
+if (S === 'connection-lost') { run = 'off'; gone(true); }
+if (S === 'closed') { mine = 39100; others.obi = 39300; others.north = 39400; log = [['11:03', 39100], ['10:58', 40300], ...log]; list(); over(); text($('t-l'), 'at 11:05'); }
+</script>
+</body>
+</html>

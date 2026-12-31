@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safety check: who has answered</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { margin: 0; background: var(--surface); }
+  .app { display: grid; grid-template-columns: minmax(0, 1fr) 340px; min-height: 100vh; } .main { padding: 24px 32px 64px; min-width: 0; }
+  .hd { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: start; justify-content: space-between; margin-bottom: 20px; } .hd h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); } .hd p { margin: 4px 0 0; color: var(--text-muted); }
+  .l { margin: 12px 0 0; padding: 0; list-style: none; } .l li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; min-height: 60px; padding: 8px 4px; box-sizing: border-box; border-top: 1px solid var(--line); } .l .end { display: flex; gap: 8px; align-items: center; } .l li > .ui-two small b { color: var(--text); font-weight: var(--fw-regular); } .none { padding: 24px 4px; border-top: 1px solid var(--line); }
+  .side { padding: 24px; background: var(--surface-2); display: grid; justify-items: center; align-content: start; gap: 12px; } .side h2 { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); justify-self: start; }
+  .ph { width: 100%; max-width: 280px; box-sizing: border-box; min-height: 460px; padding: 40px 20px 24px; border: 8px solid var(--strong); border-radius: 36px; background: var(--surface); display: flex; flex-direction: column; gap: 10px; } .ph h3 { margin: 0; font-size: 28px; line-height: 34px; outline: none; } .ph p { margin: 0 0 8px; color: var(--text-muted); } .ph .sp { flex: 1; } .ph .ui-btn { min-height: 56px; font-size: 16px; } .ph textarea { min-height: 80px; }
+  @media (max-width: 859px) { .app { display: block; } .main { padding: 16px 16px 32px; } .hd h1 { font-size: 22px; line-height: 28px; } .hd > .ui-btn { width: 100%; } .l li { grid-template-columns: minmax(0, 1fr); padding: 12px 0; } .l .end .ui-btn { flex: 1; } .side { padding: 24px 16px 40px; } }
+  .solo .main { display: none; } .solo.app { display: block; } .solo .side { min-height: 100vh; box-sizing: border-box; }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <main class="main"><header class="hd"><div><h1>Is everybody safe in Jakarta?</h1><p id="sub"></p></div><button class="ui-btn ui-btn--primary" id="again"></button></header>
+    <div class="ui-figs" role="tablist" aria-label="Answers" id="figs"><button class="ui-fig" role="tab" data-value="help"><b></b><span>Need help</span></button><button class="ui-fig" role="tab" data-value="none"><b></b><span>No answer</span></button><button class="ui-fig" role="tab" data-value="safe"><b></b><span>Safe</span></button></div>
+    <ul class="l" id="list"></ul><p class="ui-small ui-muted">Example data, not a real warning.</p></main>
+  <aside class="side" aria-label="What people get"><h2>What Budi gets on his phone</h2><div class="ph" id="ph"></div></aside>
+</div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const P = [['Lena Fischbach', 'Buyer, away from Melbourne', 'help', 'The street is under water, I cannot leave the hotel', '9:49 am'], ['Rizky Hartono', 'Warehouse', 'help', 'My mother needs her medicine and the road is closed', '9:52 am'], ['Ayu Prasetyo', 'Buyer, away from Melbourne'], ['Budi Santoso', 'Office'], ['Dewi Lestari Kusumawardhani', 'Finance'], ['Agus Wijaya', 'Warehouse'], ['Siti Rahmawati', 'Office'], ['Hendra Gunawan', 'Driver'],
+  ...['Tom Brandvold', 'Putri Maharani', 'Joko Susanto', 'Indah Permata', 'Bayu Nugroho', 'Ratna Sari', 'Eko Prabowo', 'Maya Anggraini', 'Fajar Hidayat', 'Nina Kartika', 'Rudi Setiawan', 'Wulan Puspita', 'Arif Rahman', 'Tika Melati', 'Dimas Pratama', 'Lina Marlina', 'Yusuf Hakim', 'Sri Wahyuni', 'Galih Saputra', 'Citra Dewi', 'Bambang Irawan'].map((n, i) => [n, ['Office', 'Warehouse', 'Finance', 'Sales'][i % 4], 'safe', '', `9:${42 + (i * 3) % 14} am`])].map(([name, job, st = 'none', note = '', at = ''], id) => ({ id, name, job, st, note, at, tel: `+62 812 5550 ${String(1100 + id * 37)}` }));
+if (ui.state === 'just-sent') P.forEach((p) => { p.st = 'none'; p.note = p.at = ''; }); if (ui.state === 'all-safe') P.forEach((p) => { if (p.st !== 'safe') { p.at = '10:20 am'; p.by = 'You spoke to them'; p.note = ''; } p.st = 'safe'; });
+if (ui.state === 'on-the-phone') $('#app').classList.add('solo');
+let show = P.some((p) => p.st === 'help') ? 'help' : P.some((p) => p.st === 'none') ? 'none' : 'safe', touched = false; const n = (s) => P.filter((p) => p.st === s).length;
+function figs() { $$('#figs .ui-fig').forEach((f) => { const v = f.dataset.value, c = n(v); $('b', f).textContent = c; f.classList.toggle('ui-fig--bad', v === 'help' && c > 0); }); const left = n('none'); $('#again').hidden = !left || ui.state === 'just-sent'; $('#again').textContent = `Ask the ${left} without an answer again`; $('#sub').textContent = ui.state === 'just-sent' ? `Sent to ${P.length} people just now` : left ? `Sent to ${P.length} people at 9:41 am, 24 minutes ago` : `All ${P.length} have answered`; }
+function list() {
+  const l = P.filter((p) => p.st === show); $('#list').innerHTML = l.length ? l.map((p) => `<li data-id="${p.id}"><span class="ui-two ui-two--wrap"><span>${p.name}</span><small>${p.note ? `<b>“${esc(p.note)}”</b> <span class="ui-num">${p.at}</span>` : p.st === 'safe' ? `${p.by ?? 'Answered'}, ${p.at}` : `${p.job}, <span class="ui-num">${p.tel}</span>`}</small></span>${p.st === 'safe' ? '' : `<span class="end"><a class="ui-btn ui-btn--sm" href="tel:${p.tel.replace(/ /g, '')}" aria-label="Call ${p.name}"><i data-ui-icon="phone sm"></i>Call</a><button class="ui-btn ui-btn--sm" data-safe aria-label="Mark ${p.name} as safe">Mark as safe</button>${p.st === 'none' ? `<button class="ui-btn ui-btn--sm" data-help aria-label="${p.name} needs help">Needs help</button>` : ''}</span>`}</li>`).join('') : `<li class="none">${{ help: 'Nobody has asked for help', none: 'Everybody has answered', safe: 'Nobody has answered yet' }[show]}</li>`;
+}
+const draw = () => { figs(); list(); };
+$('#figs').addEventListener('ui:change', (e) => { show = e.detail.value; list(); });
+$('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-safe],[data-help]'); if (!b) return; const li = b.closest('li'), p = P[li.dataset.id], old = { ...p }, i = $$('#list li').indexOf(li); p.st = 'safe' in b.dataset ? 'safe' : 'help'; p.at = '10:05 am'; p.note = p.st === 'help' ? 'Told us on the phone' : ''; p.by = 'You spoke to them'; draw(); const nx = $$('#list li')[Math.min(i, $$('#list li').length - 1)]; ($('.ui-btn', nx) ?? $('#figs [aria-selected=true]')).focus({ preventScroll: true }); ui.settle($('#list')); ui.toast(`${p.name}: ${p.st === 'safe' ? 'safe' : 'needs help'}`, { action: 'Undo', onAction() { Object.assign(p, old); draw(); } }); });
+$('#again').onclick = () => { const c = n('none'); ui.toast(`Asked ${c} ${c === 1 ? 'person' : 'people'} again by text and automatic call`, { kind: 'good' }); $('#sub').textContent = `Asked ${c} again just now`; if (!touched && ui.state === 'default') setTimeout(() => answer(5, 'safe', ''), 2500); };
+function answer(id, st, note) { const p = P[id]; if (p.st !== 'none' && id !== 3) return; p.st = st; p.note = note; p.at = '10:06 am'; p.by = 'Answered'; figs(); if (!$('#list').contains(document.activeElement)) list(); ui.say(`${p.name}: ${st === 'safe' ? 'safe' : 'needs help'}`); }
+/* the other side: one question, two big buttons */
+function phone(step, focus) {
+  $('#ph').innerHTML = { ask: '<h3 tabindex="-1">Are you safe?</h3><p>Flooding in Jakarta. Imogen Kerr from Pell & Rowe is asking.</p><span class="sp"></span><button class="ui-btn ui-btn--block" data-go="safe">I am safe</button><button class="ui-btn ui-btn--block" data-go="help">I need help</button>', help: '<h3 tabindex="-1">What do you need?</h3><p>Imogen already knows that you need help.</p><div class="ui-field"><label class="ui-label" for="need">Say it in a few words</label><textarea class="ui-textarea" id="need"></textarea></div><span class="sp"></span><button class="ui-btn ui-btn--block" data-go="sent">Send</button>', safe: '<h3 tabindex="-1">Good. Imogen knows.</h3><p>Stay where you are if it is dry. Do not go to the office today.</p><span class="sp"></span><button class="ui-btn ui-btn--block" data-go="help">I need help after all</button>', sent: '<h3 tabindex="-1">Imogen will call you</h3><p>Keep your phone on and charged. In danger, call the local emergency number first.</p><span class="sp"></span><button class="ui-btn ui-btn--block" data-go="safe">I am safe now</button>' }[step]; if (focus) $('#ph h3').focus({ preventScroll: true }); ui.settle($('#ph'));
+}
+$('#ph').addEventListener('click', (e) => { const g = e.target.closest('[data-go]')?.dataset.go; if (!g) return; touched = true; const t = $('#need')?.value.trim(); phone(g, true); answer(3, g === 'safe' ? 'safe' : 'help', g === 'sent' ? t || '' : ''); });
+phone('ask'); draw(); $(`#figs [data-value="${show}"]`).setAttribute('aria-selected', 'true');
+</script>
+</body>
+</html>

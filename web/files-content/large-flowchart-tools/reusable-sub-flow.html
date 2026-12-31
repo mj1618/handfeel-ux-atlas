@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reusable sub-flow on its own page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html, body { height: 100%; } body { margin: 0; background: var(--surface); display: flex; flex-direction: column; height: 100dvh; min-height: 460px; overflow: hidden; }
+  .top { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding: 10px 20px; border-bottom: 1px solid var(--line); flex: none; } .top h1 { font-size: var(--fs-16); line-height: 24px; margin: 0; min-width: 0; overflow-wrap: anywhere; } .top__gap { flex: 1; }
+  .bd { position: relative; flex: 1; min-height: 0; min-width: 0; overflow: hidden; background: var(--bg); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; } .bd.is-pan { cursor: grabbing; }
+  .bd__in { position: absolute; left: 0; top: 0; transform-origin: 0 0; } .bd__in svg.ln { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
+  .ln path { fill: none; stroke: color-mix(in oklab, var(--text-muted) 70%, var(--bg)); stroke-width: 1.5; stroke-linejoin: round; } .ln path.tip { fill: color-mix(in oklab, var(--text-muted) 70%, var(--bg)); stroke: none; }
+  .ln .is-on path { stroke: var(--accent); stroke-width: 2.25; } .ln .is-on path.tip { fill: var(--accent); stroke: none; } .ln .is-dim path { stroke: var(--line); } .ln .is-dim path.tip { fill: var(--line); }
+  .ln text { font: 500 12px/1 var(--font-ui); fill: var(--text-muted); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--bg); stroke-width: 6px; stroke-linejoin: round; }
+  .bx { position: absolute; left: 0; top: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: center; margin: 0; padding: 4px 10px; font: 500 13px/17px var(--font-ui); color: var(--text); text-align: center; background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; overflow-wrap: anywhere; touch-action: none; }
+  .bx > span { min-width: 0; } .bx:hover { border-color: var(--line-field); } .bx--ask { border-radius: 999px; padding-inline: 16px; background: var(--surface-2); } .bx.is-sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: color-mix(in oklab, var(--accent) 9%, var(--surface)); }
+  .bx.is-dim { color: var(--text-muted); background: var(--bg); border-color: var(--line); font-weight: 400; } .bx:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .fly { position: absolute; z-index: 5; display: flex; align-items: center; gap: 4px; padding: 4px; background: var(--surface-float); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow); cursor: default; max-width: calc(100% - 16px); } .fly > * { flex: none; }
+  .zoom { position: absolute; right: 16px; bottom: 16px; z-index: 4; display: flex; gap: 8px; cursor: default; } .zoom .ui-btn { background: var(--surface-float); }
+  @media (max-width: 640px) { .top { padding: 8px 16px; } .zoom { right: 12px; bottom: 12px; } }
+  body { flex-direction: row; } .side { width: 248px; flex: none; border-right: 1px solid var(--line); padding: 14px 12px; overflow-y: auto; } .side h2 { font-size: 13px; line-height: 20px; font-weight: 600; color: var(--text-muted); margin: 16px 8px 4px; } .side h2:first-child { margin-top: 0; }
+  .go { display: flex; width: 100%; box-sizing: border-box; align-items: center; gap: 8px; border: 0; background: none; color: var(--text); font: 400 14px/20px var(--font-ui); text-align: left; padding: 7px 8px; border-radius: var(--r-md); cursor: pointer; } .go span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .go small { font-size: 13px; color: var(--text-muted); white-space: nowrap; } .go:hover { background: var(--wash-1); } .go[aria-current] { background: var(--wash-accent); font-weight: 600; } .go:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .work { flex: 1; min-width: 0; display: flex; flex-direction: column; } .crumb { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; min-width: 0; } .crumb > .ui-muted { padding: 0 4px; } .crumb .ui-btn { padding-inline: 8px; margin-left: -8px; } .top { min-height: 36px; }
+  .note { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; padding: 8px 20px; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 20px; } .note p { margin: 0; }
+  .bx--sub { flex-direction: column; font-weight: 600; border-color: var(--accent); background: color-mix(in oklab, var(--accent) 7%, var(--surface)); box-shadow: 5px 5px 0 -1px var(--surface), 5px 5px 0 0 var(--accent); } .bx--sub:hover { border-color: var(--accent); background: color-mix(in oklab, var(--accent) 13%, var(--surface)); } .bx--sub small { font: 400 12px/16px var(--font-ui); display: flex; align-items: center; gap: 4px; } .bx--sub small .ui-icon { width: 14px; height: 14px; }
+  .bx--end { border-radius: 999px; background: none; border-style: dashed; cursor: default; font-weight: 600; } .bx--off { color: var(--text-muted); }
+  #bar { flex-wrap: wrap; } #bar input { width: 220px; }
+  @media (max-width: 860px) { .side { display: none; } .work { width: 100%; } .note { padding-inline: 16px; } }
+  @media (max-width: 640px) { .top__gap { display: none; } .crumb { flex: 1 1 auto; } #bar { left: 12px !important; right: 12px; top: auto !important; bottom: 12px; padding: 8px; gap: 8px; } #bar input { width: 100%; flex: 1 1 100%; } #bar .ui-btn { flex: 1; } .has-bar .zoom { display: none; } }
+</style>
+</head>
+<body>
+<nav class="side" id="side" aria-label="Charts"></nav>
+<div class="work"><header class="top"><div class="crumb" id="crumb"></div><span class="top__gap"></span><button class="ui-btn ui-btn--icon" type="button" data-undo disabled aria-label="Undo"><i data-ui-icon="undo"></i></button><button class="ui-btn" type="button" id="make">Make a sub-flow</button></header>
+<div class="note" id="note" hidden><p id="used"></p><button class="ui-btn ui-btn--sm" type="button" id="copy">Make a separate copy</button></div>
+<main class="bd" id="bd" role="group" aria-label="Flowchart. Arrow keys go from box to box, Enter opens a sub-flow or changes a step."><div class="fly" id="bar" data-own hidden></div></main></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, byId = (id) => document.getElementById(id);
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches, narrow = () => innerWidth < 640;
+const around = (l) => { const x = Math.min(...l.map((n) => n.x)), y = Math.min(...l.map((n) => n.y)); return { x, y, w: Math.max(...l.map((n) => n.x + n.w)) - x, h: Math.max(...l.map((n) => n.y + n.h)) - y }; };
+/* ---- A surface with boxes and lines: pan, zoom, drag, and from box to box with the arrow keys ---- */
+function Board(host, o = {}) {
+  host.insertAdjacentHTML('afterbegin', '<div class="bd__in"><div class="bd__under"></div><svg class="ln" aria-hidden="true"></svg><div class="bd__over"></div><div class="bd__boxes"></div></div>');
+  const inner = $('.bd__in', host), svg = $('.ln', host), boxes = $('.bd__boxes', host), under = $('.bd__under', host), over = $('.bd__over', host), els = new Map();
+  const B = { host, under, over, nodes: [], edges: [], sel: new Set(), v: { x: 0, y: 0, k: 1 }, prefer: 'h', here: '', busy: false };
+  const get = B.get = (id) => B.nodes.find((n) => n.id === id);
+  const path = (p) => { let d = `M${p[0][0]} ${p[0][1]}`; for (let i = 1; i < p.length - 1; i++) { const [a, b, c] = [p[i - 1], p[i], p[i + 1]], l1 = Math.hypot(b[0] - a[0], b[1] - a[1]), l2 = Math.hypot(c[0] - b[0], c[1] - b[1]), r = Math.min(8, l1 / 2, l2 / 2); if (!r) continue; d += `L${b[0] - (b[0] - a[0]) / l1 * r} ${b[1] - (b[1] - a[1]) / l1 * r}Q${b[0]} ${b[1]} ${b[0] + (c[0] - b[0]) / l2 * r} ${b[1] + (c[1] - b[1]) / l2 * r}`; } return `${d}L${p.at(-1)[0]} ${p.at(-1)[1]}`; };
+  const route = B.route = (a, b) => {
+    const R = b.x - a.x - a.w, D = b.y - a.y - a.h, L = a.x - b.x - b.w, U = a.y - b.y - b.h, ax = a.x + a.w / 2, ay = a.y + a.h / 2, bx = b.x + b.w / 2, by = b.y + b.h / 2;
+    const h = (s) => { const x1 = s > 0 ? a.x + a.w : a.x, x2 = s > 0 ? b.x : b.x + b.w, m = Math.abs(x2 - x1) > 32 ? x2 - s * 16 : (x1 + x2) / 2; return Math.abs(ay - by) < 1 ? [[x1, ay], [x2, by]] : [[x1, ay], [m, ay], [m, by], [x2, by]]; };
+    const v = (s) => { const y1 = s > 0 ? a.y + a.h : a.y, y2 = s > 0 ? b.y : b.y + b.h, m = Math.abs(y2 - y1) > 44 ? y2 - s * (typeof o.turn === 'function' ? o.turn(b) : o.turn || 22) : (y1 + y2) / 2; return Math.abs(ax - bx) < 1 ? [[ax, y1], [bx, y2]] : [[ax, y1], [ax, m], [bx, m], [bx, y2]]; };
+    const order = B.prefer === 'v' ? [[D, () => v(1)], [R, () => h(1)], [L, () => h(-1)], [U, () => v(-1)]] : [[R, () => h(1)], [D, () => v(1)], [L, () => h(-1)], [U, () => v(-1)]];
+    return (order.find(([room]) => room >= 16) || [0, () => [[ax, ay], [bx, by]]])[1]();
+  };
+  B.lines = () => { const words = []; svg.innerHTML = B.edges.map((e) => { const a = get(e.a), b = get(e.b); if (!a || !b) return ''; const p = (o.route || route)(a, b, e), [q, z] = [p.at(-2), p.at(-1)], l = Math.hypot(z[0] - q[0], z[1] - q[1]) || 1, u = [(z[0] - q[0]) / l, (z[1] - q[1]) / l], m = p.length > 2 ? (Math.abs(p[0][1] - p[1][1]) < 1 ? [p[1][0], (p[1][1] + p[2][1]) / 2] : B.prefer === 'v' && Math.abs(p[2][0] - p[1][0]) > 40 ? [(p[1][0] + p[2][0]) / 2, p[1][1]] : [p[0][0], p[0][1] + (p[1][1] - p[0][1]) * .5]) : o.labelAt ? [p[0][0] + (z[0] - p[0][0]) * o.labelAt(e), p[0][1] + (z[1] - p[0][1]) * o.labelAt(e)] : [(p[0][0] + z[0]) / 2 - u[0] * 3, (p[0][1] + z[1]) / 2 - u[1] * 3], end = o.tip === false ? '' : `<path class="tip" d="M${z[0]} ${z[1]}L${z[0] - u[0] * 8 - u[1] * 4.5} ${z[1] - u[1] * 8 + u[0] * 4.5}L${z[0] - u[0] * 8 + u[1] * 4.5} ${z[1] - u[1] * 8 - u[0] * 4.5}Z"/>`; if (e.label) words.push(`<text x="${m[0]}" y="${m[1]}">${esc(e.label)}</text>`); return `<g class="${o.lineClass ? o.lineClass(e) : ''}"><path d="${path(p)}"/>${end}</g>`; }).join('') + words.join(''); };
+  const put = (n, el) => { el.style.transform = `translate(${n.x}px, ${n.y}px)`; el.style.width = `${n.w}px`; el.style.height = `${n.h}px`; };
+  B.draw = () => {
+    const ids = new Set(B.nodes.map((n) => n.id)); for (const [id, el] of els) if (!ids.has(id)) { el.remove(); els.delete(id); }
+    if (!ids.has(B.here)) B.here = B.nodes[0]?.id || '';
+    B.nodes.forEach((n) => { let el = els.get(n.id); if (!el) { el = document.createElement('button'); el.type = 'button'; el.dataset.id = n.id; els.set(n.id, el); boxes.append(el); } const cls = `bx ${o.look ? o.look(n) : ''} ${B.sel.has(n.id) ? 'is-sel' : ''}`, html = o.html ? o.html(n) : `<span>${esc(n.text)}</span>`; if (el.className !== cls) el.className = cls; if (el._html !== html) { el.innerHTML = html; el._html = html; } el.tabIndex = n.id === B.here ? 0 : -1; if (o.name) el.setAttribute('aria-label', o.name(n)); o.attrs?.(n, el); if (o.pressed !== false) el.setAttribute('aria-pressed', B.sel.has(n.id)); put(n, el); });
+    B.lines(); o.drawn?.(); B.moved();
+  };
+  B.el = (id) => els.get(id);
+  B.moved = () => { const { x, y, k } = B.v; inner.style.transform = `translate(${x}px, ${y}px) scale(${k})`; host.style.setProperty('--k', k); o.view?.(B.v); const p = $('[data-zoom-now]', host); if (p) p.textContent = `${Math.round(k * 100)}%`; };
+  B.screen = (r) => ({ x: r.x * B.v.k + B.v.x, y: r.y * B.v.k + B.v.y, w: r.w * B.v.k, h: r.h * B.v.k });
+  B.point = (cx, cy) => { const r = host.getBoundingClientRect(); return { x: (cx - r.left - B.v.x) / B.v.k, y: (cy - r.top - B.v.y) / B.v.k }; };
+  let run = 0, after = null; const stop = () => { run++; B.busy = false; const f = after; after = null; f?.(); };
+  const tween = (ms, step, end) => { const me = ++run, t0 = performance.now(); if (calm() || !ms || document.hidden) { step(1); after = null; end?.(); return; } B.busy = true; const tick = (t) => { if (me !== run) return; const q = Math.min(1, Math.max(0, (t - t0) / ms)), e = 1 - (1 - q) ** 3; step(e); if (q < 1) requestAnimationFrame(tick); else { B.busy = false; after = null; end?.(); } }; requestAnimationFrame(tick); };
+  B.look = (list, p = {}) => { const r = around(list), i = { t: 24, r: 24, b: 24, l: 24, ...(o.inset?.() || {}), ...p.inset }, W = host.clientWidth - i.l - i.r, H = host.clientHeight - i.t - i.b, k = Math.max(p.min ?? .2, Math.min(p.max ?? 1, W / r.w, H / r.h)); return { k, x: i.l + (r.w * k > W && p.start ? 0 : (W - r.w * k) / 2) - r.x * k, y: i.t + (r.h * k > H && p.start ? 0 : (H - r.h * k) / 2) - r.y * k }; };
+  B.glide = (at, view, ms = 420, end) => { stop(); if (at) after = () => { B.nodes.forEach((n) => { const b = at.get(n.id); if (b) { n.x = b.x; n.y = b.y; } }); B.draw(); }; const from = new Map(B.nodes.map((n) => [n.id, { x: n.x, y: n.y }])), v0 = { ...B.v }; tween(ms, (e) => { if (at) { B.nodes.forEach((n) => { const a = from.get(n.id), b = at.get(n.id); if (!a || !b) return; n.x = a.x + (b.x - a.x) * e; n.y = a.y + (b.y - a.y) * e; const el = els.get(n.id); if (el) put(n, el); }); B.lines(); o.drawn?.(); } if (view) B.v = { x: v0.x + (view.x - v0.x) * e, y: v0.y + (view.y - v0.y) * e, k: v0.k + (view.k - v0.k) * e }; B.moved(); }, end); };
+  B.fit = (list = B.nodes, p = {}, ms = 0) => { if (!list.length) return; const v = B.look(list, p); if (ms) B.glide(null, v, ms); else { stop(); B.v = v; B.moved(); } };
+  B.zoom = (f, cx, cy) => { const r = host.getBoundingClientRect(), px = (cx ?? r.left + r.width / 2) - r.left, py = (cy ?? r.top + r.height / 2) - r.top, k = Math.max(.2, Math.min(2, B.v.k * f)), g = k / B.v.k; stop(); B.v = { k, x: px - (px - B.v.x) * g, y: py - (py - B.v.y) * g }; B.moved(); };
+  B.choose = (ids, more) => { if (!more) B.sel.clear(); ids.forEach((i) => more && B.sel.has(i) ? B.sel.delete(i) : B.sel.add(i)); B.draw(); o.chosen?.(); };
+  B.focus = (id) => { B.here = id; els.forEach((el, i) => { el.tabIndex = i === id ? 0 : -1; }); els.get(id)?.focus({ preventScroll: true }); };
+  B.show = (n) => { const r = B.screen(n), i = { t: 16, r: 16, b: 16, l: 16, ...(o.inset?.() || {}) }, W = host.clientWidth, H = host.clientHeight; let dx = 0, dy = 0; if (r.x < i.l) dx = i.l - r.x; else if (r.x + r.w > W - i.r) dx = W - i.r - r.x - r.w; if (r.y < i.t) dy = i.t - r.y; else if (r.y + r.h > H - i.b) dy = H - i.b - r.y - r.h; if (dx || dy) B.glide(null, { x: B.v.x + dx, y: B.v.y + dy, k: B.v.k }, 180); };
+  B.place = (el, box, side = 'top') => { const r = B.screen(box), W = host.clientWidth, H = host.clientHeight; el.style.visibility = r.x > W || r.y > H || r.x + r.w < 0 || r.y + r.h < 0 ? 'hidden' : ''; const w = el.offsetWidth, h = el.offsetHeight, up = r.y - h - 10, down = r.y + r.h + 10; let y = side === 'top' ? (up >= 8 ? up : down) : (down + h <= H - 8 ? down : up); el.style.left = `${Math.max(8, Math.min(W - w - 8, r.x + r.w / 2 - w / 2))}px`; el.style.top = `${Math.max(8, Math.min(H - h - 8, y))}px`; };
+  /* pointer */
+  const pts = new Map(); let act = null, eat = false;
+  const pinch = () => { const [a, b] = [...pts.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+  host.addEventListener('pointerdown', (e) => {
+    eat = false; if (e.target.closest('[data-own]')) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 2) { act?.cancel?.(); act = { kind: 'pinch', ...pinch() }; host.setPointerCapture(e.pointerId); return; }
+    if (pts.size > 2 || e.button > 1) return; stop();
+    const el = e.target.closest('.bx'), n = el && get(el.dataset.id), own = o.down?.(e, n, B);
+    if (own) { act = { kind: 'own', x: e.clientX, y: e.clientY, ...own }; host.setPointerCapture(e.pointerId); return; }
+    const mine = n && o.move && !e.button && (e.pointerType !== 'touch' || B.sel.has(n.id));
+    act = { kind: mine ? 'move' : 'pan', n, x: e.clientX, y: e.clientY, vx: B.v.x, vy: B.v.y, on: false, touch: e.pointerType === 'touch' };
+  });
+  host.addEventListener('pointermove', (e) => {
+    if (!pts.has(e.pointerId) || !act) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (act.kind === 'pinch') { if (pts.size < 2) return; const p = pinch(); B.v.x += p.x - act.x; B.v.y += p.y - act.y; B.zoom(p.d / (act.d || 1), p.x, p.y); Object.assign(act, p); return; }
+    const dx = e.clientX - act.x, dy = e.clientY - act.y; if (act.kind === 'own') return act.go?.(e, dx, dy);
+    if (!act.on) { if (Math.hypot(dx, dy) < (act.touch ? 8 : 4)) return; act.on = true; try { host.setPointerCapture(e.pointerId); } catch { /* the finger has gone */ } if (act.kind === 'move') { o.before?.(); const l = B.sel.has(act.n.id) ? B.nodes.filter((n) => B.sel.has(n.id)) : [act.n]; act.l = l.map((n) => ({ n, x: n.x, y: n.y })); } else host.classList.add('is-pan'); }
+    if (act.kind === 'pan') { B.v.x = act.vx + dx; B.v.y = act.vy + dy; return B.moved(); }
+    act.l.forEach((q) => { q.n.x = Math.round(q.x + dx / B.v.k); q.n.y = Math.round(q.y + dy / B.v.k); put(q.n, els.get(q.n.id)); }); B.lines(); o.dragging?.(act.l.map((q) => q.n)); o.drawn?.(); B.moved();
+  });
+  const up = (e) => { if (!pts.delete(e.pointerId)) return; host.classList.remove('is-pan'); const a = act; if (pts.size) { if (a?.kind === 'pinch') act = null; return; } act = null; if (!a) return; if (a.kind === 'own') { a.end?.(e); eat = a.eat !== false; return; } if (a.on) { eat = true; if (a.kind === 'move') o.dropped?.(a.l.map((q) => q.n)); } };
+  host.addEventListener('pointerup', up); host.addEventListener('pointercancel', up);
+  host.addEventListener('click', (e) => { if (e.target.closest('[data-own]')) return; if (eat) { eat = false; e.stopPropagation(); return; } const el = e.target.closest('.bx'); if (el) { const n = get(el.dataset.id); B.here = n.id; o.press ? o.press(n, e) : B.choose([n.id], e.shiftKey); } else if (!e.target.closest('button, a, input')) o.empty ? o.empty() : B.sel.size && B.choose([]); });
+  host.addEventListener('dblclick', (e) => { const el = e.target.closest('.bx'); if (el && o.twice) o.twice(get(el.dataset.id)); });
+  host.addEventListener('wheel', (e) => { if (e.target.closest('[data-own]')) return; e.preventDefault(); if (e.ctrlKey || e.metaKey) return B.zoom(Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * .008), e.clientX, e.clientY); stop(); B.v.x -= e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX; B.v.y -= e.shiftKey && !e.deltaX ? 0 : e.deltaY; B.moved(); }, { passive: false });
+  host.addEventListener('scroll', () => { host.scrollTop = host.scrollLeft = 0; });
+  boxes.addEventListener('focusin', (e) => { const n = get(e.target.dataset.id); if (n && e.target.matches(':focus-visible')) { B.focusId = n.id; B.here = n.id; els.forEach((el, i) => { el.tabIndex = i === n.id ? 0 : -1; }); if (!B.busy) B.show(n); } });
+  host.addEventListener('keydown', (e) => {
+    if (e.target.closest('[data-own], input, textarea') || e.ctrlKey || e.metaKey || e.altKey) return; const go = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], n = get(e.target.dataset?.id);
+    if (go && n) { e.preventDefault();
+      if (e.shiftKey && o.move) { o.before?.(true); const l = B.sel.has(n.id) ? B.nodes.filter((q) => B.sel.has(q.id)) : [n]; l.forEach((q) => { q.x += go[0] * 8; q.y += go[1] * 8; }); B.draw(); o.dropped?.(l, true); return B.show(n); }
+      const c = [n.x + n.w / 2, n.y + n.h / 2]; let best = null, low = Infinity; for (const q of B.nodes) { if (q === n) continue; const dx = q.x + q.w / 2 - c[0], dy = q.y + q.h / 2 - c[1], along = dx * go[0] + dy * go[1], side = Math.abs(dx * go[1]) + Math.abs(dy * go[0]); if (along < 8 || side > along * 3) continue; const s = along + side * 2; if (s < low) { low = s; best = q; } } if (best) B.focus(best.id); return; }
+    if (e.key === '+' || e.key === '=') { e.preventDefault(); B.zoom(1.25); } else if (e.key === '-') { e.preventDefault(); B.zoom(.8); } else if (e.key === '0') { e.preventDefault(); (o.fit || B.fit)(); } else if (e.key === 'Escape' && B.sel.size) { B.choose([]); if (n) B.focus(n.id); } else o.key?.(e, n);
+  });
+  host.insertAdjacentHTML('beforeend', `<div class="zoom" data-own><span class="ui-btn-group" role="group" aria-label="Zoom"><button class="ui-btn ui-btn--icon" type="button" data-z="out" aria-label="Zoom out"><i data-ui-icon="minus"></i></button><button class="ui-btn ui-btn--icon" type="button" data-z="in" aria-label="Zoom in"><i data-ui-icon="plus"></i></button></span><button class="ui-btn ui-btn--icon" type="button" data-z="fit" data-ui-tip="Show all"><i data-ui-icon="maximize"></i></button></div>`);
+  $('.zoom', host).addEventListener('click', (e) => { const z = e.target.closest('[data-z]')?.dataset.z; if (z === 'in') B.zoom(1.25); if (z === 'out') B.zoom(.8); if (z === 'fit') (o.fit || B.fit)(B.nodes, {}, 300); });
+  let w = 0; new ResizeObserver(() => { const now = host.clientWidth; if (w && Math.abs(now - w) > 40) (o.resized || o.fit || B.fit)(); w = now; B.moved(); }).observe(host);
+  return B;
+}
+/* ---- Undo and redo ---- */
+const Hist = (read, write) => { const back = [], fwd = [], H = { mark(s) { back.push(s ?? read()); if (back.length > 60) back.shift(); fwd.length = 0; H.show(); }, undo() { if (!back.length) return; fwd.push(read()); write(back.pop()); H.show(); }, redo() { if (!fwd.length) return; back.push(read()); write(fwd.pop()); H.show(); }, show() { $$('[data-undo]').forEach((b) => { b.disabled = !back.length; }); } };
+  document.addEventListener('keydown', (e) => { if (e.target.closest('input, textarea')) return; if (ui.isKey(e, 'mod+shift+z')) { e.preventDefault(); H.redo(); } else if (ui.isKey(e, 'mod+z')) { e.preventDefault(); H.undo(); } }); document.addEventListener('click', (e) => { if (e.target.closest('[data-undo]')) H.undo(); }); return H; };
+document.documentElement.dataset.uiToasts = 'left';
+/* Two charts of an online shop that share two sub-flows. s: step, ?: question, >id: a sub-flow, in and out: where a sub-flow begins and ends */
+const START = { charts: {
+  web: { name: 'Web order', nodes: { a: 'Order comes in', b: 'Check the address', p: '>pay', c: 'Reserve the stock', d: '>ship', e: 'Ask for a review', x: 'Tell the customer' }, links: ['a>b', 'b>p', 'p>c>paid', 'p>x>gone', 'c>d', 'd>e>done'] },
+  phone: { name: 'Phone order', nodes: { a: 'Customer calls', b: 'Write down the order', p: '>pay', d: '>ship', e: 'Call to check it arrived', x: 'Call the customer back' }, links: ['a>b', 'b>p', 'p>d>paid', 'p>x>gone', 'd>e>done'] } },
+  subs: { pay: { name: 'Take the payment', nodes: { in: 'Start', t: 'Charge the card', q: 'Payment went through?', paid: 'Paid', l: 'Email a payment link', w: 'Wait two days', gone: 'Not paid' }, links: ['in>t', 't>q', 'q>paid>Yes', 'q>l>No', 'l>w', 'w>gone'], outs: ['paid', 'gone'] },
+    ship: { name: 'Pack and ship', nodes: { in: 'Start', s: 'Print the packing slip', k: 'Pack the order', q: 'Heavier than 5 kg?', c: 'Book a courier', o: 'Print a post label', done: 'Shipped' }, links: ['in>s', 's>k', 'k>q', 'q>c>Yes', 'q>o>No', 'c>done', 'o>done'], outs: ['done'] } } };
+let D = JSON.parse(JSON.stringify(START)), at = { chart: 'web', sub: '' }, picking = false, serial = 0;
+const host = byId('bd'), barEl = byId('bar'), page = () => at.sub ? D.subs[at.sub] : D.charts[at.chart], subOf = (t) => t[0] === '>' ? t.slice(1) : '', usedIn = (s) => Object.entries(D.charts).filter(([, c]) => Object.values(c.nodes).includes(`>${s}`)), steps = (s) => Object.keys(D.subs[s].nodes).length - 1 - D.subs[s].outs.length, few = (n) => n === 1 ? '1 step' : `${n} steps`;
+const end = (id) => at.sub && (id === 'in' || page().outs.includes(id));
+const B = Board(host, { pressed: false, view: place, resized: () => show(), empty: () => { if (!picking && B.sel.size) { B.sel.clear(); B.draw(); bar(); } },
+  look: (n) => `${n.sub ? 'bx--sub' : end(n.id) ? 'bx--end' : n.text.endsWith('?') ? 'bx--ask' : ''} ${picking && (n.sub) ? 'bx--off' : ''}`, html: (n) => n.sub ? `<span>${esc(n.text)}</span><small>${few(steps(n.sub))}${ui.icon('external', 'sm')}</small>` : `<span>${esc(n.text)}</span>`, name: (n) => n.sub ? `${n.text}, sub-flow with ${few(steps(n.sub))}. Open` : n.text, attrs: (n, el) => picking ? el.setAttribute('aria-pressed', B.sel.has(n.id)) : el.removeAttribute('aria-pressed'),
+  press: (n) => { if (picking) { if (n.sub) return ui.toast('A sub-flow is chosen from single steps here'); B.sel.has(n.id) ? B.sel.delete(n.id) : B.sel.add(n.id); B.draw(); bar(); return; } if (n.sub) return enter(n.sub); if (end(n.id)) return; const same = B.sel.has(n.id); B.sel = new Set(same ? [] : [n.id]); B.draw(); bar(); } });
+const H = Hist(() => JSON.stringify({ D, at }), (s) => { const q = JSON.parse(s); D = q.D; at = q.at; picking = false; B.sel.clear(); show(); });
+/* Boxes in columns by how far they are from the start. A second way out goes one lane further */
+function boxes() {
+  const g = page(), down = narrow(), L = g.links.map((l) => { const [a, b, w = ''] = l.split('>'); return { a, b, label: subOf(g.nodes[a]) ? D.subs[subOf(g.nodes[a])].nodes[w] || '' : w }; }), rank = {}, lane = {}, go = (id, r, ln) => { if ((rank[id] ?? -1) < r) rank[id] = r; else if (lane[id] !== undefined) return; lane[id] = Math.min(lane[id] ?? 9, ln); L.filter((e) => e.a === id).forEach((e, i) => go(e.b, r + 1, ln + i)); };
+  Object.keys(g.nodes).filter((id) => !L.some((e) => e.b === id)).forEach((id, i) => go(id, 0, i));
+  const W = narrow() ? 156 : 148, wide = {}; B.edges = L; B.prefer = down ? 'v' : 'h'; B.nodes = Object.entries(g.nodes).map(([id, t]) => { const s = subOf(t), w = end(id) ? 92 : W; wide[rank[id]] = Math.max(wide[rank[id]] || 0, w); return { id, sub: s, text: s ? D.subs[s].name : t, w, h: s ? 64 : 52 }; });
+  const xs = []; let x = 0; for (let i = 0; wide[i]; i++) { xs[i] = x; x += wide[i] + 66; } B.nodes.forEach((n) => { if (down) { n.x = lane[n.id] * (W + 24) + (W - n.w) / 2; n.y = rank[n.id] * 88 + (64 - n.h) / 2; } else { n.x = xs[rank[n.id]] + (wide[rank[n.id]] - n.w) / 2; n.y = lane[n.id] * 110 + (64 - n.h) / 2; } });
+}
+const btn = (c, d, name, n, cur) => `<button type="button" class="go" data-${c}="${d}" ${cur ? 'aria-current="page"' : ''}><span>${esc(name)}</span>${n ? `<small>${n}</small>` : ''}</button>`;
+function show(ms = 0) {
+  boxes(); B.draw(); const s = at.sub, g = page();
+  byId('side').innerHTML = `<h2>Charts</h2>${Object.entries(D.charts).map(([k, c]) => btn('chart', k, c.name, '', !s && at.chart === k)).join('')}<h2>Sub-flows</h2>${Object.entries(D.subs).map(([k, c]) => btn('sub', k, c.name, `in ${usedIn(k).length === 1 ? '1 chart' : `${usedIn(k).length} charts`}`, s === k)).join('')}`;
+  byId('crumb').innerHTML = s ? `<button class="ui-btn ui-btn--ghost" type="button" id="up">${ui.icon('arrow-left')}${esc(D.charts[at.chart].name)}</button><span class="ui-muted" aria-hidden="true">/</span><h1>${esc(g.name)}</h1>` : narrow() || innerWidth <= 860 ? `<h1 class="ui-sr">${esc(g.name)}</h1><span class="ui-segment" role="group" aria-label="Chart">${Object.entries(D.charts).map(([k, c]) => `<button type="button" aria-pressed="${k === at.chart}" data-chart="${k}">${esc(c.name)}</button>`).join('')}</span>` : `<h1>${esc(g.name)}</h1>`;
+  const u = s ? usedIn(s) : []; byId('note').hidden = !s; byId('make').hidden = !!s; byId('copy').hidden = u.length < 2; if (s) byId('used').innerHTML = u.length > 1 ? `Used in <b>${u.map(([, c]) => esc(c.name)).join('</b> and <b>')}</b>. A change here changes ${u.length === 2 ? 'both' : `all ${u.length}`}.` : `Used only in <b>${esc(u[0]?.[1].name || 'no chart')}</b>.`;
+  host.setAttribute('aria-label', `Flowchart: ${g.name}. Arrow keys go from box to box, Enter opens a sub-flow or changes a step.`); bar(); narrow() ? B.fit(B.nodes, { min: .85, max: 1, start: true, inset: { t: 24, l: 16, r: 16, b: 90 } }, ms) : B.fit(B.nodes, { max: 1.1, inset: { t: 60, b: 60, l: 32, r: 32 } }, ms);
+}
+function enter(s) { const from = at.sub ? '' : s; at.sub = s; picking = false; B.sel.clear(); if (!usedIn(s).some(([k]) => k === at.chart)) at.chart = usedIn(s)[0]?.[0] || at.chart; show(); ui.say(`${D.subs[s].name} is open`); byId('up').focus({ focusVisible: false }); return from; }
+function leave() { const s = at.sub; at.sub = ''; B.sel.clear(); show(); const n = B.nodes.find((q) => q.sub === s); if (n) B.focus(n.id); }
+/* ---- the bar over a step, or over the steps for a new sub-flow ---- */
+function why() { const l = [...B.sel], L = page().links.map((q) => q.split('>')), into = new Set(L.filter(([a, b]) => !B.sel.has(a) && B.sel.has(b)).map(([, b]) => b)), firsts = l.filter((i) => !L.some(([, b]) => b === i)), entries = new Set([...into, ...firsts]); return !l.length ? 'Press the steps that belong together' : entries.size > 1 ? 'These steps are not next to each other' : ''; }
+function bar() {
+  const n = !picking && B.sel.size === 1 && B.get([...B.sel][0]), had = barEl.dataset.k; byId('make').textContent = picking ? 'Cancel' : 'Make a sub-flow'; barEl.hidden = !n && !picking; host.classList.toggle('has-bar', !barEl.hidden); if (barEl.hidden) { barEl.dataset.k = ''; return; }
+  if (picking) { if (had !== 'pick') { barEl.innerHTML = `<span id="tip" role="status" style="font-size:14px;padding:4px 8px;flex:0 1 auto"></span><input class="ui-input ui-input--sm" id="newname" aria-label="Name of the sub-flow" placeholder="Name, such as Check stock" maxlength="40" autocomplete="off"><button class="ui-btn ui-btn--sm ui-btn--primary" type="button" id="do"></button>`; barEl.dataset.k = 'pick'; } const w = why(); byId('tip').textContent = w; byId('tip').hidden = !w; byId('newname').hidden = byId('do').hidden = !!w; byId('do').textContent = `Make it from ${few(B.sel.size)}`; }
+  else if (had !== n.id) { barEl.dataset.k = n.id; barEl.innerHTML = `<input class="ui-input ui-input--sm" id="word" aria-label="Words in this step" maxlength="60" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="more">${ui.icon('plus', 'sm')}Add after</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="del">Delete</button>`; byId('word').value = page().nodes[n.id]; }
+  place();
+}
+function place() { if (typeof B === 'undefined' || barEl.hidden || narrow()) return; const l = B.nodes.filter((n) => B.sel.has(n.id)); if (l.length) B.place(barEl, around(l), 'bottom'); else { const r = around(B.nodes); B.place(barEl, { x: r.x + r.w / 2, y: r.y - 6, w: 0, h: 0 }); } }
+barEl.addEventListener('input', (e) => { if (e.target.id !== 'word') return; const id = [...B.sel][0]; if (!barEl.dataset.was) barEl.dataset.was = JSON.stringify({ D, at }); page().nodes[id] = e.target.value.trim() || 'Step'; B.get(id).text = page().nodes[id]; B.draw(); });
+barEl.addEventListener('change', (e) => { if (e.target.id === 'word' && barEl.dataset.was) { H.mark(barEl.dataset.was); barEl.dataset.was = ''; } });
+barEl.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'newname') { e.preventDefault(); byId('do').click(); } else if ((e.key === 'Enter' || e.key === 'Escape') && e.target.id === 'word') { e.preventDefault(); const id = [...B.sel][0]; e.target.blur(); B.sel.clear(); B.draw(); bar(); B.focus(id); } });
+barEl.addEventListener('click', (e) => {
+  const b = e.target.closest('button'), id = [...B.sel][0], g = page(); if (!b) return;
+  if (b.id === 'more') { H.mark(); const k = `n${++serial}`, i = g.links.findIndex((l) => l.startsWith(`${id}>`)); g.nodes[k] = 'New step'; if (i < 0) g.links.push(`${id}>${k}`); else { const [, to, w] = g.links[i].split('>'); g.links[i] = `${id}>${k}${w ? `>${w}` : ''}`; g.links.push(`${k}>${to}`); } B.sel = new Set([k]); show(); byId('word').focus(); byId('word').select(); }
+  if (b.id === 'del') { H.mark(); const name = g.nodes[id], out = g.links.filter((l) => l.startsWith(`${id}>`)).map((l) => l.split('>')[1]); g.links = g.links.filter((l) => !l.startsWith(`${id}>`)).flatMap((l) => { const [a, to, w] = l.split('>'); return to !== id ? [l] : out.length ? [`${a}>${out[0]}${w ? `>${w}` : ''}`] : []; }); delete g.nodes[id]; B.sel.clear(); show(); B.focus(B.here); ui.toast(`${name} deleted`, { action: 'Undo', onAction: H.undo }); }
+  if (b.id === 'do') { const c = [...B.sel], name = byId('newname').value.trim(); if (!name) { byId('newname').focus(); byId('newname').setAttribute('aria-invalid', 'true'); return ui.toast('Give the sub-flow a name'); } H.mark(); const k = `s${++serial}`, L = g.links.map((l) => l.split('>')), first = c.find((i) => !L.some(([a, to]) => to === i && B.sel.has(a))), outs = [], s = D.subs[k] = { name, nodes: { in: 'Start' }, links: [`in>${first}`], outs }; c.forEach((i) => { s.nodes[i] = g.nodes[i]; }); const box = `b${serial}`, keep = [];
+    L.forEach(([a, to, w]) => { const A = B.sel.has(a), T = B.sel.has(to); if (A && T) s.links.push([a, to, w].filter(Boolean).join('>')); else if (A) { const o = `out${outs.length}`; outs.push(o); s.nodes[o] = outs.length > 1 ? `Done ${outs.length}` : 'Done'; s.links.push(`${a}>${o}${w ? `>${w}` : ''}`); keep.push(`${box}>${to}>${o}`); } else keep.push(T ? [a, box, w].filter(Boolean).join('>') : [a, to, w].filter(Boolean).join('>')); });
+    if (!outs.length) { outs.push('out0'); s.nodes.out0 = 'Done'; c.filter((i) => !L.some(([a]) => a === i)).forEach((i) => s.links.push(`${i}>out0`)); }
+    const nodes = {}; let put = false; Object.entries(g.nodes).forEach(([i, t]) => { if (!B.sel.has(i)) nodes[i] = t; else if (!put) { put = true; nodes[box] = `>${k}`; } }); g.nodes = nodes; g.links = keep; picking = false; B.sel.clear(); show(); B.focus(box); ui.toast(`${name} can now be used in every chart`, { action: 'Undo', onAction: H.undo }); }
+});
+byId('make').onclick = () => { picking = !picking; B.sel.clear(); B.draw(); bar(); if (picking) ui.say('Press the steps that belong together'); };
+byId('copy').onclick = () => { const s = at.sub, k = `c${++serial}`, c = D.charts[at.chart]; H.mark(); D.subs[k] = JSON.parse(JSON.stringify(D.subs[s])); D.subs[k].name = `${D.subs[s].name}, ${c.name.toLowerCase()}`; Object.keys(c.nodes).forEach((i) => { if (c.nodes[i] === `>${s}`) c.nodes[i] = `>${k}`; }); at.sub = k; B.sel.clear(); show(); byId('up').focus({ focusVisible: false }); ui.toast(`${c.name} now has its own copy`, { action: 'Undo', onAction: H.undo }); };
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-chart], [data-sub], #up'); if (!b) return; if (b.id === 'up') return leave(); const k = b.dataset; picking = false; B.sel.clear(); if (k.sub) { const s = k.sub; if (s !== at.sub) enter(s); } else { at = { chart: k.chart, sub: '' }; show(); } $(`[data-${k.sub ? 'sub' : 'chart'}="${k.sub || k.chart}"]`)?.focus(); });
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape' || e.target.closest('input')) return; if (picking) { byId('make').click(); byId('make').focus(); } else if (!B.sel.size && at.sub) leave(); });
+function state(s) { D = JSON.parse(JSON.stringify(START)); at = { chart: 'web', sub: s === 'inside' ? 'pay' : '' }; picking = s === 'choosing'; B.sel = new Set(picking ? ['a', 'b'] : []); barEl.dataset.k = ''; show(); }
+state(ui.state); document.addEventListener('ui:state', () => state(ui.state));
+</script>
+</body>
+</html>

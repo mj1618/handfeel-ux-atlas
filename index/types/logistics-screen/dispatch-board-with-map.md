@@ -98,7 +98,7 @@ A switch between Rounds and Map, the search below it. Rounds has the trouble wit
 - [Next best action cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/do-this-next.md) in To-do cards and insights: Each card names one thing to do, why, and a button that does it.
 - Alternative to [Shipment list with place and arrival](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen/all-loads-with-arrival.md): Every load of the day in one table: where it is, when it arrives, and how late that is.
 - Alternative to [Maintenance request board](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/maintenance-request-board.md) in Property: homes, rents and repairs: Repair requests as cards in four columns, from new to done. Moving one asks who comes.
-- Alternative to [Crisis map with needs and teams](https://mj1618.github.io/handfeel-ux-atlas/index/types/hazard-and-crime-maps/crisis-map.md) in Hazard, air quality and crime maps: Who needs help, who is going, and what nobody is going to yet. Send a team from the map.
+- Alternative to [Taxi dispatch console with map](https://mj1618.github.io/handfeel-ux-atlas/index/types/taxi-and-tow-dispatch/waiting-rides-and-map.md) in Taxi, chauffeur and tow truck dispatch: Waiting rides at the left, the longest wait on top; send one of the nearest cars.
 
 ## Tested by agents, not by people
 

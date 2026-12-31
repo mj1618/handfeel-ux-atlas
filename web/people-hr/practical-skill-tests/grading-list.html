@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grading list: who is ready to test</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 960px; margin: 0 auto; }
+.b { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; } .b i { width: 32px; height: 10px; border-radius: 3px; border: 1px solid var(--line-press); box-sizing: border-box; flex: none; }
+.go { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; } .go .ui-icon { color: var(--text-muted); }
+.sec h2 { margin: 0 0 8px; font-size: var(--fs-16); } .sec h2 span { font-weight: 400; color: var(--text-muted); }
+.rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .rows li { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, 1.3fr) auto; gap: 4px 16px; align-items: center; min-height: 56px; padding: 6px 0; border-bottom: 1px solid var(--line); } .rows .ui-choice { min-width: 0; min-height: 40px; align-items: center; }
+.rows .ui-badge { justify-self: start; } .res { display: flex; gap: 8px; } .res .ui-btn[data-r=pass][aria-pressed=true] { background: color-mix(in oklab, var(--good) 14%, var(--surface)); border-color: var(--good); color: var(--text); } .res .ui-btn[data-r=no][aria-pressed=true] { background: color-mix(in oklab, var(--warn) 16%, var(--surface)); border-color: var(--warn); color: var(--text); }
+.bar { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; padding: 12px 0; background: var(--surface); border-top: 1px solid var(--line); z-index: 2; } .bar p { margin: 0; min-width: 0; }
+@media (max-width: 639px) { .rows li { grid-template-columns: minmax(0, 1fr); padding: 12px 0; } .rows .go, .rows .miss { padding-left: 32px; } .res { padding-left: 0; } .day .go, .day .miss { padding-left: 0; } .res .ui-btn { flex: 1; } #view { padding-bottom: 72px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1"></h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="ui-stack ui-stack--lg" id="view"></div>
+  <div class="bar" id="bar" data-ui-foot><p aria-live="polite" id="sum"></p><button class="ui-btn ui-btn--primary" id="go"></button></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const C = { White: '#f4f2ea', Yellow: '#f0c62e', Orange: '#ea7d24', Green: '#2f8a4c', Blue: '#2b62b5', Brown: '#7a4a2b' }, NEXT = { White: 'Yellow', Yellow: 'Orange', Orange: 'Green', Green: 'Blue', Blue: 'Brown' }; // belts have fixed colours in every theme
+const DATA = () => [['Maya Okafor', 'Green', ''], ['Leo Brandt', 'Green', ''], ['Sofia Marchetti', 'Orange', ''], ['Arjun Patel', 'Yellow', ''], ['Christabel Oluwaseun-Whittaker', 'Yellow', ''], ['Finn Gallagher', 'White', ''], ['Hana Suzuki', 'Blue', '2 more classes, done by 6 January'], ['Oscar Nilsson', 'Orange', '1 skill: three-step sparring'], ['Ruby Tan', 'White', '3 more classes, done by 13 January'], ['Ben Adeyemi', 'Green', '2 more months'], ['Clara Weiss', 'Yellow', '9 more classes and 3 skills'], ['Tom Fairley', 'White', 'Started 7 December']].map(([n, b, miss], i) => ({ n, b, miss, g: i < 6 ? 0 : i < 9 ? 1 : 2, on: i < 6, r: '' }));
+let D, step;
+const belt = (b) => `<span class="b"><i style="background:${C[b]}"></i>${b}</span>`, go = (d) => `<span class="go">${belt(d.b)}${ui.icon('arrow-right', 'sm')}${belt(NEXT[d.b])}</span>`;
+const count = (f) => D.filter(f).length;
+function draw() {
+  const ready = count((d) => d.g === 0);
+  if (step === 'pick') {
+    $('#h').textContent = ready ? `${ready} students are ready to test` : 'Nobody is ready to test yet'; $('#lead').textContent = 'Next test: Sat 23 January 2027, 10 am';
+    $('#view').innerHTML = [['Ready', 'classes, time and skills done'], ['Nearly, could make it by then', ''], ['Not this time', '']].map(([h, s], g) => { const a = D.map((d, i) => [d, i]).filter(([d]) => d.g === g); return a.length ? `<section class="sec"><h2>${h}${s ? ` <span>${s}</span>` : ''}</h2><ul class="rows">${a.map(([d, i]) => `<li><label class="ui-choice"><input class="ui-check" type="checkbox" data-i="${i}" ${d.on ? 'checked' : ''}><span>${d.n}</span></label>${go(d)}<span class="miss ui-small ui-muted">${d.miss}</span></li>`).join('')}</ul></section>` : ''; }).join('');
+  } else {
+    const a = D.map((d, i) => [d, i]).filter(([d]) => d.on), day = step === 'day';
+    $('#h').textContent = step === 'invited' ? `${a.length} invited for Sat 23 January` : step === 'day' ? 'Test today: who passed?' : `${count((d) => d.on && d.r === 'pass')} new belts`;
+    $('#lead').textContent = step === 'invited' ? 'Families got the time and what to bring.' : day ? 'Sat 23 January 2027. Mark each one after the test.' : 'Families have the result. The new belts are in the students’ records.';
+    const need = {}; a.forEach(([d]) => { need[NEXT[d.b]] = (need[NEXT[d.b]] || 0) + 1; });
+    $('#view').innerHTML = (step === 'invited' ? `<section class="sec"><h2>Belts to bring</h2><p class="ui-row ui-row--wrap" style="gap:8px 24px;margin:0">${Object.entries(need).map(([b, n]) => `<span class="b"><b>${n}</b>${belt(b)}</span>`).join('')}</p></section>` : '') + `<ul class="rows ${day ? 'day' : 'day'}">${a.map(([d, i]) => `<li><span id="s${i}">${d.n}</span>${go(d)}<span class="miss ui-small ui-muted">${step === 'done' ? (d.r === 'pass' ? '' : 'Stays, tests again on 24 April') : step === 'invited' ? 'No answer yet' : d.miss}</span>${day ? `<span class="res" role="group" aria-labelledby="s${i}"><button class="ui-btn" data-r="pass" data-i="${i}" aria-pressed="${d.r === 'pass'}">Passed</button><button class="ui-btn" data-r="no" data-i="${i}" aria-pressed="${d.r === 'no'}">Not yet</button></span>` : step === 'done' ? `<span class="ui-badge ${d.r === 'pass' ? 'ui-badge--good' : ''}">${d.r === 'pass' ? 'Passed' : 'Not yet'}</span>` : '<span></span>'}</li>`).join('')}</ul>`;
+  }
+  bar();
+}
+function bar() {
+  const n = count((d) => d.on), m = count((d) => d.on && d.r), early = count((d) => d.on && d.g), g = $('#go'); $('#bar').hidden = step === 'done';
+  g.disabled = step === 'pick' ? !n : false;
+  g.textContent = step === 'pick' ? (n ? `Invite ${n}` : 'Invite') : step === 'invited' ? 'Open the test day' : 'Give out belts';
+  $('#sum').textContent = step === 'pick' ? (n ? `${n} chosen${early ? `, ${early} not ready yet` : ''}` : 'Nobody chosen') : step === 'invited' ? '' : `${m} of ${n} marked`;
+}
+document.addEventListener('change', (e) => { if (e.target.dataset.i) { D[e.target.dataset.i].on = e.target.checked; bar(); } });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.r) { const d = D[b.dataset.i]; d.r = d.r === b.dataset.r ? '' : b.dataset.r; $$(`[data-i="${b.dataset.i}"][data-r]`).forEach((x) => x.setAttribute('aria-pressed', x.dataset.r === d.r)); bar(); }
+  if (b.id === 'go') { if (step === 'day') { const k = D.findIndex((d) => d.on && !d.r); if (k >= 0) { ui.toast(`Not marked yet: ${D[k].n}`, { kind: 'warn' }); $(`[data-i="${k}"]`).focus(); return; } }
+    const was = step; step = { pick: 'invited', invited: 'day', day: 'done' }[step]; draw(); ui.settle($('#bar')); window.scrollTo(0, 0); $('#h').focus(); if (was !== 'invited') ui.toast(was === 'pick' ? `${count((d) => d.on)} invitations sent` : 'New belts saved', { kind: 'good', action: 'Undo', ms: 10000, onAction: () => { step = was; draw(); } }); } });
+document.addEventListener('ui:state', () => { const s = ui.state; D = DATA(); step = { invited: 'invited', 'test-day': 'day', results: 'done' }[s] || 'pick'; if (s === 'nobody-ready') { D = D.filter((d) => d.g); } if (s === 'test-day') { D[0].r = 'pass'; D[1].r = 'pass'; } if (s === 'results') D.forEach((d, i) => { d.r = i === 3 ? 'no' : 'pass'; }); draw(); });
+</script>
+</body>
+</html>

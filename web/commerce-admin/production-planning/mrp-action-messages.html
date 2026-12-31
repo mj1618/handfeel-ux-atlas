@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-01-11">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Material requirements planning</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset, legend { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; } [hidden] { display: none !important; } p { text-wrap: pretty; }
+.wrap { max-width: 1040px; margin-inline: auto; padding: 40px 32px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-content: start; }
+.head { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; } .head > div { min-width: 0; flex: 1 1 320px; } .head h1, .h1 { font-size: 28px; line-height: 36px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; } .head p { margin-top: 4px; color: var(--text-muted); }
+.eg { color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 48px; gap: 20px; } .head h1, .h1 { font-size: 24px; line-height: 32px; } .head > .ui-btn { width: 100%; } }
+.late { display: grid; gap: 12px; padding: 20px; border: 1px solid var(--bad); border-radius: var(--r-lg); } .late h2 { font-size: var(--fs-20); line-height: 28px; } .late p { margin-top: 4px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.top { display: grid; grid-template-columns: 28px minmax(0, 1fr) 120px 36px; gap: 12px; align-items: center; } .row { border-top: 1px solid var(--line); } .row:last-child { border-bottom: 1px solid var(--line); } .row > .top { min-height: 68px; padding-block: 10px; } .row b { font-weight: var(--fw-strong); } .row small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.cap { color: var(--text-muted); font-size: var(--fs-13); padding-bottom: 8px; } .by { text-align: right; white-space: nowrap; } .by.is-now { font-weight: var(--fw-strong); color: var(--bad); }
+.why { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 48px; padding: 4px 48px 24px 40px; } .why table { border-collapse: collapse; width: 100%; align-self: start; } .why :is(th, td) { padding: 6px 0; text-align: left; font-weight: var(--fw-regular); } .why td { text-align: right; } .why tr:last-child > * { border-top: 1px solid var(--line-press); font-weight: var(--fw-strong); } .amt { display: grid; gap: 12px; justify-items: start; align-content: start; } .amt .ui-input { width: 120px; }
+@media (max-width: 640px) { .top { grid-template-columns: 28px minmax(0, 1fr) 40px; } .top .by { grid-column: 2; text-align: left; grid-row: 2; margin-top: -8px; } .top .ui-btn--icon { grid-column: 3; grid-row: 1 / span 2; } .cap { display: none; } .why { grid-template-columns: minmax(0, 1fr); padding: 4px 0 24px 40px; } .late { padding: 16px; } .late .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="ui-alert ui-alert--warn" id="old" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Last night’s plan did not run</p><p>These lines are from Friday 8 January. Stock has changed since.</p></div><button class="ui-btn ui-btn--sm" id="run">Plan again now</button></div>
+<header class="head"><div><h1 id="h" tabindex="-1" aria-live="polite"></h1><p id="p"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></header>
+<section class="late" id="late" aria-labelledby="lh"><div><h2 id="lh">14 control boxes come 3 days too late</h2><p>Desk order 321 starts Mon 18 Jan. Ordered today, they are here Thu 21 Jan.</p></div><div class="acts"><button class="ui-btn" data-fix="Express ordered: 14 control boxes, here Fri 15 Jan">Pay $45 for express, here Fri 15 Jan</button><button class="ui-btn" data-fix="Order 321 now starts Fri 22 Jan, and 14 control boxes are ordered">Start order 321 on Fri 22 Jan</button></div></section>
+<section id="box"><div class="top cap" aria-hidden="true"><span></span><span>What to do</span><span class="by">Last day</span><span></span></div><ul id="list"></ul></section>
+<div class="ui-empty" id="none" hidden><i data-ui-art="done"></i><h3>Every order has its parts</h3><p>Nothing to order, make or change until 29 January.</p></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), num = (n) => String(n).replace('-', '\u2212'), day = (iso) => { const d = ui.date.fromIso(iso); return ui.date.iso(ui.date.today()) === iso ? 'Today' : `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const ALL = [
+  { id: 'motor', verb: 'Order', n: 30, name: 'desk motors', why: 'Desk order 318 is 30 short on Mon 25 Jan', by: '2027-01-11', calc: [['In stock', 98], ['Order 321, Mon 18 Jan', -48], ['Order 318, Mon 25 Jan', -80]], from: 'Voltis Drive, takes 14 days', pack: 10, price: 62 },
+  { id: 'tray', verb: 'Order', n: 40, name: 'cable trays', why: 'Desk order 318 is 34 short on Mon 25 Jan', by: '2027-01-13', calc: [['In stock', 30], ['Order 321, Mon 18 Jan', -24], ['Order 318, Mon 25 Jan', -40]], from: 'Brandt Fixings, takes 12 days', pack: 20, price: 7.5 },
+  { id: 'top', verb: 'Bring forward', n: 40, name: 'oak desktops', why: 'They come Thu 28 Jan; order 318 needs them Mon 25 Jan', by: '2027-01-13', calc: [['In stock', 24], ['Order 321, Mon 18 Jan', -24], ['Order 318, Mon 25 Jan', -40]], say: 'Asks Tamar Timber to deliver on Fri 22 Jan. They usually answer within a day.' },
+  { id: 'white', verb: 'Cancel', n: 20, name: 'white desktops', why: 'Order 322 was cancelled and nothing else needs them', by: '2027-01-15', calc: [['In stock', 6], ['On the way, Tue 19 Jan', 20], ['Needed', 0]], say: 'Tamar Timber sends them on Fri 15 Jan. Until then, cancelling is free.' },
+  { id: 'frame', verb: 'Make', n: 34, name: 'steel frames', why: 'Desk order 318 is 34 short on Mon 25 Jan', by: '2027-01-18', calc: [['In stock', 30], ['Order 321, Mon 18 Jan', -24], ['Order 318, Mon 25 Jan', -40]], from: 'Our welding bay, takes 7 days', pack: 1 },
+];
+let items = ALL.map((m) => ({ ...m, on: true })), late = true, open = '';
+const orig = Object.fromEntries(ALL.map((m) => [m.id, m.n])), left = (m) => m.calc.reduce((t, c) => t + c[1], 0);
+const row = (m) => `<li class="row" data-id="${m.id}"><div class="top"><input class="ui-check" type="checkbox" ${m.on ? 'checked' : ''} aria-label="${m.verb} ${m.n} ${m.name}"><div><b data-t>${m.verb} ${m.n} ${m.name}</b><small>${m.why}</small></div><span class="by ${m.by === '2027-01-11' ? 'is-now' : ''}">${day(m.by)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-open aria-expanded="${open === m.id}" aria-label="Why ${m.name}">${ui.icon(open === m.id ? 'chevron-up' : 'chevron-down')}</button></div>${open === m.id ? why(m) : ''}</li>`;
+const why = (m) => `<div class="why"><table>${m.calc.map((c) => `<tr><th scope="row">${c[0]}</th><td class="ui-num">${num(c[1])}</td></tr>`).join('')}<tr><th scope="row">${left(m) < 0 ? 'Short' : 'Too many'}</th><td class="ui-num">${Math.abs(left(m))}</td></tr></table><div class="amt">${m.from ? `<div class="ui-field"><label class="ui-label" for="q">${m.verb}</label><input class="ui-input ui-input--num" id="q" inputmode="numeric" value="${m.n}" aria-describedby="qh"><p class="ui-help" id="qh"></p></div>` : `<p>${m.say}</p>`}<button class="ui-btn ui-btn--sm" data-skip>Leave it for today</button></div></div>`;
+function help(m) { const h = $('qh'); if (!h) return; const miss = -left(m) - m.n; h.textContent = miss > 0 ? `${miss} would still be missing. ${m.from}.` : `${m.from}${m.pack > 1 ? `, sold in packs of ${m.pack}` : ''}.${m.price ? ` ${ui.money(m.n * m.price)}` : ''}`; }
+function tally() {
+  const k = items.filter((m) => m.on).length, n = items.length;
+  $('h').textContent = late ? (n ? `1 part is late, ${n} ${n === 1 ? 'line is' : 'lines are'} still in time` : '1 part is late') : n ? `${n} ${n === 1 ? 'line' : 'lines'} to confirm, all in time` : 'All parts are planned';
+  $('p').textContent = n ? 'For the desk orders that start before 29 January.' : ''; $('go').hidden = !n; const t = k ? `Confirm ${k}` : 'Nothing ticked'; if ($('go').textContent !== t) $('go').textContent = t; $('go').disabled = !k;
+}
+function draw() { $('list').innerHTML = items.map(row).join(''); $('late').hidden = !late; $('box').hidden = !items.length; $('none').hidden = late || items.length > 0; tally(); const m = items.find((x) => x.id === open); if (m) help(m); }
+const at = (e) => items.find((m) => m.id === e.target.closest('[data-id]')?.dataset.id);
+$('list').addEventListener('change', (e) => { const m = at(e); if (e.target.type === 'checkbox') { m.on = e.target.checked; tally(); } else if (e.target.id === 'q') { const v = Math.max(0, parseInt(e.target.value, 10) || 0); m.n = v ? Math.ceil(v / m.pack) * m.pack : orig[m.id]; ui.write(e.target, String(m.n)); e.target.closest('.row').querySelector('[data-t]').textContent = `${m.verb} ${m.n} ${m.name}`; help(m); } });
+$('list').addEventListener('click', (e) => { const m = at(e); if (e.target.closest('[data-open]')) { open = open === m.id ? '' : m.id; draw(); $('list').querySelector(`[data-id=${m.id}] [data-open]`).focus(); } if (e.target.closest('[data-skip]')) step(() => { items = items.filter((x) => x !== m); }, `${m.name[0].toUpperCase() + m.name.slice(1)} come back in tomorrow’s plan`); });
+function step(fn, text) { const was = { items: items.map((m) => ({ ...m })), late, open }; fn(); open = ''; draw(); $('h').focus({ preventScroll: true }); ui.settle($('list')); ui.toast(text, { kind: 'good', ms: 10000, action: 'Undo', onAction() { items = was.items; late = was.late; open = was.open; draw(); $('h').focus(); } }); }
+$('go').onclick = () => { const done = items.filter((m) => m.on), c = (v) => done.filter((m) => v.includes(m.verb)).length, a = c(['Order']), b = c(['Make']), d = c(['Bring forward', 'Cancel']); step(() => { items = items.filter((m) => !m.on); }, [a && `${a} ordered`, b && `${b} production order made`, d && `${d} ${d === 1 ? 'change' : 'changes'} sent to the supplier`].filter(Boolean).join(', ')); };
+$('late').onclick = (e) => { const f = e.target.closest('[data-fix]'); if (f) step(() => { late = false; }, f.dataset.fix); };
+$('run').onclick = () => { $('run').setAttribute('aria-busy', 'true'); setTimeout(() => { $('old').hidden = true; ui.toast('Planned again with today’s stock. Nothing changed.', { kind: 'good' }); $('h').focus(); }, 1200); };
+if (ui.state === 'why') open = 'motor'; if (ui.state === 'clear') { items = []; late = false; } if (ui.state === 'old-plan') $('old').hidden = false; draw();
+</script>
+</body>
+</html>

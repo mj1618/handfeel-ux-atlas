@@ -78,3 +78,4 @@ The tape runs from edge to edge. The still strip becomes two columns.
 - [Watchlist with live prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers/watchlist.md): Your own list of prices. Press a change to see percent, money or what you have gained.
 - [Carousels and scrolling shelves](https://mj1618.github.io/handfeel-ux-atlas/index/types/carousels.md): Show several things in the space of one, and make clear that there are more.
 - Alternative to [Market overview by sector](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers/market-overview.md): No name needed: indexes on top, sectors as blocks, then the biggest rises and falls.
+- Alternative to [News read aloud](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-tracking/news-read-aloud.md) in Company and competitor tracking: Press Listen and the headlines on your shares are read to you, one after the other.

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report cards for the whole group</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-5); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.nm { font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { max-width: 1120px; }
+.fill { display: grid; gap: 2px; justify-items: start; } .fill { gap: 6px; padding-bottom: 6px; }
+th { vertical-align: bottom; } td .cell { justify-content: space-between; width: 100%; max-width: 168px; font-weight: var(--fw-regular); } td .cell.blank { color: var(--text-muted); border-style: dashed; } td .cell.odd { font-weight: var(--fw-strong); }
+.pet { display: flex; align-items: center; gap: 10px; min-width: 0; } .pet > .ui-icon { flex: none; color: var(--text-muted); }
+.all { display: none; }
+@media (max-width: 860px) {
+  html { --bar-bottom: 76px; } .wrap { padding-bottom: 110px; } .go { position: fixed; z-index: 5; inset: auto 0 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line-press); background: var(--surface); } .go .ui-btn { width: 100%; justify-content: center; height: 48px; }
+  .all { display: flex; flex-wrap: wrap; gap: 8px; } .all .ui-btn { flex: 1 1 auto; justify-content: center; }
+  table, tbody { display: block; } thead { display: none; } tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 14px 0; border-bottom: 1px solid var(--line); } tbody td { display: block; padding: 0 !important; border: 0 !important; height: auto !important; min-width: 0; } tbody td:nth-child(1) { grid-column: 1; } tbody td:nth-child(6) { grid-column: 2; grid-row: 1; justify-self: end; align-self: center; } td .cell { max-width: none; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1" id="h" tabindex="-1" aria-live="polite"></h1><p class="quiet" id="sub"></p></div><div class="go" data-ui-foot><button class="ui-btn ui-btn--primary" id="send"></button></div></header>
+  <div class="all" id="all" role="group" aria-label="Fill the empty ones"></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--roomy" id="table"><thead><tr id="hd"></tr></thead><tbody id="rows"></tbody></table></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="menu" popover></div>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, S = ui.state;
+const day = (n) => D.addDays(D.today(), n), wd = (n) => D.DAYS[day(n).getDay()].slice(0, 3), dm = (n) => `${day(n).getDate()} ${D.MONTHS[day(n).getMonth()].slice(0, 3)}`, wdm = (n) => `${wd(n)} ${dm(n)}`;
+const off = (iso) => Math.round((D.fromIso(iso) - D.today()) / 864e5), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const DOG = '<path d="M5.5 6.5C4 5 2.5 6 2.5 8.5S4 12 5.2 11M14.5 6.5c1.5-1.500 3-.5 3 2s-1.500 3.500-2.700 2.500M5.500 6.500C6.700 4.600 8.200 4 10 4s3.300.6 4.500 2.500c.6 2 .7 3.500.3 5-.6 2.700-2.300 4.500-4.800 4.500s-4.200-1.800-4.800-4.500c-.4-1.500-.3-3 .3-5Z"/><path d="M8 9v.01M12 9v.01M8.900 12h2.200L10 13.100Z"/>', CAT = '<path d="M4 9V3.500L7.500 6a8 8 0 0 1 5 0L16 3.500V9c.6 4-2 7-6 7s-6.600-3-6-7Z"/><path d="M7.500 9.500v.01M12.500 9.500v.01M9.200 12h1.600L10 12.800ZM2 11.500l3 .3M18 11.500l-3 .3"/>';
+const face = (cat) => `<svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${cat ? CAT : DOG}</svg>`;
+/* ---- this option ---- */
+const COLS = { mood: ['Mood', ['Happy', 'Playful', 'Calm', 'Tired', 'Unsure'], 'Happy'], play: ['Played', ['With the group', 'With one friend', 'Alone with us', 'Rested'], 'With the group'], ate: ['Lunch', ['Ate all', 'Ate some', 'Ate nothing', 'Brought none'], 'Ate all'], photo: ['Photo', ['Ball in the yard', 'At the pool', 'Asleep', 'Group picture'], 'Group picture'] };
+/* collected first stands on top */
+const dogs = [['Tilly', 'Cavoodle', '3:30 pm', 'Ellen', { mood: 'Playful', photo: 'At the pool' }], ['Banjo', 'Beagle', '4:00 pm', 'Harriet', { ate: 'Ate nothing' }], ['Biscuit', 'Labrador', '4:15 pm', 'Imogen', { photo: 'Ball in the yard' }], ['Moss', 'Border Collie', '4:30 pm', 'Walter', {}], ['Captain Fluffington the Third', 'Pomeranian', '5:00 pm', 'Tobias', { play: 'With one friend' }], ['Hugo', 'Boxer', '5:15 pm', 'Malik', {}], ['Pip', 'Jack Russell', '5:30 pm', 'Grace', {}], ['Rosie', 'Golden Retriever', '5:45 pm', 'Felix', {}]].map(([name, breed, at, owner, v], id) => ({ id, name, breed, at, owner, sent: '', mood: '', play: '', ate: '', photo: '', ...v }));
+const fill = (k) => dogs.forEach((d) => { if (!d[k] && !d.sent) d[k] = COLS[k][2]; });
+if (/ready|sent/.test(S)) Object.keys(COLS).forEach(fill); if (S === 'sent') dogs.forEach((d) => { d.sent = '3:05 pm'; });
+const full = (d) => Object.keys(COLS).every((k) => d[k]), odd = (k, x) => ['Unsure', 'Ate nothing', 'Tired'].includes(x);
+let cell = null;
+$('hd').innerHTML = `<th>Dog</th>${Object.entries(COLS).map(([k, c]) => `<th><span class="fill">${c[0]}<button class="ui-btn ui-btn--sm" data-fill="${k}">All: ${c[2]}</button></span></th>`).join('')}<th>Card</th>`;
+$('all').innerHTML = Object.entries(COLS).map(([k, c]) => `<button class="ui-btn" data-fill="${k}">All: ${c[2]}</button>`).join('');
+$('rows').innerHTML = dogs.map((d) => `<tr><td><span class="pet">${face()}<span class="ui-two ui-two--wrap"><span class="nm">${d.name}</span><small>Collected ${d.at}</small></span></span></td>${Object.entries(COLS).map(([k, c]) => `<td><button class="ui-btn cell" data-ui-menu="menu" data-cell="${d.id} ${k}"><span class="ui-truncate"></span>${ui.icon('chevron-down', 'sm')}</button></td>`).join('')}<td data-st="${d.id}"></td></tr>`).join('');
+function draw() {
+  const open = dogs.filter((d) => !d.sent), ready = open.filter(full), n = open.length - ready.length;
+  $('h').textContent = !open.length ? 'All 8 cards are sent' : ready.length === open.length ? `${plural(open.length, 'card')} ready to send` : ready.length ? `${ready.length} of ${open.length} cards ready` : `${plural(open.length, 'card')} to fill in`;
+  $('sub').textContent = !open.length ? 'Each owner has a text with their own dog’s card.' : n ? 'Fill a column for everybody, then change the dogs that were different.' : 'Each owner gets only their own dog’s card, by text.';
+  $('send').hidden = !open.length; document.querySelector('.go').hidden = !open.length; $('send').disabled = !ready.length; $('send').textContent = ready.length ? `Send ${plural(ready.length, 'card')}` : 'Send cards';
+  document.querySelectorAll('[data-fill]').forEach((b) => { b.disabled = !open.some((d) => !d[b.dataset.fill]); }); $('all').hidden = [...$('all').children].every((b) => b.disabled);
+  document.querySelectorAll('[data-cell]').forEach((b) => { const [i, k] = b.dataset.cell.split(' '), d = dogs[i], x = d[k]; b.firstChild.textContent = x || `Add ${{ mood: 'mood', play: 'play', ate: 'lunch', photo: 'photo' }[k]}`; b.className = `ui-btn cell${x ? odd(k, x) ? ' odd' : '' : ' blank'}`; b.disabled = !!d.sent; b.setAttribute('aria-label', `${d.name}, ${COLS[k][0].toLowerCase()}: ${x || 'not filled in'}`); });
+  dogs.forEach((d) => { document.querySelector(`[data-st="${d.id}"]`).innerHTML = d.sent ? `<span class="ui-status ui-status--done">Sent ${d.sent}</span>` : full(d) ? '<span class="ui-status ui-status--part">Ready</span>' : `<span class="ui-status">${Object.keys(COLS).filter((k) => !d[k]).length} to go</span>`; });
+}
+const keep = () => structuredClone(dogs), undo = (was) => ({ action: 'Undo', onAction() { was.forEach((w, i) => Object.assign(dogs[i], w)); draw(); } });
+document.addEventListener('click', (e) => {
+  const f = e.target.closest('[data-fill]'), c = e.target.closest('[data-cell]'), o = e.target.closest('[data-o]');
+  if (f) { const k = f.dataset.fill, was = keep(), n = dogs.filter((d) => !d[k]).length; fill(k); draw(); ui.toast(`${COLS[k][2]}: filled in for ${plural(n, 'dog')}`, undo(was)); (document.querySelector('[data-fill]:not(:disabled)')?.offsetParent ? [...document.querySelectorAll('[data-fill]:not(:disabled)')].find((b) => b.offsetParent) : $('send')).focus(); }
+  if (o) { const [d, k] = cell; ui.hide($('menu')); d[k] = o.dataset.o; draw(); }
+  if (e.target.closest('#send')) { const was = keep(), l = dogs.filter((d) => !d.sent && full(d)); l.forEach((d) => { d.sent = '3:05 pm'; }); draw(); $('h').focus(); ui.toast(`${plural(l.length, 'card')} sent by text`, { kind: 'good' }); }
+});
+$('menu').addEventListener('beforetoggle', (e) => { if (e.newState !== 'open') return; });
+document.addEventListener('pointerdown', prep, true); document.addEventListener('keydown', prep, true);
+function prep(e) { const b = e.target.closest?.('[data-cell]'); if (!b || b.disabled) return; const [i, k] = b.dataset.cell.split(' '), d = dogs[i]; cell = [d, k]; $('menu').setAttribute('aria-label', `${d.name}, ${COLS[k][0]}`); $('menu').innerHTML = `<div class="ui-menu__label">${d.name}: ${COLS[k][0].toLowerCase()}</div>${COLS[k][1].map((o) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${d[k] === o}" data-o="${o}">${ui.icon('check')}<span>${o}</span></button>`).join('')}`; }
+draw();
+</script>
+</body>
+</html>

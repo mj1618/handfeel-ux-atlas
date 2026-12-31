@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saved sets of indicators and drawings, used on every share</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .head h1 span { font-weight: var(--fw-regular); color: var(--text-muted); font-variant-numeric: tabular-nums; margin-left: var(--sp-2); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .plot { position: relative; height: 480px; user-select: none; -webkit-user-select: none; touch-action: pan-y; cursor: crosshair; border-radius: var(--r-sm); } .plot.is-armed { touch-action: none; } .plot:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .plot > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; } .plot > svg.top { pointer-events: none; }
+  .plot text { font: 12px var(--font-ui); font-variant-numeric: tabular-nums; } .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; fill: var(--text); } .halo.b { font-weight: var(--fw-strong); }
+  .up { stroke: var(--good); fill: var(--good); } .dn { stroke: var(--bad); fill: var(--bad); } .up, .dn { stroke-width: 1.25; } .pale .up, .pale .dn { stroke-opacity: .55; fill-opacity: .4; }
+  .av { fill: none; stroke: var(--_s); stroke-width: 2; stroke-linejoin: round; } .band { fill: color-mix(in oklab, var(--_s) 12%, transparent); stroke: none; } .bar { fill: var(--_s); fill-opacity: .5; }
+  .now { stroke: var(--text-muted); stroke-dasharray: 2 4; } .cross { stroke: var(--text-muted); stroke-dasharray: 3 3; shape-rendering: crispEdges; } .tag { fill: var(--strong); } .tagt { fill: var(--on-strong); font-weight: var(--fw-strong) !important; } .tag2 { fill: var(--surface); stroke: var(--line-press); }
+  .ax { fill: var(--text-muted); } .gridl { stroke: var(--border); shape-rendering: crispEdges; }
+  .dl { stroke: var(--_c, var(--accent)); stroke-width: 2; fill: none; } .dl.dash { stroke-dasharray: 7 5; } .df { fill: color-mix(in oklab, var(--_c, var(--accent)) 12%, transparent); stroke: var(--_c, var(--accent)); stroke-width: 1.5; } .hit { stroke: transparent; stroke-width: 18; fill: none; cursor: move; pointer-events: stroke; } .hit.full { fill: transparent; pointer-events: all; }
+  .handle { position: absolute; z-index: 3; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: grab; touch-action: none; border-radius: 50%; } .handle::before { content: ''; width: 11px; height: 11px; border-radius: 50%; background: var(--surface); border: 2px solid var(--_c, var(--accent)); } .handle:hover::before, .handle:active::before { background: var(--_c, var(--accent)); } .handle:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .handle:active { cursor: grabbing; }
+  @media (pointer: coarse), (max-width: 640px) { .handle { width: 44px; height: 44px; margin: -22px 0 0 -22px; } .handle::before { width: 15px; height: 15px; } }
+  @media (max-width: 640px) { .demo { padding: var(--sp-4) var(--sp-4) var(--sp-6); gap: var(--sp-3); } .plot { height: 360px; } }
+
+  /* this option */
+  .top { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-3) var(--sp-6); } .sets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); flex: 1 1 480px; } .sets label { display: grid; gap: 0; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; position: relative; min-width: 0; } .sets label:hover { background: var(--wash-1); } .sets label:has(:checked) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .sets label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .sets input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; } .sets b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .sets small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .mod { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); min-height: 40px; } .mod p { margin: 0; } .mod .ui-choice { padding: 4px 0; margin-right: var(--sp-2); }
+  #save { position: sticky; bottom: 0; z-index: 5; background: var(--surface); border-top: 1px solid var(--line); padding: var(--sp-3) 0; } #save p { margin: 0 auto 0 0; } #save[hidden] { display: none; }
+  .plot { height: 480px; } .nm { position: absolute; z-index: 1; font-size: var(--fs-13); line-height: 20px; padding: 0 4px; background: color-mix(in oklab, var(--surface) 88%, transparent); border-radius: var(--r-sm); pointer-events: none; }
+  @media (max-width: 640px) { .sets { gap: 6px; flex-basis: 100%; } .sets label { padding: var(--sp-2); min-height: 56px; align-content: center; } .sets small { display: none; } .plot { height: 380px; } .head { gap: var(--sp-1); } .head .ui-select { width: 100%; order: -1; } .head #nm { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .head h1 span { margin: 0; font-size: var(--fs-16); color: var(--text); } #save p { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><h1><b id="nm"></b><span id="px"></span></h1><span class="ui-select"><select id="share" aria-label="Share"></select></span></header>
+  <div class="sets" id="sets" role="radiogroup" aria-label="Saved sets"></div>
+  <div class="mod"><div class="tools" id="ticks" role="group" aria-label="In this set"></div></div>
+  <div class="plot" id="plot" tabindex="0" role="application" aria-label="Price chart. Left and right arrows read day by day"></div>
+  <div class="tools" id="save" data-ui-foot hidden></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="new"><form method="dialog"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Save as a new set</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="nn">Name</label><input class="ui-input" id="nn" maxlength="24" autofocus aria-describedby="nn-e"><p class="ui-error" id="nn-e" hidden></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit">Save set</button></div></form></dialog>
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n)), money = (v) => `$${v.toFixed(2)}`, sign = (v, f) => `${v > 0.004 ? '+' : v < -0.004 ? '−' : ''}${f(Math.abs(v))}`, pct = (v) => `${v.toFixed(1)}%`;
+  const phone = () => innerWidth <= 640;
+
+  /* Invented shares: one candle for each trading day, 200 days up to today. The path runs through set points, with small noise between them. */
+  const TOTAL = 200, DAYS = (() => { const out = []; for (let d = ui.date.today(); out.length < TOTAL; d = ui.date.addDays(d, -1)) if (d.getDay() % 6 && !(d.getMonth() === 11 && d.getDate() === 25)) out.unshift(d); return out; })();
+  const make = (seed, path, wild) => {
+    let s = seed; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, bars = [];
+    for (let i = 0; i < TOTAL; i++) {
+      const k = Math.max(0, path.findIndex((p) => p[0] >= i) - 1), a = path[k], b = path[k + 1], t = (i - a[0]) / (b[0] - a[0]), off = Math.min(1, Math.min(i - a[0], b[0] - i) / 4);
+      const c = a[1] + (b[1] - a[1]) * t + (r() - .5) * wild * 2 * off, o = i ? bars[i - 1].c + (r() - .5) * wild * .5 : c - .2;
+      bars.push({ d: DAYS[i], o, c, h: Math.max(o, c) + r() * wild * .6, l: Math.min(o, c) - r() * wild * .6, v: Math.round((180 + r() * 160 + Math.abs(c - o) * 190) * 1000) });
+    }
+    return bars;
+  };
+  const SHARES = {
+    ALP: { name: 'Alder & Pine Homewares', bars: make(4242, [[0, 27], [20, 30.5], [34, 28.9], [50, 31], [62, 34.5], [72, 32.6], [90, 38.8], [102, 36], [120, 42.6], [130, 40.2], [142, 46.2], [151, 43.6], [163, 50.1], [174, 43.8], [184, 46.7], [192, 44.3], [199, 44.9]], .62) },
+    CRN: { name: 'Corner & Co Grocers', bars: make(977, [[0, 22], [30, 20.4], [55, 21.6], [80, 18.9], [104, 20.1], [128, 17.2], [150, 18.8], [170, 16.9], [185, 18.1], [199, 18.64]], .3) },
+    HBF: { name: 'Harbour Freight Lines', bars: make(3131, [[0, 61], [25, 66], [48, 62], [75, 70], [100, 63], [125, 71], [150, 63.5], [175, 71.4], [199, 66.2]], 1) },
+  };
+  const dateText = (i) => { const d = DAYS[clamp(i, 0, TOTAL - 1)]; return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+
+  /* The chart: candles, scales, a cross that follows mouse, finger and arrow keys, a way to place points, and round handles that move them. */
+  function Chart(el, opt) {
+    el.innerHTML = '<svg class="main" aria-hidden="true"></svg><svg class="top" aria-hidden="true"></svg>';
+    const svg = $('.main', el), top = $('.top', el), GAP = 54, FOOT = 24;
+    const c = { el, bars: SHARES.ALP.bars, n: 130, ahead: 8, armed: null, pts: [], at: null };
+    c.head = () => (typeof opt.top === 'function' ? opt.top() : opt.top ?? 10); c.clip = (s) => `<g clip-path="url(#plot-clip)">${s}</g>`; c.first = () => TOTAL - c.n;
+    c.x = (i) => (i - c.first() + .5) * c.step; c.ix = (px) => clamp(Math.floor(px / c.step) + c.first(), c.first(), TOTAL - 1 + c.ahead);
+    c.y = (p) => c.T + (c.hi - p) / (c.hi - c.lo) * c.PH; c.py = (py) => c.hi - (clamp(py, c.T, c.T + c.PH) - c.T) / c.PH * (c.hi - c.lo);
+    c.path = (values, y = c.y) => { let d = '', on = false; for (let i = c.first(); i < TOTAL; i++) { const v = values[i]; if (v == null) { on = false; continue; } d += `${on ? 'L' : 'M'}${c.x(i).toFixed(1)} ${y(v).toFixed(1)}`; on = true; } return d; };
+    c.tagAt = (y, text, cls = 'tag') => `<rect class="${cls}" x="${c.W - GAP + 3}" y="${y - 10}" width="${GAP - 3}" height="20" rx="4"/><text class="${cls === 'tag' ? 'tagt' : 'ax'}" x="${c.W - GAP / 2 + 1.5}" y="${y + 4}" text-anchor="middle">${text}</text>`;
+    c.draw = () => { c.ready = true;
+      const W = c.W = el.clientWidth, H = c.H = el.clientHeight; if (!W) return;
+      const panes = opt.panes?.(c) ?? []; c.T = +c.head(); c.PW = W - GAP; c.step = c.PW / (c.n + c.ahead); c.PH = H - c.T - FOOT - panes.reduce((t, p) => t + p.h, 0);
+      const seen = c.bars.slice(c.first()).filter(Boolean), more = (opt.fit?.(c) ?? []).filter((v) => v != null); let lo = Math.min(...seen.map((b) => b.l), ...more), hi = Math.max(...seen.map((b) => b.h), ...more); const room = (hi - lo) * .06; c.lo = lo - room; c.hi = hi + room;
+      const raw = (c.hi - c.lo) / (c.PH / 52), e = 10 ** Math.floor(Math.log10(raw)), t = [1, 2, 5, 10].map((k) => k * e).find((k) => k >= raw); c.tick = t;
+      let s = `<clipPath id="plot-clip"><rect x="0" y="${c.T}" width="${c.PW}" height="${c.PH}"/></clipPath>`; for (let p = Math.ceil(c.lo / t) * t; p < c.hi; p += t) s += `<line class="gridl" x1="0" x2="${c.PW}" y1="${Math.round(c.y(p))}" y2="${Math.round(c.y(p))}"/><text class="ax" x="${W - 4}" y="${c.y(p) + 4}" text-anchor="end">${p.toFixed(t < 1 ? 2 : 0)}</text>`;
+      let lastX = -99; for (let i = c.first() + 1; i < TOTAL; i++) if (DAYS[i].getMonth() !== DAYS[i - 1].getMonth() && c.x(i) - lastX > 44 && c.x(i) < c.PW - 14) { lastX = c.x(i); s += `<text class="ax" x="${lastX}" y="${H - 6}" text-anchor="middle">${ui.date.MONTHS[DAYS[i].getMonth()].slice(0, 3)}</text>`; }
+      s += opt.under?.(c) ?? '';
+      const w = Math.max(1.5, c.step * .62); s += `<g class="${opt.pale?.(c) ? 'pale' : ''}">`; for (let i = c.first(); i < TOTAL; i++) { const b = c.bars[i]; if (!b) continue; const X = c.x(i), y1 = c.y(Math.max(b.o, b.c)), y2 = c.y(Math.min(b.o, b.c)); s += `<g class="${b.c >= b.o ? 'up' : 'dn'}"><line x1="${X.toFixed(1)}" x2="${X.toFixed(1)}" y1="${c.y(b.h).toFixed(1)}" y2="${c.y(b.l).toFixed(1)}"/><rect stroke="none" x="${(X - w / 2).toFixed(1)}" y="${y1.toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(1, y2 - y1).toFixed(1)}"/></g>`; } s += '</g>';
+      const last = c.bars[TOTAL - 1].c; s += `<line class="now" x1="0" x2="${c.PW}" y1="${c.y(last)}" y2="${c.y(last)}"/>` + (opt.over?.(c) ?? '');
+      let y = c.T + c.PH; c.panes = panes.map((p) => { const from = y + 32, h = p.h - 40; y += p.h; const Y = (v) => from + (p.hi - clamp(v, p.lo, p.hi)) / (p.hi - p.lo) * h; s += `<line class="gridl" x1="0" x2="${W}" y1="${y - p.h + .5}" y2="${y - p.h + .5}"/>` + (p.ticks ?? []).map((v) => `<line class="gridl" stroke-dasharray="4 4" x1="0" x2="${c.PW}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${W - 4}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`).join('') + p.svg(Y, c); return { ...p, top: y - p.h }; });
+      svg.innerHTML = s + (opt.priceTag === false ? '' : c.tagAt(c.y(last), last.toFixed(2))); c.cross(); place(); opt.drawn?.(c);
+    };
+    /* The cross, and the shape being drawn, live in their own layer: nothing else is drawn again while the pointer moves. */
+    c.cross = () => { let s = ''; const a = c.at; if (a) { const X = c.x(a.i), Y = c.y(a.p); s += `<line class="cross" x1="${X}" x2="${X}" y1="${c.T}" y2="${c.H - FOOT}"/>`; if (opt.level !== false) s += `<line class="cross" x1="0" x2="${c.PW}" y1="${Y}" y2="${Y}"/>${c.tagAt(Y, a.p.toFixed(2), 'tag2')}`; if (a.i < TOTAL) s += `<rect class="tag2" x="${clamp(X - 28, 0, c.PW - 56)}" y="${c.H - 21}" width="56" height="20" rx="4"/><text class="halo" style="stroke:none" x="${clamp(X, 28, c.PW - 28)}" y="${c.H - 7}" text-anchor="middle">${dateText(a.i)}</text>`; } if (c.armed && (a || c.pts.length)) s += c.armed.preview?.(a ? [...c.pts, a] : c.pts, c) ?? ''; top.innerHTML = s; };
+    const near = (i, y) => { const b = c.bars[i]; if (!b || opt.magnet?.() === false) return null; return [b.h, b.l].map((p) => ({ p, d: Math.abs(c.y(p) - y) })).filter((q) => q.d < 14).sort((q, r) => q.d - r.d)[0]?.p ?? null; };
+    c.point = (px, py, snap = true) => { const i = c.ix(px); return { i, p: (snap && near(i, py)) || c.py(py) }; };
+    const from = (e) => { const r = el.getBoundingClientRect(); return c.point(e.clientX - r.left, e.clientY - r.top, !!c.armed); }, go = (a) => { c.at = a; c.cross(); opt.read?.(a); };
+    c.arm = (tool) => { c.armed = tool; c.pts = []; el.classList.toggle('is-armed', !!tool); c.cross(); opt.arm?.(tool); };
+    const add = (a) => { const t = c.armed; if (t.refuse?.(a, c.pts)) return; c.pts.push(a); if (c.pts.length === t.count) { const pts = c.pts; c.at = null; c.arm(null); t.done(pts); } else { t.step?.(c.pts); c.cross(); } };
+    let down = null;
+    el.addEventListener('pointerdown', (e) => {
+      if (e.button || e.target.closest('button,input,.ui-popover')) return; const a = from(e); down = { x: e.clientX, y: e.clientY, n: c.pts.length };
+      if (c.armed) { e.preventDefault(); el.focus({ preventScroll: true }); el.setPointerCapture(e.pointerId); go(a); if (e.pointerType === 'mouse' || (c.armed.count === 2 && !c.pts.length)) add(a); return; }
+      const g = e.target.closest('[data-id]'); if (g && opt.pick) { e.preventDefault(); el.setPointerCapture(e.pointerId); down.id = g.dataset.id; down.last = c.point(e.clientX - el.getBoundingClientRect().left, e.clientY - el.getBoundingClientRect().top, false); opt.pick(down.id); return; }
+      if (e.pointerType !== 'mouse') go(a); opt.pick?.(null);
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (e.target.closest('button') && !down) return e.pointerType === 'mouse' && c.at && !c.armed ? go(null) : undefined;
+      if (down?.id) { const r = el.getBoundingClientRect(), a = c.point(e.clientX - r.left, e.clientY - r.top, false); if (!down.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 4) return; if (!down.moved) { down.moved = true; opt.moveStart?.(down.id); } opt.move?.(down.id, a.i - down.last.i, a.p - down.last.p); down.last = a; return; }
+      go(from(e));
+    });
+    const up = (e) => { if (!down) return; const d = down; down = null; if (d.moved) return opt.moveEnd?.(d.id); if (!c.armed || d.id) return; const far = Math.hypot(e.clientX - d.x, e.clientY - d.y) > 10; if (e.pointerType === 'mouse' ? (c.armed.count === 2 && far && c.pts.length === 1 && d.n === 0) : (c.armed.count !== 2 || d.n > 0 || far)) add(from(e)); };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', () => { down = null; });
+    el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !down) go(null); });
+    document.addEventListener('pointerdown', (e) => { if (c.at && !c.armed && !el.contains(e.target)) go(null); });
+    el.addEventListener('blur', () => { if (!c.armed) go(null); });
+    el.addEventListener('keydown', (e) => {
+      if (e.target !== el || e.metaKey || e.ctrlKey || e.altKey) return; const a = c.at ?? { i: TOTAL - 1, p: c.bars[TOTAL - 1].c }, st = c.tick / 10, m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, st], ArrowDown: [0, -st], PageDown: [-10, 0], PageUp: [10, 0], Home: [-TOTAL, 0], End: [TOTAL, 0] }[e.key];
+      if (m) { e.preventDefault(); const i = clamp(a.i + m[0], c.first(), TOTAL - 1 + (c.armed ? c.ahead : 0)); go({ i, p: m[0] ? (c.bars[i]?.c ?? a.p) : clamp(a.p + m[1], c.lo, c.hi) }); ui.say(`${dateText(i)}, ${money(c.at.p)}`); }
+      else if (e.key === 'Enter' && c.armed) { e.preventDefault(); add({ ...a, p: near(a.i, c.y(a.p)) ?? a.p }); }
+      else if (e.key === 'Escape' && (c.armed || c.at)) { e.preventDefault(); c.at = null; if (c.armed) { const t = c.armed; c.arm(null); t.cancel?.(); } else go(null); }
+    });
+    /* Handles are real buttons that stay the same element while they move. */
+    const made = new Map(); let list = [];
+    const place = () => { list.forEach((h) => { const b = made.get(h.key); b.style.display = h.i < c.first() ? 'none' : ''; b.style.left = `${c.x(h.i)}px`; b.style.top = `${c.y(h.p)}px`; b.setAttribute('aria-label', `${h.label}: ${h.axis === 'y' ? '' : `${h.i < TOTAL ? dateText(h.i) : 'after today'}, `}${money(h.p)}. Arrow keys move it`); b.style.setProperty('--_c', h.colour ?? 'var(--accent)'); }); };
+    c.handles = (next) => {
+      list = next; const keys = new Set(next.map((h) => h.key)); made.forEach((b, k) => { if (!keys.has(k)) { b.remove(); made.delete(k); } });
+      next.forEach((h) => { if (made.has(h.key)) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'handle'; made.set(h.key, b); el.append(b); const me = () => list.find((q) => q.key === h.key); let hold = null;
+        b.addEventListener('pointerdown', (e) => { if (e.button) return; e.stopPropagation(); hold = { on: false }; b.setPointerCapture(e.pointerId); });
+        b.addEventListener('pointermove', (e) => { e.stopPropagation(); if (!hold) return; if (!hold.on) { hold.on = true; opt.moveStart?.(); } const r = el.getBoundingClientRect(), a = c.point(e.clientX - r.left, e.clientY - r.top); me().set(me().axis === 'y' ? me().i : a.i, a.p); go({ i: me().i, p: me().p }); });
+        const end = () => { if (hold?.on) { go(null); opt.moveEnd?.(); } hold = null; }; b.addEventListener('pointerup', end); b.addEventListener('pointercancel', end);
+        b.addEventListener('keydown', (e) => { const q = me(), st = c.tick / 20, m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, st], ArrowDown: [0, -st] }[e.key]; if (!m || e.metaKey || e.ctrlKey || e.altKey) return; e.preventDefault(); opt.moveStart?.(); q.set(q.axis === 'y' ? q.i : clamp(q.i + m[0], c.first(), TOTAL - 1 + c.ahead), clamp(q.p + m[1], c.lo, c.hi)); opt.moveEnd?.(); ui.say(`${dateText(me().i)}, ${money(me().p)}`); });
+      }); place();
+    };
+    new ResizeObserver(() => c.ready && c.draw()).observe(el); return c;
+  }
+  const span = (chart) => { chart.n = phone() ? 64 : 130; };
+
+  /* Averages and other indicators, worked out from the candles. Nothing is drawn before there are enough days. */
+  const mean = (a, n) => a.map((_, i) => (i + 1 < n || a[i + 1 - n] == null ? null : a.slice(i + 1 - n, i + 1).reduce((t, v) => t + v, 0) / n));
+  const expo = (a, n, k = 2 / (n + 1)) => { const s = a.findIndex((v) => v != null); let e = null; return a.map((v, i) => { if (i < s + n - 1) return null; e = e === null ? a.slice(s, s + n).reduce((t, q) => t + q, 0) / n : e + (v - e) * k; return e; }); };
+  const spread = (a, n) => { const m = mean(a, n); return a.map((_, i) => (m[i] == null ? null : Math.sqrt(a.slice(i + 1 - n, i + 1).reduce((t, v) => t + (v - m[i]) ** 2, 0) / n))); };
+  const highest = (a, n) => a.map((_, i) => (i + 1 < n ? null : Math.max(...a.slice(i + 1 - n, i + 1)))), lowest = (a, n) => a.map((_, i) => (i + 1 < n ? null : Math.min(...a.slice(i + 1 - n, i + 1))));
+  const rsi = (a, n) => { const up = a.map((v, i) => (i ? Math.max(0, v - a[i - 1]) : null)), dn = a.map((v, i) => (i ? Math.max(0, a[i - 1] - v) : null)), u = expo(up, n, 1 / n), d = expo(dn, n, 1 / n); return u.map((v, i) => (v == null ? null : 100 - 100 / (1 + v / (d[i] || 1e-9)))); };
+  const minus = (a, b) => a.map((v, i) => (v == null || b[i] == null ? null : v - b[i]));
+  const macd = (a, f, s, g) => { const line = minus(expo(a, f), expo(a, s)), sig = expo(line, g); return { line, sig, hist: minus(line, sig) }; };
+
+  /* Drawings are a plain list. Every change is one step of undo, however long the drag was. */
+  const History = (get, set, changed) => { const past = [], next = []; let was = null; const h = { start: () => { was ??= JSON.stringify(get()); }, end: () => { if (was && was !== JSON.stringify(get())) { past.push(was); next.length = 0; } was = null; changed(); }, step: (fn) => { h.start(); fn(); h.end(); }, undo: () => { if (past.length) { next.push(JSON.stringify(get())); set(JSON.parse(past.pop())); changed(); } }, redo: () => { if (next.length) { past.push(JSON.stringify(get())); set(JSON.parse(next.pop())); changed(); } }, get can() { return [past.length > 0, next.length > 0]; } };
+    document.addEventListener('keydown', (e) => { if (e.target.matches('input,textarea,select')) return; if (ui.isKey(e, 'mod+z')) { e.preventDefault(); h.undo(); } else if (ui.isKey(e, 'mod+shift+z')) { e.preventDefault(); h.redo(); } }); return h; };
+  const slope = (d) => (d.b.p - d.a.p) / ((d.b.i - d.a.i) || 1), lineAt = (d, i) => d.a.p + slope(d) * (i - d.a.i);
+  const seg = (c, a, b, cls = 'dl', rest = '') => `<line class="${cls}" x1="${c.x(a.i).toFixed(1)}" y1="${c.y(a.p).toFixed(1)}" x2="${c.x(b.i).toFixed(1)}" y2="${c.y(b.p).toFixed(1)}" ${rest}/>`;
+  const days = (n) => `${n} trading day${n === 1 ? '' : 's'}`, wide = (chart) => { chart.n = phone() ? 104 : 130; };
+
+  /* this option */
+  /* A set holds the indicators, for every share, and the lines somebody drew, kept for each share. */
+  const PARTS = { a20: 'Average 20', a50: 'Average 50', bb: 'Bands 20', rsi: 'RSI 14', vol: 'Volume' }, HUE = { a20: 1, a50: 5, bb: 3, rsi: 4, vol: 0 }, copy = (v) => JSON.parse(JSON.stringify(v)), last = TOTAL - 1;
+  let SETS = [{ id: 's1', name: 'Daily check', on: ['a20', 'rsi'], lines: {} }, { id: 's2', name: 'Long trend', on: ['a50'], lines: { ALP: [[102, 'l', 174, 'l']], CRN: [[55, 'h', 104, 'h']], HBF: [[125, 'h', 175, 'h']] } }, { id: 's3', name: 'Results week', on: ['bb', 'vol'], lines: {} }], cur = 's2', now, share = 'ALP', V = {}, uid = 3;
+  const bars = () => SHARES[share].bars, saved = () => SETS.find((s) => s.id === cur), dirty = () => JSON.stringify([now.on.toSorted(), now.lines]) !== JSON.stringify([saved().on.toSorted(), saved().lines]);
+  SETS.forEach((s) => Object.entries(s.lines).forEach(([k, l]) => { const b = SHARES[k].bars, near = (i, w) => { let j = i; for (let n = Math.max(0, i - 2); n <= Math.min(last, i + 2); n++) if (w === 'l' ? b[n].l < b[j].l : b[n].h > b[j].h) j = n; return { i: j, p: b[j][w] }; }; s.lines[k] = l.map(([i, w, j, z]) => ({ a: near(i, w), b: near(j, z) })); }));
+  now = copy(saved()); const mine = () => (now.lines[share] ??= []), tidy = () => Object.keys(now.lines).forEach((k) => { if (!now.lines[k].length) delete now.lines[k]; });
+  const work = () => { const a = bars().map((b) => b.c), m = mean(a, 20), s = spread(a, 20); V = { a20: m, a50: mean(a, 50), hi: m.map((v, i) => (v == null ? null : v + 2 * s[i])), lo: m.map((v, i) => (v == null ? null : v - 2 * s[i])), rsi: rsi(a, 14) }; };
+  const seen = (a) => a.slice(chart.first()).filter((v) => v != null), on = (k) => now.on.includes(k);
+  const chart = Chart($('#plot'), { pale: () => now.on.length > 0, moveEnd: () => all(), fit: () => [...(on('bb') ? [...seen(V.hi), ...seen(V.lo)] : []), ...(on('a50') ? seen(V.a50) : [])],
+    under: (c) => { if (!on('bb')) return ''; let back = ''; for (let i = last; i >= c.first(); i--) if (V.lo[i] != null) back += `L${c.x(i).toFixed(1)} ${c.y(V.lo[i]).toFixed(1)}`; return `<path class="band ui-s3" d="${c.path(V.hi)}${back}Z"/><path class="av ui-s3" style="stroke-width:1" d="${c.path(V.hi)}"/><path class="av ui-s3" style="stroke-width:1" d="${c.path(V.lo)}"/>`; },
+    over: (c) => ['a50', 'a20'].filter(on).map((k) => `<path class="av ui-s${HUE[k]}" d="${c.path(V[k])}"/>`).join('') + c.clip((now.lines[share] ?? []).map((d) => seg(c, d.a, { i: last + c.ahead, p: lineAt(d, last + c.ahead) })).join('')),
+    panes: () => ['rsi', 'vol'].filter(on).map((k) => (k === 'rsi' ? { id: k, h: 112, lo: 0, hi: 100, ticks: [30, 70], svg: (Y, c) => `<path class="av ui-s4" d="${c.path(V.rsi, Y)}"/>` } : { id: k, h: 112, lo: 0, hi: Math.max(...bars().slice(chart.first()).map((b) => b.v)), svg: (Y, c) => bars().map((b, i) => (i < c.first() ? '' : `<rect class="bar ui-s0" x="${c.x(i) - c.step * .31}" width="${c.step * .62}" y="${Y(b.v)}" height="${Y(0) - Y(b.v)}"/>`)).join('') })),
+    drawn: (c) => { $$('.nm').forEach((n) => n.remove()); c.panes.forEach((p) => { const n = document.createElement('div'); n.className = 'nm'; n.textContent = PARTS[p.id]; n.style.top = `${p.top + 6}px`; c.el.append(n); }); } });
+  const draw = () => { chart.bars = bars(); chart.draw(); chart.handles((now.lines[share] ?? []).flatMap((d, n) => ['a', 'b'].map((k) => ({ key: `${share}${n}${k}`, i: d[k].i, p: d[k].p, label: `Line ${n + 1}, ${k === 'a' ? 'start' : 'end'}`, set: (i, p) => { d[k] = { i, p }; draw(); foot(); } })))); };
+  const what = (s) => [...s.on.map((k) => PARTS[k]), ...(Object.values(s.lines).flat().length ? ['your lines'] : [])].join(', ') || 'Price only';
+  function foot() { const n = (now.lines[share] ?? []).length, ch = dirty(), arm = !!chart.armed; const t = `${Object.entries(PARTS).map(([k, l]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-k="${k}"${on(k) ? ' checked' : ''}><span>${l}</span></label>`).join('')}<button class="ui-btn ui-btn--sm" type="button" data-t="${arm ? 'stop' : 'line'}">${arm ? 'Cancel line' : 'Draw a line'}</button>${n && !arm ? `<button class="ui-btn ui-btn--sm" type="button" data-t="wipe">Remove line${n > 1 ? 's' : ''}</button>` : ''}`, s = arm ? '<p>Press the start of the line, then its end. Or drag.</p>' : ch ? `<p>You changed this set.</p><button class="ui-btn ui-btn--sm" type="button" data-s="back">Put back</button><button class="ui-btn ui-btn--sm" type="button" data-s="new">Save as new</button><button class="ui-btn ui-btn--sm ui-btn--primary" type="button" data-s="save">Save to ${esc(saved().name)}</button>` : '';
+    const act = document.activeElement, key = act?.dataset?.k ? `[data-k="${act.dataset.k}"]` : act?.dataset?.t ? `[data-t]` : null; if ($('#ticks').dataset.h !== t) { $('#ticks').innerHTML = $('#ticks').dataset.h = t; if (key && !$('#ticks').contains(document.activeElement)) $(`#ticks ${key}`)?.focus({ preventScroll: true }); } if ($('#save').dataset.h !== s) $('#save').innerHTML = $('#save').dataset.h = s; $('#save').hidden = !s; }
+  function list() { $('#sets').innerHTML = SETS.map((s) => `<label><input type="radio" name="set" value="${s.id}"${s.id === cur ? ' checked' : ''}><b>${esc(s.name)}</b><small>${what(s)}</small></label>`).join(''); }
+  function all() { tidy(); work(); draw(); foot(); const b = bars(); $('#nm').textContent = SHARES[share].name; $('#px').textContent = `${money(b[last].c)}  ${sign((b[last].c / b[last - 1].c - 1) * 100, pct)} today`; }
+  $('#share').innerHTML = Object.entries(SHARES).map(([k, s]) => `<option value="${k}">${esc(s.name)}</option>`).join(''); $('#share').addEventListener('change', (e) => { share = e.target.value; chart.arm(null); all(); });
+  const pick = (id) => { cur = id; now = copy(saved()); chart.arm(null); list(); all(); };
+  $('#sets').addEventListener('change', (e) => { const was = [cur, copy(now)], lost = dirty(); pick(e.target.value); $('#sets :checked').focus(); if (lost) ui.toast(`Changes to ${SETS.find((s) => s.id === was[0]).name} were not saved`, { action: 'Go back to them', ms: 10000, onAction: () => { pick(was[0]); now = was[1]; all(); } }); });
+  $('#ticks').addEventListener('change', (e) => { const k = e.target.dataset.k; now.on = e.target.checked ? [...now.on, k] : now.on.filter((q) => q !== k); all(); });
+  $('#ticks').addEventListener('click', (e) => { const t = e.target.closest('[data-t]')?.dataset.t; if (t === 'line') { chart.arm({ count: 2, cancel: all, preview: (p, c) => (p.length > 1 ? seg(c, p[0], p[1]) : ''), done: ([a, b]) => { if (a.i === b.i) return all(); mine().push(a.i < b.i ? { a, b } : { a: b, b: a }); all(); } }); foot(); $('#plot').focus({ preventScroll: true, focusVisible: e.detail === 0 }); } if (t === 'stop') { chart.arm(null); all(); } if (t === 'wipe') { const old = now.lines[share]; now.lines[share] = []; all(); ui.toast('Line removed', { action: 'Undo', onAction: () => { now.lines[share] = old; all(); } }); } });
+  $('#save').addEventListener('click', (e) => { const s = e.target.closest('[data-s]')?.dataset.s; if (s === 'back') { now = copy(saved()); all(); $('#sets :checked').focus(); } if (s === 'new') { $('#nn').value = ''; $('#nn-e').hidden = true; $('#nn').removeAttribute('aria-invalid'); ui.open('new'); } if (s === 'save') { const i = SETS.findIndex((q) => q.id === cur), old = SETS[i]; SETS[i] = copy(now); list(); all(); $('#sets :checked').focus(); ui.toast(`${now.name} saved for all shares`, { action: 'Undo', onAction: () => { SETS[i] = old; list(); all(); } }); } });
+  $('#new form').addEventListener('submit', (e) => { const n = $('#nn').value.trim(), bad = !n ? 'Give the set a name' : SETS.some((s) => s.name.toLowerCase() === n.toLowerCase()) ? 'You already have a set with this name' : ''; if (bad) { e.preventDefault(); $('#nn-e').textContent = bad; $('#nn-e').hidden = false; $('#nn').setAttribute('aria-invalid', 'true'); $('#nn').focus(); return; } const s = { ...copy(now), id: `s${++uid}`, name: n }; SETS.push(s); pick(s.id); setTimeout(() => $('#sets :checked').focus()); });
+  document.addEventListener('ui:state', () => { const s = ui.state; wide(chart); if (s === 'changed') now.on.push('a20'); if (s === 'other-share') $('#share').value = share = 'CRN'; if (s === 'many-sets') SETS.push({ id: 's7', name: 'Quiet months', on: ['vol'], lines: {} }, { id: 's8', name: 'Everything', on: Object.keys(PARTS), lines: {} }, { id: 's9', name: 'Price only', on: [], lines: {} }); list(); all(); });
+  addEventListener('resize', () => { if (!chart.ready) return; wide(chart); draw(); });
+</script>
+</body>
+</html>

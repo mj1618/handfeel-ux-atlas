@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper bidding: say which papers you want to review, and where you have a conflict</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .demo h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .demo h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .demo p { margin: 0; } .lead { color: var(--text-muted); }
+  .wc { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .wc.is-over { color: var(--bad); font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-4) var(--sp-4) var(--sp-8); gap: var(--sp-5); } .demo h1 { font-size: var(--fs-20); line-height: 28px; } }
+
+  /* this option */
+  .bids .ui-link { min-height: 24px; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3) var(--sp-8); position: sticky; top: 0; z-index: 3; background: var(--surface); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); margin-top: calc(var(--sp-3) * -1); } .top > div:first-child { flex: 1 1 340px; } .top h1 { font-size: var(--fs-20); line-height: 28px; }
+  .bids { list-style: none; margin: 0; padding: 0; } .bids li { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: var(--sp-2) var(--sp-8); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); align-items: start; } .bids h2 { font-size: var(--fs-14); line-height: 20px; } .bids .t { display: flex; flex-wrap: wrap; gap: 0 var(--sp-3); margin-top: 2px; } .bids .abs { margin-top: var(--sp-2); max-width: 70ch; line-height: 21px; } .four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); } .four button { white-space: nowrap; padding-inline: 4px; } .bids .cf { display: flex; gap: var(--sp-2); align-items: center; justify-content: space-between; min-height: 32px; }
+  .end { max-width: 620px; display: grid; gap: var(--sp-4); } .end ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .end li { padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: var(--sp-4); } .end li span:last-child { white-space: nowrap; color: var(--text-muted); }
+  @media (max-width: 860px) { .bids li { grid-template-columns: minmax(0, 1fr); } .four button { min-height: 44px; } .top .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="demo" id="page"></main>
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  const count = (t) => (t.trim().match(/\S+/g) ?? []).length, some = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+  /* Papers sent in for the Harbour Business Forum 2027, an invented yearly conference. */
+  const PAPERS = [
+    { id: 104, title: 'Same-day delivery without a second depot', topic: 'Delivery', org: 'Quayside Parcels', by: 'Imogen Kessler, Tomas Reid', text: 'Small shops lose orders when they cannot deliver the same day. We moved the packing of 40 shops into their own back rooms and let one van collect on a fixed round. Over eleven months, same-day orders rose from 6% to 31% and the cost of a delivery fell by $1.90. We show how the round was planned, where it failed and what a town needs before it can copy it.' },
+    { id: 112, title: 'What 3,000 returned parcels taught us about size guides', topic: 'Online shops', org: 'Fernhill Clothing', by: 'Dana Whitlock', text: 'We asked the senders of 3,000 returned parcels one question: what did you expect? Six answers explain 80% of returns, and four of them are about size. We rewrote the size guides of two shops in the words customers used. Returns fell by a fifth in one shop and stayed the same in the other. The paper explains why.' },
+    { id: 117, title: 'Shift swaps by text message in three hospitals', topic: 'Teams', org: 'Northgate Care', by: 'Oluwaseun Adeyemi, Clara Voss', text: 'Nurses swap shifts all the time, and most tools make it harder. We replaced the swap form with one text message that a manager can answer with yes or no. In six months 1,140 swaps went through, with a middle answer time of 14 minutes. We report the rules that kept wards safe and the two that nobody followed.' },
+    { id: 121, title: 'Pricing repairs so that people choose them', topic: 'Money', org: 'Second Bench Repairs', by: 'Marguerite Oyelaran-Fitzwilliam', text: 'Most people replace a broken kettle because they cannot find out what a repair costs. We tested three ways to show the price: by the hour, as a range, and fixed. Fixed prices doubled the number of repairs, and the shop still earned more for each hour of work.' },
+    { id: 126, title: 'A stock count that takes one hour a week', topic: 'Stock', org: 'Harrow Street Goods', by: 'Ines Carvalho, Peter Lund', text: 'Counting everything once a year closes a shop for two days. We counted a small part each week and chose it by what sold and what went missing. After a year, the stock on record was right for 97% of products, up from 81%. The method needs no new software.' },
+    { id: 133, title: 'Customer questions as a source of product ideas', topic: 'Online shops', org: 'Bellbird Homewares', by: 'Yusuf Rahman', text: 'Support teams hear what is missing long before anybody else does. We tagged 9,000 questions with the thing people were trying to do. Seven product changes came out of it. Four paid for themselves in the first quarter.' },
+    { id: 138, title: 'Paying suppliers early: who gains?', topic: 'Money', org: 'Lindgren Foods', by: 'Astrid Lindqvist, Sam Okafor', text: 'Early payment is said to help both sides. We compared 210 suppliers paid after 7 days with 230 paid after 45. Small suppliers offered better prices and delivered late less often. Large ones took the money and changed nothing.' },
+    { id: 145, title: 'Teaching new staff with five-minute videos made by colleagues', topic: 'Teams', org: 'Marlow Hotels', by: 'Priya Raghunathan', text: 'Long training days are forgotten within a week. In four hotels, staff filmed short videos of their own work on their phones. New people needed nine days instead of sixteen until they worked alone. We share the plan for the videos and what we took out again.' },
+    { id: 151, title: 'Routes for cargo bikes on steep streets', topic: 'Delivery', org: 'Quayside Parcels', by: 'Tomas Reid', text: 'Route planners treat a hill like a flat road. We added the slope to the planning for 22 cargo bikes and changed the order of stops, not the stops themselves. Batteries lasted the whole day, and riders asked to keep it.' },
+    { id: 158, title: 'When a price rise is explained in one sentence', topic: 'Money', org: 'Corner & Co Grocers', by: 'Helen Marsh, Bo Tran', text: 'We raised the price of 60 products in 12 shops. Half of the shelf labels gave a reason in one sentence. Sales of explained products fell by 3%, and of the others by 9%. Honest reasons worked; vague ones made it worse.' },
+  ];
+  const paper = (id) => PAPERS.find((p) => p.id === +id);
+
+  /* this option */
+  const TOPICS = ['Delivery', 'Stock'], NEED = 5, WAYS = [['want', 'Want'], ['can', 'Can'], ['no', 'Rather not'], ['conflict', 'Conflict']], AUTO = { 138: 'You work at Lindgren Foods, like an author' }, WHY = ['I work with an author', 'Friend or family', 'I helped with this paper'];
+  let B = {}, open = 126, view = 'bid', why = {}; const fit = (p) => (TOPICS.includes(p.topic) ? 0 : 1), LIST = [...PAPERS].sort((a, b) => fit(a) - fit(b)), n = (...k) => LIST.filter((p) => k.includes(B[p.id])).length, free = () => LIST.filter((p) => !B[p.id]).length;
+  function head() { const y = n('want', 'can'), left = NEED - y; $('#h').textContent = left > 0 ? `Choose ${some(left, 'more paper')} you could review` : 'That is enough. More choices help the match'; $('#sub').textContent = `${n('want')} want, ${n('can')} can, ${some(n('conflict'), 'conflict')}, ${free()} without an answer`; const b = $('#go'); b.classList.toggle('ui-btn--primary', left <= 0); b.textContent = left <= 0 ? 'Send my choices' : `Send with ${y} of ${NEED}`; }
+  const row = (p) => { const v = B[p.id], a = AUTO[p.id]; return `<h2>${esc(p.title)}</h2><div class="t ui-small ui-muted"><span>Paper ${p.id}</span><span>${p.topic}${fit(p) ? '' : ', one of your topics'}</span>${v === 'conflict' ? '' : `<button class="ui-link" type="button" data-o="${p.id}" aria-expanded="${open === p.id}">${open === p.id ? 'Hide abstract' : 'Read abstract'}</button>`}</div>${open === p.id && v !== 'conflict' ? `<p class="abs">${esc(p.text)}</p>` : ''}`; };
+  const side = (p) => { const v = B[p.id], a = AUTO[p.id]; return a ? `<p class="ui-small"><b>Conflict.</b> ${a}. <button class="ui-link" type="button" data-wrong="${p.id}">That is wrong</button></p>` : `<span class="ui-segment four" role="group" aria-label="Paper ${p.id}">${WAYS.map(([k, t]) => `<button type="button" data-v="${k}" aria-pressed="${v === k}">${t}</button>`).join('')}</span>${v === 'conflict' ? `<div class="cf"><label class="ui-small" for="w${p.id}">Why?</label><span class="ui-select ui-select--sm"><select id="w${p.id}" data-w="${p.id}">${WHY.map((w) => `<option${why[p.id] === w ? ' selected' : ''}>${w}</option>`).join('')}</select></span></div>` : ''}`; };
+  const paint = (p) => { const li = $(`[data-id="${p.id}"]`); $('.l', li).innerHTML = row(p); $('.r', li).innerHTML = side(p); };
+  function draw() {
+    if (view !== 'bid') { const got = LIST.filter((p) => B[p.id] === 'want').concat(LIST.filter((p) => B[p.id] === 'can')).slice(0, 4), sent = view === 'sent'; $('#page').innerHTML = `<div class="end"><h1 tabindex="-1">${sent ? 'Your choices are in' : `You review ${some(got.length, 'paper')}`}</h1><p class="lead">${sent ? 'On Monday 15 February you hear which papers you got. Nobody gets more than four.' : 'Scores are due on Sunday 28 February.'}</p>${sent ? '<div><button class="ui-btn" type="button" id="back">Change my choices</button></div>' : `<ul>${got.map((p) => `<li><span>${esc(p.title)}</span><span>${B[p.id] === 'want' ? 'You wanted it' : 'You said you can'}</span></li>`).join('')}</ul>`}</div>`; $('#back')?.addEventListener('click', () => { view = 'bid'; draw(); $('#go').focus(); }); return; }
+    $('#page').innerHTML = `<header class="top"><div><h1 id="h" aria-live="polite"></h1><p class="ui-small ui-muted" id="sub"></p></div><button class="ui-btn ui-btn--lg" type="button" id="go"></button></header><ul class="bids">${LIST.map((p) => `<li data-id="${p.id}"><div class="l">${row(p)}</div><div class="r ui-stack ui-stack--sm">${side(p)}</div></li>`).join('')}</ul><p class="ui-small ui-muted">Authors are hidden. Until 12 February.</p>`; head();
+  }
+  const page = $('#page');
+  page.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.v) { e.stopPropagation(); const p = paper(b.closest('[data-id]').dataset.id), k = b.dataset.v; if (B[p.id] === k) delete B[p.id]; else B[p.id] = k; if (B[p.id] === 'conflict') why[p.id] ??= WHY[0]; paint(p); head(); $(`[data-id="${p.id}"] [data-v="${k}"]`).focus({ preventScroll: true }); }
+    if (b.dataset.o) { const was = open; open = open === +b.dataset.o ? null : +b.dataset.o; [was, open].filter(Boolean).forEach((id) => paint(paper(id))); $(`[data-o="${b.dataset.o}"]`).focus({ preventScroll: true }); }
+    if (b.dataset.wrong) { const id = +b.dataset.wrong, old = AUTO[id]; delete AUTO[id]; delete B[id]; paint(paper(id)); head(); $(`[data-id="${id}"] [data-v]`).focus(); ui.toast('Conflict taken off. The chair sees that you did this', { action: 'Undo', onAction: () => { AUTO[id] = old; B[id] = 'conflict'; paint(paper(id)); head(); } }); }
+    if (b.id === 'go') { if (!n('want', 'can')) return ui.toast('Choose at least one paper you want or can review'); view = 'sent'; draw(); scrollTo(0, 0); $('h1').focus(); } }, true);
+  page.addEventListener('change', (e) => { if (e.target.dataset.w) why[e.target.dataset.w] = e.target.value; });
+  /* 1 to 4 answer for the paper that has the focus, arrows go to the next one. */
+  page.addEventListener('keydown', (e) => { const li = e.target.closest?.('[data-id]'); if (!li || e.target.matches('select') || e.metaKey || e.ctrlKey || e.altKey) return; const all = $$('[data-id]'), to = all[all.indexOf(li) + ({ ArrowDown: 1, ArrowUp: -1 }[e.key] ?? 0)]; if (['ArrowDown', 'ArrowUp'].includes(e.key) && to) { e.preventDefault(); ($('[data-v][aria-pressed=true]', to) ?? $('[data-v]', to) ?? $('button', to)).focus(); to.scrollIntoView({ block: 'nearest' }); } const w = WAYS[+e.key - 1]; if (w) $(`[data-v="${w[0]}"]`, li)?.click(); });
+  document.addEventListener('ui:state', () => { const s = ui.state; B = { 138: 'conflict' }; if (s !== 'start') Object.assign(B, { 104: 'want', 126: 'want', 112: 'can', 121: 'no' }); if (['enough', 'sent', 'assigned'].includes(s)) { Object.assign(B, { 133: 'can', 158: 'want', 151: 'conflict' }); why[151] = WHY[2]; } if (s === 'start') open = null; if (s === 'sent' || s === 'assigned') view = s; draw(); });
+</script>
+</body>
+</html>

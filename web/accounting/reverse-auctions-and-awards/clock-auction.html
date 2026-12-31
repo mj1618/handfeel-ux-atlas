@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clock auction: Japanese and Dutch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 760px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 112px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.wide { max-width: 1080px; }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { line-height: 21px; text-wrap: pretty; }
+.big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-width: 0; }
+.stack--2 { gap: var(--sp-2); } .stack--4 { gap: var(--sp-4); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > :first-child { flex: 1 1 260px; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.line { display: flex; align-items: flex-start; gap: 8px; min-width: 0; } .line .ui-icon { flex: none; margin-top: 1px; }
+.h1.line .ui-icon { margin-top: 6px; }
+.good .ui-icon { color: var(--good); } .bad, .bad .ui-icon { color: var(--bad); } .warn .ui-icon { color: var(--warn); }
+.rows { padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.rows > li { padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
+.box { padding: var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); }
+.foot { color: var(--text-muted); font-size: var(--fs-12); line-height: 18px; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 112px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } .box { padding: var(--sp-4); } .main-btn { width: 100%; } }
+.orders > li { display: flex; justify-content: space-between; gap: var(--sp-4); } .orders .end { flex: none; text-align: right; }
+
+/* ---- this option ---- */
+.wrap { max-width: 640px; } .mid { text-align: center; justify-items: center; }
+.price { font-size: 64px; line-height: 72px; font-weight: var(--fw-strong); letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+.run { width: 100%; height: 8px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; } .run i { display: block; height: 100%; background: var(--primary); transition: width 1s linear; }
+.stairs { display: flex; align-items: flex-end; gap: 4px; height: 96px; width: 100%; } .stairs span { flex: 1; min-width: 0; border-radius: 3px 3px 0 0; background: color-mix(in oklab, var(--text) 16%, var(--surface)); } .stairs .now { background: var(--primary); } .stairs .to { background: none; border: 1px dashed var(--line-press); border-bottom: 0; }
+.answer { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--sp-3); width: 100%; } .answer.one { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 480px) { .price { font-size: 52px; line-height: 60px; } .answer { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .run i { transition: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="head"><h1 class="h2" tabindex="-1">Packaging for 2027, Coastline Homewares</h1><span class="ui-segment" role="group" aria-label="Direction of the price" id="dir"><button aria-pressed="true" data-value="down">Price falls</button><button aria-pressed="false" data-value="up">Price rises</button></span></div>
+  <section class="stack stack--4 mid"><div class="stack mid"><p class="ui-muted" id="lab"></p><p class="price" id="price"></p><p class="p" id="sub" role="status"></p></div>
+    <div class="run" id="run" aria-hidden="true"><i id="bar"></i></div><div class="answer" id="ans"></div><p class="quiet" id="help"></p></section>
+  <div class="stairs" id="stairs" aria-hidden="true"></div>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, S = ui.state;
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3);
+const short = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${MON(d)}`; };
+const day = (s) => { const d = D.fromIso(s); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const plus = (s, n) => D.iso(D.addDays(D.fromIso(s), n));
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+/* Draw a part again and keep the focus where it was. When that control is gone, or with "to", go there or to the heading. */
+const paint = (el, html, to) => {
+  const had = document.activeElement, inside = el.contains(had), id = to || had?.id;
+  el.innerHTML = html;
+  if (inside || to) (id && $(id) || el.querySelector('h1, h2'))?.focus({ preventScroll: !to });
+};
+const text = (el, words) => { if (el.textContent !== words) el.textContent = words; };
+const $$ = (n) => ui.money(n), whole = (n) => ui.money(n).replace(/\.00$/, ''), num = (n) => n.toLocaleString('en-AU');
+/* One tender in every option: packaging for 2027. Price per piece from each bidder, delivery included. */
+const LINES = [{ id: 'small', n: 'Small shipping box', u: 'pieces', q: 24000 }, { id: 'large', n: 'Large shipping box', u: 'pieces', q: 12000 }, { id: 'tape', n: 'Paper tape', u: 'rolls', q: 3600 }, { id: 'tissue', n: 'Tissue paper', u: 'reams', q: 900 }];
+const BIDS = [
+  { id: 'obi', n: 'Obi and Sons Packaging Supplies', s: 'Obi and Sons', days: 6, p: { small: .44, large: .89, tape: 1.95, tissue: 13.9 } },
+  { id: 'north', n: 'Northgate Paper and Board', s: 'Northgate', days: 12, p: { small: .45, large: .84, tape: 2.35, tissue: 12.8 } },
+  { id: 'lark', n: 'Larkfield Packaging', s: 'Larkfield', days: 5, p: { small: .42, large: .88, tape: 2.1, tissue: 14.2 } },
+  { id: 'tandem', n: 'Tandem Cartons', s: 'Tandem', days: 8, max: { small: 15000 }, p: { small: .39, large: .91, tape: 2.6, tissue: 15.1 } },
+];
+const cap = (b, l) => Math.min(l.q, b.max?.[l.id] ?? l.q), cents = (n) => Math.round(n * 100) / 100;
+const total = (b) => cents(LINES.reduce((a, l) => a + l.q * b.p[l.id], 0)), LAST_YEAR = 44200;
+const by = (id) => BIDS.find((b) => b.id === id), clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+/* Turn "who gets how many of what" into one order for each supplier. give = { small: { obi: 24000 } } */
+const orders = (give) => BIDS.map((b) => ({ b, lines: LINES.filter((l) => give[l.id]?.[b.id] > 0).map((l) => ({ l, q: give[l.id][b.id], v: cents(give[l.id][b.id] * b.p[l.id]) })) })).filter((o) => o.lines.length).map((o, i) => ({ ...o, no: `PO-33${String(18 + i)}`, v: cents(o.lines.reduce((a, x) => a + x.v, 0)) }));
+const orderList = (list, done) => `<ul class="rows orders">${list.map((o) => `<li><span class="stack"><b class="ui-strong">${o.b.n}</b><span class="quiet">${o.lines.map((x) => `${x.l.n}, ${num(x.q)} ${x.l.u}`).join('<br>')}</span></span><span class="stack end"><b class="ui-num ui-strong">${$$(o.v)}</b><span class="quiet">${done ? `${o.no}, ${done}` : `Here in ${o.b.days} days`}</span></span></li>`).join('')}</ul>`;
+/* After the award: the orders exist as drafts, nothing has been sent. Sending is a press of its own. */
+const awarded = (el, give, undo) => {
+  const list = orders(give), others = BIDS.length - list.length;
+  el.innerHTML = `<div class="stack"><h1 class="h1 line good" tabindex="-1">${icon('check-circle')}<span>Awarded. ${count(list.length, 'order')} ready to check</span></h1><p class="p">Nothing has been sent yet, neither the orders nor a word to the bidders.</p></div>${orderList(list, 'draft')}<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send ${count(list.length, 'order')}</button><button class="ui-btn ui-btn--lg" id="undo">Undo the award</button></div>`;
+  $('undo').onclick = undo;
+  $('send').onclick = () => {
+    el.innerHTML = `<div class="stack"><h1 class="h1 line good" tabindex="-1">${icon('check-circle')}<span>${count(list.length, 'order')} sent</span></h1><p class="p">${others ? `${count(others, 'bidder')} got a message that we did not choose them.` : 'All four bidders have a part of it.'} Nobody has confirmed yet.</p></div>${orderList(list, 'sent 10:46 am')}`;
+    el.querySelector('h1').focus(); scrollTo(0, 0);
+  };
+};
+
+/* ---- this option ---- */
+const EVERY = 20, DOWN = Array.from({ length: 12 }, (_, i) => 41600 - i * 200), UP = Array.from({ length: 12 }, (_, i) => 37000 + i * 400);
+let dir = S === 'price-rises' || S === 'order-taken' || S === 'somebody-was-faster' ? 'up' : 'down', i, t, yes, skips, end, last;
+const reset = () => { i = dir === 'down' ? 4 : 2; t = EVERY; yes = false; skips = 1; end = ''; last = DOWN[3]; };
+const P = () => (dir === 'down' ? DOWN : UP)[i];
+const END = { out: () => ['You stopped at', whole(last), 'This is your price. Coastline Homewares tells you by Wednesday 30 December.'], last: () => ['You are the last one in at', whole(last), 'The price stops here. Coastline Homewares sends the contract today.'], took: () => ['You have the order at', whole(last), 'Nobody else can take it now. The contract comes today.'], late: () => ['Another supplier took it at', whole(last), 'The auction is over. You see the next one in your list.'] };
+const face = () => {
+  const secs = `${t} s`;
+  if (end) { const [a, b, c] = END[end](); text($('lab'), a); text($('price'), b); text($('sub'), c); }
+  else if (dir === 'down') { text($('lab'), yes ? 'You are in at' : 'Can you do it for'); text($('price'), whole(P())); text($('sub'), i === DOWN.length - 1 ? 'This is the last price' : yes ? `Next price ${whole(DOWN[i + 1])} in ${secs}` : `${secs} to answer`); }
+  else { text($('lab'), 'Take the order for'); text($('price'), whole(P())); text($('sub'), i === UP.length - 1 ? `Last price, ${secs} left` : `${whole(UP[i + 1])} in ${secs}, if nobody takes it`); }
+  $('run').hidden = !!end; $('bar').style.width = `${t / EVERY * 100}%`;
+};
+const draw = (keep) => {
+  const L = dir === 'down' ? DOWN : UP, lo = Math.min(...L) - 700, hi = Math.max(...L);
+  $('ans').hidden = !!end; $('ans').className = `answer ${dir === 'up' || yes ? 'one' : ''}`;
+  const html = dir === 'up' ? `<button class="ui-btn ui-btn--primary ui-btn--xl" id="take">Take the order for ${whole(P())}</button>` : yes ? `<button class="ui-btn ui-btn--done ui-btn--xl" id="yes" aria-disabled="true">${icon('check')}You said yes to ${whole(P())}</button>` : `<button class="ui-btn ui-btn--primary ui-btn--xl" id="yes">Yes, ${whole(P())} works</button><button class="ui-btn ui-btn--xl" id="stop">Stop here</button>`;
+  if (!end) paint($('ans'), html, keep); else $('ans').innerHTML = '';
+  text($('help'), end ? '' : dir === 'up' ? 'The first to press gets it. The price stops at $41,400.' : yes ? 'You do not see who else is in.' : skips ? `No answer uses your one spare round. If you stop, your price stays ${whole(last)}.` : 'Your spare round is used. No answer means you stop.');
+  $('stairs').innerHTML = L.map((v, n) => `<span class="${n === i && !end ? 'now' : n > i ? 'to' : ''}" style="height:${(v - lo) / (hi - lo) * 100}%"></span>`).join('');
+  [...$('dir').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === dir)); face();
+  if ($('yes') && !yes) $('yes').onclick = () => { yes = true; last = P(); draw('yes'); ui.say(`You are in at ${whole(last)}`); };
+  if ($('stop')) $('stop').onclick = () => stop('out', true); if ($('take')) $('take').onclick = () => { last = P(); stop('took', true); };
+};
+const stop = (k, move) => { end = k; draw(); if (move) document.querySelector('h1').focus(); };
+setInterval(() => {
+  if (end || window.hf?.paused) return;
+  if (--t > 0) return face();
+  t = EVERY;
+  if (dir === 'up') { if (i >= 7) { last = P(); return stop('late'); } i++; return draw($('ans').contains(document.activeElement) && 'take'); }
+  if (!yes) { if (!skips) return stop('out'); skips = 0; ui.say('Your spare round is used'); }
+  if (i >= 8 && yes) return stop('last');
+  if (i === DOWN.length - 1) return stop(yes ? 'last' : 'out');
+  const had = $('ans').contains(document.activeElement); i++; yes = false; draw(had && 'yes'); ui.settle($('ans'));
+}, 1000);
+$('dir').addEventListener('ui:change', (e) => { dir = e.detail.value; reset(); draw(); });
+reset();
+if (S === 'said-yes') { yes = true; last = P(); } if (S === 'spare-round-used') { i = 5; skips = 0; }
+if (S === 'you-stopped') end = 'out'; if (S === 'last-one-in') { i = 8; last = P(); end = 'last'; }
+if (S === 'order-taken') { last = P(); end = 'took'; } if (S === 'somebody-was-faster') { i = 5; last = P(); end = 'late'; }
+draw();
+</script>
+</body>
+</html>

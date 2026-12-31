@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document viewer with a tag panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { margin: 0; background: var(--surface); }
+  .app { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100vh; min-height: 620px; }
+  .bar { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 0 20px; border-bottom: 1px solid var(--line); }
+  .bar h1 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; min-height: 0; }
+  .read { overflow-y: auto; padding: 32px 24px; background: var(--surface-2); }
+  .doc { max-width: 680px; margin: 0 auto; padding: 36px 40px 44px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .doc h2 { margin: 2px 0 12px; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); text-wrap: balance; outline: none; }
+  .doc dl { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 2px 8px; margin: 0 0 24px; padding-bottom: 20px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: var(--lh-13); }
+  .doc dt { color: var(--text-muted); } .doc dd { margin: 0; overflow-wrap: anywhere; }
+  .doc .txt p { margin: 0 0 14px; font-size: 15px; line-height: 24px; }
+  .side { border-left: 1px solid var(--line); min-height: 0; display: grid; }
+  #tags { display: flex; flex-direction: column; min-height: 0; margin: 0; }
+  .flds { flex: 1; overflow-y: auto; padding: 20px; display: grid; gap: 24px; align-content: start; }
+  .flds fieldset { min-width: 0; } .flds legend { font-weight: var(--fw-strong); }
+  .foot { padding: 12px 20px 16px; border-top: 1px solid var(--line); display: grid; gap: 4px; background: var(--surface); }
+  .q { width: 340px; max-height: 400px; overflow-y: auto; } .q .ui-menu__item { height: auto; min-height: 40px; }
+  .low { display: none; }
+  .end { grid-column: 1 / -1; align-self: start; padding: 72px 24px; }
+  .end table { max-width: 420px; margin: 20px auto 0; }
+  @media (max-width: 859px) {
+    .app { display: block; height: auto; min-height: 0; padding-bottom: 88px; } .bar { padding: 0 8px 0 16px; position: sticky; top: 0; z-index: 3; background: var(--surface); }
+    .two { display: block; } .side { display: none; } .read { padding: 0; background: none; } .doc { border: 0; border-radius: 0; padding: 20px 16px; }
+    .low { display: block; position: fixed; inset: auto 0 0; z-index: 4; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--surface); } .low[hidden] { display: none; }
+    .flds { padding: 4px 0 16px; } .foot { padding: 12px 0 0; border: 0; } .bar .lbl { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <h1 class="ui-truncate">Northline dispute</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" data-ui-tip="Document before" data-ui-key="alt+left"><i data-ui-icon="chevron-left"></i></button>
+    <button class="ui-btn" data-ui-menu="queue"><span id="pos"></span><i data-ui-icon="chevron-down sm"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" data-ui-tip="Next document" data-ui-key="alt+right"><i data-ui-icon="chevron-right"></i></button>
+  </header>
+  <div class="two" id="work">
+    <div class="read" id="read"><article class="doc" id="doc"></article></div>
+    <aside class="side" id="side" aria-label="Tags for this document">
+      <form id="tags" novalidate>
+        <div class="flds">
+          <fieldset class="ui-choices" id="fRel" aria-describedby="relE"><legend>Is it about the dispute?</legend>
+            <label class="ui-choice"><input class="ui-radio" type="radio" name="rel" value="Relevant"><span>Relevant</span></label>
+            <label class="ui-choice"><input class="ui-radio" type="radio" name="rel" value="Not relevant"><span>Not relevant</span></label>
+            <label class="ui-choice"><input class="ui-radio" type="radio" name="rel" value="Second look"><span>Needs a second look</span></label>
+            <p class="ui-error" id="relE" hidden><i data-ui-icon="alert sm"></i><span>Choose one, then save</span></p></fieldset>
+          <fieldset class="ui-choices" id="fPriv"><legend>Privileged?</legend>
+            <label class="ui-choice"><input class="ui-radio" type="radio" name="priv" value="No"><span>No, the other side may see it</span></label>
+            <label class="ui-choice"><input class="ui-radio" type="radio" name="priv" value="Part"><span>Part of it</span></label>
+            <label class="ui-choice"><input class="ui-radio" type="radio" name="priv" value="Yes"><span>Yes, keep it back</span></label>
+            <div class="ui-field" id="whyF" hidden><label class="ui-label" for="why">Reason</label><span class="ui-select"><select id="why" name="why" aria-describedby="whyE"><option value="">Choose a reason</option><option>Asks for or gives legal advice</option><option>Written for the court case</option></select></span><p class="ui-error" id="whyE" hidden><i data-ui-icon="alert sm"></i><span>Choose a reason. It is printed in the list of papers kept back</span></p></div></fieldset>
+          <fieldset class="ui-choices"><legend>Topics</legend>
+            <label class="ui-choice"><input class="ui-check" type="checkbox" name="top" value="Late deliveries"><span>Late deliveries</span></label>
+            <label class="ui-choice"><input class="ui-check" type="checkbox" name="top" value="Penalty and invoices"><span>Penalty and invoices</span></label>
+            <label class="ui-choice"><input class="ui-check" type="checkbox" name="top" value="Contract terms"><span>Contract terms</span></label></fieldset>
+          <div class="ui-field"><label class="ui-label" for="note">Note <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="note" name="note" rows="2"></textarea></div>
+        </div>
+        <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="save" type="submit" data-ui-key="mod+enter">Save and next</button>
+          <button class="ui-btn ui-btn--ghost ui-btn--block" id="same" type="button">Same tags as the last one</button></div>
+      </form>
+    </aside>
+  </div>
+  <div class="two" id="done" hidden></div>
+</div>
+<div class="low" id="low"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-ui-dialog="sheet">Tag this document</button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Tag this document</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="sheetB"></div></dialog>
+<div class="ui-menu q" id="queue" popover aria-label="All documents"></div>
+<script>
+/* The same twelve papers in both ways of reviewing documents. */
+const DOCS = [
+  { id: 'DOC-0101', kind: 'Email', title: 'Missed pick-ups last week', from: 'Imogen Kerr, Pell & Rowe', to: 'Dean Marsh, Northline Freight', date: '3 August 2026, 9:12 am', body: ['Hi Dean,', 'Your driver did not come on Tuesday or on Thursday last week. We had 46 orders standing at the dock both evenings, and all of them will now be late.', 'What happened, and what do you do so that it does not happen again?', 'Imogen'] },
+  { id: 'DOC-0102', kind: 'Email', title: 'Re: Missed pick-ups last week', from: 'Dean Marsh, Northline Freight', to: 'Imogen Kerr, Pell & Rowe', date: '4 August 2026, 4:40 pm', body: ['Hi Imogen,', 'Sorry about this. We are short of drivers in the west until the end of the month. I cannot promise the 5 pm pick-up before September.', 'I know the agreement says every weekday. Let me see what I can do about the penalty.', 'Dean'] },
+  { id: 'DOC-0103', kind: 'Email', title: 'Staff lunch on Friday', from: 'Malik Osei, Pell & Rowe', to: 'Everybody', date: '6 August 2026, 11:05 am', body: ['Hello all,', 'We are having lunch together on Friday at 12:30 in the big kitchen. Tell me by Wednesday if there is something you do not eat.', 'Malik'] },
+  { id: 'DOC-0104', kind: 'Email', title: 'Can we hold back the August invoice?', from: 'Imogen Kerr, Pell & Rowe', to: 'Hana Sato, Sato Whitlock Lawyers', date: '11 August 2026, 2:26 pm', body: ['Dear Hana,', 'Northline has missed seven pick-ups since July, and 112 customers got their order late. I would like your advice before I answer them.', 'Can we hold back part of the August invoice as a penalty? Schedule 2 of the agreement mentions one, but I am not sure that we gave notice in the right way.', 'I have not told Northline that we are asking you.', 'Kind regards,\nImogen'] },
+  { id: 'DOC-0105', kind: 'Contract', title: 'Carriage agreement, schedule 2: service levels', from: 'Pell & Rowe and Northline Freight', to: '', date: '1 February 2025', body: ['1. The carrier collects from the warehouse every weekday between 4 pm and 5 pm.', '2. An order is late when it reaches the customer more than two working days after the promised day.', '3. When more than 5% of the orders in a month are late, the customer may take a penalty of 10% off the invoice of that month. The customer gives notice in writing within 14 days.'] },
+  { id: 'DOC-0106', kind: 'Email', title: 'Table arrived two weeks late', from: 'Rosa Lindqvist', to: 'Customer care, Pell & Rowe', date: '14 August 2026, 7:48 pm', same: 3, body: ['Hello,', 'My dining table came two weeks late, and nobody told me anything in between. I took two days off work for nothing.', 'I would like the delivery cost back.', 'Rosa Lindqvist'] },
+  { id: 'DOC-0107', kind: 'Meeting note', title: 'Weekly operations meeting', from: 'Written by Priya Raghunathan', to: '', date: '17 August 2026', body: ['Late orders: 38 this week, 31 of them with Northline.', 'Imogen talks to two other carriers and brings prices on 31 August.', 'New shelves for aisle 4 come on Thursday.'] },
+  { id: 'DOC-0108', kind: 'Invoice', title: 'Northline invoice 8841', from: 'Northline Freight', to: 'Pell & Rowe', date: '31 August 2026', body: ['Carriage of 1,204 orders in August: $21,672.00', 'Fuel surcharge: $1,083.60', 'To pay by 14 September: $22,755.60', 'No penalty has been taken off.'] },
+  { id: 'DOC-0109', kind: 'Email', title: 'New packing tape', from: 'Theo Lindgren, Pell & Rowe', to: 'Warehouse team', date: '1 September 2026, 8:15 am', body: ['Morning,', 'The paper tape is here. Please use up the plastic tape first, it is on the shelf at packing table 2.', 'Theo'] },
+  { id: 'DOC-0110', kind: 'Email', title: 'Advice on ending the agreement', from: 'Hana Sato, Sato Whitlock Lawyers', to: 'Imogen Kerr, Pell & Rowe', date: '3 September 2026, 5:02 pm', body: ['Dear Imogen,', 'My advice: give notice about the August penalty this week, while the 14 days are still running. Do not hold back money before that.', 'I will write to you separately about ending the agreement early.', 'Hana'] },
+  { id: 'DOC-0111', kind: 'Email', title: 'Delivery figures for August', from: 'Priya Raghunathan, Pell & Rowe', to: 'Imogen Kerr, Pell & Rowe', date: '4 September 2026, 10:30 am', body: ['Hi Imogen,', 'August: 1,204 orders with Northline, 131 late. That is 10.9%, and it was 3.2% in May.', 'The list with all order numbers is on the shared drive.', 'Priya'] },
+  { id: 'DOC-0112', kind: 'Email', title: 'Fwd: Notice about the August invoice', from: 'Imogen Kerr, Pell & Rowe', to: 'Priya Raghunathan, Pell & Rowe', date: '7 September 2026, 9:20 am', body: ['Hi Priya,', 'Please pay invoice 8841 less 10%. Hana says below that we are safe to do that now.', 'From: Hana Sato\nThe notice went out in time. In my view you can take the penalty off this payment.'] },
+];
+const HITS = /\b(late|penalty|notice|agreement|missed|advice)\b/gi, para = (t) => ui.escape(t).replace(HITS, '<mark>$1</mark>').replace(/\n/g, '<br>');
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], form = $('#tags'), F = form.elements;
+const T = (rel, priv = 'No', top = [], why = '') => ({ rel, priv, top, why, note: '' }), blank = () => T('', '');
+/* draft is what stands in the panel, saved is what counts */
+DOCS.forEach((d) => { d.draft = blank(); d.saved = null; });
+const set = (i, t) => { DOCS[i].saved = t; DOCS[i].draft = structuredClone(t); };
+set(0, T('Relevant', 'No', ['Late deliveries'])); set(1, T('Relevant', 'No', ['Late deliveries', 'Penalty and invoices'])); set(2, T('Not relevant'));
+let at = 3, last = 2;
+if (ui.state === 'privileged') DOCS[3].draft = T('Relevant', 'Yes', ['Penalty and invoices', 'Contract terms'], 'Asks for or gives legal advice');
+if (ui.state === 'done') { ['Relevant Yes', 'Relevant No', 'Relevant No', 'Relevant No', 'Relevant No', 'Not relevant', 'Relevant Yes', 'Relevant No', 'Second look'].forEach((x, i) => set(i + 3, x === 'Not relevant' ? T('Not relevant') : x === 'Second look' ? T('Second look', 'Part') : T('Relevant', x.split(' ')[1]))); at = 11; }
+
+const read = () => ({ rel: F.rel.value, priv: F.priv.value, top: $$('[name=top]:checked', form).map((x) => x.value), why: F.why.value, note: F.note.value });
+function fill(t) { F.rel.value = t.rel; F.priv.value = t.priv; $$('[name=top]', form).forEach((x) => { x.checked = t.top.includes(x.value); }); F.why.value = t.why; F.note.value = t.note; if (!t.rel) $$('[name=rel]', form).forEach((x) => { x.checked = false; }); if (!t.priv) $$('[name=priv]', form).forEach((x) => { x.checked = false; }); more(); errors(); }
+const more = () => { $('#whyF').hidden = !['Yes', 'Part'].includes(F.priv.value); };
+function errors(a = '', b = '') { $('#relE').hidden = !a; $$('[name=rel]', form).forEach((x) => x.toggleAttribute('aria-invalid', false) || (a && x.setAttribute('aria-invalid', 'true'))); $('#whyE').hidden = !b; b ? F.why.setAttribute('aria-invalid', 'true') : F.why.removeAttribute('aria-invalid'); }
+const word = (d) => (!d.saved ? 'To do' : d.saved.priv === 'Yes' ? 'Privileged' : d.saved.priv === 'Part' ? 'Partly privileged' : d.saved.rel), left = () => DOCS.filter((d) => !d.saved).length;
+
+function show(i, focus) {
+  at = i; const d = DOCS[i], over = i >= DOCS.length; $('#work').hidden = over; $('#done').hidden = !over; $('#low').hidden = over;
+  $('#pos').textContent = over ? `All ${DOCS.length} done` : `${i + 1} of ${DOCS.length}`; $('#prev').setAttribute('aria-disabled', i <= 0); $('#next').setAttribute('aria-disabled', i >= DOCS.length - 1);
+  $('#queue').innerHTML = DOCS.map((x, n) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${n === i}" data-i="${n}"><span class="ui-two"><span>${ui.escape(x.title)}</span><small>${x.id}</small></span><span class="ui-menu__end">${word(x)}</span></button>`).join('');
+  if (over) { const n = (f) => DOCS.filter(f).length; $('#done').innerHTML = `<div class="ui-empty end"><h2 class="ui-title" tabindex="-1">All 12 documents are tagged</h2><table class="ui-table ui-table--compact"><tbody>${[['Goes to the other side', n((x) => x.saved.rel === 'Relevant' && x.saved.priv === 'No')], ['Kept back as privileged', n((x) => x.saved.priv !== 'No')], ['Not relevant', n((x) => x.saved.rel === 'Not relevant')]].map((r) => `<tr><td>${r[0]}</td><td class="is-num">${r[1]}</td></tr>`).join('')}</tbody></table><div class="ui-empty__actions"><button class="ui-btn" id="again">Go through them again</button></div></div>`; $('#again').onclick = () => show(0, true); if (focus) $('#done h2').focus(); return; }
+  $('#doc').innerHTML = `<p class="ui-small ui-muted" style="margin:0">${d.kind}, ${d.id}</p><h2 tabindex="-1">${ui.escape(d.title)}</h2><dl><dt>From</dt><dd>${ui.escape(d.from)}</dd>${d.to ? `<dt>To</dt><dd>${ui.escape(d.to)}</dd>` : ''}<dt>Date</dt><dd>${d.date}</dd></dl><div class="txt">${d.body.map((p) => `<p>${para(p)}</p>`).join('')}</div>`;
+  fill(d.draft); $('#read').scrollTop = 0; if (phone.matches) scrollTo(0, 0); $('#same').hidden = !DOCS[last]?.saved || last === i; if (focus) { $('#doc h2').focus({ preventScroll: true }); ui.say(`${i + 1} of ${DOCS.length}, ${d.title}`); }
+}
+form.addEventListener('input', () => { DOCS[at].draft = read(); more(); if (F.rel.value) errors('', !$('#whyE').hidden && !F.why.value && !$('#whyF').hidden); });
+form.addEventListener('submit', (e) => {
+  e.preventDefault(); const t = read(), noRel = !t.rel, noWhy = !$('#whyF').hidden && !t.why;
+  if (noRel || noWhy) { errors(noRel, noWhy); (noRel ? $('[name=rel]', form) : F.why).focus(); return; }
+  if (!t.priv) t.priv = 'No'; const i = at, before = DOCS[i].saved; DOCS[i].saved = t; DOCS[i].draft = structuredClone(t); last = i; if ($('#sheet').open) ui.close('sheet');
+  let n = DOCS.findIndex((d, k) => k > i && !d.saved); if (n < 0) n = DOCS.findIndex((d) => !d.saved); show(n < 0 ? DOCS.length : n); setTimeout(() => ($('#work').hidden ? $('#done h2') : $('#doc h2')).focus({ preventScroll: true }));
+  ui.toast(`${DOCS[i].id} saved: ${word(DOCS[i]).toLowerCase()}`, { action: 'Undo', onAction() { DOCS[i].saved = before; show(i, true); } });
+});
+$('#same').onclick = () => { DOCS[at].draft = structuredClone(DOCS[last].saved); DOCS[at].draft.note = F.note.value; fill(DOCS[at].draft); ui.say('Tags filled in, not saved yet'); };
+$('#prev').onclick = () => at > 0 && show(at - 1); $('#next').onclick = () => at < DOCS.length - 1 && show(at + 1);
+$('#queue').onclick = (e) => { const b = e.target.closest('[data-i]'); if (b) { ui.hide($('#queue')); show(+b.dataset.i, true); } };
+const phone = matchMedia('(max-width: 859px)'), place = () => { if (!phone.matches && $('#sheet').open) ui.close('sheet'); $(phone.matches ? '#sheetB' : '#side').append(form); }; phone.onchange = place; place();
+show(ui.state === 'done' ? DOCS.length : at); if (ui.state === 'missing') { errors(true); if (phone.matches) addEventListener('load', () => ui.open('sheet')); }
+</script>
+</body>
+</html>

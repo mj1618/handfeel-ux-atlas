@@ -64,6 +64,6 @@ Answer three questions and get one best match with reasons, and two others. Best
 
 ## Often used with it
 
-[Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md), [Leave and absence](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Practice exercises](https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises.md)
+[Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md), [Leave and absence](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Practice exercises](https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises.md), [Practical skill tests and levels](https://mj1618.github.io/handfeel-ux-atlas/index/types/practical-skill-tests.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=staff-training. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-training.json

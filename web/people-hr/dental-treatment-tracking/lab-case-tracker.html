@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-07">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab case tracker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-5); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.nm { font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+td .ui-btn { margin: -4px 0; } .acts { display: inline-flex; gap: 4px; } .ui-table__group.bad td { color: var(--bad); } .ui-table__group.bad b { color: var(--bad); } .over { color: var(--bad); font-weight: var(--fw-strong); }
+.pop { display: grid; gap: var(--sp-3); width: 288px; } .pop p { margin: 0; line-height: 21px; } .pop .ui-btn { justify-content: center; } .tel { font-size: var(--fs-20); font-weight: var(--fw-strong); } .tel a { color: inherit; text-decoration: none; }
+.slip { display: grid; gap: 6px; margin: 0; } .slip div { display: grid; grid-template-columns: 84px 1fr; } .slip dt { color: var(--text-muted); } .slip dd { margin: 0; font-weight: var(--fw-medium); }
+.lab { display: none; }
+@media (max-width: 700px) { .pop { width: auto; } .acts { display: flex; margin-top: 8px; } .acts .ui-btn:first-child { flex: 1; } .acts .ui-btn { margin: 0; } .lab { display: inline; color: var(--text-muted); font-weight: var(--fw-regular); }
+  .ui-table--reflow tbody tr[data-id] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 12px; padding: 14px 0; } .ui-table--reflow tbody tr[data-id] > td { padding: 0; text-align: left; justify-self: stretch; align-self: start; } .ui-table--reflow tbody tr[data-id] .ui-two { display: grid; gap: 0; margin: 0; align-content: start; } .ui-table--reflow tbody tr[data-id] .ui-two > * { margin: 0; line-height: 20px; }
+  .ui-table--reflow td[data-m="title"] { grid-area: 1 / 1 / 2 / -1; } .ui-table--reflow td[data-m="meta"] { grid-area: 2 / 1; font-size: var(--fs-14); color: var(--text); } .ui-table--reflow td[data-m="meta-end"] { grid-area: 2 / 2; font-size: var(--fs-14); color: var(--text); } .ui-table--reflow td[data-m="status"] { grid-area: 3 / 1 / 4 / -1; } .ui-table--reflow td[data-m="acts"] { grid-area: 4 / 1 / 5 / -1; } .ui-table--reflow tr[data-id].k-ready td[data-m="acts"] { grid-area: 3 / 2; } .k-ready .acts { justify-content: flex-end; margin: -10px 0 0; } .ui-table--reflow tr.k-ready td[data-m="status"] { grid-area: 3 / 1; } .k-ready .acts .ui-btn:first-child { flex: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1" id="h" tabindex="-1" aria-live="polite"></h1><p class="quiet" id="sub"></p></div></header>
+  <div class="ui-tablewrap" id="tab"><table class="ui-table ui-table--reflow ui-table--roomy"><thead><tr><th>Patient and work</th><th>Back from the lab</th><th>Fit visit</th><th>In time?</th><th><span class="ui-sr">Next step</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div id="none"></div>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<div class="ui-popover ui-popover--sheet" id="pop" popover><div class="pop" id="pop-in"></div></div>
+<div class="ui-menu ui-menu--sheet" id="more" popover></div>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="check" aria-labelledby="check-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="check-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p style="margin:0">Hold it against the slip.</p><dl class="slip" id="slip"></dl></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close="wrong">Something is wrong</button><button class="ui-btn ui-btn--primary" data-ui-close="good">All correct</button></div></dialog>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, S = ui.state;
+const day = (n) => D.addDays(D.today(), n), wd = (n) => D.DAYS[day(n).getDay()].slice(0, 3), dm = (n) => `${day(n).getDate()} ${D.MONTHS[day(n).getMonth()].slice(0, 3)}`, wdm = (n) => `${wd(n)} ${dm(n)}`;
+const off = (iso) => Math.round((D.fromIso(iso) - D.today()) / 864e5), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const money = (n) => ui.money(n).replace('.00', '');
+/* the lab works Monday to Friday and is closed from 24 December to 3 January */
+const LAB = 'Riverside Dental Lab', shut = (n) => { const d = day(n), w = d.getDay(), i = D.iso(d); return !w || w === 6 || (i >= '2026-12-24' && i <= '2027-01-03'); };
+const labDays = (from, n) => { let d = from; while (n) { d += 1; if (!shut(d)) n -= 1; } return d; }, workGap = (a, b) => { let n = 0; for (let d = a + 1; d <= b; d++) if (!shut(d)) n += 1; return n; };
+/* ---- this option ---- */
+/* patient, work, shade, sent, due back, fit visit (days from today), time, step: 0 to send, 1 at the lab, 2 back, 3 checked */
+let list = [
+  ['Tobias Marchetti', 'Bridge, teeth 14 to 16', 'A3', -17, -3, 1, '9:00 am', 1], ['Imogen Kessler', 'Crown, tooth 26', 'A2', -11, 3, 2, '11:30 am', 1],
+  ['Margaret Wu', 'Crown, tooth 36', 'B2', -14, -3, 0, '3:30 pm', 2], ['Ailsa McKinnon', 'Crown, tooth 47', 'A3.5', -6, 4, null, '', 1],
+  ['Priya Raghunathan', 'Crown, tooth 11', 'A1', -7, 3, 8, '10:00 am', 1], ['Malik Osei', 'Partial denture, lower', 'A3', -5, 9, 11, '2:00 pm', 1], ['Harriet Osei-Lindqvist', '4 veneers, teeth 12 to 22', 'B1', null, 10, 14, '9:30 am', 0], ['Walter Okonkwo-Hale', 'Night guard', '', -10, -4, 1, '1:00 pm', 3],
+].map(([name, work, shade, sent, due, visit, at, step], id) => ({ id, name, work, shade, sent, due, visit, at, step, asked: false }));
+if (S === 'all-in-time') { list[0].step = 3; list[0].due = -3; list[1].due = 1; list[2].step = 3; list[3].visit = 9; list[3].at = '9:00 am'; }
+if (S === 'nothing-at-the-lab') list = [];
+let target = null;
+const kind = (c) => c.step === 3 ? 'ready' : c.step === 2 ? 'check' : c.due < 0 || (c.visit !== null && c.due >= c.visit) ? 'late' : c.visit === null ? 'book' : 'fine';
+const G = [['late', 'Not back in time'], ['check', 'Back, to be checked'], ['book', 'No fit visit yet'], ['fine', 'On time'], ['ready', 'Ready for the visit']];
+const rel = (n) => n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : wdm(n), STEP = { late: 'Move visit', check: 'Check it', book: 'Book fit visit', fine: 'It is back' };
+function verdict(c) { const k = kind(c), g = c.visit === null ? 0 : c.visit - c.due; if (k === 'late') return `<span class="ui-badge ui-badge--bad">${c.due < 0 ? `${-c.due} days overdue` : g ? `${plural(-g, 'day')} too late` : 'Same day, too tight'}</span>`; if (k === 'check') return '<span class="ui-badge ui-badge--warn">Not checked</span>'; if (k === 'book') return '<span class="ui-muted">Book the visit first</span>'; return k === 'ready' ? '<span class="ui-status ui-status--done">Checked</span>' : `${plural(g, 'day')} to spare`; }
+function draw(f) {
+  const late = list.filter((c) => kind(c) === 'late'), lab = list.filter((c) => c.step === 1).length;
+  $('h').textContent = late.length ? `${late.length} lab ${late.length === 1 ? 'case' : 'cases'} will not be back in time` : list.length ? 'All lab cases are back in time' : 'Nothing is at the lab';
+  $('sub').textContent = list.length ? `${late.length ? 'Move the visit, or ask the lab for an earlier day. ' : ''}${lab} at the lab now.` : '';
+  $('tab').hidden = !list.length; $('none').innerHTML = list.length ? '' : `<div class="ui-empty">${ui.art('box')}<h2 class="h2">No lab cases yet</h2><p>A case starts when a dentist sends a lab slip.</p></div>`;
+  $('rows').innerHTML = G.map(([k, w]) => { const l = list.filter((c) => kind(c) === k).sort((a, b) => (a.visit ?? 99) - (b.visit ?? 99)); if (!l.length) return ''; return `<tr class="ui-table__group${k === 'late' ? ' bad' : ''}"><td colspan="5"><b>${w}</b> ${l.length}</td></tr>${l.map((c) => { const next = c.step === 0 ? 'Mark as sent' : c.due < 0 && k === 'late' ? 'Call the lab' : STEP[k];
+    return `<tr data-id="${c.id}" class="k-${k}"><td data-m="title"><span class="ui-two ui-two--wrap"><span class="nm">${c.name}</span><small>${c.work}</small></span></td><td data-m="meta"><span class="ui-two ui-two--wrap"><span><span class="lab">Lab: </span>${c.step > 1 ? 'Back' : `<span class="${k === 'late' ? 'over' : ''}">${rel(c.due)}</span>`}</span><small>${c.sent === null ? 'Not sent yet' : `Sent ${dm(c.sent)}`}</small></span></td><td data-m="meta-end">${c.visit === null ? '<span class="ui-muted">None</span>' : `<span class="ui-two ui-two--wrap"><span><span class="lab">Visit: </span>${rel(c.visit)}</span><small>${c.at}</small></span>`}</td><td data-m="status">${verdict(c)}</td>
+    <td class="is-num" data-m="acts"><span class="acts">${next ? `<button class="ui-btn ui-btn--sm" data-next="${next}" data-id="${c.id}" aria-label="${next}, ${c.name}">${next}</button>` : ''}<button class="ui-btn ui-btn--sm ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" data-more="${c.id}" aria-label="More for ${c.name}">${ui.icon('more', 'sm')}</button></span></td></tr>`; }).join('')}`; }).join('');
+  if (f !== undefined) (document.querySelector(`[data-next][data-id="${f}"]`) ?? document.querySelector(`[data-more="${f}"]`) ?? $('h')).focus();
+}
+function change(c, x, said) { const was = { ...c }; Object.assign(c, x); draw(c.id); ui.toast(said, { action: 'Undo', onAction() { Object.assign(c, was); draw(); } }); }
+const by = (id) => list.find((c) => c.id === Number(id));
+function popup(c, what, el) {
+  target = c; const from = Math.max(c.due, 0), days = []; for (let d = from + 1; days.length < 3; d++) if (!shut(d)) days.push(d);
+  $('pop-in').innerHTML = what === 'call' ? `<div><h2 class="h2">${LAB}</h2><p class="tel"><a href="tel:0355501942">(03) 5550 1942</a></p></div><p>Ask about ${c.name}, ${c.work.toLowerCase()}${c.sent === null ? '' : `, sent ${dm(c.sent)}`}. When is it back?</p>${[0, 1, 2, 3].map((d) => `<button class="ui-btn" data-due="${d}">${d ? rel(d) : 'Today by 5 pm'}</button>`).join('')}` : `<div><h2 class="h2">${c.visit === null ? 'Book the fit visit' : 'Move the visit'}</h2><p class="quiet">${c.name}. ${c.due < 0 ? 'The lab has not said when it is back.' : `Back from the lab ${wdm(c.due)}.`}</p></div>${days.map((d, i) => `<button class="ui-btn" data-visit="${d}" data-at="${['9:30 am', '2:00 pm', '11:00 am'][i]}">${wdm(d)}, ${['9:30 am', '2:00 pm', '11:00 am'][i]}</button>`).join('')}`;
+  ui.show($('pop'), el, { align: 'end' });
+}
+function prep(e) { const b = e.target.closest?.('[data-more]'); if (!b) return; const c = target = by(b.dataset.more); $('more').innerHTML = `<div class="ui-menu__label">${c.name}</div>${c.step === 0 ? '<button class="ui-menu__item" data-do="sent"><span>Mark as sent</span></button>' : ''}${c.step === 1 ? '<button class="ui-menu__item" data-do="back"><span>It is back</span></button><button class="ui-menu__item" data-do="call"><span>Call the lab</span></button>' : ''}${c.step > 1 ? '<button class="ui-menu__item" data-do="again"><span>Send back to the lab</span></button>' : ''}<button class="ui-menu__item" data-do="visit"><span>${c.visit === null ? 'Book fit visit' : 'Move visit'}</span></button>`; }
+document.addEventListener('pointerdown', prep, true); document.addEventListener('keydown', prep, true);
+function run(c, w, el) {
+  if (w === 'sent') change(c, { step: 1, sent: 0 }, `${c.name}: sent to the lab`);
+  if (w === 'back') change(c, { step: 2 }, `${c.name}: back from the lab. Check it before the visit.`);
+  if (w === 'again') change(c, { step: 1, sent: 0, due: labDays(0, 5) }, `${c.name}: sent back, due ${wdm(labDays(0, 5))}`);
+  if (w === 'call') popup(c, 'call', el); if (w === 'visit') popup(c, 'visit', el);
+  if (w === 'check') { target = c; $('check-t').textContent = c.name; $('slip').innerHTML = `<div><dt>Work</dt><dd>${c.work}</dd></div>${c.shade ? `<div><dt>Shade</dt><dd>${c.shade}</dd></div>` : ''}<div><dt>Fit visit</dt><dd>${c.visit === null ? 'Not booked' : `${rel(c.visit)}, ${c.at}`}</dd></div>`; ui.open('check', el); }
+}
+document.addEventListener('click', (e) => {
+  const q = (s) => e.target.closest(s); let b;
+  if (b = q('[data-next]')) run(by(b.dataset.id), { 'Move visit': 'visit', 'Call the lab': 'call', 'Check it': 'check', 'Book fit visit': 'visit', 'It is back': 'back', 'Mark as sent': 'sent' }[b.dataset.next], b);
+  if (b = q('[data-do]')) { const c = target; ui.hide($('more')); run(c, b.dataset.do, document.querySelector(`[data-more="${c.id}"]`)); }
+  if (b = q('[data-due]')) { ui.hide($('pop')); const d = Number(b.dataset.due); change(target, { due: d }, `${target.name}: lab says ${d ? rel(d).toLowerCase().replace(/^(\w)/, (x) => d > 1 ? x.toUpperCase() : x) : 'today'}`); }
+  if (b = q('[data-visit]')) { ui.hide($('pop')); change(target, { visit: Number(b.dataset.visit), at: b.dataset.at }, `${target.name}: visit on ${wdm(Number(b.dataset.visit))}, ${b.dataset.at}`); }
+});
+$('check').addEventListener('close', () => { const r = $('check').returnValue; if (r === 'good') change(target, { step: 3 }, `${target.name}: ready for the visit`); if (r === 'wrong') change(target, { step: 1, sent: 0, due: labDays(0, 5) }, `${target.name}: sent back, due ${wdm(labDays(0, 5))}`); });
+draw(); if (S === 'checking') addEventListener('load', () => run(list[2], 'check', document.querySelector('[data-next][data-id="2"]')));
+if (S === 'moving-the-visit') addEventListener('load', () => popup(list[1], 'visit', document.querySelector('[data-next][data-id="1"]')));
+</script>
+</body>
+</html>

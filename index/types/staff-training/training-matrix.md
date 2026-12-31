@@ -75,3 +75,4 @@ No table. One block per person, most gaps first, each gap as a line with its own
 
 - [Compulsory training list](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-builders/compulsory-training-list.md) in Quiz builders and training lists: Who must do which training until when, the late ones first, with a Remind button.
 - [Staff training list](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-training/staff-training-list.md): One row per course: day, trainer, who joins, places left, and a Join button.
+- Alternative to [Supervision levels](https://mj1618.github.io/handfeel-ux-atlas/index/types/practical-skill-tests/supervision-levels.md) in Practical skill tests and levels: For each task, choose how much help the person still needs, from only watching to teaching others.

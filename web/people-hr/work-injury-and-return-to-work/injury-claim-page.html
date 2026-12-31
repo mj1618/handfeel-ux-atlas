@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work injury claim page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 760px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 112px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.wide { max-width: 1080px; }
+.h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { line-height: 21px; text-wrap: pretty; }
+.big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-width: 0; }
+.stack--2 { gap: var(--sp-2); } .stack--4 { gap: var(--sp-4); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > :first-child { flex: 1 1 260px; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.line { display: flex; align-items: flex-start; gap: 8px; min-width: 0; } .line .ui-icon { flex: none; margin-top: 1px; }
+.h1.line .ui-icon { margin-top: 6px; }
+.good .ui-icon { color: var(--good); } .bad, .bad .ui-icon { color: var(--bad); } .warn .ui-icon { color: var(--warn); }
+.rows { padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.rows > li { padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
+.box { padding: var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); }
+.foot { color: var(--text-muted); font-size: var(--fs-12); line-height: 18px; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 112px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } .box { padding: var(--sp-4); } .main-btn { width: 100%; } }
+.orders > li { display: flex; justify-content: space-between; gap: var(--sp-4); } .orders .end { flex: none; text-align: right; }
+
+/* ---- this option ---- */
+.next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-4); }
+.next > :first-child { flex: 1 1 300px; }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8) var(--sp-10); align-items: start; }
+.rows > li { display: flex; justify-content: space-between; gap: var(--sp-3); align-items: baseline; }
+.rows > li > :first-child { min-width: 0; } .rows > li > :last-child { flex: none; text-align: right; }
+.weeks { width: 100%; border-collapse: collapse; } .weeks td { padding: 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; } .weeks td:last-child { text-align: right; font-weight: var(--fw-strong); white-space: nowrap; }
+@media (max-width: 760px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="wrap wide">
+  <div class="stack" id="top"></div>
+  <ol class="ui-steps" id="steps" aria-label="Your claim"></ol>
+  <section class="box next" id="next" aria-label="What to do next"></section>
+  <div class="cols">
+    <section class="stack stack--2" id="pay"></section>
+    <section class="stack stack--2"><div class="ui-heading"><h2>Care and receipts</h2><button class="ui-btn ui-btn--sm" data-ui-dialog="rec">Add a receipt</button></div><ul class="rows" id="care"></ul></section>
+  </div>
+  <p class="p">Questions? ${CONTACT}</p>
+  <p class="foot">Example figures. How much is paid, for how long and until when you can object differs by country.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="plan" aria-labelledby="p-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="p-t">Your way back to work</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><table class="weeks"><tbody><tr><td>From 11 January<br><span class="quiet">Packing and scanning, nothing over 5 kg</span></td><td>4 hours a day</td></tr><tr><td>From 25 January<br><span class="quiet">The same work</span></td><td>6 hours a day</td></tr><tr><td>From 1 February<br><span class="quiet">Usual work from 8 February</span></td><td>8 hours a day</td></tr></tbody></table><p class="p">The insurer pays for the hours you cannot work yet.</p>
+  <div class="ui-field" id="ask" hidden><label class="ui-label" for="chg">What should be different?</label><textarea class="ui-textarea" id="chg" rows="3"></textarea><p class="ui-error" id="chg-e" hidden><i data-ui-icon="alert sm"></i><span>Write what should be different</span></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" id="p-no">Ask for a change</button><button class="ui-btn ui-btn--primary" id="p-yes">Agree to the plan</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="rec" aria-labelledby="r-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="r-t">Add a receipt</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="r-f" novalidate><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="r-w">What was it for?</label><input class="ui-input" id="r-w" autofocus placeholder="Medicine, bus to the doctor"></div><div class="ui-field"><label class="ui-label" for="r-a">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="r-a" inputmode="decimal"></div></div><p class="ui-error" id="r-e" hidden><i data-ui-icon="alert sm"></i><span>Write what it was for and the amount</span></p><label class="ui-drop ui-drop--sm"><i data-ui-icon="upload"></i><b id="r-n">Photo of the receipt</b><span>or choose a file</span><input type="file" accept="image/*,.pdf" aria-label="Photo of the receipt"></label></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send receipt</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="rev" aria-labelledby="v-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="v-t">Ask for a review</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="v-w">Why do you think it happened at work?</label><textarea class="ui-textarea" id="v-w" rows="4" autofocus></textarea><p class="ui-help">Who saw it helps most. You can add papers later.</p><p class="ui-error" id="v-e" hidden><i data-ui-icon="alert sm"></i><span>Write a sentence or two</span></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="v-go">Send</button></div></dialog>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, S = ui.state;
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3);
+const short = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${MON(d)}`; };
+const day = (s) => { const d = D.fromIso(s); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const plus = (s, n) => D.iso(D.addDays(D.fromIso(s), n));
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+/* Draw a part again and keep the focus where it was. When that control is gone, or with "to", go there or to the heading. */
+const paint = (el, html, to) => {
+  const had = document.activeElement, inside = el.contains(had), id = to || had?.id;
+  el.innerHTML = html;
+  if (inside || to) (id && $(id) || el.querySelector('h1, h2'))?.focus({ preventScroll: !to });
+};
+const text = (el, words) => { if (el.textContent !== words) el.textContent = words; };
+const DAN = { name: 'Daniel Moreau', first: 'Daniel', job: 'Warehouse picker' }, BOSS = 'Priya Raman', INSURER = 'Harbour Injury Insurance';
+const CLAIM = 'WI-204871', CONTACT = 'Ana Kovac', PHONE = '1800 975 711';
+
+/* ---- this option ---- */
+let at = { 'waiting-for-decision': 'wait', 'not-accepted': 'no', 'plan-agreed': 'agreed', 'back-at-work': 'back' }[S] || 'plan', nudged = false;
+const care = [['Physiotherapy', '3 of 8 visits used. Next on Wed 30 Dec, 2 pm', 'Paid directly'], ['Pharmacy, 9 Dec', 'Paid back on 17 Dec', '$24.60']];
+const btn = (id, words, more = '') => `<button class="ui-btn ui-btn--primary main-btn" id="${id}" ${more}>${words}</button>`;
+const V = {
+  plan: { step: 2, h: 'Your claim is accepted', sub: 'You are paid while you are away. Off work until 10 January.', t: 'Answer your return plan by Wednesday', p: 'Priya suggests half days from Monday 11 January.', b: btn('see', 'See the plan', 'data-ui-dialog="plan"') },
+  asked: { step: 2, h: 'Your claim is accepted', sub: 'You are paid while you are away. Off work until 10 January.', t: 'Priya has your change', p: 'Nothing to do until she answers.', b: '' },
+  agreed: { step: 2, h: 'You start again on 11 January', sub: 'Half days first. You are paid as before until then.', t: 'See Dr Nwosu on Monday 4 January, 9:30 am', p: 'She confirms that you can start. Bring your claim number.', b: '' },
+  wait: { step: 1, h: 'Waiting for your doctor’s report', sub: 'Your report and Priya’s are here. The decision comes within 5 working days after the last one.', t: 'Ask Harbour Family Practice to send it', p: 'We asked them on 11 December.', b: btn('nudge', 'Remind the practice') },
+  no: { step: 1, bad: true, h: 'Your claim was not accepted', sub: 'The report says the pain began before 8 December. That is the only reason.', t: 'You can ask for a review until 26 January', p: 'Somebody else looks at it again. It costs nothing.', b: btn('review', 'Ask for a review', 'data-ui-dialog="rev"') },
+  review: { step: 1, h: 'A review is under way', sub: 'Sent today. Somebody new decides by 18 January.', t: 'Nothing to do now', p: 'We write to you if something is missing.', b: '' },
+  back: { step: 4, h: 'Back on full hours since 1 February', sub: 'The claim stays open until 1 August, in case the pain comes back.', t: 'Pain again? Tell Ana before you stop work', p: 'You do not need a new claim.', b: '' },
+};
+const PAY = {
+  yes: () => `<h2 class="h2">Pay while you are away</h2><p class="p"><b class="ui-num">$918.40</b> a week, 80 % of your usual $1,148.00.</p><ul class="rows"><li><span class="stack"><b>Thursday 31 December</b><span class="quiet">For 21 to 25 December</span></span><span class="stack"><span class="ui-num">$918.40</span><span class="quiet">Next</span></span></li><li><span class="stack"><span>Thursday 24 December</span><span class="quiet">For 14 to 18 December</span></span><span class="stack"><span class="ui-num">$918.40</span><span class="quiet">Paid</span></span></li><li><span class="stack"><span>Thursday 17 December</span><span class="quiet">For 9 to 11 December</span></span><span class="stack"><span class="ui-num">$551.04</span><span class="quiet">Paid</span></span></li></ul>`,
+  wait: () => `<h2 class="h2">Pay while you wait</h2><p class="p">Work pays your sick leave: 6 days are left. If the claim is accepted, you get those days back.</p>`,
+  no: () => `<h2 class="h2">Pay for now</h2><p class="p">Work pays your sick leave: 6 days are left. After that, ask Priya about unpaid leave.</p>`,
+  back: () => `<h2 class="h2">Pay you received</h2><p class="p"><b class="ui-num">$5,372.64</b> from the insurer, 9 December to 31 January.</p>`,
+};
+const draw = (move) => {
+  const v = V[at];
+  $('top').innerHTML = `<p class="quiet">Claim ${CLAIM}, right shoulder, 8 December</p><h1 class="h1" tabindex="-1">${v.h}</h1><p class="p">${v.sub}</p>`;
+  $('steps').innerHTML = ['Reported', 'Decision', 'Away and paid', 'Back at work'].map((s, i) => `<li class="${i < v.step ? 'is-done' : i === v.step && v.bad ? 'is-bad' : ''}" ${i === v.step ? 'aria-current="step"' : ''}>${s}</li>`).join('');
+  $('next').innerHTML = `<div class="stack"><h2 class="h2">${v.t}</h2><p class="p">${nudged && at === 'wait' ? 'Reminder sent today, 10:46 am. They have not answered yet.' : v.p}</p></div>${nudged && at === 'wait' ? '' : v.b}`;
+  $('pay').innerHTML = (PAY[at === 'review' ? 'no' : at] || PAY.yes)();
+  const open = ['wait', 'no', 'review'].includes(at);
+  $('care').innerHTML = care.map((r, i) => open && !i ? ['Physiotherapy', '3 visits so far. You get it back if the claim is accepted', '$186.00'] : open && i === 1 ? ['Pharmacy, 9 Dec', 'Waits for the decision', '$24.60'] : r).map(([a, b, c]) => `<li><span class="stack"><span>${esc(a)}</span><span class="quiet">${esc(b)}</span></span><span class="ui-num">${c}</span></li>`).join('');
+  if ($('nudge')) $('nudge').onclick = () => { nudged = true; draw(); $('top').querySelector('h1').focus({ preventScroll: true }); ui.say('Reminder sent'); };
+  if (move) { $('top').querySelector('h1').focus(); scrollTo(0, 0); }
+};
+const go = (to) => { at = to; draw(); setTimeout(() => { $('top').querySelector('h1').focus(); scrollTo(0, 0); }, 0); };
+document.querySelector('main > p.p').innerHTML = `Questions? ${CONTACT} looks after your claim: <a class="ui-link ui-num" href="tel:1800975711">${PHONE}</a>`;
+$('p-yes').onclick = () => { ui.close('plan'); go('agreed'); ui.toast('Plan agreed. Priya has your answer', { kind: 'good', action: 'Undo', onAction: () => go('plan') }); };
+$('p-no').onclick = () => {
+  if ($('ask').hidden) { $('ask').hidden = false; $('p-yes').hidden = true; text($('p-no'), 'Send to Priya'); $('p-no').classList.add('ui-btn--primary'); ui.settle($('p-no')); return $('chg').focus(); }
+  $('chg-e').hidden = !!$('chg').value.trim(); if (!$('chg').value.trim()) return $('chg').focus();
+  ui.close('plan'); go('asked');
+};
+$('plan').addEventListener('ui:open', () => { $('ask').hidden = true; $('p-yes').hidden = false; text($('p-no'), 'Ask for a change'); $('p-no').classList.remove('ui-btn--primary'); });
+$('v-go').onclick = () => { const ok = $('v-w').value.trim(); $('v-e').hidden = !!ok; if (!ok) return $('v-w').focus(); ui.close('rev'); go('review'); };
+$('r-f').onsubmit = (e) => {
+  e.preventDefault(); const n = parseFloat($('r-a').value.replace(/[^\d.]/g, '')), w = $('r-w').value.trim(); $('r-e').hidden = !!(w && n > 0); if (!w || !(n > 0)) return (w ? $('r-a') : $('r-w')).focus();
+  care.push([w, 'Sent today, not decided yet', ui.money(n)]); $('r-f').reset(); text($('r-n'), 'Photo of the receipt'); ui.close('rec'); draw(); ui.toast(`${ui.money(n)} sent to the insurer`, { action: 'Undo', onAction: () => { care.pop(); draw(); } });
+};
+$('rec').addEventListener('ui:files', (e) => text($('r-n'), e.detail.files[0]?.name || 'Photo of the receipt'));
+draw();
+</script>
+</body>
+</html>

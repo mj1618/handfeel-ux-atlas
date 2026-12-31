@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview with themes marked in the text</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { margin: 0; background: var(--surface); }
+  .app { display: grid; grid-template-columns: 250px minmax(0, 1fr); height: 100vh; min-height: 620px; }
+  .book { border-right: 1px solid var(--line); padding: 20px 12px; overflow-y: auto; } .book h2 { margin: 0 0 8px 8px; font-size: var(--fs-14); line-height: var(--lh-14); }
+  .book h3 { margin: 16px 0 2px 8px; font-size: var(--fs-12); line-height: var(--lh-12); font-weight: var(--fw-medium); color: var(--text-muted); }
+  .th { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 32px; padding: 4px 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-size: var(--fs-14); text-align: left; cursor: pointer; }
+  .th:hover { background: var(--wash-1); } .th[aria-pressed=true] { background: var(--wash-accent); font-weight: var(--fw-medium); } .th span { flex: 1; min-width: 0; } .th b { font-weight: var(--fw-regular); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .th i, .ui-option i { flex: none; width: 4px; height: 16px; border-radius: 2px; background: var(--k); }
+  .main { overflow-y: auto; padding: 28px 32px 80px; position: relative; } .wrap { max-width: 860px; margin: 0 auto; }
+  .main h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); } .main .sub { margin: 4px 0 24px; color: var(--text-muted); }
+  .p { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 0 20px; position: relative; } .q { margin: 20px 0 4px; font-weight: var(--fw-strong); }
+  .t { margin: 0; padding: 4px 0; font-size: 17px; line-height: 30px; cursor: text; }
+  .s { border-radius: 3px; padding: 3px 0; } .s:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .m { background: color-mix(in oklab, var(--k) 20%, var(--surface)); box-shadow: 0 2px 0 var(--k); padding: 2px 0; } .m.is-off { background: none; box-shadow: none; } .is-sel { background: var(--primary); color: var(--on-primary); box-shadow: none; padding: 2px 0; } ::selection { background: var(--primary); color: var(--on-primary); }
+  .edge { position: relative; } .st { position: absolute; left: 0; right: 0; border: 0; padding: 0; background: none; color: var(--text); font: 13px/18px var(--font-ui); text-align: left; pointer-events: none; }
+  .st i { position: absolute; top: 0; bottom: 0; width: 4px; border-radius: 2px; background: var(--k); } .st span { position: absolute; left: 34px; max-width: calc(100% - 34px); box-sizing: border-box; padding: 3px 6px; border-radius: var(--r-sm); pointer-events: auto; cursor: pointer; } .st span:hover { background: var(--wash-2); } .st:focus-visible { outline: none; } .st:focus-visible span { outline: 2px solid var(--accent); } .st.is-off { display: none; }
+  #pick { width: 300px; } #pick .ui-listbox { max-height: 300px; overflow-y: auto; } .pickh { padding: 8px; border-bottom: 1px solid var(--line); }
+  .themes { display: none; }
+  @media (max-width: 859px) { .app { display: block; height: auto; min-height: 0; } .book { display: none; } .main { padding: 16px 16px 80px; } .main h1 { font-size: 22px; line-height: 28px; } .themes { display: block; margin: 0 0 8px; } .p { grid-template-columns: minmax(0, 1fr) 26px; gap: 0 10px; } .st span { display: none; } .st { pointer-events: none; } #pick { width: auto; } .main .sub { margin-bottom: 14px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="book" aria-label="Themes"><h2>Themes</h2><div id="book"></div></nav>
+  <main class="main"><div class="wrap">
+    <h1>Interview with Rosa Lindqvist</h1><p class="sub">Select words, then choose the theme.</p>
+    <p class="themes"><button class="ui-btn" data-ui-menu="only"><span id="onlyT">All themes</span><i data-ui-icon="chevron-down sm"></i></button></p>
+    <div id="text"></div></div></main>
+</div>
+<div class="ui-menu ui-menu--sheet" id="only" popover aria-label="Show one theme"></div>
+<div class="ui-popover ui-popover--flush ui-popover--sheet" id="pick" popover aria-label="Theme for these words"><div class="pickh"><div class="ui-control ui-control--sm"><i data-ui-icon="search sm"></i><input class="ui-input" id="find" type="search" role="combobox" aria-expanded="true" aria-controls="list" aria-label="Find or add a theme" placeholder="Find or add a theme" autocomplete="off"></div></div><div class="ui-listbox" id="list" role="listbox" aria-label="Themes"></div></div>
+<script>
+/* Six interviews about deliveries: who said what, and the theme it was marked with. */
+const GROUPS = [{ id: 'when', name: 'Waiting for the delivery', c: 1 }, { id: 'goods', name: 'What arrived', c: 2 }, { id: 'help', name: 'Getting it put right', c: 3 }, { id: 'cost', name: 'Delivery cost', c: 4 }];
+const CODES = [
+  { id: 'late', name: 'Came late', in: 'when', use: 'The order came after the promised day.' },
+  { id: 'news', name: 'No news in between', in: 'when', use: 'Nobody told the customer what was going on.' },
+  { id: 'window', name: 'Time window too long', in: 'when', use: 'The customer had to stay at home for hours.' },
+  { id: 'damaged', name: 'Damaged', in: 'goods', use: 'Something was broken, scratched or dented.' },
+  { id: 'parts', name: 'Parts missing', in: 'goods', use: 'Screws, legs or other pieces were not in the box.' },
+  { id: 'reach', name: 'Hard to reach anyone', in: 'help', use: 'Long waits on the phone, or no answer to an email.' },
+  { id: 'quick', name: 'Solved quickly', in: 'help', use: 'Praise: the customer got help within a day or two.' },
+];
+const PEOPLE = [{ id: 'rosa', name: 'Rosa Lindqvist', what: 'Dining table' }, { id: 'daniel', name: 'Daniel Achterberg', what: 'Wardrobe' }, { id: 'mei', name: 'Mei Tanaka', what: 'Two armchairs' }, { id: 'samuel', name: 'Samuel Okafor', what: 'Bookshelf' }, { id: 'ines', name: 'Ines Carvalho', what: 'Bed' }, { id: 'grace', name: 'Grace Whitfield-Oyelaran', what: 'Desk and chair' }];
+/* who, theme, before, the quote, after */
+const QUOTES = [
+  ['rosa', 'late', 'It was promised for the 31st of July.', 'It came two weeks after the day they had given me.', 'By then we had eaten on the floor for a while.'],
+  ['rosa', 'news', 'The worst thing was not the waiting.', 'Nobody told me anything in between. I only found out when I called.', 'And then they said it was still in the warehouse.'],
+  ['rosa', 'window', '', 'They say between 8 and 6. I took two days off work for that.', 'On the first day nobody came.'],
+  ['rosa', 'reach', 'So I called.', 'I was on hold for 40 minutes, twice.', 'The second time I gave up.'],
+  ['daniel', 'late', 'I ordered the wardrobe in June.', 'It was only three days late, I can live with that.', ''],
+  ['daniel', 'damaged', 'Then we opened the boxes.', 'One door had a deep scratch, right at the front.', 'You see it as soon as you come in.'],
+  ['daniel', 'quick', 'I sent them a photo in the evening.', 'The next morning a new door was on its way. That was really good.', ''],
+  ['mei', 'news', '', 'The tracking page said “on its way” for nine days.', 'I stopped looking at it.'],
+  ['mei', 'late', 'My parents came to visit on the Saturday.', 'The armchairs arrived the week after they had left.', ''],
+  ['mei', 'cost', 'And I had paid extra.', 'I paid $89 for delivery on a fixed day, and it was not that day.', 'Nobody offered to give that back.'],
+  ['samuel', 'parts', 'I wanted to put it up on Sunday.', 'There were 12 screws in the bag and the drawing says 16.', 'So I went to the hardware shop.'],
+  ['samuel', 'reach', '', 'I wrote two emails about the screws. I am still waiting for an answer.', ''],
+  ['samuel', 'cost', '', 'Free delivery was the reason I bought it from them.', ''],
+  ['ines', 'window', 'We live on the fourth floor.', 'A whole day at home, and at ten past six they rang the bell.', ''],
+  ['ines', 'news', '', 'A text message in the morning would have been enough.', 'Other shops do that.'],
+  ['ines', 'late', '', 'We slept on the mattress on the floor for eight nights.', 'With a small child, that is not funny.'],
+  ['ines', 'quick', 'I complained in the chat.', 'She answered at once and gave us the delivery cost back.', ''],
+  ['grace', 'damaged', '', 'The chair was fine, but the corner of the desk was dented.', ''],
+  ['grace', 'parts', '', 'One of the four legs was not in the box.', 'You cannot use a desk with three legs.'],
+  ['grace', 'reach', 'I tried the phone first.', 'The number on the website just rings.', ''],
+  ['grace', 'quick', 'Then I went to the shop in Fitzroy.', 'They took a leg from the display desk and gave it to me.', 'I had not expected that.'],
+].map(([who, code, a, text, b], i) => ({ i, who, code, a, text, b }));
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+CODES.push({ id: 'cost', name: 'Delivery cost', in: 'cost', use: '' });
+const TALK = [
+  ['Tell me about your order.', 'I ordered a dining table in the middle of July. It was promised for the 31st of July. It came two weeks after the day they had given me. By then we had eaten on the floor for a while.'],
+  ['What bothered you most?', 'The worst thing was not the waiting. Nobody told me anything in between. I only found out when I called. And then they said it was still in the warehouse.'],
+  ['How did the day itself go?', 'They say between 8 and 6. I took two days off work for that. On the first day nobody came. On the second day the driver was friendly, but one leg was not in the box.'],
+  ['What did you do then?', 'So I called. I was on hold for 40 minutes, twice. The second time I gave up. I wrote an email, and three days later the leg was there with a card that said sorry.'],
+  ['Would you order again?', 'The table is lovely. But I paid $60 for the delivery, and for that I expect a day that is kept.'],
+];
+const colour = (c) => `var(--c${GROUPS.find((g) => g.id === CODES.find((x) => x.id === c).in)?.c ?? 5})`, name = (c) => CODES.find((x) => x.id === c).name;
+let marks = [], uid = 1, sel = null, only = null, opener = null;
+const mark = (p, words, code) => { const a = TALK[p][1].indexOf(words); marks.push({ id: uid++, p, a, b: a + words.length, code }); };
+if (ui.state !== 'empty') { mark(0, 'It came two weeks after the day they had given me.', 'late'); mark(1, 'Nobody told me anything in between. I only found out when I called.', 'news'); mark(2, 'They say between 8 and 6. I took two days off work for that.', 'window'); mark(3, 'I was on hold for 40 minutes, twice. The second time I gave up.', 'reach'); mark(3, 'three days later the leg was there with a card that said sorry', 'quick'); mark(1, 'I only found out when I called.', 'reach'); }
+if (ui.state === 'one-theme') only = 'reach';
+
+/* Text is cut where a sentence, a mark or the choice begins or ends. */
+const SENT = TALK.map(([, t]) => { const o = []; let a = 0; for (const m of t.matchAll(/[.?!]\s+|$/g)) { const b = m.index + (m[0] ? 1 : 0); if (b > a) o.push([a, b]); a = m.index + m[0].length; } return o; });
+function line(p) {
+  const t = TALK[p][1], here = marks.filter((m) => m.p === p), chosen = sel?.filter((s) => s.p === p) ?? []; let out = '', pos = 0;
+  SENT[p].forEach(([a, b]) => {
+    out += t.slice(pos, a); const cuts = [...new Set([a, b, ...[...here, ...chosen].flatMap((m) => [m.a, m.b])].filter((x) => x >= a && x <= b))].sort((x, y) => x - y); let inner = '';
+    for (let i = 0; i + 1 < cuts.length; i++) { const [x, y] = [cuts[i], cuts[i + 1]], on = here.filter((m) => m.a <= x && m.b >= y), vis = on.filter((m) => !only || m.code === only), isSel = chosen.some((m) => m.a <= x && m.b >= y), w = esc(t.slice(x, y)); inner += on.length || isSel ? `<span class="${vis.length ? 'm' : ''} ${isSel ? 'is-sel' : ''}" data-m=" ${on.map((m) => m.id).join(' ')} "${vis.length ? ` style="--k:${colour(vis.at(-1).code)}"` : ''}>${w}</span>` : w; }
+    const names = here.filter((m) => m.a < b && m.b > a).map((m) => name(m.code)); out += `<span class="s" role="button" aria-haspopup="dialog" tabindex="-1" data-p="${p}" data-a="${a}" data-b="${b}"${names.length ? ` aria-description="${esc(names.join(', '))}"` : ''}>${inner}</span>`; pos = b;
+  }); return out + t.slice(pos);
+}
+function stripes() {
+  $$('.p').forEach((row, p) => {
+    const edge = $('.edge', row), top = edge.getBoundingClientRect().top, lanes = []; let low = -99;
+    const list = marks.filter((m) => m.p === p).map((m) => { const r = $$(`[data-m~="${m.id}"]`, row).flatMap((e) => [...e.getClientRects()]); return { m, y: Math.min(...r.map((x) => x.top)) - top, z: Math.max(...r.map((x) => x.bottom)) - top }; }).sort((a, b) => a.y - b.y || a.m.a - b.m.a);
+    edge.innerHTML = list.map(({ m, y, z }) => { let l = lanes.findIndex((e) => e < y - 2); if (l < 0) l = lanes.length; lanes[l] = z; const at = Math.max(y, low + 25), hide = only && m.code !== only; if (!hide) low = at; return `<button class="st${hide ? ' is-off' : ''}" type="button" data-id="${m.id}" aria-label="${esc(name(m.code))}, change" style="--k:${colour(m.code)};top:${y}px;height:${z - y}px"><i style="left:${l * 9}px"></i><span style="top:${at - y}px">${esc(name(m.code))}</span></button>`; }).join('');
+  });
+}
+function draw() {
+  $('#text').innerHTML = TALK.map(([q], p) => `<p class="q">${q}</p><div class="p"><p class="t" data-t="${p}">${line(p)}</p><div class="edge"></div></div>`).join(''); $('.s').tabIndex = 0; stripes(); book();
+}
+function book() {
+  const n = (c) => marks.filter((m) => m.code === c).length, row = (c, tag) => tag(c.id, c.name, n(c.id));
+  $('#book').innerHTML = `<button class="th" aria-pressed="${!only}" data-c=""><span>All themes</span><b>${marks.length}</b></button>` + [...GROUPS, { id: 'new', name: 'Added now' }].map((g) => { const l = CODES.filter((c) => c.in === g.id); return l.length ? `<h3>${g.name}</h3>${l.map((c) => row(c, (id, w, k) => `<button class="th" aria-pressed="${only === id}" data-c="${id}" style="--k:${colour(id)}"><i></i><span>${esc(w)}</span><b>${k}</b></button>`)).join('')}` : ''; }).join('');
+  $('#only').innerHTML = `<button class="ui-menu__item" role="menuitemradio" aria-checked="${!only}" data-c=""><i data-ui-icon="check"></i><span>All themes</span><span class="ui-menu__end">${marks.length}</span></button>` + CODES.filter((c) => n(c.id)).map((c) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${only === c.id}" data-c="${c.id}"><i data-ui-icon="check"></i><span>${esc(c.name)}</span><span class="ui-menu__end">${n(c.id)}</span></button>`).join(''); $('#onlyT').textContent = only ? name(only) : 'All themes';
+}
+const filter = (e) => { const b = e.target.closest('[data-c]'); if (!b) return; only = b.dataset.c || null; if ($('#only').matches(':popover-open')) ui.hide($('#only')); draw(); $(`#book [data-c="${only ?? ''}"]`)?.focus(); };
+$('#book').onclick = filter; $('#only').onclick = filter;
+
+const phone = matchMedia('(max-width: 859px)');
+/* The list of themes, at the chosen words */
+const pick = $('#pick'), find = $('#find'), list = $('#list'), has = (c) => marks.filter((m) => m.code === c && sel?.some((s) => s.p === m.p && s.a < m.b && s.b > m.a));
+function rows() {
+  const q = find.value.trim(), hit = CODES.filter((c) => ui.matches(c.name, q));
+  list.innerHTML = hit.map((c) => `<div class="ui-option" role="option" data-c="${c.id}" aria-selected="${!!has(c.id).length}"><i style="--k:${colour(c.id)}"></i><span class="ui-option__text">${ui.mark(c.name, q)}</span>${has(c.id).length ? '<span class="ui-option__end">Take off</span>' : ''}</div>`).join('') + (q && !CODES.some((c) => c.name.toLowerCase() === q.toLowerCase()) ? `<div class="ui-option" role="option" data-new="1">${ui.icon('plus', 'sm')}<span class="ui-option__text">Add theme “${esc(q)}”</span></div>` : '');
+}
+const nav = ui.listbox(find, list, { first: true, pick(o) {
+  const at = sel, before = structuredClone(marks); let c = o.dataset.c; if (o.dataset.new) { c = 'n' + uid++; CODES.push({ id: c, name: find.value.trim(), in: 'new', use: '' }); }
+  const old = has(c); if (old.length) marks = marks.filter((m) => !old.includes(m)); else at.forEach((s) => marks.push({ id: uid++, ...s, code: c })); if (only && only !== c) only = null;
+  ui.hide(pick); ui.toast(old.length ? `“${name(c)}” taken off` : `Marked as “${name(c)}”`, { action: 'Undo', onAction() { marks = before; draw(); } });
+} });
+find.addEventListener('input', () => { rows(); nav.refresh(); });
+function open(ranges) { sel = ranges; opener = ranges[0]; getSelection().removeAllRanges(); draw(); find.value = ''; rows(); if (phone.matches) { $('.main').style.paddingBottom = '70vh'; scrollBy(0, $('.is-sel').getBoundingClientRect().top - 90); } ui.show(pick, $('.is-sel'), { align: 'start' }); nav.refresh(); find.focus({ preventScroll: true }); }
+pick.addEventListener('toggle', (e) => { if (e.newState !== 'closed') return; sel = null; $('.main').style.paddingBottom = ''; draw(); const s = $(`.s[data-p="${opener.p}"][data-a="${SENT[opener.p].findLast((x) => x[0] <= opener.a)[0]}"]`); if (s) { $$('.s').forEach((x) => { x.tabIndex = -1; }); s.tabIndex = 0; s.focus({ preventScroll: true }); } });
+
+/* Dragging over words, or a press on a sentence */
+const off = (t, node, o) => { const r = document.createRange(); r.setStart(t, 0); r.setEnd(node, o); return r.toString().length; };
+$('#text').addEventListener('pointerup', (e) => { const target = e.target; setTimeout(() => {
+  const g = getSelection(); if (g.rangeCount && !g.isCollapsed) { const r = g.getRangeAt(0), out = []; $$('.t').forEach((t, p) => { if (!r.intersectsNode(t)) return; const w = TALK[p][1]; let a = t.contains(r.startContainer) ? off(t, r.startContainer, r.startOffset) : 0, b = t.contains(r.endContainer) ? off(t, r.endContainer, r.endOffset) : w.length; while (a < b && /\s/.test(w[a])) a++; while (b > a && /\s/.test(w[b - 1])) b--; while (a > 0 && /[\w’'$]/.test(w[a - 1]) && /[\w’'$]/.test(w[a])) a--; while (b < w.length && /[\w’']/.test(w[b]) && /[\w’']/.test(w[b - 1])) b++; if (b > a) out.push({ p, a, b }); }); if (out.length) return open(out); }
+  const s = target.closest?.('.s'); if (s && !sel) open([{ p: +s.dataset.p, a: +s.dataset.a, b: +s.dataset.b }]);
+}); });
+$('#text').addEventListener('click', (e) => { const b = e.target.closest('.st'); if (b) { const m = marks.find((x) => x.id === +b.dataset.id); open([{ p: m.p, a: m.a, b: m.b }]); } });
+$('#text').addEventListener('keydown', (e) => { const s = e.target.closest('.s'); if (!s) return; const all = $$('.s'), i = all.indexOf(s), to = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (to) { e.preventDefault(); const n = all[i + to]; if (n) { s.tabIndex = -1; n.tabIndex = 0; n.focus(); } } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open([{ p: +s.dataset.p, a: +s.dataset.a, b: +s.dataset.b }]); } });
+draw(); document.fonts?.ready.then(stripes); addEventListener('resize', stripes); addEventListener('load', () => { stripes(); if (ui.state === 'choosing') open([{ p: 4, a: TALK[4][1].indexOf('I paid $60'), b: TALK[4][1].length }]); });
+</script>
+</body>
+</html>

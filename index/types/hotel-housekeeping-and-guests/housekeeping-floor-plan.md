@@ -77,3 +77,4 @@ The corridor runs from top to bottom with rooms left and right. People are shown
 - [Housekeeping board by floor](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests/room-status-board.md): Every room as a tile on its floor, with its state in a word and when the next guests come.
 - [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
 - [Floor plan with the arrivals list](https://mj1618.github.io/handfeel-ux-atlas/index/types/guest-check-in/floor-plan-with-arrivals.md) in Checking guests in: Choose a party on the left. The tables that fit are outlined, and the best one is filled.
+- Alternative to [Kennel map](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-boarding-and-daycare/kennel-map.md) in Pet boarding and daycare: The building as it is: who is in which run now, what is free, and who must not stand together.

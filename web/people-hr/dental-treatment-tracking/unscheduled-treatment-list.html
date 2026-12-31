@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-07">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unscheduled treatment list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-5); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.nm { font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.bar { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+td .ui-btn { margin: -4px 0; } .acts { display: inline-flex; gap: 6px; } td small.soon { color: var(--bad); font-weight: var(--fw-medium); }
+.open { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4) var(--sp-8); padding: var(--sp-3) 0 var(--sp-4); align-items: start; } .open p { margin: 0; line-height: 21px; } .tel { font-size: var(--fs-24); line-height: 34px !important; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .tel a { color: inherit; text-decoration: none; }
+.ans { display: flex; flex-wrap: wrap; gap: var(--sp-2); justify-content: flex-end; max-width: 380px; } .ans .ui-btn { margin: 0; }
+@media (max-width: 700px) { .open { grid-template-columns: minmax(0, 1fr); } .ans { justify-content: flex-start; } .ui-table--reflow tbody tr.ui-table__expand { display: block; padding-top: 0; } .ui-table--reflow tbody tr.ui-table__expand[hidden] { display: none; } .ui-table--reflow tbody .ui-table__expand td { display: block; }
+  .ui-table--reflow tbody tr[data-id] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 12px; padding: 14px 0; } .ui-table--reflow tbody tr[data-id] > td { padding: 0; text-align: left; justify-self: stretch; align-self: start; } .ui-table--reflow tbody tr[data-id] .ui-two { display: grid; gap: 0; margin: 0; align-content: start; } .ui-table--reflow tbody tr[data-id] .ui-two > * { margin: 0; line-height: 20px; }
+  .ui-table--reflow tbody tr[data-id] { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); } .ui-table--reflow td[data-m="title"] { grid-area: 1 / 1; } .ui-table--reflow tbody tr[data-id] > td[data-m="end"] { grid-area: 1 / 2; text-align: right; } .ui-table--reflow td[data-m="meta"] { grid-area: 2 / 1; font-size: var(--fs-14); color: var(--text); } .ui-table--reflow td[data-m="status"] { grid-area: 2 / 2; } .ui-table--reflow td[data-m="acts"] { grid-area: 3 / 1 / 4 / -1; } .acts { display: flex; margin-top: 6px; } .acts .ui-btn { flex: 1; margin: 0; justify-content: center; } .bar .ui-segment { width: 100%; } .bar .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1" id="h" tabindex="-1" aria-live="polite"></h1><p class="quiet" id="sub"></p></div></header>
+  <div class="ui-figs" role="tablist" aria-label="Where they stand" id="figs"></div>
+  <div id="panel" class="ui-stack" role="tabpanel" aria-label="Patients">
+    <div class="bar"><span class="ui-segment" role="group" aria-label="Why there is no date" id="kind"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="never">Never booked</button><button aria-pressed="false" data-value="missed">Cancelled or missed</button></span></div>
+    <div class="ui-tablewrap" id="tab"><table class="ui-table ui-table--reflow ui-table--roomy"><thead><tr><th>Patient</th><th>Planned work</th><th id="h3">Waiting</th><th class="is-num">Fee</th><th><span class="ui-sr">Contact</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div id="none" hidden></div></div>
+  <p class="quiet">Example data, not medical advice.</p>
+</main>
+<div class="ui-menu ui-menu--sheet" id="times" popover></div>
+<div class="ui-menu ui-menu--sheet" id="again" popover aria-label="Call again"><button class="ui-menu__item" data-back="1"><span>Tomorrow</span></button><button class="ui-menu__item" data-back="7"><span>In a week</span></button><button class="ui-menu__item" data-back="30"><span>In a month</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="no" popover aria-label="Why not"><div class="ui-menu__label">Why not?</div><button class="ui-menu__item" data-no="too expensive"><span>Too expensive</span></button><button class="ui-menu__item" data-no="has it done elsewhere"><span>Has it done elsewhere</span></button><button class="ui-menu__item" data-no="does not want treatment"><span>Does not want treatment</span></button></div>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, S = ui.state;
+const day = (n) => D.addDays(D.today(), n), wd = (n) => D.DAYS[day(n).getDay()].slice(0, 3), dm = (n) => `${day(n).getDate()} ${D.MONTHS[day(n).getMonth()].slice(0, 3)}`, wdm = (n) => `${wd(n)} ${dm(n)}`;
+const off = (iso) => Math.round((D.fromIso(iso) - D.today()) / 864e5), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const money = (n) => ui.money(n).replace('.00', '');
+/* the lab works Monday to Friday and is closed from 24 December to 3 January */
+const LAB = 'Riverside Dental Lab', shut = (n) => { const d = day(n), w = d.getDay(), i = D.iso(d); return !w || w === 6 || (i >= '2026-12-24' && i <= '2027-01-03'); };
+const labDays = (from, n) => { let d = from; while (n) { d += 1; if (!shut(d)) n -= 1; } return d; }, workGap = (a, b) => { let n = 0; for (let d = a + 1; d <= b; d++) if (!shut(d)) n += 1; return n; };
+/* ---- this option ---- */
+/* patient, phone, work, dentist, minutes, fee, planned (days ago), marked "soon" by the dentist, date lost, why, what was tried */
+let list = [
+  ['Imogen Kessler', '0491 570 156', 'Crown, tooth 26', 'Dr Nwosu', 60, 1650, 41, true, '', 'Large filling with a crack. The dentist wants it done soon.', []],
+  ['Tobias Marchetti', '0491 570 157', 'Root canal, tooth 36', 'Dr Brandt', 90, 1480, 24, true, 'Cancelled Wed 2 Dec', 'He was ill that day. Pain has gone, the tooth still needs it.', []],
+  ['Margaret Wu', '0491 570 158', 'Bridge, teeth 14 to 16', 'Dr Nwosu', 90, 4200, 214, false, '', 'Wanted to talk to her family first.', ['Called 12 Nov, no answer']],
+  ['Walter Okonkwo-Hale', '0491 570 159', '2 fillings, teeth 45 and 46', 'Dr Brandt', 45, 520, 168, false, 'Missed Thu 19 Nov', 'Did not come and did not call.', ['Text 20 Nov, no answer']],
+  ['Aaliyah Brennan', '0491 570 313', 'Night guard', 'Dr Nwosu', 30, 690, 96, false, '', 'Was going to ask her insurer.', []],
+  ['Captain Jean-Baptiste Delacroix-Montgomery', '0491 570 737', 'Implant, tooth 24', 'Dr Brandt', 90, 3850, 88, false, '', 'Wanted to wait until after his holiday in November.', []],
+  ['Nikolai Brandvold', '0491 571 266', 'Filling, tooth 17', 'Dr Brandt', 30, 260, 60, false, 'Cancelled Mon 23 Nov', 'Had to work.', []],
+  ['Priya Raghunathan', '0491 571 491', 'Crown, tooth 11', 'Dr Nwosu', 60, 1650, 52, false, '', 'Nobody offered a date at the desk.', []],
+].map(([name, tel, work, dr, min, fee, ago, soon, lost, note, tried], id) => ({ id, name, tel, work, dr, min, fee, ago, soon, lost, note, tried, back: 0, booked: '', no: '' }));
+if (S === 'everybody-has-a-date') list = [];
+let view = 'do', kind = 'all', open = S === 'calling' ? 0 : null, target = null;
+if (S === 'cancelled-or-missed') { kind = 'missed'; document.querySelectorAll('#kind button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === 'missed'))); }
+if (S === 'called-and-waiting') { view = 'wait'; list[2].back = 7; list[3].back = 7; list[2].tried.unshift('Called today, no answer'); list[3].tried.unshift('Called today, no answer'); }
+const where = (p) => p.no ? 'no' : p.booked ? 'done' : p.back ? 'wait' : 'do', since = (n) => n >= 60 ? `${Math.floor(n / 30)} months` : `${Math.floor(n / 7)} weeks`;
+const times = (p) => (p.min > 60 ? [[3, '9:00 am'], [8, '1:30 pm'], [10, '9:00 am']] : [[1, '11:30 am'], [3, '2:00 pm'], [7, '8:30 am']]).map(([n, t]) => `${wdm(n)}, ${t}`);
+$('figs').innerHTML = [['do', 'To call'], ['wait', 'Called, waiting'], ['done', 'Booked today']].map(([v, w]) => `<button class="ui-fig" role="tab" data-value="${v}" aria-controls="panel" aria-selected="${v === view}"><b></b><span>${w}</span></button>`).join('');
+function draw() {
+  const todo = list.filter((p) => where(p) === 'do'), soon = todo.filter((p) => p.soon).length;
+  $('h').textContent = todo.length ? `${plural(todo.length, 'patient')} ${todo.length === 1 ? 'needs' : 'need'} a date` : 'Everybody is called or booked';
+  $('sub').textContent = todo.length ? `Planned work with no visit, ${money(todo.reduce((a, p) => a + p.fee, 0))} in all.${soon ? ` ${soon === 1 ? 'One' : 'Two'} should not wait.` : ''}` : 'New plans without a visit appear here by themselves.';
+  [...$('figs').children].forEach((b) => { b.firstChild.textContent = list.filter((p) => where(p) === b.dataset.value).length; });
+  $('h3').textContent = view === 'done' ? 'Booked for' : view === 'wait' ? 'Call again' : 'Waiting';
+  const l = list.filter((p) => where(p) === view && (kind === 'all' || (kind === 'missed') === !!p.lost)).sort((a, b) => b.soon - a.soon || b.ago - a.ago);
+  $('rows').innerHTML = l.map((p) => { const is = open === p.id;
+    return `<tr data-id="${p.id}"><td data-m="title"><span class="ui-two ui-two--wrap"><span class="nm">${p.name}</span><small>${p.lost || 'Never booked'}</small></span></td><td data-m="meta"><span class="ui-two ui-two--wrap"><span>${p.work}</span><small>${p.dr}, ${p.min} min</small></span></td>
+    <td data-m="status">${view === 'done' ? `<b>${p.booked}</b>` : view === 'wait' ? `<span class="ui-two ui-two--wrap"><span>${wdm(p.back)}</span><small>${p.tried[0]}</small></span>` : `<span class="ui-two ui-two--wrap"><span>${since(p.ago)}</span><small class="${p.soon ? 'soon' : ''}">${p.soon ? 'Should not wait' : p.tried[0] ?? 'Not called yet'}</small></span>`}</td><td class="is-num" data-m="end">${money(p.fee)}</td>
+    <td class="is-num" data-m="acts">${view === 'done' ? `<button class="ui-btn ui-btn--sm" data-unbook="${p.id}">Take back</button>` : `<span class="acts"><button class="ui-btn ui-btn--sm" data-call="${p.id}" aria-expanded="${is}" aria-controls="x${p.id}" aria-label="Call ${p.name}">${ui.icon('phone', 'sm')}Call</button><button class="ui-btn ui-btn--sm" data-ui-menu="times" data-ui-align="end" data-book="${p.id}" aria-label="Book ${p.name}">Book</button></span>`}</td></tr>
+    <tr class="ui-table__expand" id="x${p.id}"${is ? '' : ' hidden'}><td colspan="5">${is ? `<div class="open"><div><p class="tel"><a href="tel:${p.tel.replace(/ /g, '')}">${p.tel}</a></p><p>${p.note}</p>${p.tried.map((t) => `<p class="quiet">${t}</p>`).join('')}</div><div class="ans" role="group" aria-label="How did the call go?"><button class="ui-btn ui-btn--primary" data-ui-menu="times" data-ui-align="end" data-book="${p.id}">Book a visit</button><button class="ui-btn" data-none="${p.id}">No answer</button><button class="ui-btn" data-ui-menu="again" data-ui-align="end" data-t="${p.id}">Call again…</button><button class="ui-btn" data-ui-menu="no" data-ui-align="end" data-t="${p.id}">Does not want it</button></div></div>` : ''}</td></tr>`; }).join('');
+  $('tab').hidden = !l.length; $('none').hidden = !!l.length;
+  if (!l.length) $('none').innerHTML = `<div class="ui-empty">${list.length ? '' : ui.art('done')}<h2 class="h2">${{ do: 'Nobody to call', wait: 'Nobody is waiting', done: 'Nobody booked yet today' }[view]}</h2><p>${{ do: 'All planned work has a date, or a day to call again.', wait: 'People you could not reach are kept here until their day comes.', done: 'Visits you book from this list show here until tonight.' }[view]}</p></div>`;
+}
+function move(p, change, said) { const was = structuredClone(p), ids = [...document.querySelectorAll('#rows tr[data-id]')].map((r) => Number(r.dataset.id)), i = ids.indexOf(p.id); Object.assign(p, change); open = null; draw(); const r = document.querySelectorAll('#rows tr[data-id]'); (r[Math.min(i, r.length - 1)]?.querySelector('button') ?? $('h')).focus(); if (r.length) ui.settle($('rows')); ui.toast(said, { action: 'Undo', onAction() { Object.assign(p, was); draw(); } }); }
+$('figs').addEventListener('ui:change', (e) => { view = e.detail.value; open = null; draw(); }); $('kind').addEventListener('ui:change', (e) => { kind = e.detail.value; open = null; draw(); });
+function prep(e) { const b = e.target.closest?.('[data-book],[data-t]'); if (!b) return; target = list[b.dataset.book ?? b.dataset.t]; if (b.dataset.book) $('times').innerHTML = `<div class="ui-menu__label">${target.min} min with ${target.dr}</div>${times(target).map((t) => `<button class="ui-menu__item" data-at="${t}"><span>${t}</span></button>`).join('')}`; }
+document.addEventListener('pointerdown', prep, true); document.addEventListener('keydown', prep, true);
+document.addEventListener('click', (e) => {
+  const q = (s) => e.target.closest(s); let b; const p = target;
+  if (b = q('[data-call]')) { const id = Number(b.dataset.call); open = open === id ? null : id; draw(); document.querySelector(`[data-call="${id}"]`).focus(); }
+  if (b = q('[data-none]')) { const x = list[b.dataset.none]; move(x, { back: 7, tried: ['Called today, no answer', ...x.tried] }, `${x.name}: call again ${wdm(7)}`); }
+  if (b = q('[data-at]')) { ui.hide($('times')); move(p, { booked: b.dataset.at, back: 0 }, `${p.name} booked, ${b.dataset.at}`); }
+  if (b = q('[data-back]')) { ui.hide($('again')); const n = Number(b.dataset.back); move(p, { back: n, tried: ['Called today, call again', ...p.tried] }, `${p.name}: call again ${wdm(n)}`); }
+  if (b = q('[data-no]')) { ui.hide($('no')); move(p, { no: b.dataset.no }, `${p.name} is off the list: ${b.dataset.no}`); }
+  if (b = q('[data-unbook]')) { const x = list[b.dataset.unbook]; move(x, { booked: '' }, `${x.name} needs a date again`); }
+});
+draw();
+</script>
+</body>
+</html>

@@ -95,6 +95,7 @@ Time left stands on top of each problem, the buttons below it in full width. Oth
 - [Delay notice with choices](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/it-is-late.md) in Progress and status trackers: The new date is on top, with the reason, and you choose to wait, move or cancel.
 - [Three-pane agent workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen/three-pane-agent-workspace.md) in Help desk pages: Queue, conversation and order side by side; an exchange or refund goes out with the reply.
 - Alternative to [Shipment list with place and arrival](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen/all-loads-with-arrival.md): Every load of the day in one table: where it is, when it arrives, and how late that is.
+- Alternative to [Automatic dispatch, exceptions only](https://mj1618.github.io/handfeel-ux-atlas/index/types/taxi-and-tow-dispatch/automatic-dispatch-exceptions.md) in Taxi, chauffeur and tow truck dispatch: Rides are given out by rule; people see only those that went wrong, each with an answer.
 
 ## Tested by agents, not by people
 

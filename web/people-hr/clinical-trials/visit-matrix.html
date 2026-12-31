@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-02-09">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visit matrix: participants by visits</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } legend { padding: 0; } h1:focus, h2:focus { outline: 0; }
+  .page { width: min(var(--wide, 960px), 100% - 64px); margin-inline: auto; padding-block: 32px 48px; } .page > * { min-width: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 24px; margin-bottom: 24px; } .top > div:first-child { min-width: 0; } .top h1 { font: var(--fw-strong) 24px/32px var(--font-display); letter-spacing: -.015em; } .top p { color: var(--text-muted); }
+  .muted { color: var(--text-muted); } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; } .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 700px) { .page { width: calc(100% - 32px); padding-block: 20px 32px; } .top { margin-bottom: 20px; } .top h1 { font-size: 22px; line-height: 28px; } }
+  p > .ui-icon { display: inline-block; vertical-align: -3px; margin-inline-end: 4px; }
+  .page { --wide: 1200px; } .top .ui-choice { min-height: 36px; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; } th { padding: 0 8px 8px; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); text-align: start; } thead th:first-child { width: 104px; padding-left: 0; } thead th { position: sticky; top: 0; z-index: 1; padding-top: 8px; background: var(--surface); } tbody th { padding: 0; font-size: var(--fs-14); color: var(--text); font-weight: var(--fw-regular); } td { padding: 2px; border-top: 1px solid var(--line); } tbody th { border-top: 1px solid var(--line); }
+  .c { display: flex; align-items: center; gap: 6px; width: 100%; height: 36px; padding: 0 8px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-13); font-variant-numeric: tabular-nums; text-align: start; white-space: nowrap; cursor: pointer; } .c:hover { background: var(--wash-1); } .c span { overflow: hidden; text-overflow: ellipsis; min-width: 0; } .c .ui-icon { flex: none; }
+  .c.is-late { background: color-mix(in oklab, var(--bad) 11%, var(--surface)); border-color: var(--bad); color: var(--bad); font-weight: var(--fw-strong); } .c.is-open { border-color: var(--line-field); color: var(--text); font-weight: var(--fw-strong); } .c.is-booked { background: var(--wash-accent); color: var(--text); } .c.is-missed { color: var(--text); text-decoration: line-through; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 16px; } .key .c { width: auto; height: 28px; cursor: default; pointer-events: none; }
+  .cards { display: none; } .cards li { padding: 12px 0; border-top: 1px solid var(--line); } .cards p { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; } .cards p > :last-child { text-align: end; min-width: 0; } .strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; } .strip .c { flex-direction: column; justify-content: center; gap: 0; height: 48px; padding: 0; font-size: var(--fs-12); } .strip .c.is-later { border-color: var(--line); } .bad { color: var(--bad); }
+  @media (max-width: 860px) { table { display: none; } .cards { display: block; } .key { display: none; } .top { gap: 8px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top"><div><h1>Visits</h1><p id="sub"></p></div><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="only"><span>Only what needs me</span></label></header>
+  <table id="grid"><thead><tr id="hd"></tr></thead><tbody id="rows"></tbody></table><ul class="cards" id="cards"></ul>
+  <div class="key" id="key" aria-hidden="true"></div>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<dialog class="ui-dialog ui-dialog--sheet" id="vis" aria-labelledby="vis-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="vis-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="vis-b"></div><div class="ui-dialog__foot" id="vis-f"></div></dialog>
+<script>
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, D = ui.date, S = ui.state;
+  const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+  /* One study, one clinic. Every visit has a target day counted from day 1, and 3 days of room on both sides. */
+  const VISITS = [['Screening', -14], ['Day 1', 0], ['Week 2', 14], ['Week 4', 28], ['Week 8', 56], ['Week 12', 84]], T = D.today();
+  const P = [
+    ['001', 'TR', '2026-11-10', 6], ['002', 'AK', '2026-11-16', 5, { book: '2027-02-10 9:00 am' }], ['003', 'JL', '2026-11-12', 5], ['004', 'SO', '2026-11-24', 5], ['005', 'BN', '2026-11-25', 3, { left: 'Moved away, 20 December' }],
+    ['006', 'ED', '2026-12-08', 4, { diary: 5 }], ['007', 'RF', '2026-12-15', 4, { book: '2027-02-09 2:00 pm' }], ['008', 'CP', '2026-12-16', 4, { missed: 2 }], ['009', 'HV', '2026-12-21', 4, { book: '2027-02-15 11:00 am' }], ['010', 'DM', '2027-01-11', 3, { diary: 3 }],
+    ['011', 'NS', '2027-01-18', 3], ['012', 'GA', '2027-01-14', 3, { book: '2027-02-11 3:30 pm', missed: 2 }], ['013', 'YT', '2027-01-13', 1, { left: 'Not eligible' }], ['014', 'MW', '2027-01-12', 3, { book: '2027-02-09 10:30 am' }],
+    ['015', 'KB', '2027-01-27', 2, { book: '2027-02-10 1:15 pm' }], ['016', 'LQ', '2027-02-02', 2], ['017', 'PE', '2027-02-12', 1, { book: '2027-02-12 9:45 am' }], ['018', 'IZ', '2027-02-25', 0, { book: '2027-02-11 8:30 am' }]]
+    .map(([no, who, d1, done, x = {}]) => ({ no, who, d1: D.fromIso(d1), done, book: '', missed: 0, diary: 0, left: '', out: '', ...x }));
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], dm = (d) => `${d.getDate()} ${MON[d.getMonth()]}`, gap = (a, b) => Math.round((a - b) / 864e5);
+  const target = (p, i) => D.addDays(p.d1, VISITS[i][1]), from = (p, i) => D.addDays(target(p, i), i > 1 ? -3 : 0), till = (p, i) => D.addDays(target(p, i), i > 1 ? 3 : 0);
+  const span = (p, i) => { const a = from(p, i), b = till(p, i); return a.getMonth() === b.getMonth() ? (a.getDate() === b.getDate() ? dm(a) : `${a.getDate()} to ${dm(b)}`) : `${dm(a)} to ${dm(b)}`; };
+  const when = (b) => { if (!b) return ''; const [d, ...t] = b.split(' '), x = D.fromIso(d), n = gap(x, T); return `${n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `${WD[x.getDay()]} ${dm(x)}`}, ${t.join(' ')}`; };
+  /** done, missed, booked, open (in its days, nothing booked), late (its days are over), later, off */
+  const cell = (p, i) => (p.missed && i === p.missed ? 'missed' : i < p.done ? 'done' : p.left ? 'off' : i > p.done ? 'later' : p.book ? 'booked' : gap(T, till(p, i)) > 0 ? 'late' : gap(T, from(p, i)) >= 0 ? 'open' : 'later');
+  const state = (p) => (p.left ? 'left' : p.done >= 6 ? 'finished' : cell(p, p.done));
+  if (S === 'all-done') P.forEach((p) => { if (['late', 'open'].includes(state(p))) p.book = `${D.iso(D.addDays(T, 1))} 9:00 am`; }); if (S === 'not-started') P.splice(0, 17);
+  let only = S === 'needs-me' || S === 'all-done', at = [0, 1]; $('#only').checked = only; const id = (p) => `${p.no} ${p.who}`;
+  const FORMS = { '007-2': '1 question from the study team', '010-1': 'Vital signs not finished' };
+  const word = (p, i) => { const c = cell(p, i), b = p.book.split(' '); return { done: FORMS[`${p.no}-${i}`] ? [ui.icon('chat', 'sm'), dm(target(p, i))] : [ui.icon('check', 'sm'), dm(target(p, i))], missed: ['', 'Missed'], booked: ['', c === 'booked' ? (gap(D.fromIso(b[0]), T) ? `${dm(D.fromIso(b[0]))}, ${b.slice(1).join(' ')}` : `Today, ${b.slice(1).join(' ')}`) : ''], open: ['', `Book by ${dm(till(p, i))}`], late: ['', `${many(gap(T, till(p, i)), 'day')} late`], later: ['', i > 1 ? `from ${dm(from(p, i))}` : dm(target(p, i))], off: ['', '-'] }[c]; };
+  const need = (p) => ['late', 'open'].includes(state(p)) || VISITS.some((_, i) => FORMS[`${p.no}-${i}`]);
+  const say = (p, i) => `${id(p)}, ${VISITS[i][0]}: ${{ done: `done ${dm(target(p, i))}`, missed: 'missed', off: 'left the study' }[cell(p, i)] || word(p, i)[1]}${FORMS[`${p.no}-${i}`] ? `, ${FORMS[`${p.no}-${i}`]}` : ''}`;
+  const btn = (p, i, r, short) => { const [ic, t] = word(p, i), c = cell(p, i); return `<button type="button" class="c is-${c}" data-p="${p.no}" data-i="${i}" ${short ? '' : `tabindex="${r === at[0] && i === at[1] ? 0 : -1}"`} aria-label="${say(p, i)}">${short ? `<span>${['Scr', 'D1', 'W2', 'W4', 'W8', 'W12'][i]}</span>${{ done: ic, missed: ui.icon('x', 'sm'), late: ui.icon('alert', 'sm'), booked: ui.icon('calendar', 'sm'), open: ui.icon('plus', 'sm') }[c] || '<span>-</span>'}` : `${ic}<span>${t}</span>`}</button>`; };
+  function draw() {
+    const l = P.filter((p) => !only || need(p)), n = P.filter((p) => state(p) === 'late').length, o = P.filter((p) => state(p) === 'open').length;
+    $('#sub').innerHTML = n || o ? `${n ? `<b class="bad">${many(n, 'visit')} late</b>, ` : ''}${o} to book now` : 'Nothing is late'; at[0] = Math.min(at[0], Math.max(0, l.length - 1));
+    $('#hd').innerHTML = `<th scope="col">Participant</th>${VISITS.map(([v]) => `<th scope="col">${v}</th>`).join('')}`;
+    $('#grid').hidden = !l.length; $('#key').hidden = !l.length;
+    $('#rows').innerHTML = l.map((p, r) => `<tr><th scope="row"><b class="num">${p.no}</b> ${p.who}</th>${VISITS.map((_, i) => `<td>${btn(p, i, r)}</td>`).join('')}</tr>`).join('');
+    $('#cards').innerHTML = l.map((p, r) => { const s = state(p); return `<li><p><span><b class="num">${p.no}</b> ${p.who}</span><span class="${s === 'late' ? 'bad' : 'muted'}">${s === 'left' ? 'Left the study' : s === 'finished' ? 'Finished' : `${VISITS[p.done][0]}: ${word(p, p.done)[1]}`}</span></p><div class="strip">${VISITS.map((_, i) => btn(p, i, r, true)).join('')}</div></li>`; }).join('') || '<li class="muted">Nothing needs you right now.</li>';
+    if (!l.length) $('#cards').style.display = 'block'; else $('#cards').style.removeProperty('display');
+    $('#key').innerHTML = `<span class="c is-done">${ui.icon('check', 'sm')}Done</span><span class="c is-done">${ui.icon('chat', 'sm')}Done, form needs you</span><span class="c is-booked">Booked</span><span class="c is-open">Nothing booked yet</span><span class="c is-late">Planned days are over</span>`;
+  }
+  let cur;
+  function open(b) { const p = P.find((q) => q.no === b.dataset.p), i = +b.dataset.i, c = cell(p, i), f = FORMS[`${p.no}-${i}`]; cur = [p, i]; $('#vis-t').textContent = `${id(p)}, ${VISITS[i][0]}`;
+    const slot = () => { const a = new Date(Math.max(from(p, i), T)), out = []; for (let d = a; out.length < 5; d = D.addDays(d, 1)) if (d.getDay() % 6) out.push(d); return `<div class="ui-field"><label class="ui-label" for="sl">Appointment</label><span class="ui-select"><select id="sl">${out.map((d) => `<option value="${D.iso(d)} 10:30 am">${WD[d.getDay()]} ${dm(d)}, 10:30 am${d > till(p, i) && i > 1 ? ' (after the planned days)' : ''}</option>`).join('')}</select></span></div>`; };
+    $('#vis-b').innerHTML = { done: `<p>Seen on ${WD[target(p, i).getDay()]} ${dm(target(p, i))}.</p><p>${f ? `<b>${f}</b>` : 'All 5 forms are finished.'}</p>`, missed: '<p>The visit did not happen.</p><p class="muted">Reason: could not take time off work.</p>', booked: `<p><b>${when(p.book)}</b></p><p class="muted">Planned days: ${span(p, i)}.</p>`, open: `<p>Planned days: <b>${span(p, i)}</b>.</p>${slot()}`, late: `<p class="bad"><b>${many(gap(T, till(p, i)), 'day')} late</b></p><p>Planned days were ${span(p, i)}.</p>${slot()}`, later: `<p>Planned days: ${span(p, i)}.</p><p class="muted">You can book it when ${VISITS[Math.max(0, i - 1)][0]} is done.</p>`, off: `<p>${p.left}.</p>` }[c];
+    const B = (a, t, main) => `<button class="ui-btn ${main ? 'ui-btn--primary' : ''} ${a === 'miss' ? 'is-start' : ''}" type="button" data-act="${a}">${t}</button>`; $('#vis-f').innerHTML = { done: f ? B('form', 'Answer it', true) : B('form', 'Open the forms'), booked: B('off', 'Cancel appointment') + B('came', 'Start the visit', true), open: B('book', 'Book visit', true), late: B('miss', 'Mark as missed') + B('book', 'Book visit', true) }[c] || ''; $('#vis-f').hidden = !$('#vis-f').innerHTML; ui.open('vis', b); }
+  $('#vis-f').addEventListener('click', (e) => { const a = e.target.closest('[data-act]')?.dataset.act; if (!a) return; const [p, i] = cur, was = { ...p }, slot = $('#sl')?.value, f = FORMS[`${p.no}-${i}`]; ui.close('vis');
+    if (a === 'book') p.book = slot; if (a === 'off') p.book = ''; if (a === 'miss') { p.missed = i; p.done = i + 1; } if (a === 'came') { p.d1 = p.d1; p.done = i + 1; p.book = ''; } if (a === 'form') delete FORMS[`${p.no}-${i}`];
+    draw(); focusOn(p.no, i); ui.toast(`${id(p)}: ${{ book: `${VISITS[i][0]} booked, ${when(slot || `${D.iso(T)} 9:00 am`)}`, off: 'appointment cancelled', miss: `${VISITS[i][0]} marked as missed`, came: `${VISITS[i][0]} started`, form: f ? 'question answered' : 'forms opened' }[a]}`, { action: 'Undo', onAction() { Object.assign(p, was); if (f) FORMS[`${p.no}-${i}`] = f; draw(); } }); });
+  const focusOn = (no, i) => $$(`[data-p="${no}"][data-i="${i}"]`).find((b) => b.offsetParent)?.focus();
+  $('.page').addEventListener('click', (e) => { const b = e.target.closest('.c[data-p]'); if (b) { const r = b.closest('tr'); if (r) { at = [r.sectionRowIndex, +b.dataset.i]; $$('#rows .c').forEach((x) => { x.tabIndex = x === b ? 0 : -1; }); } open(b); } });
+  $('#rows').addEventListener('keydown', (e) => { const go = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0], Home: [0, -9], End: [0, 9] }[e.key]; if (!go) return; e.preventDefault(); const tr = $$('#rows tr'), r = Math.max(0, Math.min(tr.length - 1, at[0] + go[0])), c = Math.max(0, Math.min(5, at[1] + go[1])); $$('#rows .c')[at[0] * 6 + at[1]].tabIndex = -1; at = [r, c]; const b = $$('.c', tr[r])[c]; b.tabIndex = 0; b.focus(); });
+  $('#only').addEventListener('change', (e) => { only = e.target.checked; draw(); });
+  draw(); if (S === 'late-visit') open($$('.c[data-p="006"][data-i="4"]').find((b) => b.offsetParent));
+</script>
+</body>
+</html>

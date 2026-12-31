@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-02-09">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data queries to answer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } legend { padding: 0; } h1:focus, h2:focus { outline: 0; }
+  .page { width: min(var(--wide, 960px), 100% - 64px); margin-inline: auto; padding-block: 32px 48px; } .page > * { min-width: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 24px; margin-bottom: 24px; } .top > div:first-child { min-width: 0; } .top h1 { font: var(--fw-strong) 24px/32px var(--font-display); letter-spacing: -.015em; } .top p { color: var(--text-muted); }
+  .muted { color: var(--text-muted); } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; } .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 700px) { .page { width: calc(100% - 32px); padding-block: 20px 32px; } .top { margin-bottom: 20px; } .top h1 { font-size: 22px; line-height: 28px; } }
+  p > .ui-icon { display: inline-block; vertical-align: -3px; margin-inline-end: 4px; }
+  .page { --wide: 1160px; } .ui-segment { justify-self: start; } .two { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 40px; align-items: start; } .two > * { min-width: 0; }
+  .q { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; width: 100%; padding: 12px 10px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; } .q:hover { background: var(--wash-1); } .q[aria-current] { background: var(--wash-accent); } .q b { font-weight: var(--fw-strong); } .q small { grid-column: 1 / 3; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .q time { font-size: var(--fs-13); color: var(--text-muted); } .q .bad, .bad { color: var(--bad); }
+  .one h2 { font: var(--fw-strong) 24px/32px var(--font-display); text-wrap: balance; } .one > p { margin-top: 6px; }
+  .proof { width: 100%; margin: 20px 0; border-collapse: collapse; font-variant-numeric: tabular-nums; } .proof th, .proof td { padding: 9px 12px; border-top: 1px solid var(--line); text-align: end; font-weight: var(--fw-regular); } .proof tr:last-child > * { border-bottom: 1px solid var(--line); } .proof thead th { border-top: 0; color: var(--text-muted); font-size: var(--fs-13); } .proof th:first-child { text-align: start; padding-left: 0; } .proof .is-it { background: color-mix(in oklab, var(--warn) 16%, var(--surface)); font-weight: var(--fw-strong); }
+  .ans { display: grid; gap: 16px; max-width: 480px; } .ans .ui-choice { min-height: 32px; } .ans .ui-field { margin-left: 28px; } .ans .ui-control { max-width: 180px; } .ans .ui-btn { justify-self: start; } .talk { margin: 16px 0; } .talk li { padding: 10px 0; border-top: 1px solid var(--line); } .end { margin-top: 32px; } .back { display: none; }
+  @media (max-width: 860px) { .two { display: block; } .two:not(.is-one) .one, .two.is-one .list { display: none; } .back { display: inline-flex; margin: 0 0 8px -8px; } .ans .ui-btn { width: 100%; } .proof th, .proof td { padding-inline: 6px; } .q { padding-inline: 0; } .q[aria-current] { background: none; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top"><div><h1>Questions about your data</h1><p>Elm Street Clinic, hay fever tablet study</p></div><span class="ui-segment" role="group" aria-label="Show" id="seg"></span></header>
+  <div class="two" id="two"><div class="list" id="list"></div><section class="one" id="one" aria-label="Question"></section></div>
+  <p class="fine end">Example data, not medical advice.</p>
+</main>
+<script>
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, D = ui.date, S = ui.state;
+  const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+  let Q = [
+    { id: 1, p: '006 ED', v: 'Week 4', f: 'Tablets returned', days: 9, ask: 'Were 40 tablets really brought back?', why: 'Only 28 were given at Week 2.', val: '40', u: 'tablets', cols: ['Week 2', 'Week 4'], rows: [['Given', '28', '28'], ['Brought back', '1', '40']], it: [1, 2], st: 'open', who: 'Automatic check' },
+    { id: 2, p: '007 RF', v: 'Week 2', f: 'Weight', days: 4, ask: 'Is the weight 61.0 or 71.0 kg?', why: 'It is 10 kg less than two weeks before.', val: '61.0', u: 'kg', cols: ['Day 1', 'Week 2', 'Week 4'], rows: [['Weight, kg', '71.2', '61.0', '71.4'], ['Pulse', '70', '72', '69']], it: [0, 2], st: 'open', who: 'Aiko Tanaka, study team' },
+    { id: 3, p: '010 DM', v: 'Day 1', f: 'Temperature', days: 2, ask: 'Was the temperature measured?', why: 'The field is empty and has no reason.', val: '', u: '°C', cols: ['Screening', 'Day 1', 'Week 2'], rows: [['Temperature, °C', '36.5', 'empty', '36.8'], ['Pulse', '66', '68', '71']], it: [0, 2], st: 'open', who: 'Automatic check' },
+    { id: 4, p: '012 GA', v: 'Day 1', f: 'Consent form', days: 1, ask: 'Was the consent form signed before the blood sample?', why: 'Both have the same date and no time.', val: '', u: '', yes: 'Yes, before. Add the time', no: 'No, after the sample', lab: 'Time on the form', cols: ['Date', 'Time'], rows: [['Consent signed', '14 Jan', 'empty'], ['Blood sample', '14 Jan', '9:50 am']], it: [0, 2], st: 'open', who: 'Aiko Tanaka, study team' },
+    { id: 5, p: '003 JL', v: 'Week 8', f: 'Pulse', days: 3, ask: 'Is a pulse of 118 right?', why: 'It is higher than the study expects.', val: '118', u: 'per min', cols: ['Week 4', 'Week 8'], rows: [['Pulse', '74', '118']], it: [0, 2], st: 'answered', a: 'The value is right. She had run to the visit, measured twice.', who: 'Automatic check' }];
+  let tab = S === 'answered' ? 'answered' : 'open', cur = { answered: 5, 'sent-back': 2 }[S] || 1; if (S === 'nothing-open') Q = Q.filter((q) => q.st !== 'open'); if (S === 'sent-back') { const q = Q[1]; q.back = [['You, 5 Feb', 'The value is right.'], ['Aiko Tanaka, 8 Feb', 'Thank you. Did the scale stand on a hard floor? Please look at the paper note once more.']]; }
+  const l = () => Q.filter((q) => q.st === tab), get = () => l().find((q) => q.id === cur);
+  function seg() { const n = (s) => Q.filter((q) => q.st === s).length; $('#seg').innerHTML = [['open', 'To answer'], ['answered', 'Answered']].map(([v, t]) => `<button type="button" aria-pressed="${v === tab}" data-value="${v}">${t} ${n(v)}</button>`).join(''); }
+  function draw(focus) { seg(); $('#list').innerHTML = l().map((q) => `<button class="q" type="button" data-id="${q.id}" ${q.id === cur ? 'aria-current="true"' : ''}><b>${q.p}, ${q.f.toLowerCase()}</b><time class="${q.days > 7 && q.st === 'open' ? 'bad' : ''}">${many(q.days, 'day')}</time><small>${q.back ? 'Asked again. ' : ''}${q.ask}</small></button>`).join('');
+    const q = get(), o = $('#one'); $('#two').style.display = l().length ? '' : 'block';
+    if (!q) { o.style.display = 'block'; o.innerHTML = tab === 'open' ? `<div class="ui-empty"><i data-ui-art="done"></i><h3>Every question is answered</h3><p>The study team looks at your answers and closes them, or asks again.</p></div>` : '<div class="ui-empty"><h3>No answer is waiting</h3></div>'; if (focus) { o.tabIndex = -1; o.focus({ preventScroll: true }); } return; } o.style.display = '';
+    o.innerHTML = `<button class="ui-btn ui-btn--ghost back" type="button" id="back">${ui.icon('arrow-left')}All questions</button><h2 tabindex="-1">${q.ask}</h2><p>${q.why} <span class="muted">Participant ${q.p}, ${q.v}. ${q.who}.</span></p>${q.back ? `<ol class="talk">${q.back.map(([w, t]) => `<li><span class="fine">${w}</span><br>${t}</li>`).join('')}</ol>` : ''}
+      <table class="proof"><thead><tr><th><span class="ui-sr">Field</span></th>${q.cols.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${q.rows.map((r, i) => `<tr>${r.map((c, j) => (j ? `<td class="${i === q.it[0] && j === q.it[1] ? 'is-it' : c === 'empty' ? 'muted' : ''}">${c}</td>` : `<th scope="row">${c}</th>`)).join('')}</tr>`).join('')}</tbody></table>
+      ${q.st === 'answered' ? `<p><b>Your answer</b><br>${esc(q.a)}</p><p class="muted">Waiting for the study team to close it. <button class="ui-link" type="button" id="take">Change my answer</button></p>` : `<form class="ans" id="ans" novalidate><fieldset class="ui-choices"><legend class="ui-sr">Your answer</legend>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="fix"><span>${q.yes || (q.val ? 'It is wrong. Change it' : 'It was measured. Add it')}</span></label><div class="ui-field" id="f-new" hidden><label class="ui-label" for="new">${q.lab || (q.val ? 'Right value' : 'Value')}</label><div class="ui-control"><input class="ui-input" id="new" autocomplete="off">${q.u ? `<span class="ui-control__affix">${q.u}</span>` : ''}</div></div>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="keep"><span>${q.no || (q.val ? `${q.val} is right` : 'It was not measured')}</span></label><div class="ui-field" id="f-why" hidden><label class="ui-label" for="why">How do you know?</label><textarea class="ui-textarea" id="why" rows="2" placeholder="Checked with the paper note"></textarea></div></fieldset><button class="ui-btn ui-btn--primary" type="submit">Send answer</button></form>`}`;
+    if (focus) { $('h2', o).focus({ preventScroll: true }); ui.settle(o); } }
+  const pick = (id) => { cur = id; draw(true); $('#two').classList.add('is-one'); $('#one h2')?.focus({ preventScroll: true }); scrollTo(0, 0); };
+  $('#seg').addEventListener('ui:change', (e) => { tab = e.detail.value; cur = l()[0]?.id; $('#two').classList.remove('is-one'); draw(); $(`#seg [data-value="${tab}"]`).focus(); });
+  $('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) pick(+b.dataset.id); });
+  $('#list').addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const a = $$('.q'); a[a.indexOf(e.target.closest('.q')) + d]?.focus(); });
+  $('#one').addEventListener('change', (e) => { if (e.target.name === 'how') { const k = e.target.value; $('#f-new').hidden = k !== 'fix'; $('#f-why').hidden = k !== 'keep'; $$('#ans .ui-error').forEach((x) => x.remove()); } });
+  $('#one').addEventListener('click', (e) => { if (e.target.closest('#back')) { $('#two').classList.remove('is-one'); $(`.q[data-id="${cur}"]`)?.focus(); } if (e.target.closest('#take')) { const q = get(); q.st = 'open'; tab = 'open'; draw(true); } });
+  const err = (el, t) => { $$('#ans .ui-error').forEach((x) => x.remove()); el.insertAdjacentHTML('beforeend', `<p class="ui-error" role="alert">${ui.icon('alert', 'sm')}<span>${t}</span></p>`); };
+  $('#one').addEventListener('submit', (e) => { e.preventDefault(); const q = get(), how = $('[name=how]:checked')?.value; if (!how) { err($('#ans fieldset'), 'Choose one of the two'); return $('[name=how]').focus(); } const box = how === 'fix' ? $('#new') : $('#why'), t = box.value.trim(); if (!t) { err(box.closest('.ui-field'), how === 'fix' ? 'Type the right value' : 'Write how you checked it'); return box.focus(); }
+    const at = l().indexOf(q); q.st = 'answered'; q.a = how === 'fix' ? `Changed from ${q.val || 'empty'} to ${t}${q.u ? ` ${q.u}` : ''}.` : `${q.no || (q.val ? 'The value is right' : 'Not measured')}. ${t}`; cur = (l()[at] || l()[0])?.id; const old = q.rows[q.it[0]][q.it[1]]; if (how === 'fix') q.rows[q.it[0]][q.it[1]] = t; draw(true); scrollTo(0, 0);
+    ui.toast(`${q.p}: answer sent`, { action: 'Undo', onAction() { q.st = 'open'; q.rows[q.it[0]][q.it[1]] = old; tab = 'open'; cur = q.id; draw(); } }); });
+  draw(); if (S === 'sent-back' || S === 'answered') $('#two').classList.add('is-one');
+</script>
+</body>
+</html>

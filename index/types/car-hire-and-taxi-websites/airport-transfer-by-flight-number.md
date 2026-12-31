@@ -83,3 +83,4 @@ The direction is a pair of wide buttons. The times come first, then the cars and
 
 - [Ride for later](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/ride-for-later.md) in Ride booking: Say when to be picked up, or when you must be there. The price is fixed now.
 - [Taxi website with the price for my trip](https://mj1618.github.io/handfeel-ux-atlas/index/types/car-hire-and-taxi-websites/taxi-price-for-my-trip.md): Write from and to, and see the fixed price for a taxi, a large taxi or a van. Then book.
+- Alternative to [Chauffeur booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/taxi-and-tow-dispatch/chauffeur-booking-form.md) in Taxi, chauffeur and tow truck dispatch: Flight, stops, car and name sign; beside it the sign and plan the chauffeur will get.

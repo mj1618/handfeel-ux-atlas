@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alteration ticket with measurements</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-8); display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-4); min-width: 0; } .stack > * { min-width: 0; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3) var(--sp-6); } .top > * { min-width: 0; }
+.bad { color: var(--bad); } .n { font-variant-numeric: tabular-nums; }
+.foot { padding: var(--sp-6) var(--sp-4) var(--sp-8); text-align: center; color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4); gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-10); align-items: start; } .cols > * { min-width: 0; }
+.gar { display: grid; gap: var(--sp-3); padding-bottom: var(--sp-6); } .gar > * { min-width: 0; }
+.j { display: grid; grid-template-columns: minmax(0, 1fr) 92px 92px 108px 64px 32px; gap: var(--sp-2) var(--sp-3); align-items: center; padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .j > * { min-width: 0; } .j.hd { padding: 0; border: 0; color: var(--text-muted); font-size: var(--fs-13); text-align: right; } .j.hd :first-child { text-align: left; }
+.j .fin input { font-weight: var(--fw-strong); font-size: var(--fs-16); } .j .pr { text-align: right; font-variant-numeric: tabular-nums; } .j .lim { grid-column: 1 / -1; } .j label.s { display: none; } .j .none { grid-column: 2 / 5; }
+.tk { display: grid; gap: var(--sp-4); padding: var(--sp-5); } .tk .no { font-size: 32px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .tk ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; } .tk li { display: flex; justify-content: space-between; gap: var(--sp-3); font-variant-numeric: tabular-nums; } .tk hr { width: 100%; margin: 0; border: 0; border-top: 1px dashed currentColor; }
+.side { position: sticky; top: var(--sp-6); }
+@media (max-width: 940px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .side { position: static; } }
+@media (max-width: 640px) { .j { grid-template-columns: repeat(3, minmax(0, 1fr)); } .j.hd { display: none; } .j .nm { grid-column: 1 / 3; } .j .pr { grid-column: 3; grid-row: 1; padding-right: 44px; } .j .x { grid-column: 3; grid-row: 1; justify-self: end; } .j label.s { display: block; font-size: var(--fs-13); color: var(--text-muted); } .j .none { display: none; } .side > .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1 class="h1">Alterations for Marcus Bellweather</h1><p class="quiet">0412 555 018. Pinned today by Hana</p></div></header>
+  <div class="cols"><div><div id="gs"></div><button class="ui-btn" data-ui-menu="mg"><i data-ui-icon="plus"></i>Add garment</button></div>
+  <aside class="side stack"><div class="ui-field"><label class="ui-label" for="due">Ready by</label><div class="ui-control" data-ui-date id="dd"><input class="ui-input" id="due" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <article class="ui-paper tk" id="tk" aria-label="The ticket as it prints"></article>
+    <p class="ui-error" id="e" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="print"></button></aside></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="mg" popover></div><div class="ui-menu ui-menu--sheet" id="mj" popover></div>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+const num = (t) => { const s = String(t).trim().replace(',', '.').replace('−', '-'); return s === '' ? NaN : Number(s); };
+const cm = (n) => (Math.round(n * 10) / 10).toFixed(1), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, err = (id = 'e') => `<p class="ui-error" id="${id}" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p>`;
+const fail = (t, el, id = 'e') => { $(id).hidden = !t; $(id).lastElementChild.textContent = t ?? ''; el?.focus(); return false; };
+
+/* ---- this option ---- */
+/* kind: jobs as [id, name, measure, direction, price, most cm, why] */
+const K = { Trousers: [['hem', 'Shorten legs', 'Inside leg', -1, 24], ['wi', 'Take in waist', 'Waist', -1, 32, 3.8, 'More than 3.8 cm brings the back pockets too close'], ['wo', 'Let out waist', 'Waist', 1, 32, 3.8, 'There is rarely more than 3.8 cm of cloth inside'], ['ta', 'Narrow legs', 'Width at the hem', -1, 38], ['zip', 'New zip', '', 0, 28]],
+  Jacket: [['sl', 'Shorten sleeves', 'Sleeve', -1, 34], ['si', 'Take in sides', 'Chest', -1, 48], ['le', 'Shorten jacket', 'Back length', -1, 90, 2.5, 'More than 2.5 cm brings the pockets too low'], ['li', 'Mend lining', '', 0, 40]],
+  Dress: [['hem', 'Shorten hem', 'Waist to hem', -1, 42], ['si', 'Take in sides', 'Waist', -1, 48], ['st', 'Shorten straps', 'Strap', -1, 18], ['zip', 'New zip', '', 0, 34]], Shirt: [['sl', 'Shorten sleeves', 'Sleeve', -1, 26], ['si', 'Take in sides', 'Chest', -1, 26]] };
+const USUAL = { 'Inside leg': 84, Waist: 92, 'Width at the hem': 21, Sleeve: 64, Chest: 108, 'Back length': 76, 'Waist to hem': 68, Strap: 38 };
+let n = 0; const mk = (kind, name, jobs, note = '') => ({ id: ++n, kind, name, note, jobs: jobs.map(([j, was, d]) => ({ id: ++n, j, was: was === '' ? '' : cm(was), d: d === '' ? '' : cm(d) })) });
+let G = S === 'new-ticket' ? [] : [mk('Trousers', 'Navy suit trousers', [['hem', 84, -4.5], ['wi', 92, S === 'over-limit' ? -5 : -3]], 'Keep a 4 cm hem inside'), mk('Jacket', 'Navy suit jacket', [['sl', 64, -2]])];
+let due = S === 'rush' ? '2026-12-30' : '2027-01-08', printed = S === 'printed';
+const def = (g, j) => K[g.kind].find(([id]) => id === j.j), over = (g, j) => { const d = def(g, j); return d[5] && Math.abs(num(j.d)) > d[5]; };
+const fin = (j) => num(j.was) + num(j.d), show = (v) => Number.isNaN(v) ? '' : cm(v), rush = () => (ui.date.fromIso(due) - ui.date.today()) / 864e5 < 4 ? 15 : 0;
+const total = () => G.reduce((a, g) => a + g.jobs.reduce((b, j) => b + def(g, j)[4], 0), 0) + rush();
+const box = (j, f, v, l) => `<label class="s" for="${f}${j.id}">${l}</label><div class="ui-control"><input class="ui-input ui-input--num" id="${f}${j.id}" data-f="${f}" data-j="${j.id}" value="${v}" inputmode="decimal" autocomplete="off" aria-label="${l}"></div>`;
+function lim(g, j) { const d = def(g, j), v = num(j.d); return over(g, j) ? `<p class="ui-error"><i data-ui-icon="alert sm"></i><span>${d[6]}. <button class="ui-link" data-cap="${j.id}">Make it ${cm(d[5])}</button></span></p>` : d[3] && v * d[3] < 0 ? `<p class="ui-error"><i data-ui-icon="alert sm"></i><span>${d[1]} has to make it ${d[3] < 0 ? 'smaller' : 'larger'}</span></p>` : ''; }
+function draw() {
+  $('gs').innerHTML = G.map((g) => `<section class="gar"><div class="ui-heading"><h2>${esc(g.name)}</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" data-gx="${g.id}">Remove</button></div>${g.jobs.length ? '<div class="j hd" aria-hidden="true"><span>Job</span><span>Now, cm</span><span>Change</span><span>Finish at</span><span>Price</span><span></span></div>' : ''}
+    ${g.jobs.map((j) => { const d = def(g, j); return `<div class="j"><span class="ui-two nm"><span>${d[1]}</span><small>${d[2] || 'Nothing to measure'}</small></span>${d[3] ? `<div>${box(j, 'was', j.was, 'Now')}</div><div>${box(j, 'd', j.d, 'Change')}</div><div class="fin">${box(j, 'to', show(fin(j)), 'Finish at')}</div>` : '<span class="none"></span>'}<span class="pr">$${d[4]}</span><button class="ui-btn ui-btn--ghost ui-btn--icon x" data-x="${j.id}" aria-label="Remove ${d[1].toLowerCase()}"><i data-ui-icon="x sm"></i></button><div class="lim" id="l${j.id}">${lim(g, j)}</div></div>`; }).join('')}
+    <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--sm" data-ui-menu="mj" data-g="${g.id}"><i data-ui-icon="plus sm"></i>Add job</button></div>
+    <div class="ui-field"><label class="ui-label" for="n${g.id}">Note for the tailor <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="n${g.id}" data-note="${g.id}" value="${esc(g.note)}" autocomplete="off" maxlength="120"></div>
+    ${g.jobs.some((j) => j.j === 'hem') ? `<label class="ui-choice"><input class="ui-check" type="checkbox" data-shoe="${g.id}"${g.shoe !== false && S !== 'new-ticket' || g.shoe ? ' checked' : ''}><span>Pinned with the shoes that go with it</span></label>` : ''}</section>`).join('') || `<div class="ui-empty"><h3>What did he bring?</h3><p>Add a garment, then the jobs that were pinned.</p></div>`;
+  $('mg').innerHTML = Object.keys(K).map((k) => `<button class="ui-menu__item" data-k="${k}"><span>${k}</span></button>`).join(''); ui.enhance($('gs')); paper();
+}
+function paper() {
+  const r = rush(); $('tk').innerHTML = `<div class="ui-spread"><span class="no">2046</span><span style="text-align:right"><b>${ui.date.text(ui.date.fromIso(due)).replace(/ \d{4}$/, '')}</b><br>${plural(G.length, 'garment')}</span></div><b>Marcus Bellweather</b>${G.map((g) => `<hr><div><b>${esc(g.name)}</b><ul>${g.jobs.map((j) => { const d = def(g, j); return `<li><span>${d[1]}</span><b>${d[3] ? `${show(fin(j)) || '?'} cm` : ''}</b></li>`; }).join('')}</ul>${g.note ? `<span>${esc(g.note)}</span>` : ''}</div>`).join('')}<hr>${r ? `<div class="ui-spread"><span>Rush, under 4 days</span><span class="n">$${r}</span></div>` : ''}<div class="ui-spread"><span>To pay</span><b class="n">$${total()}</b></div>`;
+  $('print').innerHTML = printed ? `${ui.icon('check')}Printed` : `Print ticket${G.length ? ` and ${plural(G.length, 'tag')}` : ''}`; $('print').classList.toggle('ui-btn--done', printed); $('print').classList.toggle('ui-btn--primary', !printed);
+}
+const find = (id) => { for (const g of G) for (const j of g.jobs) if (j.id === +id) return [g, j]; };
+document.addEventListener('input', (e) => { const t = e.target; if (t.dataset.note) { G.find((g) => g.id === +t.dataset.note).note = t.value; printed = false; return paper(); } if (!t.dataset.f) return; const [g, j] = find(t.dataset.j), f = t.dataset.f; printed = false;
+  if (f === 'was') { j.was = t.value; $(`to${j.id}`).value = show(fin(j)); } if (f === 'd') { let v = num(t.value); const d = def(g, j)[3]; if (d < 0 && v > 0 && !/^[+]/.test(t.value.trim())) v = -v; j.d = Number.isNaN(v) ? '' : String(v); $(`to${j.id}`).value = show(fin(j)); } if (f === 'to') { const v = num(t.value) - num(j.was); j.d = Number.isNaN(v) ? '' : String(+v.toFixed(1)); $(`d${j.id}`).value = show(v); } $(`l${j.id}`).innerHTML = f === 'to' && t.value.length < 3 ? '' : lim(g, j); ui.enhance($(`l${j.id}`)); $('e').hidden = true; paper(); });
+document.addEventListener('change', (e) => { const t = e.target; if (t.dataset.shoe) G.find((g) => g.id === +t.dataset.shoe).shoe = t.checked; if (t.dataset.f === 'd') { const j = find(t.dataset.j)[1]; if (j.d !== '') ui.write(t, cm(num(j.d))); } });
+$('dd').addEventListener('ui:change', (e) => { if (e.detail.value) { due = e.detail.value; printed = false; paper(); } });
+let into = 0; document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.g) { into = +b.dataset.g; const g = G.find((x) => x.id === into); $('mj').innerHTML = K[g.kind].filter(([id]) => !g.jobs.some((j) => j.j === id)).map(([id, l, , , p]) => `<button class="ui-menu__item" data-job="${id}"><span>${l}</span><span class="ui-menu__end">$${p}</span></button>`).join('') || '<p class="ui-menu__none">All jobs are on the ticket</p>'; }
+  if (b.dataset.k) { ui.hide($('mg')); const g = mk(b.dataset.k, b.dataset.k, []); G.push(g); printed = false; draw(); $('gs').querySelector(`[data-g="${g.id}"]`).focus(); }
+  if (b.dataset.job) { ui.hide($('mj')); const g = G.find((x) => x.id === into), d = K[g.kind].find(([id]) => id === b.dataset.job), same = g.jobs.find((j) => def(g, j)[2] === d[2] && d[2]); const j = { id: ++n, j: d[0], was: d[3] ? same?.was ?? '' : '', d: '' }; g.jobs.push(j); printed = false; draw(); setTimeout(() => ($(`was${j.id}`) ?? $('gs').querySelector(`[data-g="${g.id}"]`)).focus(), 30); }
+  const undo = (t, keep) => { printed = false; draw(); ui.toast(t, { action: 'Undo', onAction() { G = keep; draw(); } }); };
+  if (b.dataset.x) { const keep = structuredClone(G), [g, j] = find(b.dataset.x); g.jobs = g.jobs.filter((x) => x !== j); undo(`${def(g, j)[1]} removed`, keep); $('gs').querySelector(`[data-g="${g.id}"]`)?.focus(); }
+  if (b.dataset.gx) { const keep = structuredClone(G), g = G.find((x) => x.id === +b.dataset.gx); G = G.filter((x) => x !== g); undo(`${g.name} removed`, keep); }
+  if (b.dataset.cap) { const [g, j] = find(b.dataset.cap), d = def(g, j); j.d = String(d[3] * d[5]); draw(); $(`d${j.id}`).focus(); }
+  if (b.id === 'print' && !printed) { const all = G.flatMap((g) => g.jobs.map((j) => [g, j])); if (!all.length) return fail('Add a garment and a job first', document.querySelector('[data-ui-menu="mg"]')); const m = all.find(([g, j]) => def(g, j)[3] && !(fin(j) > 0)); if (m) return fail(`Fill in ${def(...m)[1].toLowerCase()}`, $(`was${m[1].id}`).value ? $(`d${m[1].id}`) : $(`was${m[1].id}`)); const o = all.find(([g, j]) => over(g, j) || num(j.d) * def(g, j)[3] < 0); if (o) return fail(`${def(...o)[1]} cannot be done like this`, $(`d${o[1].id}`)); const s = document.querySelector('[data-shoe]:not(:checked)'); if (s) return fail('Pin the legs again with the right shoes, then tick the box', s); fail(''); printed = true; paper(); ui.toast(`Ticket 2046 and ${plural(G.length, 'tag')} sent to the printer`, { kind: 'good' }); } });
+document.addEventListener('focusin', (e) => { const t = e.target; if (t.dataset.f === 'to' || t.dataset.f === 'was') t.select(); });
+document.addEventListener('focusout', (e) => { const t = e.target; if (t.dataset.f === 'was') { const j = find(t.dataset.j)?.[1]; if (j && !Number.isNaN(num(j.was))) t.value = cm(num(j.was)); } });
+$('due').dataset.value = due; draw();
+</script>
+</body>
+</html>

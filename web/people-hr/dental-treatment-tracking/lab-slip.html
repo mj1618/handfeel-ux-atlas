@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-07">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dental lab slip</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-5); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.nm { font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { grid-template-columns: minmax(0, 1fr) 348px; gap: var(--sp-6) var(--sp-10); align-items: start; } .wrap > .head { grid-column: 1 / -1; }
+.form { display: grid; gap: var(--sp-6); min-width: 0; } .form fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } .form legend { padding: 0; margin-bottom: var(--sp-2); font-weight: var(--fw-medium); }
+.pick { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.jaw { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 3px; max-width: 620px; } .jaw + .jaw { margin-top: 8px; }
+.tooth { min-width: 0; height: 44px; padding: 0; border: 1px solid var(--line-press); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); font-variant-numeric: tabular-nums; cursor: pointer; } .up .tooth { border-radius: 5px 5px 12px 12px; } .down .tooth { border-radius: 12px 12px 5px 5px; } .tooth:hover { background: var(--wash-1); } .tooth[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); } .tooth.mid { margin-right: 6px; }
+.shades { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; max-width: 620px; } .shade { display: grid; gap: 0; padding: 0; overflow: hidden; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 24px; cursor: pointer; } .shade i { height: 20px; } .shade[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); font-weight: var(--fw-strong); }
+.side { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-3); }
+.side .ui-paper { padding: 24px; min-height: 0; max-width: none; } .paper-h { display: flex; justify-content: space-between; gap: 12px; font-size: var(--fs-13); } .big { margin: 14px 0 2px; font-size: 40px; line-height: 46px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .big.none { font-size: var(--fs-20); line-height: 46px; font-weight: var(--fw-regular); letter-spacing: 0; } .ui-paper p { margin: 0; } .ui-paper dl { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line-press); display: grid; gap: 6px; } .ui-paper dl div { display: grid; grid-template-columns: 82px minmax(0, 1fr); } .ui-paper dt { color: var(--text-muted); } .ui-paper dd { margin: 0; font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); } .side { position: static; } }
+@media (max-width: 640px) { .jaw { grid-template-columns: repeat(8, minmax(0, 1fr)); } .tooth.mid { margin-right: 0; } .jaw + .jaw { margin-top: 14px; } .shade { line-height: 26px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1" id="h" tabindex="-1">Lab slip for Harriet Osei-Lindqvist</h1><p class="quiet">Dr Nwosu, prepared today. Fit visit <span id="v"></span>.</p></div></header>
+  <form class="form" id="form">
+    <fieldset><legend>Work</legend><div class="pick" id="work"></div></fieldset>
+    <fieldset id="teeth-f"><legend id="teeth-l">Tooth</legend><div id="teeth"></div></fieldset>
+    <fieldset id="jaw-f" hidden><legend>Jaw</legend><div class="pick" id="jaws"></div></fieldset>
+    <fieldset><legend>Material</legend><div class="pick" id="mat"></div></fieldset>
+    <fieldset id="shade-f"><legend>Shade</legend><div class="shades" id="shades"></div></fieldset>
+    <div class="ui-field"><label class="ui-label" for="note">Note to the lab <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="note" maxlength="200">Match the tooth beside it. She grinds at night.</textarea></div>
+    <p class="quiet">Example data, not medical advice.</p>
+  </form>
+  <aside class="side" aria-label="The slip"><article class="ui-paper" id="slip" aria-live="polite"></article><div id="late"></div><div id="go" class="ui-stack ui-stack--sm"></div></aside>
+</main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, S = ui.state;
+const day = (n) => D.addDays(D.today(), n), wd = (n) => D.DAYS[day(n).getDay()].slice(0, 3), dm = (n) => `${day(n).getDate()} ${D.MONTHS[day(n).getMonth()].slice(0, 3)}`, wdm = (n) => `${wd(n)} ${dm(n)}`;
+const off = (iso) => Math.round((D.fromIso(iso) - D.today()) / 864e5), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const money = (n) => ui.money(n).replace('.00', '');
+/* the lab works Monday to Friday and is closed from 24 December to 3 January */
+const LAB = 'Riverside Dental Lab', shut = (n) => { const d = day(n), w = d.getDay(), i = D.iso(d); return !w || w === 6 || (i >= '2026-12-24' && i <= '2027-01-03'); };
+const labDays = (from, n) => { let d = from; while (n) { d += 1; if (!shut(d)) n -= 1; } return d; }, workGap = (a, b) => { let n = 0; for (let d = a + 1; d <= b; d++) if (!shut(d)) n += 1; return n; };
+/* ---- this option ---- */
+const WORK = { Crown: [8, ['Zirconia', 'Ceramic', 'Metal and ceramic', 'Gold']], Bridge: [12, ['Zirconia', 'Metal and ceramic', 'Gold']], Veneer: [9, ['Ceramic', 'Composite']], 'Night guard': [4, ['Hard', 'Soft']] };
+const UP = [18, 17, 16, 15, 14, 13, 12, 11, 21, 22, 23, 24, 25, 26, 27, 28], DOWN = [48, 47, 46, 45, 44, 43, 42, 41, 31, 32, 33, 34, 35, 36, 37, 38];
+/* lightness, colour and hue of each shade, only to tell them apart on a screen */
+const SHADES = { A1: [90, 4, 90], A2: [87, 5.5, 85], A3: [84, 7, 82], 'A3.5': [80, 8, 80], A4: [75, 8, 76], B1: [92, 3, 98], B2: [88, 6, 95], B3: [83, 8.5, 90], B4: [80, 9.5, 88], C1: [85, 3, 95], C2: [80, 4.5, 90], C3: [76, 5, 88], C4: [70, 6, 82], D2: [84, 3.5, 80], D3: [80, 5, 78], D4: [79, 6, 90] };
+const v = { work: 'Crown', teeth: [46], jaw: 'Upper', mat: 'Zirconia', shade: 'A2', visit: 15, at: '10:30 am', sent: false };
+if (S === 'nothing-chosen') { Object.assign(v, { teeth: [], mat: '', shade: '' }); $('note').value = ''; } if (S === 'back-too-late') Object.assign(v, { work: 'Bridge', teeth: [45, 46, 47] }); if (S === 'sent') v.sent = true; if (S === 'night-guard') Object.assign(v, { work: 'Night guard', mat: 'Hard', shade: '' });
+const tog = (o, k) => `<button type="button" class="ui-btn ui-btn--toggle" data-k="${k}" data-v="${o}">${o}</button>`;
+$('work').innerHTML = Object.keys(WORK).map((w) => tog(w, 'work')).join(''); $('jaws').innerHTML = ['Upper', 'Lower'].map((w) => tog(w, 'jaw')).join('');
+$('teeth').innerHTML = [[UP, 'up', 'Upper teeth, right to left'], [DOWN, 'down', 'Lower teeth, right to left']].map(([l, c, n]) => `<div class="jaw ${c}" role="group" aria-label="${n}">${l.map((t, i) => `<button type="button" class="tooth${i === 7 ? ' mid' : ''}" data-tooth="${t}" aria-label="Tooth ${t}">${t}</button>`).join('')}</div>`).join('');
+$('shades').innerHTML = Object.entries(SHADES).map(([s, [l, c, h]]) => `<button type="button" class="shade" data-k="shade" data-v="${s}"><i style="background:oklch(${l}% ${c / 100} ${h})"></i>${s}</button>`).join('');
+const guard = () => v.work === 'Night guard', needsShade = () => !guard() && v.mat !== 'Gold';
+const which = () => { const t = v.teeth; return guard() ? v.jaw : !t.length ? '' : t.length === 1 ? String(t[0]) : v.work === 'Bridge' ? `${t[0]} to ${t.at(-1)}` : t.join(', '); };
+function draw() {
+  $('v').textContent = `${wdm(v.visit)}, ${v.at}`; const [n, mats] = WORK[v.work], due = labDays(0, n), gap = v.visit - due;
+  if ($('mat').dataset.w !== v.work) { $('mat').innerHTML = mats.map((m) => tog(m, 'mat')).join(''); $('mat').dataset.w = v.work; }
+  $('teeth-f').hidden = guard(); $('jaw-f').hidden = !guard(); $('shade-f').hidden = !needsShade(); $('teeth-l').textContent = v.work === 'Bridge' ? 'First and last tooth' : v.work === 'Veneer' ? 'Teeth' : 'Tooth';
+  document.querySelectorAll('[data-k]').forEach((b) => b.setAttribute('aria-pressed', String(v[b.dataset.k] === b.dataset.v))); document.querySelectorAll('[data-tooth]').forEach((b) => b.setAttribute('aria-pressed', String(v.teeth.includes(Number(b.dataset.tooth)))));
+  document.querySelectorAll('#form button, #note').forEach((b) => { b.disabled = v.sent; });
+  const w = which(), miss = !w ? 'Choose the tooth' : v.work === 'Bridge' && v.teeth.length < 2 ? 'Choose the last tooth of the bridge' : !v.mat ? 'Choose the material' : needsShade() && !v.shade ? 'Choose the shade' : '';
+  $('slip').innerHTML = `<div class="paper-h"><b>Northgate Dental</b><span class="ui-muted">to ${LAB}</span></div><p class="big${w ? '' : ' none'}">${w || 'No tooth yet'}</p><p>${v.work}${v.mat ? `, ${v.mat.toLowerCase()}` : ''}</p><dl>${needsShade() ? `<div><dt>Shade</dt><dd>${v.shade || '...'}</dd></div>` : ''}<div><dt>Back by</dt><dd>${wdm(due)}</dd></div><div><dt>Fit visit</dt><dd>${wdm(v.visit)}</dd></div><div><dt>Patient</dt><dd>Harriet Osei-Lindqvist</dd></div>${$('note').value.trim() ? `<div><dt>Note</dt><dd>${esc($('note').value.trim())}</dd></div>` : ''}</dl>`;
+  let nv = due + 1; while (shut(nv)) nv += 1;
+  $('late').innerHTML = gap > 0 || v.sent ? '' : `<div class="ui-alert ui-alert--bad">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${gap ? `Back ${plural(-gap, 'day')} after the visit` : 'Back on the day of the visit'}</p><p>The lab needs ${n} working days for a ${v.work.toLowerCase()}.</p><p><button class="ui-btn ui-btn--sm" data-mv="${nv}">Move visit to ${wdm(nv)}</button></p></div></div>`;
+  $('go').innerHTML = v.sent ? `<div class="ui-spread"><span class="ui-status ui-status--done">Sent to the lab, 2:40 pm</span><button class="ui-btn" data-edit>Change it</button></div>` : `<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-send${miss || gap <= 0 ? ' disabled' : ''}>Send to the lab</button><p class="quiet">${miss || (gap <= 0 ? 'Move the visit first.' : `${plural(gap, 'day')} to spare before the visit.`)}</p>`;
+}
+document.addEventListener('click', (e) => {
+  const q = (s) => e.target.closest(s); let b;
+  if ((b = q('[data-k]')) && !b.disabled) { const k = b.dataset.k; v[k] = b.dataset.v; if (k === 'work') { if (!WORK[v.work][1].includes(v.mat)) v.mat = ''; if (v.work === 'Crown') v.teeth = v.teeth.slice(0, 1); } draw(); }
+  if (b = q('[data-tooth]')) { const t = Number(b.dataset.tooth), jaw = UP.includes(t) ? UP : DOWN;
+    if (v.work === 'Bridge') { const s = v.teeth; if (s.length !== 1 || !jaw.includes(s[0]) || s[0] === t) v.teeth = s.length === 1 && s[0] === t ? [] : [t]; else { const [x, y] = [jaw.indexOf(s[0]), jaw.indexOf(t)].sort((p, r) => p - r); v.teeth = jaw.slice(x, y + 1); } }
+    else if (v.work === 'Crown') v.teeth = v.teeth[0] === t ? [] : [t]; else v.teeth = v.teeth.includes(t) ? v.teeth.filter((x) => x !== t) : [...UP, ...DOWN].filter((x) => x === t || v.teeth.includes(x)); draw(); }
+  if (b = q('[data-mv]')) { const was = [v.visit, v.at]; v.visit = Number(b.dataset.mv); v.at = '9:00 am'; draw(); document.querySelector('[data-send]').focus(); ui.toast(`Visit moved to ${wdm(v.visit)}, ${v.at}`, { action: 'Undo', onAction() { [v.visit, v.at] = was; draw(); } }); }
+  if (q('[data-send]')) { v.sent = true; draw(); document.querySelector('[data-edit]').focus(); ui.settle($('go')); ui.toast('Slip sent to the lab', { kind: 'good' }); }
+  if (q('[data-edit]')) { v.sent = false; draw(); document.querySelector('#work [aria-pressed="true"]').focus(); }
+});
+$('note').addEventListener('input', draw); $('form').addEventListener('submit', (e) => e.preventDefault());
+draw();
+</script>
+</body>
+</html>

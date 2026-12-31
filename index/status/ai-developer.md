@@ -486,7 +486,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | App size breakdown `app-size-breakdown` | screen | 17 | mapped |  | 0 of 2 | What makes a download large |
 | Autoscaling settings `autoscaling-settings` | component | 17 | mapped |  | 0 of 2 | Lowest and highest size, against real load |
 | Batch jobs for prompts `batch-prompt-jobs` | screen | 17 | mapped |  | 0 of 2 | Run thousands of requests cheaply and fetch the results later |
-| Tidy a graph `canvas-tidy-tools` | component | 17 | mapped |  | 0 of 4 | Line boxes up, frame them and find one |
+| Tidy a graph `canvas-tidy-tools` | component | 17 | built | `large-flowchart-tools` | 4 of 4 | Line boxes up, frame them and find one |
 | Commit message helper `commit-message-help` | component | 17 | mapped |  | 0 of 2 | A short clear note about a change |
 | Parts a comparison should ignore `comparison-ignore-parts` | component | 17 | mapped |  | 0 of 1 | Leaves out values that differ on every run, such as times and numbers, so that only real changes show up |
 | Component tree inspector `component-tree-inspector` | screen | 17 | mapped |  | 0 of 2 | Parts of a running app with their values |
@@ -494,8 +494,8 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | A tool controls this window `debug-in-control-banner` | component | 17 | built | `agent-controls` | 1 of 3 | Say that something else steers the browser, and end it |
 | Fact box from a public dataset `fact-box-from-a-public-dataset` | component | 17 | built | `live-values-in-documents` | 1 of 1 | Fills a list from a live feed |
 | Say what a command will do `git-readback` | component | 17 | built | `dangerous-command-warnings` | 1 of 3 | The effect of a risky step in words before it runs |
-| Graph database explorer `graph-database-explorer` | screen | 17 | mapped |  | 0 of 0 | Query, then open nodes to follow links |
-| JSON as a diagram `json-diagram` | component | 17 | mapped |  | 0 of 2 | See nested data as boxes and lines |
+| Graph database explorer `graph-database-explorer` | screen | 17 | built | `linked-data-explorers` | 3 of 3 | Query, then open nodes to follow links |
+| JSON as a diagram `json-diagram` | component | 17 | built | `linked-data-explorers` | 2 of 2 | See nested data as boxes and lines |
 | Set-up, run and clean-up scripts `lifecycle-scripts` | component | 17 | built | `local-development-setup` | 2 of 2 | Commands a project runs when a working copy is made, started and removed |
 | Load test report `load-test-report` | screen | 17 | mapped |  | 0 of 2 | How speed holds when many people come |
 | Controls in a notebook `notebook-inputs` | component | 17 | built | `data-notebooks` | 2 of 2 | Move a slider and results follow |
@@ -505,7 +505,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Robot episode replay `robot-episode-replay` | screen | 17 | built | `media-players` | 1 of 3 | Plays one robot run: camera views, joints and commands on one time line, to find the fault |
 | Install a shared set-up `shared-setup-install` | flow | 17 | mapped |  | 0 of 3 | Read what a bundle of agents, skills and connections holds, approve risky parts, fill in secrets |
 | Sketch to picture `sketch-to-picture` | component | 17 | mapped |  | 0 of 2 | Turn a rough drawing into finished art |
-| Sub-flow `sub-flow` | component | 17 | mapped |  | 0 of 2 | Fold steps into one reusable box |
+| Sub-flow `sub-flow` | component | 17 | built | `large-flowchart-tools` | 2 of 2 | Fold steps into one reusable box |
 | Test playback `test-trace-player` | screen | 17 | mapped |  | 0 of 2 | Step through a failed test with pictures |
 | Attack test for an AI `ai-red-team` | screen | 16 | mapped |  | 0 of 2 | Try harmful questions and mark bad answers |
 | Cherry-pick a change `cherry-pick` | component | 16 | mapped |  | 0 of 3 | Copy one finished change to another branch |

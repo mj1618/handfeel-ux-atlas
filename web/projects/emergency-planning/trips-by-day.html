@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trips by day, with warnings</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { margin: 0; background: var(--surface); } .pg { padding: 24px 32px 48px; } .pg h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); } .lead { margin: 4px 0 20px; color: var(--text-muted); }
+  .g { --n: 14; display: grid; grid-template-columns: 200px minmax(0, 1fr); border-top: 1px solid var(--line); } .g > * { border-bottom: 1px solid var(--line); min-height: 48px; box-sizing: border-box; } .nm { display: flex; align-items: center; padding: 6px 12px 6px 0; font-weight: var(--fw-medium); }
+  .days, .row { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); position: relative; } .d { border: 0; border-left: 1px solid var(--line); background: none; color: var(--text-muted); font: 12px/16px var(--font-ui); padding: 6px 0; cursor: pointer; } .d b { display: block; color: var(--text); font-size: 16px; line-height: 20px; } .d:hover { background: var(--wash-1); } .d[aria-pressed=true] { background: var(--primary); color: var(--on-primary); } .d[aria-pressed=true] b { color: inherit; }
+  .row { background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / var(--n))); align-items: center; } .bar { height: 34px; margin: 0 2px; padding: 0 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: var(--fw-medium) 13px/18px var(--font-ui); text-align: left; cursor: pointer; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; z-index: 1; grid-row: 1; } .bar:hover { border-color: var(--text); } .bar.is-hit { background: var(--bad); border-color: var(--bad); color: var(--surface); } .bar.is-cut { border-start-start-radius: 0; border-end-start-radius: 0; margin-left: 0; }
+  .warn .bar { cursor: default; } .warn .w { height: 34px; display: flex; align-items: center; gap: 6px; padding: 0 10px; color: var(--bad); background: color-mix(in oklab, var(--bad) 12%, var(--surface)); font: var(--fw-strong) 13px/18px var(--font-ui); overflow: hidden; white-space: nowrap; } .col { position: absolute; top: 0; bottom: 0; background: var(--wash-accent); pointer-events: none; }
+  .who { margin-top: 24px; } .who h2 { margin: 0 0 8px; font-size: var(--fs-16); line-height: var(--lh-16); outline: none; } .who dl { max-width: 620px; } #pop { width: 320px; } #pop h2 { margin: 0 0 8px; font-size: var(--fs-16); line-height: var(--lh-16); } #pop .ui-btn { margin-top: 12px; }
+  .strip { display: none; }
+  @media (max-width: 859px) { .pg { padding: 16px 16px 48px; } .pg h1 { font-size: 22px; line-height: 28px; } .g { display: none; } .strip { display: flex; overflow-x: auto; margin-inline: -16px; padding: 0 16px 4px; gap: 4px; } .strip .d { flex: 0 0 52px; min-height: 56px; border: 0; border-radius: var(--r-md); position: relative; } .strip .d.is-w::after { content: ""; position: absolute; left: calc(50% - 3px); bottom: 3px; width: 6px; height: 6px; border-radius: 50%; background: var(--bad); } .strip .d.is-w[aria-pressed=true]::after { background: currentColor; } .who h2 { margin-top: 0; } #pop { width: auto; } }
+  .pl { margin: 0; padding: 0; list-style: none; max-width: 760px; } .pl li { border-top: 1px solid var(--line); padding: 10px 0; display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 2px 16px; } .pl b.bad { color: var(--bad); } .pl button { border: 0; background: none; padding: 0; font: inherit; } @media (max-width: 640px) { .pl li { grid-template-columns: 1fr; padding: 12px 0; } .pl .ui-link { min-height: 32px; } }
+</style>
+</head>
+<body>
+<main class="pg"><h1 id="h"></h1><p class="lead" id="lead"></p><div class="strip" id="strip" role="group" aria-label="Day"></div><div class="g" id="g"></div><section class="who" id="who"></section><p class="ui-small ui-muted" style="margin:24px 0 0">Example data, not a real warning.</p></main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover></div>
+<script>
+/* Who is away, as day numbers from 28 December 2026: name, job, phone, city, first day, last day, hotel, how the place is known */
+const TRIPS = [
+  ['Ayu Prasetyo', 'Buyer', '+61 491 570 156', 'Jakarta', -2, 5, 'Hotel Taman Raya', 'Phone, 25 min ago'], ['Tom Brandvold', 'Quality', '+61 491 570 157', 'Jakarta', -1, 2, 'Hotel Taman Raya', 'From the booking'], ['Lena Fischbach', 'Buyer', '+61 491 570 158', 'Jakarta', 0, 3, 'Menteng Suites', 'Landed at 5:50 am'],
+  ['Marcus Adeyemi', 'Product design', '+61 491 570 159', 'Singapore', -1, 1, 'Quayside Inn', 'Phone, 1 h ago'], ['Marcus Adeyemi', 'Product design', '+61 491 570 159', 'Jakarta', 1, 4, 'Menteng Suites', ''],
+  ['Priya Raghunathan', 'Finance', '+61 491 570 110', 'Singapore', -1, 2, 'Quayside Inn', 'From the booking'], ['Kenji Morimoto', 'Buyer', '+61 491 570 313', 'Ho Chi Minh City', 0, 6, 'Saigon Court', 'From the booking'], ['Sofia Almeida', 'Shop design', '+61 491 570 737', 'Auckland', -2, 1, 'Harbour House', 'Phone, 10 min ago'], ['Grace Whitfield-Oyelaran', 'Sales', '+61 491 571 266', 'Auckland', 0, 2, 'Harbour House', 'From the booking'],
+  ['Daniel Achterberg', 'IT', '+61 491 571 491', 'Perth', -1, 1, 'Swan Lodge', 'From the booking'], ['Ines Carvalho', 'Sales', '+61 491 571 804', 'Cairns', 0, 2, 'Reef Hotel', 'From the booking'], ['Theo Lindgren', 'Warehouse', '+61 491 572 549', 'Sydney', 0, 1, 'Pitt Street Rooms', 'From the booking'],
+  ['Imogen Kerr', 'Operations', '+61 491 572 665', 'Jakarta', 8, 11, 'Hotel Taman Raya', ''], ['Kenji Morimoto', 'Buyer', '+61 491 570 313', 'Singapore', 7, 9, 'Quayside Inn', ''], ['Malik Osei', 'Customer care', '+61 491 572 983', 'Auckland', 7, 10, 'Harbour House', ''],
+].map(([name, job, tel, city, a, b, hotel, seen], id) => ({ id, name, job, tel, city, a, b, hotel, seen }));
+const DAY0 = ui.date.today(), day = (n) => ui.date.text(ui.date.addDays(DAY0, n), false);
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], N = 14, WARN = ui.state === 'no-warnings' ? [] : [{ city: 'Jakarta', what: 'Flooding', a: 0, b: 4 }, { city: 'Auckland', what: 'Strike', a: 8, b: 9 }];
+let pick = ui.state === 'one-day' ? 8 : 0, moved = {}; const D = ui.date, hit = (t) => WARN.find((w) => w.city === t.city && w.a <= t.b && w.b >= t.a), names = [...new Set(TRIPS.map((t) => t.name))], gone = (t) => moved[t.id];
+const label = (n) => { const d = D.addDays(DAY0, n); return [D.DAYS[d.getDay()].slice(0, 3), d.getDate()]; }, span = (t) => `${day(t.a)} to ${day(t.b)}`;
+const days = () => Array.from({ length: N }, (_, i) => `<button class="d${WARN.some((w) => w.a <= i && w.b >= i) ? ' is-w' : ''}" type="button" data-d="${i}" aria-pressed="${i === pick}" aria-label="${day(i)}">${label(i)[0]}<b>${label(i)[1]}</b></button>`).join('');
+function draw() {
+  const live = TRIPS.filter((t) => !gone(t)), bad = live.filter(hit), n = new Set(bad.map((t) => t.name)).size, order = [...names].sort((a, b) => !!live.find((t) => t.name === b && hit(t)) - !!live.find((t) => t.name === a && hit(t)));
+  $('#h').textContent = n ? `${n} people travel into a warning` : 'No trip runs into a warning'; $('#lead').textContent = `${day(0)} to ${day(N - 1)}. Press a day to see who is where.`;
+  $('#strip').innerHTML = days(); const col = `<i class="col" style="left:${pick / N * 100}%;width:${100 / N}%"></i>`;
+  $('#g').innerHTML = `<div></div><div class="days">${days()}</div>${WARN.length ? `<div class="nm">Warnings</div><div class="row warn">${WARN.map((w) => `<span class="w" style="grid-column:${w.a + 1}/${w.b + 2};grid-row:1">${w.city}: ${w.what.toLowerCase()}</span>`).join('')}</div>` : ''}${order.map((p) => `<div class="nm">${p}</div><div class="row">${col}${live.filter((t) => t.name === p).map((t) => { const a = Math.max(0, t.a), b = Math.min(N - 1, t.b); return `<button class="bar${hit(t) ? ' is-hit' : ''}${t.a < 0 ? ' is-cut' : ''}" type="button" data-t="${t.id}" style="grid-column:${a + 1}/${b + 2}" aria-label="${p}, ${t.city}, ${span(t)}${hit(t) ? `, ${hit(t).what.toLowerCase()}` : ''}">${t.city}</button>`; }).join('')}</div>`).join('')}`;
+  who();
+}
+function who() { const on = TRIPS.filter((t) => !gone(t) && t.a <= pick && t.b >= pick), c = [...new Set(on.map((t) => t.city))].map((x) => [x, on.filter((t) => t.city === x), WARN.find((w) => w.city === x && w.a <= pick && w.b >= pick)]).sort((a, b) => !!b[2] - !!a[2] || b[1].length - a[1].length); $('#who').innerHTML = `<h2>${day(pick)}: ${on.length ? `${new Set(on.map((t) => t.name)).size} away` : 'nobody is away'}</h2><ul class="pl">${c.map(([x, l, w]) => `<li><b${w ? ' class="bad"' : ''}>${x}${w ? `, ${w.what.toLowerCase()}` : ''}</b><span>${l.map((t) => `<button class="ui-link" type="button" data-t="${t.id}">${t.name}</button>`).join(', ')}</span></li>`).join('')}</ul>`; }
+document.addEventListener('click', (e) => {
+  const d = e.target.closest('[data-d]'), t = e.target.closest('[data-t]'); if (d) { const x = $('#strip').scrollLeft, where = d.closest('#strip') ? '#strip' : '#g'; pick = +d.dataset.d; draw(); $('#strip').scrollLeft = x; $(`${where} [data-d="${pick}"]`).focus({ preventScroll: true }); ui.say($('#who h2').textContent); }
+  if (t) { const x = TRIPS[t.dataset.t], w = hit(x); $('#pop').innerHTML = `<h2>${x.name}, ${x.city}</h2>${w ? `<p><b>${w.what}</b>, ${day(w.a)} to ${day(w.b)}</p>` : ''}<dl class="ui-dl ui-dl--start"><dt>There</dt><dd>${span(x)}</dd><dt>Hotel</dt><dd>${x.hotel}</dd><dt>Phone</dt><dd class="ui-num">${x.tel}</dd></dl>${x.a > 0 ? `<button class="ui-btn ui-btn--block${w ? ' ui-btn--primary' : ''}" data-off="${x.id}">Call off this trip</button>` : `<a class="ui-btn ui-btn--block" href="tel:${x.tel.replace(/ /g, '')}">Call ${x.name.split(' ')[0]}</a>`}`; ui.show($('#pop'), t, { align: 'start' }); }
+});
+$('#pop').addEventListener('click', (e) => { const b = e.target.closest('[data-off]'); if (!b) return; const t = TRIPS[b.dataset.off]; moved[t.id] = true; ui.hide($('#pop')); draw(); $(`#g [data-d="${pick}"]`).focus({ preventScroll: true }); ui.toast(`${t.name}'s trip to ${t.city} is called off`, { action: 'Undo', onAction() { delete moved[t.id]; draw(); } }); });
+$('#g').addEventListener('keydown', (e) => { const b = e.target.closest('.d'), to = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (b && to) { e.preventDefault(); $(`#g [data-d="${+b.dataset.d + to}"]`)?.focus(); } });
+draw(); $('#strip').scrollLeft = Math.max(0, pick - 2) * 56;
+</script>
+</body>
+</html>

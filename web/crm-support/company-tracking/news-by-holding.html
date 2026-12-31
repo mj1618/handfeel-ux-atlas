@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News for the shares you hold</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 860px; margin: 0 auto; }
+.held { display: flex; gap: 8px; flex-wrap: wrap; } .held button { display: grid; grid-template-columns: auto auto; gap: 0 10px; align-items: baseline; min-height: 44px; padding: 6px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; align-content: center; } .held button:hover { background: var(--wash-1); } .held button[aria-pressed=true] { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .held b { font-weight: 600; }
+.mv { font-variant-numeric: tabular-nums; white-space: nowrap; } .up { color: var(--good); } .down { color: var(--bad); }
+.feed { margin: 0; padding: 0; list-style: none; } .feed .day { padding: 20px 0 8px; font-weight: 600; border-bottom: 1px solid var(--line); } .feed .day:first-child { padding-top: 0; } .feed > li:not(.day) { border-bottom: 1px solid var(--line); }
+.it { display: grid; grid-template-columns: 64px minmax(0, 1fr) 116px; gap: 2px 16px; width: 100%; padding: 14px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; align-items: start; } .it time { color: var(--text-muted); font-size: var(--fs-13); padding-top: 2px; } .it .t { font-weight: 600; font-size: var(--fs-16); line-height: var(--lh-16, 24px); } .it:hover .t { text-decoration: underline; text-underline-offset: 3px; } .it .src { color: var(--text-muted); font-size: var(--fs-13); display: block; font-weight: 400; } .it .tick { text-align: right; display: grid; gap: 2px; } .it .tick b { font-weight: 600; } .it .big { font-size: var(--fs-16); }
+.body { padding: 0 0 16px 80px; max-width: 640px; } .body p { margin: 0 0 12px; } .body svg { width: 100%; height: 72px; display: block; } .body .ui-small { margin: 4px 0 0; }
+@media (max-width: 639px) { .it { grid-template-columns: minmax(0, 1fr) auto; } .it time { grid-column: 1; grid-row: 1; } .it .t { grid-column: 1 / -1; grid-row: 2; } .it .tick { grid-column: 2; grid-row: 1; display: flex; gap: 8px; } .it .big { font-size: inherit; } .body { padding-left: 0; } .held { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; } .held button { flex: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h"></h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="ui-spread"><span class="ui-segment" role="group" aria-label="Which news" id="scope"><button data-value="mine" aria-pressed="true">Only what I hold</button><button data-value="all" aria-pressed="false">Whole market</button></span><span class="ui-select ui-select--sm"><select id="sort" aria-label="Order"><option value="new">Newest first</option><option value="move">Biggest move first</option></select></span></div>
+  <div class="held" id="held" role="group" aria-label="Only one share"></div>
+  <div id="fresh" hidden style="text-align:center"><button class="ui-btn ui-btn--sm" id="load"><i data-ui-icon="arrow-up sm"></i>1 new headline</button></div>
+  <ul class="feed" id="feed"></ul>
+  <div id="msg" hidden></div>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example shares and news, not financial advice.</footer>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const H = { VRNM: ['Verrin Mining', -6.4], TMRH: ['Tamar Health', 3.1], NLEN: ['Northline Energy', 0.8], HBBK: ['Harbour Bank', -0.3] }, M = { ...H, OAKL: ['Oakline Retail', 2.2], SBTM: ['Southbeam Telecom', -1.7] };
+const N = [
+  ['Today', '11:42 am', 'VRNM', 'Verrin Mining stops work at its largest mine after a wall gave way', 'Market Wire', 'Nobody was hurt. The mine makes about a third of its copper. The company says it will know in ten days how long the stop lasts.', 'before 10.92, now 10.24', 7, 'M0 18 L40 20 80 16 120 19 160 17 200 18 240 58 280 52 320 60 360 56 400 57'],
+  ['Today', '10:05 am', 'TMRH', 'Tamar Health wins the contract for 14 public clinics', 'Business Ledger', 'The contract runs for eight years. It is worth about $60 million a year, a tenth of what Tamar takes in now.', 'before 22.40, now 23.10', 4, 'M0 54 L40 52 80 55 120 50 160 24 200 20 240 26 280 18 320 20 360 16 400 18'],
+  ['Today', '9:30 am', 'OAKL', 'Oakline Retail had its best Christmas in five years', 'Market Wire', 'Sales in shops open for more than a year rose 6%.', 'before 8.15, now 8.33', 3, 'M0 50 L40 52 80 46 120 30 160 28 200 26 240 30 280 24 320 26 360 22 400 24'],
+  ['Thursday 24 December', '4:10 pm', 'NLEN', 'Northline Energy pays its dividend on 15 January', 'Company notice', '32 cents a share, 2 cents more than last year. You get it for shares held on 4 January.', 'before 14.02, after 14.13', 6, 'M0 40 L40 42 80 38 120 41 160 40 200 39 240 36 280 34 320 33 360 32 400 32'],
+  ['Thursday 24 December', '1:20 pm', 'SBTM', 'Southbeam Telecom loses its head of networks', 'Business Ledger', 'She leaves in February. The company looks for somebody from outside.', 'before 5.90, after 5.80', 5, 'M0 24 L40 22 80 26 120 24 160 26 200 40 240 42 280 40 320 44 360 43 400 44'],
+  ['Thursday 24 December', '9:15 am', 'HBBK', 'Harbour Bank and two others lower their home loan rates', 'Market Wire', 'The new rates start on 4 January. The bank says that it earns slightly less on each loan.', 'before 41.20, after 41.08', 2, 'M0 30 L40 34 80 32 120 36 160 34 200 38 240 35 280 37 320 36 360 38 400 37']];
+const LATE = ['Today', '11:58 am', 'VRNM', 'Verrin Mining: two smaller mines will work more hours', 'Company notice', 'They can replace about a quarter of the lost copper, the company says.', 'before 10.21, now 10.24', 9, 'M0 18 L40 20 80 16 120 19 160 17 200 18 240 58 280 52 320 60 360 54 400 50'];
+let list, scope, only, sort, open, fresh, wait;
+const mv = (v) => `<span class="mv ${v > 0 ? 'up' : 'down'}">${v > 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}%</span>`;
+function draw() {
+  const f = document.activeElement?.dataset, a = list.filter((n) => (scope === 'all' || H[n[2]]) && (!only || n[2] === only)); if (sort === 'move') a.sort((x, y) => Math.abs(M[y[2]][1]) - Math.abs(M[x[2]][1]));
+  const top = Object.entries(H).sort((x, y) => Math.abs(y[1][1]) - Math.abs(x[1][1]))[0]; $('#h').textContent = only ? `News on ${M[only][0]}` : scope === 'all' ? 'Market news' : `${top[1][0]} moved most today`; $('#lead').textContent = 'Prices 15 minutes late. Mon 28 Dec, 11:55 am';
+  $('#held').innerHTML = Object.entries(H).map(([k, v]) => `<button data-k="${k}" aria-pressed="${only === k}"><b>${v[0]}</b>${mv(v[1])}</button>`).join('');
+  let day = ''; $('#feed').innerHTML = a.map((n) => { const i = list.indexOf(n), o = open === n, h = sort === 'new' && n[0] !== day ? `<li class="day">${day = n[0]}</li>` : ''; return `${h}<li><button class="it" data-i="${i}" aria-expanded="${o}"><time>${sort === 'move' && n[0] !== 'Today' ? 'Thu' : n[1]}</time><span class="t">${n[3]}<span class="src">${n[4]}</span></span><span class="tick"><b>${n[2]}</b><span class="big">${mv(M[n[2]][1])}</span></span></button>${o ? body(n) : ''}</li>`; }).join('');
+  const none = !a.length; $('#feed').hidden = none; $('#msg').hidden = !none; if (none) $('#msg').innerHTML = `<div class="ui-empty"><h3>No news on your shares since Thursday</h3><p>Most days are like that.</p><div class="ui-empty__actions"><button class="ui-btn" id="wide">Show the whole market</button></div></div>`;
+  $('#fresh').hidden = !fresh; $$('#scope button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === scope));
+  if (f?.k) $(`[data-k="${f.k}"]`)?.focus({ preventScroll: true }); if (f?.i) $(`[data-i="${f.i}"]`)?.focus({ preventScroll: true });
+}
+const body = (n) => `<div class="body"><p>${n[5]}</p><svg viewBox="0 0 400 72" preserveAspectRatio="none" role="img" aria-label="${M[n[2]][0]}: ${n[6]}"><path d="${n[8]}" fill="none" stroke="var(--text)" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="M${n[7] * 30 + 10} 0V72" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/></svg><p class="ui-small ui-muted">Dashed line: the headline. Price ${n[6]}.</p></div>`;
+$('#scope').addEventListener('ui:change', (e) => { scope = e.detail.value; only = ''; open = null; draw(); });
+$('#sort').addEventListener('change', (e) => { sort = e.target.value; draw(); });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.k) { only = only === b.dataset.k ? '' : b.dataset.k; open = null; draw(); }
+  if (b.dataset.i) { const n = list[b.dataset.i]; open = open === n ? null : n; draw(); }
+  if (b.id === 'wide') { scope = 'all'; draw(); $('#feed .it').focus(); }
+  if (b.id === 'load') { list.unshift(LATE); fresh = false; open = null; draw(); $('#feed .it').focus(); }
+  if (b.id === 'again') { b.setAttribute('aria-busy', 'true'); setTimeout(() => ui.setState('default'), 900); } });
+document.addEventListener('ui:state', () => { const s = ui.state; list = s === 'no-news' ? N.filter((n) => !H[n[2]]) : [...N]; scope = s === 'whole-market' ? 'all' : 'mine'; only = ''; sort = 'new'; $('#sort').value = 'new'; open = s === 'one-open' ? N[0] : null; fresh = s === 'new-headline'; draw(); clearTimeout(wait); if (s === 'default') wait = setTimeout(() => { if (list.length === N.length) { fresh = true; $('#fresh').hidden = false; } }, 9000);
+  if (s === 'not-loaded') { $('#feed').hidden = true; $('#msg').hidden = false; $('#msg').innerHTML = `<div class="ui-alert ui-alert--bad">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">The news did not load</p><p>The prices above are from 11:55 am. There may be news that you do not see.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>`; } });
+</script>
+</body>
+</html>

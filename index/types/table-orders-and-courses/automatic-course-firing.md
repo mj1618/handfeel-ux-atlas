@@ -76,3 +76,4 @@ Countdown on top, Fire now as wide as the screen, the other two below it. The ti
 
 - [Hold and fire courses](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-orders-and-courses/hold-and-fire-courses.md): The order stands by course; the next one is on hold until you press Fire mains.
 - [Expo screen: courses of all tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-orders-and-courses/fire-courses-for-all-tables.md): All tables in one list; who waits longest is on top with its own Fire button.
+- Alternative to [Start times for each station](https://mj1618.github.io/handfeel-ux-atlas/index/types/kitchen-stations/timed-station-starts.md) in Kitchen pass and recipe screens: Each station sees what to start now and what to hold, so all plates are ready together.

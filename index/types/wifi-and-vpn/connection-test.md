@@ -93,3 +93,4 @@ The four parts stand below each other with the lines running down, and the dial 
 - [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md): See why a page did not open, and carry on.
 - [Service status pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md): Find out whose side a problem is on and when it will work again, or tell people about it.
 - [Technical details of an error](https://mj1618.github.io/handfeel-ux-atlas/index/types/result-messages/error-details.md) in Results, celebrations and error details: Plain words first. The code, time and version are folded below, with one button to copy them.
+- Alternative to [Connected devices list](https://mj1618.github.io/handfeel-ux-atlas/index/types/devices-on-a-network/connected-devices-list.md) in Devices on a network: Every device with its signal, access point and use. Open one for its history or to block it.

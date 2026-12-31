@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spectral editing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 12px 24px; min-width: 0; border-bottom: 1px solid var(--line); }
+  .ed__top h1 { flex: 1 1 180px; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed__foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 12px 24px; border-top: 1px solid var(--line); min-width: 0; }
+  .ed__foot .end { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
+  .desk { padding: 20px 24px 12px; min-width: 0; }
+  .plot { position: relative; height: 420px; margin-left: 52px; border-radius: var(--r-md); background: var(--surface-2); cursor: crosshair; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .plot:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .plot canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: var(--r-md); }
+  .ytick { position: absolute; right: 100%; margin-right: 8px; transform: translateY(-50%); font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .xaxis { position: relative; height: 22px; margin: 6px 0 0 52px; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .xaxis span { position: absolute; transform: translateX(-50%); white-space: nowrap; } .xaxis span.is-first { transform: none; } .xaxis span.is-last { transform: translateX(-100%); }
+  .tag { position: absolute; z-index: 2; padding: 3px 8px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+  .big { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; margin: 0; }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-radius: 0; } .ed__top, .ed__foot { padding-inline: 16px; } .desk { padding: 16px 16px 8px; } .plot { height: 340px; margin-left: 44px; } .xaxis { margin-left: 44px; } }
+  @media (max-width: 639px) { .xaxis .is-wide { display: none; } }
+  .plot { touch-action: none; } .box { position: absolute; border: 2px solid var(--text); box-shadow: 0 0 0 2px var(--surface); background: color-mix(in oklab, var(--surface) 12%, transparent); cursor: move; touch-action: none; }
+  .box i { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; } .box i::after { content: ''; position: absolute; inset: 7px; border-radius: 50%; background: var(--surface); border: 2px solid var(--text); } .box i[data-x="0"] { left: 0; } .box i[data-x="1"] { left: 100%; } .box i[data-y="0"] { top: 100%; } .box i[data-y="1"] { top: 0; } .box i[data-x="0"][data-y="1"], .box i[data-x="1"][data-y="0"] { cursor: nwse-resize; } .box i[data-x="1"][data-y="1"], .box i[data-x="0"][data-y="0"] { cursor: nesw-resize; }
+  .head { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--text); pointer-events: none; } .note { margin: 0; padding: 0 24px 16px; min-height: 36px; } .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+  @media (max-width: 859px) { .note { padding: 0 16px 16px; } } @media (max-width: 639px) { .acts { flex: 1 1 100%; order: 2; } .acts .ui-btn { flex: 1 1 40%; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1 class="ui-truncate">Welcome message</h1><span class="ui-row"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-key="mod+z" data-ui-tip-side="bottom"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom"><i data-ui-icon="redo"></i></button><button class="ui-btn ui-btn--primary" id="save" type="button">Save</button></span></header>
+  <div class="desk"><div class="plot" id="plot" tabindex="0" role="group" aria-label="Spectrogram with a selected box" aria-describedby="keys"><canvas id="pic" aria-hidden="true"></canvas><i class="head" id="head" hidden></i><div class="box" id="box" hidden><i data-x="0" data-y="1"></i><i data-x="1" data-y="1"></i><i data-x="0" data-y="0"></i><i data-x="1" data-y="0"></i></div><span class="tag" id="tag" hidden></span></div>
+    <div class="xaxis" id="xs" aria-hidden="true"></div></div>
+  <footer class="ed__foot" data-ui-foot><button class="ui-btn" id="play" type="button"></button><div class="acts" role="group" aria-label="Change what is in the box"><button class="ui-btn" id="only" type="button" data-need></button><button class="ui-btn" id="del" type="button" data-need><i data-ui-icon="trash"></i>Remove</button><button class="ui-btn" id="less" type="button" data-need>Quieter</button><button class="ui-btn" id="more" type="button" data-need>Louder</button></div></footer>
+  <p class="note ui-small ui-muted" id="note" role="status"></p>
+  <p class="ui-sr" id="keys">Arrow keys move the box, with Shift they change its size. Delete removes the sound in it. Escape takes the box away. Space plays.</p>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+/* A made-up recording: a phone greeting with mains hum, a whistle from 4.6 to 6.2 s and a click at 7.4 s. Built from tones, so nothing is loaded. */
+const RATE = 22050, SECS = 12, SAID = [[.6, 2.5, 'Thanks for calling Harbour Supplies.'], [3.7, 3.3, 'We are open Monday to Friday, eight to five.'], [8.1, 3.3, 'Press 1 for orders, or stay on the line.']];
+const rand = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const VOWEL = { a: [730, 1090, 2440], e: [530, 1840, 2480], i: [340, 2150, 2900], o: [540, 900, 2400], u: [330, 880, 2240], y: [340, 2100, 2800] };
+function speak(out, t0, len, text, seed) {
+  const rnd = rand(seed), syl = text.toLowerCase().replace('1', 'wun').match(/[^aeiouy]*[aeiouy]+(?:[^aeiouy ]*(?= |$))?/g), one = len / syl.length, y = [[0, 0], [0, 0], [0, 0]]; let ph = 0, hp = 0;
+  syl.forEach((s, n) => {
+    const v = VOWEL[s.match(/[aeiouy]/)[0]], hiss = /^[ ,.]*(s|f|th|h|c|ch)/.test(s) ? .28 : .07, stop = /[,.]/.test(s) ? .3 : 0, loud = .75 + rnd() * .4, from = Math.floor((t0 + n * one) * RATE), size = Math.floor(one * RATE);
+    const r = v.map((f, i) => { const R = Math.exp(-Math.PI * [80, 110, 170][i] / RATE); return [2 * R * Math.cos(2 * Math.PI * f / RATE), -R * R, (1 - R) * [1, 1.5, 1.7][i]]; });
+    for (let i = 0; i < size && from + i < out.length; i++) {
+      const p = i / size, f0 = 122 * (1.14 - .26 * (n + p) / syl.length + .05 * Math.sin(p * 3.1 + n)); ph = (ph + f0 / RATE) % 1;
+      const body = p < stop ? 0 : Math.sin(Math.PI * clamp((p - Math.max(stop, hiss * .6)) / (1 - Math.max(stop, hiss * .6)), 0, 1)) ** .55, src = (ph < .55 ? Math.sin(Math.PI * ph / .55) ** 2 - .3 : -.3) * body, noise = rnd() - .5; let sum = 0;
+      r.forEach((c, k) => { const q = y[k], z = src * c[2] * 9 + c[0] * q[0] + c[1] * q[1]; q[1] = q[0]; q[0] = z; sum += z; });
+      const air = noise - hp; hp = noise; out[from + i] += loud * (sum * .3 + (p > stop && p < stop + hiss ? air * .2 * Math.sin(Math.PI * (p - stop) / hiss) : 0));
+    }
+  });
+}
+function recording({ hum = .02, whistle = .035, click = .5, hiss = .003 } = {}) {
+  const d = new Float32Array(SECS * RATE), rnd = rand(9); SAID.forEach(([t, l, s], i) => speak(d, t, l, s, i + 3));
+  let m = 0; for (const v of d) m = Math.max(m, Math.abs(v)); for (let i = 0; i < d.length; i++) d[i] = Math.tanh(d[i] * 2.4 / m) * .7;
+  for (let i = 0; i < d.length; i++) { const t = i / RATE, w = clamp(Math.min(t - 4.6, 6.2 - t) * 25, 0, 1), a = 2 * Math.PI * t; d[i] += hum * (Math.sin(50 * a) + .5 * Math.sin(100 * a) + .3 * Math.sin(150 * a)) + whistle * w * Math.sin(3150 * a) + (rnd() - .5) * 2 * hiss; }
+  if (click) for (let i = 0; i < 500; i++) d[Math.floor(7.4 * RATE) + i] += click * Math.exp(-i / 60) * (rnd() - .5) * 2;
+  return d;
+}
+function fft(re, im) {
+  const n = re.length;
+  for (let i = 1, j = 0; i < n; i++) { let b = n >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+  for (let len = 2; len <= n; len <<= 1) { const h = len >> 1, a = -2 * Math.PI / len, wr = Math.cos(a), wi = Math.sin(a); for (let i = 0; i < n; i += len) { let cr = 1, ci = 0; for (let k = i; k < i + h; k++) { const x = re[k + h] * cr - im[k + h] * ci, y = re[k + h] * ci + im[k + h] * cr; re[k + h] = re[k] - x; im[k + h] = im[k] - y; re[k] += x; im[k] += y; const t = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = t; } } }
+}
+const HANN = {}, hann = (n) => HANN[n] ||= Float32Array.from({ length: n }, (_, i) => .5 - .5 * Math.cos(2 * Math.PI * i / n));
+/* How loud each frequency is around the moment t, in dB below the loudest a recording can hold */
+function spectrum(d, t, n = 2048, loop = false) {
+  const re = new Float32Array(n), im = new Float32Array(n), w = hann(n), a = Math.round(t * RATE) - (n >> 1), out = new Float32Array(n >> 1);
+  for (let i = 0; i < n; i++) { const k = a + i; re[i] = (loop ? d[(k % d.length + d.length) % d.length] : d[k] || 0) * w[i]; }
+  fft(re, im); for (let i = 0; i < out.length; i++) out[i] = 20 * Math.log10(Math.hypot(re[i], im[i]) * 4 / n + 1e-6); return out;
+}
+/* Loudness between two frequencies: the loudest line inside, or a smooth value where lines are further apart than pixels */
+function band(s, f0, f1) {
+  const w = RATE / 2 / s.length, a = f0 / w, b = f1 / w; let m = -200;
+  for (let i = Math.ceil(a); i <= b; i++) if (s[i] > m) m = s[i];
+  if (m > -200 && b - a > 1.5) return m;
+  const c = (a + b) / 2, i = Math.floor(c), p = c - i, at = (k) => s[clamp(k, 0, s.length - 1)], y0 = at(i - 1), y1 = at(i), y2 = at(i + 1), y3 = at(i + 2);
+  return y1 + .5 * p * (y2 - y0 + p * (2 * y0 - 5 * y1 + 4 * y2 - y3 + p * (3 * (y1 - y2) + y3 - y0)));
+}
+const LO = 30, HI = 10000, NOTES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
+const logPos = (f) => Math.log(f / LO) / Math.log(HI / LO), logFreq = (p) => LO * (HI / LO) ** p;
+const round = (f) => f < 100 ? Math.round(f) : f < 1000 ? Math.round(f / 5) * 5 : Math.round(f / 10) * 10;
+const hz = (f) => `${round(f).toLocaleString('en-AU')} Hz`, db = (v) => `${v < -.5 ? '−' : ''}${Math.abs(Math.round(v))} dB`;
+const tone = (f) => { const n = Math.round(69 + 12 * Math.log2(f / 440)); return NOTES[(n % 12 + 12) % 12] + (Math.floor(n / 12) - 1); };
+const short = (f) => f >= 1000 ? `${f / 1000}k` : `${f}`;
+const clock = (t, dec = 1) => { const n = 10 ** dec, v = Math.round(Math.max(0, t) * n) / n, m = Math.floor(v / 60); return `${m}:${(v - m * 60).toFixed(dec).padStart(dec ? 3 + dec : 2, '0')}`; };
+/* A canvas as sharp as the screen */
+function sharp(canvas) {
+  const w = canvas.clientWidth, h = canvas.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (canvas.width !== Math.round(w * r) || canvas.height !== Math.round(h * r)) { canvas.width = Math.round(w * r); canvas.height = Math.round(h * r); }
+  const g = canvas.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h); return { g, w, h };
+}
+/* Quiet to loud: background, accent, text. Works on light and dark because it runs from the page's own paper to its own ink. */
+function ramp() {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 1; const g = c.getContext('2d', { willReadFrequently: true }), l = g.createLinearGradient(0, 0, 256, 0);
+  l.addColorStop(0, css('--surface-2')); l.addColorStop(.58, css('--accent')); l.addColorStop(1, css('--text')); g.fillStyle = l; g.fillRect(0, 0, 256, 1); return g.getImageData(0, 0, 256, 1).data;
+}
+/* The spectrogram as numbers (columns by lines), and as a picture */
+const analyse = (d, cols, n = 2048) => Array.from({ length: cols }, (_, i) => spectrum(d, (i + .5) / cols * d.length / RATE, n));
+function picture(cells, h, { low = -84, high = -24, freq = logFreq } = {}) {
+  const c = document.createElement('canvas'), k = ramp(); c.width = cells.length; c.height = h; const g = c.getContext('2d'), img = g.createImageData(c.width, h);
+  for (let y = 0; y < h; y++) { const f1 = freq(1 - y / h), f0 = freq(1 - (y + 1) / h); for (let x = 0; x < c.width; x++) { const v = Math.round(clamp((band(cells[x], f0, f1) - low) / (high - low), 0, 1) * 255) * 4, o = (y * c.width + x) * 4; img.data[o] = k[v]; img.data[o + 1] = k[v + 1]; img.data[o + 2] = k[v + 2]; img.data[o + 3] = 255; } }
+  g.putImageData(img, 0, 0); return c;
+}
+/* One player. The line on the screen follows the clock, so it moves even where a browser plays no sound. */
+const player = {
+  on: false, ctx: null, node: null,
+  play(d, from, to, { tick, end, loop = false, mute = false } = {}) {
+    this.stop(true); Object.assign(this, { on: true, from, to, tick, end, loop, t0: performance.now() });
+    if (!mute) try { this.ctx ||= new AudioContext(); if (this.ctx.state === 'suspended') this.ctx.resume(); const a = Math.floor(from * RATE), n = Math.max(1, Math.floor(to * RATE) - a), b = this.ctx.createBuffer(1, n, RATE); b.copyToChannel(d.subarray(a, a + n), 0); this.node = this.ctx.createBufferSource(); this.node.buffer = b; this.node.loop = loop; this.node.connect(this.ctx.destination); this.node.start(); } catch { this.node = null; }
+    const step = () => { if (!this.on) return; if (this.now() >= this.to && !loop) return this.stop(); this.tick?.(this.now()); this.raf = requestAnimationFrame(step); }; this.raf = requestAnimationFrame(step);
+  },
+  now() { const p = (performance.now() - this.t0) / 1000, l = this.to - this.from; return this.from + (this.loop ? p % l : p); },
+  stop(quiet) { if (!this.on) return; const t = Math.min(this.now(), this.to); this.on = false; cancelAnimationFrame(this.raf); try { this.node?.stop(); } catch { /* not started */ } this.node = null; if (!quiet) this.end?.(t); },
+};
+const label = (b, icon, word) => { b.innerHTML = `${ui.icon(icon)}<span>${word}</span>`; };
+const redraw = (fn, el) => { new ResizeObserver(fn).observe(el); window.hf?.on?.('theme', () => setTimeout(fn, 30)); };
+const at = (e, el) => { const r = el.getBoundingClientRect(); return [clamp((e.clientX - r.left) / r.width, 0, 1), clamp((e.clientY - r.top) / r.height, 0, 1)]; };
+/* Frequencies along an axis: down the side of a spectrogram, or along the foot of a spectrum */
+const TICKS = [50, 100, 200, 500, 1000, 2000, 5000, 10000];
+const sideTicks = (el, pos = logPos, list = TICKS) => { $$('.ytick', el).forEach((n) => n.remove()); el.insertAdjacentHTML('beforeend', list.map((f) => `<span class="ytick" aria-hidden="true" style="top:${(100 - pos(f) * 100).toFixed(2)}%">${f === 10000 || f === 11000 ? short(f) + ' Hz' : short(f)}</span>`).join('')); };
+const footTicks = (el) => { el.innerHTML = TICKS.map((f, i) => `<span class="${i === TICKS.length - 1 ? 'is-last' : f === 5000 ? 'is-wide' : ''}" style="left:${(logPos(f) * 100).toFixed(2)}%">${short(f)}${f === 10000 ? ' Hz' : ''}</span>`).join(''); };
+/* Put a tag beside a point and keep it inside the plot */
+const tagAt = (tag, x, y) => { const p = tag.offsetParent; if (!p) return; const w = tag.offsetWidth, h = tag.offsetHeight; tag.style.left = `${clamp(x + 12 + w > p.clientWidth ? x - 12 - w : x + 12, 0, Math.max(0, p.clientWidth - w))}px`; tag.style.top = `${clamp(y - h - 10, 4, p.clientHeight - h - 4)}px`; };
+const plot = $('#plot'), COLS = 1000, past = [], ahead = []; let d = recording(), cells = analyse(d, COLS), pic = null, box = null, drag = null, saved = d;
+/* Change only what lies inside the box: cut the sound into short pieces, turn those frequencies up or down, put it together again */
+function gainBox(src, [t0, t1, f0, f1], gain, only = false) {
+  const n = 1024, hop = 256, w = hann(n), out = only ? new Float32Array(src.length) : Float32Array.from(src), a = Math.max(-n, Math.floor(t0 * RATE) - n), b = Math.min(src.length, Math.ceil(t1 * RATE)), re = new Float32Array(n), im = new Float32Array(n), bin = RATE / n;
+  for (let s = a; s < b; s += hop) {
+    const mid = (s + n / 2) / RATE, wt = clamp(Math.min(mid - t0, t1 - mid) / .02 + .5, 0, 1); if (!wt) continue; for (let i = 0; i < n; i++) { re[i] = (src[s + i] || 0) * w[i]; im[i] = 0; } fft(re, im);
+    for (let k = 0; k < n; k++) { const f = Math.min(k, n - k) * bin, m = clamp(Math.min(f - f0, f1 - f) / bin + 1, 0, 1) * wt * (only ? 1 : gain - 1); re[k] *= m; im[k] *= m; }
+    for (let i = 0; i < n; i++) im[i] = -im[i]; fft(re, im); for (let i = 0; i < n; i++) if (s + i >= 0 && s + i < out.length) out[s + i] += re[i] / n * w[i] / 1.5;
+  } return out;
+}
+const X = (t) => t / SECS, words = ([t0, t1, f0, f1]) => `${hz(f0)} to ${hz(f1)}, ${(t1 - t0).toFixed(1)} s`;
+function paint() { pic = picture(cells, 440); draw(); }
+function draw() { const { g, w, h } = sharp($('#pic')); if (!w) return; g.imageSmoothingQuality = 'high'; g.drawImage(pic, 0, 0, w, h); const n = w < 500 ? 3 : 1; let o = ''; for (let s = 0; s <= SECS; s += n) o += `<span class="${s ? s === SECS ? 'is-last' : '' : 'is-first'}" style="left:${X(s) * 100}%">${clock(s, 0)}</span>`; $('#xs').innerHTML = o; place(); }
+function place() {
+  const b = $('#box'); b.hidden = $('#tag').hidden = !box; $$('[data-need]').forEach((x) => { x.disabled = !box; }); if (!box) return; const w = plot.clientWidth, h = plot.clientHeight, [t0, t1, f0, f1] = box, l = X(t0) * w, r = X(t1) * w, t = (1 - logPos(f1)) * h, u = (1 - logPos(f0)) * h;
+  b.style.cssText = `left:${l}px;top:${t}px;width:${r - l}px;height:${u - t}px`; const g = $('#tag'); g.textContent = words(box); g.style.left = `${clamp((l + r) / 2 - g.offsetWidth / 2, 0, Math.max(0, w - g.offsetWidth))}px`; g.style.top = `${t > 46 ? t - 40 : Math.min(u + 16, h - 28)}px`;
+}
+const bar = () => { $('#undo').disabled = !past.length; $('#redo').disabled = !ahead.length; $('#save').disabled = d === saved; }, say = (t) => { $('#note').textContent = t; };
+function set(next, keep = true) { player.stop(); if (keep) { past.push(d); if (past.length > 20) past.shift(); ahead.length = 0; } d = next; cells = analyse(d, COLS); paint(); bar(); }
+function change(gain, word) { if (!box) return; set(gainBox(d, box, gain)); say(`${word} ${words(box)}. Press Play to check.`); }
+const buttons = () => { label($('#play'), 'play', 'Play'); label($('#only'), 'play', 'Play only this'); $('#head').hidden = true; };
+function play(only) {
+  const was = player.on && player.what === only; player.stop(); if (was) return; player.what = only; label($(only ? '#only' : '#play'), 'pause', 'Stop'); $('#head').hidden = false; const from = only ? box[0] : box ? Math.max(0, box[0] - .8) : 0, to = only ? box[1] : box ? Math.min(SECS, box[1] + .8) : SECS;
+  player.play(only ? gainBox(d, box, 1, true) : d, from, to, { tick(t) { $('#head').style.left = `${X(t) * 100}%`; }, end: buttons });
+}
+const fit = ([a, b, c, e]) => [clamp(Math.min(a, b), 0, SECS), clamp(Math.max(a, b), 0, SECS), clamp(Math.min(c, e), LO, HI), clamp(Math.max(c, e), LO, HI)];
+plot.addEventListener('pointerdown', (e) => { if (e.button) return; const [x, y] = at(e, plot), h = e.target.closest('.box i'), inside = e.target.closest('.box'); plot.setPointerCapture(e.pointerId); drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, t: x * SECS, p: 1 - y, box: box && [...box], kind: h ? 'size' : inside ? 'move' : 'new', hx: +h?.dataset.x, hy: +h?.dataset.y }; });
+plot.addEventListener('pointermove', (e) => {
+  if (!drag || drag.id !== e.pointerId || !drag.on && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 5) return; drag.on = true; const [x, y] = at(e, plot), t = x * SECS, p = 1 - y;
+  if (drag.kind === 'new') box = fit([drag.t, t, logFreq(drag.p), logFreq(p)]);
+  else if (drag.kind === 'size') { const b = drag.box; box = fit([drag.hx ? b[0] : t, drag.hx ? t : b[1], drag.hy ? b[2] : logFreq(p), drag.hy ? logFreq(p) : b[3]]); }
+  else shift(drag.box, t - drag.t, p - drag.p); place();
+});
+function shift(b, dt, dp) { const p0 = logPos(b[2]), p1 = logPos(b[3]); dt = clamp(dt, -b[0], SECS - b[1]); dp = clamp(dp, -p0, 1 - p1); box = [b[0] + dt, b[1] + dt, logFreq(p0 + dp), logFreq(p1 + dp)]; }
+plot.addEventListener('pointerup', () => { if (!drag) return; if (!drag.on && drag.kind === 'new' || box && (box[1] - box[0] < .04 || box[3] / box[2] < 1.03)) { box = null; say('Drag a box around the sound you want to change.'); } else if (drag.on) say('Play only this, to be sure it is the right sound.'); drag = null; place(); }); plot.addEventListener('pointercancel', () => { if (drag) { box = drag.box; drag = null; place(); } });
+plot.addEventListener('keydown', (e) => {
+  const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+  if (m) { e.preventDefault(); if (!box) box = [5, 6, 2000, 4000]; else if (e.shiftKey) { box = [box[0], clamp(box[1] + m[0] * .1, box[0] + .1, SECS), box[2], clamp(logFreq(logPos(box[3]) + m[1] * .01), box[2] * 1.05, HI)]; } else shift(box, m[0] * .1, m[1] * .01); place(); say(words(box)); }
+  else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); change(0, 'Removed'); } else if (e.key === 'Escape') { box = null; place(); say('Drag a box around the sound you want to change.'); } else if (e.key === ' ') { e.preventDefault(); play(false); }
+});
+$('#play').onclick = () => play(false); $('#only').onclick = () => play(true); $('#del').onclick = () => change(0, 'Removed'); $('#less').onclick = () => change(.5, '6 dB quieter:'); $('#more').onclick = () => change(2, '6 dB louder:');
+$('#undo').onclick = () => { if (past.length) { ahead.push(d); set(past.pop(), false); say('Undone'); } }; $('#redo').onclick = () => { if (ahead.length) { past.push(d); set(ahead.pop(), false); say('Done again'); } }; $('#save').onclick = () => { saved = d; bar(); ui.toast('Saved as a copy. The original is kept.', { kind: 'good' }); };
+function start() { const s = ui.state; player.stop(true); past.length = ahead.length = 0; d = recording(); saved = d; cells = analyse(d, COLS); box = s === 'nothing-selected' ? null : [4.5, 6.3, 2400, 4200]; buttons(); paint(); bar(); say(box ? 'Play only this, to be sure it is the right sound.' : 'Drag a box around the sound you want to change.'); if (s === 'removed') change(0, 'Removed'); }
+sideTicks(plot); document.addEventListener('ui:state', start); start(); redraw(draw, plot); window.hf?.on?.('theme', () => setTimeout(paint, 40));
+</script>
+</body>
+</html>

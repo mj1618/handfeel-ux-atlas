@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaps to fill before signing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-8); display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-4); min-width: 0; } .stack > * { min-width: 0; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3) var(--sp-6); } .top > * { min-width: 0; }
+.bad { color: var(--bad); } .n { font-variant-numeric: tabular-nums; }
+.foot { padding: var(--sp-6) var(--sp-4) var(--sp-8); text-align: center; color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4); gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 960px; }
+.items { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-press); } .items > li { border-bottom: 1px solid var(--line); padding: var(--sp-4) 0; } .items > li.on { padding: var(--sp-5) 0 var(--sp-6); }
+.hd { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: start; } .hd > * { min-width: 0; } .hd .ui-icon { margin-top: 2px; }
+.mk { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--warn); display: grid; place-items: center; } .mk.ok { border-color: transparent; background: var(--surface-2); color: var(--text-muted); } .mk .ui-icon { margin: 0; }
+.on .h2 { font-size: var(--fs-20); line-height: 28px; } .body { margin: var(--sp-4) 0 0 40px; display: grid; gap: var(--sp-4); } .body > * { min-width: 0; }
+.strip { width: 100%; height: 150px; display: block; overflow: visible; } .strip text { fill: var(--text-muted); font-size: 12px; } .strip .v { fill: none; stroke: var(--text); stroke-width: 2; } .strip .st { stroke: var(--text-muted); } .strip .hole { fill: color-mix(in oklab, var(--warn) 14%, var(--surface)); stroke: var(--warn); stroke-dasharray: 4 4; } .strip .gr { stroke: var(--line); } .strip .odd { stroke: var(--bad); } .strip .hl { fill: var(--text); font-weight: 600; font-size: 13px; }
+.ans { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.sum { display: grid; grid-template-columns: repeat(3, auto); gap: var(--sp-2) var(--sp-6); justify-content: start; font-variant-numeric: tabular-nums; } .sum b { font-size: 20px; display: block; line-height: 28px; }
+.end { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+@media (max-width: 640px) { .body { margin-left: 0; } .ans { display: grid; } .ans .ui-btn { justify-content: flex-start; white-space: normal; height: auto; min-height: 44px; text-align: left; } .sum { gap: var(--sp-2) var(--sp-4); } .end .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><h1 class="h1" id="h" tabindex="-1"></h1><p class="quiet">Daniel Whitcombe, gallbladder removal, theatre 3. 8:20 to 9:42 am</p></header>
+  <ul class="items" id="items"></ul>
+  <div class="end"><button class="ui-btn ui-btn--primary" id="sign">Sign record</button><p class="quiet" id="why"></p></div>
+</main>
+<footer class="foot">Example data, not medical advice.</footer>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+/* times are minutes after midnight, so that every option counts the same way */
+const tm = (m, short) => { const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')}${short ? '' : h < 12 ? ' am' : ' pm'}`; };
+const readTime = (t, near) => { const x = String(t).trim().match(/^(\d{1,2})[:. ]?(\d{2})\s*(am|pm|a|p)?$/i); if (!x || +x[2] > 59 || +x[1] > 23) return NaN; let h = +x[1]; if (x[3]) h = h % 12 + (/^p/i.test(x[3]) ? 12 : 0); else if (h < 12 && Math.abs((h + 12) * 60 + +x[2] - near) < Math.abs(h * 60 + +x[2] - near)) h += 12; return h * 60 + +x[2]; };
+const num = (t) => { const s = String(t).trim().replace(',', '.'); return s === '' ? NaN : Number(s); };
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+/* ---- this option ---- */
+const BP = [[515, 108, 62], [520, 110, 64], [525, 132, 80], [530, 126, 76], [550, 116, 68], [555, 116, 70], [560, 204, 178], [565, 122, 74], [570, 130, 78], [575, 134, 80]];
+let I = [
+  { id: 'gap', t: 'No blood pressure for 20 minutes', s: '8:50 to 9:10 am', from: 510, to: 570, ans: [['Cuff was being changed'], ['Patient was being turned'], ['Type a reading I wrote down', 'type'], ['Another reason', 'free']], note: 'The gap stays in the record, with your reason beside it.' },
+  { id: 'odd', t: 'One reading does not fit: 204/178', s: '9:20 am. Five minutes before it was 116/70', from: 545, to: 580, ans: [['Not real, somebody leaned on the cuff'], ['Not real, another reason', 'free'], ['Real, keep it']], note: 'A reading that is not real stays in the record, crossed out.' },
+  { id: 'left', t: '50 mcg of fentanyl is not accounted for', s: 'Controlled drug, taken out at 8:14 am', ans: [['Thrown away, Joel Marsh saw it'], ['Given, add the time', 'time'], ['Still here, handed back']] },
+  { id: 'over', t: 'When did you hand him over?', s: 'Awake at 9:40 am. Recovery took his first reading at 9:47 am', ans: [['At 9:47 am'], ['At another time', 'time']] },
+];
+let on = 'gap', input = null, signed = false;
+if (S === 'nothing-missing') { I = []; } if (S === 'all-answered' || S === 'signed') { I[0].a = 'Cuff was being changed'; I[1].a = 'Not real, somebody leaned on the cuff'; I[2].a = 'Thrown away, Joel Marsh saw it'; I[3].a = 'At 9:47 am'; on = null; signed = S === 'signed'; } if (S === 'odd-reading') { I[0].a = 'Cuff was being changed'; on = 'odd'; }
+const open = () => I.filter((x) => !x.a);
+function strip(x) {
+  const W = Math.min(880, Math.max(300, $('items').clientWidth - (innerWidth > 640 ? 40 : 0))), X = (t) => 36 + (t - x.from) / (x.to - x.from) * (W - 60), Y = (n) => 8 + (220 - n) / 180 * 112;
+  const pts = BP.filter(([t]) => t >= x.from && t <= x.to), hole = x.id === 'gap' ? `<rect class="hole" x="${X(530) + 14}" y="8" width="${X(550) - X(530) - 28}" height="112" rx="6"/><text class="hl" x="${(X(530) + X(550)) / 2}" y="68" text-anchor="middle">Nothing</text>` : '';
+  return `<svg class="strip" viewBox="0 0 ${W} 150" role="img" aria-label="${pts.map(([t, s, d]) => `${tm(t)}: ${s} over ${d}`).join(', ')}">${[200, 160, 120, 80].map((n) => `<path class="gr" d="M36 ${Y(n)}H${W}"/><text x="28" y="${Y(n) + 4}" text-anchor="end">${n}</text>`).join('')}${hole}${pts.map(([t, s, d]) => `<g class="${s > 200 ? 'odd' : ''}"><path class="st" d="M${X(t)} ${Y(s) + 5}V${Y(d) - 5}"/><path class="v${s > 200 ? ' odd' : ''}" d="M${X(t) - 6} ${Y(s) - 1}l6 6 6-6M${X(t) - 6} ${Y(d) + 1}l6-6 6 6"/></g>${(W > 600 || s > 200 || (t % 15 === 0 && t !== 555)) ? `<text x="${X(t)}" y="142" text-anchor="middle"${s > 200 ? ' class="hl"' : ''}>${tm(t, true)}</text>` : ''}`).join('')}</svg>`;
+}
+const ask = (x) => input === null ? '' : { type: `<form class="stack" data-f="type"><div class="ui-row ui-row--wrap" style="align-items:end"><div class="ui-field" style="width:130px"><label class="ui-label" for="q1">Reading</label><input class="ui-input" id="q1" placeholder="118/70" autocomplete="off"></div><div class="ui-field" style="width:130px"><label class="ui-label" for="q2">Taken at</label><input class="ui-input" id="q2" placeholder="9:00 am" autocomplete="off"></div><button class="ui-btn">Add reading</button></div><p class="ui-error" id="e" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p></form>`,
+  free: `<form class="stack" data-f="free"><div class="ui-field"><label class="ui-label" for="q1">What happened?</label><input class="ui-input" id="q1" autocomplete="off" maxlength="120"></div><p class="ui-error" id="e" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p><div><button class="ui-btn">Use this reason</button></div></form>`,
+  time: `<form class="stack" data-f="time"><div class="ui-row" style="align-items:end"><div class="ui-field" style="width:130px"><label class="ui-label" for="q1">Time</label><input class="ui-input" id="q1" placeholder="${x.id === 'left' ? '9:05 am' : '9:45 am'}" autocomplete="off"></div><button class="ui-btn">Use this time</button></div><p class="ui-error" id="e" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p></form>` }[x.ans[input][1]];
+function draw() {
+  const n = open().length; $('h').textContent = signed ? 'Signed at 9:52 am' : n ? `${plural(n, 'thing')} before you can sign` : 'Nothing is missing. Ready to sign';
+  $('items').hidden = !I.length; $('items').innerHTML = I.map((x) => { const o = on === x.id && !signed; return `<li class="${o ? 'on' : ''}"><div class="hd"><span class="mk${x.a ? ' ok' : ''}">${x.a ? ui.icon('check', 'sm') : ''}</span><div><h2 class="h2">${x.a ? esc(x.a) : x.t}</h2><p class="quiet">${x.a ? x.t : x.s}</p></div>${signed ? '<span></span>' : x.a ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-undo="${x.id}" aria-label="Change: ${esc(x.t)}">Change</button>` : o ? '<span></span>' : `<button class="ui-btn ui-btn--sm" data-on="${x.id}" aria-label="Answer: ${esc(x.t)}">Answer</button>`}</div>
+    ${o ? `<div class="body">${x.from ? strip(x) : x.id === 'left' ? '<div class="sum"><span>Taken out <b>200 mcg</b></span><span>Given <b>150 mcg</b></span><span class="bad">Left <b>50 mcg</b></span></div>' : ''}<div class="ans">${x.ans.map(([a, k], i) => `<button class="ui-btn" data-a="${i}"${k ? ` aria-expanded="${input === i}"` : ''}>${a}</button>`).join('')}</div>${ask(x) ?? ''}${x.note ? `<p class="quiet">${x.note}</p>` : ''}</div>` : ''}</li>`; }).join('');
+  $('sign').hidden = signed; $('sign').setAttribute('aria-disabled', n > 0); $('why').textContent = signed ? 'Imogen Kerr. Later changes are added below the signature, with name and time.' : n ? `${n === 1 ? 'One answer' : `${n} answers`} to go` : '82 minutes, 9 drugs and fluids, 3 pump and gas lines'; ui.enhance($('items'));
+}
+function answer(x, text) { const was = x.a; x.a = text; input = null; const nx = open()[0]; on = nx?.id ?? null; draw(); ui.settle($('items')); (nx ? $('items').querySelector('.on .h2') : $('h')).tabIndex = -1; (nx ? $('items').querySelector('.on .h2') : $('h')).focus(); ui.toast('Answer written into the record', { action: 'Undo', onAction() { x.a = was; on = x.id; draw(); } }); }
+const bad = (t) => { $('e').hidden = false; $('e').lastElementChild.textContent = t; $('q1').focus(); };
+$('items').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const x = I.find((y) => y.id === (b.dataset.on ?? b.dataset.undo ?? on));
+  if (b.dataset.on || b.dataset.undo) { on = x.id; input = null; if (b.dataset.undo) x.a = null; draw(); $('items').querySelector('[data-a]').focus(); }
+  if (b.dataset.a) { const i = +b.dataset.a; if (!x.ans[i][1]) return answer(x, x.ans[i][0]); input = input === i ? null : i; draw(); ($('q1') ?? $('items').querySelector(`[data-a="${i}"]`)).focus(); } });
+$('items').addEventListener('submit', (e) => { e.preventDefault(); const f = e.target.dataset.f, v = $('q1').value.trim(), x = I.find((y) => y.id === on);
+  if (f === 'free') return v.length > 3 ? answer(x, v) : bad('Write a few words, such as “Cuff had slipped”');
+  if (f === 'time') { const t = readTime(v, 560), [a, z] = x.id === 'left' ? [500, 582] : [580, 600]; return t >= a && t <= z ? answer(x, x.id === 'left' ? `Given at ${tm(t)}` : `At ${tm(t)}`) : bad(Number.isNaN(t) ? 'Write the time like 9:05 am' : `It has to be between ${tm(a)} and ${tm(z)}`); }
+  const m = v.match(/^(\d{2,3})\s*\/\s*(\d{2,3})$/), t = readTime($('q2').value, 540); if (!m || +m[1] <= +m[2]) return bad('Write the reading like 118/70'); if (!(t >= 530 && t <= 550)) { bad('The time has to be in the gap, 8:50 to 9:10 am'); return $('q2').focus(); } answer(x, `${m[1]}/${m[2]} at ${tm(t)}, typed in afterwards`); });
+$('sign').addEventListener('click', () => { if (open().length) { const x = open()[0]; on = x.id; draw(); $('items').querySelector('.on [data-a]').focus(); return ui.toast('Answer what is still open first', { kind: 'warn' }); } signed = true; draw(); $('h').focus(); ui.toast('Record signed', { action: 'Undo', onAction() { signed = false; draw(); } }); });
+draw(); addEventListener('resize', () => { if (!$('q1')) draw(); });
+</script>
+</body>
+</html>

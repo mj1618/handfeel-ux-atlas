@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-11-15">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who still writes to your old address</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: var(--w, 760px); margin-inline: auto; padding: 40px 24px 72px; display: grid; gap: 28px; }
+main > *, main section > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; } h1:focus, h2:focus { outline: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty { display: none; }
+.g { display: grid; gap: 12px; align-content: start; } .g > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+@media (max-width: 640px) { main { padding: 24px 16px 56px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } }
+/* This option */
+main { --w: 760px; }
+.s { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); } .s:last-child { border-bottom: 1px solid var(--line); } .s b { overflow-wrap: anywhere; } .s .ui-btn, .s .ok { grid-row: 1 / 3; grid-column: 2; } .s .q { grid-column: 1; } .s .late { color: var(--bad); }
+.ok { color: var(--text-muted); font-size: var(--fs-13); display: inline-flex; gap: 6px; align-items: center; }
+.msg { white-space: pre-wrap; padding: 14px 16px; background: var(--surface-2); border-radius: var(--r-md); overflow-wrap: anywhere; } details summary { cursor: pointer; font-weight: var(--fw-strong); min-height: 32px; } details[open] summary { margin-bottom: 8px; }
+@media (max-width: 640px) { details summary { min-height: 44px; display: list-item; padding-block: 10px; } }
+</style>
+</head>
+<body>
+<main>
+<header><h1 id="h" tabindex="-1"></h1><p class="lead" id="lead"></p></header>
+<section id="todo-s"><h2 class="ui-sr">To tell</h2><ul id="todo"></ul></section>
+<section id="wait-s" class="g" style="gap:8px"><h2>Told, no letter since</h2><ul id="wait"></ul></section>
+<details id="ok-s"><summary id="ok-h"></summary><ul id="ok"></ul></details>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="tell"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="t-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+<div class="ui-dialog__body g" style="gap:16px"><p id="t-how"></p><div class="msg" id="msg" tabindex="0" role="region" aria-label="Message"></div><div><button class="ui-btn" type="button" id="copy" data-ui-copy="#msg"><i data-ui-icon="copy"></i>Copy message</button></div></div>
+<div class="ui-dialog__foot"><button class="ui-btn is-start" type="button" id="not">Never tell them</button><button class="ui-btn ui-btn--primary" type="button" id="told">I have told them</button></div></dialog>
+<script>
+const $ = id => document.getElementById(id), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const D = ui.date, F = D.fromIso, add = (iso, n) => D.iso(D.addDays(F(iso), n));
+const day = (iso, long) => { const d = F(iso), w = D.DAYS[d.getDay()], m = D.MONTHS[d.getMonth()]; return `${long ? w : w.slice(0, 3)} ${d.getDate()} ${long ? m : m.slice(0, 3)}`; };
+const TODAY = D.iso(D.today());
+const SEED = [
+  { n: 'Superannuation Trust of Newcastle and the Hunter', c: 6, last: '2027-11-11', st: 'late', told: '2027-08-02', way: 'Call 1300 555 014. They did not change it after your message in August.', ref: 'Member 5520 1187' },
+  { n: 'Harbour Bank', c: 11, last: '2027-11-08', st: 'todo', way: 'Change it in the app, under Profile, or send a message there.', ref: 'Card ending 4471' },
+  { n: 'State Revenue Office', c: 2, last: '2027-10-19', st: 'todo', way: 'Use the form at revenue.example/address, or write to them.', ref: '' },
+  { n: 'Fitzroy Dental Clinic', c: 1, last: '2027-06-21', st: 'todo', way: 'Write to hello@fitzroydental.example.', ref: '' },
+  { n: 'Riverside Motor Insurance', c: 3, last: '2027-09-30', st: 'wait', told: '2027-10-28' }, { n: 'Bellbird Books', c: 4, last: '2027-10-02', st: 'wait', told: '2027-10-28' },
+  { n: 'Southern Water', c: 1, last: '2027-02-12', st: 'ok' }, { n: 'City Library', c: 2, last: '2027-03-04', st: 'ok' }, { n: 'Marlow Street School', c: 5, last: '2027-04-29', st: 'ok' }];
+let list, cur;
+const times = n => n === 1 ? '1 letter' : `${n} letters`, END = '2028-01-10';
+const open = () => list.filter(s => s.st === 'late' || s.st === 'todo');
+function draw() { const o = open(), w = list.filter(s => s.st === 'wait'), k = list.filter(s => s.st === 'ok');
+  $('h').textContent = !list.length ? 'Nobody has used your old address yet' : o.length ? `${o.length} sender${o.length > 1 ? 's' : ''} still use${o.length > 1 ? '' : 's'} your old address` : 'Everybody has been told';
+  $('lead').textContent = list.length ? (o.length ? 'We redirect their letters until Monday 10 January 2028. After that they go back.' : 'We redirect what still comes until Monday 10 January 2028.') : 'When we redirect a letter, its sender appears here.';
+  $('todo').innerHTML = o.map(s => `<li class="s"><b>${esc(s.n)}</b><span class="q">${s.st === 'late' ? `<span class="late">Told in August, wrote again on ${day(s.last).slice(4)}</span>` : `${times(s.c)}, last on ${day(s.last).slice(4)}`}</span><button class="ui-btn" type="button" data-n="${esc(s.n)}" aria-label="${s.st === 'late' ? 'Tell again' : 'Tell them'}: ${esc(s.n)}">${s.st === 'late' ? 'Tell again' : 'Tell them'}</button></li>`).join('');
+  $('wait').innerHTML = w.map(s => `<li class="s"><span>${esc(s.n)}</span><span class="q">Told on ${day(s.told).slice(4)}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-back="${esc(s.n)}" aria-label="Not told yet: ${esc(s.n)}">Not told yet</button></li>`).join('');
+  $('ok').innerHTML = k.map(s => `<li class="s"><span>${esc(s.n)}</span><span class="q">${s.never ? 'You chose not to tell them' : `Last letter to the old address on ${day(s.last).slice(4)}`}</span><span class="ok">${s.never ? '' : ui.icon('check', 'sm') + 'Uses the new one'}</span></li>`).join('');
+  $('ok-h').textContent = `Settled (${k.length})`; $('todo-s').hidden = !o.length; $('wait-s').hidden = !w.length; $('ok-s').hidden = !k.length; }
+$('todo').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (!b) return; cur = list.find(s => s.n === b.dataset.n); $('t-h').textContent = `Tell ${cur.n}`; $('t-how').textContent = cur.way;
+  $('msg').textContent = `Hello,\n\nI have moved. Please change my address.\n\nPriya Raghunathan${cur.ref ? `\n${cur.ref}` : ''}\nOld: 14 Marlow Street, Fitzroy VIC 3065\nNew: 8/220 Harbour Road, Newcastle NSW 2300`; ui.open('tell', b); });
+function set(st, text) { const s = cur, was = { ...s }; if (st === 'never') { s.st = 'ok'; s.never = true; } else { s.st = 'wait'; s.told = TODAY; } ui.close('tell'); draw(); ui.settle($('todo-s')); setTimeout(() => ($$('[data-n]')[0] || $('h')).focus(), 0); ui.toast(text, { action: 'Undo', onAction() { delete s.never; Object.assign(s, was); draw(); } }); }
+$('told').onclick = () => set('told', `${cur.n}: told today. We tell you if they still use the old address.`); $('not').onclick = () => set('never', `${cur.n} will not be told`);
+$('wait').addEventListener('click', e => { const b = e.target.closest('[data-back]'); if (!b) return; const s = list.find(x => x.n === b.dataset.back); s.st = 'todo'; s.way ||= 'Use the contact on their last letter.'; s.ref ||= ''; draw(); $$('[data-n]').find(x => x.dataset.n === s.n).focus(); });
+document.addEventListener('ui:state', () => { const s = ui.state; list = s === 'none-yet' ? [] : SEED.map(x => ({ ...x })); if (s === 'all-told') list.forEach(x => { if (x.st === 'late' || x.st === 'todo') { x.st = 'wait'; x.told = '2027-11-15'; } }); draw(); if (s === 'tell') addEventListener('load', () => $$('[data-n]')[1].click(), { once: true }); });
+</script>
+</body>
+</html>

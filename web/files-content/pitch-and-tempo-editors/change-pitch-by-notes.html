@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change pitch by notes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; min-width: 0; }
+  .ed__top { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; border-bottom: 1px solid var(--line); min-height: 56px; }
+  .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed canvas, .ed img { display: block; }
+  .ed p { margin: 0; min-width: 0; }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-radius: 0; } }
+  .ed { max-width: 820px; }
+  .top { display: grid; justify-items: center; gap: 4px; padding: 28px 24px 20px; text-align: center; } .big { display: flex; align-items: center; gap: 20px; } .big b { min-width: 190px; font-size: var(--fs-32); line-height: var(--lh-32); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .big .ui-btn { border-radius: 50%; } .top p { color: var(--text-muted); font-size: var(--fs-14); line-height: var(--lh-14); }
+  .keys { position: relative; height: 168px; margin: 0 24px; touch-action: manipulation; } .key { position: absolute; top: 0; padding: 0; border: 1px solid var(--line-field); border-radius: 0 0 var(--r-sm) var(--r-sm); cursor: pointer; display: flex; align-items: flex-end; justify-content: center; font-size: var(--fs-13); line-height: var(--lh-13); font-weight: var(--fw-medium); padding-bottom: 8px; }
+  .key--w { height: 100%; background: var(--surface); color: var(--text-muted); } .key--b { height: 60%; background: var(--strong); color: var(--on-strong); z-index: 1; } .key:hover { filter: brightness(.94); } .key.is-to { background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); } .key.is-from { box-shadow: inset 0 0 0 3px var(--text-muted); } .key--b.is-from { box-shadow: inset 0 0 0 3px var(--surface); } .key:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; z-index: 2; }
+  .key small { position: absolute; bottom: 30px; font-size: var(--fs-12); font-weight: 400; } .key--b small { display: none; }
+  .fine { display: grid; grid-template-columns: auto minmax(0, 1fr) 84px; gap: 16px; align-items: center; padding: 24px; font-size: var(--fs-14); } .fine output { text-align: right; font-variant-numeric: tabular-nums; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 24px; border-top: 1px solid var(--line); } .foot .ui-choice { margin-inline-end: auto; } .bar { height: 3px; background: var(--surface-2); } .bar i { display: block; height: 100%; width: 0; background: var(--primary); }
+  @media (max-width: 639px) { .top { padding: 20px 16px; } .big { gap: 8px; } .big b { min-width: 0; flex: 1; font-size: var(--fs-24); line-height: var(--lh-24); min-width: 170px; } .keys { margin: 0 12px; } .fine { padding: 20px 16px; } .foot { padding: 12px 16px; } .foot .ui-choice { width: 100%; order: -1; } .foot .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1 class="ui-truncate">Jingle <span class="ui-muted" style="font-weight:400">Change pitch</span></h1><button class="ui-btn ui-btn--ghost" id="reset" type="button">Reset</button></header>
+  <div class="top"><div class="big"><button class="ui-btn ui-btn--icon ui-btn--lg" id="down" type="button" aria-label="One semitone lower"><i data-ui-icon="minus"></i></button><b id="how" role="status"></b><button class="ui-btn ui-btn--icon ui-btn--lg" id="up" type="button" aria-label="One semitone higher"><i data-ui-icon="plus"></i></button></div><p id="key"></p></div>
+  <div class="keys" id="keys" role="group" aria-label="New key note"></div>
+  <div class="fine"><label for="cents">Fine tuning</label><input class="ui-range" type="range" id="cents" min="-50" max="50" value="0"><output id="centv"></output></div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  <footer class="foot"><button class="ui-btn" id="play" type="button"></button><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="keep" checked><span>Keep the voice natural</span></label><button class="ui-btn ui-btn--primary" id="go" type="button">Apply</button></footer>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+/* A radio ad for a bakery: a spoken part and a sung jingle. The voice is made from tones, so nothing is loaded. A sound: { t, len, p, text }, p is the pitch as a note number. */
+const RATE = 32000, TONES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'], tone = (p) => TONES[((Math.round(p) % 12) + 12) % 12], toneOct = (p) => tone(p) + (Math.floor(Math.round(p) / 12) - 1);
+const VOWELS = { a: [730, 1090, 2440], e: [530, 1840, 2480], i: [340, 2150, 2900], o: [540, 900, 2400], u: [330, 880, 2240], y: [340, 2100, 2800] };
+/* off: cents beside the note, fall: cents lost from start to end, vib: vibrato in cents */
+const JINGLE = [['Fresh', 0, 1, 55, 8, 10, 8], ['bread', 1, 1, 59, -34, 14, 14], ['and', 2, .5, 57, 6, 6, 0], ['cof', 2.5, .5, 62, 30, 10, 0], ['fee,', 3, 1, 59, -10, 20, 22], ['ev', 4, .5, 55, 5, 5, 0], ['ery', 4.5, .5, 57, -12, 8, 0], ['day', 5, 1, 59, -64, 18, 16], ['at', 6, .5, 57, 9, 5, 0], ['Har', 6.5, .5, 55, 12, 8, 0], ['bour', 7, 1, 54, 40, 14, 10], ['Street', 8, 2, 55, -14, 62, 34]].map(([text, b, l, p, off, fall, vib], i) => ({ id: i, text, t: .3 + b * .6, len: l * .6 - (l > .5 ? .05 : .015), p, off, fall, vib }));
+const JINGLE_SECS = 6.8;
+const SAID = [['Har bour Street Ba ker y o pens at six.', .3], ['Fresh bread, warm rolls, and cof fee to go.', 3.05], ['Or der by phone un til five.', 5.55], ['Come in be fore work.', 7.75]].map(([s, t]) => { const w = s.split(' '); let at = t; return w.map((text, i) => { const len = (/[.,]/.test(text) ? .27 : .175) + (text.length > 4 ? .04 : 0), n = { text, t: at, len, p: 47.5 + 2.6 * Math.cos(i * 1.9) - i / w.length * 4 + (i ? 0 : 2), off: 0, fall: 60, vib: 0 }; at += len; return n; }); });
+const SAID_SECS = 9.1, PHRASE = SAID.map((s) => [s[0].t, s.at(-1).t + s.at(-1).len]);
+/* Pitch of one sound at u, 0 to 1 */
+const sung = (n, u) => n.p + (n.off + n.fall * (.5 - u) * (n.steady ?? 1) + n.vib * (n.steady ?? 1) * Math.min(1, u * 2) * Math.sin(u * n.len * 34) - 70 * Math.exp(-u * n.len * 26) * (n.steady ?? 1)) / 100;
+/* Sing or say it. pitch(n, u, t) can replace the pitch, throat moves the sound of the voice with it (1 = stays the same person). */
+function voice(notes, secs, { pitch = sung, up = 0, throat = 1 } = {}) {
+  const out = new Float32Array(Math.ceil(secs * RATE)); let ph = 0, hp = 0, sd = 7; const st = [[0, 0], [0, 0], [0, 0]];
+  notes.forEach((n, k) => {
+    const v = VOWELS[(n.text.toLowerCase().match(/[aeiouy]/) || ['a'])[0]], hiss = /^(s|f|h|c|t|p|k)/i.test(n.text) ? .07 : .025, a0 = Math.round(n.t * RATE), size = Math.round(n.len * RATE), next = notes[k + 1], tied = next && next.t - n.t - n.len < .03, prev = notes[k - 1], led = prev && n.t - prev.t - prev.len < .03;
+    const r = v.map((f, i) => { const q = Math.min(f * throat, RATE * .45), bw = [70, 100, 150][i] * throat, R = Math.exp(-Math.PI * bw / RATE); return [2 * R * Math.cos(2 * Math.PI * q / RATE), -R * R, (1 - R) * [1, .7, .45][i]]; }); let f = 0;
+    for (let i = 0; i < size && a0 + i < out.length; i++) {
+      const t = i / RATE, left = (size - i) / RATE; if (i % 64 === 0) f = 440 * 2 ** ((pitch(n, i / size, n.t + t) + up - 69) / 12) / RATE; ph = (ph + f) % 1; sd = (sd * 16807) % 2147483647;
+      const env = Math.min(1, led ? .35 + t / .05 : t / .04) * Math.min(1, tied ? .4 + left / .06 : left / .09), src = (ph < .5 ? Math.sin(Math.PI * ph / .5) ** 2 - .27 : -.27 + (ph < .56 ? -.5 : 0)) * env, noise = sd / 2147483647 - .5; let s = 0; for (let j = 0; j < 3; j++) { const y = st[j], c = r[j], z = src * c[2] * 9 + c[0] * y[0] + c[1] * y[1]; y[1] = y[0]; y[0] = z; s += z; } const air = noise - hp; hp = noise; out[a0 + i] += s * .3 + (t < hiss ? air * .3 * Math.sin(Math.PI * t / hiss) : 0);
+    }
+  });
+  let m = 1e-6; for (const x of out) m = Math.max(m, Math.abs(x)); for (let i = 0; i < out.length; i++) out[i] = Math.tanh(out[i] / m * 2.2) * .7; return out;
+}
+/* The clock moves the line, so it moves even where a browser plays no sound */
+const player = {
+  on: false, ctx: null, nodes: [], t0: 0, from: 0, to: 0,
+  play(parts, from, to, { tick, end } = {}) { this.stop(true); try { this.ctx ||= new AudioContext(); if (this.ctx.state === 'suspended') this.ctx.resume(); } catch { this.ctx = null; } Object.assign(this, { on: true, from, to, tick, end, t0: performance.now() }); const c = this.ctx; if (c) parts.forEach(([d, at]) => { const a = Math.max(0, Math.round((from - at) * RATE)), z = Math.min(d.length, Math.round((to - at) * RATE)); if (z - a < 8) return; const b = c.createBuffer(1, z - a, RATE); b.copyToChannel(d.subarray(a, z), 0); const s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(c.currentTime + Math.max(0, at - from)); this.nodes.push(s); }); const step = () => { if (!this.on) return; if (this.now() >= this.to) return this.stop(); this.tick?.(this.now()); this.raf = requestAnimationFrame(step); }; this.raf = requestAnimationFrame(step); },
+  now() { return this.from + (performance.now() - this.t0) / 1000; },
+  stop(quiet) { if (!this.on) return; this.on = false; cancelAnimationFrame(this.raf); this.nodes.forEach((s) => { try { s.stop(); } catch { /* not started */ } }); this.nodes = []; if (!quiet) this.end?.(); },
+};
+const playLook = (b, on, word = 'Play') => { const h = `${ui.icon(on ? 'pause' : 'play')}<span>${on ? 'Pause' : word}</span>`; if (b.dataset.h !== h) { b.dataset.h = h; b.innerHTML = h; } };
+const secs = (t, d = 1) => `${t.toFixed(d)} s`, typing = (e) => /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'range' && e.target.type !== 'checkbox' && e.target.type !== 'radio' || e.target.closest?.('dialog, [popover]');
+/* A canvas in real pixels */
+function board(c) { const w = c.clientWidth, h = c.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (c.width !== Math.round(w * r) || c.height !== Math.round(h * r)) { c.width = Math.round(w * r); c.height = Math.round(h * r); } const g = c.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h); return [g, w, h]; }
+/* The sound as bars, from x0 over width px */
+function bars(g, d, x0, width, mid, half, color) { const n = Math.max(1, Math.floor(width / 4)), per = d.length / n; g.fillStyle = color; for (let i = 0; i < n; i++) { let m = 0; for (let j = Math.floor(i * per), e = Math.min(d.length, (i + 1) * per), s = Math.max(1, Math.floor(per / 60)); j < e; j += s) m = Math.max(m, Math.abs(d[j])); const h = Math.max(1, m / .7 * half); g.fillRect(x0 + i * 4, mid - h, 2.4, h * 2); } }
+const redraw = (fn, el) => { new ResizeObserver(fn).observe(el); window.hf?.on?.('theme', () => setTimeout(fn, 30)); };
+/* The jingle is in G major: key note G, number 55 */
+let home = 55, n = 2, cents = 0, keep = true, d = null, timer = 0; const LIM = 12, BLACK = [1, 3, 6, 8, 10], isB = (p) => BLACK.includes(((p % 12) + 12) % 12);
+const KEYS = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'], key = (p) => KEYS[((p % 12) + 12) % 12];
+const total = () => n + cents / 100, make = () => voice(JINGLE, JINGLE_SECS, { up: home - 55 + total(), throat: keep ? 1 : 2 ** (total() / 12) });
+function keys() {
+  const R = innerWidth < 640 ? 7 : 12; let lo = home - R, hi = home + R; const to = home + n; if (to > hi) { lo += to - hi; hi = to; } if (to < lo) { hi -= lo - to; lo = to; } while (isB(lo)) lo--; while (isB(hi)) hi++;
+  const white = []; for (let p = lo; p <= hi; p++) if (!isB(p)) white.push(p); const w = 100 / white.length, box = $('#keys'), sig = `${lo},${hi},${home}`;
+  if (box.dataset.k !== sig) { box.dataset.k = sig; box.innerHTML = Array.from({ length: hi - lo + 1 }, (_, i) => lo + i).map((p) => { const b = isB(p), i = white.indexOf(b ? p - 1 : p), left = b ? (i + 1) * w - w * .32 : i * w; return `<button type="button" class="key key--${b ? 'b' : 'w'}" data-p="${p}" style="left:${left}%;width:${b ? w * .64 : w}%">${b ? '' : tone(p)}${p === home ? '<small>now</small>' : ''}</button>`; }).join(''); $$('.key', box).forEach((k) => { const p = +k.dataset.p; k.disabled = Math.abs(p - home) > LIM; k.onclick = () => set(p - home, cents, true); k.onkeydown = (e) => { const s = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (s) { e.preventDefault(); set(clamp(n + s, -LIM, LIM), cents); $(`.key[data-p="${home + n}"]`).focus(); } }; }); }
+  $$('.key', box).forEach((k) => { const p = +k.dataset.p, on = p === to; k.classList.toggle('is-to', on); k.classList.toggle('is-from', p === home && !on); k.setAttribute('aria-pressed', on); k.tabIndex = on ? 0 : -1; const a = p - home; k.setAttribute('aria-label', `${toneOct(p)}${a ? `, ${Math.abs(a)} ${a > 0 ? 'up' : 'down'}` : ', as recorded'}`); });
+}
+function draw() {
+  keys(); const t = n ? `${Math.abs(n)} semitone${Math.abs(n) > 1 ? 's' : ''} ${n > 0 ? 'up' : 'down'}` : cents ? `${Math.abs(cents)} cent${Math.abs(cents) > 1 ? 's' : ''} ${cents > 0 ? 'up' : 'down'}` : 'As recorded'; $('#how').textContent !== t && ($('#how').textContent = t);
+  $('#key').textContent = Math.abs(n) > 7 && keep ? 'Far from the recording. The voice will sound artificial.' : n ? `${key(home)} major becomes ${key(home + n)} major. Still ${secs(JINGLE_SECS)} long.` : `${key(home)} major, ${secs(JINGLE_SECS)} long`;
+  $('#cents').value = cents; $('#centv').textContent = `${cents > 0 ? '+' : cents < 0 ? '−' : ''}${Math.abs(cents)} cents`; $('#down').disabled = n <= -LIM; $('#up').disabled = n >= LIM; $('#go').disabled = $('#reset').disabled = !n && !cents; $('#keep').checked = keep;
+}
+function set(a, c, sound) { n = a; cents = c; draw(); const at = player.on ? player.now() : null; clearTimeout(timer); d = null; timer = setTimeout(() => { d = make(); if (at !== null) play(Math.min(at, JINGLE_SECS - .1)); else if (sound) play(.25, 1.55); }, 50); }
+function play(from = 0, to = JINGLE_SECS) { d ||= make(); player.play([[d, 0]], from, to, { tick: (t) => { $('#bar').style.width = `${t / JINGLE_SECS * 100}%`; }, end: () => { $('#bar').style.width = 0; playLook($('#play'), false); } }); playLook($('#play'), true); }
+$('#down').onclick = () => set(Math.max(-LIM, n - 1), cents); $('#up').onclick = () => set(Math.min(LIM, n + 1), cents); $('#cents').oninput = () => set(n, +$('#cents').value); $('#keep').onchange = () => { keep = $('#keep').checked; set(n, cents); }; $('#reset').onclick = () => { set(0, 0); $('#up').focus(); };
+$('#play').onclick = () => (player.on ? player.stop() : play()); addEventListener('keydown', (e) => { if (e.key === ' ' && !typing(e) && !e.target.closest?.('button, input')) { e.preventDefault(); $('#play').click(); } });
+$('#go').onclick = () => { const o = [home, n, cents], k = key(home + n); player.stop(); home += n; const c = cents; set(0, 0); ui.toast(o[1] ? `The jingle is now in ${k} major` : `Tuned by ${c} cents`, { kind: 'good', action: 'Undo', onAction: () => { home = o[0]; set(o[1], o[2]); } }); };
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'as-recorded') n = 0; if (s === 'five-down') n = -5; if (s === 'far') n = 10; if (s === 'fine-tuned') { n = 0; cents = -18; } playLook($('#play'), false); draw(); }); let slim = innerWidth < 640; addEventListener('resize', () => { if (slim !== innerWidth < 640) { slim = !slim; draw(); } });
+</script>
+
+</body>
+</html>

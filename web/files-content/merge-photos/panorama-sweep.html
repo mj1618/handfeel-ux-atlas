@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panorama sweep</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; min-width: 0; }
+  .ed__top { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; border-bottom: 1px solid var(--line); min-height: 56px; }
+  .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed canvas, .ed img { display: block; }
+  .ed p { margin: 0; min-width: 0; }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-radius: 0; } }
+  .ed { max-width: 860px; }
+  .view { position: relative; height: 480px; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; overflow: clip; background: var(--surface-2); }
+  .view:active { cursor: grabbing; } .view:focus-visible { outline: 3px solid var(--primary); outline-offset: -3px; }
+  .view > canvas { width: 100%; height: 100%; }
+  .say { position: absolute; left: 50%; top: 20px; transform: translateX(-50%); max-width: calc(100% - 32px); padding: 10px 18px; border-radius: 999px; background: var(--strong); color: var(--on-strong); font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); text-align: center; white-space: nowrap; }
+  .say.is-bad { background: var(--warn); color: var(--surface); }
+  .guide { position: absolute; left: 24px; right: 24px; bottom: 24px; height: 92px; border-radius: var(--r-md); background: var(--surface); box-shadow: var(--shadow); overflow: clip; pointer-events: none; }
+  .guide canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .guide i { position: absolute; left: 0; right: 0; top: 50%; border-top: 2px solid var(--text); }
+  .arrow { position: absolute; top: 50%; width: 44px; height: 36px; margin: -18px 0 0 -4px; color: var(--primary); }
+  .arrow.is-off { color: var(--warn); } .arrow svg { display: block; width: 100%; height: 100%; }
+  .foot { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 14px 16px; min-width: 0; }
+  .foot p { font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); }
+  .shoot { width: 64px; height: 64px; padding: 0; border-radius: 50%; border: 3px solid var(--text); background: var(--surface); display: grid; place-items: center; cursor: pointer; }
+  .shoot::before { content: ''; width: 48px; height: 48px; border-radius: 50%; background: var(--bad); transition: border-radius var(--dur-2), width var(--dur-2), height var(--dur-2); } .shoot[aria-pressed=true]::before { width: 24px; height: 24px; border-radius: 4px; } .shoot:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+  .done { padding: 24px; background: var(--surface-2); } .done canvas { width: 100%; border-radius: 2px; } .done__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px; } .done__foot p { flex: 1 1 240px; }
+  @media (max-width: 639px) { .view { height: 520px; } .guide { left: 12px; right: 12px; bottom: 16px; } .foot { grid-template-columns: 1fr; justify-items: center; text-align: center; } .foot span, .foot .keys { display: none; } .done { padding: 16px; } .done__foot .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1 class="ui-truncate">Panorama</h1></header>
+  <section id="cam"><div class="view" id="view" tabindex="0" role="application" aria-label="Camera. Right arrow turns it, up and down arrows tilt it." aria-describedby="how"><canvas id="live" aria-hidden="true"></canvas>
+      <div class="say" id="say" role="status">Press the button, then turn right</div>
+      <div class="guide" aria-hidden="true"><canvas id="strip"></canvas><i></i><div class="arrow" id="arrow"><svg viewBox="0 0 44 36" fill="currentColor"><path d="M2 12h20V2l20 16-20 16V24H2z"/></svg></div></div></div>
+    <div class="foot"><p id="how">Drag the picture to the left to turn the camera<span class="keys">, or hold the right arrow key</span>.</p><button class="shoot" id="shoot" type="button" aria-pressed="false" aria-label="Start panorama"></button><span></span></div></section>
+  <section id="end" hidden><div class="done"><canvas id="res" role="img" aria-label="Your panorama"></canvas></div><div class="done__foot"><p id="verdict" role="status"></p><button class="ui-btn" id="again" type="button">Take again</button><button class="ui-btn ui-btn--primary" id="use" type="button">Save photo</button></div></section>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+/* The place in the pictures: a roof terrace above a harbour, drawn here so nothing is loaded. PW x PH is the whole view, one photo shows a part of it. */
+const PW = 2800, PH = 800, HOR = 400, rgb = (...c) => `rgb(${c})`;
+const rand = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647;
+const sheet = (w, h) => { const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(h); return c; };
+const pen = (g) => ({
+  fill(c, d) { g.fillStyle = c; g.fill(new Path2D(d)); }, line(c, w, d, cap = 'round') { g.strokeStyle = c; g.lineWidth = w; g.lineCap = cap; g.lineJoin = 'round'; g.stroke(new Path2D(d)); },
+  oval(c, x, y, a, b = a, r = 0) { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, a, b, r, 0, 7); g.fill(); }, box(c, x, y, w, h, r = 0) { g.fillStyle = c; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); },
+  down(y0, y1, ...s) { const q = g.createLinearGradient(0, y0, 0, y1); s.forEach(([p, ...c]) => q.addColorStop(p, rgb(...c))); return q; }, across(x0, x1, ...s) { const q = g.createLinearGradient(x0, 0, x1, 0); s.forEach(([p, ...c]) => q.addColorStop(p, rgb(...c))); return q; },
+  glow(x, y, r, ...c) { const q = g.createRadialGradient(x, y, 0, x, y, r), a = c.pop(); [[0, 1], [.35, .45], [1, 0]].forEach(([p, k]) => q.addColorStop(p, rgb(...c, a * k))); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); },
+});
+const SUN = [1690, 296];
+function drawFar(g) {
+  const p = pen(g), rnd = rand(77);
+  g.fillStyle = p.down(0, HOR, [0, 82, 138, 200], [.5, 146, 188, 220], [.82, 226, 214, 200], [1, 250, 216, 176]); g.fillRect(0, 0, PW, HOR + 4);
+  p.glow(...SUN, 620, 255, 214, 150, .75); p.glow(...SUN, 150, 255, 244, 214, .95); p.oval(rgb(255, 251, 236), ...SUN, 25);
+  [[330, 130, 1.3], [760, 84, 1], [1130, 178, 1.15], [1480, 96, .9], [2060, 150, 1.4], [2500, 92, 1.1]].forEach(([x, y, s]) => { for (let i = 0; i < 46; i++) { const a = rnd() * 2 - 1, r = (26 + rnd() * 44) * s * (1 - Math.abs(a) * .6), q = g.createRadialGradient(0, 0, 0, 0, 0, r); q.addColorStop(0, rgb(255, 246, 236, .34)); q.addColorStop(1, rgb(255, 246, 236, 0)); g.save(); g.translate(x + a * 190 * s, y - rnd() * 34 * s * (1 - Math.abs(a))); g.scale(1.7, .62); g.fillStyle = q; g.fillRect(-r, -r, 2 * r, 2 * r); g.restore(); } });
+  const hill = (c, base, amp, k) => { let d = `M0 ${HOR + 6}`; for (let x = 0; x <= PW; x += 20) d += `L${x} ${(base - amp * (.5 + .5 * Math.sin(x * .0031 * k + k) + .3 * Math.sin(x * .0083 * k))).toFixed(1)}`; p.fill(c, `${d}V${HOR + 6}z`); };
+  hill(rgb(158, 178, 200), 372, 74, 1); hill(rgb(126, 152, 176), 392, 52, 1.7);
+  const town = (from, to, high, n) => { for (let i = 0; i < n; i++) { const m = (i + rnd() * .7) / n, x = from + (to - from) * m, h = (28 + rnd() * high) * (.35 + .65 * Math.sin(Math.PI * m)), w = 24 + rnd() * 34, k = 92 + rnd() * 46, y = HOR - h; p.box(rgb(k, k + 16, k + 34), x, y, w, h + 4); p.box(rgb(k + 62, k + 54, k + 46), x + w * .62, y, w * .38, h + 4); if (h > 96) { p.box(rgb(k, k + 16, k + 34), x + w * .3, y - 12, w * .3, 13); p.line(rgb(k, k + 10, k + 24), 2, `M${x + w * .45} ${y - 12}v-20`); } for (let a = y + 8; a < HOR - 8; a += 9) for (let b = x + 4; b < x + w - 5; b += 7) if (rnd() > .42) p.box(rnd() > .82 ? rgb(255, 226, 168) : rgb(k - 24, k - 6, k + 16), b, a, 3.4, 4.6); } };
+  town(120, 640, 40, 16); town(820, 1580, 190, 30); town(1780, 2020, 56, 9);
+  p.line(rgb(120, 106, 116), 7, `M2080 384H2700`, 'butt'); p.line(rgb(150, 98, 92), 8, 'M2130 396Q2380 210 2630 396'); let hang = ''; for (let x = 2160; x < 2620; x += 23) { const t = (x - 2130) / 500; hang += `M${x} ${396 - 372 * t * (1 - t)}V384`; } p.line(rgb(150, 98, 92), 2, hang);
+  p.fill(rgb(74, 104, 92), Array.from({ length: 141 }, (_, i) => `${i ? 'L' : 'M'}${i * 20} ${HOR - 6 - Math.abs(Math.sin(i * 1.7)) * 9 - Math.abs(Math.sin(i * .31)) * 7}`).join('') + `V${HOR + 4}H0z`);
+  g.fillStyle = p.down(HOR, 660, [0, 176, 190, 194], [.16, 124, 160, 182], [1, 52, 98, 130]); g.fillRect(0, HOR, PW, 270);
+  for (let i = 0; i < 420; i++) { const y = HOR + 4 + rnd() ** 1.6 * 240, x = rnd() * PW, w = 14 + (y - HOR) * .5 * rnd(); p.box(rgb(...(rnd() > .5 ? [214, 230, 236] : [34, 78, 110]), .26), x, y, w, 1 + (y - HOR) * .012, 1); }
+  for (let i = 0; i < 150; i++) { const y = HOR + 3 + rnd() * 230, s = 14 + (y - HOR) * .34, x = SUN[0] + (rnd() - .5) * 2 * s, w = 8 + rnd() * s * .7; p.box(rgb(255, 232, 186, .72), x - w / 2, y, w, 1.6 + (y - HOR) * .012, 1); }
+  drawBoat(g, 640, 446, .9); drawBoat(g, 2290, 452, 1.05); drawBoat(g, 2520, 432, .6);
+}
+function drawBoat(g, x, y, s) { g.save(); g.translate(x, y); g.scale(s, s); const p = pen(g); p.fill(rgb(30, 70, 100, .3), 'M-40 8H46L30 20H-24z'); p.fill(rgb(246, 244, 238), 'M-42-6H46Q40 10 28 10H-30z'); p.fill(rgb(168, 60, 52), 'M-38 3H38Q34 10 28 10H-30z'); p.line(rgb(112, 96, 84), 3, 'M2-6V-92'); p.fill(rgb(252, 250, 244), 'M-2-86V-14H-44Q-14-46-2-86z'); p.fill(rgb(226, 220, 208), 'M7-84Q34-46 38-14H7z'); g.restore(); }
+function shrub(g, x, y, s, seed = 5) { const p = pen(g), r = rand(seed * 991 + 7); g.save(); g.translate(x, y); g.scale(s, s); p.oval(rgb(30, 22, 16, .28), 6, 78, 70, 9); for (let i = 0; i < 120; i++) { const a = r() * 6.3, d = Math.sqrt(r()) * 62, u = Math.cos(a) * d, v = Math.sin(a) * d * .82 - 40, k = r(); p.oval(rgb(44 + k * 50 - v * .25, 88 + k * 50 - v * .3, 48 + k * 22), u, v, 14 + r() * 8, 6 + r() * 4, a); } p.box(p.across(-46, 46, [0, 92, 98, 104], [.35, 142, 148, 152], [1, 66, 72, 78]), -46, 6, 92, 72, 4); p.box(rgb(166, 172, 176), -50, 2, 100, 10, 3); g.restore(); }
+function chair(g, x, y, s, flip = 1) { const p = pen(g); g.save(); g.translate(x, y); g.scale(s * flip, s); p.oval(rgb(30, 22, 16, .25), 0, 62, 74, 8); p.line(rgb(66, 58, 52), 6, 'M-46-10L-56 60M46-4L56 60M-32 0L-40 56M34 0L40 54'); p.fill(rgb(196, 110, 74), 'M-62-104Q-66-112-54-112H-34Q-26-112-26-102L-22-14H-52z'); p.fill(rgb(222, 138, 98), 'M-34-112Q-26-112-26-102L-22-14H-32z'); p.box(rgb(214, 128, 90), -54, -20, 114, 22, 9); p.box(rgb(176, 94, 62), -52, -6, 110, 10, 5); p.line(rgb(66, 58, 52), 6, 'M-46-54H42V-16'); g.restore(); }
+function drawMid(g, lamps = true) {
+  const p = pen(g), deck = 640;
+  g.fillStyle = p.down(deck, PH, [0, 158, 118, 86], [1, 122, 84, 58]); g.fillRect(0, deck, PW, PH - deck);
+  for (let i = 0, y = deck, h = 9; y < PH; i++, y += h, h *= 1.27) { p.line(rgb(86, 56, 38, .8), 1 + i * .35, `M0 ${y}H${PW}`, 'butt'); p.line(rgb(206, 166, 128, .5), 1 + i * .2, `M0 ${y + 1.5 + i * .4}H${PW}`, 'butt'); for (let x = (i * 367) % 520; x < PW; x += 520) p.line(rgb(86, 56, 38, .7), 1.6, `M${x} ${y}v${h}`, 'butt'); }
+  g.fillStyle = rgb(226, 240, 246, .16); g.fillRect(240, 512, PW - 240, 124); for (let x = 290; x < PW; x += 210) { p.fill(rgb(255, 255, 255, .13), `M${x + 60} 514h36l-52 122h-36z`); p.box(p.across(x - 6, x + 6, [0, 82, 88, 94], [.4, 164, 170, 174], [1, 70, 76, 82]), x - 6, 500, 12, 148, 2); }
+  p.box(p.down(494, 510, [0, 196, 202, 206], [1, 96, 102, 108]), 236, 494, PW - 236, 15, 6);
+  p.box(p.across(0, 244, [0, 214, 200, 180], [1, 238, 226, 208]), 0, 0, 244, 668); p.box(rgb(176, 160, 138), 236, 0, 10, 668); p.box(rgb(70, 84, 92), 46, 214, 132, 446, 3); p.box(rgb(142, 170, 182), 58, 226, 108, 422, 2); p.fill(rgb(200, 220, 226, .5), 'M58 420L166 270V350L58 500z'); p.box(rgb(60, 60, 62), 200, 250, 16, 40, 5); p.glow(208, 296, 70, 255, 224, 160, .8);
+  if (lamps) drawLamps(g);
+  shrub(g, 372, 592, 1.05, 3); shrub(g, 880, 588, 1.02, 4); shrub(g, 1000, 600, .82, 5); shrub(g, 1960, 590, 1.05, 6); shrub(g, 2700, 590, 1.1, 8);
+  chair(g, 1236, 672, 1.02); chair(g, 1552, 672, 1.02, -1); p.oval(rgb(30, 22, 16, .3), 1394, 742, 96, 11); p.box(rgb(74, 70, 68), 1387, 640, 14, 98, 4); p.oval(rgb(74, 70, 68), 1394, 740, 50, 8); p.oval(rgb(196, 190, 180), 1394, 641, 104, 19); p.oval(rgb(236, 231, 222), 1394, 636, 104, 18); p.box(rgb(190, 214, 214), 1376, 594, 26, 42, 5); p.line(rgb(92, 138, 74), 3, 'M1389 600Q1384 566 1370 552M1389 600Q1394 560 1408 546M1389 600V544'); [[1369, 549], [1409, 543], [1389, 538]].forEach(([x, y]) => { p.oval(rgb(244, 196, 78), x, y, 9); p.oval(rgb(196, 120, 40), x, y, 3.5); });
+  p.box(p.across(2262, 2276, [0, 130, 92, 62], [1, 176, 132, 94]), 2262, 236, 14, 470); p.oval(rgb(70, 74, 78), 2269, 712, 52, 12); p.fill(rgb(232, 222, 202), 'M2269 176L2486 262Q2470 270 2440 262Q2420 282 2378 264Q2330 288 2269 266Q2210 288 2160 264Q2120 282 2098 262Q2066 270 2052 262z'); p.fill(rgb(206, 192, 168), 'M2269 176L2052 262Q2066 270 2098 262Q2120 282 2160 264z'); p.fill(rgb(244, 236, 220), 'M2269 176L2378 264Q2330 288 2269 266z');
+  chair(g, 2150, 676, .96); chair(g, 2410, 676, .96, -1);
+}
+/* On a table in front of the camera, for a single photo that starts at x */
+function drawPlant(g, x = 800) { const p = pen(g); g.save(); g.translate(x + 186, 716); p.oval(rgb(40, 22, 10, .35), 16, 58, 104, 13); [-78, 74, -56, 50, -34, 30, -14, 12].forEach((a, i) => { g.save(); g.rotate(a * Math.PI / 180); const l = 168 + (i * 37) % 62; p.fill(i % 2 ? rgb(66, 122, 70) : rgb(46, 98, 56), `M-6 0Q-25-${l * .5} 0-${l}Q25-${l * .5} 6 0z`); p.line(rgb(122, 170, 104), 2.4, `M0-4Q-2-${l * .5} 0-${l * .94}`); g.restore(); }); p.fill(p.across(-60, 60, [0, 168, 82, 52], [.4, 214, 122, 84], [1, 132, 62, 42]), 'M-56-14H56L42 58H-42z'); p.box(p.across(-62, 62, [0, 182, 94, 62], [.4, 230, 140, 100], [1, 146, 72, 50]), -62, -28, 124, 24, 4); g.restore(); }
+function drawTable(g, x = 800) { const p = pen(g); g.fillStyle = p.down(730, PH, [0, 206, 156, 108], [1, 168, 116, 74]); g.fillRect(x, 734, 1200, PH - 734); p.line(rgb(236, 194, 148), 4, `M${x} 735H${x + 1200}`, 'butt'); p.line(rgb(140, 92, 56, .5), 2, `M${x} 758Q${x + 600} 752 ${x + 1200} 760M${x} 782Q${x + 500} 776 ${x + 1200} 784`); }
+function drawCup(g, x = 800) { const p = pen(g); g.save(); g.translate(x + 1010, 702); p.oval(rgb(40, 22, 10, .35), 10, 62, 92, 11); p.line(rgb(212, 212, 208), 15, 'M62-26q46-6 40 34-8 34-52 34'); p.fill(p.across(-64, 64, [0, 220, 220, 216], [.35, 252, 251, 248], [1, 176, 176, 174]), 'M-64-66H64L55 50Q53 64 38 64H-38Q-53 64-55 50z'); p.oval(rgb(232, 231, 227), 0, -66, 64, 15); p.oval(rgb(92, 54, 34), 0, -63, 55, 11); p.oval(rgb(150, 98, 62), -8, -62, 24, 4.5); g.restore(); }
+/* How bright each part really is, in stops around the middle: the sky and the city are far brighter than the terrace. */
+function drawLight(g) { const v = (e) => { const n = Math.round(128 + e * 24); return rgb(n, n, n); }; g.fillStyle = v(2.5); g.fillRect(0, 0, PW, PH); const q = g.createRadialGradient(...SUN, 20, ...SUN, 380); q.addColorStop(0, v(4.2)); q.addColorStop(1, v(2.5)); g.fillStyle = q; g.fillRect(SUN[0] - 380, SUN[1] - 380, 760, 760); const s = g.createLinearGradient(0, HOR, 0, 650); s.addColorStop(0, v(2.5)); s.addColorStop(1, v(1.7)); g.fillStyle = s; g.fillRect(0, HOR, PW, 260); }
+function drawLamps(g) { const p = pen(g); let wire = 'M244 40', bulbs = []; for (let x = 244; x < PW; x += 426) { wire += `Q${x + 213} ${128} ${x + 426} 40`; for (let k = 1; k < 7; k++) { const t = k / 7; bulbs.push([x + 426 * t, 40 + 176 * t * (1 - t)]); } } p.line(rgb(52, 50, 52), 2.5, wire); bulbs.forEach(([x, y]) => { p.box(rgb(52, 50, 52), x - 4, y, 8, 9, 2); p.glow(x, y + 17, 30, 255, 220, 150, .7); p.oval(rgb(255, 242, 206), x, y + 17, 7.5, 9); }); }
+const FC = 1458, src = sheet(PW, PH); { const g = src.getContext('2d'); drawFar(g); drawMid(g); }
+/* yaw: where the camera points, tilt: how far it is off the line. While it turns, the arms drift a little up and down. */
+const FAST = 1000, OFF = 24, STEP = 6; let yaw = 420, tilt = 0, drift = 0, rec = false, cap = [], from = 0, speed = 0, last = 0, half = 420, tall = 520;
+const live = $('#live'), strip = $('#strip'), off = () => tilt + drift;
+function size() { const w = live.clientWidth, h = live.clientHeight; if (!w) return; live.width = Math.min(860, w); live.height = Math.round(live.width * h / w); tall = 560; half = Math.min(420, tall * w / h / 2); tall = half * 2 * h / w; strip.width = strip.clientWidth * 2; strip.height = strip.clientHeight * 2; yaw = clamp(yaw, half, PW - half); }
+function paint() {
+  const g = live.getContext('2d'), W = live.width, H = live.height, y0 = HOR + off() - tall / 2; for (let x = 0; x < W; x += 2) { const s = yaw + Math.atan((x - W / 2) / (W / 2) * Math.tan(half / FC)) * FC; g.drawImage(src, clamp(s, 0, PW - 4), clamp(y0, 0, PH - tall), 3, Math.min(tall, PH), x, 0, 2.4, H); }
+  const q = strip.getContext('2d'), k = strip.width / PW, hh = strip.height; q.clearRect(0, 0, strip.width, hh); if (cap.length) slices((s, d, b, i) => { const h = tall * k; q.drawImage(src, clamp(s, 0, PW - STEP), HOR + d - tall / 2, STEP, tall, (from + i * STEP) * k, hh / 2 - h / 2 + d * k * 3, STEP * k + 1, h); });
+  const a = $('#arrow'); a.style.left = `${clamp((yaw + (rec ? half : -half + 20)) / PW * 100, 0, 92)}%`; a.style.transform = `translateY(${clamp(off() * .9, -26, 26)}px)`; a.classList.toggle('is-off', Math.abs(off()) > OFF);
+}
+const slices = (fn) => cap.forEach(([d, b], i) => fn(from + i * STEP, d, b, i));
+function tell(t, bad) { const s = $('#say'); if (s.textContent !== t) s.textContent = t; s.classList.toggle('is-bad', !!bad); }
+function words() { if (!rec) return tell('Press the button, then turn right'); if (speed > FAST) return tell('Slow down', true); if (off() < -OFF) return tell('Move down', true); if (off() > OFF) return tell('Move up', true); tell(yaw > PW - half - 260 ? 'Nearly there' : 'Turn right, keep the arrow on the line'); }
+function turn(dx, dy) {
+  const y = yaw; yaw = clamp(yaw + dx, half, PW - half); tilt = clamp(tilt + dy, -70, 70); const t = performance.now(), dt = Math.max(8, t - last); last = t; if (rec && yaw > y) drift += (yaw - y) * .055 * Math.cos(yaw / 260); drift = clamp(drift, -50, 50);
+  speed = mix(speed, Math.abs(yaw - y) / Math.min(dt, 80) * 1000, .25); if (rec) { while (from + cap.length * STEP < yaw + half) cap.push([off(), speed > FAST]); if (yaw >= PW - half - 1) { paint(); return stop(); } } paint(); words();
+}
+function start() { from = yaw - half; cap = []; drift = 0; tilt = 0; rec = true; speed = 0; last = performance.now(); while (from + cap.length * STEP < yaw + half) cap.push([0, false]); knob(); paint(); words(); $('#view').focus({ preventScroll: true }); }
+function stop() { if (!rec) return; rec = false; knob(); if (cap.length * STEP < half * 2 + 160) { cap = []; paint(); return tell('Turn further to the right to make it wide', true); } finish(); }
+const knob = () => { const b = $('#shoot'); b.setAttribute('aria-pressed', rec); b.setAttribute('aria-label', rec ? 'Stop' : 'Start panorama'); };
+function finish(focus = true) {
+  $('#cam').hidden = true; $('#end').hidden = false; const ds = cap.map((c) => c[0]), hi = Math.max(...ds), lo = Math.min(...ds), H = tall - (hi - lo), c = $('#res'), k = 1600 / (cap.length * STEP), g = c.getContext('2d'); c.width = 1600; c.height = Math.round(H * k); const y0 = HOR + hi - tall / 2; let soft = 0;
+  slices((s, d, b, i) => { if (b) { soft++; for (let x = 0; x < STEP; x += 2) g.drawImage(src, clamp(s + x - 26, 0, PW - 52), y0, 52, H, (i * STEP + x) * k, 0, 2 * k + 1, c.height); } else g.drawImage(src, clamp(s, 0, PW - STEP), y0, STEP, H, i * STEP * k, 0, STEP * k + .8, c.height); });
+  const lost = Math.round((hi - lo) / tall * 100), part = soft / cap.length; $('#verdict').innerHTML = part > .04 ? '<b>Blurred in places.</b> The camera turned too fast there.' : lost > 14 ? `<b>${lost} % of the height was cut off.</b> The arrow left the line.` : '<b>Sharp and straight.</b>'; const good = part <= .04 && lost <= 14; $('#use').className = `ui-btn${good ? ' ui-btn--primary' : ''}`; $('#again').className = `ui-btn${good ? '' : ' ui-btn--primary'}`; ui.settle($('#end')); if (focus) (good ? $('#use') : $('#again')).focus({ preventScroll: true });
+}
+function reset() { cap = []; yaw = half; tilt = drift = 0; rec = false; $('#end').hidden = true; $('#cam').hidden = false; $('#use').textContent = 'Save photo'; $('#use').disabled = false; size(); knob(); paint(); words(); }
+let grip = null; const v = $('#view'); v.onpointerdown = (e) => { if (e.button) return; grip = [e.clientX, e.clientY]; v.setPointerCapture(e.pointerId); last = performance.now(); }; v.onpointermove = (e) => { if (!grip) return; const k = half * 2 / live.clientWidth; turn((grip[0] - e.clientX) * k, (grip[1] - e.clientY) * k * .5); grip = grip && [e.clientX, e.clientY]; }; v.onpointerup = v.onpointercancel = () => { grip = null; };
+v.onkeydown = (e) => { const d = { ArrowRight: [15, 0], ArrowLeft: [-15, 0], ArrowUp: [0, -4], ArrowDown: [0, 4] }[e.key]; if (d) { e.preventDefault(); turn(...d); } else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) rec ? stop() : start(); } };
+$('#shoot').onclick = () => (rec ? stop() : start()); $('#again').onclick = () => { reset(); $('#shoot').focus({ preventScroll: true }); }; $('#use').onclick = () => { $('#use').textContent = 'Saved'; $('#use').disabled = true; ui.toast('Panorama saved'); };
+setInterval(() => { if (rec && performance.now() - last > 120) { speed *= .4; words(); } }, 120);
+function fake(to, dy, fast) { from = 0; yaw = to; tilt = dy; drift = 0; rec = true; cap = []; for (let x = 0; x < to + half; x += STEP) cap.push([dy * clamp((x - half) / (to - half || 1), 0, 1) ** 2, fast && x > to - 100 && x < to + 420]); knob(); }
+document.addEventListener('ui:state', () => { const s = ui.state; size(); yaw = half; if (s === 'default') { fake(1500, 6); words(); } if (s === 'too-fast') { fake(1400, 0, true); speed = 2000; words(); last = performance.now() + 1e9; } if (s === 'off-the-line') { fake(1400, -34); words(); } if (s === 'finished') { fake(PW - half, 10); rec = false; finish(false); } if (s === 'ready') words(); paint(); });
+new ResizeObserver(() => { if ($('#cam').hidden) return; const a = cap; size(); cap = a; paint(); }).observe(v); hf?.on?.('theme', () => setTimeout(paint, 30));
+</script>
+
+</body>
+</html>

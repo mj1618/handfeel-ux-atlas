@@ -73,10 +73,12 @@ The same. The slider below is for people who do not find the slide on the pictur
 - phone: The same. A buzz when it locks.
 - tablet: The same.
 - watch: Tap the picture on the watch to set the focus of the phone.
+- Equivalent to [Focus stacking](https://mj1618.github.io/handfeel-ux-atlas/index/types/merge-photos/focus-stacking.md) in Merging several photos into one: Photos focused from near to far become one that is sharp everywhere.
 
 ## Also consider
 
 - [Composition grid and level](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls/grid-and-level.md): Lines over the picture, and a level that turns green when the camera is straight.
 - [Filters and adjustments](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/filters-adjustments.md) in Image editors: Press a ready-made look, or move sliders for brightness, contrast, colour and warmth.
 - [Camera with live checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos/camera-with-live-checks.md) in Passport photos and same-pose photos: An oval and one short instruction at a time; it takes the photo when all is right.
+- Alternative to [Bracket shooting](https://mj1618.github.io/handfeel-ux-atlas/index/types/merge-photos/bracket-shooting.md) in Merging several photos into one: One press takes a row of photos from dark to bright. You set how many and how far apart.
 - Alternative to [Exposure meter](https://mj1618.github.io/handfeel-ux-atlas/index/types/compass-light-and-noise-meters/exposure-meter.md) in Compass, light and noise meters: Press a spot in the picture; it works out the shutter time or the aperture.

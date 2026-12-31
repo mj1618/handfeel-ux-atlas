@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before and after of a page change</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 1160px; margin: 0 auto; }
+.cols { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 32px; align-items: start; }
+.list { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; } .list button { display: grid; gap: 2px; width: 100%; min-height: 60px; padding: 10px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .list button:hover { background: var(--wash-1); } .list button[aria-current] { background: var(--wash-2); } .list b { font-weight: 600; } .list small { color: var(--text-muted); font-size: var(--fs-13); }
+h2 { margin: 0; font-size: var(--fs-24); line-height: 32px; } .sub { margin: 4px 0 0; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .two.one { grid-template-columns: minmax(0, 1fr); } .two figure { margin: 0; min-width: 0; } .two figcaption { margin-bottom: 8px; font-size: var(--fs-13); color: var(--text-muted); } .two figcaption b { color: var(--text); font-weight: 600; }
+.page { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); } .page header { padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--surface-2); font-size: var(--fs-13); color: var(--text-muted); overflow-wrap: anywhere; } .page > div { padding: 16px 14px; display: grid; gap: 12px; } .page h3 { margin: 0; font-size: var(--fs-16); } .plan { display: grid; gap: 2px; padding: 12px 0; border-top: 1px solid var(--line); } .plan strong { font-size: var(--fs-20); font-variant-numeric: tabular-nums; }
+del, ins { text-decoration: none; padding: 1px 4px; border-radius: 4px; } del { color: var(--text); background: color-mix(in oklab, var(--bad) 14%, var(--surface)); text-decoration: line-through; } ins { color: var(--text); background: color-mix(in oklab, var(--good) 18%, var(--surface)); }
+.ghost { color: var(--text-muted); }
+@media (max-width: 859px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 20px; } .list { display: flex; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; } .list li { flex: 0 0 200px; } .list button { border: 1px solid var(--line); height: 100%; } h2 { font-size: var(--fs-20); line-height: 28px; } }
+@media (max-width: 639px) { .two { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Page changes</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="cols" id="cols"><nav aria-label="Changes"><ul class="list" id="list"></ul></nav><section class="ui-stack ui-stack--lg" id="part"></section></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="done"></i><h3>No page has changed</h3><p>6 pages were read this morning at 6 am. The last change was on 16 December.</p></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const plan = (n, p, x) => `<div class="plan"><span>${n}</span><strong>${p}</strong><span class="ui-small ui-muted">${x}</span></div>`;
+const DATA = () => [
+  { c: 'Crewfold', p: 'Prices', u: 'crewfold.example/pricing', d: 'Today', a: '28 Dec, 6:02 am', b: '27 Dec, 6:01 am', t: 'Business went from $5 to $6 per person', s: 'Chat support moved to the dearer plan as well.', body: (o, n) => `<h3>Simple prices for every team</h3>${plan('Starter', '$3', 'per person a month')}${plan('Business', o('$5') + n('$6'), `per person a month${o(', with chat support')}`)}${plan('Enterprise', 'Ask us', `for more than 200 people${n(', with chat support')}`)}` },
+  { c: 'Shiftlark', p: 'Prices', u: 'shiftlark.example/pricing', d: '16 Dec', a: '16 Dec, 6:03 am', b: '15 Dec, 6:02 am', t: 'Free plan ends at 5 people instead of 10', s: 'The other prices stayed the same.', body: (o, n) => `<h3>Start free, grow later</h3>${plan('Free', '$0', `up to ${o('10')}${n('5')} people`)}${plan('Team', '$3.50', 'per person a month')}` },
+  { c: 'Dayfern', p: 'Home page', u: 'dayfern.example', d: '14 Dec', a: '14 Dec, 6:02 am', b: '13 Dec, 6:02 am', t: 'Only a date and a counter changed', s: 'Probably not worth your time.', noise: 1, body: (o, n) => `<h3>Rosters your team will read</h3><p style="margin:0">Trusted by ${o('4,112')}${n('4,131')} teams</p><p class="ui-small ui-muted" style="margin:0">Updated ${o('13 December')}${n('14 December')}</p>` }];
+let D, cur, mode, gone;
+const none = () => '';
+const OLD = [(t) => `<del>${t}</del>`, none], NEW = [none, (t) => `<ins>${t}</ins>`], BOTH = [(t) => `<del>${t}</del> `, (t) => `<ins>${t}</ins>`];
+const page = (d, f) => `<div class="page"><header>${d.u}</header><div>${d.body(...f)}</div></div>`;
+function list() { $('#list').innerHTML = D.map((d, i) => `<li><button data-i="${i}" ${i === cur ? 'aria-current="true"' : ''}><b>${d.c}</b><small>${d.p}, ${d.d}</small></button></li>`).join(''); $('#lead').textContent = `${D.length} ${D.length === 1 ? 'change' : 'changes'} in 6 pages this month`; $('#cols').hidden = !D.length; $('#none').hidden = !!D.length; if (!D.length) $('#lead').textContent = 'The pages of your competitors, read every morning'; }
+function draw() {
+  list(); const d = D[cur]; if (!d) return;
+  $('#part').innerHTML = `<div><h2 id="t" tabindex="-1">${d.t}</h2><p class="ui-muted sub">${d.s}</p></div>${gone ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">The page could not be read today</p><p>${d.u} did not answer at 6:03 am. You see the last change we found. Next try at 6 pm.</p></div></div>` : ''}<div class="ui-spread"><span class="ui-segment" role="group" aria-label="View" id="mode"><button data-value="two" aria-pressed="${mode === 'two'}">Side by side</button><button data-value="one" aria-pressed="${mode === 'one'}">In one page</button></span><span class="ui-row"><button class="ui-btn" id="ignore">${d.noise ? 'Ignore dates and counters' : 'Not important'}</button><button class="ui-btn" id="share">${ui.icon('send', 'sm')}Tell the team</button></span></div><div id="cmp"></div>`; cmp();
+}
+function cmp() { const d = D[cur]; $('#cmp').innerHTML = mode === 'two' ? `<div class="two"><figure><figcaption><b>Before</b> ${d.b}</figcaption>${page(d, OLD)}</figure><figure><figcaption><b>After</b> ${d.a}</figcaption>${page(d, NEW)}</figure></div>` : `<div class="two one"><figure><figcaption><b>Now</b> ${d.a}. Crossed out: what it said before.</figcaption>${page(d, BOTH)}</figure></div>`; }
+document.addEventListener('ui:change', (e) => { if (e.target.closest('#mode')) { mode = e.detail.value; cmp(); } });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.i) { cur = +b.dataset.i; gone = false; draw(); $(`[data-i="${cur}"]`).focus(); }
+  if (b.id === 'share') ui.toast('Sent to Sales and Product, with both pictures', { kind: 'good' });
+  if (b.id === 'ignore') { const i = cur, d = D[i]; D.splice(i, 1); cur = 0; draw(); ($(D.length ? '[data-i="0"]' : '#none'))?.focus(); ui.toast(d.noise ? 'Dates and counters on this page no longer count' : `Removed: ${d.c}, ${d.p.toLowerCase()}`, { action: 'Undo', ms: 10000, onAction: () => { D.splice(i, 0, d); cur = i; draw(); } }); } });
+document.addEventListener('ui:state', () => { const s = ui.state; D = s === 'nothing-changed' ? [] : DATA(); cur = s === 'only-a-date' ? 2 : s === 'page-not-read' ? 1 : 0; mode = s === 'one-page' || (s === 'default' && innerWidth < 640) ? 'one' : 'two'; gone = s === 'page-not-read'; draw(); });
+</script>
+</body>
+</html>

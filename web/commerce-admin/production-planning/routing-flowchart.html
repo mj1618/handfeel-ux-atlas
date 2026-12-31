@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-01-11">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Routing flowchart with parallel steps</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset, legend { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; } [hidden] { display: none !important; } p { text-wrap: pretty; }
+.wrap { max-width: 1040px; margin-inline: auto; padding: 40px 32px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-content: start; }
+.head { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; } .head > div { min-width: 0; flex: 1 1 320px; } .head h1, .h1 { font-size: 28px; line-height: 36px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; } .head p { margin-top: 4px; color: var(--text-muted); }
+.eg { color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 48px; gap: 20px; } .head h1, .h1 { font-size: 24px; line-height: 32px; } .head > .ui-btn { width: 100%; } }
+.wrap { max-width: 1120px; } .head > .batch { display: flex; align-items: center; gap: 10px; flex: none; } .batch .ui-stepper { width: 132px; flex: none; }
+.map { position: relative; } .map svg.w { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; } .w path { fill: none; stroke: var(--line-field); stroke-width: 1.5; } .w path.crit { stroke: var(--accent); stroke-width: 3; } .w path.new { stroke: var(--accent); stroke-dasharray: 5 5; }
+.n { position: absolute; display: grid; align-content: center; gap: 2px; padding: 10px 14px; text-align: left; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; } .n:hover { background: color-mix(in oklab, var(--text) 4%, var(--surface)); } .n b { font-weight: var(--fw-strong); overflow-wrap: anywhere; line-height: 20px; } .n small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .n.crit { border: 2px solid var(--accent); } .n[aria-pressed=true] { background: var(--wash-accent); box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 28%, transparent); } .n.over { background: var(--wash-accent); }
+.knob { position: absolute; width: 28px; height: 28px; display: grid; place-items: center; cursor: crosshair; touch-action: none; z-index: 1; } .knob::after { content: ''; width: 11px; height: 11px; border-radius: 50%; background: var(--surface); border: 2px solid var(--line-field); } .knob:hover::after { background: var(--accent); border-color: var(--accent); }
+.ed { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 48px; padding-top: 24px; border-top: 1px solid var(--line-press); } .ed h2 { grid-column: 1 / -1; font-size: var(--fs-20); } .flds { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-content: start; } .flds > .full { grid-column: 1 / -1; } .acts { display: flex; flex-wrap: wrap; gap: 8px; grid-column: 1 / -1; }
+@media (max-width: 860px) { .ed { grid-template-columns: minmax(0, 1fr); } .knob { display: none; } .n { padding: 8px 10px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="head"><div><h1 id="h" aria-live="polite"></h1><p id="p"></p></div><div class="batch"><label for="q">Batch</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="q" type="number" min="1" max="999" value="40"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div></header>
+<div class="map" id="map" role="group" aria-label="Steps and what each one waits for"></div>
+<section class="ed" id="ed" aria-labelledby="eh"><h2 id="eh"></h2><div class="flds"><div class="ui-field full"><label class="ui-label" for="name">Step</label><input class="ui-input" id="name"></div><div class="ui-field full"><label class="ui-label" for="st">Station</label><span class="ui-select"><select id="st"></select></span></div><div class="ui-field"><label class="ui-label" for="set">Set up, min</label><input class="ui-input ui-input--num" id="set" inputmode="decimal"></div><div class="ui-field"><label class="ui-label" for="per">Per desk, min</label><input class="ui-input ui-input--num" id="per" inputmode="decimal"></div></div><fieldset class="ui-choices" id="after"></fieldset><div class="acts"><button class="ui-btn" id="add"><i data-ui-icon="plus"></i>Add a step after this</button><button class="ui-btn ui-btn--danger-quiet" id="del">Remove step</button></div></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), num = (n) => String(n).replace('-', '\u2212'), day = (iso) => { const d = ui.date.fromIso(iso); return ui.date.iso(ui.date.today()) === iso ? 'Today' : `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const ST = ['Saw', 'Welding bay', 'Paint line', 'CNC router', 'Oiling room', 'Assembly bench', 'Packing table'];
+let S = [
+  { id: 'a', name: 'Cut tubes', st: 'Saw', set: 15, per: 3, after: [] }, { id: 'b', name: 'Weld frame', st: 'Welding bay', set: 20, per: 9, after: ['a'] }, { id: 'c', name: 'Powder coat', st: 'Paint line', set: 30, per: 4, after: ['b'] },
+  { id: 'd', name: 'Drill desktop', st: 'CNC router', set: 10, per: 5, after: [] }, { id: 'g', name: 'Oil desktop', st: 'Oiling room', set: 10, per: 4, after: ['d'] },
+  { id: 'e', name: 'Assemble desk', st: 'Assembly bench', set: 10, per: 14, after: ['c', 'g'] }, { id: 'f', name: 'Test and pack', st: 'Packing table', set: 0, per: 6, after: ['e'] },
+];
+let sel = 'b', nx = 1, pos = {};
+const qty = () => Math.max(1, parseInt($('q').value, 10) || 1), of = (id) => S.find((s) => s.id === id), len = (s) => s.set + s.per * qty(), hm = (m) => { const h = Math.floor(m / 60), r = Math.round(m % 60); return h ? `${h} h${r ? ` ${r} min` : ''}` : `${r} min`; };
+const down = (id, seen = new Set()) => { S.filter((s) => s.after.includes(id)).forEach((s) => { if (!seen.has(s.id)) { seen.add(s.id); down(s.id, seen); } }); return seen; };
+function plan() {
+  const end = {}, late = {}, col = {}; const E = (s) => end[s.id] ??= Math.max(0, ...s.after.map((a) => E(of(a)))) + len(s), C = (s) => col[s.id] ??= s.after.length ? Math.max(...s.after.map((a) => C(of(a)))) + 1 : 0; S.forEach((s) => { E(s); C(s); });
+  const all = Math.max(0, ...Object.values(end)), L = (s) => { if (late[s.id] !== undefined) return late[s.id]; const n = S.filter((x) => x.after.includes(s.id)); return late[s.id] = n.length ? Math.min(...n.map((x) => L(x) - len(x))) : all; }; S.forEach(L);
+  const lane = {}, used = {}; let next = 0; [...S].sort((a, b) => col[a.id] - col[b.id]).forEach((s) => { let l = s.after.length > 1 ? Math.min(...s.after.map((a) => lane[a])) : s.after.length ? lane[s.after[0]] : next; while (used[`${l},${col[s.id]}`]) l += 1; used[`${l},${col[s.id]}`] = 1; lane[s.id] = l; next = Math.max(next, l + 1); });
+  return { end, col, lane, all, slack: Object.fromEntries(S.map((s) => [s.id, late[s.id] - end[s.id]])), lanes: Math.max(...Object.values(lane)) + 1, cols: Math.max(...Object.values(col)) + 1 };
+}
+function draw() {
+  const P = plan(), m = $('map'), W = m.clientWidth, tall = W < 760, focus = document.activeElement?.dataset?.n, gap = tall ? 12 : 44, w = tall ? (W - gap * (P.lanes - 1)) / P.lanes : Math.min(190, (W - gap * (P.cols - 1)) / P.cols), h = tall ? 92 : 88, vg = tall ? 30 : 40;
+  const mid = (s) => S.filter((x) => P.col[x.id] === P.col[s.id]).length === 1 && (P.lanes === 1 || s.after.length > 1 || (s.after.length === 1 && mid(of(s.after[0]))));
+  pos = {}; S.forEach((s) => { const c = P.col[s.id], l = P.lane[s.id], solo = mid(s); pos[s.id] = tall ? { x: solo ? (W - w) / 2 : l * (w + gap), y: c * (h + vg), w, h } : { x: c * (w + gap), y: solo ? (P.lanes - 1) * (h + vg) / 2 : l * (h + vg), w, h }; });
+  m.style.height = `${(tall ? P.cols : P.lanes) * (h + vg) - vg}px`;
+  const wire = (a, b, k) => { const A = pos[a], B = pos[b], [x1, y1, x2, y2] = tall ? [A.x + w / 2, A.y + h, B.x + w / 2, B.y] : [A.x + w, A.y + h / 2, B.x, B.y + h / 2]; return `<path class="${k ? 'crit' : ''}" d="${tall ? `M${x1} ${y1}C${x1} ${y1 + vg * .6} ${x2} ${y2 - vg * .6} ${x2} ${y2}` : `M${x1} ${y1}C${x1 + gap * .7} ${y1} ${x2 - gap * .7} ${y2} ${x2} ${y2}`}"/>`; };
+  const crit = (s) => P.slack[s.id] < .5;
+  m.innerHTML = `<svg class="w" aria-hidden="true">${S.flatMap((s) => s.after.map((a) => [a, s.id, crit(of(a)) && crit(s) && Math.abs(P.end[a] - (P.end[s.id] - len(s))) < .5])).sort((a, b) => a[2] - b[2]).map((x) => wire(...x)).join('')}<path class="new" id="nw"/></svg>${S.map((s) => { const p = pos[s.id]; return `<button class="n${crit(s) ? ' crit' : ''}" data-n="${s.id}" aria-pressed="${s.id === sel}" style="left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px"><b>${ui.escape(s.name || 'New step')}</b><small>${hm(len(s))}</small>${crit(s) ? '' : `<small>${hm(P.slack[s.id])} to spare</small>`}</button><span class="knob" data-k="${s.id}" style="left:${p.x + p.w - 14}px;top:${p.y + p.h / 2 - 14}px" title="Drag to the step that comes next"></span>`; }).join('')}`;
+  if (tall) m.querySelectorAll('.knob').forEach((k) => k.remove());
+  const sum = S.reduce((t, s) => t + len(s), 0); $('h').textContent = `${qty()} ${qty() === 1 ? 'desk is' : 'desks are'} ready after ${hm(P.all)}`; const loose = S.filter((s) => !S.some((x) => x.after.includes(s.id)) && P.end[s.id] < P.all - .5); $('p').textContent = loose.length ? `Nothing waits for ${loose[0].name || 'the new step'} yet. Choose it under “Starts after” of a later step.` : sum > P.all + .5 ? `The path with thick lines sets the pace. ${hm(sum)} of work in all, some of it at the same time.` : 'Every step waits for the one before. Nothing runs at the same time.';
+  if (focus) m.querySelector(`[data-n="${focus}"]`)?.focus();
+}
+function after() { const s = of(sel), no = down(sel); $('after').innerHTML = `<legend>Starts after</legend>${S.filter((x) => x.id !== sel).map((x) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${x.id}" ${s.after.includes(x.id) ? 'checked' : ''} ${no.has(x.id) ? 'disabled' : ''}><span>${ui.escape(x.name || 'New step')}${no.has(x.id) ? ' <span class="ui-small ui-muted">comes later</span>' : ''}</span></label>`).join('')}`; }
+function pick(id) { sel = id; const s = of(id); $('eh').textContent = s.name || 'New step'; $('name').value = s.name; $('st').innerHTML = ST.map((x) => `<option${x === s.st ? ' selected' : ''}>${x}</option>`).join(''); $('set').value = s.set; $('per').value = s.per; $('del').disabled = S.length === 1; after(); }
+$('map').addEventListener('click', (e) => { const b = e.target.closest('.n'); if (b) { pick(b.dataset.n); draw(); } });
+$('ed').addEventListener('input', (e) => { const k = e.target.id, s = of(sel); if (['name', 'st', 'set', 'per'].includes(k)) { s[k] = k === 'set' || k === 'per' ? Math.max(0, parseFloat(e.target.value.replace(',', '.')) || 0) : e.target.value; if (k === 'name') $('eh').textContent = s.name || 'New step'; draw(); } });
+$('after').addEventListener('change', (e) => { const s = of(sel); s.after = e.target.checked ? [...s.after, e.target.value] : s.after.filter((x) => x !== e.target.value); draw(); });
+$('add').onclick = () => { const n = { id: `n${nx++}`, name: '', st: 'Assembly bench', set: 0, per: 5, after: [sel] }; S.forEach((s) => { s.after = s.after.map((a) => (a === sel ? n.id : a)); }); S.splice(S.indexOf(of(sel)) + 1, 0, n); pick(n.id); draw(); $('name').focus(); };
+$('del').onclick = () => { const was = S.map((s) => ({ ...s, after: [...s.after] })), s = of(sel); S = S.filter((x) => x !== s); S.forEach((x) => { if (x.after.includes(s.id)) x.after = [...new Set([...x.after.filter((a) => a !== s.id), ...s.after])]; }); pick(s.after[0] || S[0].id); draw(); $('map').querySelector(`[data-n="${sel}"]`).focus(); ui.toast(`${s.name || 'Step'} removed`, { action: 'Undo', onAction() { S = was; pick(s.id); draw(); } }); };
+$('map').addEventListener('pointerdown', (e) => { const k = e.target.closest('.knob'); if (!k) return; e.preventDefault(); const from = k.dataset.k, b = $('map').getBoundingClientRect(), p = pos[from]; let to = null; const mv = (ev) => { const x = ev.clientX - b.left, y = ev.clientY - b.top; $('nw').setAttribute('d', `M${p.x + p.w} ${p.y + p.h / 2}L${x} ${y}`); to = S.find((s) => { const q = pos[s.id]; return s.id !== from && x > q.x && x < q.x + q.w && y > q.y && y < q.y + q.h; })?.id || null; $('map').querySelectorAll('.n').forEach((n) => n.classList.toggle('over', n.dataset.n === to)); }; const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); if (to) { const t = of(to); if (down(to).has(from)) ui.toast(`${of(from).name} already comes after ${t.name}`, { kind: 'warn' }); else if (t.after.includes(from)) { t.after = t.after.filter((x) => x !== from); ui.toast(`${t.name} no longer waits for ${of(from).name}`); } else { t.after.push(from); ui.toast(`${t.name} now waits for ${of(from).name}`); } pick(to); } draw(); }; addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up); });
+let shown = 0; ['input', 'change'].forEach((t) => $('q').addEventListener(t, () => { if (shown !== qty()) { shown = qty(); draw(); } }));
+if (ui.state === 'one-line') { of('d').after = ['c']; of('e').after = ['g']; } if (ui.state === 'other-branch-slower') { of('g').per = 16; sel = 'g'; }
+pick(sel); draw(); let lw = 0; new ResizeObserver(() => { if ($('map').clientWidth !== lw) { lw = $('map').clientWidth; draw(); } }).observe($('map'));
+</script>
+</body>
+</html>

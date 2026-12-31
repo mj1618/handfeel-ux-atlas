@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same as last time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-8); display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-4); min-width: 0; } .stack > * { min-width: 0; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3) var(--sp-6); } .top > * { min-width: 0; }
+.bad { color: var(--bad); } .n { font-variant-numeric: tabular-nums; }
+.foot { padding: var(--sp-6) var(--sp-4) var(--sp-8); text-align: center; color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4); gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 1000px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .cols > * { min-width: 0; }
+.pic { background: var(--surface-2); border-radius: var(--r-lg); position: relative; aspect-ratio: 420 / 330; } .pic > svg { width: 100%; height: 100%; display: block; } .pic .c { fill: var(--surface); stroke: var(--text); stroke-width: 2; stroke-linejoin: round; } .pic .hit { stroke: var(--accent); stroke-width: 4; } .pic .k { fill: var(--text); }
+.tag { position: absolute; transform: translate(-50%, -50%); min-height: 32px; padding: 0 10px; border: 1px solid var(--line-press); border-radius: 16px; background: var(--surface); color: var(--text); font: inherit; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; white-space: nowrap; } .tag:hover { border-color: var(--accent); } .tag.ch { background: var(--primary); color: var(--on-primary); border-color: var(--primary); } .tag:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.said { border-top: 2px solid var(--text); padding-top: var(--sp-4); display: grid; gap: var(--sp-3); } .ls { list-style: none; margin: 0; padding: 0; } .ls li { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; border-bottom: 1px solid var(--line); min-height: 48px; font-variant-numeric: tabular-nums; } .ls s { color: var(--text-muted); margin-right: 6px; } .ls .new { font-weight: 600; }
+.said .ui-segment { justify-self: start; } .go { display: grid; gap: var(--sp-3); } .lens { display: grid; gap: 2px; min-width: 190px; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .go .ui-btn { width: 100%; } .tag { min-height: 40px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1 class="h1" id="h" tabindex="-1"></h1><p class="quiet" id="sub"></p></div><button class="ui-btn" data-ui-menu="mv" id="vb"><span></span><i data-ui-icon="chevron-down sm"></i></button></header>
+  <div class="cols"><div class="pic" id="pic"></div>
+    <div class="stack" style="gap:20px"><section class="said" id="said"></section><ul class="ls" id="ls"></ul><div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" id="ok"></button><p class="ui-error" id="e" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="mv" popover aria-label="Earlier visits"></div>
+<div class="ui-popover ui-popover--sheet" id="pop" popover aria-label="Length"></div>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, S = ui.state;
+const num = (t) => { const s = String(t).trim().replace(',', '.').replace('−', '-'); return s === '' ? NaN : Number(s); };
+const cm = (n) => (Math.round(n * 10) / 10).toFixed(1), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, err = (id = 'e') => `<p class="ui-error" id="${id}" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p>`;
+const fail = (t, el, id = 'e') => { $(id).hidden = !t; $(id).lastElementChild.textContent = t ?? ''; el?.focus(); return false; };
+
+/* ---- this option ---- */
+const NAMES = ['Body', 'Legs', 'Head', 'Ears', 'Tail'], LEN = ['3 mm', '6 mm', '10 mm', '13 mm', '25 mm', 'Not cut'];
+const long = S === 'long-ago';
+const V = [{ d: long ? '16 March' : '9 November', ago: long ? '9 months ago' : '7 weeks ago', l: ['10 mm', '13 mm', '25 mm', '13 mm', '25 mm'], x: 'Nails, clean ears', p: 110, by: 'Joel', said: 'Ears a bit too short', part: 3, to: '25 mm' }, { d: '21 September', ago: '14 weeks ago', l: ['10 mm', '10 mm', '25 mm', '25 mm', '25 mm'], x: 'Nails', p: 100, by: 'Joel', said: 'Lovely, just right' }, { d: '12 January', ago: '50 weeks ago', l: ['3 mm', '3 mm', '10 mm', '13 mm', '13 mm'], x: 'Nails, clean ears', p: 135, by: 'Mina', said: 'Too short, but it was very hot', name: 'summer cut' }];
+let vi = S === 'other-visit' ? 1 : 0, now = [...V[vi].l], x = V[vi].x, ans = null, done = S === 'booked', coat = null; if (S === 'with-changes' || done) { now[3] = '25 mm'; ans = 'yes'; now[0] = '6 mm'; }
+const v = () => V[vi], ch = () => now.map((n, i) => n !== v().l[i] ? i : -1).filter((i) => i >= 0);
+const PART = { 4: '<path class="c" d="M84 158Q52 150 46 112Q42 84 64 78Q86 76 90 104Q92 130 108 140Z"/>', 1: '<path class="c" d="M102 200V272Q102 284 118 284Q134 284 134 272V210ZM142 210V272Q142 284 158 284Q174 284 174 272V210ZM226 210V272Q226 284 242 284Q258 284 258 272V210ZM264 200V272Q264 284 280 284Q296 284 296 272V190Z"/>', 0: '<path class="c" d="M88 168Q84 128 126 128H250Q300 122 304 168Q306 224 256 224H132Q90 224 88 168Z"/>', 2: '<path class="c" d="M262 104Q262 54 314 54Q358 54 362 90Q388 92 386 116Q384 136 352 138Q340 158 308 158Q262 154 262 104Z"/><circle class="k" cx="338" cy="92" r="5"/><path class="k" d="M374 96q14-2 13 8-6 9-14 4z"/><path d="M362 122q10 4 18-2" fill="none" stroke="var(--text)" stroke-width="2"/>', 3: '<path class="c" d="M288 62Q258 60 254 106Q252 148 274 152Q296 148 298 104Q300 72 288 62Z"/>' };
+const AT = [[47, 54], [47, 78], [76, 11], [60, 39], [15, 20]];
+function draw() {
+  const C = ch(), o = v(); $('h').textContent = done ? 'Ticket is with the groomer' : C.length ? `Like ${o.d}, with ${plural(C.length, 'change')}` : `Same as ${o.d}?`; $('sub').textContent = `Biscuit, cavoodle. Priya Raghunathan. ${o.by} did it ${o.ago}`; $('vb').firstElementChild.textContent = o.name ? `${o.d}, ${o.name}` : o.d; $('vb').hidden = done || long;
+  $('pic').innerHTML = `<svg viewBox="0 0 420 330" role="img" aria-label="Drawing of the dog with the lengths">${[4, 1, 0, 2, 3].map((i) => C.includes(i) ? PART[i].replace('class="c"', 'class="c hit"') : PART[i]).join('')}</svg>` + NAMES.map((n, i) => `<button class="tag${C.includes(i) ? ' ch' : ''}" style="left:${AT[i][0]}%;top:${AT[i][1]}%" data-p="${i}" aria-label="${n}: ${now[i]}"${done ? ' disabled' : ''}>${now[i]}</button>`).join('');
+  const s = $('said'); s.hidden = done; if (long) s.innerHTML = `<div><h2 class="h2">Nine months ago. Feel the coat first</h2><p class="p">Knots may not allow the same length.</p></div><span class="ui-segment" role="group" aria-label="Coat"><button data-coat="ok" aria-pressed="${coat === 'ok'}">No knots</button><button data-coat="bad" aria-pressed="${coat === 'bad'}">Knots</button></span>${coat === 'bad' ? '<p class="p">Write a new ticket: the lengths have to be agreed again.</p>' : ''}`;
+  else s.innerHTML = `<div><p class="quiet">What Priya said after it</p><h2 class="h2">“${o.said}”</h2></div>${o.part !== undefined ? `<div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--toggle" data-ans="yes" aria-pressed="${ans === 'yes'}">Leave ears longer, 25 mm</button><button class="ui-btn ui-btn--toggle" data-ans="no" aria-pressed="${ans === 'no'}">Same as then</button></div>` : ''}`;
+  $('ls').innerHTML = NAMES.map((n, i) => `<li><span>${n}</span><span class="${C.includes(i) ? 'new' : ''}">${C.includes(i) ? `<s>${o.l[i]}</s>` : ''}${now[i]}</span>${done ? '<span></span>' : `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-p="${i}" aria-label="Change ${n.toLowerCase()}">Change</button>`}</li>`).join('') + `<li><span>Extras</span><span>${x}</span><span></span></li>`;
+  $('ok').className = `ui-btn ui-btn--lg ${done ? '' : 'ui-btn--primary'}`; $('ok').textContent = done ? 'Change the ticket' : coat === 'bad' ? 'Write a new ticket' : `${C.length ? 'Print with changes' : 'Same again'}, $${o.p}`;
+}
+function lens(i, by) { const p = $('pop'); p.innerHTML = `<div class="stack" style="gap:8px"><h2 class="h2">${NAMES[i]}</h2><div class="lens">${LEN.map((l) => `<button class="ui-menu__item" data-l="${l}" aria-pressed="${now[i] === l}"><span>${l}</span>${l === v().l[i] ? '<span class="ui-menu__end">last time</span>' : ''}</button>`).join('')}</div></div>`; p.dataset.i = i; if (p.matches(':popover-open')) ui.hide(p); ui.show(p, by); (p.querySelector('[aria-pressed="true"]') ?? p.querySelector('button')).focus(); }
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.p) { lens(+b.dataset.p, b); }
+  if (b.dataset.l) { const i = +$('pop').dataset.i; now[i] = b.dataset.l; if (i === v().part) ans = now[i] === v().l[i] ? 'no' : 'yes'; ui.hide($('pop')); draw(); $('e').hidden = true; $('ls').querySelector(`[data-p="${i}"]`)?.focus({ preventScroll: true }); }
+  if (b.dataset.ans) { ans = b.dataset.ans; now[v().part] = ans === 'yes' ? v().to : v().l[v().part]; $('e').hidden = true; draw(); $('said').querySelector(`[data-ans="${ans}"]`).focus(); }
+  if (b.dataset.coat) { coat = b.dataset.coat; $('e').hidden = true; draw(); $('said').querySelector(`[data-coat="${coat}"]`).focus(); }
+  if (b.dataset.v) { vi = +b.dataset.v; now = [...v().l]; x = v().x; ans = null; ui.hide($('mv')); draw(); $('vb').focus(); }
+  if (b.id === 'ok') { if (done) { done = false; draw(); return $('h').focus(); } if (coat === 'bad') return ui.toast('The empty grooming ticket opens here'); if (long && !coat) return fail('Feel the coat, then say if there are knots', $('said').querySelector('button')); if (!long && v().part !== undefined && !ans) return fail('Say what to do about the ears first', $('said').querySelector('[data-ans]')); done = true; draw(); ui.settle($('ok')); $('h').focus(); ui.toast('Printed. The changes are at the top of the ticket', { kind: 'good' }); } });
+$('mv').innerHTML = V.map((o, i) => `<button class="ui-menu__item" data-v="${i}"><span>${o.d}${o.name ? `, ${o.name}` : ''}</span><span class="ui-menu__end">${o.l[0]}</span></button>`).join('');
+draw();
+</script>
+</body>
+</html>

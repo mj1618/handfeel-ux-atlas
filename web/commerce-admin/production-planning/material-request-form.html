@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-01-11">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Material request from the shop floor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset, legend { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; } [hidden] { display: none !important; } p { text-wrap: pretty; }
+.wrap { max-width: 1040px; margin-inline: auto; padding: 40px 32px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-content: start; }
+.head { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; } .head > div { min-width: 0; flex: 1 1 320px; } .head h1, .h1 { font-size: 28px; line-height: 36px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; } .head p { margin-top: 4px; color: var(--text-muted); }
+.eg { color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 48px; gap: 20px; } .head h1, .h1 { font-size: 24px; line-height: 32px; } .head > .ui-btn { width: 100%; } }
+.wrap { max-width: 1120px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 32px 56px; align-items: start; } .two > * { min-width: 0; } h2 { font-size: var(--fs-20); line-height: 28px; }
+.it { display: grid; grid-template-columns: minmax(0, 1fr) 148px; gap: 8px 20px; align-items: center; padding-block: 16px; border-top: 1px solid var(--line); } .it:last-child { border-bottom: 1px solid var(--line); } .it b { font-size: var(--fs-16); } .it p { color: var(--text-muted); } .it .ui-stepper { width: 132px; justify-self: end; } .it .less { grid-column: 1 / -1; color: var(--text); } .it.ok { min-height: 72px; } .it .right { text-align: right; color: var(--text-muted); }
+.send { display: grid; gap: 16px; margin-top: 24px; justify-items: start; } .send .ui-segment { flex-wrap: wrap; }
+.come { display: grid; gap: 16px; } .req { display: grid; gap: 14px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .eta { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .req .ui-btn { justify-self: start; } .req ul { display: grid; gap: 4px; }
+@media (max-width: 960px) { .two { grid-template-columns: minmax(0, 1fr); } .come.is-first { order: -1; } } @media (max-width: 640px) { .it { grid-template-columns: minmax(0, 1fr) 148px; gap: 8px 12px; } .send, .send .ui-btn--primary { width: 100%; } .req { padding: 16px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="head"><div><h1 id="h" tabindex="-1" aria-live="polite"></h1><p>Assembly bench 2, desk order 318, 40 desks</p></div></header>
+<div class="two">
+<section aria-label="Parts for this order"><ul id="list"></ul><p style="margin-top:12px"><button class="ui-btn ui-btn--ghost" id="other"><i data-ui-icon="plus"></i>Something else</button></p>
+<div class="ui-field" id="ob" hidden style="margin-top:8px"><label class="ui-label" for="ot">What do you need?</label><input class="ui-input" id="ot" placeholder="Such as 2 pairs of gloves, size L"></div>
+<div class="send" id="send"><div class="ui-field"><span class="ui-label" id="wl">Bring it</span><span class="ui-segment" role="group" aria-labelledby="wl" id="when"><button aria-pressed="true" data-value="now">Now</button><button aria-pressed="false" data-value="12:30 pm">After lunch</button><button aria-pressed="false" data-value="tomorrow, 7 am">Tomorrow, 7 am</button></span></div><button class="ui-btn ui-btn--primary ui-btn--xl" id="go"></button></div></section>
+<section class="come" id="come" aria-label="Coming to you"><h2>Coming to you</h2><div id="reqs" class="come"></div></section>
+</div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="miss"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">What did not come?</h2></div><div class="ui-dialog__body" id="mb"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="ms">Ask again for these</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), num = (n) => String(n).replace('-', '\u2212'), day = (iso) => { const d = ui.date.fromIso(iso); return ui.date.iso(ui.date.today()) === iso ? 'Today' : `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const P = [
+  { id: 'motor', name: 'Desk motors', need: 80, here: 24, store: 98 }, { id: 'ctrl', name: 'Control boxes', need: 40, here: 6, store: 20, more: 'Thu 21 Jan' }, { id: 'tray', name: 'Cable trays', need: 40, here: 10, store: 60 },
+  { id: 'frame', name: 'Steel frames', need: 40, here: 0, store: 40 }, { id: 'screw', name: 'Screws, M6 × 16', need: 480, here: 500, store: 1800 },
+];
+let ask = {}, reqs = [], when = 'now', rn = 1; const onWay = (id) => reqs.filter((r) => r.st < 4).reduce((t, r) => t + (r.items.find((x) => x.id === id)?.n || 0), 0), lack = (p) => Math.max(0, p.need - p.here - onWay(p.id));
+const avail = (p) => Math.max(0, p.store - onWay(p.id));
+const STEP = ['Asked', 'Sam is picking it', 'On the way', 'Here'];
+function fill() { P.forEach((p) => { ask[p.id] = Math.min(lack(p), avail(p)); }); }
+function rows() {
+  $('list').innerHTML = P.map((p) => { const l = lack(p), way = onWay(p.id); return l ? `<li class="it"><div><b>${p.name}</b><p>${p.here} here, ${l} missing${way ? `, ${way} coming` : ''}</p></div>${avail(p) ? `<div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer">${ui.icon('minus', 'sm')}</button><input class="ui-input" type="number" min="0" max="${avail(p)}" value="${ask[p.id]}" data-id="${p.id}" aria-label="How many ${p.name.toLowerCase()}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more">${ui.icon('plus', 'sm')}</button></div>` : `<span class="right">None in the store</span>`}${avail(p) < l ? `<p class="less">${avail(p) ? `The store has ${avail(p)}. ` : ''}${p.more ? `More come ${p.more}.` : 'Planning has been told.'}</p>` : ''}</li>` : `<li class="it ok"><b>${p.name}</b><span class="right">${way ? `${way} coming` : 'Enough here'}</span></li>`; }).join(''); tally();
+}
+function tally() { const m = P.filter((p) => lack(p)), k = P.filter((p) => lack(p) && ask[p.id] > 0).length + ($('ot').value.trim() && !$('ob').hidden ? 1 : 0); $('h').textContent = reqs.some((r) => r.st === 3) ? 'Your parts are here' : m.length ? `${m.length} ${m.length === 1 ? 'part is' : 'parts are'} missing at your bench` : reqs.some((r) => r.st < 3) ? 'The missing parts are on their way' : 'Your bench has everything'; $('send').hidden = !m.some(avail) && $('ob').hidden; const t = k ? `Ask the store for ${k} ${k === 1 ? 'item' : 'items'}` : 'Nothing chosen'; if ($('go').textContent !== t) $('go').textContent = t; $('go').disabled = !k; }
+function cards() { const live = reqs.filter((r) => r.st < 4); $('come').classList.toggle('is-first', live.some((r) => r.st === 3) || !P.some(lack)); $('reqs').innerHTML = live.length ? live.map((r) => `<article class="req" data-r="${r.id}"><div><p class="eta">${r.st === 3 ? 'Here now' : r.when === 'now' ? 'About 10:40 am' : r.when[0].toUpperCase() + r.when.slice(1)}</p><p>${r.st === 3 ? 'Sam put it on your bench' : r.st === 0 ? `Asked at ${r.at}. The store has not started yet` : STEP[r.st]}</p></div><ul>${r.items.map((i) => `<li>${i.n ? `${i.n} ` : ''}${ui.escape(i.name)}</li>`).join('')}</ul>${r.st === 3 ? '<div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" data-got>All here</button><button class="ui-btn" data-miss>Something is missing</button></div>' : r.st === 0 ? '<button class="ui-btn ui-btn--sm" data-stop>Take back</button>' : ''}</article>`).join('') : '<p class="ui-muted">Nothing asked for yet.</p>'; }
+function draw() { rows(); cards(); }
+function run(r) { if (r.when !== 'now') return; const t = () => { if (!reqs.includes(r) || r.st >= 3) return; r.st += 1; cards(); tally(); ui.say(r.st === 3 ? 'Your parts are here' : STEP[r.st]); if (r.st < 3) setTimeout(t, 4000); }; setTimeout(t, 5000); }
+function make(items, w = when, st = 0, go = true) { const r = { id: rn++, items, when: w, st, at: '10:12 am' }; reqs.unshift(r); if (go) run(r); return r; }
+$('list').addEventListener('input', (e) => { const p = P.find((x) => x.id === e.target.dataset.id); if (p) { ask[p.id] = Math.min(avail(p), Math.max(0, parseInt(e.target.value, 10) || 0)); tally(); } }); $('list').addEventListener('change', (e) => { const id = e.target.dataset.id; if (id && +e.target.value !== ask[id]) { e.target.value = ask[id]; tally(); } });
+$('ot').addEventListener('input', tally); $('other').onclick = () => { $('ob').hidden = false; $('other').hidden = true; $('send').hidden = false; tally(); $('ot').focus(); };
+$('when').addEventListener('ui:change', (e) => { when = e.detail.value; });
+$('go').onclick = () => { const items = P.filter((p) => lack(p) && ask[p.id] > 0).map((p) => ({ id: p.id, name: p.name.toLowerCase(), n: ask[p.id] })), o = $('ot').value.trim(); if (o && !$('ob').hidden) items.push({ id: 'o', name: o, n: 0 }); $('ot').value = ''; $('ob').hidden = true; $('other').hidden = false; make(items); fill(); draw(); $('h').focus({ preventScroll: true }); scrollTo({ top: 0 }); };
+$('reqs').addEventListener('click', (e) => { const r = reqs.find((x) => x.id === +e.target.closest('[data-r]')?.dataset.r); if (!r) return; if (e.target.closest('[data-stop]')) { reqs = reqs.filter((x) => x !== r); fill(); draw(); $('h').focus(); ui.toast('Request taken back'); } if (e.target.closest('[data-got]')) { take(r, r.items); } if (e.target.closest('[data-miss]')) { $('mb').innerHTML = r.items.filter((i) => i.n).map((i) => `<div class="ui-field" style="margin-bottom:16px"><label class="ui-label" for="m-${i.id}">${ui.escape(i.name[0].toUpperCase() + i.name.slice(1))} <span class="ui-label__hint">of ${i.n}</span></label><input class="ui-input ui-input--num" id="m-${i.id}" data-m="${i.id}" inputmode="numeric" value="0"></div>`).join(''); $('miss').dataset.r = r.id; ui.open('miss', e.target); } });
+function take(r, items) { items.forEach((i) => { const p = P.find((x) => x.id === i.id); if (p) { p.here += i.n; p.store = Math.max(0, p.store - i.n); } }); r.st = 4; fill(); draw(); $('h').focus(); }
+$('ms').onclick = () => { const r = reqs.find((x) => x.id === +$('miss').dataset.r), gone = []; const got = r.items.map((i) => { const m = Math.min(i.n, Math.max(0, parseInt($('mb').querySelector(`[data-m="${i.id}"]`)?.value, 10) || 0)); if (m) gone.push({ ...i, n: m }); return { ...i, n: i.n - m }; }); ui.close('miss'); take(r, got); if (gone.length) { make(gone, 'now'); fill(); draw(); } setTimeout(() => $('h').focus()); };
+const fr = { id: 'frame', name: 'steel frames', n: 40 };
+if (ui.state === 'default') make([fr], 'now', 2, false); if (ui.state === 'nothing-asked') P[3].here = 40; if (ui.state === 'all-asked') make([fr, { id: 'motor', name: 'desk motors', n: 56 }, { id: 'ctrl', name: 'control boxes', n: 34 }, { id: 'tray', name: 'cable trays', n: 30 }], 'now', 1, false); if (ui.state === 'here') make([fr, { id: 'motor', name: 'desk motors', n: 56 }, { id: 'ctrl', name: 'control boxes', n: 34 }, { id: 'tray', name: 'cable trays', n: 30 }], 'now', 3, false); if (ui.state === 'enough') P.forEach((p) => { p.here = Math.max(p.here, p.need); });
+fill(); draw();
+</script>
+</body>
+</html>

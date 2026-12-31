@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitch correction editor with note shapes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; min-width: 0; }
+  .ed__top { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; border-bottom: 1px solid var(--line); min-height: 56px; }
+  .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed canvas, .ed img { display: block; }
+  .ed p { margin: 0; min-width: 0; }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-radius: 0; } }
+  .roll { position: relative; display: flex; min-width: 0; border-bottom: 1px solid var(--line); } .names { flex: none; width: 52px; border-right: 1px solid var(--line); font-size: var(--fs-12); } .names span { display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; height: 30px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .names .is-in { color: var(--text); font-weight: var(--fw-medium); }
+  .scroll { flex: 1; min-width: 0; overflow-x: auto; overflow-y: clip; overscroll-behavior-x: contain; position: relative; } .sheet { position: relative; height: 420px; user-select: none; -webkit-user-select: none; } .sheet canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .note { position: absolute; padding: 0; border: 0; border-radius: 10px; background: none; cursor: ns-resize; touch-action: none; } .note:focus-visible { outline: 3px solid var(--text); outline-offset: 1px; } .note::before, .note::after { content: ''; position: absolute; top: 0; bottom: 0; width: 7px; cursor: ew-resize; } .note::before { left: 0; } .note::after { right: 0; }
+  .words { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; border-top: 1px solid var(--line); background: var(--surface); } .words span { position: absolute; top: 6px; font-size: var(--fs-13); line-height: var(--lh-13); white-space: nowrap; }
+  .cents { position: absolute; transform: translate(-50%, -100%); padding: 0 6px; border-radius: var(--r-sm); background: var(--warn); color: var(--surface); font-size: var(--fs-12); line-height: 18px; font-weight: var(--fw-strong); white-space: nowrap; pointer-events: none; }
+  .head { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--text); pointer-events: none; }
+  .tools { display: grid; grid-template-columns: 220px minmax(0, 1fr) minmax(0, 1fr) auto; gap: 12px 28px; align-items: center; padding: 16px; min-width: 0; } .tools h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); } .tools p { font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); } .slide { min-width: 0; } .slide label { display: flex; justify-content: space-between; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-medium); } .slide .ui-range { width: 100%; }
+  @media (max-width: 859px) { .tools { grid-template-columns: 1fr 1fr; } .tools > div:first-child { grid-column: 1 / -1; } .tools > .ui-btn { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1 class="ui-truncate">Jingle</h1><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-key="mod+z" data-ui-tip-side="bottom"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom"><i data-ui-icon="redo"></i></button><button class="ui-btn ui-btn--toggle" id="before" type="button" aria-pressed="false">Before</button><button class="ui-btn" id="play" type="button"></button></header>
+  <div class="roll"><div class="names" id="names" aria-hidden="true"></div><div class="scroll" id="scroll"><div class="sheet" id="sheet"><canvas id="pic" aria-hidden="true"></canvas><div id="notes" role="group" aria-label="Sung notes. Up and down change the pitch."></div><div class="words" id="words" aria-hidden="true"></div><div class="head" id="head" hidden></div></div></div></div>
+  <div class="tools"><div><h2 id="what"></h2><p id="off" role="status"></p></div><div class="slide"><label for="pull">Pull to the note <output id="pullv"></output></label><input class="ui-range" type="range" id="pull" min="0" max="100"></div><div class="slide"><label for="calm">Steadier voice <output id="calmv"></output></label><input class="ui-range" type="range" id="calm" min="0" max="100"></div><button class="ui-btn ui-btn--primary" id="fix" type="button">Tune all notes</button></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+/* A radio ad for a bakery: a spoken part and a sung jingle. The voice is made from tones, so nothing is loaded. A sound: { t, len, p, text }, p is the pitch as a note number. */
+const RATE = 32000, TONES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'], tone = (p) => TONES[((Math.round(p) % 12) + 12) % 12], toneOct = (p) => tone(p) + (Math.floor(Math.round(p) / 12) - 1);
+const VOWELS = { a: [730, 1090, 2440], e: [530, 1840, 2480], i: [340, 2150, 2900], o: [540, 900, 2400], u: [330, 880, 2240], y: [340, 2100, 2800] };
+/* off: cents beside the note, fall: cents lost from start to end, vib: vibrato in cents */
+const JINGLE = [['Fresh', 0, 1, 55, 8, 10, 8], ['bread', 1, 1, 59, -34, 14, 14], ['and', 2, .5, 57, 6, 6, 0], ['cof', 2.5, .5, 62, 30, 10, 0], ['fee,', 3, 1, 59, -10, 20, 22], ['ev', 4, .5, 55, 5, 5, 0], ['ery', 4.5, .5, 57, -12, 8, 0], ['day', 5, 1, 59, -64, 18, 16], ['at', 6, .5, 57, 9, 5, 0], ['Har', 6.5, .5, 55, 12, 8, 0], ['bour', 7, 1, 54, 40, 14, 10], ['Street', 8, 2, 55, -14, 62, 34]].map(([text, b, l, p, off, fall, vib], i) => ({ id: i, text, t: .3 + b * .6, len: l * .6 - (l > .5 ? .05 : .015), p, off, fall, vib }));
+const JINGLE_SECS = 6.8;
+const SAID = [['Har bour Street Ba ker y o pens at six.', .3], ['Fresh bread, warm rolls, and cof fee to go.', 3.05], ['Or der by phone un til five.', 5.55], ['Come in be fore work.', 7.75]].map(([s, t]) => { const w = s.split(' '); let at = t; return w.map((text, i) => { const len = (/[.,]/.test(text) ? .27 : .175) + (text.length > 4 ? .04 : 0), n = { text, t: at, len, p: 47.5 + 2.6 * Math.cos(i * 1.9) - i / w.length * 4 + (i ? 0 : 2), off: 0, fall: 60, vib: 0 }; at += len; return n; }); });
+const SAID_SECS = 9.1, PHRASE = SAID.map((s) => [s[0].t, s.at(-1).t + s.at(-1).len]);
+/* Pitch of one sound at u, 0 to 1 */
+const sung = (n, u) => n.p + (n.off + n.fall * (.5 - u) * (n.steady ?? 1) + n.vib * (n.steady ?? 1) * Math.min(1, u * 2) * Math.sin(u * n.len * 34) - 70 * Math.exp(-u * n.len * 26) * (n.steady ?? 1)) / 100;
+/* Sing or say it. pitch(n, u, t) can replace the pitch, throat moves the sound of the voice with it (1 = stays the same person). */
+function voice(notes, secs, { pitch = sung, up = 0, throat = 1 } = {}) {
+  const out = new Float32Array(Math.ceil(secs * RATE)); let ph = 0, hp = 0, sd = 7; const st = [[0, 0], [0, 0], [0, 0]];
+  notes.forEach((n, k) => {
+    const v = VOWELS[(n.text.toLowerCase().match(/[aeiouy]/) || ['a'])[0]], hiss = /^(s|f|h|c|t|p|k)/i.test(n.text) ? .07 : .025, a0 = Math.round(n.t * RATE), size = Math.round(n.len * RATE), next = notes[k + 1], tied = next && next.t - n.t - n.len < .03, prev = notes[k - 1], led = prev && n.t - prev.t - prev.len < .03;
+    const r = v.map((f, i) => { const q = Math.min(f * throat, RATE * .45), bw = [70, 100, 150][i] * throat, R = Math.exp(-Math.PI * bw / RATE); return [2 * R * Math.cos(2 * Math.PI * q / RATE), -R * R, (1 - R) * [1, .7, .45][i]]; }); let f = 0;
+    for (let i = 0; i < size && a0 + i < out.length; i++) {
+      const t = i / RATE, left = (size - i) / RATE; if (i % 64 === 0) f = 440 * 2 ** ((pitch(n, i / size, n.t + t) + up - 69) / 12) / RATE; ph = (ph + f) % 1; sd = (sd * 16807) % 2147483647;
+      const env = Math.min(1, led ? .35 + t / .05 : t / .04) * Math.min(1, tied ? .4 + left / .06 : left / .09), src = (ph < .5 ? Math.sin(Math.PI * ph / .5) ** 2 - .27 : -.27 + (ph < .56 ? -.5 : 0)) * env, noise = sd / 2147483647 - .5; let s = 0; for (let j = 0; j < 3; j++) { const y = st[j], c = r[j], z = src * c[2] * 9 + c[0] * y[0] + c[1] * y[1]; y[1] = y[0]; y[0] = z; s += z; } const air = noise - hp; hp = noise; out[a0 + i] += s * .3 + (t < hiss ? air * .3 * Math.sin(Math.PI * t / hiss) : 0);
+    }
+  });
+  let m = 1e-6; for (const x of out) m = Math.max(m, Math.abs(x)); for (let i = 0; i < out.length; i++) out[i] = Math.tanh(out[i] / m * 2.2) * .7; return out;
+}
+/* The clock moves the line, so it moves even where a browser plays no sound */
+const player = {
+  on: false, ctx: null, nodes: [], t0: 0, from: 0, to: 0,
+  play(parts, from, to, { tick, end } = {}) { this.stop(true); try { this.ctx ||= new AudioContext(); if (this.ctx.state === 'suspended') this.ctx.resume(); } catch { this.ctx = null; } Object.assign(this, { on: true, from, to, tick, end, t0: performance.now() }); const c = this.ctx; if (c) parts.forEach(([d, at]) => { const a = Math.max(0, Math.round((from - at) * RATE)), z = Math.min(d.length, Math.round((to - at) * RATE)); if (z - a < 8) return; const b = c.createBuffer(1, z - a, RATE); b.copyToChannel(d.subarray(a, z), 0); const s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(c.currentTime + Math.max(0, at - from)); this.nodes.push(s); }); const step = () => { if (!this.on) return; if (this.now() >= this.to) return this.stop(); this.tick?.(this.now()); this.raf = requestAnimationFrame(step); }; this.raf = requestAnimationFrame(step); },
+  now() { return this.from + (performance.now() - this.t0) / 1000; },
+  stop(quiet) { if (!this.on) return; this.on = false; cancelAnimationFrame(this.raf); this.nodes.forEach((s) => { try { s.stop(); } catch { /* not started */ } }); this.nodes = []; if (!quiet) this.end?.(); },
+};
+const playLook = (b, on, word = 'Play') => { const h = `${ui.icon(on ? 'pause' : 'play')}<span>${on ? 'Pause' : word}</span>`; if (b.dataset.h !== h) { b.dataset.h = h; b.innerHTML = h; } };
+const secs = (t, d = 1) => `${t.toFixed(d)} s`, typing = (e) => /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'range' && e.target.type !== 'checkbox' && e.target.type !== 'radio' || e.target.closest?.('dialog, [popover]');
+/* A canvas in real pixels */
+function board(c) { const w = c.clientWidth, h = c.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (c.width !== Math.round(w * r) || c.height !== Math.round(h * r)) { c.width = Math.round(w * r); c.height = Math.round(h * r); } const g = c.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h); return [g, w, h]; }
+/* The sound as bars, from x0 over width px */
+function bars(g, d, x0, width, mid, half, color) { const n = Math.max(1, Math.floor(width / 4)), per = d.length / n; g.fillStyle = color; for (let i = 0; i < n; i++) { let m = 0; for (let j = Math.floor(i * per), e = Math.min(d.length, (i + 1) * per), s = Math.max(1, Math.floor(per / 60)); j < e; j += s) m = Math.max(m, Math.abs(d[j])); const h = Math.max(1, m / .7 * half); g.fillRect(x0 + i * 4, mid - h, 2.4, h * 2); } }
+const redraw = (fn, el) => { new ResizeObserver(fn).observe(el); window.hf?.on?.('theme', () => setTimeout(fn, 30)); };
+/* raw: cents beside the note as sung. pull and calm: 0 to 100. own: moved by hand, then raw no longer counts. */
+const HIGH = 64, ROW = 30, ROWS = 13, INKEY = [7, 9, 11, 0, 2, 4, 6], inKey = (p) => INKEY.includes(((Math.round(p) % 12) + 12) % 12), fresh = () => JINGLE.map((n) => ({ ...n, raw: n.off, pull: 0, calm: 0 }));
+let notes = fresh(), sel = new Set([7]), before = false, drag = null, k = 100, sound = null; const past = [], ahead = [], AS = fresh();
+const shape = (n) => ({ ...n, off: n.raw * (1 - n.pull / 100), steady: 1 - n.calm / 100 }), list = () => (before ? AS : notes).map(shape), Y = (p) => (HIGH - p + .5) * ROW, copy = () => notes.map((n) => ({ ...n }));
+const say = (c) => (Math.abs(c) < 1 ? 'Right on the note' : `${Math.abs(Math.round(c))} cents too ${c > 0 ? 'high' : 'low'}`);
+function draw() {
+  const sheet = $('#sheet'), room = $('#scroll').clientWidth; k = Math.max(118, room / JINGLE_SECS); sheet.style.width = `${Math.max(room, k * JINGLE_SECS)}px`; const [g, w] = board($('#pic')), all = list();
+  for (let i = 0; i < ROWS; i++) { const p = HIGH - i; g.fillStyle = css(inKey(p) ? '--surface' : '--surface-2'); g.fillRect(0, i * ROW, w, ROW); g.fillStyle = css('--line'); g.fillRect(0, (i + 1) * ROW - 1, w, 1); }
+  all.forEach((n, i) => { const x = n.t * k, l = n.len * k, y = Y(n.p + n.off / 100), on = sel.has(i) && !before, bad = Math.abs(n.off) > 20, H = 12; g.beginPath(); for (let s = 0; s <= 24; s++) { const u = s / 24, e = Math.min(1, u * 5 + .25) * Math.min(1, (1 - u) * 3 + .2) * (.86 + .14 * Math.sin(u * 9 + i)); g.lineTo(x + u * l, y - e * H); } for (let s = 24; s >= 0; s--) { const u = s / 24, e = Math.min(1, u * 5 + .25) * Math.min(1, (1 - u) * 3 + .2) * (.86 + .14 * Math.sin(u * 9 + i)); g.lineTo(x + u * l, y + e * H); } g.closePath(); g.fillStyle = `color-mix(in oklab, ${css(bad ? '--warn' : '--primary')} ${on ? 100 : 42}%, ${css('--surface')})`; g.fill(); if (on) { g.lineWidth = 2; g.strokeStyle = css('--text'); g.stroke(); }
+    g.beginPath(); for (let u = 0; u <= 1.001; u += .02) g.lineTo(x + u * l, Y(sung(n, u))); g.lineWidth = 2; g.strokeStyle = on ? css('--surface') : css('--text'); g.stroke(); });
+  const box = $('#notes'); if (!box.children.length) { box.innerHTML = notes.map((n, i) => `<button class="note" type="button" data-i="${i}"></button><span class="cents" aria-hidden="true"></span>`).join(''); bind(); } $$('.note', box).forEach((b, i) => { const n = all[i], y = Y(n.p + n.off / 100); Object.assign(b.style, { left: `${n.t * k}px`, width: `${n.len * k}px`, top: `${y - 15}px`, height: '30px' }); b.setAttribute('aria-label', `${n.text.replace(/\W/g, '')}, ${toneOct(n.p)}, ${say(n.off)}`); b.setAttribute('aria-pressed', sel.has(i)); b.disabled = before; const c = b.nextElementSibling, o = Math.round(n.off); c.hidden = Math.abs(o) <= 20; c.textContent = `${o > 0 ? '+' : '−'}${Math.abs(o)}`; c.style.left = `${(n.t + n.len / 2) * k}px`; c.style.top = `${y - 15}px`; });
+  $('#words').innerHTML = all.map((n) => `<span style="left:${n.t * k + 4}px">${n.text}</span>`).join('');
+  const s = [...sel], one = s.length === 1 ? all[s[0]] : null, bad = all.filter((n) => Math.abs(n.off) > 20).length; $('#what').textContent = before ? 'As recorded' : one ? `${one.text.replace(/\W/g, '')}, ${toneOct(one.p)}` : s.length ? `${s.length} notes` : 'All notes'; const t = one && !before ? say(one.off) + (inKey(one.p) ? '' : '. Not a note of G major') : bad ? `${bad} notes are clearly off` : 'All notes are in tune'; if ($('#off').textContent !== t) $('#off').textContent = t;
+  const pool = s.length ? s.map((i) => notes[i]) : notes, avg = (f) => Math.round(pool.reduce((a, n) => a + n[f], 0) / pool.length); [['pull', 'pullv'], ['calm', 'calmv']].forEach(([f, v]) => { const x = avg(f); if (+$(`#${f}`).value !== x) $(`#${f}`).value = x; $(`#${v}`).textContent = `${x} %`; $(`#${f}`).disabled = before; });
+  $('#before').setAttribute('aria-pressed', before); $('#fix').disabled = before || notes.every((n) => n.pull > 89); $('#undo').disabled = !past.length; $('#redo').disabled = !ahead.length;
+}
+const keep = (o) => { past.push(o); if (past.length > 40) past.shift(); ahead.length = 0; sound = null; }, step = (p, q) => { if (!p.length) return; player.stop(); q.push(copy()); notes = p.pop(); sound = null; draw(); }; $('#undo').onclick = () => step(past, ahead); $('#redo').onclick = () => step(ahead, past);
+/* A short taste of one note */
+function taste(i) { const n = { ...shape(notes[i]), t: .01, len: .3 }; playLook($('#play'), false); player.play([[voice([n], .33), 0]], 0, .33, {}); }
+/* Up and down by whole notes and right onto them. free: anywhere. */
+function shift(old, dp, free, by) { sel.forEach((i) => { const o = old[i], now = o.p + o.raw * (1 - o.pull / 100) / 100; if (free) { const v = clamp(now + dp, 52.5, 64.4); notes[i] = { ...o, p: Math.round(v), raw: (v - Math.round(v)) * 100, pull: 0 }; } else { const d = Math.round(dp); notes[i] = d ? { ...o, p: clamp(o.p + d, 53, 64), raw: 0, pull: 100 } : { ...o }; } }); if (by !== undefined && notes[by].p !== drag?.last) { if (drag) drag.last = notes[by].p; taste(by); } }
+/* The edge between two sung notes belongs to both */
+function stretch(old, i, end, dt) { const a = end ? i : i - 1, b = a + 1, A = old[a], B = old[b], tied = A && B && B.t - A.t - A.len < .08; notes = old.map((n) => ({ ...n })); if (tied) { const d = clamp(dt, .12 - A.len, B.len - .12); notes[a].len = A.len + d; notes[b].t = B.t + d; notes[b].len = B.len - d; } else if (end) notes[i].len = clamp(old[i].len + dt, .12, (B ? B.t : JINGLE_SECS) - old[i].t); else { const d = clamp(dt, (A ? A.t + A.len : 0) - old[i].t, old[i].len - .12); notes[i].t = old[i].t + d; notes[i].len = old[i].len - d; } }
+function bind() { $$('.note').forEach((b, i) => {
+  b.onpointerdown = (e) => { if (e.button) return; const x = e.offsetX, w = b.offsetWidth, part = x < 7 ? 'a' : x > w - 7 ? 'b' : 'm'; if (e.shiftKey) { sel.has(i) ? sel.delete(i) : sel.add(i); draw(); return; } if (!sel.has(i)) sel = new Set([i]); drag = { i, part, x: e.clientX, y: e.clientY, old: copy(), moved: false, last: notes[i].p }; b.setPointerCapture(e.pointerId); draw(); };
+  b.onpointermove = (e) => { if (!drag || drag.i !== i) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (!drag.moved && Math.hypot(dx, dy) < 4) return; drag.moved = true; drag.part === 'm' ? shift(drag.old, -dy / ROW, e.altKey, i) : stretch(drag.old, i, drag.part === 'b', dx / k); draw(); };
+  b.onpointerup = () => { if (!drag) return; const d = drag; drag = null; if (d.moved) { if (JSON.stringify(d.old) !== JSON.stringify(notes)) keep(d.old); } else { sel = new Set([i]); taste(i); } draw(); }; b.onpointercancel = () => { if (drag) { notes = drag.old; drag = null; draw(); } };
+  b.ondblclick = () => center([i]);
+  b.onfocus = () => { if (!drag && b.matches(':focus-visible') && !sel.has(i)) { sel = new Set([i]); draw(); } };
+  b.onkeydown = (e) => { const up = { ArrowUp: 1, ArrowDown: -1 }[e.key], side = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (up) { e.preventDefault(); const o = copy(); shift(o, e.altKey ? up * .1 : up, e.altKey); keep(o); taste(i); draw(); } else if (side && e.shiftKey) { e.preventDefault(); const o = copy(); stretch(o, i, true, side * .05); keep(o); draw(); } else if (side) { e.preventDefault(); const j = clamp(i + side, 0, notes.length - 1); sel = new Set([j]); draw(); $$('.note')[j].focus(); $$('.note')[j].scrollIntoView({ block: 'nearest', inline: 'nearest' }); } else if (e.key === 'Enter') { e.preventDefault(); center([...sel]); } else if (e.key === '0') { const o = copy(); sel.forEach((j) => { notes[j] = { ...AS[j] }; }); keep(o); draw(); } };
+}); }
+function center(ids) { const o = copy(); ids.forEach((i) => { notes[i].pull = 100; }); keep(o); draw(); taste(ids[0]); }
+$('#sheet').addEventListener('pointerdown', (e) => { if (!e.target.closest('.note')) { sel.clear(); draw(); } });
+['pull', 'calm'].forEach((f) => { let old = null; const el = $(`#${f}`); el.oninput = () => { old ||= copy(); (sel.size ? [...sel] : notes.map((_, i) => i)).forEach((i) => { notes[i][f] = +el.value; }); sound = null; draw(); }; el.onchange = () => { if (old) keep(old); old = null; draw(); }; });
+$('#fix').onclick = () => { const o = copy(); notes.forEach((n) => { n.pull = Math.max(n.pull, 90); n.calm = Math.max(n.calm, 30); }); keep(o); sel.clear(); draw(); ui.toast('12 notes tuned', { kind: 'good', action: 'Undo', onAction: () => step(past, ahead) }); };
+$('#before').onclick = () => { before = !before; sound = null; const at = player.on && player.to > 1 ? player.now() : null; draw(); if (at !== null) play(at); };
+function play(from = 0) { sound ||= voice(list(), JINGLE_SECS); player.play([[sound, 0]], from, JINGLE_SECS, { tick: (t) => { $('#head').hidden = false; $('#head').style.left = `${t * k}px`; const s = $('#scroll'); if (t * k > s.scrollLeft + s.clientWidth - 30) s.scrollLeft = t * k - 40; }, end: () => { $('#head').hidden = true; playLook($('#play'), false); } }); playLook($('#play'), true); }
+$('#play').onclick = () => { if (player.on && player.to > 1) player.stop(); else { $('#scroll').scrollLeft = 0; play(); } };
+addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (drag) { notes = drag.old; drag = null; } else sel.clear(); draw(); } if (ui.isKey(e, 'mod+a')) { e.preventDefault(); sel = new Set(notes.keys()); draw(); } if (e.key === ' ' && !typing(e) && (!e.target.closest?.('button') || e.target.closest('.note'))) { e.preventDefault(); $('#play').click(); } });
+$('#names').innerHTML = Array.from({ length: ROWS }, (_, i) => `<span class="${inKey(HIGH - i) ? 'is-in' : ''}">${toneOct(HIGH - i)}</span>`).join('');
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'tuned') { notes.forEach((n) => { n.pull = 90; n.calm = 30; }); sel.clear(); } if (s === 'moved') { notes[7] = { ...notes[7], p: 62, raw: 0, pull: 100 }; } if (s === 'outside-the-key') { notes[3] = { ...notes[3], p: 61, raw: 0, pull: 100 }; sel = new Set([3]); } if (s === 'as-recorded') before = true; playLook($('#play'), false); draw(); if (innerWidth < 640 && s === 'default') $('#scroll').scrollLeft = 260; }); redraw(draw, $('#scroll'));
+</script>
+
+</body>
+</html>

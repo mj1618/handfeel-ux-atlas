@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supervision levels</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 1040px; margin: 0 auto; }
+.cols { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 40px; align-items: start; }
+.tasks { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+.tasks button { display: grid; gap: 4px; width: 100%; min-height: 60px; padding: 10px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .tasks button:hover { background: var(--wash-1); } .tasks button[aria-current] { background: var(--wash-2); } .tasks button[aria-current] > span:first-child { font-weight: 600; }
+.dots { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: var(--fs-13); } .dots i { width: 14px; height: 6px; border-radius: 3px; background: var(--line-press); } .dots i.on { background: var(--accent); } .dots span { display: flex; gap: 3px; }
+h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; }
+.ladder { display: grid; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; }
+.ladder label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; min-height: 64px; padding: 10px 16px; cursor: pointer; } .ladder label + label { border-top: 1px solid var(--line); } .ladder label:hover { background: var(--wash-1); } .ladder label:has(:checked) { background: var(--wash-accent); } .ladder label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+.ladder b { font-weight: 600; } .votes { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+.seen { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .seen li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 2px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); } .seen p { margin: 0; } .seen li > :nth-child(3) { grid-column: 2; }
+#act:empty { display: none; } #act { display: grid; gap: 12px; justify-items: start; } #act .ui-field { width: 100%; } #act p { margin: 0; }
+.back { display: none; }
+@media (max-width: 859px) { .cols { grid-template-columns: minmax(0, 1fr); } .cols.open nav { display: none; } .cols:not(.open) #part { display: none; } .back { display: inline-flex; justify-self: start; } .open-task .ui-pagehead { display: none; } .ladder label { grid-template-columns: 20px minmax(0, 1fr); } .votes { grid-column: 2; } }
+</style>
+</head>
+<body>
+<main class="ui-page" id="main">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Noah Whitfield</h1></div><p class="ui-pagehead__lead">Shop assistant, started 9 November</p></header>
+  <div class="cols" id="cols"><nav aria-label="Tasks"><ul class="tasks" id="tasks"></ul></nav>
+    <section class="ui-stack ui-stack--lg" id="part">
+      <button class="ui-btn ui-btn--ghost back" id="back"><i data-ui-icon="arrow-left"></i>All tasks</button>
+      <div class="ui-stack ui-stack--sm"><h2 id="task" tabindex="-1"></h2><p class="ui-muted" id="q" style="margin:0"></p></div>
+      <div class="ladder" role="radiogroup" aria-labelledby="q" id="ladder"></div>
+      <div id="act" aria-live="polite"></div>
+      <div><div class="ui-heading"><h3 id="seen-h" style="margin:0;font-size:var(--fs-16)"></h3><button class="ui-btn ui-btn--sm" data-ui-dialog="add">Add what you saw</button></div><ul class="seen" id="seen"></ul></div>
+    </section></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="add"><button class="ui-sheet__grip" type="button"></button><form id="form"><div class="ui-dialog__head"><h2 class="ui-dialog__title">What did you see today?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="lv">How much help did Noah need?</label><span class="ui-select"><select id="lv"></select></span></div><div class="ui-field"><label class="ui-label" for="what">Note <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="what" placeholder="Such as: needed a reminder about the receipt"></textarea></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const L = [['Only watches', 'You do it, Noah looks on'], ['With you beside him', 'Noah does it, you step in at any time'], ['With you nearby', 'Noah does it and calls when he is stuck'], ['Alone', 'You only look at the result afterwards'], ['Shows others', 'Noah teaches new people']];
+const NEED = ['Noah only watches', 'All help, step by step', 'A question or two', 'None', 'None, and he explained it well'], SAY = ['Only let Noah watch', 'Stay beside Noah', 'Stay nearby', 'Let Noah do this alone', 'Let Noah teach this'];
+const W = { P: ['PR', 'Priya Raghunathan', 1], M: ['MO', 'Malik Osei', 2], H: ['HL', 'Hanna Lindqvist', 4] };
+const DATA = () => [
+  { t: 'Take payments and refunds', l: 2, since: '30 Nov', o: [['P', 3, '22 Dec', 'Refund without the receipt, looked up the order himself.'], ['M', 3, '18 Dec', 'Two card refunds and a split payment, no questions.'], ['P', 3, '11 Dec', ''], ['H', 2, '4 Dec', 'Asked how to refund to a gift card.']] },
+  { t: 'Close the till', l: 1, since: '7 Dec', o: [['P', 2, '23 Dec', 'Everything right. Asked where the spare bags are.'], ['P', 1, '14 Dec', 'I counted the coins with him.']] },
+  { t: 'Receive a delivery', l: 1, since: '14 Dec', o: [['M', 3, '21 Dec', 'Counted, signed, and put the damaged box aside.']] },
+  { t: 'Handle a complaint', l: 0, since: '9 Nov', o: [] },
+  { t: 'Open the shop', l: 3, since: '16 Dec', o: [['H', 3, '15 Dec', ''], ['P', 3, '10 Dec', 'On time, alarm and lights in the right order.'], ['H', 3, '3 Dec', '']] }];
+let D, cur, pick, why;
+const av = (w) => `<span class="ui-avatar ui-avatar--xs ui-avatar--${W[w][2]}" title="${W[w][1]}">${W[w][0]}</span>`;
+function list() { $('#tasks').innerHTML = D.map((d, i) => `<li><button data-t="${i}" ${i === cur ? 'aria-current="true"' : ''}><span>${d.t}</span><span class="dots"><span aria-hidden="true">${L.map((_, k) => `<i class="${k <= d.l ? 'on' : ''}"></i>`).join('')}</span>${L[d.l][0]}</span></button></li>`).join(''); }
+function task() {
+  const d = D[cur]; pick = d.l; why = ''; $('#task').textContent = d.t; $('#q').textContent = 'How far do you trust Noah with this today?';
+  $('#ladder').innerHTML = L.map((l, k) => { const v = d.o.filter((o) => o[1] === k); return `<label><input class="ui-radio" type="radio" name="lvl" value="${k}" ${k === d.l ? 'checked' : ''}><span class="ui-two ui-two--wrap"><span><b>${l[0]}</b>${k === d.l ? ` <span class="ui-badge">Now, since ${d.since}</span>` : ''}</span><small>${l[1]}</small></span>${v.length ? `<span class="votes"><span class="ui-avatars">${v.map((o) => av(o[0])).join('')}</span>${v.length === 1 ? 'seen once' : `seen ${v.length} times`}</span>` : ''}</label>`; }).join('');
+  $('#seen-h').textContent = d.o.length ? `Watched ${d.o.length === 1 ? 'once' : d.o.length + ' times'}` : 'Nobody has watched this yet';
+  $('#seen').innerHTML = d.o.map((o) => `<li>${av(o[0])}<p><b>${NEED[o[1]] === 'None' ? 'No help needed' : NEED[o[1]]}</b></p><p class="ui-small ui-muted">${o[3] ? esc(o[3]) + ' ' : ''}${W[o[0]][1]}, ${o[2]}</p></li>`).join(''); $('#seen').hidden = !d.o.length;
+  act();
+}
+function thin(d) { const v = d.o.filter((o) => o[1] >= pick); return pick >= 3 && pick > d.l && (v.length < 3 || new Set(v.map((o) => o[0])).size < 2) ? v.length : -1; }
+function act() {
+  const d = D[cur], n = thin(d); if (pick === d.l) { $('#act').innerHTML = ''; return; }
+  $('#act').innerHTML = (n >= 0 ? `<div class="ui-field"><label class="ui-label" for="why">Why already?</label><input class="ui-input" id="why" aria-describedby="why-h why-e"><p class="ui-help" id="why-h">Seen at this level ${n === 0 ? 'by nobody' : n === 1 ? 'once' : n + ' times'}. Usual is 3 times, by at least 2 people.</p><p class="ui-error" id="why-e" hidden>${ui.icon('alert', 'sm')}<span>Write a few words. They stay with the decision.</span></p></div>` : '') + `<button class="ui-btn ui-btn--primary" id="save">${SAY[pick]}</button>`;
+}
+function open(i, move) { cur = i; list(); task(); $('#cols').classList.toggle('open', !!move); $('#main').classList.toggle('open-task', !!move); }
+document.addEventListener('change', (e) => { if (e.target.name === 'lvl') { pick = +e.target.value; act(); } });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.t) { open(+b.dataset.t, true); if (innerWidth < 860) { window.scrollTo(0, 0); $('#task').focus(); } else $(`[data-t="${cur}"]`).focus(); }
+  if (b.id === 'back') { open(cur, false); $(`[data-t="${cur}"]`).focus(); }
+  if (b.id === 'save') {
+    const d = D[cur], y = $('#why'); if (y && !y.value.trim()) { $('#why-e').hidden = false; y.setAttribute('aria-invalid', 'true'); y.focus(); return; }
+    const was = [d.l, d.since], i = cur; d.l = pick; d.since = 'today'; list(); task(); $('#ladder :checked').focus();
+    ui.toast(`${d.t}: ${L[d.l][0].toLowerCase()}`, { kind: 'good', action: 'Undo', ms: 10000, onAction: () => { [d.l, d.since] = was; list(); if (cur === i) task(); } });
+  }
+});
+$('#lv').innerHTML = NEED.map((n, i) => `<option value="${i}" ${i === 3 ? 'selected' : ''}>${n}</option>`).join('');
+$('#form').addEventListener('submit', (e) => { e.preventDefault(); const d = D[cur]; d.o.unshift(['P', +$('#lv').value, 'today', $('#what').value.trim()]); $('#what').value = ''; ui.close('add'); task(); ui.toast('Added to what people saw'); });
+document.addEventListener('ui:state', () => { const s = ui.state; D = DATA(); open(s === 'too-few' ? 2 : s === 'never-watched' ? 3 : 0, s !== 'default' && s !== 'decided'); if (s === 'too-few') { $('[value="3"]').checked = true; pick = 3; act(); } if (s === 'decided') { D[0].l = 3; D[0].since = 'today'; open(0, true); } });
+</script>
+</body>
+</html>

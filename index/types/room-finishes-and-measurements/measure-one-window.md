@@ -78,3 +78,4 @@ Made for it: drawing on top, question and field below, both buttons above the nu
 
 - [Window measure sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-finishes-and-measurements/window-measure-sheet.md): All windows by room on one sheet: type width, drop, inside or outside, and the blind.
 - [Height, weight and age fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/height-weight-age-fields.md): Give your height, weight or age quickly, in the units you think in.
+- Alternative to [Body measurements form](https://mj1618.github.io/handfeel-ux-atlas/index/types/alteration-and-grooming-tickets/body-measurements.md) in Tailor and groomer job tickets: The figure shows where the tape goes. You type, and see at once what changed since last time.

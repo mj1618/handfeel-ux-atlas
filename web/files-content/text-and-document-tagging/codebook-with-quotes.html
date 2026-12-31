@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codebook as a tree, with all quotes of one theme</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { margin: 0; background: var(--surface); }
+  .app { display: grid; grid-template-columns: 320px minmax(0, 1fr); height: 100vh; min-height: 620px; }
+  .book { border-right: 1px solid var(--line); padding: 20px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; } .book h1 { margin: 0 8px; font-size: var(--fs-16); line-height: var(--lh-16); }
+  .ui-tree__row { min-height: 36px; } .ui-tree__row > span:first-of-type { flex: 1; min-width: 0; } .ui-tree__row .n { color: var(--text-muted); font-variant-numeric: tabular-nums; } li[role=treeitem] { user-select: none; } .is-over > .ui-tree__row { outline: 2px solid var(--accent); outline-offset: -2px; background: var(--wash-accent); }
+  .main { overflow-y: auto; padding: 32px 40px 80px; } .wrap { max-width: 720px; }
+  .head { display: flex; gap: 12px; align-items: start; justify-content: space-between; } .head h2 { margin: 0; font-size: 28px; line-height: 34px; font-weight: var(--fw-strong); text-wrap: balance; outline: none; } .head > div:last-child { display: flex; gap: 8px; flex: none; }
+  .use { margin: 6px 0 0; color: var(--text-muted); } .sum { margin: 14px 0 0; font-weight: var(--fw-strong); }
+  .who { margin: 28px 0 4px; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); }
+  .quote { padding: 12px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: start; } .quote blockquote { margin: 0; font-size: 17px; line-height: 26px; } .quote small { font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); } .around { color: var(--text-muted); } .around b { color: var(--text); font-weight: var(--fw-regular); background: var(--wash-accent); }
+   .quote .ui-btn-row { grid-row: 1 / 3; grid-column: 2; }
+  .quote .ui-link { min-height: 24px; }
+  .back { display: none; }
+  @media (max-width: 859px) { .app { display: block; height: auto; min-height: 0; } .book { border: 0; padding: 16px 8px; } .ui-tree__row { min-height: 44px; } .main { display: none; padding: 8px 16px 64px; } .is-in .main { display: block; } .is-in .book { display: none; } .back { display: inline-flex; margin: 0 0 8px -10px; } .head h2 { font-size: 22px; line-height: 28px; } .quote blockquote { font-size: 16px; line-height: 25px; } }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <nav class="book" aria-label="Codebook"><h1>Codebook</h1><ul class="ui-tree" role="tree" aria-label="Themes" id="tree"></ul><div><button class="ui-btn ui-btn--ghost" id="add"><i data-ui-icon="plus"></i>Add a theme</button></div></nav>
+  <main class="main"><div class="wrap" id="page"></div></main>
+</div>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-do="rename"><i data-ui-icon="edit"></i><span>Rename</span></button><button class="ui-menu__item" data-do="move"><i data-ui-icon="folder"></i><span>Move under another theme</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-do="delete"><i data-ui-icon="trash"></i><span>Delete theme</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="other" popover aria-label="Change theme"></div>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="ask"><form id="askF"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="askT"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="askB"></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="askGo"></button></div></form></dialog>
+<script>
+/* Six interviews about deliveries: who said what, and the theme it was marked with. */
+const GROUPS = [{ id: 'when', name: 'Waiting for the delivery', c: 1 }, { id: 'goods', name: 'What arrived', c: 2 }, { id: 'help', name: 'Getting it put right', c: 3 }, { id: 'cost', name: 'Delivery cost', c: 4 }];
+const CODES = [
+  { id: 'late', name: 'Came late', in: 'when', use: 'The order came after the promised day.' },
+  { id: 'news', name: 'No news in between', in: 'when', use: 'Nobody told the customer what was going on.' },
+  { id: 'window', name: 'Time window too long', in: 'when', use: 'The customer had to stay at home for hours.' },
+  { id: 'damaged', name: 'Damaged', in: 'goods', use: 'Something was broken, scratched or dented.' },
+  { id: 'parts', name: 'Parts missing', in: 'goods', use: 'Screws, legs or other pieces were not in the box.' },
+  { id: 'reach', name: 'Hard to reach anyone', in: 'help', use: 'Long waits on the phone, or no answer to an email.' },
+  { id: 'quick', name: 'Solved quickly', in: 'help', use: 'Praise: the customer got help within a day or two.' },
+];
+const PEOPLE = [{ id: 'rosa', name: 'Rosa Lindqvist', what: 'Dining table' }, { id: 'daniel', name: 'Daniel Achterberg', what: 'Wardrobe' }, { id: 'mei', name: 'Mei Tanaka', what: 'Two armchairs' }, { id: 'samuel', name: 'Samuel Okafor', what: 'Bookshelf' }, { id: 'ines', name: 'Ines Carvalho', what: 'Bed' }, { id: 'grace', name: 'Grace Whitfield-Oyelaran', what: 'Desk and chair' }];
+/* who, theme, before, the quote, after */
+const QUOTES = [
+  ['rosa', 'late', 'It was promised for the 31st of July.', 'It came two weeks after the day they had given me.', 'By then we had eaten on the floor for a while.'],
+  ['rosa', 'news', 'The worst thing was not the waiting.', 'Nobody told me anything in between. I only found out when I called.', 'And then they said it was still in the warehouse.'],
+  ['rosa', 'window', '', 'They say between 8 and 6. I took two days off work for that.', 'On the first day nobody came.'],
+  ['rosa', 'reach', 'So I called.', 'I was on hold for 40 minutes, twice.', 'The second time I gave up.'],
+  ['daniel', 'late', 'I ordered the wardrobe in June.', 'It was only three days late, I can live with that.', ''],
+  ['daniel', 'damaged', 'Then we opened the boxes.', 'One door had a deep scratch, right at the front.', 'You see it as soon as you come in.'],
+  ['daniel', 'quick', 'I sent them a photo in the evening.', 'The next morning a new door was on its way. That was really good.', ''],
+  ['mei', 'news', '', 'The tracking page said “on its way” for nine days.', 'I stopped looking at it.'],
+  ['mei', 'late', 'My parents came to visit on the Saturday.', 'The armchairs arrived the week after they had left.', ''],
+  ['mei', 'cost', 'And I had paid extra.', 'I paid $89 for delivery on a fixed day, and it was not that day.', 'Nobody offered to give that back.'],
+  ['samuel', 'parts', 'I wanted to put it up on Sunday.', 'There were 12 screws in the bag and the drawing says 16.', 'So I went to the hardware shop.'],
+  ['samuel', 'reach', '', 'I wrote two emails about the screws. I am still waiting for an answer.', ''],
+  ['samuel', 'cost', '', 'Free delivery was the reason I bought it from them.', ''],
+  ['ines', 'window', 'We live on the fourth floor.', 'A whole day at home, and at ten past six they rang the bell.', ''],
+  ['ines', 'news', '', 'A text message in the morning would have been enough.', 'Other shops do that.'],
+  ['ines', 'late', '', 'We slept on the mattress on the floor for eight nights.', 'With a small child, that is not funny.'],
+  ['ines', 'quick', 'I complained in the chat.', 'She answered at once and gave us the delivery cost back.', ''],
+  ['grace', 'damaged', '', 'The chair was fine, but the corner of the desk was dented.', ''],
+  ['grace', 'parts', '', 'One of the four legs was not in the box.', 'You cannot use a desk with three legs.'],
+  ['grace', 'reach', 'I tried the phone first.', 'The number on the website just rings.', ''],
+  ['grace', 'quick', 'Then I went to the shop in Fitzroy.', 'They took a leg from the display desk and gave it to me.', 'I had not expected that.'],
+].map(([who, code, a, text, b], i) => ({ i, who, code, a, text, b }));
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+/* one flat list with a parent; the tree is drawn from it */
+let nodes = [...GROUPS.map((g) => ({ id: g.id, name: g.name, up: null, use: '' })), ...CODES.map((c) => ({ id: c.id, name: c.name, up: c.in, use: c.use }))], quotes = QUOTES.map((q) => ({ ...q })), at = 'news', open = new Set(GROUPS.map((g) => g.id)), wide = new Set(), uid = 1;
+if (ui.state === 'group') at = 'when'; if (ui.state === 'no-quotes') { nodes.push({ id: 'assembly', name: 'Help with building it', up: 'goods', use: '' }); at = 'assembly'; }
+const node = (id) => nodes.find((n) => n.id === id), kids = (id) => nodes.filter((n) => n.up === id), under = (id) => [id, ...kids(id).flatMap((k) => under(k.id))], of = (id) => { const u = under(id); return quotes.filter((q) => u.includes(q.code)); }, person = (id) => PEOPLE.find((p) => p.id === id).name;
+const keep = () => { const s = structuredClone({ nodes, quotes, at }); return () => { ({ nodes, quotes, at } = s); draw(); }; };
+const undo = (text, back) => ui.toast(text, { action: 'Undo', onAction: back });
+function draw() {
+  const li = (n) => { const k = kids(n.id); return `<li role="treeitem" data-value="${n.id}" draggable="true" aria-selected="${n.id === at}"${k.length ? ` aria-expanded="${open.has(n.id)}"` : ''}><div class="ui-tree__row"><span>${esc(n.name)}</span><span class="n">${of(n.id).length}</span></div>${k.length ? `<ul role="group">${k.map(li).join('')}</ul>` : ''}</li>`; };
+  $('#tree').innerHTML = kids(null).map(li).join(''); page();
+}
+function page() {
+  const n = node(at), l = of(at), who = PEOPLE.filter((p) => l.some((q) => q.who === p.id)), group = kids(at).length > 0;
+  $('#page').innerHTML = `<button class="ui-btn ui-btn--ghost back" id="back"><i data-ui-icon="arrow-left"></i>Codebook</button><div class="head"><div><h2 tabindex="-1">${esc(n.name)}</h2>${n.use ? `<p class="use">${esc(n.use)}</p>` : ''}</div><div><button class="ui-btn" id="merge">Merge</button><button class="ui-btn ui-btn--icon" data-ui-menu="more" data-ui-align="end" aria-label="More for this theme"><i data-ui-icon="more"></i></button></div></div>`
+    + (l.length ? `<p class="sum">${l.length} ${l.length === 1 ? 'quote' : 'quotes'} from ${who.length} of ${PEOPLE.length} people</p>` + who.map((p) => `<h3 class="who">${p.name}</h3>${l.filter((q) => q.who === p.id).map((q) => `<div class="quote"><blockquote>${wide.has(q.i) ? `<span class="around">${esc(q.a)} <b>${esc(q.text)}</b> ${esc(q.b)}</span>` : esc(q.text)}</blockquote><small>${group ? `${esc(node(q.code).name)}. ` : ''}${q.a || q.b ? `<button class="ui-link" data-wide="${q.i}" aria-expanded="${wide.has(q.i)}">${wide.has(q.i) ? 'Only the quote' : 'What was said around it'}</button>` : 'The whole answer'}</small><span class="ui-btn-row"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="other" data-ui-align="end" data-q="${q.i}" data-ui-tip="Change theme"><i data-ui-icon="tag"></i></button></span></div>`).join('')}`).join('')
+      : `<div class="ui-empty" style="margin-top:32px"><h3>No quotes yet</h3><p>Mark words in an interview with this theme, and they are listed here.</p></div>`);
+}
+const go = (id, focus) => { at = id; wide.clear(); $$('#tree [role=treeitem]').forEach((x) => x.setAttribute('aria-selected', x.dataset.value === id)); page(); $('.main').scrollTop = 0; if (small.matches && focus) { $('#app').classList.add('is-in'); scrollTo(0, 0); $('#page h2').focus(); } }, small = matchMedia('(max-width: 859px)');
+$('#tree').addEventListener('ui:change', (e) => go(e.detail.value, true)); $('#tree').addEventListener('click', (e) => { const li = e.target.closest('[role=treeitem]'); if (li && small.matches && li.dataset.value === at) go(at, true); });
+$('#page').addEventListener('click', (e) => { const w = e.target.closest('[data-wide]'); if (w) { const i = +w.dataset.wide; wide.has(i) ? wide.delete(i) : wide.add(i); page(); $(`[data-wide="${i}"]`).focus({ preventScroll: true }); } else if (e.target.closest('#back')) { $('#app').classList.remove('is-in'); $(`#tree [data-value="${at}"]`)?.focus(); } else if (e.target.closest('#merge')) ask('merge'); });
+$('#other').addEventListener('beforetoggle', (e) => { if (e.newState === 'open') $('#other').innerHTML = `<div class="ui-menu__label">Change theme to</div>${nodes.filter((n) => n.up).map((n) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${quotes[lastQ]?.code === n.id}" data-to="${n.id}"><i data-ui-icon="check"></i><span>${esc(n.name)}</span></button>`).join('')}`; });
+let lastQ = 0; document.addEventListener('pointerdown', (e) => { const b = e.target.closest('[data-q]'); if (b) lastQ = +b.dataset.q; }, true); document.addEventListener('focusin', (e) => { const b = e.target.closest('[data-q]'); if (b) lastQ = +b.dataset.q; });
+$('#other').onclick = (e) => { const b = e.target.closest('[data-to]'); if (!b) return; const back = keep(), i = lastQ, name = node(b.dataset.to).name; ui.hide($('#other')); if (quotes[i].code === b.dataset.to) return; quotes[i].code = b.dataset.to; draw(); undo(`Quote moved to “${name}”`, back); };
+$('#more').onclick = (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; ui.hide($('#more')); if (d !== 'delete') return ask(d); const back = keep(), n = node(at), l = of(at).length; if (l || kids(at).length) return ui.toast(l ? `“${n.name}” still has ${l} quotes. Merge it into another theme instead` : `“${n.name}” still has themes under it`, { kind: 'warn' }); nodes = nodes.filter((x) => x.id !== at); at = n.up ?? kids(null)[0].id; draw(); undo(`“${n.name}” deleted`, back); };
+/* one small dialog for four questions */
+let job = '';
+function ask(d) {
+  job = d; const n = node(at), l = of(at).length, inside = under(at), pick = (list, label) => `<div class="ui-field"><label class="ui-label" for="to">${label}</label><span class="ui-select"><select id="to" autofocus>${list}</select></span></div>`, opt = (x) => `<option value="${x.id}">${esc(x.up ? `${node(x.up).name}: ${x.name}` : x.name)}</option>`, field = (v, label) => `<div class="ui-field"><label class="ui-label" for="nm">${label}</label><input class="ui-input" id="nm" autocomplete="off" autofocus value="${esc(v)}"></div>`;
+  const [t, b, g] = { merge: [`Merge “${n.name}”`, pick(nodes.filter((x) => !inside.includes(x.id)).map(opt).join(''), 'Into') + `<p class="ui-small ui-muted">Its ${l} ${l === 1 ? 'quote moves' : 'quotes move'} there, and “${esc(n.name)}” goes away.</p>`, 'Merge'], rename: ['Rename theme', field(n.name, 'Name'), 'Rename'], move: [`Move “${n.name}”`, pick(`<option value="">Top of the codebook</option>${nodes.filter((x) => !inside.includes(x.id) && !x.up).map(opt).join('')}`, 'Under'), 'Move'], add: ['Add a theme', field('', 'Name') + pick(`<option value="">Top of the codebook</option>${nodes.filter((x) => !x.up).map(opt).join('')}`, 'Under').replace(' autofocus', ''), 'Add'] }[d];
+  $('#askT').textContent = t; $('#askB').innerHTML = b; $('#askGo').textContent = g; if (d === 'move' && n.up) $('#to').value = n.up; if (d === 'add') $('#to').value = node(at).up ?? at; ui.open('ask');
+}
+function move(id, to) { if (under(id).includes(to) || node(id).up === to) return; const back = keep(), n = node(id); n.up = to; if (to) open.add(to); draw(); undo(to ? `“${n.name}” is now under “${node(to).name}”` : `“${n.name}” is now at the top`, back); }
+$('#askF').onsubmit = (e) => { e.preventDefault(); const v = $('#nm')?.value.trim(), to = $('#to')?.value || null, n = node(at), back = keep(); if ($('#nm') && !v) { $('#nm').setAttribute('aria-invalid', 'true'); $('#nm').focus(); return; } ui.close('ask');
+  if (job === 'merge') { const gone = under(at), l = of(at).length; quotes.forEach((q) => { if (gone.includes(q.code)) q.code = to; }); nodes = nodes.filter((x) => !gone.includes(x.id)); at = to; draw(); undo(`${l} ${l === 1 ? 'quote' : 'quotes'} moved to “${node(to).name}”`, back); }
+  if (job === 'rename') { n.name = v; draw(); } if (job === 'move') move(at, to); if (job === 'add') { const id = 'n' + uid++; nodes.push({ id, name: v, up: to, use: '' }); if (to) open.add(to); at = id; draw(); undo(`“${v}” added`, back); } };
+$('#add').onclick = () => ask('add');
+/* With a mouse a theme can be dragged onto another one */
+let held = null; const tree = $('#tree'), over = (e) => e.target.closest?.('[role=treeitem]'), clear = () => $$('.is-over').forEach((x) => x.classList.remove('is-over'));
+tree.addEventListener('dragstart', (e) => { held = over(e)?.dataset.value; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', held); e.stopPropagation(); });
+tree.addEventListener('dragover', (e) => { const li = over(e), top = li && (node(li.dataset.value).up ? li.parentElement.closest('[role=treeitem]') : li); clear(); if (held && top && !under(held).includes(top.dataset.value) && node(held).up !== top.dataset.value) { e.preventDefault(); top.classList.add('is-over'); } });
+tree.addEventListener('drop', (e) => { const t = $('.is-over'); e.preventDefault(); clear(); if (t && held) move(held, t.dataset.value); }); tree.addEventListener('dragend', () => { held = null; clear(); });
+tree.addEventListener('click', () => queueMicrotask(() => $$('[aria-expanded]', tree).forEach((x) => open[x.getAttribute('aria-expanded') === 'true' ? 'add' : 'delete'](x.dataset.value))));
+draw(); if (ui.state === 'merge') addEventListener('load', () => { if (small.matches) go(at, true); ask('merge'); }); if (small.matches && ['group', 'no-quotes'].includes(ui.state)) addEventListener('load', () => go(at, true));
+</script>
+</body>
+</html>

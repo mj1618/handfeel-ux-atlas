@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus stacking</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; min-width: 0; }
+  .ed__top { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; border-bottom: 1px solid var(--line); min-height: 56px; }
+  .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed canvas, .ed img { display: block; }
+  .ed p { margin: 0; min-width: 0; }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-radius: 0; } }
+  .ed { max-width: 840px; }
+  .view { position: relative; background: var(--surface-2); cursor: pointer; } .view canvas { width: 100%; aspect-ratio: 1200 / 660; }
+  .tag { position: absolute; left: 16px; top: 16px; padding: 4px 10px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); pointer-events: none; }
+  .film { display: flex; gap: 8px; padding: 12px 24px 0; margin: 0; list-style: none; min-width: 0; } .film li { flex: 1 1 0; max-width: 150px; min-width: 0; }
+  .see { display: block; position: relative; width: 100%; padding: 0; border: 0; border-radius: var(--r-sm); background: none; cursor: pointer; min-height: 44px; } .see canvas { width: 100%; aspect-ratio: 3 / 2; border-radius: var(--r-sm); } .see[aria-pressed=true] { outline: 3px solid var(--primary); outline-offset: 2px; } .see:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+  .dist { position: relative; height: 104px; margin: 20px 44px 0; touch-action: none; }
+  .dist__track { position: absolute; left: -20px; right: -20px; top: 0; height: 40px; border-radius: var(--r-md); background: var(--surface-2); }
+  .dist__shot { position: absolute; top: 0; height: 40px; border-radius: 4px; background: color-mix(in oklab, var(--primary) 26%, transparent); } .dist__shot::after { content: ''; position: absolute; left: 50%; top: 10px; bottom: 10px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--primary); } .dist__shot.is-now { background: color-mix(in oklab, var(--primary) 55%, transparent); }
+  .grip { position: absolute; top: -4px; width: 20px; height: 48px; margin-left: -10px; padding: 0; border: 0; border-radius: var(--r-sm); background: var(--primary); cursor: ew-resize; touch-action: none; } .grip::before { content: ''; position: absolute; inset: 0 -14px; } .grip::after { content: ''; position: absolute; left: 9px; top: 15px; bottom: 15px; width: 2px; background: var(--on-primary); } .grip:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+  .thing { position: absolute; top: 40px; transform: translateX(-50%); display: grid; justify-items: center; font-size: var(--fs-14); line-height: var(--lh-14); white-space: nowrap; } .thing::before { content: ''; width: 1px; height: 12px; margin-bottom: 2px; background: var(--line-field); } .thing small { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--text-muted); } .thing.is-soft small { color: var(--warn); font-weight: var(--fw-strong); }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 16px; border-top: 1px solid var(--line); min-width: 0; } .foot > p { flex: 1 1 240px; font-size: var(--fs-14); line-height: var(--lh-14); } .foot .num { display: flex; align-items: center; gap: 12px; font-size: var(--fs-14); font-weight: var(--fw-medium); } .foot .ui-stepper { width: 128px; } .foot #shoot { min-width: 150px; }
+  @media (max-width: 639px) { .view canvas { aspect-ratio: 1200 / 760; } .film { padding: 10px 16px 0; gap: 6px; } .foot .num { width: 100%; justify-content: space-between; } .foot #shoot { width: 100%; } .foot > p { flex-basis: 100%; } .dist { margin-inline: 40px; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1 class="ui-truncate">Focus stack</h1><button class="ui-btn ui-btn--ghost" id="merged" type="button" hidden>Show merged</button></header>
+  <div class="view" id="view"><canvas id="pic" role="img" aria-label="A mug and a plant close up, a terrace and a city far away"></canvas><span class="tag" id="tag"></span></div>
+  <ul class="film" id="film" aria-label="Photos, near to far"></ul>
+  <div class="dist" id="dist"><div class="dist__track"></div><div id="bars"></div><button class="grip" id="g0" type="button" role="slider" aria-label="Nearest sharp point" aria-valuemin="0" aria-valuemax="100"></button><button class="grip" id="g1" type="button" role="slider" aria-label="Farthest sharp point" aria-valuemin="0" aria-valuemax="100"></button><div id="things"></div></div>
+  <footer class="foot"><div class="num"><span id="nl">Photos</span><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="n" type="number" min="2" max="9" value="5" aria-labelledby="nl"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div><p id="note" role="status"></p><button class="ui-btn" id="auto" type="button" hidden>Set for me</button><button class="ui-btn ui-btn--primary" id="shoot" type="button"></button></footer>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+/* The place in the pictures: a roof terrace above a harbour, drawn here so nothing is loaded. PW x PH is the whole view, one photo shows a part of it. */
+const PW = 2800, PH = 800, HOR = 400, rgb = (...c) => `rgb(${c})`;
+const rand = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647;
+const sheet = (w, h) => { const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(h); return c; };
+const pen = (g) => ({
+  fill(c, d) { g.fillStyle = c; g.fill(new Path2D(d)); }, line(c, w, d, cap = 'round') { g.strokeStyle = c; g.lineWidth = w; g.lineCap = cap; g.lineJoin = 'round'; g.stroke(new Path2D(d)); },
+  oval(c, x, y, a, b = a, r = 0) { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, a, b, r, 0, 7); g.fill(); }, box(c, x, y, w, h, r = 0) { g.fillStyle = c; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); },
+  down(y0, y1, ...s) { const q = g.createLinearGradient(0, y0, 0, y1); s.forEach(([p, ...c]) => q.addColorStop(p, rgb(...c))); return q; }, across(x0, x1, ...s) { const q = g.createLinearGradient(x0, 0, x1, 0); s.forEach(([p, ...c]) => q.addColorStop(p, rgb(...c))); return q; },
+  glow(x, y, r, ...c) { const q = g.createRadialGradient(x, y, 0, x, y, r), a = c.pop(); [[0, 1], [.35, .45], [1, 0]].forEach(([p, k]) => q.addColorStop(p, rgb(...c, a * k))); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); },
+});
+const SUN = [1690, 296];
+function drawFar(g) {
+  const p = pen(g), rnd = rand(77);
+  g.fillStyle = p.down(0, HOR, [0, 82, 138, 200], [.5, 146, 188, 220], [.82, 226, 214, 200], [1, 250, 216, 176]); g.fillRect(0, 0, PW, HOR + 4);
+  p.glow(...SUN, 620, 255, 214, 150, .75); p.glow(...SUN, 150, 255, 244, 214, .95); p.oval(rgb(255, 251, 236), ...SUN, 25);
+  [[330, 130, 1.3], [760, 84, 1], [1130, 178, 1.15], [1480, 96, .9], [2060, 150, 1.4], [2500, 92, 1.1]].forEach(([x, y, s]) => { for (let i = 0; i < 46; i++) { const a = rnd() * 2 - 1, r = (26 + rnd() * 44) * s * (1 - Math.abs(a) * .6), q = g.createRadialGradient(0, 0, 0, 0, 0, r); q.addColorStop(0, rgb(255, 246, 236, .34)); q.addColorStop(1, rgb(255, 246, 236, 0)); g.save(); g.translate(x + a * 190 * s, y - rnd() * 34 * s * (1 - Math.abs(a))); g.scale(1.7, .62); g.fillStyle = q; g.fillRect(-r, -r, 2 * r, 2 * r); g.restore(); } });
+  const hill = (c, base, amp, k) => { let d = `M0 ${HOR + 6}`; for (let x = 0; x <= PW; x += 20) d += `L${x} ${(base - amp * (.5 + .5 * Math.sin(x * .0031 * k + k) + .3 * Math.sin(x * .0083 * k))).toFixed(1)}`; p.fill(c, `${d}V${HOR + 6}z`); };
+  hill(rgb(158, 178, 200), 372, 74, 1); hill(rgb(126, 152, 176), 392, 52, 1.7);
+  const town = (from, to, high, n) => { for (let i = 0; i < n; i++) { const m = (i + rnd() * .7) / n, x = from + (to - from) * m, h = (28 + rnd() * high) * (.35 + .65 * Math.sin(Math.PI * m)), w = 24 + rnd() * 34, k = 92 + rnd() * 46, y = HOR - h; p.box(rgb(k, k + 16, k + 34), x, y, w, h + 4); p.box(rgb(k + 62, k + 54, k + 46), x + w * .62, y, w * .38, h + 4); if (h > 96) { p.box(rgb(k, k + 16, k + 34), x + w * .3, y - 12, w * .3, 13); p.line(rgb(k, k + 10, k + 24), 2, `M${x + w * .45} ${y - 12}v-20`); } for (let a = y + 8; a < HOR - 8; a += 9) for (let b = x + 4; b < x + w - 5; b += 7) if (rnd() > .42) p.box(rnd() > .82 ? rgb(255, 226, 168) : rgb(k - 24, k - 6, k + 16), b, a, 3.4, 4.6); } };
+  town(120, 640, 40, 16); town(820, 1580, 190, 30); town(1780, 2020, 56, 9);
+  p.line(rgb(120, 106, 116), 7, `M2080 384H2700`, 'butt'); p.line(rgb(150, 98, 92), 8, 'M2130 396Q2380 210 2630 396'); let hang = ''; for (let x = 2160; x < 2620; x += 23) { const t = (x - 2130) / 500; hang += `M${x} ${396 - 372 * t * (1 - t)}V384`; } p.line(rgb(150, 98, 92), 2, hang);
+  p.fill(rgb(74, 104, 92), Array.from({ length: 141 }, (_, i) => `${i ? 'L' : 'M'}${i * 20} ${HOR - 6 - Math.abs(Math.sin(i * 1.7)) * 9 - Math.abs(Math.sin(i * .31)) * 7}`).join('') + `V${HOR + 4}H0z`);
+  g.fillStyle = p.down(HOR, 660, [0, 176, 190, 194], [.16, 124, 160, 182], [1, 52, 98, 130]); g.fillRect(0, HOR, PW, 270);
+  for (let i = 0; i < 420; i++) { const y = HOR + 4 + rnd() ** 1.6 * 240, x = rnd() * PW, w = 14 + (y - HOR) * .5 * rnd(); p.box(rgb(...(rnd() > .5 ? [214, 230, 236] : [34, 78, 110]), .26), x, y, w, 1 + (y - HOR) * .012, 1); }
+  for (let i = 0; i < 150; i++) { const y = HOR + 3 + rnd() * 230, s = 14 + (y - HOR) * .34, x = SUN[0] + (rnd() - .5) * 2 * s, w = 8 + rnd() * s * .7; p.box(rgb(255, 232, 186, .72), x - w / 2, y, w, 1.6 + (y - HOR) * .012, 1); }
+  drawBoat(g, 640, 446, .9); drawBoat(g, 2290, 452, 1.05); drawBoat(g, 2520, 432, .6);
+}
+function drawBoat(g, x, y, s) { g.save(); g.translate(x, y); g.scale(s, s); const p = pen(g); p.fill(rgb(30, 70, 100, .3), 'M-40 8H46L30 20H-24z'); p.fill(rgb(246, 244, 238), 'M-42-6H46Q40 10 28 10H-30z'); p.fill(rgb(168, 60, 52), 'M-38 3H38Q34 10 28 10H-30z'); p.line(rgb(112, 96, 84), 3, 'M2-6V-92'); p.fill(rgb(252, 250, 244), 'M-2-86V-14H-44Q-14-46-2-86z'); p.fill(rgb(226, 220, 208), 'M7-84Q34-46 38-14H7z'); g.restore(); }
+function shrub(g, x, y, s, seed = 5) { const p = pen(g), r = rand(seed * 991 + 7); g.save(); g.translate(x, y); g.scale(s, s); p.oval(rgb(30, 22, 16, .28), 6, 78, 70, 9); for (let i = 0; i < 120; i++) { const a = r() * 6.3, d = Math.sqrt(r()) * 62, u = Math.cos(a) * d, v = Math.sin(a) * d * .82 - 40, k = r(); p.oval(rgb(44 + k * 50 - v * .25, 88 + k * 50 - v * .3, 48 + k * 22), u, v, 14 + r() * 8, 6 + r() * 4, a); } p.box(p.across(-46, 46, [0, 92, 98, 104], [.35, 142, 148, 152], [1, 66, 72, 78]), -46, 6, 92, 72, 4); p.box(rgb(166, 172, 176), -50, 2, 100, 10, 3); g.restore(); }
+function chair(g, x, y, s, flip = 1) { const p = pen(g); g.save(); g.translate(x, y); g.scale(s * flip, s); p.oval(rgb(30, 22, 16, .25), 0, 62, 74, 8); p.line(rgb(66, 58, 52), 6, 'M-46-10L-56 60M46-4L56 60M-32 0L-40 56M34 0L40 54'); p.fill(rgb(196, 110, 74), 'M-62-104Q-66-112-54-112H-34Q-26-112-26-102L-22-14H-52z'); p.fill(rgb(222, 138, 98), 'M-34-112Q-26-112-26-102L-22-14H-32z'); p.box(rgb(214, 128, 90), -54, -20, 114, 22, 9); p.box(rgb(176, 94, 62), -52, -6, 110, 10, 5); p.line(rgb(66, 58, 52), 6, 'M-46-54H42V-16'); g.restore(); }
+function drawMid(g, lamps = true) {
+  const p = pen(g), deck = 640;
+  g.fillStyle = p.down(deck, PH, [0, 158, 118, 86], [1, 122, 84, 58]); g.fillRect(0, deck, PW, PH - deck);
+  for (let i = 0, y = deck, h = 9; y < PH; i++, y += h, h *= 1.27) { p.line(rgb(86, 56, 38, .8), 1 + i * .35, `M0 ${y}H${PW}`, 'butt'); p.line(rgb(206, 166, 128, .5), 1 + i * .2, `M0 ${y + 1.5 + i * .4}H${PW}`, 'butt'); for (let x = (i * 367) % 520; x < PW; x += 520) p.line(rgb(86, 56, 38, .7), 1.6, `M${x} ${y}v${h}`, 'butt'); }
+  g.fillStyle = rgb(226, 240, 246, .16); g.fillRect(240, 512, PW - 240, 124); for (let x = 290; x < PW; x += 210) { p.fill(rgb(255, 255, 255, .13), `M${x + 60} 514h36l-52 122h-36z`); p.box(p.across(x - 6, x + 6, [0, 82, 88, 94], [.4, 164, 170, 174], [1, 70, 76, 82]), x - 6, 500, 12, 148, 2); }
+  p.box(p.down(494, 510, [0, 196, 202, 206], [1, 96, 102, 108]), 236, 494, PW - 236, 15, 6);
+  p.box(p.across(0, 244, [0, 214, 200, 180], [1, 238, 226, 208]), 0, 0, 244, 668); p.box(rgb(176, 160, 138), 236, 0, 10, 668); p.box(rgb(70, 84, 92), 46, 214, 132, 446, 3); p.box(rgb(142, 170, 182), 58, 226, 108, 422, 2); p.fill(rgb(200, 220, 226, .5), 'M58 420L166 270V350L58 500z'); p.box(rgb(60, 60, 62), 200, 250, 16, 40, 5); p.glow(208, 296, 70, 255, 224, 160, .8);
+  if (lamps) drawLamps(g);
+  shrub(g, 372, 592, 1.05, 3); shrub(g, 880, 588, 1.02, 4); shrub(g, 1000, 600, .82, 5); shrub(g, 1960, 590, 1.05, 6); shrub(g, 2700, 590, 1.1, 8);
+  chair(g, 1236, 672, 1.02); chair(g, 1552, 672, 1.02, -1); p.oval(rgb(30, 22, 16, .3), 1394, 742, 96, 11); p.box(rgb(74, 70, 68), 1387, 640, 14, 98, 4); p.oval(rgb(74, 70, 68), 1394, 740, 50, 8); p.oval(rgb(196, 190, 180), 1394, 641, 104, 19); p.oval(rgb(236, 231, 222), 1394, 636, 104, 18); p.box(rgb(190, 214, 214), 1376, 594, 26, 42, 5); p.line(rgb(92, 138, 74), 3, 'M1389 600Q1384 566 1370 552M1389 600Q1394 560 1408 546M1389 600V544'); [[1369, 549], [1409, 543], [1389, 538]].forEach(([x, y]) => { p.oval(rgb(244, 196, 78), x, y, 9); p.oval(rgb(196, 120, 40), x, y, 3.5); });
+  p.box(p.across(2262, 2276, [0, 130, 92, 62], [1, 176, 132, 94]), 2262, 236, 14, 470); p.oval(rgb(70, 74, 78), 2269, 712, 52, 12); p.fill(rgb(232, 222, 202), 'M2269 176L2486 262Q2470 270 2440 262Q2420 282 2378 264Q2330 288 2269 266Q2210 288 2160 264Q2120 282 2098 262Q2066 270 2052 262z'); p.fill(rgb(206, 192, 168), 'M2269 176L2052 262Q2066 270 2098 262Q2120 282 2160 264z'); p.fill(rgb(244, 236, 220), 'M2269 176L2378 264Q2330 288 2269 266z');
+  chair(g, 2150, 676, .96); chair(g, 2410, 676, .96, -1);
+}
+/* On a table in front of the camera, for a single photo that starts at x */
+function drawPlant(g, x = 800) { const p = pen(g); g.save(); g.translate(x + 186, 716); p.oval(rgb(40, 22, 10, .35), 16, 58, 104, 13); [-78, 74, -56, 50, -34, 30, -14, 12].forEach((a, i) => { g.save(); g.rotate(a * Math.PI / 180); const l = 168 + (i * 37) % 62; p.fill(i % 2 ? rgb(66, 122, 70) : rgb(46, 98, 56), `M-6 0Q-25-${l * .5} 0-${l}Q25-${l * .5} 6 0z`); p.line(rgb(122, 170, 104), 2.4, `M0-4Q-2-${l * .5} 0-${l * .94}`); g.restore(); }); p.fill(p.across(-60, 60, [0, 168, 82, 52], [.4, 214, 122, 84], [1, 132, 62, 42]), 'M-56-14H56L42 58H-42z'); p.box(p.across(-62, 62, [0, 182, 94, 62], [.4, 230, 140, 100], [1, 146, 72, 50]), -62, -28, 124, 24, 4); g.restore(); }
+function drawTable(g, x = 800) { const p = pen(g); g.fillStyle = p.down(730, PH, [0, 206, 156, 108], [1, 168, 116, 74]); g.fillRect(x, 734, 1200, PH - 734); p.line(rgb(236, 194, 148), 4, `M${x} 735H${x + 1200}`, 'butt'); p.line(rgb(140, 92, 56, .5), 2, `M${x} 758Q${x + 600} 752 ${x + 1200} 760M${x} 782Q${x + 500} 776 ${x + 1200} 784`); }
+function drawCup(g, x = 800) { const p = pen(g); g.save(); g.translate(x + 1010, 702); p.oval(rgb(40, 22, 10, .35), 10, 62, 92, 11); p.line(rgb(212, 212, 208), 15, 'M62-26q46-6 40 34-8 34-52 34'); p.fill(p.across(-64, 64, [0, 220, 220, 216], [.35, 252, 251, 248], [1, 176, 176, 174]), 'M-64-66H64L55 50Q53 64 38 64H-38Q-53 64-55 50z'); p.oval(rgb(232, 231, 227), 0, -66, 64, 15); p.oval(rgb(92, 54, 34), 0, -63, 55, 11); p.oval(rgb(150, 98, 62), -8, -62, 24, 4.5); g.restore(); }
+/* How bright each part really is, in stops around the middle: the sky and the city are far brighter than the terrace. */
+function drawLight(g) { const v = (e) => { const n = Math.round(128 + e * 24); return rgb(n, n, n); }; g.fillStyle = v(2.5); g.fillRect(0, 0, PW, PH); const q = g.createRadialGradient(...SUN, 20, ...SUN, 380); q.addColorStop(0, v(4.2)); q.addColorStop(1, v(2.5)); g.fillStyle = q; g.fillRect(SUN[0] - 380, SUN[1] - 380, 760, 760); const s = g.createLinearGradient(0, HOR, 0, 650); s.addColorStop(0, v(2.5)); s.addColorStop(1, v(1.7)); g.fillStyle = s; g.fillRect(0, HOR, PW, 260); }
+function drawLamps(g) { const p = pen(g); let wire = 'M244 40', bulbs = []; for (let x = 244; x < PW; x += 426) { wire += `Q${x + 213} ${128} ${x + 426} 40`; for (let k = 1; k < 7; k++) { const t = k / 7; bulbs.push([x + 426 * t, 40 + 176 * t * (1 - t)]); } } p.line(rgb(52, 50, 52), 2.5, wire); bulbs.forEach(([x, y]) => { p.box(rgb(52, 50, 52), x - 4, y, 8, 9, 2); p.glow(x, y + 17, 30, 255, 220, 150, .7); p.oval(rgb(255, 242, 206), x, y + 17, 7.5, 9); }); }
+/* Distances count in 1 / metres, as a lens sees them. Each photo is sharp a little in front of and behind its own distance. */
+const NEAR = 2.5, DEEP = .28, W = 900, H = 600, BLUR = 11;
+const THINGS = [['City', 'far away', 0, (g) => drawFar(g)], ['Table', '2.5 m', .4, (g) => drawMid(g)], ['Plant', '70 cm', 1.43, (g) => drawPlant(g)], ['Mug', '40 cm', 2.5, (g) => { drawTable(g); drawCup(g); }]].map(([name, far, d, paint]) => { const c = sheet(W, H), g = c.getContext('2d', { willReadFrequently: true }); g.setTransform(.75, 0, 0, .75, -600, 0); paint(g); return { name, far, d, c, a: g.getImageData(0, 0, W, H).data, soft: new Map() }; });
+let ends = [2.5, 0], n = 5, see = -1, phase = 'set', timer = 0;
+/* Soft without filters, so it looks the same in every browser: shrink by halves, then grow again */
+function soft(t, r) { r = Math.round(r * 2) / 2; if (r < 1) return t.c; if (t.soft.has(r)) return t.soft.get(r); const steps = Math.max(1, Math.round(Math.log2(r))), k = 2 ** steps, s = []; let c = t.c; for (let i = 0; i < steps; i++) { const o = sheet(Math.ceil(c.width / 2), Math.ceil(c.height / 2)), g = o.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, o.width, o.height); s.push(c); c = o; } for (let i = steps - 1; i >= 0; i--) { const o = sheet(s[i].width, s[i].height), g = o.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, o.width, o.height); c = o; } t.soft.set(r, c); return c; }
+const shots = () => Array.from({ length: n }, (_, i) => mix(ends[0], ends[1], i / (n - 1))), off = (t, f) => Math.max(0, Math.abs(t.d - f) - .1) * BLUR, best = (t) => shots().reduce((a, f, i, all) => (Math.abs(f - t.d) < Math.abs(all[a] - t.d) ? i : a), 0), isSoft = (t) => Math.abs(shots()[best(t)] - t.d) > DEEP + .001;
+function paint(c, f) { const fs = shots(), h = c === $('#pic') ? (innerWidth < 640 ? 570 : 495) : 600, k = c.width / W; c.height = Math.round(h * k); const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; THINGS.forEach((t) => { const r = f === null ? off(t, fs[best(t)]) : off(t, f); g.drawImage(soft(t, r), 0, 600 - h, W, h, 0, 0, c.width, c.height); }); }
+const x = (d) => (1 - d / NEAR) * 100, metres = (d) => (d < .06 ? 'far away' : d > 1.02 ? `${Math.round(100 / d)} cm` : `${(1 / d).toFixed(1)} m`);
+function draw() {
+  const fs = shots(), busy = phase === 'busy'; if (see >= n) see = -1; $('#pic').width = 1200; paint($('#pic'), see < 0 ? null : fs[see]); $('#tag').textContent = see < 0 ? 'Merged' : `Photo ${see + 1} of ${n}`; $('#merged').hidden = see < 0 || busy;
+  const film = $('#film'); if (film.children.length !== n) { film.innerHTML = fs.map((_, i) => `<li><button class="see" type="button" aria-label="Show photo ${i + 1}"><canvas width="240" height="160"></canvas></button></li>`).join(''); $$('.see', film).forEach((b, i) => { b.onclick = () => { if (phase === 'busy') return; see = see === i ? -1 : i; draw(); }; }); }
+  $$('.see').forEach((b, i) => { const c = $('canvas', b), key = fs[i].toFixed(3); if (c.dataset.k !== key) { c.dataset.k = key; paint(c, fs[i]); } b.setAttribute('aria-pressed', see === i); });
+  const w = DEEP / NEAR * 200; $('#bars').innerHTML = fs.map((f, i) => { const a = Math.max(-2, x(f) - w / 2), b = Math.min(102, x(f) + w / 2); return `<div class="dist__shot ${see === i ? 'is-now' : ''}" style="left:${a}%;width:${b - a}%"></div>`; }).join('');
+  [0, 1].forEach((i) => { const g = $(`#g${i}`); g.style.left = `calc(${x(ends[i])}% + ${i ? 10 : -10}px)`; g.setAttribute('aria-valuenow', Math.round(x(ends[i]))); g.setAttribute('aria-valuetext', metres(ends[i])); g.disabled = busy; });
+  $('#things').innerHTML = THINGS.map((t) => `<div class="thing ${isSoft(t) ? 'is-soft' : ''}" style="left:${x(t.d)}%"><span>${t.name}</span><small>${isSoft(t) ? 'blurred' : t.far}</small></div>`).join('');
+  const bad = THINGS.filter(isSoft).map((t) => t.name.toLowerCase()), note = busy ? `Hold still. Photo ${see + 1} of ${n}` : phase === 'done' ? `Saved ${n} photos and the merged one.` : bad.length ? `The ${bad.join(' and the ')} will be blurred.` : 'Sharp from the mug to the city.'; if ($('#note').textContent !== note) $('#note').textContent = note; $('#auto').hidden = busy || phase === 'done' || !bad.length;
+  const b = $('#shoot'), t = phase === 'done' ? 'Take again' : `Take ${n} photos`; if (b.textContent !== t) b.textContent = t; b.setAttribute('aria-busy', busy); if (document.activeElement !== $('#n')) $('#n').value = n; $('#n').disabled = busy;
+}
+const change = () => { if (phase === 'done') phase = 'set'; draw(); };
+$('#n').addEventListener('input', () => { const v = Math.round(+$('#n').value); if (v >= 2 && v <= 9 && v !== n) { n = v; see = -1; change(); } }); $('#n').addEventListener('blur', () => { $('#n').value = n; });
+$('#auto').onclick = () => { ends = [2.5, 0]; n = 5; see = -1; change(); $('#shoot').focus(); }; $('#merged').onclick = () => { see = -1; draw(); };
+[0, 1].forEach((i) => { const g = $(`#g${i}`); let on = false; const to = (d) => { ends[i] = i ? clamp(d, 0, ends[0] - .3) : clamp(d, ends[1] + .3, NEAR); see = i ? n - 1 : 0; change(); }; g.onpointerdown = (e) => { on = true; g.setPointerCapture(e.pointerId); }; g.onpointermove = (e) => { if (on) { const r = $('#dist').getBoundingClientRect(); let d = (1 - (e.clientX - r.left + (i ? -10 : 10)) / r.width) * NEAR; const near = THINGS.find((t) => Math.abs(t.d - d) < .05); to(near ? near.d : d); } }; g.onpointerup = g.onpointercancel = () => { if (on) { on = false; see = -1; draw(); } }; g.onkeydown = (e) => { const s = { ArrowRight: -.1, ArrowUp: -.1, ArrowLeft: .1, ArrowDown: .1, Home: 9, End: -9 }[e.key]; if (s) { e.preventDefault(); to(ends[i] + s); } }; g.onblur = () => { if (phase !== 'busy') { see = -1; draw(); } }; });
+/* Press something in the picture: the photo in which it is sharpest */
+$('#view').onclick = (e) => { if (phase === 'busy') return; const r = $('#pic').getBoundingClientRect(), h = innerWidth < 640 ? 570 : 495, px = Math.floor((e.clientX - r.left) / r.width * W), py = Math.floor((e.clientY - r.top) / r.height * h + 600 - h), t = [...THINGS].reverse().find((q) => q.a[(py * W + px) * 4 + 3] > 128); if (t) { const b = best(t); see = see === b ? -1 : b; draw(); } };
+$('#shoot').onclick = () => { if (phase === 'busy') return; phase = 'busy'; let i = 0; const next = () => { if (i === n) { phase = 'done'; see = -1; draw(); return; } see = i++; draw(); timer = setTimeout(next, 360); }; next(); };
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (phase === 'busy') { clearTimeout(timer); phase = 'set'; } see = -1; draw(); });
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'one-photo') see = 0; if (s === 'too-few') n = 3; if (s === 'only-the-near-part') ends = [2.5, 1.3]; if (s === 'taken') phase = 'done'; draw(); }); let slim = innerWidth < 640; addEventListener('resize', () => { if (slim !== innerWidth < 640) { slim = !slim; draw(); } });
+</script>
+
+</body>
+</html>

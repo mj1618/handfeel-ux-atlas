@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Award entry form: category, story, files and fee</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .demo h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .demo h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .demo p { margin: 0; } .lead { color: var(--text-muted); }
+  .wc { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .wc.is-over { color: var(--bad); font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-4) var(--sp-4) var(--sp-8); gap: var(--sp-5); } .demo h1 { font-size: var(--fs-20); line-height: 28px; } }
+
+  /* this option */
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-12); align-items: start; } .form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-10); } .part { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); border: 0; margin: 0; padding: 0; min-width: 0; }
+  .cat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); } .part .ui-textarea { min-height: 108px; } .labr { display: flex; justify-content: space-between; gap: var(--sp-3); align-items: baseline; } .labr .ui-label { margin: 0; }
+  .sum { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); } .fee { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .todo { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-1); } .todo button, .todo span { display: flex; gap: var(--sp-2); align-items: center; min-height: 28px; } .todo .ui-icon { flex: none; } .todo .ok { color: var(--text-muted); }
+  .files { list-style: none; margin: 0; padding: 0; } .files li { display: flex; align-items: center; gap: var(--sp-3); min-height: 48px; border-bottom: 1px solid var(--line); } .files .ui-two { flex: 1; min-width: 0; } .done { max-width: 560px; display: grid; gap: var(--sp-4); }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .cat { grid-template-columns: minmax(0, 1fr); } .sum { position: static; border-top: 1px solid var(--line); padding-top: var(--sp-5); } .part .ui-textarea { min-height: 148px; } .sum .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="demo" id="page"></main>
+<dialog class="ui-dialog ui-dialog--sm" id="sure"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sure-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p id="sure-p"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not yet</button><button class="ui-btn ui-btn--primary" data-ui-close="yes" id="sure-b"></button></div></dialog>
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  const count = (t) => (t.trim().match(/\S+/g) ?? []).length, some = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+  /* this option */
+  /* Each category asks its own first question. The other two are the same, so a story can be used again. */
+  const CATS = [{ k: 'shop', name: 'Shop of the year', who: 'Shops with a counter, up to 50 staff', q: 'What makes people come back to your shop?' }, { k: 'online', name: 'Online shop of the year', who: 'At least half of sales online', q: 'What does your online shop do better than others?' }, { k: 'team', name: 'Best place to work', who: 'Any business with 5 staff or more', q: 'What do you do for the people who work with you?' }, { k: 'new', name: 'Newcomer of the year', who: 'Opened after 1 January 2025', q: 'What did you start, and why?' }];
+  const LIMIT = 150, FULL = 240, EARLY = 180, MEMBER = 60; let S = { cat: 'shop', a: ['', '', ''], files: [], member: false, pay: 'card', name: 'Harrow Street Goods' }, tried = false, uid = 0, sent = false;
+  const fee = () => EARLY - (S.member ? MEMBER : 0), cat = () => CATS.find((c) => c.k === S.cat), qs = () => [cat()?.q ?? 'What makes you stand out?', 'What changed in 2026? Name one result with a figure.', 'What would you do with the prize?'];
+  const checks = () => [{ id: 'name', ok: S.name.trim(), t: 'Name of the business', why: 'Write the name as it should stand on the certificate' }, { id: 'cat', ok: S.cat, t: 'Category', why: 'Choose one category' }, ...S.a.map((t, i) => ({ id: `a${i}`, ok: count(t) > 0 && count(t) <= LIMIT, t: ['Your story', 'A result from 2026', 'The prize'][i], why: count(t) > LIMIT ? `Cut ${some(count(t) - LIMIT, 'word')}` : 'Write a few sentences' })), { id: 'file', ok: S.files.some((f) => !f.bad), t: 'At least one photo', why: 'Add one photo judges may see' }];
+  function draw() {
+    if (sent) { $('#page').innerHTML = `<div class="done"><h1 tabindex="-1">Your entry is in</h1><p>${esc(S.name)} is entered for <b>${cat().name}</b>. We sent a ${S.pay === 'card' ? 'receipt' : 'bill'} for $${fee()} to office@harrow.example.</p><p>You can change it until Friday 29 January. Judges vote in February, and finalists hear from us on 8 March.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" data-g="again">Enter another category</button><button class="ui-btn" data-g="edit">Change this entry</button></div><p class="ui-small ui-muted">Your story and files are copied to the next entry. Only the first question is new.</p></div>`; return; }
+    $('#page').innerHTML = `<header class="ui-stack ui-stack--sm"><h1>Enter the Harbour Business Awards</h1><p class="lead">Entries close on Friday 29 January at 5 pm. <span id="saved" role="status">Saved as you go.</span></p></header><form class="cols" novalidate><div class="form">
+      <fieldset class="part"><h2>1. Category</h2><div class="cat" id="cat" role="radiogroup" aria-label="Category" tabindex="-1">${CATS.map((c) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="cat" value="${c.k}"${S.cat === c.k ? ' checked' : ''}><span class="ui-choice__text"><b>${c.name}</b><span class="ui-small ui-muted">${c.who}</span></span></label>`).join('')}</div><p class="ui-error" data-e="cat" hidden></p>
+        <div class="ui-field"><label class="ui-label" for="name">Business name</label><input class="ui-input" id="name" value="${esc(S.name)}" maxlength="80"><p class="ui-error" data-e="name" hidden></p></div></fieldset>
+      <fieldset class="part"><h2>2. Your story</h2>${[0, 1, 2].map((i) => `<div class="ui-field"><div class="labr"><label class="ui-label" for="a${i}" data-q="${i}"></label><span class="wc" id="w${i}"></span></div><textarea class="ui-textarea" id="a${i}" aria-describedby="w${i}">${esc(S.a[i])}</textarea><p class="ui-error" data-e="a${i}" hidden></p></div>`).join('')}</fieldset>
+      <fieldset class="part"><h2>3. Photos and papers</h2><label class="ui-drop ui-drop--sm" id="drop"><i data-ui-icon="upload"></i><b>Drop files here</b><span>or choose them. Up to 5, JPG, PNG or PDF, 10 MB each</span><input type="file" id="file" multiple aria-label="Choose files"></label><ul class="files" id="files"></ul><p class="ui-error" data-e="file" hidden></p></fieldset>
+      <fieldset class="part"><h2>4. Fee</h2><label class="ui-choice"><input class="ui-check" type="checkbox" id="mem"${S.member ? ' checked' : ''}><span class="ui-choice__text"><span>We are a member of the forum</span><span class="ui-small ui-muted">$${MEMBER} less</span></span></label><div class="ui-choices" role="radiogroup" aria-label="How to pay"><label class="ui-choice"><input class="ui-radio" type="radio" name="pay" value="card"${S.pay === 'card' ? ' checked' : ''}><span>Pay by card</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="pay" value="bill"${S.pay === 'bill' ? ' checked' : ''}><span>Send us a bill, due in 14 days</span></label></div></fieldset></div>
+      <aside class="sum" aria-label="Your entry"><div><p class="fee" id="fee"></p><p class="ui-small ui-muted">Until 15 January, then $<span id="full"></span>. Tax included.</p></div><ul class="todo" id="todo"></ul><button class="ui-btn ui-btn--primary ui-btn--lg" id="send"></button></aside></form>`;
+    files(); live();
+  }
+  function live() {
+    qs().forEach((q, i) => { const l = $(`[data-q="${i}"]`); if (l.textContent !== q) l.textContent = q; const n = count(S.a[i]), w = $(`#w${i}`); w.textContent = n > LIMIT ? `${n - LIMIT} too many` : `${n} of ${LIMIT} words`; w.classList.toggle('is-over', n > LIMIT); });
+    $('#fee').textContent = `$${fee()}`; $('#full').textContent = FULL - (S.member ? MEMBER : 0); $('#send').textContent = S.pay === 'card' ? `Pay $${fee()} and send` : 'Send entry';
+    const c = checks(), h = c.map((x) => (x.ok ? `<li><span class="ok">${ui.icon('check', 'sm')}${x.t}</span></li>` : `<li><button class="ui-link" type="button" data-to="${x.id}">${x.t}</button></li>`)).join(''); if ($('#todo').dataset.h !== h) $('#todo').innerHTML = $('#todo').dataset.h = h;
+    if (tried) c.forEach((x) => err(x)); c.filter((x) => /^a/.test(x.id) && count(S.a[+x.id[1]]) > LIMIT).forEach(err);
+  }
+  const err = (x) => { const e = $(`[data-e="${x.id}"]`), f = $(`#${x.id}`); if (e.hidden !== !!x.ok) e.hidden = !!x.ok; if (!x.ok) { const h = `${ui.icon('alert', 'sm')}<span>${x.why}</span>`; if (e.dataset.h !== x.why) { e.innerHTML = h; e.dataset.h = x.why; } } if (f.matches('.ui-input,.ui-textarea')) { if (x.ok) f.removeAttribute('aria-invalid'); else f.setAttribute('aria-invalid', 'true'); } };
+  const files = () => { $('#files').innerHTML = S.files.map((f) => `<li>${ui.icon(/pdf$/i.test(f.name) ? 'file' : 'image')}<span class="ui-two"><span>${esc(f.name)}</span><small${f.bad ? ' style="color:var(--bad)"' : ''}>${f.bad ?? `${f.mb.toFixed(1)} MB`}</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-rm="${f.id}" aria-label="Remove ${esc(f.name)}">${ui.icon('x', 'sm')}</button></li>`).join(''); };
+  let t; const save = () => { live(); clearTimeout(t); t = setTimeout(() => { if ($('#saved')) $('#saved').textContent = 'Saved just now.'; }, 700); };
+  const page = $('#page');
+  page.addEventListener('input', (e) => { const m = /^a(\d)$/.exec(e.target.id); if (m) S.a[m[1]] = e.target.value; else if (e.target.id === 'name') S.name = e.target.value; else return; save(); });
+  page.addEventListener('change', (e) => { const x = e.target; if (x.name === 'cat') S.cat = x.value; if (x.name === 'pay') S.pay = x.value; if (x.id === 'mem') S.member = x.checked; if (x.type !== 'file' && !sent) save(); });
+  page.addEventListener('ui:files', (e) => { for (const f of e.detail.files) { const good = S.files.filter((q) => !q.bad).length, mb = Math.max(.1, f.size / 1048576); S.files.push({ id: ++uid, name: f.name, mb, bad: !/\.(jpe?g|png|pdf)$/i.test(f.name) ? 'Only JPG, PNG or PDF. Not added' : mb > 10 ? `${mb.toFixed(0)} MB is too large. Not added` : good >= 5 ? 'Five files at most. Not added' : undefined }); } files(); save(); });
+  page.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.rm) { const i = S.files.findIndex((f) => f.id === +b.dataset.rm), f = S.files.splice(i, 1)[0]; files(); save(); ($$('[data-rm]')[Math.min(i, S.files.length - 1)] ?? $('#file')).focus(); ui.toast(`${f.name} removed`, { action: 'Undo', onAction: () => { S.files.splice(i, 0, f); files(); save(); } }); } if (b.dataset.to) to(b.dataset.to);
+    if (b.dataset.g === 'edit') { sent = false; draw(); $('h1').tabIndex = -1; $('h1').focus(); } if (b.dataset.g === 'again') { sent = tried = false; S.cat = ''; S.a[0] = ''; draw(); $('[name=cat]').focus(); } });
+  const to = (id) => { const el = id === 'cat' ? $('[name=cat]') : $(`#${id}`); el.focus({ preventScroll: true }); (el.closest('.ui-field') ?? el.closest('.part')).scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  page.addEventListener('submit', (e) => { e.preventDefault(); tried = true; live(); const bad = checks().find((x) => !x.ok); if (bad) return to(bad.id); $('#sure-t').textContent = S.pay === 'card' ? `Pay $${fee()} and send?` : 'Send this entry?'; $('#sure-p').textContent = `${S.name} for ${cat().name}. The fee is not paid back, but you can change the entry until 29 January.`; $('#sure-b').textContent = S.pay === 'card' ? `Pay $${fee()}` : 'Send entry'; ui.open('sure', $('#send')); });
+  $('#sure').addEventListener('close', () => { if ($('#sure').returnValue !== 'yes') return; $('#sure').returnValue = ''; sent = true; draw(); scrollTo(0, 0); setTimeout(() => $('h1').focus()); });
+  document.addEventListener('ui:state', () => { const s = ui.state, story = ['People come back because we remember what they bought. Every sale goes on a card with the customer’s name, and when a plate breaks three years later we know which one it was. We repair what we sell, and on Thursdays the back room is open for anybody who wants to learn how.', 'We counted our stock every week instead of once a year. It took one hour a week, and the stock on record was right for 97% of products, up from 81%.', ''];
+    if (s !== 'start') { S.a = story; S.files = [{ id: ++uid, name: 'shop-front-december.jpg', mb: 3.2 }]; } else { S.cat = ''; S.name = ''; } if (s === 'problems') { S.a[1] = `${story[1]} ${story[0]} ${story[0]} ${story[1]}`; S.files = [{ id: ++uid, name: 'film-of-the-shop.mov', mb: 84, bad: 'Only JPG, PNG or PDF. Not added' }]; tried = true; } if (s === 'sent') { S.a[2] = 'A second bench.'; sent = true; }
+    if (s === 'closed') { $('#page').innerHTML = '<div class="done"><h1>Entries for 2027 are closed</h1><p>The last day was Friday 29 January. Winners are named on 22 April. Entries for 2028 open on 1 October.</p><div><button class="ui-btn ui-btn--primary" id="tell">Tell me when entries open</button></div></div>'; $('#tell').onclick = (e) => { e.target.className = 'ui-btn ui-btn--done'; e.target.innerHTML = `${ui.icon('check')}We will write to office@harrow.example`; e.target.setAttribute('aria-disabled', 'true'); }; return; } draw(); });
+</script>
+</body>
+</html>

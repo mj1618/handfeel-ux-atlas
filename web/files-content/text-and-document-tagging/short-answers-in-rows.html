@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survey answers in rows, with suggested themes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { margin: 0; background: var(--surface); }
+  .app { display: grid; grid-template-columns: minmax(0, 1fr) 300px; height: 100vh; min-height: 620px; }
+  .main { overflow-y: auto; padding: 24px 28px 80px; } .main h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); text-wrap: balance; }
+  .top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 16px 0 8px; }
+  .rows { margin: 0; padding: 0; list-style: none; }
+  .r { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 260px); gap: 6px 20px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--line); cursor: pointer; min-height: 44px; box-sizing: border-box; } .r:hover { background: var(--wash-1); }
+  .r.is-on { background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); border-radius: var(--r-md); border-top-color: transparent; } .r.is-on + .r { border-top-color: transparent; }
+  .a { min-height: 24px; padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-size: 15px; line-height: 22px; text-align: left; cursor: pointer; outline: none; }
+  .ts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .tk { padding: 2px 8px; border-radius: var(--r-sm); background: var(--wash-2); font-size: var(--fs-13); line-height: 20px; } .tk.is-sug { background: none; box-shadow: inset 0 0 0 1px transparent; border: 1px dashed var(--line-field); padding: 1px 7px; } .tk.is-none { background: none; color: var(--text-muted); padding-inline: 0; }
+  .side { border-left: 1px solid var(--line); padding: 24px 20px; overflow-y: auto; } .side h2 { margin: 0 0 4px; font-size: var(--fs-16); line-height: var(--lh-16); } .side .ui-small { margin: 0 0 12px; }
+  .codes { display: grid; gap: 2px; } .c { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 0 8px; align-items: center; min-height: 40px; padding: 4px 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .c:hover { background: var(--wash-1); } .c[aria-pressed=true] { background: var(--primary); color: var(--on-primary); } .c[aria-pressed=true] .ui-kbd, .c[aria-pressed=true] em { color: inherit; border-color: currentColor; background: none; } .c em { font-style: normal; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .yes { margin-left: auto; } .in { grid-column: 1 / -1; display: none; }
+  @media (max-width: 859px) { .app { display: block; height: auto; min-height: 0; } .side { display: none; } .main { padding: 16px 16px 80px; } .main h1 { font-size: 20px; line-height: 26px; } .top .ui-btn, .top .ui-segment { width: 100%; } .top .ui-segment { display: flex; } .top .ui-segment button { flex: 1; } .r { grid-template-columns: minmax(0, 1fr); margin-inline: -8px; padding: 12px 8px; } .is-on .in { display: block; } .in .codes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; } .in .c { display: block; border: 1px solid var(--line-press); background: var(--surface); min-height: 44px; padding: 4px 12px; } .in .c[aria-pressed=true] { background: var(--primary); } .in .c .ui-kbd, .in .c em { display: none; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <main class="main"><h1>What went wrong with your delivery?</h1>
+    <div class="top"><span class="ui-segment" role="group" aria-label="Show" id="show"><button aria-pressed="true" data-value="all">All 24</button><button aria-pressed="false" data-value="todo">To do</button><button aria-pressed="false" data-value="unsure" hidden>Not sure</button></span><button class="ui-btn ui-btn--primary" id="suggest"><i data-ui-icon="sparkle"></i><span></span></button></div>
+    <ul class="rows" id="rows"></ul></main>
+  <aside class="side"><h2>Themes for the marked answer</h2><p class="ui-small ui-muted">Press a theme or its number.</p><div class="codes" id="codes"></div></aside>
+</div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const CODES = ['Came late', 'No news in between', 'Time window too long', 'Damaged', 'Parts missing', 'Hard to reach anyone', 'Delivery cost', 'Nothing went wrong'];
+/* answer, themes a person gave, what the machine suggests, and whether it is unsure */
+const A = [
+  ['Two weeks late and nobody called me.', '12'], ['Came with a big scratch on the top.', '4'], ['nothing, all good', '8'], ['Had to wait at home the whole day, came at 7 in the evening.', '3'], ['Screws were missing', '5'], ['Too expensive for what it is', '7'], ['late', '1'], ['I called four times and nobody picked up.', '6'],
+  ['It said Tuesday, it came on Friday.', '', '1'], ['One leg was broken and one was missing!', '', '45'], ['Great, really on time again. Not.', '', '8', 1], ['The driver could not find the house and just left.', '', '1', 1], ['No message, no call, nothing. I only got it because my neighbour was at home.', '', '2'], ['$89 for a delivery that is five days late?', '', '17'], ['Box was wet and the drawer does not close any more', '', '4'], ['Everything was fine, thank you', '', '8'], ['8 am to 6 pm is not a time window, that is a day.', '', '3'], ['Your chat is always offline.', '', '6'], ['the mirror was in pieces', '', '4'], ['They sent the wrong colour.', '', '4', 1], ['I waited three weeks for the missing shelf and wrote five emails.', '', '56'], ['came later than promised, but the people were nice', '', '1'], ['Paid for the second floor and they left it at the front door.', '', '7', 1], ['No complaints', '', '8'],
+].map(([t, c, s = '', u], i) => ({ i, t, c: [...c].map((x) => x - 1), s: [...s].map((x) => x - 1), u: !!u }));
+let on = 8, seen = false, show = 'all';
+const accept = (r) => { r.c = [...r.s]; r.ok = true; };
+if (['suggested', 'unsure'].includes(ui.state)) seen = true; if (ui.state === 'unsure') { show = 'unsure'; on = 10; } if (ui.state === 'done') { A.forEach((r) => r.c.length || accept(r)); on = 0; }
+const todo = () => A.filter((r) => !r.c.length), list = () => A.filter((r) => show === 'all' || r.i === on || (!r.c.length && (show === 'todo' || r.u)));
+const chips = () => CODES.map((c, i) => `<button class="c" type="button" data-c="${i}" aria-pressed="${A[on].c.includes(i)}"><kbd class="ui-kbd">${i + 1}</kbd><span>${c}</span><em>${A.filter((r) => r.c.includes(i)).length}</em></button>`).join('');
+function row(r) {
+  const sug = seen && !r.c.length, me = r.i === on; return `<li class="r${me ? ' is-on' : ''}" data-i="${r.i}"><button class="a" type="button" tabindex="${me ? 0 : -1}" aria-current="${me}">${esc(r.t)}</button><div class="ts">${r.c.length ? r.c.map((c) => `<span class="tk">${CODES[c]}</span>`).join('') : sug ? `${r.s.map((c) => `<span class="tk is-sug">${CODES[c]}?</span>`).join('')}${r.u && !me ? '<span class="ui-small ui-muted">Not sure</span>' : ''}${me ? '<button class="ui-btn ui-btn--sm yes" type="button" data-yes>Accept</button>' : ''}` : '<span class="tk is-none">To do</span>'}</div><div class="in">${me ? `<div class="codes">${chips()}</div>` : ''}</li>`;
+}
+function draw(focus) {
+  const n = todo().length, sure = todo().filter((r) => !r.u).length, l = list(); $('#rows').innerHTML = l.map(row).join(''); $('#codes').innerHTML = chips();
+  $$('#show button').forEach((b) => { b.setAttribute('aria-pressed', b.dataset.value === show); }); $('#show [data-value=todo]').textContent = `To do ${n}`; const u = $('#show [data-value=unsure]'), k = todo().filter((r) => r.u).length; u.hidden = !seen; u.textContent = `Not sure ${k}`;
+  const b = $('#suggest'); b.hidden = !n || (seen && !sure); $('span', b).textContent = seen ? `Accept the ${sure} sure ones` : `Suggest themes for ${n}`;
+  if (focus) { const e = $('.is-on .a'); e?.focus({ preventScroll: true }); $('.is-on')?.scrollIntoView({ block: 'nearest' }); }
+}
+const to = (i) => { on = i; draw(true); };
+function step(d) { const l = list(), k = l.findIndex((r) => r.i === on) + d; if (l[k]) to(l[k].i); }
+/* the next one that has no theme yet, else stay */
+const next = () => { const l = todo().filter((r) => show !== 'unsure' || r.u), n = l.find((r) => r.i > on) ?? l[0]; if (n) to(n.i); else { show = 'all'; draw(true); ui.say('Every answer has a theme'); ui.toast('Every answer has a theme', { kind: 'good' }); } };
+function toggle(c) { const r = A[on]; r.c = r.c.includes(c) ? r.c.filter((x) => x !== c) : [...r.c, c].sort(); const a = document.activeElement?.closest?.('[data-c]')?.dataset.c, side = document.activeElement?.closest?.('#codes'); draw(a === undefined); if (a !== undefined) $(`${side ? '#codes' : '#rows'} [data-c="${a}"]`)?.focus({ preventScroll: true }); ui.say(r.c.map((x) => CODES[x]).join(', ') || 'No theme'); }
+const enter = () => { const r = A[on]; if (!r.c.length && seen) accept(r); if (A[on].c.length) next(); };
+document.addEventListener('click', (e) => { const c = e.target.closest('[data-c]'); if (c) return toggle(+c.dataset.c); if (e.target.closest('[data-yes]')) return enter(); const r = e.target.closest('.r'); if (r && +r.dataset.i !== on) to(+r.dataset.i); });
+document.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; const a = document.activeElement, free = a === document.body || a.closest('.rows') || a.closest('#codes'); if (/^[1-8]$/.test(e.key) && !e.repeat) { e.preventDefault(); toggle(e.key - 1); } else if (free && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); step(e.key === 'ArrowDown' ? 1 : -1); } else if (e.key === 'Enter' && a.matches('.a')) { e.preventDefault(); if (!e.repeat) enter(); } });
+$('#show').addEventListener('ui:change', (e) => { show = e.detail.value; const l = A.filter((r) => show === 'all' || (!r.c.length && (show === 'todo' || r.u))); if (l.length && !l.some((r) => r.i === on)) on = l[0].i; draw(); });
+$('#suggest').onclick = (e) => { const b = $('#suggest'); if (!seen) { b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); seen = true; draw(); ui.settle(b); ui.say('Suggestions are in the list'); }, 900); return; }
+  const l = todo().filter((r) => !r.u); l.forEach(accept); show = 'unsure'; const first = todo()[0]; if (first) on = first.i; else show = 'all'; draw(true); ui.toast(`${l.length} answers accepted`, { action: 'Undo', onAction() { l.forEach((r) => { r.c = []; }); show = 'all'; draw(true); } }); };
+draw();
+</script>
+</body>
+</html>

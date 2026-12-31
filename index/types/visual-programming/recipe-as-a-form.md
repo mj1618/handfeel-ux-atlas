@@ -76,3 +76,4 @@ The result comes first, then Earlier, then the form. The button sticks to the bo
 - [Node graph for AI media](https://mj1618.github.io/handfeel-ux-atlas/index/types/visual-programming/ai-media-node-graph.md): Boxes for photo, model and words, joined by lines. Each shows its picture; run again what changed.
 - [AI generators](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md): Make a few choices and get ideas, or a finished text, picture, recording or set of slides.
 - [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
+- Alternative to [Reusable sub-flow on its own page](https://mj1618.github.io/handfeel-ux-atlas/index/types/large-flowchart-tools/reusable-sub-flow.md) in Keeping a large flowchart readable: Steps that occur in several charts become one box. Open it to change them everywhere.

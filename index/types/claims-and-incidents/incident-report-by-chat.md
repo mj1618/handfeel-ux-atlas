@@ -73,9 +73,12 @@ The report folds into one line at the top, "Your report, 3 of 6 answers", and op
 
 - phone: The same, or in the messaging app the team already uses.
 - voice: Say the sentence. It repeats what it understood and asks for the rest.
+- Equivalent to [Adverse event report](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinical-trials/adverse-event-report.md) in Clinical trial forms: What happened, how bad, and could the study drug be the cause; serious ones show a 24 hour limit.
 
 ## Also consider
 
 - [Quick incident report, details later](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/quick-incident-report.md): Three answers send the report; people, photos and witness words are added afterwards.
 - [Insurance claim, step by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/insurance-claim-step-by-step.md): First asks if everyone is safe, then one short question per screen, up to a claim number.
 - [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- Alternative to [Work injury report form](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-injury-and-return-to-work/injury-report-form.md) in Work injury and return to work: Five short answers on one page. The claim number and a contact come back to the same screen.
+- Alternative to [Report an injury by phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-injury-and-return-to-work/report-by-phone.md) in Work injury and return to work: The number to call, your answers ready to read out, and a place for the claim number.
