@@ -3,7 +3,7 @@
 
 Press Summarize and it opens in a panel beside the text, short or detailed.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Mail, documents, channels and pages, where only some readers want a summary.
@@ -89,3 +89,4 @@ The panel is a sheet from the bottom, three quarters high. A source puts the she
 - [Summarize selected text](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries/summary-of-a-selection.md): Mark a passage, press Summarize, and the short version stands beside it.
 - [Properties and side panels](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md): Change the details of what is selected while you see the result.
 - [Answer with citations](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
+- Alternative to [Summary from a link or video](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries/summary-from-a-link.md): Paste an address. Points come back, each with its minute in the video or its place in the page.

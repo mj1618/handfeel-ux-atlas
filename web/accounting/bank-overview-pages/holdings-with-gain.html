@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investments with gain and share</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  body { background: var(--surface); }
+  .ui-navbar { padding-inline: var(--sp-8); } .ui-navbar__brand { white-space: nowrap; }
+  .page { max-width: 1280px; width: 100%; margin-inline: auto; gap: var(--sp-6); } .page > * { min-width: 0; }
+  h1, h2, p { margin: 0; } [tabindex="-1"]:focus { outline: 0; }
+  /* this option */
+  .only, .two small.only { display: none; }
+  .page { max-width: 1120px; }
+  .top { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 2fr); gap: var(--sp-10); align-items: start; } .top > * { min-width: 0; }
+  .big { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.02em; } .top dl { margin: var(--sp-4) 0 0; }
+  .past { display: grid; gap: var(--sp-2); } .past .ui-segment { justify-self: end; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+  .share { display: grid; grid-template-columns: minmax(40px, 1fr) 52px; align-items: center; gap: var(--sp-2); } .share i { display: block; height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; } .share i::after { content: ""; display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--accent); border-radius: 3px; } .share span { text-align: right; }
+  table .open { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; min-height: 24px; overflow-wrap: anywhere; } tr[data-id] { cursor: pointer; } tr[data-id]:hover .open { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-press); }
+  .two { display: block; white-space: normal; } .two small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } td.is-num .two { white-space: nowrap; } .two small.only { display: none; }
+  .grp td { padding-top: var(--sp-5); font-weight: var(--fw-strong); border-bottom: 1px solid var(--line-press); } .grp td .n { font-weight: var(--fw-regular); color: var(--text-muted); }
+  tfoot td { font-weight: var(--fw-strong); border-top: 1px solid var(--text); } .w-share { width: 200px; } .old { color: var(--warn); }
+  .ui-dialog__body h3 { margin: var(--sp-5) 0 var(--sp-2); font-size: var(--fs-14); }
+  @media (max-width: 860px) { .top { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .past .ui-segment { justify-self: start; } }
+  @media (max-width: 760px) { .w-share, .hide { display: none; } .ui-table td, .ui-table th { padding-inline: 0 var(--sp-3); } .ui-table :is(td, th):last-child { padding-right: 0; } .only { display: inline; } .two small.only { display: block; } .ui-segment { max-width: 100%; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#page"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">P</span>Priya, personal</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x">Home</a><a class="ui-tab" href="#x">Payments</a><a class="ui-tab" href="#x">Cards</a><a class="ui-tab" href="#page" aria-current="page">Investments</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--3">PN</span><span>Priya</span></span></div></header>
+<div class="ui-topbar"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" style="margin-inline:8px 6px">P</span><span class="ui-truncate">Priya, personal</span><span class="ui-avatar ui-avatar--sm ui-avatar--3" style="margin-right:8px">PN</span></div>
+<main class="ui-page page" id="page">
+  <h1 class="ui-sr" id="h" tabindex="-1">Investments</h1>
+  <div id="some" class="ui-stack ui-stack--lg">
+    <section class="top"><div><p class="ui-muted">Investments</p><p class="big" id="total"></p><p id="gain"></p><p class="ui-small ui-muted" id="when"></p></div>
+      <div class="past"><span class="ui-segment" role="group" aria-label="How far back" id="span"><button type="button" aria-pressed="false" data-value="6">6 months</button><button type="button" aria-pressed="true" data-value="12">1 year</button><button type="button" aria-pressed="false" data-value="24">2 years</button></span><figure class="ui-chart" id="c"></figure></div></section>
+    <section class="ui-stack"><div class="bar"><h2 class="ui-title" id="t-h">What you hold</h2><span class="ui-segment" role="group" aria-label="Group" id="by"><button type="button" aria-pressed="true" data-value="holding">By holding</button><button type="button" aria-pressed="false" data-value="kind">By kind</button><button type="button" aria-pressed="false" data-value="account">By account</button></span></div>
+      <table class="ui-table" id="t"></table></section>
+  </div>
+  <div id="none" hidden><div class="ui-empty"><i data-ui-art="money"></i><h3>No investments yet</h3><p>Funds, shares and term deposits show here with what you paid, what they are worth and their share of the whole.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" id="add">Add an account</button></div></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="one-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="one-b"></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), E = ui.escape, M = n => ui.money(n), N = n => ui.money(n, ''), c2 = n => Math.round(n * 100) / 100;
+const plus = n => (n > 0 ? '+' : '') + M(n), pct = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(1) + '%';
+const ACC = { inv: 'Harbour Invest, ending 7714', kids: 'For Asha and Dev, ending 7802', td: 'Term deposit, ending 3350' };
+/* name, kind, units, price today, paid out so far; lots: account, date, units, price paid */
+const H = [
+  { id: 'au', n: 'Australian shares index fund', k: 'Shares and share funds', p: 98.4, out: 2184.6, lots: [['inv', '14 Mar 2023', 260, 82.1], ['inv', '2 Sep 2024', 110, 91.35], ['kids', '10 Feb 2025', 50, 93.2]] },
+  { id: 'gl', n: 'Global shares index fund', k: 'Shares and share funds', p: 132.15, out: 902.4, lots: [['inv', '14 Mar 2023', 90, 97.4], ['inv', '4 Aug 2025', 40, 121.6], ['kids', '10 Feb 2025', 80, 112.05]] },
+  { id: 'bo', n: 'Government bond fund', k: 'Bonds and deposits', p: 49.1, out: 611.2, lots: [['inv', '2 Sep 2024', 160, 50.25]] },
+  { id: 'td', n: 'Term deposit, 12 months at 4.3%', k: 'Bonds and deposits', p: 1, flat: true, out: 0, lots: [['td', '1 Jul 2026', 12000, 1]] },
+  { id: 'cb', n: 'Coastline Bank', k: 'Shares and share funds', p: 31.2, out: 496, lots: [['inv', '6 May 2024', 150, 28.1]] },
+  { id: 're', n: 'Ridgeway Energy', k: 'Shares and share funds', p: 9.85, out: 228, lots: [['inv', '11 Nov 2024', 300, 12.2]] },
+  { id: 'pr', n: 'Warehouse and office property trust, Australia and New Zealand', k: 'Property', p: 17.4, out: 143.1, lots: [['inv', '4 Aug 2025', 90, 15.6]] }];
+const all = H.flatMap(h => h.lots.map(([a, d, u, paid]) => ({ h, a, d, u, v: c2(u * h.p), cost: c2(u * paid), paid })));
+const add = (l, f) => c2(l.reduce((s, x) => s + x[f], 0));
+let by = 'holding', sort = ['v', -1], span = 12, stale = false;
+/* one line per holding, or per holding and account */
+const rows = (l) => { const m = new Map(); l.forEach(x => m.set(x.h, [...(m.get(x.h) || []), x])); return [...m].map(([h, lots]) => { const v = add(lots, 'v'), cost = add(lots, 'cost'); return { h, lots, v, cost, g: c2(v - cost), s: v / TOTAL * 100, u: add(lots, 'u'), n: h.n }; }).sort((a, b) => (typeof a[sort[0]] === 'string' ? a[sort[0]].localeCompare(b[sort[0]]) : a[sort[0]] - b[sort[0]]) * sort[1]); };
+const TOTAL = add(all, 'v'), COST = add(all, 'cost');
+const share = s => `<span class="share"><i style="--v:${s.toFixed(1)}" aria-hidden="true"></i><span class="ui-num">${s.toFixed(1)}%</span></span>`;
+const gain = (g, cost, flat) => flat ? '<span class="ui-muted">At the end</span>' : `<span class="two">${plus(g)}<small>${pct(g / cost * 100)}</small></span>`;
+const isOld = h => stale && h.id === 'pr';
+function row(r) { return `<tr data-id="${r.h.id}"><td><span class="two"><button class="open" type="button">${E(r.h.n)}</button><small>${r.h.flat ? 'Until 1 July 2027' : `${r.u} at ${M(r.h.p)}`}${isOld(r.h) ? ' <span class="old">Price of 11 Dec, no newer one</span>' : ''}<span class="only"> · ${r.s.toFixed(1)}%</span></small></span></td><td class="is-num hide">${N(r.cost)}</td><td class="is-num"><span class="two">${N(r.v)}<small class="only" style="white-space:nowrap">${r.h.flat ? '' : pct(r.g / r.cost * 100)}</small></span></td><td class="is-num hide">${gain(r.g, r.cost, r.h.flat)}</td><td class="w-share">${share(r.s)}</td></tr>`; }
+const TH = [['n', 'Holding', ''], ['cost', 'You paid', 'is-num hide'], ['v', 'Worth now', 'is-num'], ['g', 'Gain', 'is-num hide'], ['s', 'Share', 'w-share']];
+function table() {
+  const groups = by === 'holding' ? [[null, all]] : [...new Set(all.map(x => by === 'kind' ? x.h.k : x.a))].map(g => [g, all.filter(x => (by === 'kind' ? x.h.k : x.a) === g)]).sort((a, b) => add(b[1], 'v') - add(a[1], 'v'));
+  $('#t').innerHTML = `<thead><tr>${TH.map(([k, t, c]) => `<th class="${c}" aria-sort="${sort[0] === k ? (sort[1] > 0 ? 'ascending' : 'descending') : 'none'}"><button class="ui-sort" type="button" data-s="${k}">${t}${ui.icon(sort[0] === k && sort[1] > 0 ? 'arrow-up' : 'arrow-down')}</button></th>`).join('')}</tr></thead><tbody>${groups.map(([g, l]) => { const v = add(l, 'v'), c = add(l, 'cost'); return (g ? `<tr class="grp"><td>${E(by === 'account' ? ACC[g] : g)} <span class="only n">${(v / TOTAL * 100).toFixed(1)}%</span></td><td class="is-num hide">${N(c)}</td><td class="is-num">${N(v)}</td><td class="is-num hide">${v - c ? plus(c2(v - c)) : ''}</td><td class="w-share">${share(v / TOTAL * 100)}</td></tr>` : '') + rows(l).map(row).join(''); }).join('')}</tbody><tfoot><tr><td>Together</td><td class="is-num hide">${N(COST)}</td><td class="is-num">${N(TOTAL)}</td><td class="is-num hide">${plus(c2(TOTAL - COST))}</td><td class="w-share ui-num" style="text-align:right">100%</td></tr></tfoot>`;
+}
+/* worth at each month end, scaled to today, and what was paid in by then */
+function chart() {
+  const M12 = ui.date.MONTHS.map(m => m.slice(0, 3)), lots = all.map(x => ({ t: new Date(x.d.replace(/(\d+) (\w+) (\d+)/, '$2 $1, $3')), cost: x.cost })), L = [], P = [], W = [];
+  for (let i = span; i >= 0; i--) { const d = new Date(2026, 11 - i + 1, 0), paid = lots.filter(x => x.t <= d).reduce((s, x) => s + x.cost, 0), age = 24 - i, f = 1 + (TOTAL / COST - 1) * (age / 24) + [0, .012, -.008, .015, .02, -.015, .006, .018, -.01, .008, .014, -.012][i % 12] * (i ? 1 : 0); L.push(`${M12[d.getMonth()]}${d.getMonth() === 0 || i === span ? ' ' + String(d.getFullYear()).slice(2) : ''}`); P.push(Math.round(paid)); W.push(Math.round(paid * f)); }
+  $('#c').innerHTML = ''; ui.chart($('#c'), { type: 'line', format: 'money', height: 190, zero: false, labels: L, series: [{ name: 'Worth', values: W, colour: 1 }, { name: 'What you paid in', values: P, colour: 5 }] });
+}
+function head() { const g = c2(TOTAL - COST); $('#total').textContent = M(TOTAL); $('#gain').innerHTML = `<b class="ui-num">${plus(g)}</b> on the ${M(COST)} you paid, ${pct(g / COST * 100)}`; $('#when').textContent = `${stale ? 'One price is old, see below. The others are' : 'Prices'} from today, 4:10 pm. Payouts are not in the gain`; }
+function open1(id) {
+  const h = H.find(x => x.id === id), l = all.filter(x => x.h === h), r = rows(l)[0], per = c2(r.cost / r.u); $('#one-t').textContent = h.n;
+  $('#one-b').innerHTML = `<dl class="ui-dl"><dt>Worth now</dt><dd class="ui-num"><b>${M(r.v)}</b></dd><dt>You paid</dt><dd class="ui-num">${M(r.cost)}</dd>${h.flat ? '<dt>Interest on 1 July 2027</dt><dd class="ui-num">+$516.00</dd>' : `<dt>Gain in price</dt><dd class="ui-num">${plus(r.g)}</dd><dt>Paid out to you so far</dt><dd class="ui-num">${plus(h.out)}</dd><dt><b>Both together</b></dt><dd class="ui-num"><b>${plus(c2(r.g + h.out))}</b></dd>`}<dt>Share of everything</dt><dd class="ui-num">${r.s.toFixed(1)}%</dd></dl>${h.flat ? '' : `<p class="ui-small ui-muted" style="margin-top:12px">${M(h.p)} each${isOld(h) ? ' on 11 December. The fund has not sent a newer price' : ' today'}. You paid ${M(per)} on average.</p>`}<h3>${h.flat ? 'Put in' : 'Bought'}</h3><ul class="ui-list ui-list--flush">${l.map(x => `<li class="ui-list__row"><span class="ui-two ui-two--wrap ui-list__main"><span>${x.d}</span><small>${ACC[x.a]}</small></span><span class="ui-list__end"><span class="two" style="text-align:right">${M(x.cost)}${h.flat ? '' : `<small>${x.u} at ${M(x.paid)}</small>`}</span></span></li>`).join('')}</ul>`;
+  ui.open('one', $(`tr[data-id="${id}"] .open`));
+}
+$('#by').addEventListener('ui:change', e => { by = e.detail.value; table(); ui.say(`Grouped by ${by}`); });
+$('#span').addEventListener('ui:change', e => { span = +e.detail.value; chart(); });
+$('#t').addEventListener('click', e => { const s = e.target.closest('[data-s]'), r = e.target.closest('tr[data-id]'); if (s) { const k = s.dataset.s; sort = [k, sort[0] === k ? -sort[1] : k === 'n' ? 1 : -1]; table(); $(`[data-s="${k}"]`).focus(); } else if (r) open1(r.dataset.id); });
+document.addEventListener('click', e => { const a = e.target.closest('a[href="#x"]'); if (a) { e.preventDefault(); ui.toast('Only Investments is built in this example'); } });
+$('#add').addEventListener('click', () => { $('#none').hidden = true; $('#some').hidden = false; $('#h').focus(); ui.toast('Harbour Invest added'); });
+function start() { const s = ui.state; by = s === 'by-kind' ? 'kind' : s === 'by-account' ? 'account' : 'holding'; stale = s === 'old-price'; $$b(); head(); table(); chart(); $('#none').hidden = s !== 'none-yet'; $('#some').hidden = s === 'none-yet'; if (s === 'holding-open') setTimeout(() => open1('gl'), 60); }
+const $$b = () => $('#by').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === by));
+start(); document.addEventListener('ui:state', () => setTimeout(start, 0));
+</script>
+</body>
+</html>

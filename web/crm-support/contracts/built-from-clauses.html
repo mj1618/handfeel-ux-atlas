@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contract editor with clause library</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  .open { padding: 0; min-height: 24px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+  tr[data-id] { cursor: pointer; } tr[data-id]:hover .open { text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; }
+  .bad { color: var(--bad); } .warn { color: var(--warn); } .wraps, .wraps > * { white-space: normal !important; overflow-wrap: anywhere; }
+  [tabindex="-1"]:focus { outline: 0; } .ui-dialog__head > .ui-two { flex: 1; min-width: 0; }
+  .ask { display: grid; gap: var(--sp-3); margin-bottom: var(--sp-5); } .ask p { margin: 0; } .ask b { font-size: var(--fs-16); line-height: 24px; }
+  .ask .ui-row { flex-wrap: wrap; }
+  /* this option */
+  .ed { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--sp-8); align-items: start; }
+  .ui-paper { padding: 32px 40px 40px; min-width: 0; } .ui-paper h2 { margin: 0 0 4px; } .ui-paper > p { margin: 0 0 16px; }
+  .cl { position: relative; margin: 0 -16px; padding: 12px 16px; border: 1px solid transparent; border-radius: var(--r-lg); cursor: pointer; } .cl:hover { background: var(--wash-1); } .cl.is-on { border-color: var(--accent); background: var(--wash-accent); }
+  .cl__h { display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; min-height: 28px; } .cl__h h3 { margin: 0 auto 0 0; font-size: var(--fs-14); } .cl__h button.t { min-height: 24px; padding: 0 2px 0 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; cursor: pointer; } .cl p { margin: 4px 0 0; line-height: 24px; overflow-wrap: anywhere; }
+  .blank { display: inline-block; padding: 0 8px; border: 1px dashed var(--line-field); border-radius: var(--r-sm); background: color-mix(in oklab, var(--warn) 14%, var(--surface)); color: inherit; font: inherit; line-height: 24px; cursor: pointer; text-align: left; } .blank.is-full { border: 0; border-bottom: 1px solid var(--line-press); border-radius: 0; background: none; padding: 0 1px; } .blank:hover { background: var(--wash-2); }
+  .ui-paper .ui-badge { color: inherit; }
+  ins { background: color-mix(in oklab, var(--good) 18%, var(--surface)); text-decoration: underline; text-underline-offset: 3px; } del { background: color-mix(in oklab, var(--bad) 14%, var(--surface)); }
+  .side { position: sticky; top: 16px; display: grid; gap: 20px; max-height: calc(100dvh - 32px); overflow: auto; padding: 2px; } .side h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .side p { margin: 0; } .side .blk { display: grid; gap: 10px; }
+  .todo { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .todo li { border-bottom: 1px solid var(--line); } .todo button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 8px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .todo button:hover { background: var(--wash-1); } .todo span { flex: 1; min-width: 0; } .todo .ui-icon { flex: none; color: var(--text-muted); }
+  .wording { display: grid; gap: 8px; } .wording .ui-choice { padding: 10px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); } .wording .ui-choice:has(:checked) { border-color: var(--accent); background: var(--wash-accent); }
+  .diff { padding: 12px; border: 1px solid var(--line); border-radius: var(--r-md); line-height: 22px; overflow-wrap: anywhere; } .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .lib { margin: 0; padding: 0; list-style: none; } .lib li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); } .lib small { grid-column: 1; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .lib .ui-btn { grid-column: 2; grid-row: 1 / span 2; }
+  @media (max-width: 640px) { .ui-pagehead__title { flex: 1 1 100%; } }
+  @media (max-width: 860px) { .ed { grid-template-columns: minmax(0, 1fr); } .ui-paper { padding: 20px 16px; } .cl { margin: 0 -8px; padding: 10px 8px; } .side { position: static; max-height: none; order: -1; padding: 0; } .side[data-on="clause"] { position: fixed; inset: auto 0 0; z-index: 6; max-height: 66dvh; padding: 16px 16px 20px; border-top: 1px solid var(--line-press); border-radius: var(--r-lg) var(--r-lg) 0 0; background: var(--surface-float); box-shadow: var(--shadow); } .side[data-on="todo"] .libb { display: none; } body:has(.side[data-on="clause"]) .ui-toasts { inset: 8px 8px auto; } body:has(.side[data-on="clause"]) main { padding-bottom: 66dvh; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Contracts</a></li><li aria-current="page">CT-152</li></ol></nav><div class="ui-pagehead__title"><h1>New cleaning contract</h1><span class="ui-badge" id="state">Draft</span></div><div class="ui-pagehead__actions"><button class="ui-btn" id="lib-open"><i data-ui-icon="plus"></i>Add a clause</button><button class="ui-btn ui-btn--primary" id="send">Send for signature</button></div></header>
+  <div class="ed"><article class="ui-paper" id="paper" aria-label="The contract"></article><aside class="side" id="side" aria-label="What is left to do"></aside></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="fill" popover><form class="ui-stack ui-stack--sm" id="fillf" novalidate><div class="ui-field"><label class="ui-label" for="fv" id="fl"></label><input class="ui-input" id="fv" autocomplete="off" aria-describedby="fe"><p class="ui-help" id="fh"></p><p class="ui-error" id="fe" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><button class="ui-btn ui-btn--primary">Fill in</button></form></div>
+<script>
+/* one business, the same in every option of this type: Brightwater Cleaning, its customers and suppliers */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, D = ui.date;
+const TODAY = '2026-12-28', add = (s, n) => D.iso(D.addDays(D.fromIso(s), n)), gap = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5);
+const day = (s, year = true) => { const [y, m, d] = s.split('-').map(Number); return `${d} ${D.MONTHS[m - 1].slice(0, 3)}${year ? ' ' + y : ''}`; };
+const again = c => D.iso(D.addDays(D.addMonths(D.fromIso(add(c.end, 1)), 12), -1)), inDays = n => n === 0 ? 'today' : n === 1 ? 'tomorrow' : n < 0 ? `${-n} days ago` : n < 60 ? `in ${n} days` : `in ${Math.round(n / 30.4)} months`, cash = n => ui.money(n).replace(/\.00$/, '');
+/* number, with, what, customer or supplier, a year, start, end, renews by itself, days of notice, looked after by, state, signer */
+const CONTRACTS = [
+  ['CT-118', 'Harbour View Medical Centre', 'Office cleaning, 3 floors', 'c', 86400, '2024-03-01', '2027-02-28', 1, 60, 'Priya Raghunathan'],
+  ['CT-096', 'Northgate Fleet Hire', 'Lease of 3 vans', 's', 31200, '2023-04-01', '2027-03-31', 1, 90, 'Sam Whitford'],
+  ['CT-128', 'Cobalt Rostering', 'Roster software, 45 people', 's', 4320, '2025-03-01', '2027-02-28', 1, 30, 'Sam Whitford'],
+  ['CT-131', 'Kestrel Logistics', 'Warehouse cleaning', 'c', 52800, '2025-02-01', '2027-01-31', 0, 30, 'Priya Raghunathan'],
+  ['CT-109', 'Puretex Laundry', 'Uniform washing', 's', 7800, '2024-05-15', '2027-05-14', 1, 60, 'Sam Whitford'],
+  ['CT-140', 'Okafor and Daughters Accountants', 'Weekly office cleaning', 'c', 9360, '2025-07-01', '2027-06-30', 1, 30, 'Leo Marchetti'],
+  ['CT-137', 'Clearpath Insurance', 'Public liability cover', 's', 5640, '2026-08-01', '2027-07-31', 1, 30, 'Sam Whitford'],
+  ['CT-144', 'Association of Independent Retail Pharmacies and Health Stores', 'Window cleaning, 14 sites', 'c', 22500, '2025-10-01', '2027-09-30', 1, 60, 'Leo Marchetti'],
+  ['CT-125', 'Bellbird Primary School', 'Daily cleaning in term time', 'c', 64000, '2025-01-01', '2027-12-31', 0, 90, 'Priya Raghunathan'],
+  ['CT-133', 'Riverside Council Library', 'Evening cleaning', 'c', 41200, '2025-04-01', '2028-03-31', 0, 90, 'Leo Marchetti'],
+  ['CT-150', 'Marlow and Finch Architects', 'Office cleaning', 'c', 14400, '2027-02-01', '2029-01-31', 1, 60, 'Leo Marchetti', 'sign', 'Jonas Marlow', '2026-12-21'],
+  ['CT-151', 'Sunrise Childcare Centres', 'Daily cleaning, 2 centres', 'c', 38700, '2027-01-18', '2029-01-17', 1, 60, 'Priya Raghunathan', 'sign', 'Amara Nwosu', '2026-12-23'],
+  ['CT-087', 'Tidewater Hotel', 'Carpet cleaning', 'c', 12000, '2023-12-01', '2026-11-30', 0, 30, 'Leo Marchetti', 'ended']
+].map(([id, who, what, side, year, start, end, renews, notice, owner, state = 'on', signer = '', sent = '']) => ({ id, who, what, side, year, start, end, renews, notice, owner, state, signer, sent, plan: '' }));
+const byId = id => CONTRACTS.find(c => c.id === id), actBy = c => c.renews ? add(c.end, -c.notice) : c.end;
+/* the one line that says what comes next, and how loud it is */
+function next(c) {
+  const n = gap(TODAY, actBy(c)), tone = n <= 7 ? 'bad' : n <= 45 ? 'warn' : '';
+  if (c.state === 'sign') return { a: `Waiting for ${c.signer} to sign`, b: `Sent ${day(c.sent, false)}`, tone: '' };
+  if (c.state === 'ended') return { a: `Ended ${day(c.end)}`, b: '', tone: '' };
+  if (c.plan === 'end') return { a: `Ends ${day(c.end)}`, b: c.renews ? 'Notice given' : 'Not renewed', tone: '' };
+  if (c.plan === 'renew') return { a: `Renews ${day(add(c.end, 1))}`, b: 'Decided', tone: '' };
+  if (c.renews) return n <= 90 ? { a: `Give notice by ${day(actBy(c), n > 200)}`, b: `${inDays(n)}, or it renews for a year`, tone } : { a: `Renews ${day(add(c.end, 1))}`, b: `Notice by ${day(actBy(c))}`, tone: '' };
+  return { a: `Ends ${day(c.end)}`, b: `${inDays(n)}${n <= 90 ? ', does not renew' : ''}`, tone };
+}
+const open90 = c => c.state === 'on' && !c.plan && gap(TODAY, actBy(c)) <= 90;
+function plan(c, how, after) { const old = c.plan; c.plan = how; after(); ui.toast(how === 'renew' ? `${c.who} will renew` : `${c.who} will end ${day(c.end)}`, { ms: 10000, action: 'Undo', onAction() { c.plan = old; after(); } }); }
+/* this option: a contract is a row of clauses from the library. {name} is a blank: one value, shown wherever the blank stands. */
+const BLANKS = { customer: ['Customer', 'Name of the business, as registered', ''], site: ['Address to be cleaned', '', ''], days: ['Days', 'Such as Monday to Friday', ''], start: ['First day', 'Such as 1 Feb 2027', 'date'], price: ['Price a month, without GST', '', 'money'], due: ['Days to pay', '', 'number'], notice: ['Days of notice', '', 'number'] };
+/* id, title, must be there, when to use it, wordings: [name, when, text]. The first wording is the standard. */
+const LIB = [
+  ['services', 'Services', 1, 'What is cleaned and when', [['Standard', 'Offices', 'Brightwater cleans the offices of {customer} at {site}, {days} after 6 pm.'], ['Medical rooms', 'Clinics and dentists', 'Brightwater cleans the offices and treatment rooms of {customer} at {site}, {days} after 6 pm. Treatment rooms are cleaned first and disinfected every day.']]],
+  ['term', 'Term and renewal', 1, 'How long it runs', [['Standard', 'Renews by itself', 'The contract starts on {start} and runs for 24 months. It then renews for 12 months at a time, unless one party gives notice at least {notice} days before the end.'], ['Fixed end', 'The customer does not want a renewal', 'The contract starts on {start}, runs for 24 months and then ends.']]],
+  ['price', 'Price', 1, 'What it costs, and when it may rise', [['Standard', 'Rises by up to 3 percent a year', '{customer} pays {price} a month, plus GST. The price may rise once a year, by no more than 3 percent. Brightwater writes to the customer 90 days before.'], ['Fixed price', 'Large customers, 24 months at most', '{customer} pays {price} a month, plus GST. The price stays the same for the first 24 months.']]],
+  ['payment', 'Payment', 1, 'Invoices and late payment', [['Standard', '', 'Invoices are sent on the first of the month and are due in {due} days. If a payment is more than 30 days late, Brightwater may pause the services after one written reminder.']]],
+  ['liability', 'Liability', 1, 'Insurance and limits', [['Standard', 'Up to $20 million', 'Brightwater is insured for public liability up to $20 million and shows the certificate on request.'], ['With a yearly limit', 'When the customer asks for more than insurance', 'Brightwater is insured for public liability up to $20 million. Other damage is limited to the price of 12 months.']]],
+  ['ending', 'Ending early', 0, 'When one side breaks the contract', [['Standard', '', 'Either party may end the contract at once if the other breaks it seriously and does not put it right within 14 days of written notice.']]],
+  ['privacy', 'Privacy', 0, 'Staff work near files and screens', [['Standard', '', 'Staff do not open cupboards, files or screens. Whoever sees confidential information by accident keeps it to themselves.']]],
+  ['quality', 'Quality and complaints', 0, 'A promise about complaints', [['Standard', '', 'A complaint made before noon is put right the same day. After three justified complaints in a month the customer pays 10 percent less for that month.']]],
+  ['keys', 'Keys and alarm', 0, 'We get keys or a code', [['Standard', '', 'Brightwater keeps keys and alarm codes locked away, lends them to nobody and reports a loss within one hour.']]],
+  ['windows', 'Windows', 0, 'Windows inside or outside', [['Standard', 'Inside only', 'Windows inside are cleaned once a month. Windows outside are not part of this contract.'], ['Inside and outside', 'Up to three floors', 'Windows are cleaned inside once a month and outside every three months, up to the third floor.']]],
+].map(([id, title, must, when, words]) => ({ id, title, must, when, words })), of = id => LIB.find(l => l.id === id);
+let V, C, sel, view, asked;
+/* a clause in the contract: id, which wording, own text when it was changed, approved */
+const std = c => of(c.id).words[c.w][2], text = c => c.own ?? std(c), changed = c => c.own !== null && c.own !== std(c);
+const show = (k) => !V[k] ? '' : BLANKS[k][2] === 'money' ? cash(+V[k]) : BLANKS[k][2] === 'date' ? day(V[k]) : V[k];
+const fill = (s, live) => E(s).replace(/\{(\w+)\}/g, (m, k) => live ? `<button class="blank ${V[k] ? 'is-full' : ''}" type="button" data-b="${k}" aria-label="${BLANKS[k][0]}: ${V[k] ? E(show(k)) : 'empty'}">${V[k] ? E(show(k)) : BLANKS[k][0]}</button>` : V[k] ? E(show(k)) : `[${BLANKS[k][0]}]`);
+/* which words went and came: longest common run of words */
+function diff(a, b) { const x = a.split(/(?<=\s)/), y = b.split(/(?<=\s)/), t = Array.from({ length: x.length + 1 }, () => Array(y.length + 1).fill(0)); for (let i = x.length - 1; i >= 0; i--) for (let j = y.length - 1; j >= 0; j--) t[i][j] = x[i].trim() === y[j].trim() ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
+  let i = 0, j = 0, out = '', put = (k, w) => { const m = out.endsWith(`</${k}>`); out = m ? out.slice(0, -(k.length + 3)) + E(w) + `</${k}>` : `${out}<${k}>${E(w)}</${k}>`; }; while (i < x.length || j < y.length) { if (i < x.length && j < y.length && x[i].trim() === y[j].trim()) { out += E(y[j]); i++; j++; } else if (i < x.length && (j >= y.length || t[i + 1][j] >= t[i][j + 1])) put('del', x[i++]); else put('ins', y[j++]); } return out.replace(/\{(\w+)\}/g, (m, k) => V[k] ? E(show(k)) : `[${BLANKS[k][0]}]`); }
+const missing = () => Object.keys(BLANKS).filter(k => !V[k] && C.some(c => text(c).includes(`{${k}}`))), odd = () => C.filter(c => changed(c) && !c.ok);
+const badge = c => changed(c) ? (c.ok ? '<span class="ui-badge">Changed, approved by Sam</span>' : c.asked ? '<span class="ui-badge">Sam is looking at it</span>' : '<span class="ui-badge ui-badge--warn">Differs from the standard</span>') : c.w ? `<span class="ui-small ui-muted">${of(c.id).words[c.w][0]}</span>` : '';
+function paper() { const f = document.activeElement?.closest?.('#paper [data-b], #paper .t'), key = f && [f.dataset.b, f.closest('.cl')?.dataset.id];
+  $('#paper').innerHTML = `<h2 class="ui-title">Cleaning contract</h2><p>Between Brightwater Cleaning and ${fill('{customer}', true)}</p>${C.map((c, i) => `<section class="cl ${sel === c.id ? 'is-on' : ''}" data-id="${c.id}"><div class="cl__h"><h3><button class="t" type="button" aria-expanded="${sel === c.id}">${i + 1}. ${of(c.id).title}</button></h3>${badge(c)}</div><p>${fill(text(c), true)}</p></section>`).join('')}`;
+  if (key) ($(`#paper [data-id="${key[1]}"] ${key[0] ? `[data-b="${key[0]}"]` : '.t'}`) || $(`#paper [data-b="${key[0]}"]`))?.focus({ preventScroll: true }); }
+const lib = q => { const l = LIB.filter(x => !C.some(c => c.id === x.id) && ui.matches(`${x.title} ${x.when} ${x.words.map(w => w[2]).join(' ')}`, q)); return l.length ? l.map(x => `<li><b>${ui.mark(x.title, q)}</b><small>${ui.mark(x.when, q)}</small><button class="ui-btn ui-btn--sm" type="button" data-add="${x.id}" aria-label="Add ${x.title}">Add</button></li>`).join('') : `<li><span class="ui-muted">${q ? `No approved clause matches “${E(q)}”` : 'Every clause is in the contract'}</span></li>`; };
+function side() { const s = $('#side'), c = C.find(x => x.id === sel); s.dataset.on = c ? 'clause' : view;
+  if (c) { const l = of(c.id), i = C.indexOf(c); s.innerHTML = `<div class="blk"><div class="ui-spread" style="flex-wrap:nowrap"><h2 tabindex="-1" id="sideh">${l.title}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-k="close" aria-label="Close"><i data-ui-icon="x"></i></button></div>
+    ${view === 'edit' ? `<div class="ui-field"><label class="ui-label" for="own">Your wording</label><textarea class="ui-textarea" id="own" rows="8">${E(text(c))}</textarea><p class="ui-help">Keep the words in { }: they are the blanks. A change has to be approved.</p></div><div class="acts"><button class="ui-btn ui-btn--primary" type="button" data-k="keep">Save wording</button><button class="ui-btn" type="button" data-k="cancel">Cancel</button></div>`
+    : `${l.words.length > 1 ? `<fieldset class="ui-choices wording"><legend>Approved wordings</legend>${l.words.map((w, n) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="${n}" ${!changed(c) && c.w === n ? 'checked' : ''}><span class="ui-choice__text"><span>${w[0]}</span><span class="ui-small ui-muted">${w[1]}</span></span></label>`).join('')}</fieldset>` : '<p class="ui-muted">There is one approved wording.</p>'}
+    ${changed(c) ? `<div class="blk"><b>Compared with ${l.words[c.w][0] === 'Standard' ? 'the standard' : `“${l.words[c.w][0]}”`}</b><div class="diff">${diff(std(c), text(c))}</div>${c.ok ? '<p class="ui-small ui-muted">Approved by Sam Whitford.</p>' : c.asked ? '<p class="ui-small ui-muted">Sam Whitford was asked today. You can go on writing.</p>' : ''}<div class="acts">${c.ok || c.asked ? '' : '<button class="ui-btn" type="button" data-k="ask">Ask Sam to approve</button>'}<button class="ui-btn" type="button" data-k="std">Back to the approved text</button></div></div>` : ''}
+    <div class="acts"><button class="ui-btn" type="button" data-k="edit"><i data-ui-icon="edit"></i>Change the wording</button><button class="ui-btn ui-btn--icon" type="button" data-k="up" aria-label="Move up" ${i ? '' : 'disabled'}><i data-ui-icon="arrow-up"></i></button><button class="ui-btn ui-btn--icon" type="button" data-k="down" aria-label="Move down" ${i < C.length - 1 ? '' : 'disabled'}><i data-ui-icon="arrow-down"></i></button>${l.must ? '' : '<button class="ui-btn ui-btn--danger-quiet" type="button" data-k="drop">Take it out</button>'}</div>${l.must ? '<p class="ui-small ui-muted">Every contract needs this clause.</p>' : ''}`}</div>`; return; }
+  const m = missing(), o = odd();
+  s.innerHTML = `${view === 'lib' ? '' : `<div class="blk"><h2 tabindex="-1" id="sideh">${m.length + o.length ? `${m.length + o.length} left before you send` : 'Ready to send'}</h2>${m.length + o.length ? `<ul class="todo">${m.map(k => `<li><button type="button" data-goto="${k}"><i data-ui-icon="edit"></i><span>Fill in: ${BLANKS[k][0][0].toLowerCase() + BLANKS[k][0].slice(1)}</span><i data-ui-icon="chevron-right sm"></i></button></li>`).join('')}${o.map(c => `<li><button type="button" data-clause="${c.id}"><i data-ui-icon="${c.asked ? 'clock' : 'alert'}"></i><span>${of(c.id).title} ${c.asked ? 'waits for Sam' : 'differs from the standard'}</span><i data-ui-icon="chevron-right sm"></i></button></li>`).join('')}</ul>` : '<p class="ui-muted">All blanks are filled in and every wording is approved.</p>'}</div>`}
+    <div class="blk libb"><h2 id="libh">Clause library</h2><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="lq" type="search" aria-label="Find an approved clause" placeholder="Find an approved clause" autocomplete="off"></div><ul class="lib" id="libl">${lib('')}</ul></div>`; }
+const draw = () => { paper(); side(); };
+/* on a phone the sheet covers the lower part, so the clause goes to the top */
+const inSight = () => { const c = sel && innerWidth <= 860 && $(`#paper [data-id="${sel}"]`); if (c) scrollTo({ top: scrollY + c.getBoundingClientRect().top - 24 }); };
+const pickC = (id, focus) => { sel = id; view = 'todo'; draw(); inSight(); if (focus) $('#sideh')?.focus({ preventScroll: true }); };
+const undo = (msg, was) => ui.toast(msg, { action: 'Undo', onAction() { C = was; draw(); } }), copy = () => C.map(c => ({ ...c }));
+let blank = null;
+function ask(k, by) { blank = k; const [t, h, kind] = BLANKS[k]; $('#fl').textContent = t; $('#fh').textContent = h; $('#fh').hidden = !h; $('#fv').value = kind === 'date' && V[k] ? day(V[k]) : V[k] || ''; $('#fv').inputMode = kind && kind !== 'date' ? 'decimal' : 'text'; $('#fe').hidden = true; $('#fv').removeAttribute('aria-invalid'); ui.show($('#fill'), by, {}); $('#fv').focus(); $('#fv').select(); }
+$('#fillf').addEventListener('submit', e => { e.preventDefault(); const kind = BLANKS[blank][2], raw = $('#fv').value.trim(); let v = raw, bad = raw ? '' : 'Write something, or close this';
+  if (raw && kind === 'date') { const d = D.parse(raw); d ? v = D.iso(d) : bad = 'Write it like 1 Feb 2027'; } if (raw && (kind === 'money' || kind === 'number')) { v = raw.replace(/[$,\s]/g, ''); if (!(+v > 0)) bad = 'Write a number, such as ' + (kind === 'money' ? '1200' : '14'); }
+  if (bad) { $('#fe').hidden = false; $('#fe span').textContent = bad; $('#fv').setAttribute('aria-invalid', 'true'); return; }
+  V[blank] = v; ui.hide($('#fill')); draw(); const n = missing()[0], b = $(`#paper [data-b="${n || blank}"]`); b?.focus({ preventScroll: true }); b?.scrollIntoView({ block: 'nearest' }); ui.say(`${BLANKS[blank][0]} filled in. ${n ? `Next: ${BLANKS[n][0]}` : 'No blanks left'}`); });
+$('#paper').addEventListener('click', e => { const b = e.target.closest('[data-b]'), c = e.target.closest('.cl'); if (b) return ask(b.dataset.b, b); if (c && !String(getSelection())) pickC(sel === c.dataset.id ? null : c.dataset.id, !!e.target.closest('.t')); });
+$('#side').addEventListener('input', e => { if (e.target.id === 'lq') $('#libl').innerHTML = lib(e.target.value.trim()); });
+$('#side').addEventListener('change', e => { if (e.target.name === 'w') { const c = C.find(x => x.id === sel), was = copy(); const own = changed(c); c.w = +e.target.value; c.own = null; c.ok = c.asked = false; draw(); $(`[name="w"][value="${c.w}"]`).focus(); if (own) undo('Your wording was replaced', was); } });
+$('#side').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const c = C.find(x => x.id === sel), k = b.dataset.k, was = copy();
+  if (b.dataset.add) { const x = { id: b.dataset.add, w: 0, own: null, ok: false, asked: false }; C.push(x); sel = null; draw(); $(`#paper [data-id="${x.id}"]`).scrollIntoView({ block: 'nearest' }); $('#libl .ui-btn')?.focus({ preventScroll: true }); return undo(`${of(x.id).title} added at the end`, was); }
+  if (b.dataset.goto) { const t = $(`#paper [data-b="${b.dataset.goto}"]`); t.scrollIntoView({ block: 'center' }); return ask(b.dataset.goto, t); } if (b.dataset.clause) return pickC(b.dataset.clause, true);
+  if (k === 'close') { const id = sel; pickC(null); return $(`#paper [data-id="${id}"] .t`).focus({ preventScroll: true }); }
+  if (k === 'edit') { view = 'edit'; side(); return $('#own').focus(); } if (k === 'cancel') return pickC(sel, true);
+  if (k === 'keep') { const t = $('#own').value.trim().replace(/\s+/g, ' '); if (!t) return $('#own').focus(); if (t !== text(c)) { c.own = t === std(c) ? null : t; c.ok = c.asked = false; } return pickC(sel, true); }
+  if (k === 'ask') { c.asked = true; draw(); $('#sideh').focus(); return ui.toast('Sam Whitford gets the two wordings side by side'); } if (k === 'std') { c.own = null; c.ok = c.asked = false; draw(); $('#sideh').focus(); return undo('Approved text is back', was); }
+  if (k === 'drop') { const id = sel; C = C.filter(x => x.id !== id); pickC(null); $('#sideh').focus({ preventScroll: true }); return undo(`${of(id).title} taken out`, was); }
+  if (k === 'up' || k === 'down') { const i = C.indexOf(c); C.splice(i, 1); C.splice(i + (k === 'up' ? -1 : 1), 0, c); draw(); $(`#paper [data-id="${sel}"]`).scrollIntoView({ block: 'nearest' }); const n = $(`#side [data-k="${k}"]`); (n.disabled ? $('#sideh') : n).focus({ preventScroll: true }); ui.say(`Now clause ${C.indexOf(c) + 1}`); } });
+$('#side').addEventListener('keydown', e => { if (e.key === 'Escape' && sel) { const id = sel; pickC(null); $(`#paper [data-id="${id}"] .t`).focus({ preventScroll: true }); } });
+$('#lib-open').onclick = () => { sel = null; view = matchMedia('(max-width: 860px)').matches && $('#side').dataset.on !== 'lib' ? 'lib' : 'todo'; draw(); if (!$('#lq').offsetParent) return; $('#lq').scrollIntoView({ block: 'center' }); $('#lq').focus(); };
+$('#send').onclick = () => { const m = missing(), o = odd(); if (m.length) { sel = null; draw(); const t = $(`#paper [data-b="${m[0]}"]`); t.scrollIntoView({ block: 'center' }); ask(m[0], t); return ui.say(`${m.length} blanks are empty`); } if (o.length) { pickC(o[0].id, true); return ui.toast(`${of(o[0].id).title} has to be approved first`, { kind: 'warn' }); }
+  $('#state').textContent = 'Sent, waiting for signature'; $('#send').hidden = $('#lib-open').hidden = true; sel = null; draw(); $('#paper').inert = true; $('#side').innerHTML = `<div class="blk"><h2 id="sideh" tabindex="-1">Sent to ${E(V.customer)}</h2><p class="ui-muted">You hear from us when it is signed. To change something, take it back first.</p><div class="acts"><button class="ui-btn" type="button" id="takeback">Take it back</button></div></div>`; $('#sideh').focus(); $('#takeback').onclick = () => { $('#state').textContent = 'Draft'; $('#send').hidden = $('#lib-open').hidden = false; $('#paper').inert = false; draw(); }; };
+$('.ui-crumbs').addEventListener('click', e => e.preventDefault());
+function begin() { const s = ui.state; V = { customer: 'Marlow and Finch Architects', site: '', days: 'Monday to Friday', start: '2027-02-01', price: '1200', due: '', notice: '60' }; C = ['services', 'term', 'price', 'payment', 'liability', 'ending'].map(id => ({ id, w: 0, own: null, ok: false, asked: false })); sel = null; view = 'todo'; $('#paper').inert = false;
+  C[2].own = std(C[2]).replace('no more than 3 percent', 'no more than 2 percent').replace('90 days', '60 days');
+  if (s === 'default') sel = 'price'; if (s === 'choose-a-wording') { sel = 'term'; } if (s === 'just-started') { V = {}; C[2].own = null; } if (s === 'waiting-for-approval') { sel = 'price'; C[2].asked = true; } if (s === 'ready' || s === 'sent') { V.site = '8 Napier Street, Fitzroy'; V.due = '14'; C[2].ok = true; }
+  if (s === 'edit-the-wording') { sel = 'price'; view = 'edit'; } draw(); requestAnimationFrame(inSight); if (s === 'sent') $('#send').click(); }
+document.addEventListener('ui:state', begin); begin();
+</script>
+</body>
+</html>

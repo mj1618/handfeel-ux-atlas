@@ -3,7 +3,7 @@
 
 The text it writes opens beside the chat, and you can edit it there yourself.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: A text, table, page or program that goes through many small changes before it is used
@@ -105,7 +105,7 @@ One at a time, with a switch at the top: Chat, Document. Finishing a version nev
 - [Chat with document canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen/chat-with-document-canvas.md) in AI product pages: Talk at the left, the document grows at the right, and every change is marked until you keep it.
 - Alternative to [AI chat answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/chat-answer.md) in AI answers and sources: Your question, then a written answer you can stop, retry, copy or ask differently.
 - Alternative to [Rewrite selected text](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/change-what-you-marked.md) in Writing and filling-in help: Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
-- Alternative to [AI research report with contents list](https://mj1618.github.io/handfeel-ux-atlas/index/types/research-reports/research-report.md) in AI research reports: A long report you can jump around in: short answer first, numbered sources, contents at the side.
+- Alternative to [AI chat with several people](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/chat-with-several-people.md): Colleagues ask in the same chat, with a name on every request. One person owns it and pays.
 
 ## Tested by agents, not by people
 

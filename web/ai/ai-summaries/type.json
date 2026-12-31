@@ -3,7 +3,7 @@
   "name": "AI summaries",
   "section": "ai",
   "job": "Get the point of something long, and check it against the original.",
-  "summary": "Summary card, Summarize button, one line per row, catch-up, fixed questions, selected text and morning brief.",
+  "summary": "Summary card, Summarize button, one line per row, catch-up, fixed questions, selected text, link and morning brief.",
   "usefulness": 55,
   "aka": [
     "ai summary",
@@ -28,7 +28,14 @@
     "meeting brief",
     "pre-call brief",
     "call preparation",
-    "what needs me today"
+    "what needs me today",
+    "video summary",
+    "YouTube summary",
+    "summarize a link",
+    "summarize a web page",
+    "summary with timestamps",
+    "podcast summary",
+    "chat with a video"
   ],
   "tags": [
     "ai",
@@ -74,6 +81,11 @@
       "if": "People start the day by going through mail, calendar and tasks to find what is theirs",
       "use": "morning-brief",
       "because": "One page has the few things that need them, each with its source, and prepares the next meeting."
+    },
+    {
+      "if": "People are sent long videos, talks or pages from outside your product",
+      "use": "summary-from-a-link",
+      "because": "They paste the address, and each point leads to its minute or its sentence."
     }
   ],
   "compare": {
@@ -133,6 +145,13 @@
         "A page of its own, or home",
         "Each line opens its quote",
         "Something missed looks like nothing"
+      ],
+      "summary-from-a-link": [
+        "A pasted address",
+        "A video or page from elsewhere",
+        "Beside the player or page",
+        "Each point plays its place",
+        "Private or silent links fail"
       ]
     }
   },
@@ -145,7 +164,6 @@
     "A default length chosen once in settings",
     "Written in the language of the reader, with the original language named",
     "Which kinds of messages are read: with or without internal notes",
-    "The brief as a card on a home page, as a page, or as an email with the same three parts",
     "The brief as a card on a home page, as a page, or as an email with the same three parts"
   ],
   "pitfalls": [
@@ -160,7 +178,8 @@
     "Marking a thread as read because its summary was shown.",
     "An error that takes the page away. If the summary fails, everything else still works.",
     "Leaving the question to the reader out. What waits for you comes first, before history.",
-    "A brief that lists everything that came in. Three things that need somebody, and one line for the rest."
+    "A brief that lists everything that came in. Three things that need somebody, and one line for the rest.",
+    "Summing up a video from its title because nothing else could be read. Say that it could not be read."
   ],
   "usedIn": [
     "support-inboxes",
@@ -180,7 +199,9 @@
     "writing-help",
     "loading",
     "app-home-pages",
-    "meeting-notes"
+    "meeting-notes",
+    "media-players",
+    "video-pages"
   ],
   "sources": [
     {
@@ -317,6 +338,15 @@
       "accessed": "2026-12-29",
       "verified": true,
       "product": "Gong"
+    },
+    {
+      "title": "Add or discover new sources for your notebook",
+      "url": "https://support.google.com/gemininotebook/answer/16215270?hl=en",
+      "product": "NotebookLM",
+      "publisher": "Google",
+      "howUsed": "Takes web addresses and public videos with captions. Only the transcript is read; private, paid or uncaptioned ones fail, so say why.",
+      "accessed": "2026-12-31",
+      "verified": true
     }
   ],
   "variants": [
@@ -950,6 +980,114 @@
         "crm",
         "content",
         "any"
+      ]
+    },
+    {
+      "id": "summary-from-a-link",
+      "name": "Summary from a link or video",
+      "usefulness": 47,
+      "idea": "Paste an address. Points come back, each with its minute in the video or its place in the page.",
+      "bestFor": "Long videos, podcasts, talks and guides somebody was sent and may not need in full.",
+      "avoidWhen": "The text is already on your own page. Then put the button there and ask for no link.",
+      "tradeoffs": {
+        "gains": [
+          "An 18 minute video is judged in half a minute",
+          "One press on a point plays that very place",
+          "Works for things that are not in your product"
+        ],
+        "costs": [
+          "Many links cannot be read: private, paid or without speech",
+          "Only what is said is read, so what is only shown is missing"
+        ]
+      },
+      "seenIn": [
+        "NotebookLM (Gemini Notebook): takes web addresses and public YouTube videos, and reads the transcript only"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Field \"Link\" with the button Sum up beside it. It stays on top, so the next link is one paste away.",
+          "Left: the original. A video with its player, or the text of the page.",
+          "Player: play, time bar with a small tick for each point, time, caption line.",
+          "Right: one or two sentences, then five to seven points. Each starts with its time, or the heading it stands under.",
+          "Below: what was read (\"From what is said in the video. Pictures were not read\"), and Copy with times.",
+          "Field \"Ask about this video\" with a plain Ask button."
+        ],
+        "flow": [
+          "Paste an address and press Sum up or Enter.",
+          "The player or page is there at once. The points follow, and Stop ends the wait.",
+          "Press a point: the video plays from there, or the page scrolls there and marks the sentence.",
+          "Ask further. The answer carries its times, or says that the video says nothing about it."
+        ],
+        "behaviour": [
+          "The point that is playing now is tinted, also when somebody drags the time bar.",
+          "An address without https:// is taken as it is. Something that is no address gets a line under the field.",
+          "No speech: say so, and make no summary from the title alone.",
+          "Behind a sign-in: say what could be seen, and offer a field for the pasted text.",
+          "Copy takes the title, the short answer and all points with their times.",
+          "A new link replaces the old summary. Keep earlier ones in a list if people come back to them."
+        ],
+        "states": [
+          "video with points (default)",
+          "no link yet",
+          "reading",
+          "web page",
+          "asked further",
+          "video without speech",
+          "page behind a sign-in"
+        ],
+        "keyboard": [
+          "Enter in the field: sum up",
+          "Tab goes through the points, Enter plays from there",
+          "Space or Enter on the player: play and pause",
+          "Arrow keys on the time bar move by a second"
+        ],
+        "phone": "The player sticks to the top while the points scroll under it, so the jump can be seen. A web page stands above in a box of 320 px that scrolls by itself.",
+        "a11y": [
+          "Each point is a button with its time and its text.",
+          "The point that is playing has aria-current.",
+          "The time bar says the time as a clock time, not in seconds.",
+          "\"Summary ready\" is announced; the focus stays where it was, unless it was on Stop."
+        ],
+        "copy": [
+          "Say what was read: \"From what is said in the video\".",
+          "\"The video says nothing about that\" instead of a guess.",
+          "Name the reason: \"Nobody speaks in this video\", not \"Error\"."
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The share menu of the phone sends the link to the product, and the summary opens straight away."
+        },
+        {
+          "formFactor": "email",
+          "ref": "transactional-emails/digest-email",
+          "how": "The points with times as links, for people who follow a channel."
+        }
+      ],
+      "alternatives": [
+        "ai-summaries/summary-on-request",
+        "ai-summaries/summary-by-question",
+        "prompt-boxes/choose-what-it-reads"
+      ],
+      "states": [
+        "default",
+        "no-link-yet",
+        "reading",
+        "web-page",
+        "asked-further",
+        "without-speech",
+        "behind-a-sign-in"
+      ],
+      "height": 780,
+      "width": "full",
+      "apps": [
+        "any",
+        "content",
+        "education",
+        "support"
       ]
     },
     {

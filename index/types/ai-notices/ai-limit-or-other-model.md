@@ -3,7 +3,7 @@
 
 Says when the model is back, and offers another one now or your question sent then.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Plans with a number of answers per day, and models that are often busy.

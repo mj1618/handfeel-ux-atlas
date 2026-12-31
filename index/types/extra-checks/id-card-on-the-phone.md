@@ -3,7 +3,7 @@
 
 Lay your ID card or passport on the back of your phone. The app reads the chip.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Government, health, banking and pensions: rare sign-ins that must prove the real person, or getting in again with a new phone.

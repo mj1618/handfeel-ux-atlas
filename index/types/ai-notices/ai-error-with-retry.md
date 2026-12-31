@@ -3,7 +3,7 @@
 
 Says in the chat why no full answer came, keeps what is there, and offers the step that helps.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every chat, draft or summary that can fail.

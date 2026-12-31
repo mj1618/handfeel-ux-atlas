@@ -89,6 +89,7 @@ The headline takes two or three lines. The table keeps two columns. The button g
 - web page: The page behind the button: plan, next payment, change or cancel. See [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md): See what you pay, fix a failed payment, get the invoice right, or leave.
 - calendar: The last day to cancel as an entry, for contracts that are dear.
 - post: A letter where the contract or the law asks for it.
+- Equivalent to [Special price after a proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/special-price-with-proof.md) in Pricing and plan pickers: Students, not-for-profits and new companies prove who they are and see their lower price.
 
 ## Also consider
 
@@ -98,4 +99,3 @@ The headline takes two or three lines. The table keeps two columns. The button g
 - [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md): Write to many people at once, or in steps over time, without a mistake that cannot be taken back.
 - Alternative to [Win-back email](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/win-back-email.md) in Newsletters and promotion emails: Shows people who stopped buying their last order, with money off and one button to repeat it.
 - Alternative to [Price change email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/price-change-email.md): Old and new price side by side, from which day, why, and what you can do about it.
-- Alternative to [Renewal reminder](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/renewal-reminder.md) in Subscription changes: pause, renew, reactivate, redeem: Two weeks before the charge: the day, the sum, the card, and three ways to answer.

@@ -3,7 +3,7 @@
 
 Rows are cases, columns are versions; every answer passes or fails, and the total is on top.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A prompt that runs hundreds of times a day, and is changed by more than one person.
@@ -84,3 +84,4 @@ Each case is a block: what it must do, then both versions with pass or the reaso
 - [Side-by-side prompt comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/prompt-side-by-side.md): The same input goes to two to four prompts or models; the answers stand beside each other.
 - [Batch prompt table](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/batch-prompt-table.md) in AI assistant pages: A table where the AI fills a whole column, one answer for each row.
 - Alternative to [Prompt playground](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/prompt-playground.md): Write a prompt, fill its blanks, set the model and run it; every run is kept.
+- Alternative to [Prompt versions with one live](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/prompt-versions.md): Every change is a version with a note. One is live, and the difference shows before you switch.

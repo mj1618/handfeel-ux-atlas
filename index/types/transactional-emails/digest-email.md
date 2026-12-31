@@ -85,6 +85,7 @@ Same order in one column. Each link has at least 44 px with its line, and the bo
 - phone: One quiet summary in the morning instead of single notifications. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/notification-centres-on-phone/)
 - web page: The same summary at the top of the product after some days away. See [While you were away summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
 - voice: Reads what waits, then asks whether to go on with the news.
+- Equivalent to [Summary from a link or video](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries/summary-from-a-link.md) in AI summaries: Paste an address. Points come back, each with its minute in the video or its place in the page.
 
 ## Also consider
 

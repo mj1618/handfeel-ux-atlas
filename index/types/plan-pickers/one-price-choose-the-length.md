@@ -3,7 +3,7 @@
 
 One plan at one monthly price. You only choose for how many months to pay.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with a single plan, and people who dislike subscriptions: private tools, small utilities, memberships, hosting.

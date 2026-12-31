@@ -3,7 +3,7 @@
 
 One large search field on top; the best answer appears in full while you type.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md
 Rebuild it with the product's own components. 
 
 - Best for: Thirty articles or more, and visitors who arrive with a problem in mind.

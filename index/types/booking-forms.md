@@ -4,7 +4,7 @@
 Give the last details and finish a booking, also from somebody else’s website.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 54 of 100, which is how likely a normal product needs this. Also called: booking form, booking details form, appointment form, reservation form, booking widget, booking embed, embedded scheduler, inline embed, popup widget, book now button, floating booking button, book on behalf of someone, returning customer booking, hold timer.
+7 options, most useful first. Usefulness 54 of 100, which is how likely a normal product needs this. Also called: booking form, booking details form, appointment form, reservation form, booking widget, booking embed, embedded scheduler, inline embed, popup widget, book now button, floating booking button, book on behalf of someone, returning customer booking, hold timer, group booking form, party booking, book for others, private group, car hire booking, rent a car form, rental checkout, rental car booking, vehicle rental booking, young driver fee, add a driver.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If parents, carers, assistants or partners often book: **Booking for someone else** (`for-somebody-else`). Who comes and who gets the messages are two questions, so both get asked.
 - If the firm has a page for booking on its own website: **Inline booking widget** (`widget-in-the-page`). People came to book, so the booking should already be there.
 - If people should be able to book from every page: **Pop-up booking widget** (`widget-from-a-button`). One button opens it, and the page they were reading stays.
+- If one person books for a team, a family or a party: **Group booking: number first, names later** (`group-number-first`). They know the number, not the names. Hold the places first, collect the rest by link.
+- If age or a licence decides what can be hired, and at what price: **Driver first, then the car** (`driver-first`). Asked first, it takes away wrong prices and a refusal at the desk.
 
 ## Compare
 
@@ -24,6 +26,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Pop-up booking widget | Over any page of the website | Name, mobile, email | About 7 | Covers the page, closed by mistake | Medium: focus, keeping progress |
 | Returning customer: check and confirm | Its own page, after the time | Nothing | 1 | Old details nobody checks | Medium: must know who it is |
 | Booking for someone else | Its own page, after the time | Two people, one or two numbers | About 9 | A longer form | Medium: who gets what |
+| Group booking: number first, names later | Its own page, after the time | A number, name, mobile, email | About 6 | Names that never come | Medium: link, list, last day |
+| Driver first, then the car | Its own page, before the choice | Age, licence, then name, mobile, email | About 9 | Questions before the first car | Medium: rules for each car |
 
 ## Options
 
@@ -52,6 +56,16 @@ Everything is filled in already; read it, change a line if you must, confirm in 
 Who comes and who books are asked apart, and you choose who gets the reminder. Best for: Clinics, dentists, classes, tutors, care and travel: anywhere parents, partners, carers or assistants book. Avoid when: Nearly everybody books for themselves. Then one tick "This is for someone else" in the plain form is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms/for-somebody-else.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-forms/previews/for-somebody-else.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-forms/previews/for-somebody-else-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-forms/for-somebody-else.html)
 
+### 6. Group booking: number first, names later (`group-number-first`)
+
+Say how many are coming and hold the places. Names and needs come later by a link. Best for: Workshops, tours, tables and classes booked by one person for 4 or more. Avoid when: Tickets carry a name, or each person pays alone.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms/group-number-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-forms/previews/group-number-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-forms/previews/group-number-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-forms/group-number-first.html)
+
+### 7. Driver first, then the car (`driver-first`)
+
+Age and licence come first, so you see only cars you can take, at your real daily price. Best for: Car, van, boat and equipment hire, where age or a licence decides what is possible. Avoid when: Nothing depends on the person. Then ask for details last.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms/driver-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-forms/previews/driver-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-forms/previews/driver-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/booking-forms/driver-first.html)
+
 ## Pitfalls
 
 - A clock that ticks from the first second. It rushes slow readers and people with help. Count only at the end, and let them have more time.
@@ -65,9 +79,11 @@ Who comes and who books are asked apart, and you choose who gets the reminder. B
 - No word when the widget is blocked or does not load. Show a phone number in its place.
 - A pop-up that opens by itself, or that forgets everything when somebody presses beside it.
 - Rules about cancelling shown only after booking. Put price and rule under the button.
+- Asking for all names of a group before the places are held. Nobody has them yet, so nobody books.
+- A daily price that grows at the last step because the driver is 23. Ask the age before the first price.
 
 ## Often used with it
 
-[Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Small business website pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md), [Services sections and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md), [Restaurant page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-page-designs.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Name, title, email, username and web address fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md), [Booking payment, extras and rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras.md), [Check-in and waiting](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in.md), [Gift cards and vouchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers.md), [Sharing calendars and booking links](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-sharing.md)
+[Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Small business website pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md), [Services sections and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md), [Restaurant page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-page-designs.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Name, title, email, username and web address fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Classes, guest lists and helpers](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md), [Booking payment, extras and rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras.md), [Traveller details and places](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md), [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md), [Check-in and waiting](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in.md), [Gift cards and vouchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/gift-vouchers.md), [Sharing calendars and booking links](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-sharing.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=booking-forms. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.json

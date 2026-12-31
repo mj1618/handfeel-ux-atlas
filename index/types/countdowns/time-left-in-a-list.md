@@ -80,3 +80,4 @@ Each row becomes a card: the ticket on top, the time left below it and the butto
 - [Deadline as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns/deadline-as-text.md): A sentence with the day and the time left: Due Friday 8 January, in 11 days.
 - [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
 - [Watch status with review date](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels/watching-with-a-plan.md) in Status badges and tags: Says what is watched and until when. Then it changes to Decide now.
+- Alternative to [Reply time targets (SLA policies)](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/reply-time-targets.md) in Support inboxes and tickets: Set reply and solve times by priority, and see how many of last month’s tickets would be late.

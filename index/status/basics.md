@@ -279,8 +279,8 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Mixed direction text `bidi-text` | element | 28 | mapped |  | 0 of 2 | Keeps right-to-left and left-to-right names in order |
 | Emergency button `emergency-button` | element | 28 | mapped |  | 0 of 5 | Reaches help or stops everything, hard to press by accident |
 | Slider with fine control `fine-slider` | component | 28 | mapped |  | 0 of 2 | Drag further from the track to move more slowly |
-| Flip card `flip-card` | component | 28 | mapped |  | 0 of 4 | A card turns over to show its other side |
-| Initial each page `initials-field` | component | 28 | mapped |  | 0 of 2 | Mark several places in a document as read |
+| Flip card `flip-card` | component | 28 | built | `loyalty-cards` | 1 of 5 | A card turns over to show its other side |
+| Initial each page `initials-field` | component | 28 | reviewed | `quotes` | 1 of 3 | Mark several places in a document as read |
 | IP address and network field `ip-address-field` | component | 28 | mapped |  | 0 of 2 | Type a network address and see the range it covers |
 | Formula text `math-text` | element | 28 | mapped |  | 0 of 3 | Shows an equation that can be read aloud |
 | Calendar in another system `non-gregorian-calendar` | component | 28 | mapped |  | 0 of 3 | Pick dates in the Hijri, Persian, Hebrew or Buddhist calendar |

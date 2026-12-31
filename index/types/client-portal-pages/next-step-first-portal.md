@@ -3,7 +3,7 @@
 
 The most urgent request is open on the page, ready to answer. The rest waits below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Clients who visit a few times, from an email, to do one thing: trades, accountants, lawyers, agencies, clinics.

@@ -3,7 +3,7 @@
   "name": "AI assistant pages",
   "section": "ai",
   "job": "Ask an AI for something, follow the answer, and find it again later.",
-  "summary": "The whole page around an AI: chat with history, chat beside a document, side panel, start page, project, batch table.",
+  "summary": "The page around an AI: chat with history, with several people, beside a document, side panel, project, table.",
   "usefulness": 63,
   "aka": [
     "AI chat interface",
@@ -22,7 +22,12 @@
     "AI chat page",
     "AI project",
     "AI start page",
-    "chat history"
+    "chat history",
+    "shared AI chat",
+    "multiplayer AI chat",
+    "group AI chat",
+    "collaborate on an AI chat",
+    "team chat with AI"
   ],
   "tags": [
     "ai",
@@ -61,6 +66,11 @@
       "if": "People come rarely, or do not know what to ask",
       "use": "prompt-home-with-templates",
       "because": "Sentences with blanks show what is possible and lead to a complete request."
+    },
+    {
+      "if": "Two to ten colleagues work out one thing with the AI together",
+      "use": "chat-with-several-people",
+      "because": "All ask in the same chat and see the same answers, so nobody passes copies around."
     }
   ],
   "compare": {
@@ -120,6 +130,14 @@
         "By table, then by filter",
         "Works, one column at a time",
         "Large: runs, stops and retries"
+      ],
+      "chat-with-several-people": [
+        "In the chat, for everybody",
+        "What anybody said in it",
+        "Anybody asks again",
+        "By chat, for each person",
+        "Very good, one column",
+        "Large: live, roles, waiting"
       ]
     }
   },
@@ -150,7 +168,9 @@
     "A limit that turns up after Send and swallows the question. Say it beforehand and keep the text.",
     "Things it did on its own that look as if somebody had asked for them. Say when it runs and how to stop it.",
     "A thumb up and a thumb down with nothing behind them. Ask what is wrong, and say who reads it.",
-    "Filling 500 rows with a question that nobody tried on three."
+    "Filling 500 rows with a question that nobody tried on three.",
+    "A shared chat that quietly makes a copy when somebody else writes. Say it, or let them write in the same one.",
+    "Several people ask at once and the answers mix. Answer one at a time, and show who is next."
   ],
   "usedIn": [
     "ai-screen",
@@ -242,6 +262,22 @@
       "publisher": "Airtable",
       "howUsed": "A question with values from the row, a preview on the first record, runs for all, outdated or failed cells, and cells edited by a person that are never written over.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Manus Collab",
+      "url": "https://manus.im/docs/features/collab.md",
+      "publisher": "Manus",
+      "howUsed": "Several people prompt in one running task, invited by email or link; only the owner pays.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Retiring group chats in ChatGPT",
+      "url": "https://help.openai.com/en/articles/12703475-group-chats-in-chatgpt",
+      "publisher": "OpenAI",
+      "howUsed": "A large product ended its pilot of group chats in July 2026: a warning that few people need it often.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -896,6 +932,117 @@
         "projects",
         "content",
         "education"
+      ]
+    },
+    {
+      "id": "chat-with-several-people",
+      "name": "AI chat with several people",
+      "usefulness": 49,
+      "idea": "Colleagues ask in the same chat, with a name on every request. One person owns it and pays.",
+      "bestFor": "A text, plan or analysis that two to ten people work out together in a day or a week.",
+      "avoidWhen": "People only want to read the result: share a link for reading. For weeks of work use a project.",
+      "tradeoffs": {
+        "gains": [
+          "One chat, one state: no copies and no “which version?”",
+          "Every answer says for whom it was",
+          "People can talk to each other without the AI joining in"
+        ],
+        "costs": [
+          "Many hands change one direction; somebody has to lead",
+          "The owner pays for what others ask",
+          "Needs live updates, roles and a queue"
+        ]
+      },
+      "seenIn": [
+        "Manus",
+        "ChatGPT, until July 2026"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Head: title, faces of everybody in it, “Invite” (for others: “People”)",
+          "Chat: each request with face, name and time; the answer below it, headed “Assistant, to Odile”",
+          "Messages meant only for people have a dashed box and the words “only to people”",
+          "Above the box: who is writing, or the button that stops the running answer",
+          "Box with two choices, “Ask the assistant” and “Only people”, and Send",
+          "One line under it: whose plan the answers count on, and how many are used"
+        ],
+        "flow": [
+          "The owner presses Invite and types an email address, or allows a link",
+          "The new person sees the chat from the beginning, and a note on who is there and who pays",
+          "Anybody asks; everybody sees question and answer as it is written",
+          "A question asked meanwhile waits below it and is answered next",
+          "“Only people” or @name writes to colleagues; the AI does not answer"
+        ],
+        "behaviour": [
+          "One answer at a time, in the order of asking. A waiting question can be taken back into the box by whoever wrote it",
+          "Everybody who can write may stop an answer; it says who did, and keeps what is there",
+          "Starting with @ and a name changes to “Only people”, which can be changed back",
+          "After a message to people the box goes back to the assistant",
+          "The assistant reads messages between people, so nobody has to repeat them",
+          "Roles: owner, can write, can read. A link can be off, for reading, or for writing, and only for colleagues",
+          "A removed person loses access; what they wrote stays",
+          "Every answer counts for the owner. When the owner’s limit is reached, people can go on writing to each other",
+          "The view stays where you read; it follows new text only when you are at the end"
+        ],
+        "states": [
+          "Default: three people, one is writing",
+          "Answering: one answer running, one question waiting",
+          "Inviting: address, roles, link",
+          "Just joined: the note for a new person",
+          "Can only read: no box, ask to write",
+          "All used: when the assistant is back",
+          "Only you: before anybody is invited"
+        ],
+        "keyboard": [
+          "Enter: send; Shift and Enter: new line",
+          "Tab from the box: who it is for, then Send",
+          "Escape: close the people dialog"
+        ],
+        "phone": "The same, in one column. Faces are left out of the head; “Invite” shows them. Answers use the full width.",
+        "a11y": [
+          "The chat is a log; new messages are read out",
+          "Faces have one common name that lists the people",
+          "“Only to people” and “to Odile” are text, not only a shape",
+          "Who is writing is a quiet status"
+        ],
+        "copy": [
+          "“Answers count on your plan, whoever asks: 12 of 40 today”",
+          "“They see everything from the beginning, and the 3 files.”",
+          "“Waits until the answer above is done”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Like a group chat; a message when your question is answered"
+        },
+        {
+          "formFactor": "chat app",
+          "ref": "",
+          "how": "The assistant as a member of a channel, answering only when it is named"
+        }
+      ],
+      "alternatives": [
+        "ai-project-workspace",
+        "chat-with-history-sidebar",
+        "chat-with-document-canvas",
+        "chat-home-pages"
+      ],
+      "states": [
+        "default",
+        "answering",
+        "inviting",
+        "just-joined",
+        "can-only-read",
+        "all-used",
+        "only-you"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     },
     {

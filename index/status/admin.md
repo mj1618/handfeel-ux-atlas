@@ -214,7 +214,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Settings presets `settings-presets` | component | 34 | mapped |  | 0 of 3 | Start from a ready set and change a little |
 | Export and import of settings `settings-transfer` | flow | 34 | built | `account-changes` | 4 of 4 | Move a set-up to another account or device |
 | Two-person approval `two-person-approval` | component | 34 | built | `setting-changes` | 2 of 2 | Needs a second person |
-| Unit switch `unit-switch` | element | 34 | mapped |  | 0 of 3 | Show the same figures in other units or currency |
+| Unit switch `unit-switch` | element | 34 | built | `numbers-as-text` | 1 of 4 | Show the same figures in other units or currency |
 | Conditional access rules `conditional-access` | page | 33 | built | `device-access-rules` | 4 of 4 | If this person, device and place, then allow, ask more or block |
 | Device inventory `device-fleet` | page | 33 | built | `device-access-rules` | 3 of 3 | Company devices with owner, state and last contact |
 | Accept an agreement for the company `dpa-signing` | flow | 33 | mapped |  | 0 of 3 | Someone with authority signs data or service terms |
@@ -225,10 +225,10 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Password check-up `password-checkup` | page | 33 | built | `password-vaults` | 1 of 4 | Which passwords are weak, used twice or leaked |
 | Do not sell my data link `privacy-optout` | element | 33 | built | `privacy-choices` | 0 of 3 | A lasting way to refuse the sale of personal data |
 | Record visibility rules `record-rules` | page | 33 | mapped |  | 0 of 5 | Which records a role may see: own, team or all |
-| Restore purchases `restore-purchases` | component | 33 | mapped |  | 0 of 2 | Get back what I paid for on a new phone |
+| Restore purchases `restore-purchases` | component | 33 | built | `subscription-changes` | 1 of 2 | Get back what I paid for on a new phone |
 | Screen time limits `screen-time` | page | 33 | built | `parental-controls` | 1 of 5 | Hours per app or kind, and a bedtime |
-| Start page setting `start-page-setting` | component | 33 | mapped |  | 0 of 3 | Choose what opens first |
-| Subscription refund request `subscription-refund` | flow | 33 | mapped |  | 0 of 2 | Ask for money back for a plan, and know the answer |
+| Start page setting `start-page-setting` | component | 33 | reviewed | `app-home-pages` | 2 of 5 | Choose what opens first |
+| Subscription refund request `subscription-refund` | flow | 33 | built | `subscription-changes` | 1 of 2 | Ask for money back for a plan, and know the answer |
 | Text shortcuts `text-shortcuts` | page | 33 | built | `text-snippets` | 1 of 3 | Short typing that becomes a longer text |
 | Trial timeline `trial-timeline` | component | 33 | built | `plan-pickers` | 0 of 2 | What happens on which day of a trial |
 | Wi-Fi settings `wifi-settings` | page | 33 | mapped |  | 0 of 7 | Nearby networks, join one and manage saved ones |
@@ -244,7 +244,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Restore from earlier copies `restore-browser` | screen | 32 | built | `storage-and-backups` | 1 of 4 | Go back through dates and take one thing out |
 | Saved signature settings `saved-signature` | component | 32 | built | `signature-fields` | 1 of 4 | Keep my signature or stamp for documents |
 | Adoption report for admins `adoption-report` | page | 31 | mapped |  | 0 of 3 | Who uses what we pay for |
-| Clear stored data `clear-stored-data` | flow | 31 | mapped |  | 0 of 3 | Delete cookies, history or cache of a browser or app |
+| Clear stored data `clear-stored-data` | flow | 31 | built | `back-and-history` | 1 of 4 | Delete cookies, history or cache of a browser or app |
 | Consent record `consent-record` | page | 31 | mapped |  | 0 of 3 | Prove who agreed to what and when |
 | Find my device `find-my-device` | screen | 31 | mapped |  | 0 of 2 | See where a lost device is, make it ring, lock or wipe it |
 | Introductory offer `introductory-offer` | component | 31 | mapped |  | 0 of 1 | A lower first price, with the later price and date clear |
@@ -252,36 +252,36 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Text message and phone number settings `sender-numbers` | page | 31 | mapped |  | 0 of 3 | Which number or service sends texts and calls |
 | Alert sound settings `sound-alert-settings` | component | 31 | mapped |  | 0 of 3 | Which sound or buzz means what |
 | Staff notes on an account `staff-notes` | component | 31 | mapped |  | 0 of 2 | Notes about a customer that only staff see |
-| Win-back offer when cancelling `win-back-offer-when-cancelling` | flow | 31 | mapped |  | 0 of 0 | A pause or lower price before leaving |
+| Win-back offer when cancelling `win-back-offer-when-cancelling` | flow | 31 | reviewed | `billing-pages` | 1 of 1 | A pause or lower price before leaving |
 | User profiles on one device `browser-profiles` | component | 30 | reviewed | `switchers` | 1 of 2 | Keep people, or work and home, apart |
 | Change rights of many people `bulk-access-change` | flow | 30 | reviewed | `team-members` | 1 of 2 | Move many members to another role or group at once |
 | Clear cache `clear-cache` | component | 30 | mapped |  | 0 of 4 | Empty stored copies when something looks old |
 | Discreet mode `discreet-mode` | component | 30 | mapped |  | 0 of 4 | Hide the app's name, icon or private figures from others nearby |
 | Access checker `effective-access` | screen | 30 | mapped |  | 1 of 3 | Can this person do this, and through which role |
 | Embedded account panel `embedded-account-panel` | section | 30 | mapped |  | 0 of 3 | Ready-made account, team or billing screens placed inside another product |
-| Referral and partner settings `referral-setup` | page | 30 | mapped |  | 0 of 3 | Set rewards for people who bring customers |
+| Referral and partner settings `referral-setup` | page | 30 | built | `rewards-referrals` | 1 of 4 | Set rewards for people who bring customers |
 | Bundle of changes released together `release-bundle` | screen | 30 | mapped |  | 0 of 2 | Collect edits to several linked settings or texts, test them as one, then put all live at once |
 | Simple and advanced mode `simple-advanced-mode` | element | 30 | mapped |  | 0 of 3 | One switch for the whole product: fewer controls with safe values, or everything |
 | Voice and speech settings `speech-settings` | component | 30 | mapped |  | 0 of 5 | Which voice reads or answers, and how fast |
 | App install requests `app-install-requests` | page | 29 | built | `app-authorisation` | 0 of 2 | Members ask for an add-on, an admin says yes or no |
 | Article limit meter `article-limit-meter` | component | 29 | mapped |  | 0 of 3 | Free reads left before paying |
 | Personal or shared connection `connection-owner` | component | 29 | mapped |  | 0 of 2 | Whose sign-in a connection uses, and what happens when they leave |
-| Open with `open-with` | component | 29 | mapped |  | 0 of 4 | Chooses which app or tool opens this file or link |
+| Open with `open-with` | component | 29 | built | `in-between-pages` | 1 of 5 | Chooses which app or tool opens this file or link |
 | Who viewed my record `record-access-log` | page | 29 | reviewed | `privacy-choices` | 1 of 1 | Everyone who opened a personal record |
 | Percentage rollout `rollout-slider` | component | 29 | built | `experiments-rollouts` | 0 of 2 | Give a change to a share of the people, more each day |
 | Admin bar on the public site `admin-bar` | component | 28 | mapped |  | 0 of 2 | Thin bar with edit links, only for owners |
-| Caption style settings `caption-settings` | component | 28 | mapped |  | 0 of 3 | Size, colour and backing of subtitles |
+| Caption style settings `caption-settings` | component | 28 | built | `media-players` | 1 of 4 | Size, colour and backing of subtitles |
 | Channel permission overrides `channel-permission-overrides` | screen | 28 | mapped |  | 0 of 2 | Give a role or person more or fewer rights in one room only: allow, inherit or deny |
 | Data location choice `data-residency` | component | 28 | mapped |  | 0 of 3 | Say or see in which country data is kept |
-| Emergency contacts `emergency-contacts` | component | 28 | mapped |  | 0 of 2 | Who to tell if something happens to me |
+| Emergency contacts `emergency-contacts` | component | 28 | built | `field-helpers` | 1 of 3 | Who to tell if something happens to me |
 | Request an integration `integration-request` | component | 28 | mapped |  | 0 of 2 | Ask for a connection that does not exist, or vote for it |
 | Invite link manager `invite-link-manager` | screen | 28 | mapped |  | 1 of 3 | All invite links with end date, number of uses, role given and who invited whom |
 | Match people between two systems `match-people-between-systems` | component | 28 | mapped |  | 0 of 2 | Pairs names or IDs from another system with our users, so that imported work lands on the right person |
-| Offline access setting `offline-setting` | component | 28 | mapped |  | 0 of 2 | What is kept on this device for use without a connection |
+| Offline access setting `offline-setting` | component | 28 | built | `digital-downloads` | 1 of 3 | What is kept on this device for use without a connection |
 | One-time secret link `one-time-secret-link` | flow | 28 | mapped |  | 0 of 3 | Paste a password or note, get a link that opens once or for a day, then the text is gone |
 | Rate limit settings `rate-limit-settings` | component | 28 | mapped |  | 0 of 5 | How many calls a client may make |
 | Self-set limits and breaks `self-limits` | flow | 28 | mapped |  | 0 of 4 | Cap my own spending or time, or shut myself out |
-| Settings as text `settings-as-text` | screen | 28 | mapped |  | 0 of 2 | Edit all settings as one file, with hints |
+| Settings as text `settings-as-text` | screen | 28 | built | `code-editors` | 1 of 3 | Edit all settings as one file, with hints |
 | Site permissions panel `site-permissions` | component | 28 | mapped |  | 0 of 2 | What one site may do, changed from the address bar |
 | VPN connect screen `vpn-screen` | screen | 28 | mapped |  | 0 of 6 | Protection on or off, place and speed |
 | Remote device actions `device-remote-actions` | screen | 27 | mapped |  | 0 of 2 | Lock, locate, wipe or restart a device from afar |

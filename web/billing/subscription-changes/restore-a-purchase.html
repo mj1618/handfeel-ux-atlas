@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restore a purchase</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } p { text-wrap: pretty; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); } h2 { font-size: var(--fs-16); line-height: 24px; }
+[tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+.ui-page { max-width: 900px; margin-inline: auto; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); align-items: stretch; }
+.box { display: grid; gap: var(--sp-4); align-content: start; padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .box.is-wide { max-width: 640px; }
+.price { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } .price small { font-size: var(--fs-14); font-weight: var(--fw-regular); color: var(--text-muted); }
+.has { display: grid; gap: 8px; padding: 0; list-style: none; } .has li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; } .has .ui-icon { color: var(--text-muted); } .is-found .ui-icon { color: var(--good); }
+.fact { padding: 0 0 2px; } .fact dd { overflow-wrap: anywhere; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.two > .box { display: flex; flex-direction: column; } .push { margin-top: auto; }
+.ways { display: grid; gap: 0; } .ways > * { padding-block: var(--sp-4); border-top: 1px solid var(--line); } .ways > :last-child { padding-bottom: 0; }
+.ask { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 8px; } .ask .ui-label, .ask .ui-error, .ask .ui-help { grid-column: 1 / -1; }
+.try { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .box { padding: var(--sp-4); } .acts .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-stack ui-stack--lg">
+  <header class="ui-stack ui-stack--sm"><h1 id="t">Repeating invoices are part of Studio</h1><p class="ui-muted">You are signed in as imogen@harrowfinch.example</p></header>
+  <section class="box is-wide" id="res" hidden aria-label="What we found"></section>
+  <div class="two" id="wall">
+    <section class="box" aria-labelledby="buy-h"><h2 id="buy-h">Start Studio</h2><p class="price">$48.00 <small>a month, tax included</small></p><ul class="has"><li><i data-ui-icon="check"></i><span>Invoices that repeat by themselves</span></li><li><i data-ui-icon="check"></i><span>Up to 5 people</span></li><li><i data-ui-icon="check"></i><span>Reminders for late payers</span></li></ul><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block push" id="buy">Pay $48.00 and start</button></section>
+    <section class="box" id="old" aria-labelledby="old-h"><h2 id="old-h">Already paid?</h2><p>We look for your purchase under this account, on this device and under your other email addresses.</p><p class="ui-muted">It takes a few seconds. Nothing is charged.</p><button class="ui-btn ui-btn--lg ui-btn--block push" id="look">Restore my purchase</button></section>
+  </div>
+  <p class="try" id="try"><span>What the search finds in this demo</span></p>
+</main>
+<script>
+const $ = s => document.querySelector(s), S = ui.state ?? 'default', esc = ui.escape, res = $('#res');
+const ME = 'imogen@harrowfinch.example', HINT = 'of…@harrowfinch.example';
+const KINDS = { other: 'On another account', here: 'On this account', ended: 'It has ended', none: 'Nothing', fail: 'No answer' };
+let kind = { 'found-by-itself': 'here', ended: 'ended', 'nothing-found': 'none', 'cannot-check': 'fail' }[S] ?? 'other', busy = false;
+$('#try').insertAdjacentHTML('beforeend', `<span class="ui-segment" role="group" aria-label="What the search finds in this demo" style="flex-wrap:wrap">${Object.entries(KINDS).map(([k, t]) => `<button type="button" data-value="${k}" aria-pressed="${k === kind}">${t}</button>`).join('')}</span>`);
+$('#try').addEventListener('ui:change', e => { kind = e.detail.value; res.hidden = true; $('#wall').hidden = $('#old').hidden = false; $('#t').textContent = 'Repeating invoices are part of Studio'; });
+const head = (t, p) => `<div class="ui-stack ui-stack--sm"><h2 class="ui-title" tabindex="-1">${t}</h2><p>${p}</p></div>`;
+const facts = rows => `<dl class="ui-dl ui-dl--start fact">${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
+const V = {
+  other: () => [0, head('We found Studio on another account', 'It is paid until 14 January. Do not buy it again: use it there, or bring it here.') + facts([['Bought', '14 March 2026, card ending 4471'], ['Belongs to', `<b>${HINT}</b>`], ['You are', ME]]) + '<div class="acts"><button class="ui-btn ui-btn--primary" data-do="switch">Sign in to that account</button><button class="ui-btn" data-do="move">Move it to this account</button></div><p class="ui-small ui-muted">For moving it we send a code to that address, so nobody can take it without you knowing.</p>'],
+  code: () => [0, head('Type the code from the email', `We sent 6 digits to ${HINT}. After that Studio works here, and no longer there.`) + `<form class="ask" id="cf" novalidate><label class="ui-label" for="code">Code</label><input class="ui-input ui-input--code" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="code-h"><button class="ui-btn ui-btn--lg ui-btn--primary">Move Studio here</button><p class="ui-help" id="code-h">Any 6 digits work in this demo.</p></form><div class="acts"><button class="ui-btn ui-btn--ghost" data-do="back">Back</button></div>`],
+  here: (self) => [0, `<div class="is-found">${ui.icon('check-circle')}</div>` + head(self ? 'You already have Studio' : 'Studio is on again', self ? 'We checked when you opened this page, so you do not see a price. Nothing was charged.' : 'Your purchase was found and works here now. Nothing was charged.') + facts([['Bought', '14 March 2026, card ending 4471'], ['Account', ME], ['Next payment', '$48.00 on 14 January']]) + '<div class="acts"><button class="ui-btn ui-btn--primary" data-do="work">Set up a repeating invoice</button></div>'],
+  ended: () => [1, head('Your Studio ended on 14 December', 'We found it under this account. The last payment was on 14 November, so there is nothing left to restore. Your 148 invoices are still here.') + '<div class="acts"><button class="ui-btn" data-do="receipts">See the payments</button></div>'],
+  none: () => [1, head('No purchase found', `We looked under ${ME} and on this device. These are the three usual reasons.`) + `<div class="ways"><form class="ask" id="mf" novalidate><label class="ui-label" for="mail">Bought with another email address</label><input class="ui-input" id="mail" type="email" autocomplete="off" placeholder="name@company.example"><button class="ui-btn ui-btn--lg">Look there</button><p class="ui-error" id="mail-e" hidden></p></form><div class="ui-stack ui-stack--sm"><b>Bought in an app store</b><p class="ui-muted">Open the app on the phone where you bought it, then Settings and Restore purchases. It appears here a minute later.</p></div><div class="ui-stack ui-stack--sm"><b>You have a receipt or see it on your bank statement</b><p class="ui-muted">Send it to us. Somebody answers by tomorrow, 5 pm, and we attach what we already searched.</p><div><button class="ui-btn" data-do="write">Send a receipt</button></div></div></div>`],
+  fail: () => [1, head('We could not check just now', 'The payment service does not answer. That does not mean that your purchase is gone. Please do not pay again yet.') + '<div class="acts"><button class="ui-btn" data-do="again">Try again</button><button class="ui-btn ui-btn--ghost" data-do="write">Write to us</button></div>'] };
+/* wall: the price stays under the answer only when buying is a sensible next step */
+function show(k, focus = true, arg) { const [wall, html] = V[k](arg); res.innerHTML = html; res.hidden = false; $('#wall').hidden = !wall || k === 'fail'; $('#old').hidden = true; $('#t').textContent = $('#wall').hidden && k !== 'fail' ? 'Your Studio plan' : 'Repeating invoices are part of Studio';
+  if (focus) { ui.settle(res); (k === 'code' ? $('#code') : res.querySelector('h2')).focus(); } }
+function look(k, b = $('#look')) { if (busy) return; busy = true; b.setAttribute('aria-busy', 'true'); ui.say('Looking for your purchase'); setTimeout(() => { busy = false; b.removeAttribute('aria-busy'); show(k); }, 1100); }
+$('#look').onclick = () => look(kind);
+$('#buy').onclick = () => ui.toast('This opens the payment page');
+res.addEventListener('click', e => { const b = e.target.closest('[data-do]'), a = b?.dataset.do; if (!a) return;
+  if (a === 'switch') ui.toast(`This opens the sign-in`); if (a === 'move') show('code'); if (a === 'back') show('other'); if (a === 'work') ui.toast('This opens a new repeating invoice'); if (a === 'receipts') ui.toast('This opens your payments');
+  if (a === 'write') { b.className = 'ui-btn ui-btn--done'; b.setAttribute('aria-disabled', 'true'); b.dataset.do = ''; b.innerHTML = ui.icon('check') + 'Message opened, with what we searched'; } if (a === 'again') look('other', b); });
+res.addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'cf') { const c = $('#code'); if (!/^\d{6}$/.test(c.value)) { c.setAttribute('aria-invalid', 'true'); $('#code-h').className = 'ui-error'; $('#code-h').textContent = 'The code has 6 digits'; return c.focus(); } return look('here', e.target.querySelector('button')); }
+  const i = $('#mail'), er = $('#mail-e'), v = i.value.trim(), bad = !/^\S+@\S+\.\S{2,}$/.test(v) ? 'Enter the whole address, such as name@company.example' : v.toLowerCase() === ME ? 'We already looked there. Try another address' : ''; er.hidden = !bad; er.textContent = bad; bad ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); if (bad) return i.focus();
+  const b = e.target.querySelector('button'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); /* same answer for every address: who has an account is told only by email */ er.hidden = false; er.textContent = `If there is a purchase under ${v}, we have just sent an email there`; er.className = 'ui-help'; ui.say(er.textContent); }, 900); });
+if (S !== 'default') show({ 'found-by-itself': 'here', 'on-another-account': 'other', ended: 'ended', 'nothing-found': 'none', 'cannot-check': 'fail' }[S], false, true);
+</script>
+</body>
+</html>

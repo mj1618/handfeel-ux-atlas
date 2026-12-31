@@ -3,7 +3,7 @@
 
 Says which bill or rule is behind it, what still works, until when, and how to object.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Subscriptions with unpaid bills, and platforms with rules on what people may send, sell or post.

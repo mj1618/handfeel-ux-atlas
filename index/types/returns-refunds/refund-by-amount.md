@@ -88,7 +88,7 @@ Fills the screen. Common amounts stand two by two, the number keypad opens, and 
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
 - Alternative to [Payments received](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/payments-received.md) in Payments in and reminders: A list of all payments with their status. Open one to see its history, the reason and what to do.
 - Alternative to [Cancel dialog with reason and refund](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/cancel-and-settle.md) in Confirmations and undo: One dialog asks why, and what happens to the money, the booked time and the customer.
-- Alternative to [Partial refund offer](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/part-refund-the-buyer-accepts.md): You offer part of the money. It is paid only when the buyer accepts.
+- Alternative to [Ask for money back](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/ask-for-money-back.md) in Subscription changes: pause, renew, restore, refund: Pick a payment and see at once what you get back, or by which day a person decides.
 
 ## Tested by agents, not by people
 

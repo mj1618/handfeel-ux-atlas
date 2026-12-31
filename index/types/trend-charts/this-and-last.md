@@ -3,7 +3,7 @@
 
 This year as a strong line, last year in grey; pointing gives both and the difference.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Figures with seasons: sales, bookings, visits, energy, donations.

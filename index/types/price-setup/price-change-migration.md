@@ -80,6 +80,6 @@ Each group is a block: price, customers and total on top, the two buttons below.
 
 - [Price form with a pricing model](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup/pricing-model-form.md): Choose how you charge; only the fields for that show, beside an example bill.
 - [Price update worksheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists/price-increase-worksheet.md) in Price lists: Raise many prices by a percentage, check old and new side by side, set the start day.
-- [Renewal reminder](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/renewal-reminder.md) in Subscription changes: pause, renew, reactivate, redeem: Two weeks before the charge: the day, the sum, the card, and three ways to answer.
+- [Renewal reminder](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/renewal-reminder.md) in Subscription changes: pause, renew, restore, refund: Two weeks before the charge: the day, the sum, the card, and three ways to answer.
 - [Plan change with proration](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/change-with-the-sum.md) in Pricing and plan pickers: Pick another plan and see what you pay today, what you pay next and what you lose.
 - Alternative to [Price change notice](https://mj1618.github.io/handfeel-ux-atlas/index/types/costs-and-fees/price-change-notice.md) in Costs, fees and price changes: On the billing page: price now, new price, from when, and your choices with their sums.

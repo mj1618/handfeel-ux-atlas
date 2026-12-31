@@ -4,7 +4,7 @@
 Try, keep and share the prompts that work.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 43 of 100, which is how likely a normal product needs this. Also called: prompt library, saved prompts, prompt gallery, prompt template library, prompt templates, example gallery, prompt playground, model playground, prompt workbench, prompt editor with variables, test bench for prompts, try a model, prompt evaluation, scheduled AI task, recurring prompt, AI automation, AI schedule, run every morning, AI action button, AI quick action, AI split button, one-click prompt, contextual AI action, suggested AI action, run prompt on a record.
+10 options, most useful first. Usefulness 43 of 100, which is how likely a normal product needs this. Also called: prompt library, saved prompts, prompt gallery, prompt template library, prompt templates, example gallery, prompt playground, model playground, prompt workbench, prompt editor with variables, test bench for prompts, try a model, prompt evaluation, scheduled AI task, recurring prompt, AI automation, AI schedule, run every morning, AI action button, AI quick action, AI split button, one-click prompt, contextual AI action, suggested AI action, run prompt on a record, prompt management, prompt versioning, prompt history, prompt registry, prompt release label, prompt A/B test, prompt rollback.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the same question is asked each morning, or each time something happens: **Scheduled AI tasks** (`scheduled-ai-tasks`). All tasks, their next run and their last result stand in one list.
 - If people find out in a chat that they want an answer regularly: **Scheduled task offered in the chat** (`schedule-in-chat`). They say “every Monday at 8” and turn it on in a card, without a settings page.
 - If the same few jobs are done on each message, order or product: **AI action button on an item** (`jobs-that-suit-the-item`). The usual job is a button on the item. Nobody opens a library or writes anything.
+- If a prompt works inside a product, and a bad change has to be taken back in seconds: **Prompt versions with one live** (`prompt-versions`). One version is live, the difference is shown, and going back is one press.
 
 ## Compare
 
@@ -31,6 +32,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | AI action button on an item | Do the usual job on an item | Everybody | Press the button on it | No | Very good | Medium: a job for each kind |
 | Prompt gallery with results | Find out what is possible | Newcomers | Press a result you like | Shows an example result | Good | Low, but examples need care |
 | Side-by-side prompt comparison | Choose between versions | People who build with AI | Same input, Run all | Yes, for one input | Fair: one at a time | Medium |
+| Prompt versions with one live | Change a live prompt safely | Teams with prompts in a product | Save a version, see the difference | Yes, with shared traffic | Good for looking and going back | Medium: versions, labels, word differences |
 | Prompt test table | Check many cases | People who build with AI | Run all cases | Yes, counted | Fair: read, not build | High |
 
 ## Options
@@ -75,7 +77,12 @@ Cards show what comes out; press one to see its prompt and try it with your own 
 The same input goes to two to four prompts or models; the answers stand beside each other. Best for: Choosing between two versions of a prompt, or between a cheap and a careful model. Avoid when: A decision for many customers. One input proves little; use the test table.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/prompt-side-by-side.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/previews/prompt-side-by-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/previews/prompt-side-by-side-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/prompt-side-by-side.html)
 
-### 9. Prompt test table (`prompt-test-table`)
+### 9. Prompt versions with one live (`prompt-versions`)
+
+Every change is a version with a note. One is live, and the difference shows before you switch. Best for: Prompts inside a product or a team tool, where a changed word reaches customers at once. Avoid when: A prompt is only used by the person who wrote it. An undo and a copy do the job.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/prompt-versions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/previews/prompt-versions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/previews/prompt-versions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/prompt-versions.html)
+
+### 10. Prompt test table (`prompt-test-table`)
 
 Rows are cases, columns are versions; every answer passes or fails, and the total is on top. Best for: A prompt that runs hundreds of times a day, and is changed by more than one person. Avoid when: The prompt is used once, or nobody can say what a right answer is.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/prompt-test-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/previews/prompt-test-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/previews/prompt-test-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/prompt-test-table.html)
@@ -88,9 +95,10 @@ Rows are cases, columns are versions; every answer passes or fails, and the tota
 - A schedule in a time zone nobody named
 - A scheduled task sends or changes something by itself on its first run. Let people try it once
 - Results that say nothing new every day. Offer “only when there is something”
+- Saving a prompt puts it live at once. Keep saving and going live apart
 
 ## Often used with it
 
-[AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [AI settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md), [AI assistant setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md), [Writing and filling-in help](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md), [Repeat and weekday pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules.md), [Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Text snippets and quick notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets.md), [Checks before a prompt is sent](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-checks.md), [AI generators](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md), [Choosing an assistant or AI model](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-pickers.md)
+[AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [AI settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md), [AI assistant setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md), [Writing and filling-in help](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md), [Repeat and weekday pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules.md), [Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [A/B tests and feature rollouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts.md), [Releases, rollbacks and test versions](https://mj1618.github.io/handfeel-ux-atlas/index/types/releases.md), [Text snippets and quick notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets.md), [Checks before a prompt is sent](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-checks.md), [AI generators](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-generators.md), [Choosing an assistant or AI model](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-pickers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=prompt-libraries. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.json

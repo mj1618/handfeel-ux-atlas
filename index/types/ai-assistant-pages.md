@@ -3,8 +3,8 @@
 
 Ask an AI for something, follow the answer, and find it again later.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: AI chat interface, chatbot page, copilot, AI sidebar, chat with artifacts, canvas, AI workspace, prompt library, prompt gallery, AI spreadsheet, bulk AI, assistant UI, LLM app layout, AI chat page, AI project, AI start page, chat history.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: ai-assistant-pages/chat-with-several-people.
+7 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: AI chat interface, chatbot page, copilot, AI sidebar, chat with artifacts, canvas, AI workspace, prompt library, prompt gallery, AI spreadsheet, bulk AI, assistant UI, LLM app layout, AI chat page, AI project, AI start page, chat history, shared AI chat, multiplayer AI chat, group AI chat, collaborate on an AI chat, team chat with AI.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the same files and the same wishes come up in every question, for weeks: **AI project workspace** (`ai-project-workspace`). Said once in the project, they hold for every chat and for every colleague.
 - If the same question is asked for dozens of items: **Batch prompt table** (`batch-prompt-table`). A chat would need one message per item and has no place to see which answers are doubtful.
 - If people come rarely, or do not know what to ask: **Prompt home with templates** (`prompt-home-with-templates`). Sentences with blanks show what is possible and lead to a complete request.
+- If two to ten colleagues work out one thing with the AI together: **AI chat with several people** (`chat-with-several-people`). All ask in the same chat and see the same answers, so nobody passes copies around.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Chat beside a document canvas | In a document beside it | Ticked sources and the document | Best: type into it yourself | By chat, then by version | Chat or document, not both | Large: versions and comparing |
 | Prompt home with templates | In the chat it opens | Your files, in the blanks | Ask again for all of it | Three unfinished ones, then search | Very good, one column | Small, but examples need care |
 | AI project workspace | In the chat, inside the project | All project files and instructions | Ask again, or change the instructions | Good: few chats, one subject | Good, files in a sheet | Medium: files and sharing |
+| AI chat with several people | In the chat, for everybody | What anybody said in it | Anybody asks again | By chat, for each person | Very good, one column | Large: live, roles, waiting |
 | Batch prompt table | In a table cell | Only its own row | One press, or edit the cell | By table, then by filter | Works, one column at a time | Large: runs, stops and retries |
 
 ## Options
@@ -54,7 +56,12 @@ A start page with one large question box and ready-made examples to fill in. Bes
 One page holds the files, instructions and chats of one project. Best for: Weeks of work on the same material, alone or with a few others. Avoid when: Single questions, or material that changes every time. In the test: It knew the rules of the job already. The file it used lights up beside the answer.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/ai-project-workspace.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/previews/ai-project-workspace.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/previews/ai-project-workspace-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/ai-project-workspace.html)
 
-### 6. Batch prompt table (`batch-prompt-table`)
+### 6. AI chat with several people (`chat-with-several-people`)
+
+Colleagues ask in the same chat, with a name on every request. One person owns it and pays. Best for: A text, plan or analysis that two to ten people work out together in a day or a week. Avoid when: People only want to read the result: share a link for reading. For weeks of work use a project.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/chat-with-several-people.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/previews/chat-with-several-people.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/previews/chat-with-several-people-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/chat-with-several-people.html)
+
+### 7. Batch prompt table (`batch-prompt-table`)
 
 A table where the AI fills a whole column, one answer for each row. Best for: The same small task for dozens to thousands of items: products, tickets, reviews, addresses. Avoid when: Each item needs a talk of its own, or there are fewer than about ten. In the test: A slower start, then 120 answers at once. The wrong number was found for me and put right in one press.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/batch-prompt-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/previews/batch-prompt-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/previews/batch-prompt-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/batch-prompt-table.html)
@@ -76,6 +83,8 @@ A table where the AI fills a whole column, one answer for each row. Best for: Th
 - Things it did on its own that look as if somebody had asked for them. Say when it runs and how to stop it.
 - A thumb up and a thumb down with nothing behind them. Ask what is wrong, and say who reads it.
 - Filling 500 rows with a question that nobody tried on three.
+- A shared chat that quietly makes a copy when somebody else writes. Say it, or let them write in the same one.
+- Several people ask at once and the answers mix. Answer one at a time, and show who is next.
 
 ## Test results
 

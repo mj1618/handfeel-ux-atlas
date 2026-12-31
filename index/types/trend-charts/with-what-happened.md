@@ -3,7 +3,7 @@
 
 Notes above the line mark what happened; press one to compare before and after.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Explaining jumps to people who were not there: launches, price changes, outages, campaigns.
@@ -90,7 +90,7 @@ Only numbers above the chart, as pins of 32 px. The notes follow as a list with 
 - [Line chart with range zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/zoom-into-a-stretch.md): A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md): Show what has happened to something, and what comes next.
 - Alternative to [Chart with a headline finding](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards/finding-as-title.md) in Chart cards: The title says what the chart shows, and the bar it talks about has the colour.
-- Alternative to [Shaded periods on a chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/shaded-periods.md) in Chart axes, gaps, limits and marked periods: Named bands behind the line mark sales, outages or weekends; drag to mark one yourself.
+- Alternative to [Step line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/holds-then-jumps.md): The line stays flat until the day a value changes, then jumps, so you see how long it held.
 
 ## Tested by agents, not by people
 

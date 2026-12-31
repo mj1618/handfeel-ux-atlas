@@ -3,7 +3,7 @@
 
 One contract to read: next date on top, clauses in the middle, parties and signatures beside.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Looking up what was agreed, and showing it to somebody who asks.
@@ -79,3 +79,4 @@ One column: next date, facts, text, then signatures and parties. The clause list
 - [Contract with amendments](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/contract-with-amendments.md): The terms that apply today, each with the document that set it. Pick a date to go back.
 - [Guided contract signing](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/guided-contract-signing.md) in Quotes and approvals by customers: Next takes you through a contract, from one place to initial or sign to the following one.
 - [Quote with e-signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/read-and-sign.md) in Quotes and approvals by customers: One page with the work and the price, and a box beside it to type or draw a signature.
+- Alternative to [Contract editor with clause library](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/built-from-clauses.md): Put a contract together from approved clauses, fill in the blanks and see what differs.

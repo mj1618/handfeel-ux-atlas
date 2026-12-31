@@ -3,7 +3,7 @@
 
 Point at a line and a small box over the point gives the month, name and value.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dashboards and reports where people look up a single value now and then

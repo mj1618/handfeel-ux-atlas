@@ -3,7 +3,7 @@
  "name": "Venue hire, linked bookings and event tickets",
  "section": "calendar-booking",
  "job": "Book several things for one time and know the price.",
- "summary": "Hire a room, repeat it, approve it, book person, room and kit together, and set up tickets.",
+ "summary": "Rooms by size or number of people, hire, repeat and approve, book person, room and kit together, set up tickets.",
  "usefulness": 36,
  "aka": [
   "venue hire request",
@@ -18,7 +18,23 @@
   "ticket tiers",
   "allocation",
   "sales window",
-  "organiser tools"
+  "organiser tools",
+  "group booking",
+  "private dining",
+  "party booking",
+  "group menu",
+  "price per person",
+  "hire our space",
+  "school visits",
+  "venue page",
+  "venue information",
+  "hall page",
+  "room capacity chart",
+  "capacity table",
+  "seating plans",
+  "room layouts",
+  "floor plan",
+  "conference rooms"
  ],
  "tags": [
   "booking",
@@ -28,7 +44,11 @@
   "tickets",
   "deposit",
   "approval",
-  "price"
+  "price",
+  "group",
+  "menu",
+  "capacity",
+  "floor plan"
  ],
  "decide": [
   {
@@ -37,9 +57,19 @@
    "because": "The form collects what you need, and the guide price stops hopeless requests."
   },
   {
+   "if": "People first want to know which room holds them, and how",
+   "use": "rooms-by-size-and-layout",
+   "because": "Every room and seating plan is one number, and the floor plan proves it."
+  },
+  {
    "if": "Prices are fixed and the calendar is up to date",
    "use": "live-calendar-and-price",
    "because": "The hirer sees free times and the exact price, and books without waiting."
+  },
+  {
+   "if": "Groups ask “what does it cost for 30 people?”, with food",
+   "use": "by-number-of-people",
+   "because": "The number comes first. Only rooms and menus that fit are left, with both prices."
   },
   {
    "if": "Clubs and classes hire the same hours every week",
@@ -158,6 +188,22 @@
     "Per zone, and in total",
     "Fair, row by row",
     "High"
+   ],
+   "by-number-of-people": [
+    "Hirer",
+    "Number of people",
+    "Staff say yes",
+    "Per person and in total",
+    "Very good, total stays visible",
+    "Medium"
+   ],
+   "rooms-by-size-and-layout": [
+    "Hirer or visitor",
+    "How many fit where",
+    "Not booked here",
+    "No",
+    "Good, plan below the numbers",
+    "Medium"
    ]
   }
  },
@@ -181,12 +227,15 @@
   "“No times available” without saying what blocks and what would help.",
   "More tickets on sale than the room holds, because each row looks fine alone.",
   "Letting two price levels overlap, or leaving days with none.",
-  "Changing the price of seats or tickets that are already sold."
+  "Changing the price of seats or tickets that are already sold.",
+  "A price per person without the room in it, or a total nobody can divide in their head. Show both.",
+  "One capacity per room. A hall for 180 in rows holds 108 at tables, and that is what a dinner needs."
  ],
  "usedIn": [
   "booking-screen",
   "event-pages",
-  "visit-pages"
+  "visit-pages",
+  "local-business-pages"
  ],
  "goesWith": [
   "repeat-rules",
@@ -194,7 +243,9 @@
   "ticket-pickers",
   "seat-maps",
   "discounts",
-  "form-sent-pages"
+  "form-sent-pages",
+  "food-menus",
+  "comparisons"
  ],
  "sources": [
   {
@@ -258,6 +309,30 @@
    "url": "https://docs.seats.io/docs/renderer/config-pricing/",
    "publisher": "Seats.io",
    "howUsed": "A price belongs to a category of seats, not to each seat. Basis for seat-plan-with-prices.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Top venues for hire",
+   "url": "https://www.tagvenue.com/",
+   "publisher": "Tagvenue",
+   "howUsed": "The search begins with event type, number of guests and place, so the number of people decides what is shown.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "The Churchill",
+   "url": "https://qeiicentre.london/spaces/churchill/",
+   "publisher": "QEII Centre",
+   "howUsed": "A room page with theatre, classroom, cabaret, dinner and boardroom plans, sides, area, features and a floor plan to download.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Event spaces",
+   "url": "https://qeiicentre.london/spaces/",
+   "publisher": "QEII Centre",
+   "howUsed": "Rooms are sorted into large, medium and small before any date is asked.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -369,6 +444,10 @@
     "any"
    ],
    "linkedFrom": [
+    {
+     "ref": "venue-hire/by-number-of-people",
+     "as": "alternative"
+    },
     {
      "ref": "document-makers/permit-application",
      "as": "alternative"
@@ -588,6 +667,14 @@
    ],
    "linkedFrom": [
     {
+     "ref": "venue-hire/by-number-of-people",
+     "as": "alternative"
+    },
+    {
+     "ref": "venue-hire/rooms-by-size-and-layout",
+     "as": "alternative"
+    },
+    {
      "ref": "venue-hire/repeating-hire",
      "as": "alternative"
     }
@@ -711,6 +798,251 @@
     760
    ],
    "previewPhone": "web/calendar-booking/venue-hire/previews/ticket-rows-with-limits-phone.jpg"
+  },
+  {
+   "id": "by-number-of-people",
+   "name": "Group booking by number of people",
+   "usefulness": 40,
+   "idea": "Type how many come: rooms and menus that fit stay, each with a price per person and in total.",
+   "bestFor": "Restaurants with private rooms, hotels, clubs, museums and halls that sell room and food together",
+   "avoidWhen": "The room is hired bare, or the day is the hard part: begin with the calendar",
+   "tradeoffs": {
+    "gains": [
+     "One number removes everything that cannot work",
+     "Price per person and together side by side: the first is compared, the second is approved",
+     "Shows what one guest more would change",
+     "No email needed to learn what it costs"
+    ],
+    "costs": [
+     "Rooms and menus need real limits and prices",
+     "The day is only asked for, not promised",
+     "People often do not know the number yet"
+    ]
+   },
+   "seenIn": [
+    "Tagvenue (search asks for event type, number of guests and place)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title and one line: place, smallest and largest number, hours included",
+     "“How many people are coming?” with a large number, minus and plus, and a slider; one line below says how much space is left",
+     "Sit at tables or Stand, and the evening",
+     "Rooms as rows: choice, name, “Up to 36 at tables”, price each, price together",
+     "Below the rows: “1 room not for 32 people”, which opens and says why",
+     "Food and drink in the same rows, ending with No food",
+     "Box at the side: people and day, total, price each, the lines, Send request"
+    ],
+    "flow": [
+     "Type 48: the Garden Room goes, the Main Hall is chosen, and the line under the number says so",
+     "Go back to 32: the Garden Room is chosen again",
+     "Choose Three-course dinner: total and price each follow",
+     "Press Stand: rooms hold more, served dinners go",
+     "Send request: “Request sent. Not booked yet.” with everything that was asked"
+    ],
+    "behaviour": [
+     "Every key counts. An empty field keeps the last list and says “Type a number to see rooms and prices.”",
+     "Rooms are sorted by size, smallest first. Menus stay in the order of the kitchen",
+     "A room fits up to its limit for sitting or standing. A menu has a smallest and a largest number, and served dinners need tables",
+     "When the choice no longer fits, the smallest room that does, or the menu with the nearest price, takes its place, and one line says why",
+     "The person’s own choice is remembered and comes back when it fits again",
+     "Price each = total divided by people, to the cent. Room price each falls as people are added",
+     "Too many for tables but not for standing: offer standing with one press",
+     "The slider ends at the largest room, the field takes more and then explains"
+    ],
+    "states": [
+     "32 people: two rooms, all menus",
+     "Small: 6 people, dinners start at 12",
+     "Moved: 48 people, another room was chosen",
+     "Standing: other limits, no served dinners",
+     "Too many: nothing fits, with a way out",
+     "Sent: summary and the day of the answer"
+    ],
+    "keyboard": [
+     "Tab: number, slider, the two choices, rooms, menus, button",
+     "Up and Down in the number: one person",
+     "Arrow keys in rooms or menus: the next one that fits"
+    ],
+    "phone": "One column, price each under the price together. Total and Send request stay in a bar at the bottom.",
+    "a11y": [
+     "Rooms and menus are two named groups of radio buttons",
+     "The line under the number is read out when something was changed",
+     "What does not fit is out of the tab order, and listed with its reason"
+    ],
+    "copy": [
+     "“The Garden Room holds 36 at tables, so the Main Hall is chosen now.”",
+     "“Each” and “Together”, never “pp” or “subtotal”",
+     "“Not booked yet” until somebody has said yes"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The number first, then rows, with the total in a bar at the thumb"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "At the front desk: the same page, filled in while the guest talks"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Dinner for 32 on Thursday.” It names the smallest room and one price"
+    }
+   ],
+   "alternatives": [
+    "venue-hire/rooms-by-size-and-layout",
+    "venue-hire/venue-enquiry-form",
+    "venue-hire/live-calendar-and-price",
+    "comparisons/all-facts-side-by-side"
+   ],
+   "states": [
+    "default",
+    "small",
+    "moved",
+    "standing",
+    "too-many",
+    "sent"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "booking",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/venue-hire/by-number-of-people.html",
+   "preview": "web/calendar-booking/venue-hire/previews/by-number-of-people.jpg",
+   "previewSize": [
+    1200,
+    900
+   ],
+   "previewPhone": "web/calendar-booking/venue-hire/previews/by-number-of-people-phone.jpg"
+  },
+  {
+   "id": "rooms-by-size-and-layout",
+   "name": "Venue rooms by size and seating plan",
+   "usefulness": 39,
+   "idea": "A table of rooms and seating plans says how many fit; press a number to see the floor plan.",
+   "bestFor": "Venue pages of hotels, conference centres, libraries, halls and offices with more than one room",
+   "avoidWhen": "There is one room with one set-up, or people already know the room and only need a day",
+   "tradeoffs": {
+    "gains": [
+     "Answers “do we fit?” before any date or form",
+     "The drawing shows what 26 in a U shape looks like",
+     "Equipment, access and the way there stand beside the size",
+     "One table instead of a PDF to download"
+    ],
+    "costs": [
+     "Capacities must be true for fire rules and comfort",
+     "Drawings are work, unless they are made from size and number",
+     "Says nothing about price or free times by itself"
+    ]
+   },
+   "seenIn": [
+    "QEII Centre (each room with theatre, classroom, cabaret, dinner and boardroom plans, size, features and floor plan)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title of the venue and one line that explains the numbers",
+     "People: a small number field, empty at first, with a sentence beside it",
+     "Table: rooms down with area and sides, five seating plans across with a small drawing: rows, tables, U shape, board table, standing",
+     "Each cell holds the most people that fit, or a dash where the plan is not possible",
+     "Beside it the floor plan of the chosen cell, to scale: walls, window, screen, door, tables and one dot per seat; below it one sentence and See free days",
+     "Three lists: what is in the room, where it is and how to get in, how to get to the building"
+    ],
+    "flow": [
+     "Press 180 under Rows: the plan shows the Main Hall with 180 chairs, and the three lists change with it",
+     "Type 40: cells under 40 turn grey and say “too small”, and the sentence counts what is left",
+     "If the open plan is too small, the smallest room that holds 40 in the same plan opens",
+     "Press See free days: the next three days of this room; choosing one starts the enquiry"
+    ],
+    "behaviour": [
+     "Rooms are sorted by size, largest first",
+     "Grey cells can still be pressed: people like to look, and numbers change",
+     "No room for that number in this plan: go to the smallest room with another plan that fits",
+     "Nothing fits: “240 people do not fit. Our largest room holds 180.”",
+     "The drawing is made from the sides of the room and the number of seats, so it is never out of date",
+     "What a room does not have is said too: “No microphones”",
+     "Room, plan and number belong in the address, so a colleague sees the same"
+    ],
+    "states": [
+     "Garden Room in a U shape",
+     "Forty people: seven cells too small, another room is shown",
+     "Hall in rows: 180 chairs",
+     "Too many: every cell is grey",
+     "Free days: the list is open"
+    ],
+    "keyboard": [
+     "Tab: number, the chosen cell, See free days",
+     "Arrow keys: from cell to cell, past the dashes; the plan follows"
+    ],
+    "phone": "The name of each room stands above its five numbers, with the drawings of the seating plans once on top. The floor plan follows, then the lists.",
+    "a11y": [
+     "A grid: each cell says room, plan and number",
+     "The floor plan has a sentence as its name, with places, screen and door",
+     "The count after typing is read out",
+     "Width of doors, step-free way and accessible toilet are written out for every room"
+    ],
+    "copy": [
+     "“Board table”, not “boardroom style”. The drawing explains the rest",
+     "“Up to 26”, never “approx. 26 pax”",
+     "“Step-free, door 0.95 m wide”, a fact and not “accessible”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Five numbers in a row under each room, floor plan below"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "A screen at the entrance: today’s rooms, their plan and the way there"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“The Garden Room holds 26 in a U shape and 60 in rows”"
+    },
+    {
+     "formFactor": "paper",
+     "ref": "",
+     "how": "One sheet per room: plan, numbers and equipment"
+    }
+   ],
+   "alternatives": [
+    "venue-hire/by-number-of-people",
+    "venue-hire/live-calendar-and-price",
+    "comparisons/all-facts-side-by-side",
+    "visit-pages"
+   ],
+   "states": [
+    "default",
+    "forty-people",
+    "hall-in-rows",
+    "too-many",
+    "free-days"
+   ],
+   "height": 720,
+   "width": "full",
+   "apps": [
+    "booking",
+    "education",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/venue-hire/rooms-by-size-and-layout.html",
+   "preview": "web/calendar-booking/venue-hire/previews/rooms-by-size-and-layout.jpg",
+   "previewSize": [
+    1200,
+    720
+   ],
+   "previewPhone": "web/calendar-booking/venue-hire/previews/rooms-by-size-and-layout-phone.jpg"
   },
   {
    "id": "approval-and-deposit",

@@ -3,7 +3,7 @@
 
 Tick who comes along. Names, birth dates and passports are already there.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Families, assistants who book for others, and rail or air accounts used several times a year.
@@ -79,3 +79,4 @@ The price box goes below the list. The new person form comes as a sheet from the
 - [Passenger details form](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/passenger-details-form.md): One traveller at a time. Under the names you see how they will stand on the ticket.
 - [A link for each traveller](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/link-for-each-traveller.md): Everybody fills in their own passport by link. You see who is done, but not their numbers.
 - [Checkbox dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
+- Alternative to [Special assistance request](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/say-what-help-you-need.md): Go through the trip place by place, tick the help you need, then see who confirmed it.

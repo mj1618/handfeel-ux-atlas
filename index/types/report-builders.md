@@ -3,8 +3,8 @@
 
 Get the figures you need from your data, trust them, and use them again next month.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: report-builders/line-of-chips.
-9 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: custom reports, report builder, chart builder, pivot table, query builder, ad hoc reports, analytics explorer, scheduled reports, report templates, ask your data, self-service reporting, report writer, cross tab, search bar analytics, search-driven analytics, query chips, token search, filter chips report, report designer.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: report-builders/choose-and-test-the-data, report-builders/line-of-chips.
+10 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: custom reports, report builder, chart builder, pivot table, query builder, ad hoc reports, analytics explorer, scheduled reports, report templates, ask your data, self-service reporting, report writer, cross tab, search bar analytics, search-driven analytics, query chips, token search, filter chips report, report designer, data source picker, connect data, data source connection, data connector, connect to data, test connection, data preview, upload CSV report.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If questions limit a total, such as products that sell well and come back often: **Step-by-step query builder** (`step-by-step-query-builder`). A filter can come after a summary. None of the other forms can do that.
 - If people already make this report by hand in a spreadsheet: **Report rebuilt from your spreadsheet** (`rebuild-from-a-spreadsheet`). Their own figures show which definition they use, and nothing has to be explained.
 - If people know their field names and change the same report again and again: **Line of field and filter chips** (`line-of-chips`). Typing a word or swapping one chip is quicker than a panel, and the line says what is shown.
+- If the data is not connected yet, or people bring their own: **Data source picker with test and preview** (`choose-and-test-the-data`). A missing right or a date read wrongly shows before anybody builds a chart on it. Put any builder behind it.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Metric and dimension report builder | One measure and one split | What fields are called | Totals split one or two ways | Press a figure for orders | Good: parts in a sheet | Medium |
 | Report templates by question | A ready question | Nothing | About ten common questions | A sentence, then the orders | Very good | Low: one page, many settings |
 | Column and grouping report builder | A list of records | Which columns you want | Lists with groups and subtotals | Every row is there | Fair: totals fit, rows scroll | Medium |
+| Data source picker with test and preview | An app, file or table | Where the figures are kept | Nothing yet: a builder follows | Four tests, then first rows | Good: rows scroll sideways | High: a connection per app |
 | Scheduled reports and alerts | A finished report | A day, or a limit | The same question, again | Preview, test, past weeks | Very good | Medium, plus sending |
 | Line of field and filter chips | A line to type in | Names of fields or values | Totals split one or two ways | Read the line, press a figure | Good: the line wraps | Medium |
 | Pivot table builder | Fields and four boxes | How rows and columns work | Two splits against each other | Press a figure for orders | Fair: more than 3 columns scroll | High |
@@ -50,32 +52,37 @@ A gallery of ready questions, each with a picture of your own data; pick one and
 Tick the columns you want and group the rows; every record stays visible with subtotals. Best for: Payroll, orders, invoices, bookings and stock: lists that get checked, printed or sent to the bookkeeper. Avoid when: Only the totals matter, or the answer should be a chart. In the test: Like a tidy spreadsheet. Nothing is hidden, so you trust the total, but you read more to find it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/column-report-builder.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-builders/previews/column-report-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-builders/previews/column-report-builder-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-builders/column-report-builder.html)
 
-### 4. Scheduled reports and alerts (`sent-by-itself`)
+### 4. Data source picker with test and preview (`choose-and-test-the-data`)
+
+Pick an app, a file or a table, test the connection and look at the first rows before you build. Best for: Tools where people bring their own data: dashboards, analytics, agencies with many clients. Avoid when: All reports are about the data of your own product: start with the figure or a question instead.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/choose-and-test-the-data.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-builders/previews/choose-and-test-the-data.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-builders/previews/choose-and-test-the-data-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-builders/choose-and-test-the-data.html)
+
+### 5. Scheduled reports and alerts (`sent-by-itself`)
 
 A saved report goes out by email every week or month, or only when a figure crosses a limit. Best for: Managers, owners and outside bookkeepers who read the same figures and rarely sign in. Avoid when: People must act within minutes, or need to ask further: send them to the live report. Take imports-exports/scheduled-export when another system or a bookkeeper needs the rows as a file; this one when people read the figures in the email. In the test: Reassuring. You see the exact message before anybody else does, and the next date in words.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/sent-by-itself.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-builders/previews/sent-by-itself.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-builders/previews/sent-by-itself-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-builders/sent-by-itself.html)
 
-### 5. Line of field and filter chips (`line-of-chips`)
+### 6. Line of field and filter chips (`line-of-chips`)
 
 The report is one line of phrases. Type to add one, press one to swap it. Best for: People who build reports every week and know the names of their figures, and dashboards with little room for panels. Avoid when: People do not know what the fields are called, or need conditions with and, or and brackets.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/line-of-chips.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-builders/previews/line-of-chips.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-builders/previews/line-of-chips-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-builders/line-of-chips.html)
 
-### 6. Pivot table builder (`pivot-table-builder`)
+### 7. Pivot table builder (`pivot-table-builder`)
 
 Drag fields into rows, columns, values and filters; the table turns as you move them. Best for: Finance, operations and anybody who already uses pivot tables in a spreadsheet. Avoid when: People have never seen a pivot table, or mostly work on a phone. Take tree-tables/two-directions when a few ready choices for rows and columns are enough; this one when people build their own report from many fields. In the test: Powerful once the four boxes make sense. Several answers stand side by side in one table.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/pivot-table-builder.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-builders/previews/pivot-table-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-builders/previews/pivot-table-builder-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-builders/pivot-table-builder.html)
 
-### 7. Natural-language report builder (`ask-and-check`)
+### 8. Natural-language report builder (`ask-and-check`)
 
 Ask in your own words; next to the answer you see how each word was understood. Best for: Products with many fields and people who come with a question, not with a field name. Avoid when: The figures go to the tax office or an auditor, or most questions need data you do not have. In the test: Feels like asking a colleague who repeats the question before answering. Two-part questions are half heard.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/ask-and-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-builders/previews/ask-and-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-builders/previews/ask-and-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-builders/ask-and-check.html)
 
-### 8. Step-by-step query builder (`step-by-step-query-builder`)
+### 9. Step-by-step query builder (`step-by-step-query-builder`)
 
 Stack steps such as keep, summarise and sort; each one shows how many rows are left. Best for: Analysts and operations people with questions in two stages, who would otherwise write SQL. Avoid when: One measure and one split are enough: then this is the longest way there. In the test: Exact and honest, but work. You always know why a row is missing, and you pay in presses.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/step-by-step-query-builder.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-builders/previews/step-by-step-query-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-builders/previews/step-by-step-query-builder-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-builders/step-by-step-query-builder.html)
 
-### 9. Report rebuilt from your spreadsheet (`rebuild-from-a-spreadsheet`)
+### 10. Report rebuilt from your spreadsheet (`rebuild-from-a-spreadsheet`)
 
 New idea, not seen in a product yet. Paste the table you make by hand; its figures show which live report it is. Best for: Moving people off monthly spreadsheets, in accounting, shops and operations. Avoid when: There is no old report, or it mixes in figures your product does not have. In the test: A small relief: it recognises your own figures and says which one does not agree.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/rebuild-from-a-spreadsheet.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-builders/previews/rebuild-from-a-spreadsheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-builders/previews/rebuild-from-a-spreadsheet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/report-builders/rebuild-from-a-spreadsheet.html)
@@ -94,6 +101,7 @@ New idea, not seen in a product yet. Paste the table you make by hand; its figur
 - A report that breaks when a field is deleted. Leave that column out, name who removed it, and keep the rest.
 - Alerts that go off nearly every week. Show how often the limit would have been crossed before it is switched on.
 - Enter in any field that starts the sending. Only the button may send something to other people.
+- “Connection failed” without saying which part. Host, sign-in, right to read and rows are four different faults with four different people to ask.
 
 ## Test results
 
@@ -131,6 +139,6 @@ Goals:
 
 ## Often used with it
 
-[Report library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Chart cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards.md), [Properties and side panels](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md), [Analytics screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen.md), [Tree and pivot tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables.md), [Chart axes, gaps, limits and marked periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts.md)
+[Report library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Chart cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards.md), [Properties and side panels](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md), [Analytics screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen.md), [Tree and pivot tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables.md), [Chart axes, gaps, limits and marked periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=report-builders. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.json

@@ -3,7 +3,7 @@
 
 Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md
 Rebuild it with the product's own components. 
 
 - Best for: Text people wrote themselves and want to improve in places: emails, descriptions, articles.
@@ -95,8 +95,8 @@ The panel stands at the bottom edge, clear of the phone's own copy and paste men
 - [Chat beside a document canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/chat-with-document-canvas.md) in AI assistant pages: The text it writes opens beside the chat, and you can edit it there yourself.
 - [Track changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/track-changes.md) in Versions and suggested changes: Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
 - Alternative to [Ask about selected text](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/ask-about-selected-text.md) in AI answers and sources: Select words in an answer and ask about them beside it. The main chat stays as it is.
+- Alternative to [Notes from an AI reader](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/notes-from-an-ai-reader.md): Choose who reads your text. That reader leaves notes beside it and never changes a word.
 - Alternative to [Summarize selected text](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries/summary-of-a-selection.md) in AI summaries: Mark a passage, press Summarize, and the short version stands beside it.
-- Alternative to [Improve prompt button](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-checks/improve-button.md) in Checks before a prompt is sent: Press Improve and your rough request is rewritten in the box, with Undo beside it.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Click any part of the finished invoice and type there. There is no separate form.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: People who make short invoices rarely and think in terms of the document, such as sole traders and studios.

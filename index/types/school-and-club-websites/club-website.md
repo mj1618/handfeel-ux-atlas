@@ -78,6 +78,6 @@ A lower picture, the day, title and three facts, then the button over the full w
 ## Also consider
 
 - [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md): Decide whether to go to an event, and get a place.
-- [Classes and guest lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md): Fill the places of a class or event, keep a waiting list and know who is coming.
+- [Classes, guest lists and helpers](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md): Fill the places of a class or event, find helpers, and know who is coming.
 - [Club membership page](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/club-join.md): Three prices and two fields stand beside the picture. Or walk three times for free first.
 - Alternative to [Club news site](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/club-news.md): The newest story is on top, large. A line shows where you stopped reading last time.

@@ -3,7 +3,7 @@
   "name": "Second factor and extra checks",
   "section": "auth",
   "job": "Prove it is really you, with something besides a password.",
-  "summary": "A code, your phone, fingerprint or face, an ID card, recovery codes, risky actions, set-up.",
+  "summary": "A code, your phone, fingerprint or face, an ID card, recovery codes, risky actions, set-up, company rules.",
   "usefulness": 78,
   "aka": [
     "2FA",
@@ -39,7 +39,14 @@
     "eID",
     "electronic ID card",
     "ID card reader",
-    "tap your ID"
+    "tap your ID",
+    "forced MFA enrolment",
+    "MFA enrollment required",
+    "compliance step",
+    "must change password",
+    "change password at first sign-in",
+    "grace period",
+    "device compliance"
   ],
   "tags": [
     "security",
@@ -89,6 +96,11 @@
       "if": "You must know that it is the real person, and an official document is the proof",
       "use": "id-card-on-the-phone",
       "because": "The chip cannot be copied or photographed. Keep a second way for phones that cannot read it."
+    },
+    {
+      "if": "A company decides that its people need a second step, an own password or an up-to-date device",
+      "use": "required-by-your-company",
+      "because": "It says who asks and by which day, and lets people work until then."
     }
   ],
   "compare": {
@@ -164,6 +176,14 @@
         "Very good, but add a PIN",
         "Card moves, or no reader",
         "Best, but only in an app"
+      ],
+      "required-by-your-company": [
+        "A company sets the rule",
+        "Set it up, or wait",
+        "About 2 minutes, before a day",
+        "As good as the method",
+        "Phone at home on last day",
+        "Good: app on same phone"
       ]
     }
   },
@@ -197,7 +217,8 @@
     "Red text when somebody closes the fingerprint window. It was a choice.",
     "Signing in with a recovery code and saying nothing about the phone. Next time costs another code.",
     "Storing recovery codes readable on your side. Keep them like passwords; if you show them again, ask for proof first.",
-    "“Hold your card near the phone” without a picture of where. The reader is a small spot, and people give up after two tries."
+    "“Hold your card near the phone” without a picture of where. The reader is a small spot, and people give up after two tries.",
+    "A demand with no day and no name behind it. People take it for a trick, or press Later for months."
   ],
   "usedIn": [
     "sign-in",
@@ -212,7 +233,9 @@
     "profile-security",
     "sign-up",
     "settings-pages",
-    "identity-checks"
+    "identity-checks",
+    "security-settings",
+    "device-access-rules"
   ],
   "sources": [
     {
@@ -308,6 +331,32 @@
       "url": "https://www.digid.nl/en/login-methods/digid-app",
       "publisher": "DigiD",
       "howUsed": "Which phones and documents work, the check for more sensitive data, and the advice when reading fails: shift the card, take off the case, stay away from metal, borrow a phone.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How to run a registration campaign to set up Microsoft Authenticator",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-mfa-registration-campaign",
+      "product": "Microsoft Entra",
+      "publisher": "Microsoft",
+      "howUsed": "Putting it off is allowed for 0 to 14 days, and only a few times. After that it has to be done.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Deploy 2-Step Verification",
+      "url": "https://knowledge.workspace.google.com/admin/security/deploy-2-step-verification?hl=en",
+      "product": "Google Workspace",
+      "publisher": "Google",
+      "howUsed": "The order for a company: tell people, let them enrol, then enforce.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Requiring two-factor authentication in your organization",
+      "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization",
+      "publisher": "GitHub",
+      "howUsed": "The company sets the rule, and members see it when they come in.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1067,6 +1116,118 @@
       "apps": [
         "any",
         "banking"
+      ]
+    },
+    {
+      "id": "required-by-your-company",
+      "name": "Required by your company",
+      "usefulness": 54,
+      "idea": "After sign-in: what your company asks for, by which day, and a way to do it later until then.",
+      "bestFor": "Products bought by companies whose IT decides on second steps, passwords or devices.",
+      "avoidWhen": "You want everybody to be safer, but nobody has to. Suggest it in the settings instead.",
+      "tradeoffs": {
+        "gains": [
+          "People can finish their morning before they set it up",
+          "The company is named, so it does not look like a trick",
+          "All demands stand in one list, not one after another"
+        ],
+        "costs": [
+          "Until the last day some accounts are less protected",
+          "Needs a person at the company who helps"
+        ]
+      },
+      "seenIn": [
+        "Microsoft Entra: people may put it off for up to 14 days, then registration is required",
+        "Google Workspace: tell people, let them enrol, then enforce from a date",
+        "GitHub: an organisation can require a second factor of its members"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Who asks: the company with its mark, and the person in IT.",
+          "Title: what is asked for. One line on what it is and how long it takes.",
+          "Do it by: the day, and the days left.",
+          "Filled button: Set it up now. Below: Not now, remind me tomorrow.",
+          "List of everything the company asks for, with done or open."
+        ],
+        "flow": [
+          "Sign in as usual. This page comes before the product.",
+          "Now: choose one of the allowed methods, try it once with a code, done.",
+          "Later: go on to work. A line on top keeps the day in view, and the page comes again tomorrow.",
+          "On the last day and after it, only the way through is left."
+        ],
+        "behaviour": [
+          "The day is the same for everybody and does not move when somebody waits.",
+          "Methods the company does not allow are shown, greyed, with the reason. People look for them.",
+          "A first password from IT has to be replaced before anything opens. Rules are ticked while typing.",
+          "An old laptop is told what to install, how long it takes, and gets Check again.",
+          "When all is done, say what the company can see: that it is done, not how.",
+          "Overdue: nothing opens, but nothing is deleted, and help is one press away.",
+          "One page for all demands. Do the next open one without going back."
+        ],
+        "states": [
+          "days left (default)",
+          "put off",
+          "last day",
+          "overdue",
+          "typing the code",
+          "first day, own password",
+          "laptop too old",
+          "done"
+        ],
+        "keyboard": [
+          "Enter: set it up now",
+          "Tab: later, then the list",
+          "Arrow keys choose a method",
+          "A pasted code may contain spaces"
+        ],
+        "phone": "One column: who, title, day, buttons, list. The key for the app can be copied, because the app is on the same phone.",
+        "a11y": [
+          "The title takes the focus on each step.",
+          "The days left are written as words with the date, not only as a large number.",
+          "Password rules say \"done\" in words.",
+          "A method that is not allowed is announced with its reason."
+        ],
+        "copy": [
+          "\"Pebblecroft asks you to\", never \"You must\".",
+          "The day with its name: \"Friday 8 January\".",
+          "Say what happens after: \"nothing opens until it is set up\"."
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same steps in the app. The code from the app on the same phone is filled in by the system."
+        },
+        {
+          "formFactor": "email",
+          "ref": "transactional-emails/deadline-warning-email",
+          "how": "A week and a day before, with the date and who to ask."
+        }
+      ],
+      "alternatives": [
+        "extra-checks/set-it-up",
+        "sign-up/activate-a-prepared-account",
+        "extra-checks/choose-another-way"
+      ],
+      "states": [
+        "default",
+        "put-off",
+        "last-day",
+        "overdue",
+        "type-the-code",
+        "first-day",
+        "old-laptop",
+        "done"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "any",
+        "banking",
+        "hr",
+        "health"
       ]
     },
     {

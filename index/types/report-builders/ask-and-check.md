@@ -3,7 +3,7 @@
 
 Ask in your own words; next to the answer you see how each word was understood.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with many fields and people who come with a question, not with a field name.

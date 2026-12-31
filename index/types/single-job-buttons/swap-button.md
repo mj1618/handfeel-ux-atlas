@@ -72,7 +72,7 @@ The fields stand above each other and the button sits on the gap at the right, 4
 
 ## Also consider
 
-- [Travel search forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms.md): Say where, when and with how many people, and start the search.
+- [Travel search forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms.md): Say where, when and with how many people, or what kind of trip, and start the search.
 - [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
 - [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
 - [Selects](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects.md): Let someone pick one thing, or a few, from a list.

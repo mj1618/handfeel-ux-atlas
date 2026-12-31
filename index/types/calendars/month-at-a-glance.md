@@ -96,7 +96,7 @@ Cells are too narrow for words. Each day shows as many coloured strips as fit, t
 - [Week time grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/week-with-hours.md): Days side by side, hours down the side; draw a box to add an event.
 - [Table, board and calendar switcher](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages/table-board-and-calendar-switcher.md) in List pages (index pages): Show the same filtered records as a table, a board or a calendar.
 - [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
-- Alternative to [Event block](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts/event-block.md) in Calendar toolbar, mini calendar and events: An event as a coloured block: its height is its length, its pattern says if it is certain.
+- Alternative to [Event block](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts/event-block.md) in Calendar toolbar, mini calendar, events and search: An event as a coloured block: its height is its length, its pattern says if it is certain.
 - Alternative to [Project calendar with deadlines](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/project-deadlines-on-a-month.md): A project’s tasks on a month: bars from start to due, overdue ones on top, drag to a new day.
 
 ## Tested by agents, not by people

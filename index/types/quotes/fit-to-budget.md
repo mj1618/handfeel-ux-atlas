@@ -3,7 +3,7 @@
 
 Type what you can spend, and see which lines change and what you give up.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. When a quote is too high most customers say nothing and leave. Packages only offer the sums the seller chose, and a change request costs days. Here the customer types a sum and gets a firm version for it at once, from cheaper choices the seller priced beforehand. Closest: interactive quotes with priced options per line, but without a target sum. It fails when the seller prepares no cheaper choices, or when customers type less just to see how low it goes.

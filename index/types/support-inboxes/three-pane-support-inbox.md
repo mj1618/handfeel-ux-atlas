@@ -3,7 +3,7 @@
 
 Waiting tickets at the left, the conversation in the middle, customer and order at the right.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams of 2 to 30 who answer email, forms and chat for most of the day.

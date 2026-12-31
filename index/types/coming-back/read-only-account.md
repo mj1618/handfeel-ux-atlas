@@ -73,6 +73,6 @@ The bar stands on top of the page with a full-width button. It scrolls away.
 
 ## Also consider
 
-- [Reactivate a subscription](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/reactivate-subscription.md) in Subscription changes: pause, renew, reactivate, redeem: Shows what is still there from last time, then what it costs to start again.
+- [Reactivate a subscription](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/reactivate-subscription.md) in Subscription changes: pause, renew, restore, refund: Shows what is still there from last time, then what it costs to start again.
 - [Trial ended page](https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status/trial-ended-page.md) in Trial status and trial end: Everything stays readable; choose a plan, move to the free one or download your data.
 - [Restore at sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/coming-back/restore-at-sign-in.md): Sign in while deletion is still waiting, and one press keeps the account.

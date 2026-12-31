@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reply time targets</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  [hidden] { display: none !important; }
+  body { background: var(--surface); } h1, h2, h3, p, ul, dl { margin: 0; } ul { padding: 0; list-style: none; } p { text-wrap: pretty; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px 48px; align-items: start; } .left { display: grid; gap: 32px; min-width: 0; } h2 { font-size: var(--fs-16); line-height: 24px; }
+  .t { border: 1px solid var(--line-press); border-radius: var(--r-lg); } .r { display: grid; grid-template-columns: minmax(0, 1fr) 178px 178px 104px; gap: 8px 16px; align-items: center; padding: 14px 16px; border-top: 1px solid var(--line); } .r.h { min-height: 40px; padding-block: 0; border: 0; border-radius: var(--r-lg) var(--r-lg) 0 0; background: var(--surface-2); color: var(--text-muted); font-size: var(--fs-13); } .r.h > :last-child { text-align: right; }
+  .in { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 6px; } .in .ui-input { text-align: right; font-variant-numeric: tabular-nums; min-width: 0; padding-inline: 8px; } .r .late { justify-self: end; } .r .ui-error { grid-column: 2 / 5; margin: 0; } .lab { display: none; }
+  .hours { display: grid; gap: 14px; } .days { display: flex; flex-wrap: wrap; gap: 6px; } .days button { min-width: 52px; } .days button[aria-pressed="true"] { background: var(--wash-accent); border-color: var(--accent); } .from { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .from .ui-select { width: 128px; }
+  .res { position: sticky; top: 24px; display: grid; gap: 16px; padding: 20px; border-radius: var(--r-lg); background: var(--surface-2); } .big { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .res .bars { display: grid; gap: 12px; } .bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .bars i { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: linear-gradient(var(--primary), var(--primary)) no-repeat 0 / var(--v) 100%, var(--surface); transition: background-size var(--dur-2) var(--ease-out); }
+  .lst li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); } .lst b { font-weight: var(--fw-medium); } .lst small { color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 1080px) { .r { grid-template-columns: minmax(0, 1fr) 160px 160px 80px; gap: 8px 10px; } .cols { grid-template-columns: minmax(0, 1fr) 270px; gap: 32px 24px; } }
+  @media (max-width: 960px) { .cols { grid-template-columns: minmax(0, 1fr); } .res { position: static; order: -1; } }
+  @media (max-width: 680px) { .r.h { display: none; } .r { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; } .r:nth-child(2) { border-top: 0; } .r > :first-child { grid-column: 1 / -1; } .lab { display: block; margin-bottom: 4px; font-size: var(--fs-13); color: var(--text-muted); } .r .late { grid-column: 1 / -1; justify-self: start; } .r .ui-error { grid-column: 1 / -1; } .in { grid-template-columns: 52px minmax(0, 1fr); } .days button { flex: 1; } .big { font-size: 32px; line-height: 40px; } .res .bars { display: none; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#home"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">F</span>Fernbank Home</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#tickets">Tickets</a><a class="ui-tab" href="#customers">Customers</a><a class="ui-tab" href="#orders">Orders</a><a class="ui-tab" href="#settings" aria-current="page">Settings</a></nav>
+  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--2" role="img" aria-label="Elena Rossi, you">ER</span></div>
+</header>
+<div class="ui-topbar"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#settings" aria-label="Back to settings"><i data-ui-icon="arrow-left"></i></a><span class="ui-truncate">Settings</span></div>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Reply time targets</h1></div><p class="ui-pagehead__lead">How soon a ticket needs its first reply, and by when it is solved.</p></header>
+  <div class="cols"><div class="left">
+    <section class="t" aria-label="Targets by priority"><div class="r h" aria-hidden="true"><span>Priority</span><span>First reply within</span><span>Solved within</span><span>Late in Nov</span></div><div id="rows"></div></section>
+    <section class="hours"><h2>The clock runs</h2><span class="ui-segment" role="group" aria-label="When the clock runs" id="when" style="justify-self:start"><button type="button" data-value="work">In working hours</button><button type="button" data-value="all">Day and night</button></span>
+      <div id="wh" class="hours"><div class="days" id="days" role="group" aria-label="Working days"></div><div class="from"><span class="ui-select"><select id="from" aria-label="Opens at"></select></span><span>to</span><span class="ui-select"><select id="to" aria-label="Closes at"></select></span><span class="ui-muted">Melbourne time</span></div></div>
+      <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="stop" checked><span class="ui-choice__text"><span>Stop the clock while we wait for the customer</span><span class="ui-small ui-muted">It goes on when they write</span></span></label></section>
+  </div>
+  <aside class="res" aria-labelledby="res-h"><h2 id="res-h">Tried on November</h2><div><p class="big" id="n" aria-live="polite"></p><p id="of"></p></div><ul class="bars" id="bars"></ul><button class="ui-btn" type="button" id="see">See the late ones</button></aside></div>
+  <div class="ui-savebar" id="bar" hidden><p id="bar-t"></p><button class="ui-btn" type="button" id="no">Discard</button><button class="ui-btn ui-btn--primary" type="button" id="yes">Save targets</button></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="late" aria-labelledby="late-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="late-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="lst" id="late-l"></ul></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], ic = ui.icon, esc = ui.escape;
+const P = [['urgent', 'Urgent', 'Payment taken twice, wrong or dangerous goods'], ['high', 'High', 'Late delivery, damaged, missing parts'], ['normal', 'Normal', 'Returns, refunds, changes to an order'], ['low', 'Low', 'Questions before buying']];
+const base = () => ({ t: { urgent: [30, 'min', 4, 'h'], high: [2, 'h', 1, 'd'], normal: [4, 'h', 2, 'd'], low: [1, 'd', 5, 'd'] }, all: false, days: [1, 2, 3, 4, 5], from: 9, to: 17.5, stop: true });
+/* November 2026: 412 tickets from a fixed seed. Times are minutes since Sunday 1 November, 0:00 */
+const TICKETS = (() => { let s = 7331; const r = () => (s = s * 48271 % 2147483647) / 2147483647, one = (a) => a[Math.floor(r() * a.length)];
+  const SUB = { urgent: ['Charged twice for the same order', 'Lamp gets very hot', 'Bed frame broke in the night'], high: ['Where is my order?', 'One chair wobbles', 'Screws are missing', 'Dining table arrived with a crack'], normal: ['I want to return the rug', 'Wrong house number in my address', 'My refund has not arrived', 'Invoice with our company name'], low: ['Is the oak table solid wood?', 'When is the green sofa back?', 'Do you deliver to Hobart?'] }, WHO = ['Julia Brennan', 'Lucy Tran', 'Samuel Adeyemi', 'Emil Sørensen', 'Theo Papas', 'Wendy Clarke', 'Nadia Haddad', 'Daniel Okafor', 'Aisha Rahman', 'Alexandra Papadopoulos-Whitmore', 'Victor Huang', 'Ingrid Solberg'];
+  return Array.from({ length: 412 }, (_, i) => { const x = r(), p = x < .07 ? 'urgent' : x < .36 ? 'high' : x < .78 ? 'normal' : 'low', at = Math.floor(r() * 30) * 1440 + 420 + Math.floor(r() * 900), k = { urgent: 12, high: 40, normal: 72, low: 140 }[p];
+    return { no: 4310 + i, p, at, who: one(WHO), sub: one(SUB[p]), first: k * (.1 + r() ** 3 * 3.4), fix: k * (1 + r() ** 3 * 14), wait: r() < .4 ? 200 + r() * 900 : 0 }; }).sort((a, b) => a.at - b.at); })();
+/* the team really worked Mon to Fri, 9 to 5:30. Turn those working minutes into a moment, then count by the hours on the page */
+const REAL = { days: [1, 2, 3, 4, 5], from: 9, to: 17.5 };
+const later = (at, mins, h) => { let t = at; for (let g = 0; g < 80; g++) { const d = Math.floor(t / 1440), a = d * 1440 + h.from * 60, b = d * 1440 + h.to * 60; if (h.days.includes(d % 7)) { const s = Math.max(t, a); if (s < b) { if (b - s >= mins) return s + mins; mins -= b - s; } } t = (d + 1) * 1440; } return t; };
+const between = (x, y, h) => { if (h.all) return y - x; let n = 0; for (let d = Math.floor(x / 1440); d * 1440 < y; d++) if (h.days.includes(d % 7)) n += Math.max(0, Math.min(y, d * 1440 + h.to * 60) - Math.max(x, d * 1440 + h.from * 60)); return n; };
+TICKETS.forEach((t) => { t.r = later(t.at, t.first, REAL); t.s = later(t.r, t.fix + t.wait, REAL); });
+const dayLen = (h) => h.all ? 1440 : (h.to - h.from) * 60, mins = (n, u, h) => n * { min: 1, h: 60, d: dayLen(h) }[u];
+const check = (c) => TICKETS.map((t) => { const g = c.t[t.p]; if (!g) return null; const a = between(t.at, t.r, c) - mins(g[0], g[1], c), b = between(t.at, t.s, c) - (c.stop ? Math.min(t.wait, between(t.r, t.s, c)) : 0) - mins(g[2], g[3], c); return a > 0 || b > 0 ? { t, a, b } : null; }).filter(Boolean);
+let saved = base(), now = base(); if (ui.state === 'stricter') { now.t.high = [1, 'h', 4, 'h']; now.t.normal = [2, 'h', 1, 'd']; } if (ui.state === 'day-and-night') now.all = true; if (ui.state === 'cannot-be') now.t.high = [8, 'h', 4, 'h']; if (ui.state === 'none') { saved.t = {}; now.t = {}; }
+let lateNow = [];
+const span = (m, h) => { m = Math.round(m); const d = Math.floor(m / dayLen(h)); return d ? `${d} ${h.all ? '' : 'working '}${d === 1 ? 'day' : 'days'}` : m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${Math.max(1, m)} min`; };
+const wrong = (k, c = now) => { const g = c.t[k]; if (!g) return ''; if (!(g[0] > 0) || !(g[2] > 0)) return 'Write a number above 0'; return mins(g[2], g[3], c) < mins(g[0], g[1], c) ? 'Solved comes before the first reply. Make the second time longer.' : ''; };
+const inp = (k, i, l) => { const g = now.t[k] || ['', 'h', '', 'h']; return `<div><span class="lab">${i ? 'Solved within' : 'First reply within'}</span><div class="in"><input class="ui-input" inputmode="decimal" data-k="${k}" data-i="${i}" value="${g[i]}" aria-label="${l}, ${i ? 'solved' : 'first reply'} within" aria-describedby="e-${k}"><span class="ui-select"><select data-k="${k}" data-i="${i + 1}" aria-label="Unit">${[['min', 'min'], ['h', 'hours'], ['d', 'days']].map(([v, n]) => `<option value="${v}" ${g[i + 1] === v ? 'selected' : ''}>${n}</option>`).join('')}</select></span></div></div>`; };
+const clock = (h) => { const m = Math.round(h % 1 * 60), x = Math.floor(h); return `${x % 12 || 12}:${String(m).padStart(2, '0')} ${x < 12 ? 'am' : 'pm'}`; };
+const times = Array.from({ length: 27 }, (_, i) => 7 + i / 2);
+function build() {
+  $('#rows').innerHTML = P.map(([k, n, d]) => `<div class="r" role="group" aria-label="${n}"><span class="ui-two ui-two--wrap"><span><b>${n}</b></span><small>${d}</small></span>${inp(k, 0, n)}${inp(k, 2, n)}<button class="ui-btn ui-btn--ghost ui-btn--sm late" type="button" data-late="${k}"></button><p class="ui-error" id="e-${k}" hidden>${ic('alert', 'sm')}<span></span></p></div>`).join('');
+  $('#days').innerHTML = [1, 2, 3, 4, 5, 6, 0].map((d) => `<button class="ui-btn ui-btn--sm" type="button" data-d="${d}" aria-pressed="${now.days.includes(d)}">${ui.date.DAYS[d].slice(0, 3)}</button>`).join('');
+  for (const id of ['from', 'to']) $(`#${id}`).innerHTML = times.map((t) => `<option value="${t}" ${now[id] === t ? 'selected' : ''}>${clock(t)}</option>`).join('');
+  $('#stop').checked = now.stop; fresh();
+}
+/* only the figures change, never a field somebody types in */
+function fresh() {
+  const bad = P.some(([k]) => wrong(k)), any = Object.keys(now.t).length, was = check(saved).length; lateNow = bad || !any ? [] : check(now);
+  $$('#when button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.value === 'all') === now.all)); $('#wh').hidden = now.all;
+  for (const [k, n] of P) { const e = $(`#e-${k}`), w = wrong(k), c = lateNow.filter((x) => x.t.p === k).length, b = $(`[data-late="${k}"]`); e.hidden = !w; $('span', e).textContent = w; $$(`input[data-k="${k}"]`).forEach((i) => w ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid')); b.textContent = bad || !now.t[k] ? '–' : `${c} late`; b.disabled = !c; b.setAttribute('aria-label', `${n}: ${c} late. Show them`); }
+  const n = lateNow.length, diff = n - was; $('#n').textContent = !any || bad ? '–' : `${n} late`; $('#of').textContent = !any ? 'Write a target to see how many of November’s 412 tickets would have been late.' : bad ? 'Repair the target marked red to see the result.' : `of 412 tickets, ${Math.round(n / 4.12)}%.${diff && Object.keys(saved.t).length ? ` That is ${Math.abs(diff)} ${diff > 0 ? 'more' : 'fewer'} than with the saved targets.` : ''}`;
+  $('#bars').innerHTML = !any || bad ? '' : P.filter(([k]) => now.t[k]).map(([k, name]) => { const a = TICKETS.filter((t) => t.p === k).length, c = lateNow.filter((x) => x.t.p === k).length; return `<li><span>${name}</span><span>${c} of ${a}</span><i style="--v:${c / a * 100}%"></i></li>`; }).join('');
+  $('#see').hidden = !n; const dirty = JSON.stringify(now) !== JSON.stringify(saved); $('#bar').hidden = !dirty; $('#bar-t').textContent = 'Counts for tickets that arrive from now on'; $('#yes').disabled = bad;
+}
+$('#rows').addEventListener('input', (e) => { const { k, i } = e.target.dataset; if (!k) return; const g = now.t[k] ||= ['', 'h', '', 'h']; g[+i] = e.target.tagName === 'SELECT' ? e.target.value : (e.target.value.trim() === '' ? '' : +e.target.value.replace(',', '.') || 0); if (g[0] === '' && g[2] === '') delete now.t[k]; fresh(); });
+$('#when').addEventListener('ui:change', (e) => { now.all = e.detail.value === 'all'; fresh(); });
+$('#days').addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (!b) return; const d = +b.dataset.d, on = now.days.includes(d); if (on && now.days.length === 1) { ui.toast('Keep at least one working day'); return; } now.days = (on ? now.days.filter((x) => x !== d) : [...now.days, d]).sort(); b.setAttribute('aria-pressed', !on); fresh(); });
+for (const id of ['from', 'to']) $(`#${id}`).addEventListener('change', (e) => { now[id] = +e.target.value; if (now.to <= now.from) { if (id === 'from') now.to = Math.min(20, now.from + 1); else now.from = Math.max(7, now.to - 1); if (now.to <= now.from) now.from = now.to - .5; $('#from').value = now.from; $('#to').value = now.to; } fresh(); });
+$('#stop').addEventListener('change', (e) => { now.stop = e.target.checked; fresh(); });
+$('#no').addEventListener('click', () => { now = structuredClone(saved); build(); $('#rows input').focus(); });
+$('#yes').addEventListener('click', () => { const was = saved; saved = structuredClone(now); fresh(); $('#see').focus(); ui.toast('Targets saved', { action: 'Undo', ms: 10000, onAction() { saved = was; now = structuredClone(was); build(); } }); });
+function show(k) { const l = lateNow.filter((x) => !k || x.t.p === k); $('#late-t').textContent = `${l.length} late${k ? `, ${P.find((p) => p[0] === k)[1].toLowerCase()}` : ' in November'}`; $('#late-l').innerHTML = [...l].sort((a, b) => Math.max(b.a, b.b) - Math.max(a.a, a.b)).slice(0, 40).map((x) => { const d = Math.floor(x.t.at / 1440), m = x.t.at % 1440; return `<li><b>${esc(x.t.sub)}</b><span class="ui-num">${span(Math.max(x.a, x.b), now)}</span><small>#${x.t.no}, ${esc(x.t.who)}, ${ui.date.DAYS[d % 7].slice(0, 3)} ${d + 1} Nov, ${clock(m / 60)}</small><small>${x.b > x.a ? 'solved late' : 'reply late'}</small></li>`; }).join('') + (l.length > 40 ? `<li><small>The 40 latest of ${l.length}</small></li>` : ''); ui.open('late'); }
+$('#see').addEventListener('click', () => show()); $('#rows').addEventListener('click', (e) => { const b = e.target.closest('[data-late]'); if (b) show(b.dataset.late); });
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
+build(); addEventListener('load', () => { if (ui.state === 'late-ones') show(); });
+</script>
+</body>
+</html>

@@ -78,7 +78,7 @@ Two views, Arrivals and Tables. Choosing a party goes to the tables by itself, w
 ## Also consider
 
 - [Table plan with open bills](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/table-plan-with-open-bills.md) in Point of sale and till screens: Start from a plan of the room; press a table to see its bill, add to it, split it or take payment.
-- [Guest list by table, with plus ones](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/guests-by-table.md) in Classes and guest lists: Parties without a seat on the left, tables with free seats on the right. Press one, then the other.
+- [Guest list by table, with plus ones](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/guests-by-table.md) in Classes, guest lists and helpers: Parties without a seat on the left, tables with free seats on the right. Press one, then the other.
 - [Table timeline across the evening](https://mj1618.github.io/handfeel-ux-atlas/index/types/guest-check-in/tables-across-the-evening.md): Tables down the side, hours across. Drag a booking to another table or time and see the gaps.
 - Alternative to [Reservation book with covers per quarter hour](https://mj1618.github.io/handfeel-ux-atlas/index/types/guest-check-in/reservation-book-by-time.md): Bars show how many people arrive every 15 minutes, with a line for what the kitchen can take.
 - Alternative to [Walk-in waitlist with quoted times](https://mj1618.github.io/handfeel-ux-atlas/index/types/guest-check-in/walk-in-waitlist.md): Press how many people: it says what time to quote. When a table is ready, one press texts them.

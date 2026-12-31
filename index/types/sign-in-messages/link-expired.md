@@ -3,7 +3,7 @@
 
 Says why the link does not work, and one press sends a new one.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Magic links, password resets, invitations, email confirmation, shared files with an end date.

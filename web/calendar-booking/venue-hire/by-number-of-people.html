@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group booking by number of people</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p, dl, dd { margin: 0; } fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } legend { padding: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  h1:focus, h2:focus { outline: 0; } .page { display: grid; gap: 24px; } .cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; align-items: start; } .main { display: grid; gap: 28px; min-width: 0; }
+  .ask { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 8px 24px; align-items: center; } .ask label { grid-column: 1 / -1; font-size: var(--fs-16); font-weight: var(--fw-strong); } .ask .ui-stepper { width: 100%; } .ask .ui-stepper .ui-input { font-size: 24px; font-weight: 600; height: 52px; min-width: 0; } .ask .ui-stepper { height: 52px; } .ask .ui-stepper .ui-btn { height: 100%; } .ask .ui-range { width: 100%; }
+  .set { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; } .day { width: 176px; } .note { grid-column: 1 / -1; min-height: 20px; }
+  .rows { margin-top: 8px; border-bottom: 1px solid var(--line); } .row { display: grid; grid-template-columns: 20px minmax(0, 1fr) 92px 92px; gap: 4px 14px; align-items: center; padding: 12px 8px; border-top: 1px solid var(--line); cursor: pointer; } .row:hover { background: var(--wash-1); } .row:has(:checked) { background: var(--wash-accent); } .row > span:nth-child(2) { min-width: 0; } .row b { font-weight: var(--fw-medium); } .row small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .row .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .row .each { color: var(--text-muted); }
+  .cap { display: grid; grid-template-columns: minmax(0, 1fr) 92px 92px; gap: 14px; padding: 0 8px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .cap span + span { text-align: right; }
+  .not { margin-top: 4px; } .not ul { margin: 4px 0 0; padding: 0 8px; list-style: none; display: grid; gap: 6px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .not b { color: var(--text); font-weight: var(--fw-medium); }
+  .side { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 16px; position: sticky; top: 24px; } .big { font-size: 32px; line-height: 40px; font-weight: 600; font-variant-numeric: tabular-nums; } .lines { display: grid; gap: 8px; } .lines div { display: flex; justify-content: space-between; gap: 16px; } .lines dt { color: var(--text-muted); min-width: 0; } .lines dd { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .none { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 12px; justify-items: start; } .bar { display: none; }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 24px; } .side { position: static; } .side .only-wide { display: none; } .bar:not([hidden]) { display: flex; position: sticky; bottom: 0; margin: 0 calc(-1 * var(--sp-4)) calc(-1 * var(--sp-6)); padding: 12px 16px; justify-content: space-between; align-items: center; gap: 16px; background: var(--surface); border-top: 1px solid var(--line-press); z-index: 3; } .bar b { display: block; font-size: var(--fs-20); line-height: 24px; font-variant-numeric: tabular-nums; } .bar small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } }
+  @media (max-width: 640px) { .ask { grid-template-columns: minmax(0, 1fr); } .row { grid-template-columns: 24px minmax(0, 1fr) auto; padding: 12px 4px; } .row .each { grid-column: 3; grid-row: 2; font-size: var(--fs-13); } .row .sum { grid-column: 3; grid-row: 1; } .row > span:nth-child(2) { grid-row: 1 / 3; } .row > input { grid-row: 1 / 3; } .cap { display: none; } .set > * { flex: 1 1 140px; width: auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide page">
+  <header><h1 class="ui-title" id="h" tabindex="-1">Group lunch, dinner or party</h1><p class="ui-muted">Harbour Street Centre, 2 to 180 people. The room is yours for 3 hours.</p></header>
+  <div class="cols" id="form">
+    <div class="main">
+      <div class="ask"><label for="n">How many people are coming?</label>
+        <div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="n" type="number" min="2" max="250" value="32" aria-describedby="note"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div>
+        <input class="ui-range" type="range" id="slide" min="2" max="180" value="32" aria-label="Number of people, by slider">
+        <p class="ui-help note" id="note" aria-live="polite"></p></div>
+      <div class="set"><div class="ui-field"><span class="ui-label" id="l-how">They will</span><span class="ui-segment" id="how" role="group" aria-labelledby="l-how"><button type="button" data-value="tables" aria-pressed="true">Sit at tables</button><button type="button" data-value="standing" aria-pressed="false">Stand</button></span></div>
+        <div class="ui-field day"><label class="ui-label" for="date">Evening of</label><div class="ui-control" data-ui-date id="dateBox"><input class="ui-input" id="date" data-value="2027-02-11" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div>
+      <div class="none" id="none" hidden><p id="noneT"></p><button class="ui-btn" type="button" id="noneB"></button></div>
+      <fieldset id="roomSet"><legend>Room</legend><div class="cap" aria-hidden="true"><span></span><span>Each</span><span>Together</span></div><div class="rows" id="rooms"></div><div class="not" id="roomNot"></div></fieldset>
+      <fieldset id="menuSet"><legend>Food and drink</legend><div class="cap" aria-hidden="true"><span></span><span>Each</span><span>Together</span></div><div class="rows" id="menus"></div><div class="not" id="menuNot"></div></fieldset>
+    </div>
+    <aside class="side" aria-label="Your price"><div class="only-wide" aria-live="polite"><p class="ui-strong" id="who"></p><p class="big" id="sum"></p><p id="each"></p></div><dl class="lines" id="lines"></dl><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block only-wide" type="button" data-send>Send request</button><p class="ui-small ui-muted">Not booked yet. We answer by Wed 30 December. The number can change until 7 days before.</p></aside>
+  </div>
+  <div class="bar" id="bar"><span><b id="sum2"></b><small id="each2"></small></span><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-send>Send request</button></div>
+  <section id="done" class="ui-stack" hidden style="max-width:520px"><div><h2 class="ui-title" id="doneH" tabindex="-1">Request sent. Not booked yet.</h2><p class="ui-muted">We write to you by Wed 30 December.</p></div><dl class="lines" id="doneL"></dl><div><button class="ui-btn" type="button" id="again">Change the request</button></div></section>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id), D = ui.date;
+  /* The rooms, sizes and evening prices of the other options in this type. */
+  const ROOMS = [{ id: 'meet', name: 'Meeting Room 2', what: 'First floor, one long table', tables: 8, standing: 14, eve: 40 }, { id: 'garden', name: 'Garden Room', what: 'Ground floor, doors to the garden', tables: 36, standing: 60, eve: 70 }, { id: 'main', name: 'Main Hall', what: 'Ground floor, stage and dance floor', tables: 108, standing: 180, eve: 120 }];
+  const MENUS = [{ id: 'two', name: 'Two-course dinner', what: 'Main and dessert, two choices each', each: 46, min: 12, max: 108, sit: true }, { id: 'three', name: 'Three-course dinner', what: 'With bread, water and coffee', each: 62, min: 20, max: 80, sit: true }, { id: 'finger', name: 'Finger food', what: 'Six kinds, about ten pieces each', each: 34, min: 20, max: 180 }, { id: 'platter', name: 'Sandwich and fruit platters', what: 'Ready on the table when you arrive', each: 18, min: 6, max: 180 }, { id: 'coffee', name: 'Coffee, tea and cake', what: '', each: 9.5, min: 2, max: 180 }, { id: 'no', name: 'No food', what: 'You may not bring your own', each: 0, min: 1, max: 180 }];
+  const cash = (n) => '$' + n.toLocaleString('en-AU', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }), seats = (h) => (h === 'tables' ? 'at tables' : 'standing'), people = (n) => `${n} ${n === 1 ? 'person' : 'people'}`, H = 3;
+  const row = (kind, x) => `<label class="row" data-id="${x.id}"><input class="ui-radio" type="radio" name="${kind}" value="${x.id}"><span><b>${x.name}</b><small></small></span><span class="n each"></span><span class="n sum"></span></label>`;
+  $('rooms').innerHTML = ROOMS.map((r) => row('room', r)).join(''); $('menus').innerHTML = MENUS.map((m) => row('menu', m)).join('');
+  /* wish: what the person chose. now: what still fits. When the number goes back, the wish comes back too. */
+  let n = 32, how = 'tables', wish = { room: 'garden', menu: 'two' }, now = { ...wish }, open = { roomNot: false, menuNot: false };
+  const roomNo = (r) => (r[how] < n ? `holds ${r[how]} ${seats(how)}` : ''), menuNo = (m) => (m.sit && how !== 'tables' ? 'is served at tables only' : n < m.min ? `starts at ${m.min} people` : n > m.max ? `goes up to ${m.max} people` : '');
+  const set = (box, list, no, text, each, all, key) => list.forEach((x) => { const el = box.querySelector(`[data-id=${x.id}]`); el.hidden = !!no(x); el.querySelector('small').textContent = text(x); el.querySelector('.each').textContent = `${all(x) ? each(x) : ''}`; el.querySelector('.sum').textContent = all(x) ? cash(all(x)) : '$0'; el.querySelector('input').checked = now[key] === x.id; });
+  function not(id, list, no) {
+    const out = list.filter(no), el = $(id); el.hidden = !out.length || !fits(); if (el.hidden) return;
+    el.innerHTML = `<button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--fold" type="button" aria-expanded="${open[id]}">${out.length} ${id === 'roomNot' ? (out.length > 1 ? 'rooms' : 'room') : out.length > 1 ? 'menus' : 'menu'} not for ${people(n)}<i data-ui-icon="chevron-down sm"></i></button>${open[id] ? `<ul>${out.map((x) => `<li><b>${x.name}</b> ${no(x)}</li>`).join('')}</ul>` : ''}`; ui.enhance(el);
+    el.firstChild.onclick = () => { open[id] = !open[id]; not(id, list, no); el.firstChild.focus(); };
+  }
+  const fits = () => ROOMS.some((r) => !roomNo(r)), room = () => ROOMS.find((r) => r.id === now.room), menu = () => MENUS.find((m) => m.id === now.menu), sum = () => room().eve * H + menu().each * n;
+  const day = () => { const iso = $('dateBox').uiValue || '2027-02-11', d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${D.text(d, false)}`; };
+  function draw() {
+    const ok = fits(), notes = [];
+    if (ok) {
+      const r = ROOMS.find((x) => x.id === wish.room), m = MENUS.find((x) => x.id === wish.menu); now = { ...wish };
+      if (roomNo(r)) { const next = ROOMS.find((x) => !roomNo(x)); now.room = next.id; notes.push(`The ${r.name} ${roomNo(r)}, so the ${next.name} is chosen now.`); }
+      if (menuNo(m)) { const can = MENUS.filter((x) => !menuNo(x) && x.id !== 'no'), next = can.sort((a, b) => Math.abs(a.each - m.each) - Math.abs(b.each - m.each))[0]; now.menu = next.id; notes.push(`${m.name} ${menuNo(m)}, so it is ${next.name.toLowerCase()} now.`); }
+      const left = room()[how] - n; $('note').textContent = notes.join(' ') || (left ? `The ${room().name} has space for ${left} more.` : `That fills the ${room().name}.`); $('note').style.color = notes.length ? 'var(--text)' : '';
+    } else { const stand = how === 'tables' && n <= 180; $('note').textContent = ''; $('noneT').textContent = stand ? `${n} people do not fit at tables. The Main Hall holds 108 at tables, and 180 standing.` : `${n} people do not fit. Our largest room holds ${how === 'tables' ? '108 at tables and 180 standing' : '180 standing'}.`; $('noneB').textContent = stand ? 'Show what is possible standing' : 'Go back to 180 people, standing'; }
+    $('none').hidden = ok; $('roomSet').hidden = $('menuSet').hidden = !ok; document.querySelector('.side').hidden = !ok; $('bar').hidden = !ok; if (!ok) return;
+    set($('rooms'), ROOMS, roomNo, (r) => `Up to ${r[how]} ${seats(how)}. ${r.what}`, (r) => cash(Math.round(r.eve * H / n * 100) / 100), (r) => r.eve * H, 'room');
+    set($('menus'), MENUS, menuNo, (m) => m.what, (m) => cash(m.each), (m) => m.each * n, 'menu'); not('roomNot', ROOMS, roomNo); not('menuNot', MENUS, menuNo); price();
+  }
+  const lines = () => `<div><dt>${room().name}, 6 pm to 9 pm</dt><dd>${cash(room().eve * H)}</dd></div>${menu().each ? `<div><dt>${menu().name}, ${n} × ${cash(menu().each)}</dt><dd>${cash(menu().each * n)}</dd></div>` : ''}<div><dt>Set-up and clearing</dt><dd>Included</dd></div>`;
+  function price() { const all = cash(sum()), each = `${ui.money(sum() / n)} each`; $('who').textContent = `${people(n)}, ${day()}`; $('sum').textContent = $('sum2').textContent = all; $('each').textContent = each; $('each2').textContent = `${each}, ${people(n)}`; $('lines').innerHTML = lines(); }
+  const count = (v, from) => { if (!(v >= 1)) { $('note').textContent = 'Type a number to see rooms and prices.'; return; } n = Math.min(999, Math.round(v)); if (from !== 'n') $('n').value = n; if (from !== 'slide') $('slide').value = Math.min(180, n); draw(); };
+  $('n').addEventListener('input', () => count(+$('n').value, 'n')); $('n').addEventListener('change', () => count(+$('n').value || n)); $('slide').addEventListener('input', () => count(+$('slide').value, 'slide'));
+  $('how').addEventListener('ui:change', (e) => { how = e.detail.value; draw(); }); $('dateBox').addEventListener('ui:change', () => { if (fits()) price(); });
+  document.addEventListener('change', (e) => { if (e.target.name === 'room' || e.target.name === 'menu') { wish = { ...now, [e.target.name]: e.target.value }; draw(); } });
+  const mode = (v) => { how = v; document.querySelectorAll('#how button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); };
+  $('noneB').addEventListener('click', () => { mode('standing'); count(Math.min(n, 180)); $('n').focus(); });
+  function sent(yes) { if (yes && document.querySelector('#date[aria-invalid=true]')) { $('date').focus(); return; } $('form').hidden = yes; $('bar').hidden = yes; $('done').hidden = !yes; if (yes) $('doneL').innerHTML = `<div><dt>People</dt><dd>${n} ${seats(how)}</dd></div><div><dt>When</dt><dd>${day()}</dd></div>${lines()}<div><dt>Together</dt><dd class="ui-strong">${cash(sum())}</dd></div>`; $(yes ? 'doneH' : 'n').focus({ preventScroll: true }); if (yes) scrollTo(0, 0); }
+  document.querySelectorAll('[data-send]').forEach((b) => b.addEventListener('click', () => sent(true))); $('again').addEventListener('click', () => sent(false));
+  const s = ui.state; if (s === 'standing') { mode('standing'); wish = { room: 'garden', menu: 'finger' }; }
+  count({ small: 6, moved: 48, 'too-many': 140, standing: 55 }[s] ?? 32); if (s === 'moved') { open.roomNot = true; draw(); } if (s === 'sent') queueMicrotask(() => sent(true));
+</script>
+</body>
+</html>

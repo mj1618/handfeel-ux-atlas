@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card holds to capture</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .pic { flex: none; width: 40px; height: 40px; padding: 4px; border-radius: var(--r-md); background: var(--surface-2); color: color-mix(in oklab, var(--text) 62%, var(--surface)); fill: var(--tone); stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+  .pic .lab { fill: var(--surface); stroke-width: 1; }
+  .pic--white { --tone: var(--surface); } .pic--oat { --tone: color-mix(in oklab, var(--warn) 20%, var(--surface)); } .pic--slate { --tone: color-mix(in oklab, var(--text) 42%, var(--surface)); } .pic--rust { --tone: color-mix(in oklab, var(--bad) 48%, var(--surface)); }
+  .pic--fig { --tone: color-mix(in oklab, var(--c5) 40%, var(--surface)); } .pic--olive { --tone: color-mix(in oklab, var(--good) 36%, var(--surface)); } .pic--brass { --tone: color-mix(in oklab, var(--warn) 52%, var(--surface)); } .pic--wood { --tone: color-mix(in oklab, var(--warn) 34%, var(--surface)); }
+  main { padding-bottom: 96px; } p, ul { margin: 0; } ul { padding: 0; list-style: none; }
+  .auto { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding: 0 0 8px; }
+  .cover { position: relative; } @media (min-width: 641px) { .cover > .ui-bulk { position: absolute; inset: 0 0 auto; z-index: 3; margin: 0; } .holds thead th { height: 44px; } }
+  .holds .ui-two { max-width: 320px; } .holds .ui-two--wrap { max-width: 300px; } .bad { color: var(--bad); font-weight: var(--fw-strong); } .warn { color: var(--warn); font-weight: var(--fw-strong); }
+  .holds .go { display: inline-flex; gap: 4px; } .holds .go .ui-btn:first-child { min-width: 124px; } .took { display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; min-height: 28px; }
+  .ph { display: none; } .ui-table__group p { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .part li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 4px 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); } .part .ui-num { min-width: 72px; text-align: right; } .part .ui-stepper { width: 116px; }
+  .split { display: grid; gap: 2px; } .split div { display: flex; justify-content: space-between; gap: 16px; } .split .big { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .ui-bulk { position: fixed; inset: auto 8px 8px; z-index: 5; height: auto; padding: 8px 12px; flex-wrap: wrap; } .ui-bulk .ui-bulk__sep { display: none; } .part li { grid-template-columns: auto minmax(0, 1fr) auto; } .part .ui-num { grid-column: 3; } .part .ui-stepper { grid-column: 2; grid-row: 2; } .holds .go .ui-btn:first-child { min-width: 0; } .holds .ui-two, .holds .ui-two--wrap { max-width: none; } .ph { display: inline; } .holds tbody td[data-m="meta"] { grid-column: 2 / -1; } .holds tbody td[data-m] .ui-two--wrap { display: block; } .holds tbody td[data-m] .ui-two--wrap > * { display: inline; } .holds .ui-two--wrap > small::before { content: ", "; } .holds tbody td[data-m] .ui-two--wrap > .ui-error { display: block; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Orders</a></li><li aria-current="page">Reserved payments</li></ol></nav><div class="ui-pagehead__title"><h1 id="h"></h1></div><p class="ui-pagehead__lead">A card holds the money for 5 days. After that it goes back to the customer.</p></header>
+  <div class="ui-tabs" role="tablist" aria-label="Payments" id="tabs"><button class="ui-tab" role="tab" data-value="held" aria-controls="panel">Reserved <span class="ui-tab__n" id="n-held"></span></button><button class="ui-tab" role="tab" data-value="done" aria-controls="panel">Taken <span class="ui-tab__n" id="n-done"></span></button><button class="ui-tab" role="tab" data-value="gone" aria-controls="panel">Given back <span class="ui-tab__n" id="n-gone"></span></button></div>
+  <div id="panel" role="tabpanel" class="ui-stack">
+    <div class="auto" id="autorow"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="auto" checked><span class="ui-choice__text"><span>Take the money by itself when the parcel leaves</span><span class="ui-small ui-muted" id="autohelp"></span></span></label></div>
+    <div class="cover" id="cover"><div class="ui-bulk" id="bulk" data-ui-cover hidden><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"><b data-ui-count></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" id="takeall"></button></div>
+      <div class="ui-tablewrap"><table class="ui-table ui-table--reflow holds" data-ui-select="bulk"><thead><tr><th class="is-check"><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"></th><th>Customer</th><th id="th2">Hold ends</th><th id="th3">Parcel leaves</th><th class="is-num">Reserved</th><th class="is-num"><span class="ui-sr">Take the money</span></th></tr></thead><tbody id="rows"></tbody></table></div></div>
+    <div class="ui-empty" id="none" hidden></div>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-act="part"><i data-ui-icon="percent"></i><span>Take a part</span></button><button class="ui-menu__item" data-act="back"><i data-ui-icon="undo"></i><span>Give it back, take nothing</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="part" aria-labelledby="partt" data-ui-strict><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="partt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p>Choose what you send. You can take money from this hold <b>only once</b>.</p><ul class="part" id="partlist"></ul>
+    <div class="split" aria-live="polite"><div class="big"><span>Take now</span><span class="ui-num" id="p-take"></span></div><div class="ui-muted"><span>Goes back to the card</span><span class="ui-num" id="p-rest"></span></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="p-go"></button></div></dialog>
+<script>
+  // Fernway Home, an online homewares shop, on Monday 28 December 2026 at 11:20 am. The same 90 orders in every option.
+  // code: name, version, price, grams, shelf, drawing, tone
+  const PRODUCTS = {
+    'TWL-B': ['Linen bath towel', 'White', 58, 620, 'A1', 'towel', 'white'], 'TWL-H': ['Linen hand towel', 'White', 29, 240, 'A1', 'towel', 'white'],
+    'APR-N': ['Linen apron', 'Navy', 48, 350, 'A2', 'apron', 'slate'], 'TEA-3': ['Tea towels', 'Set of 3', 36, 300, 'A2', 'tea', 'rust'], 'CSH-R': ['Cushion cover', 'Rust', 42, 260, 'A4', 'cushion', 'rust'], 'THR-G': ['Wool throw', 'Grey', 128, 1200, 'A4', 'throw', 'slate'],
+    'MUG-O': ['Stoneware mug', 'Oat', 24, 380, 'B2', 'mug', 'oat'], 'MUG-S': ['Stoneware mug', 'Slate', 24, 380, 'B2', 'mug', 'slate'], 'JUG-O': ['Stoneware jug', 'Oat', 54, 900, 'B3', 'jug', 'oat'], 'BWL-S': ['Serving bowl', 'Slate', 72, 1150, 'B4', 'bowl', 'slate'],
+    'VAS-T': ['Ribbed vase', 'Tall', 64, 980, 'C1', 'vase', 'oat'], 'CND-L': ['Fig candle', 'Large', 46, 540, 'C3', 'candle', 'fig'], 'CND-S': ['Fig candle', 'Small', 26, 230, 'C3', 'candle-s', 'fig'], 'SOP-O': ['Olive hand soap', '500 ml', 19, 560, 'C4', 'soap', 'olive'],
+    'LMP-B': ['Desk lamp', 'Brass', 139, 2100, 'D1', 'lamp', 'brass'], 'TRY-O': ['Oak tray', 'Medium', 68, 900, 'D2', 'tray', 'wood'], 'BRD-O': ['Chopping board', 'Oak', 59, 1100, 'D2', 'board', 'wood'] };
+  const DRAW = {
+    towel: '<rect x="8" y="12" width="32" height="8" rx="4"/><rect x="8" y="21" width="32" height="8" rx="4"/><rect x="8" y="30" width="32" height="8" rx="4"/><path d="M12 16h16M12 25h16M12 34h16"/>',
+    tea: '<rect x="8" y="9" width="14" height="30" rx="1"/><rect x="17" y="9" width="14" height="30" rx="1"/><rect x="26" y="9" width="14" height="30" rx="1"/><path d="M26 31h14M26 34h14"/>',
+    apron: '<path d="M18 8h12l2 9 7 3v20H9V20l7-3z"/><path d="M18 8a6 5 0 0 1 12 0" fill="none"/><rect x="17" y="26" width="14" height="8" rx="1"/>',
+    cushion: '<path d="M8 8q16 5 32 0q-5 16 0 32q-16-5-32 0q5-16 0-32z"/><path d="M15 15l18 18M33 15l-18 18"/>',
+    throw: '<rect x="8" y="12" width="32" height="22" rx="4"/><path d="M8 23h32M11 34v5M16 34v5M21 34v5M27 34v5M32 34v5M37 34v5"/>',
+    mug: '<path d="M32 18h4a5 5 0 0 1 0 12h-4" fill="none"/><path d="M10 12h22v20a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5z"/>',
+    jug: '<path d="M31 15h4a4 4 0 0 1 4 4v4a8 8 0 0 1-8 8" fill="none"/><path d="M9 9l5 5v6c-4 4-5 8-4 13a6 6 0 0 0 6 6h10a6 6 0 0 0 6-6c1-5-1-9-2-13V9z"/>',
+    bowl: '<path d="M6 17h36c0 10-7 18-14 18h-8C13 35 6 27 6 17z"/><path d="M18 35h12v3H18z"/>',
+    vase: '<path d="M19 7h10v7c6 4 8 9 8 14 0 6-3 10-6 13H17c-3-3-6-7-6-13 0-5 2-10 8-14z"/><path d="M20 15c-3 8-3 17-1 26M28 15c3 8 3 17 1 26M24 14v27"/>',
+    candle: '<rect x="11" y="13" width="26" height="28" rx="3"/><path d="M24 13V7"/><rect x="16" y="22" width="16" height="11" rx="1" class="lab"/>',
+    'candle-s': '<rect x="16" y="24" width="16" height="17" rx="2"/><path d="M24 24v-5"/><rect x="19" y="29" width="10" height="7" rx="1" class="lab"/>',
+    soap: '<path d="M21 7h9M24 7v7" fill="none"/><path d="M20 14h8v4h-8z"/><path d="M18 18h12a4 4 0 0 1 4 4v19H14V22a4 4 0 0 1 4-4z"/><rect x="18" y="26" width="12" height="9" rx="1" class="lab"/>',
+    lamp: '<path d="M24 22v18" fill="none"/><path d="M17 7h14l6 15H11z"/><path d="M15 40h18" fill="none"/>',
+    tray: '<rect x="5" y="13" width="38" height="22" rx="4"/><path d="M9 21v6M39 21v6" fill="none"/><rect x="13" y="17" width="22" height="14" rx="2"/>',
+    board: '<rect x="12" y="15" width="24" height="27" rx="4"/><path d="M20 15V9a4 4 0 0 1 8 0v6"/><circle cx="24" cy="10" r="1"/>' };
+  const pic = (code, cls = '') => `<svg class="pic pic--${PRODUCTS[code][6]} ${cls}" viewBox="0 0 48 48" aria-hidden="true">${DRAW[PRODUCTS[code][5]]}</svg>`;
+  const nameOf = (code) => `${PRODUCTS[code][0]}, ${PRODUCTS[code][1]}`, shelfOf = (code) => PRODUCTS[code][4];
+  const ORDERS = (() => {
+    let s = 4801; const rnd = () => ((s = (s * 48271) % 2147483647) / 2147483647), pick = (a) => a[Math.floor(rnd() * a.length)];
+    const first = 'Amelia Noah Isla Ravi Chloe Mateo Hana Oscar Leila Finn Ruby Kofi Zoe Marcus Ingrid Dev Alice Tane Nora Hugo Mei Callum Farah Elsie Jonah Sofia Aidan Yusuf Clara Theo'.split(' ');
+    const last = 'Barker,Nguyen,Fraser,Pillai,Whitcombe,Rossi,Tanaka,Lindqvist,Haddad,Murphy,Castellano,Mensah,Doyle,Bell,Sorensen,Kapoor,Winters,Walker,Papadakis,Keane,Zhang,Stewart,Aziz,Moreau,Hargreaves,Costa,Byrne,Demir,Vogel,Ashworth'.split(',');
+    const road = ['Acacia Street', 'Station Road', 'Wattle Avenue', 'Church Street', 'Bridge Road', 'Marine Parade', 'Orchard Lane', 'High Street', 'Lygon Street', 'Beach Road'];
+    const town = [['Fitzroy North', 'VIC', '3068'], ['Newtown', 'NSW', '2042'], ['Paddington', 'QLD', '4064'], ['Unley', 'SA', '5061'], ['Fremantle', 'WA', '6160'], ['Sandy Bay', 'TAS', '7005'], ['Geelong West', 'VIC', '3218'], ['Marrickville', 'NSW', '2204'], ['Braddon', 'ACT', '2612'], ['Yarraville', 'VIC', '3013']];
+    const codes = Object.keys(PRODUCTS).filter((c) => !['LMP-B', 'APR-N'].includes(c)), out = [];
+    // Placed Wed 23 to Mon 28 Dec; the shop was closed from Friday to Sunday
+    const NEEDS = { 27: 'address', 44: 'risk', 52: 'stock', 24: 'unpaid' }, COLLECT = { 5: -4, 16: -4, 25: 0, 38: 0, 49: null, 63: null, 80: null };
+    for (let i = 0; i < 90; i++) {
+      const late = i < 2, state = i in NEEDS ? 'needs' : i in COLLECT ? 'collect' : i >= 2 && i <= 21 ? 'sent' : 'pack';
+      const day = late ? -5 : i < 34 ? -4 : i < 42 ? -3 : i < 54 ? -2 : i < 72 ? -1 : 0, span = { '-5': 0, '-4': 2, '-3': 34, '-2': 42, '-1': 54, 0: 72 }[day], n = { '-5': 2, '-4': 32, '-3': 8, '-2': 12, '-1': 18, 0: 18 }[day];
+      const mins = day ? 480 + Math.floor((i - span) * 780 / n + rnd() * 24) : 330 + Math.floor((i - span) * 340 / n + rnd() * 15);
+      const lines = {}; for (let k = 0, m = pick([1, 1, 1, 2, 2, 3, 4]); k < m; k++) lines[pick(codes)] = pick([1, 1, 1, 1, 1, 2, 2, 4]);
+      const [suburb, st, post] = pick(town);
+      out.push({ id: 4801 + i, name: `${first[(i * 7 + 3) % 30]} ${last[(i * 11 + 4 + Math.floor(i / 30) * 7) % 30]}`, street: `${2 + Math.floor(rnd() * 180)} ${pick(road)}`, suburb, st, post, day, mins, due: late ? -4 : day ? 0 : 1, express: rnd() < .12 && !(i in COLLECT), state, issue: NEEDS[i] ?? null, ready: COLLECT[i], lines, note: '' });
+    }
+    const set = (id, o) => Object.assign(out[id - 4801], o);
+    set(4801, { name: 'Hannah Whitcombe', express: false, lines: { 'THR-G': 1, 'CND-L': 1 } }); set(4802, { name: 'Lucas Ferreira', express: true, lines: { 'BWL-S': 1 } });
+    set(4825, { name: 'Bayside Dental Rooms', lines: { 'SOP-O': 6, 'TWL-H': 4 }, express: false }); set(4828, { name: 'Marcus Hall', street: 'Orchard Lane', lines: { 'MUG-O': 4, 'JUG-O': 1 } });
+    set(4845, { name: 'Dana Kirk', lines: { 'LMP-B': 2, 'THR-G': 2 }, express: true }); set(4853, { name: 'Ruth Castellano', lines: { 'LMP-B': 1, 'CSH-R': 2 } });
+    set(4826, { name: 'Tom Hargreaves', lines: { 'VAS-T': 1 } });
+    set(4831, { name: 'Riverside Early Learning Centre and Community Kindergarten', lines: { 'TEA-3': 4, 'MUG-O': 12, 'TRY-O': 2 }, express: false });
+    const grace = { name: 'Grace Okonkwo', street: '14 Wattle Avenue', suburb: 'Fitzroy North', st: 'VIC', post: '3068', express: false };
+    set(4846, { ...grace, lines: { 'MUG-O': 2, 'CND-S': 1, 'TWL-H': 2 }, note: 'Please leave it behind the side gate.' }); set(4861, { ...grace, lines: { 'CSH-R': 2 } });
+    set(4834, { lines: { 'APR-N': 1, 'TEA-3': 1 }, express: false }); set(4849, { lines: { 'APR-N': 2 }, express: false });
+    set(4856, { name: 'Aroha Ngata', street: '27 Tinakori Road', suburb: 'Thorndon, Wellington', st: 'New Zealand', post: '6011', abroad: true, express: false, lines: { 'CND-L': 2 } });
+    set(4858, { name: 'Zoe Haddad', street: '8 Station Road', suburb: 'Fitzroy North', st: 'VIC', post: '3058' });
+    set(4847, { name: 'Nadia Rahman', lines: { 'CND-S': 2, 'VAS-T': 1 }, note: 'It is a gift. No prices in the box, please.' });
+    return out.map((o) => {
+      const lines = Object.entries(o.lines).map(([code, n]) => ({ code, n })).sort((a, b) => shelfOf(a.code).localeCompare(shelfOf(b.code)));
+      const goods = lines.reduce((t, l) => t + l.n * PRODUCTS[l.code][2], 0), post = o.state === 'collect' ? 0 : o.abroad ? 24 : o.express ? 16 : goods >= 100 ? 0 : 9.5;
+      return { ...o, lines, goods, postage: post, total: goods + post, items: lines.reduce((t, l) => t + l.n, 0), grams: lines.reduce((t, l) => t + l.n * PRODUCTS[l.code][3], 150) };
+    });
+  })();
+  const esc = ui.escape, by = (id) => document.getElementById(id), TODAY = ui.date.today(), NOW = 680;
+  const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(Math.floor(m % 60)).padStart(2, '0')} ${m % 1440 < 720 ? 'am' : 'pm'}`;
+  const dayOf = (n, long) => n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : (([d]) => `${ui.date.DAYS[d.getDay()].slice(0, long ? 9 : 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, long ? 9 : 3)}`)([ui.date.addDays(TODAY, n)]);
+  const some = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const kilos = (g) => g < 1000 ? `${g} g` : `${(g / 1000).toFixed(1)} kg`;
+  const contents = (o) => o.lines.map((l) => `${l.n} × ${nameOf(l.code)}`).join(' · ');
+// ==== This option ====
+// The shop takes most cards at once. For these orders it only reserved the money: something was missing, large or made to order.
+const HOLD = 5 * 1440, LEAVES = { 4802: 0, 4825: 0, 4828: 0, 4831: 0, 4846: 1, 4847: 1, 4856: 2, 4858: 1, 4861: 2 }, WAITS = { 4801: 'Wool throw is out of stock', 4834: 'Linen apron is out of stock', 4845: 'Desk lamps come on 4 Jan', 4853: 'Desk lamp comes on 4 Jan' };
+let L, tab = 'held', now = null, partly = null;
+const placed = (o) => o.day * 1440 + o.mins, ends = (o) => placed(o) + HOLD, left = (o) => ends(o) - NOW;
+const start0 = () => { L = [4801, 4802, 4825, 4828, 4831, 4834, 4845, 4846, 4847, 4853, 4856, 4858, 4861].map((id) => { const o = ORDERS.find((x) => x.id === id); return { ...o, st: left(o) < 0 ? 'lapsed' : 'held', got: 0, bad: '' }; }); };
+const $ = by, first = (o) => /Dental|Centre/.test(o.name) ? o.name : o.name.split(' ')[0];
+// By itself on dispatch works only when the parcel leaves (4 pm) before the hold ends. The others need a person.
+const byItself = (o) => $('auto').checked && o.id in LEAVES && LEAVES[o.id] * 1440 + 960 < ends(o);
+const group = (o) => o.st === 'lapsed' ? 0 : byItself(o) ? 2 : 1;
+const GROUPS = [['Hold is over', 'The money is no longer reserved.'], ['Take these yourself', ''], ['Taken by itself when the parcel leaves', '']];
+const row = (o) => { const n = left(o), tone = n < 0 ? 'bad' : n < 360 ? 'bad' : n < 1440 ? 'warn' : '';
+  const cell = o.st === 'took' ? `<span class="took">${ui.icon('check', 'sm')}Took ${ui.money(o.got)}</span>` : o.st === 'back' ? '<span class="took ui-muted">Given back</span>' : o.st === 'lapsed' ? `<button class="ui-btn ui-btn--sm" data-act="link" data-id="${o.id}">Send payment link</button>` : o.st === 'asked' ? '<span class="took ui-muted">Payment link sent</span>'
+    : `<span class="go"><button class="ui-btn ui-btn--sm" data-act="take" data-id="${o.id}" id="t${o.id}">Take ${ui.money(o.total)}</button><button class="ui-btn ui-btn--sm ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" data-more="${o.id}" id="m${o.id}" aria-label="More for order ${o.id}"><i data-ui-icon="more sm"></i></button></span>`;
+  return `<tr data-id="${o.id}"><td class="is-check" data-m="check">${o.st === 'held' ? `<input class="ui-check" type="checkbox" aria-label="Select order ${o.id}, ${esc(o.name)}">` : ''}</td><td data-m="title"><span class="ui-two"><span title="${esc(o.name)}">${esc(o.name)}</span><small>#${o.id}, ${some(o.items, 'item')}</small></span></td><td data-m="meta"><span class="ui-two ui-two--wrap"><span class="${o.st === 'held' || o.st === 'lapsed' ? tone : ''}"><span class="ph">Hold ${n < 0 ? 'ended' : 'ends'}: </span>${n < 0 ? 'Today' : n < 720 ? `In ${Math.floor(n / 60)} h ${Math.floor(n % 60)} min` : dayOf(Math.floor(ends(o) / 1440))}</span><small>${clock(((ends(o) % 1440) + 1440) % 1440)}</small></span></td><td data-m="status"><span class="ui-two ui-two--wrap"><span><span class="ph">Leaves: </span>${o.id in LEAVES ? dayOf(LEAVES[o.id]) : 'Not yet'}</span>${o.id in LEAVES ? '<small>4:00 pm</small>' : ''}${WAITS[o.id] ? `<small>${WAITS[o.id]}</small>` : ''}${o.bad ? `<small class="ui-error">${o.bad}</small>` : ''}</span></td><td class="is-num" data-m="end">${ui.money(o.total)}</td><td class="is-num" data-m="status-end">${cell}</td></tr>`; };
+const open = () => L.filter((o) => ['held', 'lapsed'].includes(o.st));
+function counts() { const h = L.filter((o) => o.st === 'held'); $('h').textContent = h.length ? `${ui.money(h.reduce((t, o) => t + o.total, 0))} reserved on ${some(h.length, 'card')}` : 'No money is reserved'; $('n-held').textContent = open().length; $('n-done').textContent = 27 + L.filter((o) => o.st === 'took').length; $('n-gone').textContent = 2 + L.filter((o) => o.st === 'back').length; $('autohelp').textContent = $('auto').checked ? 'What you send only a part of, you take yourself.' : 'Off: every payment waits for you.'; }
+const OLD = [[4796, 'Isla Doyle', 168, 'Sun 27 Dec'], [4791, 'Marrickville Yoga Studio', 412.5, 'Thu 24 Dec'], [4788, 'Hugo Vogel', 96, 'Thu 24 Dec']], OLDB = [[4779, 'Leila Costa', 74, 'Wed 23 Dec', 'Hold ended'], [4774, 'Finn Murphy', 58, 'Tue 22 Dec', 'Order cancelled']];
+function draw() {
+  counts(); const held = tab === 'held'; $('autorow').hidden = !held; document.querySelector('.holds thead').hidden = !held; $('bulk').hidden = true; $('none').hidden = true;
+  if (held) { const l = open().sort((a, b) => ends(a) - ends(b)); $('cover').hidden = !l.length; $('none').hidden = !!l.length; if (!l.length) $('none').innerHTML = `${ui.art('money')}<h3>Nothing to take</h3><p>New orders with a reserved payment turn up here.</p>`;
+    $('rows').innerHTML = GROUPS.map(([t, p], g) => { const x = l.filter((o) => group(o) === g); return x.length ? `<tr class="ui-table__group"><td colspan="6"><b>${t}</b> ${some(x.length, 'order')}${p ? `<p class="ui-small">${p}</p>` : ''}</td></tr>${x.map(row).join('')}` : ''; }).join(''); }
+  else { $('cover').hidden = false; const l = tab === 'done' ? L.filter((o) => o.st === 'took').map((o) => [o.id, o.name, o.got, 'Today', o.got < o.total ? `${ui.money(o.total - o.got)} went back` : '']).concat(OLD) : L.filter((o) => o.st === 'back').map((o) => [o.id, o.name, o.total, 'Today', 'Given back by you']).concat(OLDB);
+    $('rows').innerHTML = l.map(([id, n, m, d, w = '']) => `<tr><td colspan="2" data-m="title"><span class="ui-two"><span>${esc(n)}</span><small>#${id}</small></span></td><td data-m="meta">${d}</td><td data-m="status">${w}</td><td class="is-num" data-m="end" colspan="2">${ui.money(m)}</td></tr>`).join(''); }
+}
+const put = (o) => { const r = document.querySelector(`#rows tr[data-id="${o.id}"]`); if (r) r.outerHTML = row(o); counts(); };
+const chosen = () => [...document.querySelectorAll('#rows .ui-check:checked')].map((c) => L.find((o) => o.id === +c.closest('tr').dataset.id));
+const clear = () => { document.querySelectorAll('.holds .ui-check, #bulk .ui-check').forEach((c) => { c.checked = c.indeterminate = false; }); $('bulk').hidden = true; document.querySelector('.holds thead').style.visibility = ''; };
+// The bank is asked after 8 seconds. Until then Undo costs nothing; later it would be a refund.
+function take(list, amount) { list.forEach((o) => { o.st = 'took'; o.got = amount ?? o.total; o.bad = ''; put(o); }); clear(); const sum = list.reduce((t, o) => t + o.got, 0); let undone = false;
+  ui.toast(`${ui.money(sum)} is taken from ${list.length === 1 ? first(list[0]) : some(list.length, 'card')}`, { action: 'Undo', ms: 8000, onAction() { undone = true; list.forEach((o) => { o.st = 'held'; o.got = 0; put(o); }); $(`t${list[0].id}`)?.focus({ preventScroll: true }); } });
+  const no = list.find((o) => o.id === 4853); if (no) setTimeout(() => { if (undone) return; Object.assign(no, { st: 'lapsed', got: 0, bad: 'Her bank said no: card closed' }); put(no); ui.toast(`${ui.money(no.total)} from ${first(no)} was refused`, { kind: 'bad', replace: false }); }, 8200); }
+function drawPart() { const rest = partly.lines.reduce((t, l) => t + l.take * PRODUCTS[l.code][2], 0), take = rest ? rest + partly.o.postage : 0; partly.sum = take; $('p-take').textContent = ui.money(take); $('p-rest').textContent = ui.money(partly.o.total - take); $('p-go').textContent = `Take ${ui.money(take)}`; $('p-go').disabled = !take; }
+function openPart(o, from) { partly = { o, lines: o.lines.map((l) => ({ ...l, take: WAITS[o.id]?.startsWith(PRODUCTS[l.code][0]) ? 0 : l.n })) }; $('partt').textContent = `Take a part of ${ui.money(o.total)}`;
+  $('partlist').innerHTML = partly.lines.map((l, i) => `<li>${pic(l.code)}<span class="ui-two ui-two--wrap"><span>${nameOf(l.code)}</span><small>${l.n} ordered, ${ui.money(PRODUCTS[l.code][2])} each</small></span><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" type="number" min="0" max="${l.n}" value="${l.take}" data-i="${i}" aria-label="${nameOf(l.code)}, how many you send"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div><span class="ui-num" data-s="${i}">${ui.money(l.take * PRODUCTS[l.code][2])}</span></li>`).join('') + (o.postage ? `<li style="grid-template-columns:minmax(0,1fr) auto"><span>Postage</span><span class="ui-num">${ui.money(o.postage)}</span></li>` : '');
+  drawPart(); ui.open('part', from); }
+const typed = (e) => { const i = e.target.dataset.i; if (i === undefined) return; const l = partly.lines[i]; l.take = Math.max(0, Math.min(l.n, Math.floor(+e.target.value) || 0)); $('partlist').querySelector(`[data-s="${i}"]`).textContent = ui.money(l.take * PRODUCTS[l.code][2]); drawPart(); };
+$('partlist').addEventListener('input', typed); $('partlist').addEventListener('change', typed);
+$('p-go').onclick = () => { const { o, sum } = partly; ui.close('part'); take([o], sum); };
+document.addEventListener('click', (e) => { const m = e.target.closest('[data-more]'); if (m) now = L.find((o) => o.id === +m.dataset.more); }, true);
+document.addEventListener('click', (e) => { if (e.target.closest('a')) e.preventDefault(); const b = e.target.closest('[data-act]'); if (!b) return; const o = b.dataset.id ? L.find((x) => x.id === +b.dataset.id) : now, k = b.dataset.act; if (!b.dataset.id) ui.hide($('more'));
+  if (k === 'take') { take([o]); } if (k === 'part') setTimeout(() => openPart(o, $(`m${o.id}`)));
+  if (k === 'link') { o.st = 'asked'; put(o); ui.toast(`${first(o)} gets a link to pay ${ui.money(o.total)}`, { action: 'Undo', onAction() { o.st = 'lapsed'; put(o); } }); }
+  if (k === 'back') { o.st = 'back'; put(o); ui.toast(`${ui.money(o.total)} goes back to ${first(o)}. The order stays open, unpaid.`, { action: 'Undo', ms: 8000, onAction() { o.st = 'held'; put(o); } }); } });
+document.addEventListener('ui:select', () => { const l = chosen(); $('takeall').textContent = `Take ${ui.money(l.reduce((t, o) => t + o.total, 0))}`; });
+$('takeall').onclick = () => { const l = chosen(); if (l.length) take(l); };
+$('auto').onchange = () => draw(); $('tabs').addEventListener('ui:change', (e) => { if (tab !== e.detail.value) { tab = e.detail.value; draw(); } });
+const show = () => { const k = ui.state; start0(); if (k === 'refused') Object.assign(L.find((o) => o.id === 4853), { st: 'lapsed', bad: 'Her bank said no: card closed' }); if (k === 'by-hand') $('auto').checked = false; if (k === 'nothing-reserved') L = []; draw();
+  setTimeout(() => { if (k === 'taken') take([L.find((o) => o.id === 4802)]); if (k === 'take-a-part') openPart(L.find((o) => o.id === 4834)); if (k === 'several-ticked') { const c = [...document.querySelectorAll('#rows .ui-check')].slice(0, 3); c.forEach((x) => x.click()); } }, 60); };
+document.addEventListener('ui:state', show);
+</script>
+</body>
+</html>

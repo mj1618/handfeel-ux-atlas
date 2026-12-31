@@ -3,7 +3,7 @@
 
 Scan items one after another; the newest shows large on top and the list fills the screen.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops with hundreds or thousands of labelled goods: grocery, books, hardware, pharmacy, gifts.

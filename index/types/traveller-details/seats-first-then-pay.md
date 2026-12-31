@@ -3,7 +3,7 @@
 
 The seating plan is the page. Set your highest price, press seats, then pay in one sheet.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Theatre, cinema and sport, where people care which seat they get.

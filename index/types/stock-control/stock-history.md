@@ -82,6 +82,7 @@ The chart stays, lower. Entries are cards: what happened and the change on top, 
 - [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md): Find out who changed what and when, see the old value, and go back if needed.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md): Show what has happened to something, and what comes next.
 - Alternative to [Stock by location](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/counts-by-place.md): Every product shows what can be sold; open it to see where it is and what is promised.
+- Alternative to [Step line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/holds-then-jumps.md) in Line charts and trends: The line stays flat until the day a value changes, then jumps, so you see how long it held.
 
 ## Tested by agents, not by people
 

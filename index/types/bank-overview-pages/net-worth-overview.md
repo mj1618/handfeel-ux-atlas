@@ -3,7 +3,7 @@
 
 Everything you have less everything you owe, month by month, with each part below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Savers, families and owners with money, loans and things in several places, who look once a month
@@ -81,6 +81,7 @@ Figure, chart with every second month named, what changed, then the two lists be
 - [Accounts list page](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/accounts-list-page.md): The total, then every account with its balance, in groups. Press one for its payments.
 - [Line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
 - [One-page overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/one-page-overview.md) in Analytics report pages: Figures, one chart and four ranked lists. Press a row and the whole page follows.
+- Alternative to [Investments with gain and share](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/holdings-with-gain.md): Every fund and share with what you paid, what it is worth, its gain and its share of the whole.
 
 ## Tested by agents, not by people
 

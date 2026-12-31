@@ -3,7 +3,7 @@
   "name": "Line charts and trends",
   "section": "charts",
   "job": "See how a number changes over time, and read any point exactly.",
-  "summary": "One line, range buttons, last year, several, one among many, bars with a line, stacked, growth, notes, forecast, zoom.",
+  "summary": "One line, ranges, last year, several, one of many, average, steps, bars and line, stacked, growth, notes, forecast.",
   "usefulness": 78,
   "aka": [
     "line chart",
@@ -45,7 +45,22 @@
     "from and to dates",
     "1M 3M 6M YTD 1Y All",
     "stock chart range",
-    "time range picker"
+    "time range picker",
+    "rolling average",
+    "moving average",
+    "7-day average",
+    "smoothed line",
+    "smooth line chart",
+    "trend line over daily values",
+    "running mean",
+    "step line chart",
+    "step chart",
+    "stepped line",
+    "stepped line graph",
+    "stock level chart",
+    "price history chart",
+    "staircase chart",
+    "rate history"
   ],
   "tags": [
     "chart",
@@ -63,7 +78,12 @@
     "bars",
     "two scales",
     "search",
-    "highlight"
+    "highlight",
+    "average",
+    "daily",
+    "steps",
+    "price",
+    "stock"
   ],
   "decide": [
     {
@@ -80,6 +100,16 @@
       "if": "People ask whether this is better than last year",
       "use": "this-and-last",
       "because": "Business figures have seasons. In the test it took the same days last year to see that the drop in December was normal."
+    },
+    {
+      "if": "Daily numbers jump so much that nobody sees the direction",
+      "use": "smooth-line-over-daily-values",
+      "because": "The line averages whole weeks, and the pale days behind it keep it honest."
+    },
+    {
+      "if": "A value holds for a while and then jumps: price, rate, stock",
+      "use": "holds-then-jumps",
+      "because": "Flat parts show how long each value held. A normal line would draw a slope that never happened."
     },
     {
       "if": "Two to six named things share one unit",
@@ -232,13 +262,29 @@
         "Unfinished day is left out",
         "Long, daily or finer",
         "Very good, dates below"
+      ],
+      "smooth-line-over-daily-values": [
+        "Which way is it going?",
+        "One, over daily bars",
+        "Point: average and that day",
+        "Only days later, as designed",
+        "Daily, some weeks or more",
+        "Very good"
+      ],
+      "holds-then-jumps": [
+        "What was it, and how long?",
+        "One",
+        "Point: value, dates, days held",
+        "Yes: every step is real",
+        "Date and value of each change",
+        "Very good"
       ]
     }
   },
   "smallVariations": [
     "Filled area under a single line",
     "Dots on every point (up to about 20 points), or none",
-    "Straight or stepped line. Smoothed curves invent values between the points",
+    "Smoothed curves invent values between the points: keep the line straight",
     "Scale on the left or right, three to six grid lines",
     "Average, goal or limit as a thin labelled line",
     "Highest and lowest point labelled",
@@ -265,7 +311,9 @@
     "Reading the shape of a middle band. It rises when the band below it rises, even if it shrinks itself",
     "Growth measured from an odd day: a holiday or a sale as the start makes every line look wrong. Start from a longer average",
     "Names or bands that change places when pressed, without a pause: the second half of a double press then hits another one",
-    "Moving a chosen date to the end of its week or month without saying so"
+    "Moving a chosen date to the end of its week or month without saying so",
+    "A rolling average without saying over how many days, or one that averages fewer days at its start",
+    "A slope between two prices. On no day did the product cost the amount in between: use steps"
   ],
   "usedIn": [
     "dashboards",
@@ -281,7 +329,8 @@
     "segmented-controls",
     "bar-share-charts",
     "dashboards",
-    "data-tables"
+    "data-tables",
+    "stock-control"
   ],
   "sources": [
     {
@@ -425,6 +474,46 @@
       "url": "https://www.highcharts.com/docs/stock/range-selector",
       "publisher": "Highcharts",
       "howUsed": "Buttons for set ranges and input boxes for the first and last date.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Layering rolling averages over raw values",
+      "url": "https://vega.github.io/vega-lite/examples/layer_line_rolling_mean_point_raw.html",
+      "publisher": "Vega-Lite",
+      "howUsed": "A 30-day average as a line with the raw values pale behind it.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Moving average",
+      "url": "https://en.wikipedia.org/wiki/Moving_average",
+      "publisher": "Wikipedia",
+      "howUsed": "Smooths short-term jumps to show the longer trend; the number of days depends on the use.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Step chart",
+      "url": "https://vega.github.io/vega-lite/examples/line_step.html",
+      "publisher": "Vega-Lite",
+      "howUsed": "A line that holds each value until the next point (step-after).",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Stepped line graph",
+      "url": "https://datavizproject.com/data-type/stepped-line-graph",
+      "publisher": "Data Viz Project",
+      "howUsed": "For changes at irregular intervals: prices, tax and interest rates.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Stepline chart",
+      "url": "https://apexcharts.com/javascript-chart-demos/line-charts/stepline/",
+      "publisher": "ApexCharts",
+      "howUsed": "A thermostat setting drawn as steps, because it holds until it is changed.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1935,6 +2024,247 @@
         "health",
         "logistics",
         "banking"
+      ]
+    },
+    {
+      "id": "smooth-line-over-daily-values",
+      "name": "Rolling average over daily values",
+      "usefulness": 54,
+      "idea": "A smooth line runs over pale daily bars, and you choose how many days it averages.",
+      "bestFor": "Daily numbers that jump with weekdays, weather or chance: sales, visits, cases, calls, energy",
+      "avoidWhen": "The jump itself is the news, or there are fewer than about three times as many days as the average holds",
+      "tradeoffs": {
+        "gains": [
+          "The direction can be seen without guessing",
+          "Weekdays cancel out with 7, 14 or 28 days",
+          "The raw days stay in sight, so nothing is hidden",
+          "People can see how much their choice of days changes"
+        ],
+        "costs": [
+          "The line turns days later than the numbers do",
+          "One very high day lifts it for a whole week",
+          "Two values for each day have to be told apart"
+        ]
+      },
+      "seenIn": [
+        "Vega-Lite gallery (30-day rolling average over raw values)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title that says the result: “$4,424 a day on average, 35% less than the 7 days before”",
+          "Average over: 7, 14 or 28 days, or any number from 2 to 60 in a small field",
+          "Switch for the daily values",
+          "The chart: a thin pale bar for each day, over it one strong line",
+          "Key: “Average of the last 7 days” and “Sales of each day”",
+          "A line below that says how the average is made"
+        ],
+        "flow": [
+          "Read the title, then the line",
+          "Press 28 days: the line gets calmer, title and key change with it",
+          "Point at a day: the days that make up its average turn darker, and a box gives the average, that day and the dates",
+          "Turn Daily values off: only the line is left and the scale fits it",
+          "Table shows day, sales and average"
+        ],
+        "behaviour": [
+          "The average at a day is that day and the days before it. It never uses later days, so past points do not change tomorrow",
+          "The days before the first bar are used too, so the line starts at the left edge",
+          "Without enough days there is no line yet. Say from which date there will be one, and never average over fewer",
+          "Any number that is not whole weeks gets a warning below: some weekdays then count more often",
+          "Today is left out until the day is over",
+          "The title compares with the same number of days just before",
+          "The scale starts at zero because of the bars"
+        ],
+        "states": [
+          "7 days over the last 90",
+          "28 days: calmer and later",
+          "Point read: the seven days behind one point",
+          "Line only, with its own scale",
+          "New shop: twelve days, the line starts on the seventh",
+          "Table: newest day first"
+        ],
+        "keyboard": [
+          "Tab: view, days, own number, daily values, chart",
+          "On the chart, Left and Right: one day. Page Up and Page Down: seven. Home and End: first and last. Escape: closes the box"
+        ],
+        "phone": "The three buttons take the whole width, own number and switch below. The chart is 280 px high, and a finger on it reads a day.",
+        "a11y": [
+          "The chart is one stop that reads weekday, date, average and that day",
+          "Bars and line differ in form, not only in shade",
+          "The number of days has a name of its own: “Days in the average”",
+          "The table has all the numbers"
+        ],
+        "copy": [
+          "“Average of the last 7 days”, not “7DMA” or “smoothed”",
+          "Say the days in the box: “Average of 22 Nov to 28 Nov”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Buttons across the width, chart below"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Only the line, with the latest average as a figure"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "The line and the latest average, no choice of days"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“About 4,400 dollars a day over the last week, a third less than the week before”"
+        }
+      ],
+      "alternatives": [
+        "trend-charts/single-line",
+        "trend-charts/this-and-last",
+        "trend-charts/bars-and-line",
+        "chart-controls/time-step-selector"
+      ],
+      "states": [
+        "default",
+        "28-days",
+        "point-read",
+        "line-only",
+        "new-shop",
+        "table"
+      ],
+      "height": 600,
+      "width": "container",
+      "apps": [
+        "analytics",
+        "commerce",
+        "health",
+        "logistics",
+        "any"
+      ]
+    },
+    {
+      "id": "holds-then-jumps",
+      "name": "Step line chart",
+      "usefulness": 44,
+      "idea": "The line stays flat until the day a value changes, then jumps, so you see how long it held.",
+      "bestFor": "Prices, interest and tax rates, stock levels, plan limits, settings, staff on duty",
+      "avoidWhen": "The value moves a little all the time, such as sales or temperature: a normal line is right",
+      "tradeoffs": {
+        "gains": [
+          "Shows from when to when each value held",
+          "No slope that never happened",
+          "The value can stand on its own flat part",
+          "Changes that are planned can be drawn already"
+        ],
+        "costs": [
+          "Many small changes look like a staircase and hide the direction",
+          "A value that held for one day is hard to see and to hit",
+          "Several step lines in one chart lie on top of each other"
+        ]
+      },
+      "seenIn": [
+        "Vega-Lite gallery (step chart of a share price)",
+        "ApexCharts (step line for a thermostat)",
+        "Data Viz Project (prices, tax and interest rates)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title that says the result: “$159 since 1 Dec, 28 days”; below it which product and period",
+          "Price or Stock, Chart or Table",
+          "The step line: strong flat parts, thin risers, the value written on each flat part that is wide enough",
+          "A line for today. What is planned after it is dashed",
+          "In Stock two thin lines with names: “Reorder at 20” and “Shelf holds 110”",
+          "Below: a note about the scale, and the switch Join the steps"
+        ],
+        "flow": [
+          "Read the last value and since when from the title",
+          "Point anywhere at a flat part: the whole stretch is shaded, and a box gives dates, value, how long it held, the value before and the reason",
+          "Use the arrow keys to go from change to change",
+          "Turn Join the steps off: only the flat parts stay",
+          "Table lists every change with from, to, days and difference"
+        ],
+        "behaviour": [
+          "A change counts from the start of its day. The value before holds up to the day before",
+          "Reading goes by stretches, not by days: one stop for each value",
+          "A stretch thinner than 24 px still catches the pointer 12 px on each side of its middle",
+          "A short dip has its value below, all others above the line",
+          "Dashed from tomorrow on. A planned change shows its date and “Planned”",
+          "The last value runs on to today. It never ends at the last change",
+          "A price may use a scale that does not start at zero, if it says so. Stock always starts at zero",
+          "One value all year: one flat line, and “not changed in 2026”",
+          "More than about 40 changes: no values on the line, only the lowest and highest limits"
+        ],
+        "states": [
+          "Price: seven values and a planned one",
+          "Hold read: 24 August to 26 November, 95 days",
+          "Stock: small steps down, deliveries up, sold out in December",
+          "Flat parts only, without risers",
+          "Never changed: one flat line",
+          "Table: every change, newest first"
+        ],
+        "keyboard": [
+          "Tab: price or stock, view, chart, switch",
+          "On the chart, Left and Right: the change before or after. Home and End: first and last. Escape: closes the box"
+        ],
+        "phone": "The chart is 280 px high. Values stand only on the wide parts and the dips; a finger on any part reads it.",
+        "a11y": [
+          "The chart is one stop that reads value, dates and reason for each stretch",
+          "Planned parts are dashed and also said in words",
+          "The table lists every change"
+        ],
+        "copy": [
+          "“Since 1 Dec”, “Held for 95 days”, not “period start”",
+          "Give the reason for a change where it is known: “Freight went up”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same line, read with a finger"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "The value now, since when, and the next change"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "Step line with values, no pointing"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“159 dollars since the first of December, 165 from the 18th of January”"
+        }
+      ],
+      "alternatives": [
+        "trend-charts/single-line",
+        "stock-control/stock-history",
+        "relationship-charts/state-timeline",
+        "trend-charts/with-what-happened"
+      ],
+      "states": [
+        "default",
+        "hold-read",
+        "stock",
+        "flat-parts-only",
+        "never-changed",
+        "table"
+      ],
+      "height": 500,
+      "width": "container",
+      "apps": [
+        "commerce",
+        "banking",
+        "accounting",
+        "logistics",
+        "any"
       ]
     }
   ],

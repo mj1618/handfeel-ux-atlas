@@ -3,7 +3,7 @@
 
 One page with the work and the price, and a box beside it to type or draw a signature.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md
 Rebuild it with the product's own components. 
 
 - Best for: Any offer with one price: trades, agencies, consultants, B2B orders.

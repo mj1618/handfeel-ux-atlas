@@ -84,7 +84,7 @@ One column. The small pictures stay beside the names, prices at the right edge. 
 ## The same job elsewhere
 
 - phone: Only for people who still have the app and allow it. One, not a series. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ux-atlas/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/notification-centres-on-phone/)
-- web page: What is still there from last time, when they come back. See [Reactivate a subscription](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/reactivate-subscription.md) in Subscription changes: pause, renew, reactivate, redeem: Shows what is still there from last time, then what it costs to start again.
+- web page: What is still there from last time, when they come back. See [Reactivate a subscription](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/reactivate-subscription.md) in Subscription changes: pause, renew, restore, refund: Shows what is still there from last time, then what it costs to start again.
 - watch: The first line only. See [Inbox on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/mail-inbox-on-watch/)
 - post: A card with the offer, for good customers who read no email.
 
@@ -94,4 +94,4 @@ One column. The small pictures stay beside the names, prices at the right edge. 
 - [Promotion with an end date](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/promotion-with-an-end.md): A large headline with the offer, the last day right below it, one button and the terms.
 - [Letter-style newsletter](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/letter-newsletter.md): Plain text from one person, without logo or pictures. One link, and you can reply.
 - [Renewal or cancelled email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/renewal-email.md) in Transactional emails: Says what renews or ends, on which day and for how much, with one button to change it.
-- [Reactivate a subscription](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/reactivate-subscription.md) in Subscription changes: pause, renew, reactivate, redeem: Shows what is still there from last time, then what it costs to start again.
+- [Reactivate a subscription](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/reactivate-subscription.md) in Subscription changes: pause, renew, restore, refund: Shows what is still there from last time, then what it costs to start again.

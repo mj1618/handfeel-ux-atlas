@@ -3,7 +3,7 @@
 
 Every asset with its cost, depreciation so far and book value, with a total per class.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The accounts of any business with vans, machines, computers or fittings that last longer than a year.
@@ -87,3 +87,4 @@ Figures stack with the book value first. Each asset is two lines: name with book
 - [Asset register](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/asset-register.md): A list of everything you own with who has it and where. Press one to hand it over.
 - [Depreciation run](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/depreciation-run.md): The month’s depreciation as one amount, what differs from last month, and one button to post.
 - [General ledger account view](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/general-ledger-account-view.md) in Financial reports and ledgers: One account at a time: every entry in date order, with the balance after it.
+- Alternative to [Asset value year by year](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/value-year-by-year.md): One asset with its value for each coming year. Switch the method and compare before you choose.

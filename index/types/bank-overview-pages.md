@@ -3,8 +3,8 @@
 
 See how much money there is, what came in or went out, and what is coming.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: online banking home, accounts page, balance page, bank dashboard, money dashboard, account summary, cash flow dashboard, net worth page, safe to spend, left to spend, wallet home, treasury overview.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: bank-overview-pages/holdings-with-gain.
+7 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: online banking home, accounts page, balance page, bank dashboard, money dashboard, account summary, cash flow dashboard, net worth page, safe to spend, left to spend, wallet home, treasury overview, investment portfolio, portfolio overview, holdings, positions table, portfolio dashboard, stocks dashboard, crypto dashboard, asset allocation.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a business must know weeks ahead if wages and rent are covered: **Cash flow overview** (`business-cash-overview`). It shows the lowest day and lets people try a client who pays late. Needs invoices and bills.
 - If the question is "can I buy this?", from one payday to the next: **Safe to spend overview** (`safe-to-spend-overview`). The balance is too high as an answer. This takes off the bills that are sure to come and shows the sum.
 - If people ask if they are better off than last year, debts taken off, about once a month: **Net worth overview** (`net-worth-overview`). Only here do debts, invoices and other banks add up to one figure over time.
+- If people have funds or shares and ask how each one did: **Investments with gain and share** (`holdings-with-gain`). Every holding shows what was paid, what it is worth and its share of the whole.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Single account feed | One balance, newest payments | In sight at once | Bills to come, as one sum | Weak: a long menu | Balances and payments | Best: made for it |
 | Cash flow overview | The lowest day ahead | Two presses to search | Best: day by day, six weeks | Only the main account counts | Invoices, bills, payroll | Fair: a long page |
 | Safe to spend overview | What is free to spend | Last five, further down | Yes or no, until one day | Only the main account counts | Known bills and a payday | Good: one figure, then why |
+| Investments with gain and share | Worth now, and the gain | Not here | No: says how it did | Good: grouped by account | Holdings, purchases, daily prices | Good: names, worth and gain |
 | Net worth overview | One total and its history | Two presses, after scrolling | No: only inside an account | Good: folded by kind | Other banks, debts, own values | Fair: a long page |
 
 ## Options
@@ -54,7 +56,12 @@ Shows the lowest day in the next six weeks, and what comes in and goes out each 
 One figure: what is free until payday, after the bills that are sure to come. Best for: People and small firms who live from one payday to the next and ask "can I buy this?". Avoid when: Income and bills are not known, or a treasurer needs every day: use the cash flow overview. In the test: The only page that answers a purchase in plain words, and says what comes right after.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/safe-to-spend-overview.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/safe-to-spend-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/safe-to-spend-overview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/safe-to-spend-overview.html)
 
-### 6. Net worth overview (`net-worth-overview`)
+### 6. Investments with gain and share (`holdings-with-gain`)
+
+Every fund and share with what you paid, what it is worth, its gain and its share of the whole. Best for: Banks, brokers and money apps whose customers hold a handful to a hundred funds, shares or deposits. Avoid when: People only save in accounts, or trade by the minute. The first need the accounts list, the second live prices.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/holdings-with-gain.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/holdings-with-gain.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/holdings-with-gain-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/holdings-with-gain.html)
+
+### 7. Net worth overview (`net-worth-overview`)
 
 Everything you have less everything you owe, month by month, with each part below. Best for: Savers, families and owners with money, loans and things in several places, who look once a month. Avoid when: People come to pay or to check a payment: nothing here is about today. In the test: Good to look at once a month. For daily money it shows the wrong figure first.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/net-worth-overview.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/net-worth-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/previews/net-worth-overview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/bank-overview-pages/net-worth-overview.html)
@@ -73,6 +80,8 @@ Everything you have less everything you owe, month by month, with each part belo
 - Offers and tips above the balance.
 - Red and green for every amount. A plus sign and a minus sign say it. Keep red for overdrawn and blocked.
 - Hiding amounts in the page but not in the menu, the chart scale or the message after a transfer.
+- A gain that mixes price, payouts and money paid in. Money added is not a gain: show what was paid beside what it is worth.
+- An old price that looks like today’s. Put its day on the holding.
 
 ## Test results
 

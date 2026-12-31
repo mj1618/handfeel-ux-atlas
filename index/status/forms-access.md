@@ -133,7 +133,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Trouble signing in `sign-in-help` | page | 40 | built | `sign-in-messages` | 1 of 3 | Sort out why someone cannot get in, and send them to the right fix |
 | Language choice at the start `start-language` | screen | 40 | built | `entry-gates` | 2 of 3 | Pick a language before anything else |
 | Lead capture form builder `lead-capture-form-builder` | screen | 39 | built | `form-builders` | 0 of 0 | Makes a form that feeds leads |
-| Security step demanded by the company `company-policy-enrolment` | flow | 38 | mapped |  | 0 of 3 | Set up what an employer requires before going on |
+| Security step demanded by the company `company-policy-enrolment` | flow | 38 | built | `extra-checks` | 1 of 3 | Set up what an employer requires before going on |
 | Type it twice to confirm `confirm-field` | section | 38 | built | `field-helpers` | 2 of 3 | Ask for an email or account number again to catch typing mistakes |
 | Contact details section `contact-details-section` | section | 38 | built | `field-helpers` | 3 of 4 | Name, email, phone and how to be reached, as one group |
 | ID document scanner `id-document-scanner` | component | 38 | built | `camera-capture` | 1 of 1 | Photograph an identity document |
@@ -167,7 +167,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Form filled by several people `second-signer` | flow | 34 | mapped |  | 1 of 3 | Each person fills and confirms a part of one form |
 | Choose or change a PIN `set-pin` | flow | 34 | built | `id-number-fields` | 1 of 4 | Set a short code for a device, card or till, and repeat it once |
 | You are all set `setup-finished` | section | 34 | built | `result-messages` | 2 of 4 | Close the set-up with a clear first thing to do |
-| Touch gestures `touch-gestures` | component | 34 | mapped |  | 0 of 0 | Finger moves as input |
+| Touch gestures `touch-gestures` | component | 34 | mapped, brief ready |  | 0 of 0 | Finger moves as input |
 | Tell us about a change `update-details-everywhere` | flow | 34 | built | `account-changes` | 1 of 1 | Change a detail once for several bodies |
 | Complaint form `complaint-form` | flow | 33 | mapped |  | 1 of 3 | Send a formal complaint and get a number and a date |
 | Join with a code `join-with-code` | flow | 33 | built | `polls` | 2 of 4 | Type a short code or scan to get into a room, class or game |
@@ -175,7 +175,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Client onboarding portal `client-onboarding` | flow | 32 | reviewed | `setup-checklists` `client-portal-pages` | 2 of 2 | Bring a new client through papers, signature, payment and first meeting |
 | Family and household questions `family-relationships-question` | flow | 32 | built | `household-and-work-questions` | 4 of 4 | Say who lives together, children, and how they are related |
 | Occupation and work history `occupation-question` | component | 32 | built | `household-and-work-questions` | 3 of 3 | Say what work someone does or did, with dates |
-| Signed in somewhere else `signed-in-elsewhere` | screen | 32 | mapped |  | 1 of 3 | Say that the account is in use on another device, and choose where to go on |
+| Signed in somewhere else `signed-in-elsewhere` | screen | 32 | reviewed | `sign-in-messages` `profile-security` | 2 of 3 | Say that the account is in use on another device, and choose where to go on |
 | Guided answer (decision tree) `smart-answer` | flow | 32 | reviewed | `help-centres` | 2 of 4 | Lead through questions to one answer that fits |
 | Choose the look at the start `theme-choice-step` | component | 32 | reviewed | `profile-security` | 1 of 2 | Pick light, dark or colours during set-up |
 | Move to a new version `upgrade-wizard` | flow | 32 | mapped |  | 0 of 3 | Prepare, check and move to a new version or plan with little risk |
@@ -184,7 +184,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Sign in with a national identity `national-id-sign-in` | element | 30 | mapped |  | 0 of 3 | Use the state's or bank's login for official services |
 | Override a calculated value `override-calculated-value` | element | 30 | built | `dependent-fields` | 0 of 2 | Unlock a worked-out amount and type your own; lock it again and the rule fills it in |
 | Preparing your plan screen `preparing-your-plan` | screen | 30 | mapped |  | 0 of 4 | Fill the wait after the questions by showing how the answers are used |
-| Install an app or program `software-install` | section | 30 | mapped |  | 0 of 5 | Choose place and options, then put a program on the device |
+| Install an app or program `software-install` | section | 30 | built | `app-listings` | 1 of 6 | Choose place and options, then put a program on the device |
 | Work email needed `work-email-required` | component | 30 | built | `personal-details-fields` | 1 of 2 | Ask for a company address and offer a way on without one |
 | Screen reader announcement `screen-reader-announcement` | element | 29 | mapped |  | 0 of 5 | Says a change aloud to people who cannot see it |
 | Wi-Fi sign-in page `captive-portal` | page | 28 | mapped |  | 0 of 4 | Get online in a hotel, café or office after agreeing or signing in |
@@ -192,8 +192,8 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Support needs and language `other-support-needs` | flow | 28 | mapped |  | 0 of 3 | Ask what help, format or interpreter someone needs to take part |
 | Grown-up check `parental-gate` | component | 28 | mapped |  | 0 of 3 | A small task only adults manage before leaving a children's app |
 | Placement test `placement-test` | flow | 28 | mapped |  | 0 of 5 | Find the right level to start from, in a few minutes |
-| Private details warning `private-data-warning` | component | 28 | mapped |  | 1 of 3 | Notice card or identity numbers typed into open text |
-| Reduced distraction mode `reduced-distraction` | component | 28 | mapped |  | 0 of 0 | Hides extras so people can focus |
+| Private details warning `private-data-warning` | component | 28 | built | `prompt-checks` | 2 of 4 | Notice card or identity numbers typed into open text |
+| Reduced distraction mode `reduced-distraction` | component | 28 | reviewed | `app-shells` | 1 of 1 | Hides extras so people can focus |
 | Confirm that a value is missing `confirm-value-missing` | element | 27 | mapped |  | 0 of 1 | A required field may stay empty once someone says so and gives the reason |
 | Unit converter `unit-converter` | component | 27 | mapped |  | 0 of 0 | Change one measure into another |
 | Computer sign-in screen `computer-sign-in` | screen | 26 | mapped |  | 0 of 3 | Choose a person and get into the computer |

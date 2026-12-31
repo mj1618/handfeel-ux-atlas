@@ -3,7 +3,7 @@
 
 See the dates of the free days, the reminder and the first charge on one line.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Free trials that ask for a card at the start, and introductory prices that go up later.
@@ -88,7 +88,7 @@ The line stands upright with the text to its right. Form below it in one column.
 - [Pricing cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/three-cards.md): Two to four plans side by side, each with price, limits and a button.
 - Alternative to [Start free trial page](https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status/start-trial-page.md) in Trial status and trial end: A short form beside the dates: what is free, until when, and what happens on that day.
 - Alternative to [Plan offer after set-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/plan-at-the-end.md) in First-run questions and templates: When set-up is done, see which plan has what you asked for: try it free, or go on with Free.
-- Alternative to [Locked feature with upgrade](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/locked-but-visible.md) in Usage and limits: A paid feature stays in its place and shows part of your own data, with a trial or a request.
+- Alternative to [Special price after a proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/special-price-with-proof.md): Students, not-for-profits and new companies prove who they are and see their lower price.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
  "name": "Chart legends, tooltips and goal lines",
  "section": "charts",
  "job": "Tell the lines or bars apart and read an exact value.",
- "summary": "Tooltip, shared tooltip, actions for marked points, values above, legend, labels on lines, goal line, value labels.",
+ "summary": "Tooltip, shared tooltip, actions for points, values above, legends, colour scale, labels on lines, goal line.",
  "usefulness": 76,
  "aka": [
   "chart tooltip",
@@ -28,7 +28,16 @@
   "lasso selection",
   "brush selection",
   "exclude outliers",
-  "keep only"
+  "keep only",
+  "colour scale key",
+  "colour scale legend",
+  "color scale legend",
+  "heat map legend",
+  "gradient legend",
+  "choropleth legend",
+  "key for a map",
+  "visual map",
+  "colour bar"
  ],
  "tags": [
   "chart",
@@ -45,7 +54,11 @@
   "selection",
   "exclude",
   "group",
-  "actions"
+  "actions",
+  "colour scale",
+  "map",
+  "heat map",
+  "filter"
  ],
  "decide": [
   {
@@ -77,6 +90,11 @@
    "if": "The question is \"is that enough?\" or \"is that too much?\"",
    "use": "goal-line",
    "because": "A chart alone never says whether a number is good. The line and the count below it do."
+  },
+  {
+   "if": "Shades stand for amounts, as on a map or heat map",
+   "use": "colour-scale-key",
+   "because": "The band turns a shade into a number, and its ends leave out what does not matter."
   },
   {
    "if": "The chart is printed, shown on a slide, or has about 12 bars",
@@ -162,6 +180,14 @@
     "Points, up to five lines",
     "What was left in",
     "Good, box under the chart"
+   ],
+   "colour-scale-key": [
+    "What each shade means",
+    "One, or a range of them",
+    "A small box by the square",
+    "Maps, heat maps, calendars",
+    "Use steps, with limits",
+    "Good, band across the width"
    ]
   }
  },
@@ -184,7 +210,8 @@
   "A line keeps its place but changes colour when another one is hidden",
   "A goal line without a name and an amount",
   "Red and green as the only difference between two lines",
-  "An animated box that trails behind the pointer"
+  "An animated box that trails behind the pointer",
+  "A colour scale with only “low” and “high” at its ends. Write the values"
  ],
  "usedIn": [
   "dashboards",
@@ -198,7 +225,9 @@
   "bar-share-charts",
   "chart-cards",
   "stat-tiles",
-  "popovers-tooltips"
+  "popovers-tooltips",
+  "pattern-charts",
+  "maps"
  ],
  "sources": [
   {
@@ -278,6 +307,22 @@
    "url": "https://help.tableau.com/current/pro/desktop/en-us/data_explore_analyze_interact.htm",
    "publisher": "Tableau",
    "howUsed": "The tooltip of selected marks holds commands: keep only, exclude, group, make a set and show the data behind them. Basis for actions-for-marked-points.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Visual mapping",
+   "url": "https://echarts.apache.org/handbook/en/concepts/visual-map/",
+   "publisher": "Apache ECharts",
+   "howUsed": "A visual map is continuous or in pieces, with its own colours for the selected range: the two forms of this option.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Slider (multi-thumb) pattern",
+   "url": "https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/",
+   "publisher": "W3C",
+   "howUsed": "Two thumbs on one rail, each a slider of its own that limits the other.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -850,15 +895,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "chart-legends-tooltips/colour-scale-key",
+     "as": "alternative"
+    },
+    {
      "ref": "trend-charts/find-one-line-among-many",
      "as": "alternative"
     },
     {
      "ref": "table-filters/pause-or-lock-a-filter",
-     "as": "alternative"
-    },
-    {
-     "ref": "chart-controls/data-tiles-as-legend",
      "as": "alternative"
     }
    ],
@@ -1093,6 +1138,128 @@
     531
    ],
    "previewPhone": "web/charts/chart-legends-tooltips/previews/values-in-a-fixed-place-phone.jpg"
+  },
+  {
+   "id": "colour-scale-key",
+   "name": "Colour scale legend that filters",
+   "usefulness": 54,
+   "idea": "A band from pale to dark shows what each shade means; drag its ends to keep only that range.",
+   "bestFor": "Maps by area, heat maps, calendars and tables where shade stands for an amount",
+   "avoidWhen": "Colours stand for names, not amounts: use an ordinary legend. Under about ten values, write the numbers",
+   "tradeoffs": {
+    "gains": [
+     "A shade gets a number, in both directions",
+     "Finds “everything between 20 and 45 thousand” without a form",
+     "The band is the filter, so no extra controls",
+     "Steps make a shade certain"
+    ],
+    "costs": [
+     "A smooth shade can only be read roughly",
+     "Small handles need care on a phone",
+     "A filtered map looks emptier than it is, so the count has to stay in view"
+    ]
+   },
+   "seenIn": [
+    "Apache ECharts (visual map, continuous or in pieces)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title and period; Smooth or Steps at the right",
+     "The band, up to 460 px wide and 20 px high, from pale (0) to dark (highest), with its two end values below",
+     "A handle at each end; what is left out is hatched",
+     "At the right: “28 of 96 squares in this range, $860,360 together” and Show all",
+     "The chart: eight channels by twelve months, one shaded square each"
+    ],
+    "flow": [
+     "Drag the left handle to $20k: paler squares empty at once, and the value stands under the handle",
+     "Drag the band between the handles: the range moves with its width kept",
+     "Point at a square: a small triangle on the band shows where its value lies, and a box names it",
+     "Point at the band: all squares near that value get a frame",
+     "Switch to Steps: five pieces with their amounts. Press one to leave it out, press again to bring it back",
+     "Show all takes everything back"
+    ],
+    "behaviour": [
+     "The shades never change when the range does. Only what is outside goes empty, with a thin outline, so the place is still known",
+     "Handles move by $1,000 and stay at least $1,000 apart",
+     "The end values turn bold while they filter, and move apart when they would touch",
+     "Steps are uneven here (5, 10, 20, 40 thousand) because most values are small. Say the limits, and put a value that is exactly on one into the higher step",
+     "The scale starts at zero. For more or less than something use two colours that meet in the middle, with the same length on both sides",
+     "No data is not zero: hatch it and add a piece for it to the key",
+     "Smooth and Steps each keep their own filter"
+    ],
+    "states": [
+     "From $20k to $45k: 28 of 96 squares",
+     "Steps: five pieces, all on",
+     "Steps off: the two palest are left out",
+     "Month read: a triangle on the band",
+     "Nothing in range: empty squares, “No square in this range”, Show all"
+    ],
+    "keyboard": [
+     "Tab: lower end, upper end, Show all, the chart",
+     "Left and Right on an end: $1,000. Page Up and Page Down: $5,000. Home and End: as far as it goes",
+     "Arrow keys in the chart: from square to square, Escape closes the box"
+    ],
+    "phone": "The band takes the whole width and the handles catch a finger 44 px wide. Channel names stand above their row, months are single letters.",
+    "a11y": [
+     "Both ends are sliders that read out dollars and their limits",
+     "Steps are buttons that are on or off",
+     "Each square says channel, month, amount and whether it is outside the range",
+     "The count is read out after each change"
+    ],
+    "copy": [
+     "Say what the shade counts in the title: “Sales per month and channel”",
+     "“$20k” under the band, the full amount in the box",
+     "“28 of 96”, so that nobody takes the filtered picture for the whole"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same band over the whole width, above the map"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "Steps only, large, chosen with left and right"
+    },
+    {
+     "formFactor": "paper",
+     "ref": "",
+     "how": "Steps with their limits, no handles"
+    }
+   ],
+   "alternatives": [
+    "chart-legends-tooltips/legend-that-switches",
+    "pattern-charts/matrix-heatmap",
+    "maps/areas-by-value",
+    "dashboard-filters/chart-slicer"
+   ],
+   "states": [
+    "default",
+    "steps",
+    "steps-off",
+    "month-read",
+    "nothing-in-range"
+   ],
+   "height": 480,
+   "width": "container",
+   "apps": [
+    "analytics",
+    "commerce",
+    "logistics",
+    "property",
+    "health"
+   ],
+   "linkedFrom": [],
+   "path": "web/charts/chart-legends-tooltips/colour-scale-key.html",
+   "preview": "web/charts/chart-legends-tooltips/previews/colour-scale-key.jpg",
+   "previewSize": [
+    1024,
+    496
+   ],
+   "previewPhone": "web/charts/chart-legends-tooltips/previews/colour-scale-key-phone.jpg"
   },
   {
    "id": "actions-for-marked-points",

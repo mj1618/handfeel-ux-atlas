@@ -3,7 +3,7 @@
   "name": "Logs, errors and traces",
   "section": "data-display",
   "job": "Find out what went wrong in a system, when it began and whom it hit.",
-  "summary": "Request log, live stream, histogram, grouped errors, job log, trace and comparison, on the same bad evening.",
+  "summary": "Request log, live stream, histogram, grouped errors, job log, trace, comparison, and a check of your own events.",
   "usefulness": 44,
   "aka": [
     "log viewer",
@@ -21,7 +21,15 @@
     "span view",
     "observability",
     "BubbleUp",
-    "stack trace"
+    "stack trace",
+    "event stream",
+    "live events",
+    "event debugger",
+    "debug view",
+    "tracking plan check",
+    "test events",
+    "event tester",
+    "tag debugger"
   ],
   "tags": [
     "logs",
@@ -29,7 +37,10 @@
     "debugging",
     "monitoring",
     "developers",
-    "support"
+    "support",
+    "events",
+    "analytics",
+    "tracking"
   ],
   "decide": [
     {
@@ -66,6 +77,11 @@
       "if": "Only some requests fail and nobody sees the pattern",
       "use": "failure-comparison",
       "because": "It checks every field and names the ones the failures share."
+    },
+    {
+      "if": "You have just built in events or a release changed them",
+      "use": "events-from-my-device",
+      "because": "It shows only your own clicks and says which event is missing, wrong or sent twice."
     }
   ],
   "compare": {
@@ -141,6 +157,15 @@
         "Good, on a sample",
         "Good, boxes are fiddly",
         "High: needs rich fields"
+      ],
+      "events-from-my-device": [
+        "Does my site send it right?",
+        "No, one device only",
+        "One event you caused",
+        "Very good: ticks and words",
+        "Shows only your own",
+        "Good, three views to switch",
+        "Medium: list of expected events"
       ]
     }
   },
@@ -167,7 +192,8 @@
     "Search that skips folded parts without saying so.",
     "Codes without words. \"504\" needs \"Card provider timed out\" beside it.",
     "Hiding holes. Missing lines, lost connections and unrecorded time get a visible mark, or people draw wrong conclusions.",
-    "Drawing thousands of rows at once. Show some hundreds, load more on request, and keep copying of text possible."
+    "Drawing thousands of rows at once. Show some hundreds, load more on request, and keep copying of text possible.",
+    "Testing with a stream of everybody’s events. Nobody finds their own click in it: listen to one device."
   ],
   "usedIn": [
     "integrations",
@@ -184,7 +210,9 @@
     "trend-charts",
     "status-pages",
     "change-history",
-    "triage-queues"
+    "triage-queues",
+    "setup-checklists",
+    "integrations"
   ],
   "sources": [
     {
@@ -311,6 +339,22 @@
       "publisher": "Honeycomb",
       "howUsed": "Draw a box around points, compare them with the rest over every field, and filter by a value that differs. Basis for failure-comparison.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Monitor events in DebugView",
+      "url": "https://support.google.com/analytics/answer/7201382",
+      "publisher": "Google",
+      "howUsed": "Events of one device in debug mode as they arrive, newest on top; press one for its parameters. Informed events-from-my-device.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Using the Source Debugger",
+      "url": "https://www.twilio.com/docs/segment/connections/sources/debugger",
+      "publisher": "Twilio Segment",
+      "howUsed": "A live stream of up to 500 sampled events to confirm that calls arrive in the right form. Informed events-from-my-device.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1112,6 +1156,120 @@
       "height": 800,
       "width": "full",
       "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "events-from-my-device",
+      "name": "Event check for your own device",
+      "usefulness": 35,
+      "idea": "Click through your site and watch each expected event get a tick or a fault. Only your device is shown.",
+      "bestFor": "Setting up analytics, adverts or webhooks, and checking them after each release",
+      "avoidWhen": "You look for a fault that customers have: then you need the log of everybody",
+      "tradeoffs": {
+        "gains": [
+          "Says what is still missing, not only what came",
+          "No lines from strangers in between",
+          "A fault names the field and what was expected",
+          "Somebody from marketing can do it alone"
+        ],
+        "costs": [
+          "Somebody has to write down which events are expected",
+          "Shows one path on one device, not that it works for all",
+          "Ad blockers can hold events back"
+        ]
+      },
+      "seenIn": [
+        "Google Analytics (DebugView for one device)",
+        "Segment (Source Debugger)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title and Start again",
+          "Which device is listened to, and since when",
+          "Expected: a list in the order in which people do it. Each with a tick, a fault or an empty circle, what to press, and how many came",
+          "Arrived from this device: newest on top, time and name, a fault in words on the line",
+          "One event open: what is wrong, what was expected, then every field with its value. Copy as JSON",
+          "Your shop: here a small one beside the lists. In a real product it is another window"
+        ],
+        "flow": [
+          "Open the page. It listens to this computer from now on",
+          "Click through the shop. Each event stands on top of the list within a second, and its line in Expected gets a tick",
+          "Added to basket gets a fault: “price” is text, not a number. Press it: the event opens with the value \"$189.00\" and the expected 189",
+          "Pay: Order placed came twice for one press",
+          "Take release 4.19 and click through again: all 5 arrive as they should"
+        ],
+        "behaviour": [
+          "Only events from the chosen device are shown. It is recognised by a mark in the browser that is set when the page opens.",
+          "An event is right when every needed field is there and of the right kind, and it came once per press",
+          "One faulty event keeps the line on fault, also when later ones are right. Start again clears it",
+          "Extra fields are no fault. They are listed when the event is open",
+          "The list stands in the order of the steps and never moves. The arrived ones have the newest on top",
+          "Start again empties both lists, with Undo. The events themselves stay stored",
+          "Test events do not count in the reports"
+        ],
+        "states": [
+          "Default: two right, one fault, two not yet",
+          "Fault open: the event with its fields and what was expected",
+          "All arrived: five ticks",
+          "Nothing yet: what to press first",
+          "Phone: listens to another device",
+          "Blocked: the browser holds events back, with what to do"
+        ],
+        "keyboard": [
+          "Tab: device, expected events, arrived ones",
+          "Enter on an expected event: opens its faulty or latest one",
+          "Enter on an arrived event: opens and closes it"
+        ],
+        "phone": "Shop, Expected and Arrived are three views with a switch. After a press in the shop a message says what arrived.",
+        "a11y": [
+          "Tick, fault and not yet are written out",
+          "Each result is announced: “2 of 5 right”, or the fault",
+          "Values in the fields are text that can be copied"
+        ],
+        "copy": [
+          "Names people use, “Added to basket”. The technical name stands inside",
+          "“Not yet. Press Check out” says what to do",
+          "“price is text, not a number”, not “schema violation”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The site on the phone itself, the ticks on the computer beside it"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "One line for each event of this device, faults marked with the field"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Site and list beside each other"
+        }
+      ],
+      "alternatives": [
+        "live-log-stream",
+        "request-log",
+        "integrations/what-was-sent",
+        "setup-checklists"
+      ],
+      "states": [
+        "default",
+        "fault-open",
+        "all-arrived",
+        "nothing-yet",
+        "phone",
+        "blocked"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "analytics",
+        "commerce",
         "any"
       ]
     }

@@ -3,7 +3,7 @@
 
 A named line across the chart shows what reached the goal and what did not.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sales goals, budgets, service levels, stock limits: any number that can be enough or too much

@@ -3,7 +3,7 @@
 
 Tabs for flights, stays and cars. Return or one way on top, and every field in view.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Airlines, travel agents, trains, ferries and car hire: fares that need a start, an end and a class.
@@ -89,3 +89,4 @@ One column. From and To stand under each other with the swap button at their rig
 - [Where, when, who search bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms/where-when-who-bar.md): Three parts in one bar. Finish one and the next opens. It shrinks to one line above the results.
 - [Multi-city search form](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms/multi-city-form.md): One row for each flight. The next one starts where the last one ended.
 - [Results list with Best, Cheapest, Fastest](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages/results-list-with-best-cheapest-fastest.md) in Travel and availability results pages: Three tiles name the best, cheapest and fastest; press one to reorder the list.
+- Alternative to [Driver first, then the car](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms/driver-first.md) in Booking details forms and widgets: Age and licence come first, so you see only cars you can take, at your real daily price.

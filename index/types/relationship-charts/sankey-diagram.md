@@ -3,7 +3,7 @@
 
 Bands as wide as their amounts run from start to end; press a name to follow it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Where orders, visitors, money or energy come from and end up, over two to four stages

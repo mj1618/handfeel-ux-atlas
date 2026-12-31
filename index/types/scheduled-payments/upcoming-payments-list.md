@@ -3,7 +3,7 @@
 
 Payments by date, with the day your money runs short marked. Press one to skip, move or stop it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The first screen about future payments in any banking or budgeting app
@@ -85,4 +85,5 @@ Same list with smaller day numbers and no arrow. The dialog is a sheet from the 
 - [Payments calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments/payments-calendar.md): A month with each payment on its day. Red days are short; drag a payment to a later one.
 - [Safe to spend overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/safe-to-spend-overview.md) in Bank account overview pages: One figure: what is free until payday, after the bills that are sure to come.
 - [Cash flow forecast](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/cash-flow-forecast.md) in Budgets and cash forecasts: The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
+- Alternative to [Subscriptions found for you](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments/subscriptions-found.md): Regular charges picked out of past payments, with the yearly cost, price rises and a way to cancel.
 - Alternative to [Standing orders and direct debits by type](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments/by-type.md): Three groups: what you set up, what companies take, what your card pays. Each says what you can do.

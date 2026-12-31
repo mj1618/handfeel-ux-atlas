@@ -123,7 +123,7 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Emergency banner `emergency-banner` | component | 33 | reviewed | `banners` | 1 of 3 | Site-wide notice of danger, closure or a serious event |
 | Live indicator `live-badge` | element | 33 | built | `live-stream-pages` | 1 of 4 | Marks something as happening now |
 | Incomplete results notice `partial-data` | component | 33 | mapped |  | 0 of 3 | Some of the data is missing or still coming |
-| Press and hover feedback `press-feedback` | element | 33 | mapped |  | 0 of 4 | Things react when pointed at, pressed or focused |
+| Press and hover feedback `press-feedback` | element | 33 | mapped, brief ready |  | 0 of 4 | Things react when pointed at, pressed or focused |
 | Reconnecting notice `reconnecting` | component | 33 | built | `sync-presence` | 1 of 3 | The live link broke and is being restored |
 | Answers while you write to support `suggested-answers` | component | 33 | built | `contact-pages` | 1 of 4 | Offers matching articles before the message is sent |
 | Achievement badge `achievement` | component | 32 | built | `badges-and-streaks` | 3 of 10 | A thing earned, with date and level |
@@ -132,16 +132,16 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Streak `streak` | component | 32 | built | `badges-and-streaks` | 2 of 6 | Days in a row, and how to keep it going |
 | Mute an alert `mute-alert` | component | 31 | reviewed | `alert-watch` `notification-centres-on-panel` | 1 of 7 | Quiets one alert for a time, with a reason |
 | Used elsewhere warning `where-used` | component | 31 | mapped |  | 1 of 2 | What else depends on this before you change it |
-| Year in review `year-in-review` | flow | 31 | mapped |  | 0 of 7 | A playful look back at your own numbers |
+| Year in review `year-in-review` | flow | 31 | mapped, brief ready |  | 0 of 7 | A playful look back at your own numbers |
 | Crash report prompt `crash-report` | component | 30 | mapped |  | 0 of 3 | Asks to send details after a crash |
 | First sync `first-sync` | screen | 30 | reviewed | `empty-states` | 1 of 3 | Gets everything from a connected account for the first time |
-| Shimmering loading words `loading-text` | element | 30 | mapped |  | 0 of 2 | Words with moving light say what is going on |
+| Shimmering loading words `loading-text` | element | 30 | built | `ai-answers` | 1 of 3 | Words with moving light say what is going on |
 | Already open in another tab `open-elsewhere` | page | 30 | mapped |  | 0 of 3 | The app runs in one tab only; use this one or go there |
 | Gesture hint `gesture-hint` | component | 29 | mapped |  | 0 of 3 | Shows how to swipe, hold or pinch the first time |
 | Known issues list `known-issues` | page | 29 | mapped |  | 0 of 3 | Problems we know of, with a way around each |
 | Not available in your language `language-missing` | component | 29 | mapped |  | 0 of 3 | Says a page exists only in another language |
-| Data saver and network use `data-saver` | component | 28 | mapped |  | 0 of 5 | Use less mobile data |
-| Points and levels `points-levels` | component | 28 | mapped |  | 0 of 3 | Rank and points earned by use, and what they bring |
+| Data saver and network use `data-saver` | component | 28 | mapped, brief ready |  | 0 of 5 | Use less mobile data |
+| Points and levels `points-levels` | component | 28 | built | `badges-and-streaks` | 1 of 4 | Rank and points earned by use, and what they bring |
 | Research invitation `research-invite` | component | 28 | mapped |  | 0 of 3 | Asks people to join a study or an interview |
 | Tip of the day `tips` | component | 28 | mapped |  | 0 of 4 | A small lesson shown now and then |
 | Your idea was built `feedback-follow-up` | component | 27 | mapped |  | 0 of 3 | Tells people what became of their feedback |

@@ -3,7 +3,7 @@
   "name": "Orders and dispatch",
   "section": "commerce-admin",
   "job": "Get every order packed, sent and settled on time, and notice the few that need a decision.",
-  "summary": "Work through new orders: pack, label, send, change, and sort out the ones that are stuck.",
+  "summary": "Work through new orders: take reserved money, pack, label, send, change, and sort out the ones that are stuck.",
   "usefulness": 68,
   "aka": [
     "order management",
@@ -39,7 +39,15 @@
     "row details",
     "mark as shipped in bulk",
     "supplementary invoice",
-    "order amendment"
+    "order amendment",
+    "capture payment",
+    "manual capture",
+    "authorise and capture",
+    "authorize and capture",
+    "authorised payments",
+    "partial capture",
+    "card hold",
+    "void authorisation"
   ],
   "tags": [
     "orders",
@@ -101,6 +109,11 @@
       "if": "Customers add or drop items after paying, and each sale has an invoice",
       "use": "change-goods-after-the-sale",
       "because": "It shows which papers and which sum come out before you save."
+    },
+    {
+      "if": "Cards are only reserved at checkout and charged when you send",
+      "use": "take-the-reserved-money",
+      "because": "It shows which hold ends first, and takes all of it, a part or nothing."
     }
   ],
   "compare": {
@@ -192,6 +205,14 @@
         "Invoices, stock, payment link",
         "Good, one column",
         "High: tax and papers"
+      ],
+      "take-the-reserved-money": [
+        "Orders with a card hold",
+        "Charging when it is sent",
+        "5 to 100",
+        "A payment provider with holds",
+        "Good, one card each",
+        "Medium: refusals and ends"
       ]
     }
   },
@@ -204,7 +225,8 @@
     "Packing list on paper with the order code to scan, or everything on screen",
     "Label printed when the last item is in, or for the whole batch before packing",
     "Columns of the board: three for a small team, four with a counter, five with quality control",
-    "Preview of an order under its row, or in a small window from an eye icon"
+    "Preview of an order under its row, or in a small window from an eye icon",
+    "Taking reserved money from the order page, from the list, or by itself when the parcel leaves"
   ],
   "pitfalls": [
     "One status for everything. Payment, parcels and returns change on their own, so an order can be paid, half sent and part refunded.",
@@ -218,7 +240,8 @@
     "A scan that fails with only a red flash. Say what was scanned and what is needed.",
     "An email to the customer that nobody knew would go out. Say it beside the button.",
     "Undo that is gone after a few seconds and nothing behind it. A parcel ticked off by mistake is noticed minutes later, so a sent order needs its own way back.",
-    "A changed order without a word about the invoice. Say which paper changes, before saving."
+    "A changed order without a word about the invoice. Say which paper changes, before saving.",
+    "Money that is only reserved shown as paid. The hold ends after some days, so show until when."
   ],
   "usedIn": [
     "logistics-screen",
@@ -428,6 +451,30 @@
       "url": "https://help.shopify.com/en/manual/fulfillment/managing-orders/editing-orders",
       "publisher": "Shopify",
       "howUsed": "Items, quantities, postage and discounts can change after the sale. A higher total sends an updated invoice, a lower one can be refunded. Informed change-goods-after-the-sale.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Place a hold on a payment method",
+      "url": "https://docs.stripe.com/payments/place-a-hold-on-a-payment-method",
+      "publisher": "Stripe",
+      "howUsed": "A hold has an end, after which the money is released. Taking a part gives the rest back, and normally a hold can be taken only once. Basis for the end dates and the part dialog in take-the-reserved-money.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Capturing payments",
+      "url": "https://help.shopify.com/en/manual/fulfillment/managing-orders/payments/capturing-payments",
+      "publisher": "Shopify",
+      "howUsed": "Authorised orders are captured one by one with an amount that can be lowered, in bulk for the full total, or by itself at fulfilment.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Authorize and capture",
+      "url": "https://woocommerce.com/document/woopayments/settings-guide/authorize-and-capture/",
+      "publisher": "WooCommerce",
+      "howUsed": "Manual capture is a setting, holds last 7 days, and cancelling frees the money.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1549,6 +1596,117 @@
       "apps": [
         "commerce",
         "accounting"
+      ]
+    },
+    {
+      "origin": "sourced",
+      "id": "take-the-reserved-money",
+      "name": "Card holds to capture",
+      "usefulness": 34,
+      "idea": "Money reserved on cards, sorted by when the hold ends, to take in full, in part or not at all.",
+      "bestFor": "Shops that charge when the parcel leaves: made to order, back orders, goods that may turn out missing.",
+      "avoidWhen": "The card is charged at checkout. Then there is nothing to take later.",
+      "tradeoffs": {
+        "gains": [
+          "No hold runs out unseen",
+          "Customers pay only for what is sent",
+          "Giving back costs no refund"
+        ],
+        "costs": [
+          "One more list to watch",
+          "Money comes in days later"
+        ]
+      },
+      "seenIn": [
+        "Shopify",
+        "Stripe",
+        "WooCommerce"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title with the sum: \"$2,409.50 reserved on 12 cards\", and how long a card holds it",
+          "Tabs with counts: Reserved, Taken, Given back",
+          "Switch: \"Take the money by itself when the parcel leaves\"",
+          "Groups: Hold is over, Take these yourself, Taken by itself when the parcel leaves",
+          "Row: tick box, customer with order number and items, end of the hold, when the parcel leaves and why not, amount, button \"Take $88.00\", menu",
+          "Bar for ticked rows: \"Take $731.50\""
+        ],
+        "flow": [
+          "Press \"Take $88.00\": the row says Took $88.00, with Undo for 8 seconds, then it moves to Taken",
+          "Menu, \"Take a part\": choose how many of each item are sent, the sum follows, the rest goes back to the card",
+          "Menu, \"Give it back, take nothing\": the hold ends without a refund",
+          "Tick several and take the full amounts together",
+          "Hold over or card refused: \"Send payment link\""
+        ],
+        "behaviour": [
+          "Sorted by the end of the hold inside each group",
+          "The end is red under 6 hours and amber under 24",
+          "A hold can be taken once, so the part dialog says that the rest goes back",
+          "The title counts only money that is still reserved",
+          "The amount is sent to the bank after the 8 seconds for Undo",
+          "A refused card stays in the list with the reason of the bank"
+        ],
+        "states": [
+          "Default: three groups, one hold is over",
+          "Several ticked: bar with the sum",
+          "Take a part: items with steppers",
+          "By hand: the switch is off, one group",
+          "Taken: what came in and what went back",
+          "Refused: the bank said no",
+          "Nothing reserved"
+        ],
+        "keyboard": [
+          "Tab through the rows, Space ticks, Enter on the button takes the money",
+          "Arrow keys in the row menu, Escape closes",
+          "After Undo the focus is back on the button"
+        ],
+        "phone": "Each order is a card with the amount at the top right and the button below. The part dialog comes from the bottom.",
+        "a11y": [
+          "Each button names its amount",
+          "The end of the hold is written out, not only coloured",
+          "Results are announced"
+        ],
+        "copy": [
+          "\"A card holds the money for 5 days. After that it goes back to the customer.\"",
+          "\"Give it back, take nothing\"",
+          "\"Took $45.50, $48.00 went back\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "One card per order with the button in reach"
+        },
+        {
+          "formFactor": "email",
+          "ref": "transactional-emails",
+          "how": "A message one day before a hold ends, with a link to the order"
+        },
+        {
+          "formFactor": "API",
+          "ref": "",
+          "how": "Capture with an amount, or cancel, before the end of the hold"
+        }
+      ],
+      "alternatives": [
+        "order-handling/order-detail-page",
+        "returns-refunds"
+      ],
+      "states": [
+        "default",
+        "several-ticked",
+        "take-a-part",
+        "by-hand",
+        "taken",
+        "refused",
+        "nothing-reserved"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "any"
       ]
     }
   ],

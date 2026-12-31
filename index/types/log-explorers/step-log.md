@@ -3,7 +3,7 @@
 
 The output of one run, folded into its steps. The step that failed is already open.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md
 Rebuild it with the product's own components. 
 
 - Best for: Imports, exports, nightly jobs, builds and releases: anything that runs through and ends.

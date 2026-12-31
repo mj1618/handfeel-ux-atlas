@@ -78,5 +78,5 @@ Time on the left, what is needed on the right, the two sides under them, then th
 
 - [Court grid by the hour](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/court-grid.md): Courts across, hours down; press a free hour, press a later one to make it longer, book.
 - [Tee times list](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/tee-times.md): Start times in a list, each with four dots for its places; only times with room for you are shown.
-- [Classes and guest lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md): Fill the places of a class or event, keep a waiting list and know who is coming.
+- [Classes, guest lists and helpers](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md): Fill the places of a class or event, find helpers, and know who is coming.
 - [Event listing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages.md): Find an event to go to, on a day that suits you and near enough.

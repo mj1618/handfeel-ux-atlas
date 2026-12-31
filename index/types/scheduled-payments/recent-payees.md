@@ -3,7 +3,7 @@
 
 A row of the people you paid last. Press a face and last time's amount is ready.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Paying the same handful of people: flatmates, rent, school, the gardener

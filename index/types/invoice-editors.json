@@ -3,7 +3,7 @@
  "name": "Invoice editors",
  "section": "accounting",
  "job": "Let someone make a correct invoice and send it to the customer.",
- "summary": "Write, repeat or batch invoices, put several jobs on one bill, and send them now or later.",
+ "summary": "Write, repeat or batch invoices, set terms in parts, bill several jobs, send them, and correct a sent one.",
  "usefulness": 74,
  "aka": [
   "create invoice",
@@ -36,7 +36,21 @@
   "one invoice for multiple projects",
   "project invoice",
   "invoice grouped by job",
-  "collective invoice"
+  "collective invoice",
+  "correct invoice",
+  "cancel and rebill",
+  "corrective invoice",
+  "credit and rebill",
+  "revise invoice",
+  "amend invoice",
+  "payment terms",
+  "instalment terms",
+  "installment plan",
+  "split payment terms",
+  "early payment discount",
+  "deposit and balance",
+  "net 30",
+  "payment schedule"
  ],
  "tags": [
   "invoice",
@@ -95,6 +109,16 @@
    "if": "One customer has several jobs open and wants one bill",
    "use": "one-bill-for-several-jobs",
    "because": "Each job keeps its heading and sum, and one can come off without starting again."
+  },
+  {
+   "if": "An invoice is with the customer and something in it is wrong",
+   "use": "correct-a-sent-invoice",
+   "because": "It shows the difference first, then makes the credit note and the right invoice together."
+  },
+  {
+   "if": "The money comes in parts, or early payers get a discount",
+   "use": "terms-in-parts",
+   "because": "Real dates and sums show at once, and the last part always takes the rest."
   }
  ],
  "compare": {
@@ -170,6 +194,22 @@
     "Very fast for one customer",
     "Not here: only the draft",
     "Medium, needs work by job"
+   ],
+   "correct-a-sent-invoice": [
+    "The invoice as sent",
+    "One press on each paper",
+    "Quantity and price",
+    "One at a time",
+    "Its whole purpose",
+    "High: linked papers, money paid"
+   ],
+   "terms-in-parts": [
+    "The sum of an invoice",
+    "The words printed on it",
+    "None, only parts and dates",
+    "Kept for the customer",
+    "Not here",
+    "Medium: dates and rounding"
    ]
   }
  },
@@ -198,7 +238,8 @@
   "Putting the cursor inside a figure on a press, so that 1080 is typed into 1,180.00. Mark the whole figure.",
   "Sending later without looking at the due date. An invoice that waits a week has a week less to be paid, unless the date moves with it.",
   "Showing “Sent” when the email came back. Say “Not delivered” and open the address.",
-  "One bill for several jobs without a heading and a sum for each. The customer cannot tell what to approve, and holds back all of it."
+  "One bill for several jobs without a heading and a sum for each. The customer cannot tell what to approve, and holds back all of it.",
+  "Payment terms as a code such as “2/10 net 30”. Show the dates and the sums, also on the invoice."
  ],
  "usedIn": [
   "accounting-screen",
@@ -218,7 +259,8 @@
   "order-confirmation-pages",
   "transactional-emails",
   "message-composers",
-  "drawers"
+  "drawers",
+  "returns-refunds"
  ],
  "sources": [
   {
@@ -360,6 +402,38 @@
    "publisher": "Trova",
    "product": "Trova",
    "howUsed": "Choose the client, tick what goes on the bill, the rest stays open, no mixed currencies, keep as draft or send. Informed the ticks and Take off in one-bill-for-several-jobs.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Correct a free text invoice",
+   "url": "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/correct-free-text-invoice",
+   "publisher": "Microsoft",
+   "howUsed": "Correcting makes a cancelling invoice for the full sum and a corrected one, and links all three.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Edit finalised invoices",
+   "url": "https://docs.stripe.com/invoicing/invoice-edits.md?testing-method=without-code",
+   "publisher": "Stripe",
+   "howUsed": "Offers a replacement draft that voids the first invoice when it is sent, and keeps the history of both.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Payment terms and installment plans",
+   "url": "https://www.odoo.com/documentation/18.0/applications/finance/accounting/customer_invoices/payment_terms.html",
+   "publisher": "Odoo",
+   "howUsed": "Terms made of lines in percent or fixed sums, each with its due date, an early discount, and an example of what the invoice prints.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Create invoice payment plans",
+   "url": "https://docs.stripe.com/invoicing/payment-plans.md?testing-method=without-code",
+   "publisher": "Stripe",
+   "howUsed": "Splits one invoice into payments with their own due dates, starting from two even parts.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -777,7 +851,12 @@
     "property",
     "logistics"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "invoice-editors/correct-a-sent-invoice",
+     "as": "alternative"
+    }
+   ],
    "path": "web/accounting/invoice-editors/send-invoice-panel.html",
    "preview": "web/accounting/invoice-editors/previews/send-invoice-panel.jpg",
    "previewSize": [
@@ -1048,6 +1127,127 @@
    "previewPhone": "web/accounting/invoice-editors/previews/from-work-done-phone.jpg"
   },
   {
+   "id": "correct-a-sent-invoice",
+   "name": "Correct an invoice already sent",
+   "usefulness": 53,
+   "idea": "Change what was wrong and see the difference. Credit note and right invoice go out together.",
+   "bestFor": "Any product that sends invoices: a wrong quantity, price, name or order number noticed after sending.",
+   "avoidWhen": "The invoice is still a draft, or only the email bounced. Then edit it, or send it again.",
+   "tradeoffs": {
+    "gains": [
+     "No thinking about credit notes: people change the line, the papers follow",
+     "The sum the customer owes more or less is known before sending",
+     "All papers stay linked, so the books and the customer can follow"
+    ],
+    "costs": [
+     "Two papers for a small mistake, unless only the difference is credited",
+     "Rules on corrections differ by country",
+     "Money that is already paid needs a decision"
+    ]
+   },
+   "seenIn": [
+    "Microsoft Dynamics 365",
+    "Stripe"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Head: “Correct INV-2046” and “Review and send”",
+     "When it was sent, if it was opened, and what is paid",
+     "Bill to, their reference, and the reason, which follows from what was changed until somebody chooses another",
+     "The lines as sent, with fields for quantity and price; “Add a line that was left out”",
+     "At the side: how much more or less the customer owes, in large figures",
+     "Table with two columns, sent and right: before GST, GST, total, paid, still to pay",
+     "Two ways: replace the invoice, or credit (or bill) only the difference",
+     "“What the customer gets”: the papers with number, purpose and sum; press one to see it"
+    ],
+    "flow": [
+     "Open a sent invoice and press Correct",
+     "Change what was wrong. The field is tinted and says “sent as 6”; the old amount is struck through",
+     "Read the difference and the new sum to pay",
+     "Keep “Replace the invoice”, or choose only the difference",
+     "If too much was paid, choose: pay it back, or take it off the next invoice",
+     "Review and send: address and a ready message with the reason. One email carries both papers",
+     "The result shows the first invoice as cancelled, the credit note and the new invoice together"
+    ],
+    "behaviour": [
+     "Nothing is cancelled before Send. Leaving the page changes nothing",
+     "Replace: a credit note for the full first sum, and a new invoice with the next number and the same due date",
+     "Only the difference: the first invoice stays. A credit note when it is less, a small invoice when it is more. Not offered when the money is the same",
+     "Taking a line off strikes it through and it can be put back. A line added here can be removed",
+     "Deposits and payments move to the new invoice",
+     "Papers carry today’s date, so a closed month stays closed. The credit note names the first invoice and the reason",
+     "Send without any change does nothing and says so"
+    ],
+    "states": [
+     "Default: 5 laptops in place of 6, the customer owes less",
+     "Nothing changed: no papers yet",
+     "Owes more: a line that was left out",
+     "Only the difference: the first invoice stays",
+     "Only the reference: the sum stays the same",
+     "Already paid: too much money, with two ways out",
+     "Sent: the three papers that belong together"
+    ],
+    "keyboard": [
+     "Tab: through quantity, price and the cross of each line",
+     "Ctrl or Cmd Z in a field: undo what was typed",
+     "Enter in the send dialog: send"
+    ],
+    "phone": "One column. Each line is its name with quantity, price and amount below. A bar at the bottom keeps the difference and “Review and send” in reach.",
+    "a11y": [
+     "The difference is a status and is read out when it changes",
+     "Every field is named with its line",
+     "“Sent as” is text, not only a colour",
+     "After sending, the focus is on the result"
+    ],
+    "copy": [
+     "“The customer owes less”, “owes more”, “The sum stays the same”",
+     "“Credit note CN-0112. Cancels all of INV-2046”",
+     "“They paid $1,298.00 too much”",
+     "The email says what was wrong, which paper counts, and what is to pay now"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same steps in one column, with the difference in a bar at the bottom"
+    },
+    {
+     "formFactor": "email",
+     "ref": "transactional-emails",
+     "how": "One email to the customer with both papers and one sentence on which one counts"
+    }
+   ],
+   "alternatives": [
+    "full-page-form",
+    "send-invoice-panel",
+    "returns-refunds"
+   ],
+   "states": [
+    "default",
+    "nothing-changed",
+    "owes-more",
+    "only-the-difference",
+    "only-the-reference",
+    "already-paid",
+    "sent"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "accounting"
+   ],
+   "linkedFrom": [],
+   "path": "web/accounting/invoice-editors/correct-a-sent-invoice.html",
+   "preview": "web/accounting/invoice-editors/previews/correct-a-sent-invoice.jpg",
+   "previewSize": [
+    1020,
+    765
+   ],
+   "previewPhone": "web/accounting/invoice-editors/previews/correct-a-sent-invoice-phone.jpg"
+  },
+  {
    "id": "one-bill-for-several-jobs",
    "name": "One bill for several jobs",
    "usefulness": 52,
@@ -1286,6 +1486,10 @@
     {
      "ref": "event-editors/repeats-as-dates",
      "as": "alternative"
+    },
+    {
+     "ref": "invoice-editors/terms-in-parts",
+     "as": "alternative"
     }
    ],
    "path": "web/accounting/invoice-editors/by-itself-every-month.html",
@@ -1434,6 +1638,121 @@
     765
    ],
    "previewPhone": "web/accounting/invoice-editors/previews/many-in-one-go-phone.jpg"
+  },
+  {
+   "id": "terms-in-parts",
+   "name": "Payment terms in parts",
+   "usefulness": 44,
+   "idea": "Say how much is due when, such as 30% now and the rest in 30 days, and see dates and sums.",
+   "bestFor": "Trades, agencies and wholesalers who take a deposit, bill in stages or reward early payment.",
+   "avoidWhen": "Everybody pays everything within the same number of days. A due date on the invoice is enough.",
+   "tradeoffs": {
+    "gains": [
+     "No sums to work out: the last part is always the rest",
+     "Real dates and dollars beside the rule",
+     "Ready-made terms cover most cases in one press"
+    ],
+    "costs": [
+     "Each part has to be followed and reminded on its own",
+     "More to explain to the customer",
+     "A discount changes the tax when it is taken"
+    ]
+   },
+   "seenIn": [
+    "Odoo",
+    "Stripe"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Head: “Payment terms, INV-2046” and “Use these terms”",
+     "“Start from”: four ready-made terms as buttons",
+     "“Pay in parts”: one row per part with how much (% or $) and when; the last row says “The rest”",
+     "“Discount for paying early”: a switch, then percent and days in one sentence",
+     "A box to keep the terms for this customer",
+     "At the side: a bar cut into the parts, then date and sum of each, the price when paid early, and the text printed on the invoice"
+    ],
+    "flow": [
+     "Press a ready-made set of terms",
+     "Change a percentage or a number of days; dates and sums follow while you type",
+     "Add a part. The part that was the rest gets half of what is left, and a new rest follows it",
+     "Switch on the discount and set percent and days",
+     "Press “Use these terms”. The button says “On the invoice” until something changes"
+    ],
+    "behaviour": [
+     "When: on the invoice date, days after it, at the end of the same month, at the end of the next month, or on a chosen date",
+     "Changing % to $ keeps the same sum",
+     "Each part is rounded to the cent; the last one takes what is left, so the parts always add up",
+     "Together more than the invoice: the row says how much is possible at most",
+     "Parts must be in order of date, and none before the invoice date",
+     "The discount counts if everything is paid by that day. If that is after the last due date, it says that everybody would get it",
+     "Dates move with the invoice date. Weekends are named, not moved",
+     "Up to 12 parts"
+    ],
+    "states": [
+     "Default: 30% now, the rest in 30 days, 2% off within 10 days",
+     "One date: a single part, “Everything”",
+     "Three parts",
+     "Fixed deposit: $2,000 now, the rest at the end of next month",
+     "Too much: the wrong row and its date are marked",
+     "On the invoice: used"
+    ],
+    "keyboard": [
+     "Tab: through amount, unit, days and when of each part",
+     "Arrow keys in the lists",
+     "After adding a part the cursor is in its amount",
+     "Use with a mistake: the focus goes to the wrong field"
+    ],
+    "phone": "One column: the rule first, dates and sums below. Each part is two rows, with “Use these terms” in the head.",
+    "a11y": [
+     "Each field is named with its part: “Days, part 2”",
+     "Errors stand in the row and are linked by aria-invalid",
+     "The bar is decoration; the list says the same"
+    ],
+    "copy": [
+     "“$9,527.45 if all is paid by 7 January 2027. They save $194.44”",
+     "“$2,916.57 due 28 December 2026”, one line per part",
+     "“Together the parts are more than the invoice. At most 40% is left here”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Ready-made terms as a list; the builder opens as its own page"
+    },
+    {
+     "formFactor": "print",
+     "ref": "",
+     "how": "One line per part on the invoice, with date and sum"
+    }
+   ],
+   "alternatives": [
+    "full-page-form",
+    "by-itself-every-month",
+    "getting-paid"
+   ],
+   "states": [
+    "default",
+    "one-date",
+    "three-parts",
+    "fixed-deposit",
+    "too-much",
+    "on-the-invoice"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "accounting"
+   ],
+   "linkedFrom": [],
+   "path": "web/accounting/invoice-editors/terms-in-parts.html",
+   "preview": "web/accounting/invoice-editors/previews/terms-in-parts.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/accounting/invoice-editors/previews/terms-in-parts-phone.jpg"
   }
  ],
  "created": "2026-12-28",

@@ -3,7 +3,7 @@
 
 One small chart for each thing, in a grid; pointing at one reads the same week in all.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Seven to forty things of one kind: product types, shops, regions, servers, staff.

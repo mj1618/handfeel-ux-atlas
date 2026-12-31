@@ -78,6 +78,7 @@ Made for it. The picture is square and as wide as the screen, the round button s
 - phone: The same page in the browser of the phone, with the back camera.
 - kiosk: Lay the ID on the glass. It is read in one go, and nobody has to hold it still. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/sign-in-on-kiosk/)
 - tablet: The same, better flat on a table with the ID beside it.
+- Equivalent to [Special price after a proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/special-price-with-proof.md) in Pricing and plan pickers: Students, not-for-profits and new companies prove who they are and see their lower price.
 
 ## Also consider
 
@@ -88,4 +89,3 @@ Made for it. The picture is square and as wide as the screen, the round button s
 - [Pre-permission prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts/pre-permission-prompt.md) in Device permission prompts: Your own panel says what for, with Not now. Only a yes brings the browser’s question.
 - Alternative to [Document scanner](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/scan-a-document.md) in File uploads: The camera finds the edges of the paper, straightens each page and makes one PDF.
 - Alternative to [Selfie match with your ID](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/selfie-match.md): Look into an oval and turn your head once. It compares you with your ID photo.
-- Alternative to [Open an account: one question per screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/open-account-one-question.md) in Sending and asking for money: Seven short screens, one question each, from phone number to a working account number.

@@ -4,7 +4,7 @@
 See what leaves the account next, stop or move it, and choose who gets paid.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: standing orders list, standing orders and direct debits, direct debit list, scheduled payment, scheduled and standing payments, mandates, standing order, upcoming bills, recurring payments, autopay, PayTo agreements, bill calendar, payee picker, recent people, recipient list, beneficiaries, add payee, confirmation of payee.
+7 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: standing orders list, standing orders and direct debits, direct debit list, scheduled payment, scheduled and standing payments, mandates, standing order, upcoming bills, recurring payments, autopay, PayTo agreements, bill calendar, payee picker, recent people, recipient list, beneficiaries, add payee, confirmation of payee, subscription tracker, subscription manager, subscriptions finder, recurring charges, cancel subscriptions.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,11 +15,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people pay the same few people again and again: **Payee picker with recent faces** (`recent-payees`). A face, last time's amount, pay: three presses.
 - If there are more than about fifteen payees: **Payee search with A to Z list** (`payee-search`). Finds by name, account number or what it was for.
 - If somebody is paid for the first time: **New payee form with name check** (`new-payee-form`). The name is checked with the bank before the money can go wrong.
+- If people have lost track of what they pay for every month: **Subscriptions found for you** (`subscriptions-found`). It finds them in past payments, shows the yearly cost and leads to cancelling.
 
 ## Compare
 
 | Option | Job | First thing you see | Best up to | What it prevents | On a phone | Work to build |
 |---|---|---|---|---|---|---|
+| Subscriptions found for you | Find and cancel | What subscriptions cost a year | About 30 subscriptions | Paying for forgotten things | Good: one column | High: finding charges, cancelling |
 | Upcoming payments list | See, skip, move, stop | What goes out before payday | About 40 payments | Running short unnoticed | Best: one column | Medium: balance ahead |
 | Payee picker with recent faces | Pay a familiar person | Faces | Eight faces, short list | Typing details again | Best: thumb reach | Low |
 | Standing orders and direct debits by type | Tidy up and stop | Three groups with sums | About 50 payments | Stopping without telling anyone | Good: groups below each other | Low |
@@ -29,32 +31,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Options
 
-### 1. Upcoming payments list (`upcoming-payments-list`)
+### 1. Subscriptions found for you (`subscriptions-found`)
+
+Regular charges picked out of past payments, with the yearly cost, price rises and a way to cancel. Best for: Bank and budgeting apps that see a year of payments, and firms that look at what software costs them. Avoid when: You only have a few weeks of payments, or only know what people set up themselves.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments/subscriptions-found.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/scheduled-payments/previews/subscriptions-found.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/scheduled-payments/previews/subscriptions-found-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/scheduled-payments/subscriptions-found.html)
+
+### 2. Upcoming payments list (`upcoming-payments-list`)
 
 Payments by date, with the day your money runs short marked. Press one to skip, move or stop it. Best for: The first screen about future payments in any banking or budgeting app. Avoid when: People come only to end contracts: sort by type instead.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments/upcoming-payments-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/scheduled-payments/previews/upcoming-payments-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/scheduled-payments/previews/upcoming-payments-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/scheduled-payments/upcoming-payments-list.html)
 
-### 2. Payee picker with recent faces (`recent-payees`)
+### 3. Payee picker with recent faces (`recent-payees`)
 
 A row of the people you paid last. Press a face and last time's amount is ready. Best for: Paying the same handful of people: flatmates, rent, school, the gardener. Avoid when: Hardly anybody is paid twice, or there are dozens of payees in use.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments/recent-payees.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/scheduled-payments/previews/recent-payees.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/scheduled-payments/previews/recent-payees-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/scheduled-payments/recent-payees.html)
 
-### 3. Standing orders and direct debits by type (`by-type`)
+### 4. Standing orders and direct debits by type (`by-type`)
 
 Three groups: what you set up, what companies take, what your card pays. Each says what you can do. Best for: Settings and tidying up: ending contracts, changing the rent, finding old subscriptions. Avoid when: The question is what happens this week.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments/by-type.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/scheduled-payments/previews/by-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/scheduled-payments/previews/by-type-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/scheduled-payments/by-type.html)
 
-### 4. Payee search with A to Z list (`payee-search`)
+### 5. Payee search with A to Z list (`payee-search`)
 
 Type a name, an account number or what it was for. The list narrows, or offers to add them. Best for: Long lists: businesses, landlords, families with years of saved payees. Avoid when: There are fewer than about ten payees: show them all as faces.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments/payee-search.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/scheduled-payments/previews/payee-search.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/scheduled-payments/previews/payee-search-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/scheduled-payments/payee-search.html)
 
-### 5. Payments calendar (`payments-calendar`)
+### 6. Payments calendar (`payments-calendar`)
 
 A month with each payment on its day. Red days are short; drag a payment to a later one. Best for: People whose pay and bills fall on different days, and small businesses watching each week. Avoid when: Most use is on a phone, or there are fewer than five payments a month.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments/payments-calendar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/scheduled-payments/previews/payments-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/scheduled-payments/previews/payments-calendar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/scheduled-payments/payments-calendar.html)
 
-### 6. New payee form with name check (`new-payee-form`)
+### 7. New payee form with name check (`new-payee-form`)
 
 Name, BSB, account number. The bank says if the name matches before you save. Best for: Any bank or payment app that adds accounts by number. Avoid when: Payees come from phone numbers, contacts or a company register: pick instead of type.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments/new-payee-form.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/scheduled-payments/previews/new-payee-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/scheduled-payments/previews/new-payee-form-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/scheduled-payments/new-payee-form.html)
@@ -69,6 +76,8 @@ Name, BSB, account number. The bank says if the name matches before you save. Be
 - Two payees with nearly the same name and no account number beside them
 - The name check is a green tick for "could not check"
 - The recent list changes order while somebody is about to press
+- A list of subscriptions that ends at the list. Say how to cancel each one, and watch if they charge again.
+- Calling every repeated payment a subscription. Let people take one off the list.
 
 ## Often used with it
 

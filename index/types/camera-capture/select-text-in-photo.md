@@ -70,6 +70,7 @@ Press and hold a word, then pull the two handles. Photo above, note below. The m
 - phone: Built into the photo app: a button in the corner of the picture.
 - spatial: Look at a sign, pinch to copy it.
 - tablet: Mark with the pen.
+- Equivalent to [Ask about a photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/ask-about-a-photo.md) in Prompt boxes: Take or drop a photo, press the spot you mean and ask. The answer marks its places in the photo.
 
 ## Also consider
 

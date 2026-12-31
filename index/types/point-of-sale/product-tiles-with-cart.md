@@ -3,7 +3,7 @@
 
 Press a product tile to add it; the cart grows beside the tiles, with Pay and the total below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
 Rebuild it with the product's own components. 
 
 - Best for: Cafes, bakeries, salons and small shops with up to about 150 products that staff know by sight.
@@ -91,6 +91,7 @@ Tiles in three columns with the search above. The cart is a bar at the bottom: n
 - [Table plan with open bills](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/table-plan-with-open-bills.md): Start from a plan of the room; press a table to see its bill, add to it, split it or take payment.
 - [Cart drawer](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/drawer-after-adding.md) in Shopping carts: Adding slides the whole cart in from the side, over the page you were on.
 - Alternative to [Payment screen with change](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/payment-with-change.md): Card is one button; cash has one button per likely note, each showing the change to give.
+- Alternative to [Open sales as tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/put-a-sale-aside.md): Every unfinished sale is a tab on top, so the next customer is served while one fetches her purse.
 
 ## Tested by agents, not by people
 

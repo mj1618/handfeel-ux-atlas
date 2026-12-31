@@ -3,7 +3,7 @@
   "name": "AI warnings and limits",
   "section": "ai",
   "job": "Say how far an AI answer can be trusted, why it failed and what it will not do.",
-  "summary": "Disclaimer, errors with retry, limits, confidence labels, marked words, what it can do, refusals and private chat.",
+  "summary": "Disclaimer, error with retry, limit, confidence, marked words, decision explained, abilities, refusal, private chat.",
   "usefulness": 48,
   "aka": [
     "AI caveat",
@@ -22,7 +22,13 @@
     "guardrail message",
     "policy block",
     "incognito chat",
-    "temporary chat"
+    "temporary chat",
+    "automated decision",
+    "explanation of a decision",
+    "explainability panel",
+    "right to explanation",
+    "adverse action notice",
+    "why was I declined"
   ],
   "tags": [
     "ai",
@@ -73,6 +79,11 @@
       "if": "People ask about private things, or on a shared account",
       "use": "private-ai-chat",
       "because": "They know before the first word that nothing is kept, and see it all the time."
+    },
+    {
+      "if": "A computer decided about a person: a loan, a price, a job, an account",
+      "use": "decision-explained",
+      "because": "They learn the reasons, what would change them, and how to reach a person."
     }
   ],
   "compare": {
@@ -139,6 +150,13 @@
         "Switch on, keep, leave",
         "Seen all the time",
         "Medium: must be true everywhere"
+      ],
+      "decision-explained": [
+        "Why it decided this",
+        "With the decision",
+        "Try, correct, ask a person",
+        "Read, it is about them",
+        "Large: true reasons, a person"
       ]
     }
   },
@@ -167,7 +185,9 @@
     "A refusal that lectures, or that repeats the question back as an accusation.",
     "Refusing the whole job because of one part.",
     "A “private” chat that keeps a copy somewhere and does not say so.",
-    "Turning an ordinary chat into a private one after it has started. What was said is already saved."
+    "Turning an ordinary chat into a private one after it has started. What was said is already saved.",
+    "A decision without its reasons: “You do not meet our criteria”. Name the facts, the limit and what would change it.",
+    "“Ask a person” that leads to the same computer. A named person has to look, with a day for the answer."
   ],
   "usedIn": [
     "ai-assistant-pages",
@@ -272,6 +292,22 @@
       "publisher": "Shape of AI",
       "howUsed": "Why people use it: clean memory, shared devices, sensitive drafts.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Art. 22 GDPR, automated individual decision-making",
+      "url": "https://gdpr-info.eu/art-22-gdpr/",
+      "publisher": "intersoft consulting",
+      "howUsed": "The right to have a person step in, to give one’s own view and to contest the decision. Basis for the second look.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "12 CFR 1002.9, Notifications",
+      "url": "https://www.law.cornell.edu/cfr/text/12/1002.9",
+      "publisher": "Cornell Legal Information Institute",
+      "howUsed": "A refused application has to come with the specific reasons. Basis for naming facts and limits.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -728,6 +764,115 @@
         "all-checked"
       ],
       "height": 700,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "decision-explained",
+      "name": "Automatic decision explained",
+      "usefulness": 44,
+      "idea": "Tells a person why a computer decided so, what would change it, and how to ask a human.",
+      "bestFor": "Credit, trade accounts, insurance, job applications, blocked accounts and payments, benefits.",
+      "avoidWhen": "It is a tip or a sorting that nobody is hurt by. A short “Why am I seeing this?” is enough.",
+      "tradeoffs": {
+        "gains": [
+          "People can put a wrong fact right",
+          "They see what is possible today instead of only a no",
+          "Fewer angry calls, and it meets the law in many countries"
+        ],
+        "costs": [
+          "The reasons have to be the real ones, which not every model can give",
+          "Needs people who look again within days",
+          "Shows some of your rules to people who may play with them"
+        ]
+      },
+      "seenIn": [
+        "Lenders in the USA, by law",
+        "Companies in the EU, by law"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "What was decided, in one sentence, with the amount",
+          "That a computer decided it, when, and that no person has looked at it",
+          "“Why, the main reason first”: at most four reasons, each with the fact and the limit, and “This is not right”",
+          "What spoke for the person",
+          "“What would change it”: an amount to try with the answer beside it, and the day from which to ask again",
+          "“Do you think this is wrong?”: who looks, by when, that it is free, and the main button “Ask a person to look again”",
+          "Folded: everything the computer looked at with its source, and what it did not use"
+        ],
+        "flow": [
+          "Read the decision and the reasons",
+          "Type a smaller amount: “Approved today” or which reason still counts. Take it with one press",
+          "Or press “This is not right” at a reason: the message starts with that reason",
+          "Or ask a person: a message and a paper, both optional",
+          "The page then shows who looks at it, and by when. Something can be added, or the request taken back",
+          "The answer of the person replaces the decision, with their name and their words"
+        ],
+        "behaviour": [
+          "Reasons are the rules that really decided, ordered by weight, never a general text",
+          "Trying an amount uses the same rules and leaves no trace",
+          "Only things the person can change stand under “What would change it”",
+          "The first decision stands until the person has answered; what still works meanwhile is said",
+          "The person who looks again sees the message, the reasons and the application, and can decide freely",
+          "After a second no, name the next place to complain",
+          "An approval is explained in the same way, shorter"
+        ],
+        "states": [
+          "Default: not approved, with two reasons",
+          "Try an amount: one reason still counts",
+          "What was used: the list of facts",
+          "Asking: message with the disputed reason",
+          "Asked: who looks at it and until when",
+          "A person decided: new decision with their words",
+          "Approved: why, and up to how much"
+        ],
+        "keyboard": [
+          "Tab: “This is not right” of each reason, the amount, Take, Ask a person",
+          "Enter or Space on the folded part: open or close",
+          "After sending, the focus is on who looks at it"
+        ],
+        "phone": "One column. Buttons take the full width. The result stands below the amount.",
+        "a11y": [
+          "Reasons are a numbered list",
+          "The result of a trial is a status and is read out",
+          "Yes and no are words with an icon, not only a colour"
+        ],
+        "copy": [
+          "“A computer decided this today. No person has looked at it.”",
+          "“Your business is 5 months old. For more than $1,500 we ask for 12 months.”",
+          "No “unfortunately”, no “our algorithm”, no “criteria not met”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "email",
+          "ref": "transactional-emails",
+          "how": "The same text as a letter, with the reasons in it and a link to ask a person"
+        },
+        {
+          "formFactor": "phone call",
+          "ref": "",
+          "how": "Staff read the same reasons and can start the second look"
+        }
+      ],
+      "alternatives": [
+        "ai-refusal-message",
+        "ai-confidence-label",
+        "approvals"
+      ],
+      "states": [
+        "default",
+        "try-an-amount",
+        "what-was-used",
+        "asking",
+        "asked",
+        "a-person-decided",
+        "approved"
+      ],
+      "height": 900,
       "width": "container",
       "apps": [
         "any"

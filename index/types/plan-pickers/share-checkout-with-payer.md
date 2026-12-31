@@ -3,7 +3,7 @@
 
 Pick the plan, then send a link so the person with the company card can pay.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md
 Rebuild it with the product's own components. 
 
 - Best for: Tools that a team chooses and finance or a manager pays for: work software, agencies, schools, larger companies.

@@ -3,7 +3,7 @@
 
 Confirms that you are out, says why, and offers Sign in again.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banks, health, staff systems, shared computers, and every sign-out people did not ask for.
@@ -76,3 +76,4 @@ The same card, edge to edge with 16 px of air. Buttons fill the width and stand 
 - [Session timeout warning](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery/about-to-sign-out.md) in Password reset and session timeout: A countdown asks if you are still there before it signs you out.
 - [Screen lock with PIN](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery/quick-lock.md) in Password reset and session timeout: Lock a shared screen, and unlock it or switch person with four digits.
 - [Keep me signed in on this device](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/remember-this-device.md) in Sign-in: After sign-in it asks: stay signed in here for 30 days, or only this time?
+- Alternative to [In use on another device](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages/in-use-on-another-device.md): Says where the account is open and what is unsaved there, then lets you go on here.

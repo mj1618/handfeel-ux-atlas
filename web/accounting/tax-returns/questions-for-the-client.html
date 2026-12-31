@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions and papers from the client</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol { margin: 0; } [tabindex="-1"]:focus { outline: 0; } .ui-page > * { min-width: 0; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .ui-page { max-width: 1120px; margin-inline: auto; }
+  .seen { display: flex; align-items: center; gap: var(--sp-3); justify-content: flex-end; font-size: var(--fs-13); color: var(--text-muted); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .two > * { min-width: 0; }
+  .hd { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); padding-bottom: var(--sp-2); } .hd span { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+  .rows { padding: 0; list-style: none; border-bottom: 1px solid var(--line); } .rows > li { padding: var(--sp-4) 0; border-top: 1px solid var(--line); display: grid; gap: var(--sp-3); }
+  .rows small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .q { font-weight: var(--fw-medium); } .rows .ui-segment { justify-self: start; } .adds { display: none; } .adds button { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: var(--fs-13); text-align: left; min-height: 32px; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; } .sub { padding-left: var(--sp-4); border-left: 2px solid var(--line); display: grid; gap: var(--sp-2); }
+  .pp { grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; column-gap: var(--sp-3) !important; } .pp > .ui-icon { color: var(--text-muted); align-self: start; margin-top: 1px; } .pp.is-in > .ui-icon { color: var(--good); } .pp .bad { color: var(--bad); } .pp > div { min-width: 0; overflow-wrap: anywhere; } .pp .btns { display: flex; flex-wrap: wrap; gap: var(--sp-2); justify-content: flex-end; }
+  @keyframes come { from { background: var(--wash-accent); } } .rows .is-come { animation: come 1.6s var(--ease-out); } @media (prefers-reduced-motion: reduce) { .rows .is-come { animation: none; background: var(--wash-accent); } }
+  .answers div { padding: 10px 0; } .ui-dialog__body > * + * { margin-top: var(--sp-4); } .files button { width: 100%; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .seen { justify-content: space-between; } .adds:not(:empty) { display: grid; justify-items: start; } }
+  @media (max-width: 640px) { .ui-pagehead__actions { width: 100%; order: 3; } .ui-pagehead__actions .ui-btn { flex: 1; } .is-acc .pp .btns { grid-column: 2 / -1; justify-content: flex-start; } .is-acc .pp { grid-template-columns: 20px minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div class="seen"><span id="see-l">Seen by</span><span class="ui-segment" role="group" aria-labelledby="see-l" id="view"><button type="button" aria-pressed="true" data-value="client">Rosa, the client</button><button type="button" aria-pressed="false" data-value="acc">Dana, the accountant</button></span></div>
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1"></h1></div><div class="ui-pagehead__actions" id="act"></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="two" id="two"><section id="left"></section><section id="right"></section></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg" aria-labelledby="dlg-t"><button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button><div id="d"></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), E = ui.escape, many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+/* each question: what a yes asks for. A second question can follow a yes */
+const Q = [
+  { id: 'big', q: 'Did you buy anything for the bakery over $1,000?', s: 'Such as a mixer, an oven or a computer', p: [['big', 'Invoice for each thing over $1,000', 'The dough mixer from Bakers’ Fitout is one']] },
+  { id: 'loan', q: 'Does the bakery owe money on a loan?', p: [['loan', 'Loan statement for 30 June 2026', 'Your bank has it under Statements']] },
+  { id: 'car', q: 'Do you use a car or van for the bakery?', then: { id: 'priv', q: 'Do you also drive it privately?', yes: [['log', 'Logbook, or kilometres driven for the bakery', '12 weeks in a row are enough']], no: [['fuel', 'Fuel, service and insurance receipts', 'All of them, for July 2025 to June 2026']] } },
+  { id: 'home', q: 'Do you do bakery work at home?', s: 'Such as the books or orders', p: [['home', 'Power and internet bills from home', 'One quarter is enough']] },
+  { id: 'contr', q: 'Did you pay anyone who is not on the payroll?', p: [['contr', 'List of who you paid, with their ABN', 'A photo of a handwritten list is fine']] },
+  { id: 'chg', q: 'Did anything big change?', s: 'A sale, a new partner, a second shop', text: 'What changed?' }];
+const ALWAYS = [['bank', 'Bank statement for 30 June 2026', 'Everybody needs this one'], ['stock', 'Stock count on 30 June 2026', 'Flour, packaging and goods, at what you paid']];
+let A, F, extra, view = 'client', cur, told, reminded;
+const due = () => { const o = ALWAYS.map(p => [...p, '']); for (const q of Q) { if (A[q.id] === 'yes' && q.p) q.p.forEach(p => o.push([...p, q.q])); if (A[q.id] === 'yes' && q.then && ['yes', 'no'].includes(A[q.then.id])) q.then[A[q.then.id]].forEach(p => o.push([...p, `${q.q} ${q.then.q}`])); } return o.concat(extra); };
+const st = id => F[id]?.st || 'out', isIn = id => ['in', 'ok', 'none'].includes(st(id)), open = () => Q.filter(q => !A[q.id] || (q.then && A[q.id] === 'yes' && !A[q.then.id]) || (q.text && A[q.id] === 'yes' && !A.chgText)), unsure = () => Q.filter(q => A[q.id] === 'unsure' || (q.then && A[q.id] === 'yes' && A[q.then.id] === 'unsure')), missing = () => due().filter(p => !isIn(p[0]));
+const seg = (id, label) => `<span class="ui-segment" role="group" aria-label="${E(label)}" data-q="${id}">${[['yes', 'Yes'], ['no', 'No'], ['unsure', 'Not sure']].map(([v, t]) => `<button type="button" data-value="${v}" aria-pressed="${A[id] === v}">${t}</button>`).join('')}</span>`;
+const note = f => f.st === 'none' ? 'You do not have it. Dana calls you about it' : f.st === 'back' ? `<span class="bad">Dana asks: ${E(f.say)}</span>` : f.auto ? 'Dana took it from your books' : `${E(f.file)}, sent ${f.when}`;
+function questions() { $('#left').innerHTML = `<div class="hd"><h2>Questions</h2><span>${Q.length - open().length} of ${Q.length} answered</span></div><ol class="rows">${Q.map(q => `<li data-r="${q.id}"><div><span class="q">${q.q}</span>${q.s ? `<small>${q.s}</small>` : ''}</div>${seg(q.id, q.q)}<div class="sub" ${(q.then || q.text) && A[q.id] === 'yes' ? '' : 'hidden'}>${q.then ? `<span class="q">${q.then.q}</span>${seg(q.then.id, q.then.q)}` : q.text ? `<label class="ui-label" for="chg-t">${q.text}</label><textarea class="ui-textarea" id="chg-t" rows="2">${E(A.chgText || '')}</textarea>` : ''}</div><div class="adds" data-adds="${E(q.q)}"></div></li>`).join('')}</ol>`; adds(); }
+/* on a phone the papers stand far below: say under the question what it asks for */
+function adds() { const l = due(); document.querySelectorAll('[data-adds]').forEach(d => { d.innerHTML = l.filter(p => p[3] && p[3].startsWith(d.dataset.adds)).map(p => `<button type="button" data-to="${p[0]}">${isIn(p[0]) ? 'Sent' : 'Please send'}: ${p[1]}</button>`).join(''); }); }
+function papers(fresh = []) {
+  adds();
+  const l = due(); $('#right').innerHTML = `<div class="hd"><h2>Papers to send</h2><span>${l.filter(p => isIn(p[0])).length} of ${l.length} done</span></div><ul class="rows">${[...l].sort((a, b) => isIn(a[0]) - isIn(b[0])).map(([id, n, s]) => { const f = F[id]; return `<li class="pp${isIn(id) ? ' is-in' : ''}${fresh.includes(id) ? ' is-come' : ''}" data-p="${id}">${ui.icon(isIn(id) ? (st(id) === 'none' ? 'minus' : 'check') : 'file')}<div>${n}<small>${f ? note(f) : s}</small></div><div class="btns">${f?.auto ? '' : isIn(id) ? `<button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-send aria-label="Change ${E(n)}">Change</button>` : `<button class="ui-btn ui-btn--sm" type="button" data-send aria-label="Send ${E(n)}">${f?.st === 'back' ? 'Send again' : 'Send'}</button>`}</div></li>`; }).join('')}</ul>`;
+}
+function headline() {
+  const m = missing().length, o = open().length, acc = view === 'acc'; $('#two').classList.toggle('is-acc', acc);
+  $('#h').textContent = acc ? 'Marlow Street Bakery, income tax 2026' : 'For your 2026 income tax return'; const back = due().filter(p => st(p[0]) === 'back').length;
+  $('#lead').textContent = acc ? (m || o ? `Lodge by 31 March 2027. Still missing: ${[m && many(m, 'paper'), o && many(o, 'answer')].filter(Boolean).join(' and ')}` : 'Everything is here. You can start the return') : m || o ? `Dana Whitlock needs this by 31 January. ${told ? 'Dana knows that you are done for now' : 'It is saved as you go'}` : 'Dana Whitlock has everything. You hear from her when the return is ready to sign';
+  $('#act').innerHTML = acc ? (m || o ? `<button class="ui-btn" type="button" id="ask">Ask for something else</button>${reminded ? `<span class="ui-btn ui-btn--done" aria-disabled="true">${ui.icon('check')}Reminded today</span>` : '<button class="ui-btn ui-btn--primary" type="button" id="remind">Remind Rosa</button>'}` : '<button class="ui-btn" type="button" id="ask">Ask for something else</button><button class="ui-btn ui-btn--primary" type="button" id="begin">Start the return</button>') : told ? `<span class="ui-btn ui-btn--done" aria-disabled="true">${ui.icon('check')}Dana is told</span>` : '<button class="ui-btn ui-btn--primary" type="button" id="tell">Tell Dana I am done</button>';
+}
+function accountant() {
+  const l = due(), li = ([id, n, , why]) => { const f = F[id] || {}; return `<li class="pp${st(id) === 'ok' || f.auto ? ' is-in' : ''}" data-p="${id}">${ui.icon(st(id) === 'ok' || f.auto ? 'check' : st(id) === 'none' ? 'phone' : 'file')}<div>${n}<small>${f.st === 'back' ? `Sent back: ${E(f.say)}` : f.st === 'none' ? 'Rosa does not have it. Call her' : f.auto ? 'From the books' : f.file ? `${E(f.file)}, ${f.when}` : why ? `Rosa said ${why.endsWith('privately?') && A.priv === 'no' ? 'no' : 'yes'} to “${why.split('? ').pop().replace(/\?$/, '')}?”` : 'Every client'}</small></div><div class="btns">${st(id) === 'in' && !f.auto ? `<button class="ui-btn ui-btn--sm" type="button" data-ok aria-label="Accept ${E(n)}">It is fine</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-bk aria-label="Send back ${E(n)}">Send back</button>` : ''}</div></li>`; };
+  const g = (t, x) => x.length ? `<div class="hd" style="padding-top:${t === 'Missing' ? 0 : 24}px"><h2>${t}</h2><span>${x.length}</span></div><ul class="rows">${x.map(li).join('')}</ul>` : '';
+  const M = l.filter(p => !isIn(p[0]) || st(p[0]) === 'none'), N = l.filter(p => st(p[0]) === 'in' && !F[p[0]].auto), D = l.filter(p => st(p[0]) === 'ok' || F[p[0]]?.auto);
+  $('#left').innerHTML = g('Missing', M) + g('New, look at these', N) + g('Checked', D);
+  $('#right').innerHTML = `<div class="hd"><h2>Rosa’s answers</h2><span>${Q.length - open().length} of ${Q.length}</span></div><dl class="ui-dl ui-dl--rows answers">${Q.map(q => { const a = A[q.id], w = { yes: 'Yes', no: 'No', unsure: 'Not sure, ask her' }[a] || 'Not answered'; return `<div><dt>${q.q}${q.then && a === 'yes' ? `<br>${q.then.q}` : ''}${q.text && A.chgText ? `<br><span style="color:var(--text)">“${E(A.chgText)}”</span>` : ''}</dt><dd>${a && a !== 'unsure' ? w : `<b>${w}</b>`}${q.then && a === 'yes' ? `<br>${{ yes: 'Yes', no: 'No', unsure: 'Not sure' }[A[q.then.id]] || '<b>Not answered</b>'}` : ''}</dd></div>`; }).join('')}</dl>`;
+}
+function draw() { document.querySelectorAll('#view button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === view)); headline(); if (view === 'acc') accountant(); else { questions(); papers(); } }
+const head = t => `<div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dlg-t">${t}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close">${ui.icon('x')}</button></div>`, show = h => { $('#d').innerHTML = h; ui.open('dlg'); };
+const nameOf = id => due().find(p => p[0] === id)[1];
+$('#view').addEventListener('ui:change', e => { view = e.detail.value; draw(); });
+$('#left').addEventListener('ui:change', e => { const id = e.target.closest('[data-q]')?.dataset.q; if (!id) return; const was = due().map(p => p[0]); A[id] = e.detail.value; told = false; const r = e.target.closest('li'), q = Q.find(x => x.id === r.dataset.r); $('.sub', r).hidden = !((q.then || q.text) && A[q.id] === 'yes'); const now = due(), come = now.filter(p => !was.includes(p[0])), left = was.filter(x => !now.some(p => p[0] === x)); papers(come.map(p => p[0])); headline(); $('.hd span', $('#left')).textContent = `${Q.length - open().length} of ${Q.length} answered`; ui.say(come.length ? `Added to papers: ${come.map(p => p[1]).join(', ')}` : left.length ? 'One paper less to send' : 'Saved'); });
+$('#left').addEventListener('input', e => { if (e.target.id !== 'chg-t') return; A.chgText = e.target.value.trim(); $('.hd span', $('#left')).textContent = `${Q.length - open().length} of ${Q.length} answered`; headline(); });
+function put(file) { const id = cur; F[id] = { st: 'in', file, when: 'just now' }; told = false; ui.close('dlg'); papers([id]); headline(); $(`[data-p="${id}"] button`).focus(); ui.toast(`${file} sent to Dana`, { action: 'Undo', onAction() { delete F[id]; draw(); } }); }
+const RECENT = [['scan-28-december.pdf', '2 pages, today'], ['photo-0412.jpg', 'Yesterday'], ['statement-june-2026.pdf', '4 pages, 2 July']];
+$('#right').addEventListener('click', e => { if (!e.target.closest('[data-send]')) return; cur = e.target.closest('[data-p]').dataset.p; show(head(nameOf(cur)) + `<div class="ui-dialog__body"><label class="ui-drop ui-drop--sm">${ui.icon('upload')}<b>Choose a file or take a photo</b><input type="file" aria-label="Choose a file or take a photo"></label><div><p class="ui-small ui-muted">Newest on this device</p><ul class="ui-list ui-list--flush files">${RECENT.map(([n, s]) => `<li><button class="ui-list__row" type="button" data-file="${n}">${ui.icon('file')}<span class="ui-two ui-list__main"><span>${n}</span><small>${s}</small></span></button></li>`).join('')}</ul></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-none>I do not have this</button></div>`); });
+$('#d').addEventListener('ui:files', e => { const f = e.detail.files?.[0]; if (f) put(f.name); });
+$('#d').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.file) put(b.dataset.file); if ('none' in b.dataset) { F[cur] = { st: 'none' }; ui.close('dlg'); papers([cur]); headline(); ui.toast('Dana sees that you do not have it'); } });
+$('#d').addEventListener('submit', e => { e.preventDefault(); const i = $('#say'), t = i.value.trim(); if (!t) { i.setAttribute('aria-invalid', 'true'); $('#say-e').hidden = false; return i.focus(); } ui.close('dlg'); if (e.target.id === 'f-back') { F[cur] = { ...F[cur], st: 'back', say: t }; draw(); ui.toast('Rosa sees your question on the paper'); } else { extra.push(['x' + extra.length, t, 'Dana asked for this today', '']); reminded = false; draw(); ui.toast(`Added to Rosa’s list: ${t}`); } $('#h').focus(); });
+const form = (id, t, label, ph, go) => show(`<form id="${id}" novalidate>${head(t)}<div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="say">${label}</label><input class="ui-input" id="say" placeholder="${ph}" autocomplete="off" autofocus aria-describedby="say-e"><p class="ui-error" id="say-e" hidden>${ui.icon('alert', 'sm')}<span>Write it in a few words, so that Rosa knows</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">${go}</button></div></form>`);
+$('#left').addEventListener('click', e => { const to = e.target.closest('[data-to]'); if (to) { const b = $(`#right [data-p="${to.dataset.to}"]`); b.scrollIntoView({ block: 'center' }); $('button', b)?.focus(); return; } const p = e.target.closest('[data-p]'); if (!p) return; if (e.target.closest('[data-ok]')) { const id = p.dataset.p; F[id].st = 'ok'; draw(); $('#h').focus(); ui.toast(`${nameOf(id)}: checked`, { action: 'Undo', onAction() { F[id].st = 'in'; draw(); } }); } if (e.target.closest('[data-bk]')) { cur = p.dataset.p; form('f-back', 'Send it back to Rosa', 'What is wrong with it?', 'Such as: page 2 is missing', 'Send back'); } });
+$('#act').addEventListener('click', e => { const id = e.target.closest('button')?.id; if (id === 'remind') { reminded = true; headline(); $('#h').focus(); ui.toast(`Email to Rosa: ${[...missing().map(p => p[1]), ...open().map(q => q.q)].length} things, each with a link`); } if (id === 'ask') form('f-ask', 'Ask Rosa for something else', 'What do you need?', 'Such as: lease for the shop', 'Add to her list'); if (id === 'begin') ui.toast('This would open the return: see the other options'); if (id === 'tell') { const m = missing().length + open().length; told = true; headline(); $('#h').focus(); ui.toast(m ? `Dana is told. ${m === 1 ? '1 thing is' : m + ' things are'} still open, you can add them later` : 'Dana is told that everything is here'); } });
+function start() {
+  const s = ui.state; A = { big: 'yes', loan: 'yes', car: 'no' }; F = { bank: { st: 'in', auto: true }, big: { st: 'in', file: 'mixer-invoice.pdf', when: '27 December' } }; extra = []; told = reminded = false; view = ['accountant', 'all-here'].includes(s) ? 'acc' : 'client';
+  if (s === 'just-started') { A = {}; F = { bank: F.bank }; } if (s === 'private-car') Object.assign(A, { car: 'yes', priv: 'yes' }); if (s === 'sent-back') F.big = { ...F.big, st: 'back', say: 'page 2 with the GST is missing' };
+  if (s === 'all-sent' || s === 'all-here') { Object.assign(A, { home: 'no', contr: 'no', chg: 'no' }); const x = n => ({ st: s === 'all-here' ? 'ok' : 'in', file: n, when: 'today' }); Object.assign(F, { big: x('mixer-invoice.pdf'), loan: x('loan-june-2026.pdf'), stock: x('stock-list.jpg') }); }
+  draw();
+}
+start(); document.addEventListener('ui:state', () => setTimeout(start, 0));
+document.addEventListener('close', () => setTimeout(() => dispatchEvent(new Event('resize')), 260), true); // a message shown while a sheet slides away settles at once, not under the finger
+</script>
+</body>
+</html>

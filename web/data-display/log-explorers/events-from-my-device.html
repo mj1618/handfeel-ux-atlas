@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check that events arrive</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  [hidden] { display: none !important; }
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h2 { font-size: var(--fs-16); line-height: 24px; }
+  .pg { max-width: 1280px; } .who { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; } .live { display: inline-flex; gap: 8px; align-items: center; font-size: var(--fs-13); color: var(--text-muted); } .live i { width: 8px; height: 8px; border-radius: 50%; background: var(--good); } .live.is-off { color: var(--bad); } .live.is-off i { background: var(--bad); }
+  .cols { display: grid; grid-template-columns: 330px minmax(0, 1fr) 300px; gap: 32px; align-items: start; } .cols > section { min-width: 0; display: grid; gap: 8px; align-content: start; }
+  .want { border-top: 1px solid var(--line-press); } .want li { border-bottom: 1px solid var(--line); } .want .it { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px 10px; width: 100%; padding: 12px 4px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; } button.it { cursor: pointer; } button.it:hover { background: var(--wash-1); } .want small { grid-column: 2 / -1; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .want .ok .ui-icon { color: var(--good); } .want .bad .ui-icon { color: var(--bad); } .want .bad small { color: var(--bad); } .want .wait { color: var(--text-muted); } .want b { font-weight: var(--fw-medium); } .want .ui-num { font-size: var(--fs-13); color: var(--text-muted); }
+  .feed { border-top: 1px solid var(--line-press); } .feed > li { border-bottom: 1px solid var(--line); } .feed .ev { display: grid; grid-template-columns: 20px 92px minmax(0, 1fr); gap: 2px 8px; width: 100%; min-height: 40px; align-items: center; padding: 8px 4px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .feed .ev:hover { background: var(--wash-1); } .feed time { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .feed .ev[aria-expanded="true"] > .ui-icon { transform: rotate(90deg); } .feed .ev .ui-icon { color: var(--text-muted); } .feed .ev span { overflow-wrap: anywhere; } .feed .ev em { font-style: normal; color: var(--bad); font-size: var(--fs-13); } .feed .is-new { animation: come 900ms var(--ease-out); } @keyframes come { from { background: var(--wash-accent); } }
+  .det { padding: 0 4px 14px 32px; display: grid; gap: 10px; } .det table { width: 100%; border-collapse: collapse; font-size: var(--fs-13); } .det :is(td, th) { padding: 5px 12px 5px 0; border-top: 1px solid var(--line); text-align: left; font-weight: var(--fw-regular); overflow-wrap: anywhere; vertical-align: top; } .det th { color: var(--text-muted); width: 34%; } .det .no td { color: var(--bad); }
+  .shop { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; } .shop .url { display: flex; gap: 8px; align-items: center; padding: 8px 10px; background: var(--surface-2); font-size: var(--fs-13); color: var(--text-muted); } .shop .in { display: grid; gap: 12px; padding: 16px; min-height: 260px; align-content: start; } .shop h3 { font-size: var(--fs-16); line-height: 24px; } .shop .ph { height: 84px; border-radius: var(--r-md); background: var(--surface-2); display: grid; place-items: center; color: var(--text-muted); }
+  .none { padding: 32px 0; color: var(--text-muted); } .tabs { display: none; }
+  @media (max-width: 1180px) { .cols { grid-template-columns: 300px minmax(0, 1fr); } .cols > :nth-child(3) { grid-column: 1; grid-row: 1; } .cols > :nth-child(1) { grid-column: 1; grid-row: 2; } .cols > :nth-child(2) { grid-column: 2; grid-row: 1 / 3; } }
+  @media (max-width: 860px) { .cols { display: block; } .tabs { display: flex; } .tabs button { flex: 1; } .cols > section[data-off] { display: none; } .feed .ev { min-height: 48px; } }
+</style>
+</head>
+<body>
+<main class="ui-page pg">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h">Check that events arrive</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" type="button" id="restart"><i data-ui-icon="refresh"></i>Start again</button></div></header>
+  <div class="who"><span class="ui-select"><select id="dev" aria-label="Device to listen to"><option value="me">This computer, Chrome</option><option value="phone">Phone of Mei Tran, Safari</option></select></span><span class="live" id="live" role="status"></span></div>
+  <div id="note"></div>
+  <span class="ui-segment tabs" role="group" aria-label="Show" id="tabs"><button type="button" data-value="shop" aria-pressed="false">Shop</button><button type="button" data-value="want" aria-pressed="true">Expected</button><button type="button" data-value="feed" aria-pressed="false">Arrived</button></span>
+  <div class="cols">
+    <section data-p="want" aria-labelledby="w-h"><h2 id="w-h"></h2><ol class="want" id="want"></ol></section>
+    <section data-p="feed" data-off aria-labelledby="f-h"><h2 id="f-h">Arrived from this device</h2><ol class="feed" id="feed" aria-live="off"></ol></section>
+    <section data-p="shop" data-off aria-labelledby="s-h"><div class="ui-spread"><h2 id="s-h">Your shop</h2><span class="ui-segment" role="group" aria-label="Release of the shop" id="rel"><button type="button" data-value="4.18">4.18</button><button type="button" data-value="4.19">4.19</button></span></div><div class="shop"><div class="url"><i data-ui-icon="globe sm"></i><span class="ui-truncate" id="url"></span></div><div class="in" id="shop"></div></div></section>
+  </div>
+</main>
+<script>
+/* Fernhill Homewares, Monday 28 December 2026, 8:06 pm: release 4.18 is live, 4.19 is the repair */
+const $ = (id) => document.getElementById(id), ic = ui.icon, esc = ui.escape, S = ui.state;
+const WANT = [
+  { id: 'page_viewed', name: 'Page viewed', do: 'Open any page', need: { page: 'text' } },
+  { id: 'product_viewed', name: 'Product viewed', do: 'Open a product', need: { product: 'text', price: 'number' } },
+  { id: 'added_to_basket', name: 'Added to basket', do: 'Put it into the basket', need: { product: 'text', price: 'number', quantity: 'number' } },
+  { id: 'checkout_started', name: 'Checkout started', do: 'Press Check out', need: { basket_total: 'number', items: 'number' } },
+  { id: 'order_placed', name: 'Order placed', do: 'Pay for it', need: { order: 'text', total: 'number', currency: 'text' } } ];
+const PAGE = { home: ['/', 'Homewares for every room'], item: ['/products/brass-desk-lamp', 'Brass desk lamp'], basket: ['/basket', 'Your basket'], pay: ['/checkout', 'Check out'], done: ['/thank-you', 'Thank you'] };
+let rel = S === 'all-arrived' ? '4.19' : '4.18', at = 'home', evs = [], open = null, dev = S === 'phone' ? 'phone' : 'me', t = 20 * 3600 + 6 * 60 + 12, key = 0, order = 7719, blocked = S === 'blocked';
+const LAMP = { product: 'brass-desk-lamp', price: 189 };
+const clock = (s) => `${Math.floor(s / 3600) % 12 || 12}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')} pm`;
+/* what is wrong with one event: a field is missing, or of the wrong kind, or it came twice */
+const faults = (e) => { const w = WANT.find((x) => x.id === e.id), f = Object.entries(w.need).flatMap(([k, kind]) => !(k in e.data) ? [[k, `“${k}” is missing`]] : typeof e.data[k] === 'string' === (kind === 'text') ? [] : [[k, `“${k}” is ${kind === 'number' ? 'text, not a number' : 'a number, not text'}`]]); if (e.twice) f.push(['', 'It came twice for one press']); return f; };
+const state = (w) => { const l = evs.filter((e) => e.id === w.id); if (!l.length) return ['wait', w.do]; const bad = l.map(faults).find((f) => f.length); return bad ? ['bad', bad[0][1]] : ['ok', `${Object.keys(w.need).length} ${Object.keys(w.need).length === 1 ? 'field' : 'fields'}, all right`]; };
+function send(id, data, more = {}) { if (blocked) return; t += 1 + (key % 3); evs.unshift({ k: ++key, id, data, t, fresh: 1, ...more }); }
+function go(p, quiet) {
+  at = p; send('page_viewed', { page: PAGE[p][0], title: PAGE[p][1] });
+  if (p === 'item') send('product_viewed', { ...LAMP });
+  if (p === 'pay') send('checkout_started', { basket_total: 189, items: 1 });
+  if (p === 'done') { const d = { order: `F-${++order}`, total: 199, currency: 'AUD' }; send('order_placed', d); if (rel === '4.18') send('order_placed', { ...d }, { twice: 1 }); }
+  if (!quiet) { draw(); drawShop(); ($('shop').querySelector('button') || $('shop')).focus(); }
+}
+const add = () => send('added_to_basket', rel === '4.18' ? { product: 'brass-desk-lamp', price: '$189.00', quantity: 1 } : { ...LAMP, quantity: 1 });
+function drawShop() {
+  $('url').textContent = `${rel === '4.19' ? 'test.' : ''}fernhill.example${PAGE[at][0]}`; $('rel').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === rel));
+  const B = (d, t, p) => `<button class="ui-btn ${p ? 'ui-btn--soft' : ''}" type="button" data-do="${d}">${t}</button>`, H = `<h3>${PAGE[at][1]}</h3>`;
+  $('shop').innerHTML = dev === 'phone' ? '<h3>Open the shop on the phone</h3><p>Mei Tran is signed in there. What she presses arrives here.</p>' : { home: `${H}<div class="ph">${ic('home')}</div><p class="ui-muted">Free delivery from $150</p>${B('item', 'Brass desk lamp, $189', 1)}`, item: `${H}<div class="ph">${ic('bulb')}</div><p>$189.00</p>${B('add', 'Add to basket', 1)}${B('home', 'Back to the shop')}`, basket: `${H}<p>1 brass desk lamp, $189.00</p>${B('pay', 'Check out', 1)}${B('home', 'Back to the shop')}`, pay: `${H}<p>$189.00 and $10.00 delivery</p>${B('done', 'Pay $199.00', 1)}${B('basket', 'Back to the basket')}`, done: `${H}<p>Order F-${order} is on its way.</p>${B('home', 'Back to the shop', 1)}` }[at];
+}
+function draw() {
+  const st = WANT.map(state), ok = st.filter((s) => s[0] === 'ok').length, bad = st.filter((s) => s[0] === 'bad').length;
+  $('w-h').textContent = ok === 5 ? 'All 5 arrive as they should' : `${ok} of 5 right${bad ? `, ${bad} with a fault` : ''}`;
+  $('want').innerHTML = WANT.map((w, i) => { const [c, text] = st[i], n = evs.filter((e) => e.id === w.id).length, tag = n ? 'button type="button"' : 'div'; return `<li><${tag} class="it ${c}" ${n ? `data-go="${w.id}"` : ''}>${ic(c === 'ok' ? 'check-circle' : c === 'bad' ? 'x-circle' : 'circle')}<b>${w.name}</b><span class="ui-num">${n ? `${n}<span class="ui-sr"> arrived</span>` : ''}</span><small>${c === 'wait' ? `Not yet. ${text}` : text}</small></${n ? 'button' : 'div'}></li>`; }).join('');
+  $('feed').innerHTML = evs.length ? evs.map((e) => { const f = faults(e), w = WANT.find((x) => x.id === e.id), o = open === e.k, fresh = e.fresh; e.fresh = 0; return `<li class="${fresh ? 'is-new' : ''}"><button class="ev" type="button" data-e="${e.k}" aria-expanded="${o}">${ic('chevron-right', 'sm')}<time>${clock(e.t)}</time><span>${w.name}${f.length ? ` <em>${f[0][1]}</em>` : ''}</span></button>${o ? `<div class="det">${f.length ? `<p><b>${f[0][1]}.</b> ${f[0][0] ? `Expected: ${f[0][0]}: ${f[0][0] === 'price' ? '189' : 'a value'}` : 'Send it once, when the order is saved.'}</p>` : ''}<table><tbody><tr><th scope="row">event</th><td class="ui-mono">${e.id}</td></tr>${Object.entries(e.data).map(([k, v]) => `<tr class="${f.some((x) => x[0] === k) ? 'no' : ''}"><th scope="row">${k}</th><td class="ui-mono">${typeof v === 'string' ? `"${esc(v)}"` : v}</td></tr>`).join('')}</tbody></table><div><button class="ui-btn ui-btn--sm" type="button" data-ui-copy='${esc(JSON.stringify({ event: e.id, ...e.data }))}'>Copy as JSON</button></div></div>` : ''}</li>`; }).join('') : `<li class="none">${blocked ? 'Nothing can arrive while it is blocked.' : 'Nothing yet. Press something in your shop.'}</li>`;
+  $('live').className = `live ${blocked ? 'is-off' : ''}`; $('live').innerHTML = `<i></i>${blocked ? 'Blocked in this browser' : `Listening since 8:06 pm, only to ${dev === 'me' ? 'this computer' : 'this phone'}`}`;
+  $('note').innerHTML = blocked ? `<div class="ui-alert ui-alert--bad" role="alert">${ic('offline')}<div class="ui-alert__body"><p class="ui-alert__title">Your browser stops the events</p><p>An ad blocker holds back what fernhill.example sends. Switch it off for this address, then try again.</p></div><button class="ui-btn ui-btn--sm" type="button" id="unblock">Try again</button></div>` : '';
+}
+function play(r) { at = 'home'; go('home', 1); go('item', 1); add(); go('basket', 1); if (r) { go('pay', 1); go('done', 1); } }
+function tab(v) { document.querySelectorAll('[data-p]').forEach((p) => p.toggleAttribute('data-off', p.dataset.p !== v)); document.querySelectorAll('#tabs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); }
+$('tabs').addEventListener('ui:change', (e) => tab(e.detail.value));
+$('rel').addEventListener('ui:change', (e) => { rel = e.detail.value; evs = []; open = null; at = 'home'; draw(); drawShop(); ui.toast(rel === '4.19' ? 'The test shop with release 4.19. The list starts again.' : 'The live shop. The list starts again.'); });
+$('shop').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; const before = WANT.map((w) => state(w)[0]); if (d === 'add') { add(); go('basket'); } else go(d);
+  const n = WANT.findIndex((w, i) => state(w)[0] !== before[i] && state(w)[0] === 'bad'); ui.say(n >= 0 ? `Fault: ${WANT[n].name}, ${state(WANT[n])[1]}` : `${WANT.filter((w) => state(w)[0] === 'ok').length} of 5 right`);
+  if (innerWidth <= 860) ui.toast(blocked ? 'Nothing arrived' : n >= 0 ? `${WANT[n].name}: ${state(WANT[n])[1]}` : `Arrived: ${WANT.find((w) => w.id === evs[0].id).name}`, { kind: n >= 0 ? 'bad' : 'good', action: 'See it', onAction() { tab('want'); } }); });
+$('feed').addEventListener('click', (e) => { const b = e.target.closest('[data-e]'); if (!b) return; const k = +b.dataset.e; open = open === k ? null : k; draw(); document.querySelector(`[data-e="${k}"]`).focus(); });
+$('want').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (!b) return; const l = evs.filter((x) => x.id === b.dataset.go), x = l.find((y) => faults(y).length) || l[0]; open = x.k; draw(); tab('feed'); const r = document.querySelector(`[data-e="${x.k}"]`); r.focus(); r.scrollIntoView({ block: 'nearest' }); });
+$('restart').addEventListener('click', () => { const was = [evs, open]; evs = []; open = null; at = 'home'; draw(); drawShop(); ui.toast('The list starts again', { action: 'Undo', onAction() { [evs, open] = was; draw(); } }); });
+$('dev').addEventListener('change', (e) => { dev = e.target.value; evs = []; open = null; if (dev === 'phone') { send('page_viewed', { page: '/', title: 'Homewares for every room' }); send('product_viewed', { ...LAMP }); } else at = 'home'; draw(); drawShop(); });
+$('note').addEventListener('click', (e) => { if (e.target.closest('#unblock')) { blocked = false; at = 'home'; go('home'); ui.toast('Events arrive again', { kind: 'good' }); } });
+$('dev').value = dev;
+if (dev === 'phone') { send('page_viewed', { page: '/', title: 'Homewares for every room' }); send('product_viewed', { ...LAMP }); }
+else if (S === 'all-arrived') play(true); else if (S === 'fault-open') { play(false); open = evs.find((e) => faults(e).length).k; tab('feed'); } else if (S === 'default') play(false);
+evs.forEach((e) => { e.fresh = 0; }); draw(); drawShop();
+</script>
+</body>
+</html>

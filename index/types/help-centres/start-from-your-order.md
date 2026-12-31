@@ -3,7 +3,7 @@
 
 Pick the order it is about, then what is wrong. The answer has your dates and amounts.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, delivery, travel and tickets, where most questions are about one order or booking.

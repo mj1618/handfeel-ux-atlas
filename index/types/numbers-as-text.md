@@ -4,7 +4,7 @@
 Write amounts, percentages and big numbers so that nobody misreads them.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: number format, number formatting, currency format, compact number, abbreviated number, 1.2M, tabular figures, right-aligned numbers, negative numbers, percent change, delta, trend indicator, exchange rate, multi-currency amount, rounding, estimate, range, accounting format.
+7 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: number format, number formatting, currency format, compact number, abbreviated number, 1.2M, tabular figures, right-aligned numbers, negative numbers, percent change, delta, trend indicator, exchange rate, multi-currency amount, rounding, estimate, range, accounting format, unit switch, metric or imperial, currency switch, per month or year, unit system switch, measurement units, unit converter, kg or lb.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the question is whether it went up or down: **Change with direction** (`change-with-direction`). Arrow, amount and "from what" answer it. Colour alone does not.
 - If the reader is a customer, a patient or a new user, or must act on it: **Numbers in plain words** (`in-plain-words`). "About two weeks left" tells people what to do. 14.2 days of cover does not.
 - If the figure is a forecast, a sample or not finished: **Estimates and ranges** (`estimates-and-ranges`). A guess with cents looks like a fact. "About" and a range say how far to trust it.
+- If readers of the same page think in different units or currencies: **Unit and currency switch** (`in-other-units`). They switch the figures in place, and the recorded one is always one press away.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Money with currency | Every digit, twice | Its value in your currency | Only the converted one | Slower: two lines | Bills, payouts, bank |
 | Estimates and ranges | As exact as it is known | Its own uncertainty | With care | Yes | Forecasts, samples, live counts |
 | Numbers in plain words | Roughly | Everyday measures | No | Yes, without training | Alerts, summaries, public pages |
+| Unit and currency switch | Exact as recorded, else rounded | The same figure, other unit | Within one unit | Yes, in a unit you know | Reports, products, recipes, routes |
 
 ## Options
 
@@ -59,6 +61,11 @@ About, between, at least or up to: the words show how far a figure can be truste
 About 3 in 10, or two weeks of stock, in place of a bare figure. Best for: Alerts, summaries, health and money for the public, and every place where a figure should lead to an action. Avoid when: Experts compare many of them: words do not line up and cannot be sorted.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text/in-plain-words.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/numbers-as-text/previews/in-plain-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/numbers-as-text/previews/in-plain-words-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/numbers-as-text/in-plain-words.html)
 
+### 7. Unit and currency switch (`in-other-units`)
+
+A switch over the figures shows them in other units or currency. Press one to see all. Best for: Reports, products and tools read in several countries or trades. Avoid when: Everybody reads the same unit: set it once in the settings.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text/in-other-units.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/numbers-as-text/previews/in-other-units.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/numbers-as-text/previews/in-other-units-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/numbers-as-text/in-other-units.html)
+
 ## Pitfalls
 
 - Digits of different width, so that columns do not line up: switch on tabular figures
@@ -74,9 +81,10 @@ About 3 in 10, or two weeks of stock, in place of a bare figure. Best for: Alert
 - M for thousand in finance and for million elsewhere: choose one and never mix
 - An estimate with cents
 - The format of the server in place of that of the reader: 1.234 is a thousand in Germany and one and a bit in Australia
+- Converting a converted figure. Work out every unit from the recorded one, or there and back gives another number
 
 ## Often used with it
 
-[Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Pay an invoice online](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Table cells](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells.md), [Dates and times as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md)
+[Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Pay an invoice online](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Table cells](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells.md), [Dates and times as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md), [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=numbers-as-text. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.json

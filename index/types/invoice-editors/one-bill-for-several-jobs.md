@@ -3,7 +3,7 @@
 
 Tick a customer's open jobs and get one invoice, with a heading and a sum for each job.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trades, agencies, IT support and lawyers who do several jobs a month for the same customer.

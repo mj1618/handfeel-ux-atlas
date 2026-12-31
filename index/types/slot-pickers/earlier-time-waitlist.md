@@ -98,7 +98,7 @@ The offer is made for the phone, because it opens from a text. Both times stay s
 - [Next available slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/first-free.md): The next few free times as large buttons, with no calendar to search.
 - [Preferred days and times first](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/your-times-first.md): Tick the days and hours that suit you; only free times that fit are listed, soonest first.
 - [Next booking first](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
-- Alternative to [Waiting list that moves up](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/waiting-list-place.md) in Classes and guest lists: Shows your place in line, and lets you choose: book me in, or ask me first.
+- Alternative to [Waiting list that moves up](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/waiting-list-place.md) in Classes, guest lists and helpers: Shows your place in line, and lets you choose: book me in, or ask me first.
 - Alternative to [Waiting list: leave your email](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages/waiting-list-email.md) in Closed, full or not eligible: One email field instead of the form. You get a number, or a message when it opens.
 
 ## Tested by agents, not by people

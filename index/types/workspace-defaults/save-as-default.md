@@ -70,3 +70,4 @@ Same form. The offer is a line under the field, 44 px high to a finger.
 ## Also consider
 
 - [My default values](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults/my-default-values.md): One list of values that are filled in for you, beside the form they fill.
+- Alternative to [Start page setting](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/choose-what-opens-first.md) in App home pages: Choose which page opens after sign-in: the one for your role, the last one, or always the same.

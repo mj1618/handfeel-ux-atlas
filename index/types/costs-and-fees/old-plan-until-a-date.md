@@ -75,5 +75,5 @@ The line stands upright on the left, old plan above, next plan below.
 ## Also consider
 
 - [Price change notice](https://mj1618.github.io/handfeel-ux-atlas/index/types/costs-and-fees/price-change-notice.md): On the billing page: price now, new price, from when, and your choices with their sums.
-- [Renewal reminder](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/renewal-reminder.md) in Subscription changes: pause, renew, reactivate, redeem: Two weeks before the charge: the day, the sum, the card, and three ways to answer.
+- [Renewal reminder](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/renewal-reminder.md) in Subscription changes: pause, renew, restore, refund: Two weeks before the charge: the day, the sum, the card, and three ways to answer.
 - [Feature comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/everything-compared.md) in Pricing and plan pickers: Every feature on its own row, with plan names and buttons that stay on top.

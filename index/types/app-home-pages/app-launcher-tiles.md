@@ -3,7 +3,7 @@
 
 Shows a large tile for every app, with a count of what waits inside.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Suites of separate apps, and people who come rarely or use one or two of them

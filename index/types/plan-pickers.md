@@ -3,8 +3,8 @@
 
 Let someone compare plans or lengths, see the full price and choose or change one.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: plan-pickers/one-price-choose-the-length.
-8 options, most useful first. Usefulness 79 of 100, which is how likely a normal product needs this. Also called: pricing table, pricing page, plan comparison, upgrade, subscription tiers, paywall, change plan, pricing calculator, choose a plan, feature matrix, proration, add-ons, free trial timeline, shared checkout, payment link, someone else pays, one plan pricing, flat rate pricing, single plan, prepaid subscription, top up, buy months.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: plan-pickers/special-price-with-proof, plan-pickers/one-price-choose-the-length.
+9 options, most useful first. Usefulness 79 of 100, which is how likely a normal product needs this. Also called: pricing table, pricing page, plan comparison, upgrade, subscription tiers, paywall, change plan, pricing calculator, choose a plan, feature matrix, proration, add-ons, free trial timeline, shared checkout, payment link, someone else pays, one plan pricing, flat rate pricing, single plan, prepaid subscription, top up, buy months, education discount, student discount, non-profit discount, start-up programme, discount programme, eligibility check, teacher discount.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If customers need very different features: **Base plan plus add-ons** (`base-plus-add-ons`). Each one pays for what they tick, and the total adds up as they go.
 - If the person who chooses often has no company card: **Share checkout with the payer** (`share-checkout-with-payer`). The payer gets a page with the plan, the price and who asks. Add it to the last step of any other option.
 - If you have one plan and one price: **One price, choose the length** (`one-price-choose-the-length`). There is nothing to compare. People only say how long they want to pay for, and see the date.
+- If students, not-for-profits or new companies pay less, and have to show that they are one: **Special price after a proof** (`special-price-with-proof`). They see the price first and prove it with an email, a number or a paper.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Pricing calculator | What will my team pay? | Type it: plan and price change | Yes | No | Good: price stays visible | Medium: price rules |
 | Base plan plus add-ons | What do my features cost? | Type it: the total changes | Yes | About ten add-ons | Fair: long, total stays visible | Medium: linked add-ons |
 | Trial timeline | When do I pay? | Not shown | Yes, with its date | No, one plan | Good: upright line | Low |
+| Special price after a proof | Do I get it for less? | Same discount, up to a limit | Yes, before and after proof | No, one plan | Good: price in each row | Medium: three kinds of proof |
 | Share checkout with the payer | How does someone else pay this? | Not shown | Yes, to asker and payer | No, plan and limits | Good: one column for both | High: payer page, links, invoices |
 | One price, choose the length | How long do I pay for? | No change, one team price | Yes, with the end date | No, one plan | Good: list, button stays visible | Low: one price, one date |
 
@@ -63,12 +65,17 @@ Tick the features you want and watch the total add up. Best for: Products with m
 See the dates of the free days, the reminder and the first charge on one line. Best for: Free trials that ask for a card at the start, and introductory prices that go up later. Avoid when: The trial needs no card. Then there is nothing to fear and a plain sign-up is shorter. In the test: Reassuring. The date of the first charge is plain before a card number is asked for.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/trial-as-a-line.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/plan-pickers/previews/trial-as-a-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/plan-pickers/previews/trial-as-a-line-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/plan-pickers/trial-as-a-line.html)
 
-### 7. Share checkout with the payer (`share-checkout-with-payer`)
+### 7. Special price after a proof (`special-price-with-proof`)
+
+Students, not-for-profits and new companies prove who they are and see their lower price. Best for: Discounts for a group that can prove it: schools, charities, new companies, public service. Avoid when: Anybody may have the discount. Show the lower price and drop the form.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/special-price-with-proof.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/plan-pickers/previews/special-price-with-proof.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/plan-pickers/previews/special-price-with-proof-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/plan-pickers/special-price-with-proof.html)
+
+### 8. Share checkout with the payer (`share-checkout-with-payer`)
 
 Pick the plan, then send a link so the person with the company card can pay. Best for: Tools that a team chooses and finance or a manager pays for: work software, agencies, schools, larger companies. Avoid when: People buy for themselves with their own card, or the company buys through quotes and signed orders. In the test: Considerate to both sides. Asking for money feels normal, and the wait has a status.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/share-checkout-with-payer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/plan-pickers/previews/share-checkout-with-payer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/plan-pickers/previews/share-checkout-with-payer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/plan-pickers/share-checkout-with-payer.html)
 
-### 8. One price, choose the length (`one-price-choose-the-length`)
+### 9. One price, choose the length (`one-price-choose-the-length`)
 
 One plan at one monthly price. You only choose for how many months to pay. Best for: Products with a single plan, and people who dislike subscriptions: private tools, small utilities, memberships, hosting. Avoid when: Customers differ a lot in size or needs, or your business depends on yearly discounts and automatic renewal.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/one-price-choose-the-length.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/billing/plan-pickers/previews/one-price-choose-the-length.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/billing/plan-pickers/previews/one-price-choose-the-length-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/billing/plan-pickers/one-price-choose-the-length.html)
@@ -91,6 +98,7 @@ One plan at one monthly price. You only choose for how many months to pay. Best 
 - Looking at another plan hides a change that is already planned, so people think it was taken back
 - The page for changing a plan falls back to the home currency or the full price for somebody who paid in another one or with a discount
 - Time bought early that starts today, so the days already paid are lost. Add it to the end
+- A special price behind "Contact us", or a year later the full price without a word
 
 ## Test results
 
@@ -124,6 +132,6 @@ Goals:
 
 ## Often used with it
 
-[Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [Usage and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Accordions and show more](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Feature sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md)
+[Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [Usage and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md), [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Accordions and show more](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Feature sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=plan-pickers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.json

@@ -3,7 +3,7 @@
 
 Drag the line between two panes to make one wider; hide what you do not need.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md
 Rebuild it with the product's own components. 
 
 - Best for: Tools people use for hours, where the list, the text and a calendar or preview each need space in turn

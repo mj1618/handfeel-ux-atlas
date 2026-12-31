@@ -4,7 +4,7 @@
 See a profile, a flow, a gap to plan or the times something was down, at a glance.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: spider chart, web chart, star plot, sankey chart, flow chart of amounts, money flow chart, positive and negative bars, variance chart, tornado chart, population pyramid, head to head chart, back-to-back bars, uptime chart, status over time, state bars, status squares.
+7 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: spider chart, web chart, star plot, sankey chart, flow chart of amounts, money flow chart, positive and negative bars, variance chart, tornado chart, population pyramid, head to head chart, back-to-back bars, uptime chart, status over time, state bars, status squares, likert chart, likert scale chart, diverging stacked bar, diverging stacked bar chart, opinion scale chart, agree disagree chart, survey results chart, sentiment bars.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -12,6 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one to three things have five to eight scores on the same scale: **Radar chart** (`radar-chart`). The outline shows who is strong where; the table beside it gives the figures.
 - If every row is above or below something: plan, last year, zero: **Diverging bar chart** (`diverging-bar-chart`). The side of the line answers first, the length says how much.
 - If amounts split and join on their way from start to end: **Sankey diagram** (`sankey-diagram`). Band width shows the large ways, and one press follows a single group.
+- If several survey questions have the same answers from disagree to agree: **Agree or disagree bars (Likert chart)** (`agree-or-disagree-bars`). Agree to the right, disagree to the left: the questions rank themselves.
 - If you need to know when something was down, and for how long: **State timeline** (`state-timeline`). Length is time, and rows below each other show what failed together.
 - If something runs or is checked at fixed times: **Status history grid** (`status-history-grid`). Each run counts the same, so a row of failures and a run that never happened both stand out.
 - If the same list exists for exactly two groups: **Butterfly chart** (`butterfly-chart`). Both sides share one list of names, so the two shapes can be compared.
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Diverging bar chart | Over or under, by how much? | Value and plan per row | Written on each bar | No | About 15 rows | Name above its bar |
 | Sankey diagram | Where does it go? | Records with every stage | On names and bands | A little | About 5 by 5 by 5 | Turned: top to bottom |
 | State timeline | When, and for how long? | Start and end per state | Point, tap or arrow keys | No | About 20 rows | Name above its bar |
+| Agree or disagree bars (Likert chart) | Do people agree? | Same five answers per question | In the pieces, sums at ends | A little | About 15 questions | Question above its bar |
 | Status history grid | Did each run work? | One result per run | Press a square | No | 28 runs, 14 on phones | 14 newest runs |
 | Butterfly chart | How do two groups differ? | One list, two groups | Written on each bar | Hardly | Exactly two sides | Name above the pair |
 
@@ -49,12 +51,17 @@ Bands as wide as their amounts run from start to end; press a name to follow it.
 One row per system, with coloured bars as long as each state lasted. Best for: Servers, tills, machines, devices and staff on duty: when was it working, slow or down. Avoid when: Things are only checked now and then: use the status history grid.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/state-timeline.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/relationship-charts/previews/state-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/relationship-charts/previews/state-timeline-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/relationship-charts/state-timeline.html)
 
-### 5. Status history grid (`status-history-grid`)
+### 5. Agree or disagree bars (Likert chart) (`agree-or-disagree-bars`)
+
+Each question is one bar: agreement grows to the right of neutral, disagreement to the left. Best for: Several questions with the same five answers: customer, staff and course surveys. Avoid when: There is one question, or the exact share of each single answer counts: use bars from one edge.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/agree-or-disagree-bars.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/relationship-charts/previews/agree-or-disagree-bars.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/relationship-charts/previews/agree-or-disagree-bars-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/relationship-charts/agree-or-disagree-bars.html)
+
+### 6. Status history grid (`status-history-grid`)
 
 One square for each run or check, in rows; press a square to see what happened. Best for: Nightly jobs, backups, imports, tests, daily checks and habits: anything at fixed times. Avoid when: It matters how long something was down: use the state timeline.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/status-history-grid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/relationship-charts/previews/status-history-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/relationship-charts/previews/status-history-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/relationship-charts/status-history-grid.html)
 
-### 6. Butterfly chart (`butterfly-chart`)
+### 7. Butterfly chart (`butterfly-chart`)
 
 Two groups share one list of names in the middle; their bars grow to the left and right. Best for: Two groups over one list: online and shop, women and men, this team and that one. Avoid when: There are three or more groups, or small differences matter: put the bars below each other.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/butterfly-chart.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/relationship-charts/previews/butterfly-chart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/relationship-charts/previews/butterfly-chart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/relationship-charts/butterfly-chart.html)
@@ -73,9 +80,10 @@ Two groups share one list of names in the middle; their bars grow to the left an
 - A failure of two minutes that is too thin to see. Give it at least 4 px
 - Counting closing hours as down time
 - Colour alone for states. Add words or signs
+- Leaving out neutral answers in a chart of opinions. 30% agree and 34% disagree looks like a fight, although 35% do not mind
 
 ## Often used with it
 
-[Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md), [Service status pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Chart cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards.md), [Chart legends, tooltips and goal lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Customer paths and attribution](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-paths.md)
+[Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md), [Service status pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md), [Form and survey responses](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Chart cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards.md), [Chart legends, tooltips and goal lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Surveys](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md), [Customer paths and attribution](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-paths.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=relationship-charts. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.json

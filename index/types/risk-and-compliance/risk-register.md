@@ -82,3 +82,4 @@ List and Matrix become two views with a switch on top. Each risk is a card: name
 - [Risk assessment form](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/risk-assessment-form.md): One risk on one page: how big it is now, what you do about it, how big it is then.
 - [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - [Project health table](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-portfolios/project-health-table.md) in Project portfolios: One row per project with health, finish, money and lead; the ones in trouble come first.
+- Alternative to [Risk matrix with drag to move](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/risk-matrix.md) in Heat maps, scatter plots, histograms and risk matrix: Named risks stand on a grid of how likely and how bad; drag one and see where it stood before.

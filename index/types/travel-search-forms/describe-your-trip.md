@@ -3,7 +3,7 @@
 
 Type or dictate one sentence. It shows the place, dates, people and wishes it understood.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People with several wishes at once, and beginners who do not know the filters.
@@ -84,3 +84,4 @@ The box and its button go over the full width and the parts stand under each oth
 - [AI command bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
 - [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
 - Alternative to [Suggested itinerary to adjust](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/suggested-itinerary.md) in Journey and trip planners: You get three planned days at once. Keep what you like and swap the rest.
+- Alternative to [Start with the kind of trip](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms/trips-by-theme.md): Choose walking, food or with children, a month and a budget, and see ready trips with dates.

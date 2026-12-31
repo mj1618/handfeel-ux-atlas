@@ -3,7 +3,7 @@
 
 Bars for one number, a line for another, on the same months, each with its own named scale.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: An amount and its rate for the same months: sales and margin, orders and average order, hours and cost. Also actual bars with a plan line.
@@ -85,3 +85,4 @@ Rebuild it with the product's own components. Not tested yet.
 - [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/several-named-lines.md): Each line has its name and value at its end; press one to turn the others grey.
 - [Small multiples](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/small-multiples.md): One small chart for each thing, in a grid; pointing at one reads the same week in all.
 - [Bar chart with targets](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/against-the-plan.md) in Bar and share charts: Every bar has a mark for its own plan; what is missing or over is written out.
+- Alternative to [Rolling average over daily values](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/smooth-line-over-daily-values.md): A smooth line runs over pale daily bars, and you choose how many days it averages.

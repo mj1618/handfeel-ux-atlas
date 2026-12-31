@@ -78,4 +78,4 @@ Map on top, choices below, button at the bottom.
 ## Also consider
 
 - [Where to first, then choose a car](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/where-to-first.md): "Where to?" with your usual places, then cars with price, wait and arrival.
-- [Classes and guest lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md): Fill the places of a class or event, keep a waiting list and know who is coming.
+- [Classes, guest lists and helpers](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md): Fill the places of a class or event, find helpers, and know who is coming.

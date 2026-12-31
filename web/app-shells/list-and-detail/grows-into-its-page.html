@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card that grows into its page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p, dl, dd, ul { margin: 0; } h1:focus { outline: 0; }
+  .navlink { white-space: nowrap; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 32px 88px; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 20px; } .head h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .head .ui-control { flex: 0 1 300px; margin-left: auto; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 24px; padding: 0; list-style: none; }
+  .card { display: block; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); color: inherit; text-decoration: none; } .card:hover { border-color: var(--line-field); } .card:hover .pic { filter: brightness(1.04); } .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .card.is-last { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .pic { display: block; width: 100%; height: 150px; object-fit: cover; }
+  .card__in { display: grid; gap: 2px; padding: 14px 16px 16px; } .card h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .card p { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .card .foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; color: var(--text); font-size: var(--fs-14); }
+  /* the page the card becomes: the same picture and the same name, only larger */
+  .open { max-width: 820px; margin: 0 auto; padding: 16px 32px 88px; } .open > nav { display: flex; align-items: center; gap: 4px; margin-bottom: 12px; } .open > nav .ui-btn:first-child { margin-right: auto; margin-left: -12px; }
+  .sheet { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); } .sheet .pic { height: 280px; } .sheet__in { display: grid; gap: 20px; padding: 24px 28px 28px; }
+  .sheet h1 { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; overflow-wrap: anywhere; } .sheet .sub { color: var(--text-muted); }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; padding: 14px 0; border-block: 1px solid var(--line); } .facts dt { color: var(--text-muted); font-size: var(--fs-13); } .facts dd { overflow-wrap: anywhere; }
+  .letter { display: grid; gap: 10px; line-height: 24px; max-width: 64ch; } .load { display: grid; gap: 12px; }
+  #slow[aria-pressed="true"] { background: var(--wash-2); } .strip { position: fixed; z-index: 3; inset: auto 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; padding: 8px 16px; background: var(--surface); border-top: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); }
+  .still { position: absolute; z-index: 2; overflow: hidden; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); cursor: pointer; padding: 0; text-align: left; display: flex; flex-direction: column; font: inherit; color: inherit; } .still .pic { height: 57%; } .still span { display: block; padding: 14px 20px; } .still b { display: block; font-size: 22px; line-height: 30px; font-weight: var(--fw-strong); } .still small { font-size: var(--fs-14); color: var(--text-muted); }
+  .is-still .cards > li:not(.is-from), .is-still .head { opacity: .35; } .is-still .is-from .card { visibility: hidden; } .is-still .is-from { border: 2px dashed var(--line-press); border-radius: var(--r-lg); }
+  /* the movement: one box, one picture and one name travel. Everything else fades. */
+  ::view-transition-group(*) { animation-duration: var(--move, 320ms); animation-timing-function: cubic-bezier(.3, 0, .1, 1); } ::view-transition-old(root), ::view-transition-new(root) { animation-duration: calc(var(--move, 320ms) * .6); }
+  ::view-transition-old(box), ::view-transition-new(box) { height: 100%; width: 100%; object-fit: cover; object-position: top; } ::view-transition-group(box) { overflow: clip; border-radius: 12px; } ::view-transition-old(pic), ::view-transition-new(pic) { height: 100%; width: 100%; object-fit: cover; } ::view-transition-old(who), ::view-transition-new(who) { height: 100%; width: auto; }
+  .ui-navbar { view-transition-name: bar; } .strip { view-transition-name: strip; }
+  /* the plainer way: one level deeper comes from the right, back goes to the right */
+  [data-move="in"]::view-transition-old(root), [data-move="out"]::view-transition-old(root), [data-move="in"]::view-transition-new(root), [data-move="out"]::view-transition-new(root) { animation: from-side var(--move, 320ms) cubic-bezier(.3, 0, .1, 1) both; --x: 15%; } [data-move="in"]::view-transition-old(root) { --x: -15%; animation-direction: reverse; } [data-move="out"]::view-transition-new(root) { --x: -15%; } [data-move="out"]::view-transition-old(root) { animation-direction: reverse; } @keyframes from-side { from { translate: var(--x) 0; opacity: 0; } }
+  @media (max-width: 860px) { .wrap { padding: 16px 16px 104px; } .head .ui-control { flex: 1 1 100%; } .cards { gap: 16px; } .open { padding: 8px 0 104px; } .open > nav { padding: 0 8px 0 16px; margin-bottom: 4px; } .sheet { border: 0; border-radius: 0; } .sheet .pic { height: 210px; } .sheet__in { padding: 20px 16px; } .sheet h1 { font-size: 24px; line-height: 32px; } .facts { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar" style="display:flex"><a class="ui-navbar__brand" href="#" data-home><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">Sw</span>Swallowtail Lettings</a><div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--5" role="img" aria-label="Signed in as Maren Holt">MH</span></div></header>
+<main>
+  <div class="wrap" id="list"><header class="head"><h1 id="list-h" tabindex="-1">Enquiries</h1><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Name or cottage" aria-label="Find an enquiry"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></header><ul class="cards" id="cards"></ul><div class="ui-empty" id="none" hidden></div></div>
+  <article class="open" id="page" hidden></article>
+</main>
+<div class="strip" role="group" aria-label="Demo, not part of the product"><span>Demo:</span><span class="ui-segment" role="group" aria-label="Movement" id="ways"><button data-value="grow" aria-pressed="true">Grows</button><button data-value="slide" aria-pressed="false">Slides</button><button data-value="fade" aria-pressed="false">Fades</button><button data-value="off" aria-pressed="false">Off</button></span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="slow" aria-pressed="false">Slow</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="half">Stop half way</button></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], id = (s) => document.getElementById(s), { icon, escape: esc } = ui, calm = matchMedia('(prefers-reduced-motion: reduce)');
+/* Swallowtail Lettings lets holiday cottages. The same enquiries as in every option of this type. */
+const E = [
+  ['Priya Raman', 'Tidewrack', '12–19 Jun 2027', '4 adults, 2 children', '$1,327', 'Ground-floor bedroom for my mother', 'Today, 2:52 pm', 'sea', 'We would like to spend the second week of June at Tidewrack: my husband and I, our two boys and my parents.|My mother cannot manage stairs any more. Is there a bedroom downstairs, and is the shower room next to it?|If that works we would book straight away.'],
+  ['Annelise Vandenbroucke-Fitzgerald and Tomasz Wierzbicki', 'Quince House', '3–6 Sep 2027', '12 adults', '$1,188', 'Small wedding, twelve people, four nights', 'Today, 2:31 pm', 'valley', 'We are getting married on the Saturday and want to have our families around us.|Can twelve people eat at one table? We would bring a cook.'],
+  ['Nadia Haddad', 'Lantern Row', '8–15 May 2027', '2 adults, 1 child', '$994', 'We stayed in 2025', 'Today, 1:28 pm', 'sea', 'We were at Lantern Row two years ago and our daughter still talks about the boats.|Is the same week free again?'],
+  ['Ines Carvalho', 'Millrace Cottage', '21–26 Aug 2027', '2 adults, 2 children', '$730', 'Is the stream safe for small children?', 'Today, 12:51 pm', 'valley', 'The pictures show a stream right by the garden. Our girls are three and five.|Is there a fence or a gate between the lawn and the water?'],
+  ['Rowan Achterberg', 'Peat Cutter’s', '6–13 Mar 2027', '2 adults', '$896', 'Changing an electric car', 'Today, 12:02 pm', 'moor', 'We come with an electric car. Is there a socket we may use, and what does it cost?'],
+  ['Sunita Bhandari', 'Quince House', '14–21 Aug 2027', '9 adults, 3 children', '$2,772', 'What does the price include?', 'Today, 11:17 am', 'valley', 'Are bed linen, towels and firewood in the price, or do they come on top?'],
+  ['Callum Strachan', 'Curlew Barn', '10–17 Apr 2027', '6 adults, 2 dogs', '$1,848', 'Food for the first evening', 'Today, 10:25 am', 'moor', 'We arrive late on a Saturday. Can you have a few things in the fridge for us?'],
+  ['Mei-Ling Hsu', 'The Old Netloft', '1–4 Jun 2027', '2 adults', '$354', 'Is there parking?', 'Today, 9:18 am', 'sea', 'We would come with two cars. Is there room for both by the door?'],
+  ['Hugh Ravensworth', 'The Hopkiln', '18–25 Sep 2027', '8 adults', '$1,806', 'Arriving late', 'Yesterday', 'valley', 'We both work that day and would not be with you before ten at night. Is that a problem?'],
+].map(([who, cottage, dates, people, quote, about, at, place, text], i) => ({ id: `E-${1482 - i}`, who, cottage, dates, people, quote, about, at, place, text: text.split('|'), draft: '', done: false, known: false }));
+/* A drawing of each cottage, in the colours of the theme */
+const mix = (a, n, b = '--surface') => `color-mix(in oklab, var(${a}) ${n}%, var(${b}))`;
+const pic = (e) => { const i = E.indexOf(e), x = 150 + (i * 53) % 130, w = 90 + (i * 37) % 60, h = 44 + (i * 13) % 20, y = 172 - h, [sky, back, front] = { sea: ['--c1', '--c1', '--c4'], valley: ['--c1', '--good', '--good'], moor: ['--c4', '--c4', '--c4'] }[e.place];
+  return `<svg class="pic" viewBox="0 0 480 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="480" height="220" style="fill:${mix(sky, 16)}"/><circle cx="${400 - i * 21}" cy="${46 + i % 3 * 8}" r="17" style="fill:${mix('--c4', 45)}"/><path d="M0 ${130 + i % 4 * 6}Q120 ${86 + i % 3 * 14} 240 128T480 ${112 + i % 2 * 12}V220H0Z" style="fill:${mix(back, 30)}"/><path d="M0 172Q160 150 300 168T480 164V220H0Z" style="fill:${mix(front, 52)}"/><g><rect x="${x}" y="${y}" width="${w}" height="${h + 4}" style="fill:${mix('--surface', 94, '--text')}"/><path d="M${x - 9} ${y + 2}L${x + 12} ${y - 30}H${x + w - 12}L${x + w + 9} ${y + 2}Z" style="fill:${mix(i % 2 ? '--c2' : '--text', 58)}"/><rect x="${x + w - 34}" y="${y - 42}" width="11" height="20" style="fill:${mix('--text', 58)}"/><rect x="${x + 12}" y="${y + 14}" width="15" height="15" style="fill:${mix('--c4', 55)}"/><rect x="${x + w - 28}" y="${y + 14}" width="15" height="15" style="fill:${mix('--c4', 55)}"/><rect x="${x + w / 2 - 8}" y="${y + h - 26}" width="16" height="30" style="fill:${mix('--c1', 60)}"/></g><path d="M${x + w + 34} 178V140" style="stroke:${mix('--text', 50)};stroke-width:5"/><circle cx="${x + w + 34}" cy="126" r="22" style="fill:${mix('--good', 62)}"/></svg>`; };
+
+let now = null, back = 0, way = 'grow', slow = false, run = null, timer = 0;
+const list = () => { const q = id('find').value.trim(), r = E.filter((e) => !e.gone && ui.matches(`${e.who} ${e.cottage} ${e.about}`, q)); id('cards').innerHTML = r.map((e) => `<li data-id="${e.id}"><a class="card" href="#${e.id}">${pic(e)}<div class="card__in"><h2><span class="who">${esc(e.who)}</span></h2><p>${esc(e.cottage)}, ${e.dates}</p><p>${esc(e.about)}</p><p class="foot"><span class="ui-status${e.done ? ' ui-status--done' : ''}">${e.done ? 'Answered' : 'New'}</span><b class="ui-num">${e.quote}</b></p></div></a></li>`).join(''); id('none').hidden = !!r.length; if (!r.length) { id('none').innerHTML = `<h3>No enquiry with “${esc(q)}”</h3><div class="ui-empty__actions"><button class="ui-btn" type="button" id="all">Show all ${E.length}</button></div>`; id('all').onclick = () => { id('find').value = ''; list(); id('find').focus(); }; } };
+const card = (e) => $(`[data-id="${e.id}"] .card`);
+const text = (e) => `${e.text.map((t) => `<p>${esc(t)}</p>`).join('')}`;
+/* The page shows at once what the card knew. The letter follows when it is there. */
+function page(e) {
+  const all = $$('#cards li').map((l) => l.dataset.id), i = all.indexOf(e.id), wait = !e.known;
+  id('page').innerHTML = `<nav aria-label="Enquiries"><button class="ui-btn ui-btn--ghost" type="button" data-back>${icon('arrow-left')}Enquiries</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-to="${all[i - 1] ?? ''}" data-ui-tip="Previous" data-ui-tip-side="bottom" data-ui-key="k"${i > 0 ? '' : ' disabled'}>${icon('chevron-left')}</button><span class="ui-small ui-muted ui-num">${i + 1} of ${all.length}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-to="${all[i + 1] ?? ''}" data-ui-tip="Next" data-ui-tip-side="bottom" data-ui-key="j"${i > -1 && i < all.length - 1 ? '' : ' disabled'}>${icon('chevron-right')}</button></nav>
+    <div class="sheet">${pic(e)}<div class="sheet__in"><div><h1 tabindex="-1"><span class="who">${esc(e.who)}</span></h1><p class="sub">${esc(e.cottage)}, ${e.dates}</p></div><dl class="facts"><div><dt>Party</dt><dd>${e.people}</dd></div><div><dt>Quote</dt><dd class="ui-num">${e.quote}</dd></div><div><dt>Asked</dt><dd>${e.at}</dd></div></dl>
+    <h2 class="ui-heading">${esc(e.about)}</h2><div class="letter" id="letter">${wait ? '<div class="load"><span class="ui-skel" style="width:88%"></span><span class="ui-skel" style="width:94%"></span><span class="ui-skel" style="width:52%"></span></div>' : text(e)}</div>
+    ${e.done ? `<p class="ui-status ui-status--done">You answered today</p>` : `<form id="reply"><div class="ui-field"><label class="ui-label" for="r">Reply to ${esc(e.who.split(' ')[0])}</label><textarea class="ui-textarea" id="r" rows="3">${esc(e.draft)}</textarea></div><div class="ui-row" style="margin-top:12px"><button class="ui-btn ui-btn--primary">Send reply</button></div></form>`}</div></div>`;
+  clearTimeout(timer); if (wait) timer = setTimeout(() => { e.known = true; if (now === e) { id('letter').innerHTML = text(e); ui.say('Letter loaded'); } }, slow ? 6000 : 700);
+  if (id('r')) id('r').oninput = (ev) => { e.draft = ev.target.value; };
+}
+/* Gives box, picture and name of one side the same three names; the browser draws the way between them. */
+const name = (el, on) => { if (!el) return; el.style.viewTransitionName = on ? 'box' : ''; $('.pic', el).style.viewTransitionName = on ? 'pic' : ''; $('.who', el).style.viewTransitionName = on ? 'who' : ''; $('.who', el).style.display = 'inline-block'; };
+function morph(from, change, to) {
+  run?.skipTransition(); $$('.card, .sheet').forEach((x) => name(x, false));
+  if (!document.startViewTransition || calm.matches || way === 'off' || !from) { change(); return; }
+  document.documentElement.dataset.move = way === 'slide' ? (now ? 'in' : 'out') : way; if (way !== 'grow') { run = document.startViewTransition(change); return; }
+  name(from, true);
+  const t = run = document.startViewTransition(() => { name(from, false); change(); name(to(), true); }); t.finished.finally(() => { if (run === t) run = null; name(to(), false); });
+}
+function show(e, how) {
+  const was = now; clearStill(); now = e;
+  const change = () => { if (!was) back = scrollY; page(e); id('list').hidden = true; id('page').hidden = false; scrollTo(0, 0); $('h1', id('page')).focus({ preventScroll: true }); };
+  if (!was && how !== 'still') morph(card(e), change, () => $('.sheet')); else change();
+  if (how !== 'pop' && how !== 'still') history[was ? 'replaceState' : 'pushState']({ id: e.id }, '', `#${e.id}`);
+}
+/* Back into its place in the list. After Next that is another card, so the list moves to that one first. */
+function shut() {
+  const e = now; if (!e) return; now = null; clearTimeout(timer);
+  morph($('.sheet'), () => { list(); id('page').hidden = true; id('list').hidden = false; scrollTo(0, back); const c = card(e); if (c) { const r = c.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight - 56) c.scrollIntoView({ block: 'center' }); c.focus({ preventScroll: true }); c.classList.add('is-last'); setTimeout(() => c.classList.remove('is-last'), 1600); } else { id('list-h').focus({ preventScroll: true }); if (e.gone) ui.toast(`${e.who} was answered by Idris and is off your list`, { kind: 'info' }); } }, () => card(e));
+}
+const goBack = () => { if (history.state?.id) history.back(); else shut(); };
+addEventListener('popstate', () => { const e = E.find((x) => `#${x.id}` === location.hash); e ? show(e, 'pop') : shut(); });
+id('cards').addEventListener('click', (ev) => { const c = ev.target.closest('.card'); if (!c || ev.metaKey || ev.ctrlKey || ev.shiftKey) return; ev.preventDefault(); show(E.find((e) => e.id === c.closest('li').dataset.id)); });
+id('page').addEventListener('click', (ev) => { if (ev.target.closest('[data-back]')) goBack(); const t = ev.target.closest('[data-to]')?.dataset.to; if (t) show(E.find((e) => e.id === t)); });
+id('page').addEventListener('submit', (ev) => { ev.preventDefault(); const e = now; if (!e.draft.trim()) return id('r').focus(); e.done = true; page(e); $('h1', id('page')).focus({ preventScroll: true }); ui.toast(`Sent to ${e.who.split(' ')[0]}`, { action: 'Undo', onAction() { e.done = false; if (now === e) page(e); else list(); } }); });
+document.addEventListener('keydown', (ev) => { if (ev.key !== 'Escape' || ev.defaultPrevented) return; if ($('.still')) return clearStill(); if (now) { ev.preventDefault(); goBack(); } });
+$('[data-home]').onclick = (ev) => { ev.preventDefault(); if (now) goBack(); }; id('find').oninput = list;
+id('ways').addEventListener('ui:change', (ev) => { way = ev.detail.value; });
+id('slow').onclick = (ev) => { const on = ev.currentTarget.getAttribute('aria-pressed') !== 'true'; ev.currentTarget.setAttribute('aria-pressed', on); document.documentElement.style.setProperty('--move', on ? '1800ms' : '320ms'); };
+/* The movement, stopped in the middle, to look at */
+function clearStill() { $('.still')?.remove(); document.body.classList.remove('is-still'); $('.is-from')?.classList.remove('is-from'); }
+function still() {
+  if (now) { now = null; list(); id('page').hidden = true; id('list').hidden = false; if (history.state?.id) history.replaceState(null, '', location.pathname + location.search); } clearStill(); scrollTo(0, 0);
+  const e = E[innerWidth > 860 ? 3 : 0], li = card(e).closest('li'), r = li.getBoundingClientRect(), W = Math.min(820, innerWidth - (innerWidth > 860 ? 64 : 0)), T = { x: (innerWidth - W) / 2, y: 110, w: W, h: 640 }, k = .5, at = (a, b) => a + (b - a) * k, b = document.createElement('button'); b.type = 'button'; b.className = 'still'; b.setAttribute('aria-label', `Stopped half way: ${e.who}. Press to go on`);
+  Object.assign(b.style, { left: `${at(r.left, T.x)}px`, top: `${at(r.top, T.y) + scrollY}px`, width: `${at(r.width, T.w)}px`, height: `${at(r.height, T.h)}px` }); b.innerHTML = `${pic(e)}<span><b>${esc(e.who)}</b><small>${esc(e.cottage)}, ${e.dates}</small></span>`; li.classList.add('is-from'); document.body.classList.add('is-still'); document.body.append(b); b.onclick = () => { clearStill(); show(e); };
+}
+id('half').onclick = still;
+document.addEventListener('ui:state', () => { const s = ui.state; slow = s === 'letter-on-its-way'; clearStill(); now = null; E.forEach((e) => { e.known = e.gone = false; }); list(); id('page').hidden = true; id('list').hidden = false;
+  /* the picture in the gallery cannot move, so it shows the middle of the way */
+  if (s === 'half-way' || (hf.preview && s === 'default')) still(); if (s === 'open') { E[3].known = true; show(E[3], 'still'); } if (slow) show(E[0], 'still'); if (s === 'taken-meanwhile') { E[1].known = true; show(E[1], 'still'); E[1].gone = true; id('letter').insertAdjacentHTML('beforebegin', `<div class="ui-alert ui-alert--info">${icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">Idris Pell has just answered this</p><p>It leaves the list when you go back.</p></div></div>`); id('reply').remove(); } if (s === 'nothing-found') { id('find').value = 'harbour view'; list(); } });
+</script>
+</body>
+</html>

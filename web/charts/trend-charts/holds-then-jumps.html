@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step line chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); }
+  .card { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .tools .ui-segment button { white-space: nowrap; }
+  .ui-legend li::before { width: 14px; height: 3px; border-radius: 2px; }
+  .plot { position: relative; height: 300px; border-radius: var(--r-sm); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .plot > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+  .is-open { stroke-dasharray: 2 5; } .ui-chart__dot.is-open { fill: var(--surface); stroke: var(--_s, var(--c1)); stroke-dasharray: none; }
+  .was { stroke-width: 1.5; } .cross { stroke: var(--text); shape-rendering: crispEdges; }
+  .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+  .ui-chart__tip { min-width: 184px; z-index: 3; } .ui-chart__tip p { margin: 2px 0 0; color: var(--text-muted); }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .numbers { --max: 520px; } .numbers .ui-table td, .numbers .ui-table th { white-space: nowrap; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .plot { height: 260px; } .numbers { --max: 520px; } }
+
+
+  /* this option */
+  .plot { height: 320px; } .step { fill: none; stroke: var(--c1); stroke-width: 2.5; stroke-linejoin: round; } .riser { stroke: var(--c1); stroke-width: 1.25; } .is-ahead { stroke-dasharray: 5 5; } .hold { fill: var(--wash-accent); } .is-seen { stroke-width: 5; } .limit { stroke: var(--text-muted); stroke-dasharray: 3 4; } .today { stroke: var(--text-muted); } .why { fill: var(--text-muted); font-weight: 400; }
+  @media (max-width: 640px) { .plot { height: 280px; } }
+</style>
+</head>
+<body>
+<main class="demo"><section class="card" aria-labelledby="t">
+  <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div><div class="tools"><span class="ui-segment" id="what" role="group" aria-label="Show"><button type="button" data-value="price" aria-pressed="true">Price</button><button type="button" data-value="stock" aria-pressed="false">Stock</button></span><span class="ui-segment" id="view" role="group" aria-label="Show as"><button type="button" data-value="chart" aria-pressed="true">Chart</button><button type="button" data-value="table" aria-pressed="false">Table</button></span></div></header>
+  <div class="plot" id="plot"><svg aria-hidden="true"></svg><div class="ui-chart__tip" hidden></div></div><div id="numbers" hidden></div>
+  <div class="head"><p class="foot" id="foot"></p><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="join" checked><span>Join the steps</span></label></div>
+</section></main>
+<script>
+  /* An online homewares shop. Net sales by day, 1 January 2024 to 28 December 2026, up to 2:40 pm on the last day.
+     Made by rule so that every option of this type adds up to the same numbers. */
+  const MON = ui.date.MONTHS, DAY1 = ui.date.fromIso('2024-01-01'), LAST = 1092; // LAST is today, still open
+  const dateOf = (i) => ui.date.addDays(DAY1, i), dayNo = (iso) => Math.round((Date.UTC(...iso.split('-').map((n, k) => (k === 1 ? n - 1 : +n))) - Date.UTC(2024, 0, 1)) / 864e5);
+  const CHANNELS = [['Online store', 1380, .17], ['Fitzroy shop', 880, -.03], ['Marketplaces', 330, .38], ['Trade customers', 350, .05], ['Phone orders', 150, -.22]];
+  const SEASON = [.88, .83, .9, .95, 1.02, .93, .9, .92, .97, 1.05, 1.34, 1.42], WEEK = [.92, 1.06, 1, .98, 1, 1.03, 1.01];
+  const daily = (() => {
+    let seed = 20261228; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const E = Object.fromEntries(['2026-05-04', '2026-06-09', '2026-06-11', '2026-07-20', '2026-07-27', '2026-09-01', '2026-10-12'].map((d) => [d, dayNo(d)]));
+    const out = CHANNELS.map(() => []), drift = CHANNELS.map(() => 0);
+    for (let i = 0; i <= LAST; i++) {
+      const d = dateOf(i), m = d.getMonth(), dd = d.getDate(), w = d.getDay(), t = i / 365, k = m + (dd - 15) / 30.4, a = Math.floor(k);
+      let s = SEASON[(a + 12) % 12] * (1 - k + a) + SEASON[(a + 13) % 12] * (k - a);
+      if (m === 11) s *= dd === 25 ? .06 : dd === 24 ? .7 : dd > 26 ? .72 : dd > 20 ? .95 : 1.04; if (m === 0 && dd < 4) s *= .7;
+      const friday = m === 10 && dd >= 23 && dd <= 30 ? (w === 5 ? 2.5 : 1.45) : 1;
+      CHANNELS.forEach(([, base, grow], c) => {
+        drift[c] = drift[c] * .93 + (rnd() - .5) * .05;
+        let v = base * (1 + grow) ** t * s * WEEK[w] * (1 + drift[c] + (rnd() - .5) * .22);
+        if (c < 3) v *= friday; if (c === 3) v *= w % 6 ? 1.4 : .05;
+        if (c === 0) { if (i >= E['2026-05-04']) v *= 1.15; if (i >= E['2026-06-09'] && i <= E['2026-06-11']) v *= .12; if (i >= E['2026-07-20'] && i < E['2026-07-27']) v *= 1.75; if (i >= E['2026-09-01'] && i < E['2026-10-12']) v *= .84; }
+        out[c].push(Math.round(i === LAST ? v * .6 : v));
+      });
+    }
+    return out;
+  })();
+  const total = daily[0].map((_, i) => daily.reduce((t, c) => t + c[i], 0));
+  const sum = (a, from = 0, to = a.length - 1) => { let t = 0; for (let i = from; i <= to; i++) t += a[i]; return t; };
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const dollars = (n) => `${n < 0 ? '−' : ''}$${Math.abs(Math.round(n)).toLocaleString('en-AU')}`, tick = (n) => (Math.abs(n) >= 1e6 ? `${n < 0 ? '−' : ''}$${Math.abs(n) / 1e6}m` : Math.abs(n) >= 1000 ? `${n < 0 ? '−' : ''}$${Math.abs(n) / 1000}k` : dollars(n));
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+  const short = (i, year) => { const d = dateOf(i); return `${d.getDate()} ${MON[d.getMonth()].slice(0, 3)}${year ? ` ${d.getFullYear()}` : ''}`; };
+  /* Round steps for the scale: 1, 2, 2.5 or 5 times a power of ten. */
+  function scale(hi, parts = 4) { const raw = Math.max(1, hi) / parts, m = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].find((k) => k * m >= raw * .82) * m; return { step, top: Math.ceil(hi / step - .001) * step }; }
+  const line = (p) => (p.length ? `M${p.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}` : '');
+  /* Reading a point: mouse, finger and arrow keys all go through here. */
+  function reader(el, { count, at, read, page = 3, start }) {
+    let i = null; const go = (v) => { if (v !== i) { i = v; read(i); } }, from = (e) => clamp(at(e.clientX - el.getBoundingClientRect().left), 0, count() - 1);
+    el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' && !e.target.closest('button')) go(from(e)); });
+    el.addEventListener('pointermove', (e) => { if (!e.target.closest('button')) go(from(e)); });
+    el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') go(null); });
+    document.addEventListener('pointerdown', (e) => { if (i !== null && !e.composedPath().includes(el)) go(null); }); // the path: drawing again has already replaced the line that was touched
+    el.addEventListener('focus', () => { if (el.matches(':focus-visible')) go(i ?? start?.() ?? count() - 1); });
+    el.addEventListener('blur', () => go(null));
+    el.addEventListener('keydown', (e) => {
+      if (e.target !== el) return; const k = i ?? count() - 1, to = { ArrowLeft: k - 1, ArrowDown: k - 1, ArrowRight: k + 1, ArrowUp: k + 1, PageDown: k - page, PageUp: k + page, Home: 0, End: count() - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); go(clamp(to, 0, count() - 1)); } else if (e.key === 'Escape' && i !== null) { e.preventDefault(); go(null); }
+    });
+    return { get i() { return i; }, go, again: () => read(i) };
+  }
+  function placeTip(tip, x, W, html) { tip.hidden = false; tip.innerHTML = html; tip.style.top = '4px'; const w = tip.offsetWidth; tip.style.left = `${clamp(x > W / 2 ? x - w - 12 : x + 12, 0, Math.max(0, W - w))}px`; }
+  /* Chart or table: the same numbers, one press apart. */
+  function table(box, head, rows, name) {
+    box.innerHTML = `<div class="ui-tablewrap ui-tablewrap--scroll numbers" tabindex="0" role="region" aria-label="${ui.escape(name)}"><table class="ui-table ui-table--compact ui-table--sticky"><thead><tr>${head.map((h, k) => `<th scope="col" class="${k ? 'is-num' : 'is-pin'}">${ui.escape(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, k) => (k ? `<td class="is-num">${c}</td>` : `<th scope="row" class="is-pin" style="font-weight:400">${ui.escape(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }
+  function views(show, first) {
+    const set = (v) => { $$('#view button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === v))); show(v); };
+    $$('#view button').forEach((b) => b.addEventListener('click', () => set(b.dataset.value))); set(first);
+  }
+
+  /* this option */
+  /* One product of the same shop. A hold lasts from one change to the day before the next. */
+  const TODAY = LAST, day = dayNo, holds = (list, end) => list.map(([d, v, why], i) => ({ from: d, to: (list[i + 1]?.[0] ?? end + 1) - 1, v, why }));
+  const PRICES = ui.state === 'never-changed' ? [[day('2026-01-01'), 149, 'Start price']] : [['2026-01-01', 139, 'Price since November 2025'], ['2026-02-09', 149, 'Supplier price went up'], ['2026-05-18', 129, 'Autumn sale'], ['2026-06-01', 149, 'Sale over'], ['2026-08-24', 159, 'Freight went up'], ['2026-11-27', 119, 'Black Friday weekend'], ['2026-12-01', 159, 'Sale over'], ['2027-01-18', 165, 'Planned, new supplier price']].map(([d, v, w]) => [day(d), v, w]);
+  const STOCKS = (() => { const out = [], from = day('2026-10-01'); let q = 88, seed = 7, wait = 0; for (let i = from; i <= TODAY; i++) { seed = (seed * 16807) % 2147483647; const busy = i >= day('2026-11-26') ? 9 : 4, sold = Math.min(q, Math.floor(seed / 2147483647 * busy)); let why = 'Sold'; let next = q - sold; if (next <= 20 && !wait) wait = 12; else if (wait && !--wait) { next += 84; why = 'Delivery of 84'; } if (i === from || next !== q) out.push([i, next, i === from ? 'Counted' : why]); q = next; } return out; })();
+  const SETS = { price: { name: 'Price', from: day('2026-01-01'), end: day('2027-01-31'), lo: 100, hi: 180, step: 20, list: PRICES, fmt: (v) => `$${v}` }, stock: { name: 'In stock', from: day('2026-10-01'), end: TODAY, lo: 0, hi: 120, step: 20, list: STOCKS, fmt: (v) => `${v}`, min: 20, max: 110 } };
+  let what = ui.state === 'stock' ? 'stock' : 'price', joined = true, seen = null, geo, H1; const plot = $('#plot'), svg = $('svg', plot), tip = $('.ui-chart__tip', plot), S = () => SETS[what], len = (h) => { const n = h.to - h.from + 1; return `${n} ${n === 1 ? 'day' : 'days'}`; }, span = (h) => (h.from === h.to ? short(h.from, true) : `${short(h.from, dateOf(h.from).getFullYear() !== dateOf(h.to).getFullYear())} to ${short(h.to, true)}`), now = () => H1.findIndex((h) => h.from <= TODAY && h.to >= TODAY), since = (h) => (h.from <= TODAY && h.to >= TODAY ? `since ${short(h.from, true)}` : h.from > TODAY ? `from ${short(h.from, true)}` : span(h));
+  function words() {
+    H1 = holds(S().list, S().end); const h = H1[now()], d = TODAY - h.from + 1;
+    $('#t').textContent = what === 'price' ? (H1.length === 1 ? `${S().fmt(h.v)}, not changed in 2026` : `${S().fmt(h.v)} since ${short(h.from)}, ${d} days`) : `${h.v} in stock${h.v <= S().min ? ', time to reorder' : ''}`; $('#sub').textContent = what === 'price' ? 'Price of the linen quilt cover, queen size, 2026 and January 2027' : 'Stock of the linen quilt cover, queen size, 1 October to 28 December 2026';
+    $('#foot').textContent = what === 'price' ? 'The scale starts at $100. Dashed: not reached yet.' : 'Stock at the end of each day. A step up is a delivery.'; plot.setAttribute('aria-valuemax', H1.length); plot.setAttribute('aria-label', `${S().name}, one stop for each time it stayed the same`);
+    table($('#numbers'), ['From', 'To', 'For', S().name, 'Change'], [...H1].reverse().map((h, k) => { const p = H1[H1.length - 2 - k]; return [short(h.from, true), k === 0 ? (what === 'price' ? 'No end set' : 'Today') : short(h.to, true), k || what === 'stock' ? len(h) : '–', S().fmt(h.v), p ? `${h.v > p.v ? '+' : '−'}${S().fmt(Math.abs(h.v - p.v))}` : '–']; }), `${S().name}, every change`);
+  }
+  function draw() {
+    const W = plot.clientWidth, H = plot.clientHeight, o = S(); if (!W) return; const L = 48, R = 8, B = 28, T = 24, n = o.end - o.from + 1, x = (d) => L + (W - L - R) * (d - o.from) / n, y = (v) => T + (H - T - B) * (1 - (v - o.lo) / (o.hi - o.lo)); geo = { d: (px) => o.from + Math.floor((px - L) / (W - L - R) * n) }; let s = '';
+    if (seen !== null) { const h = H1[seen]; s += `<rect class="hold" x="${x(h.from)}" y="${T}" width="${Math.max(3, x(h.to + 1) - x(h.from))}" height="${H - T - B}"/>`; }
+    for (let v = o.lo; v <= o.hi; v += o.step) s += `<line class="${v ? 'ui-chart__grid' : 'ui-chart__base'}" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ui-chart__tick" x="${L - 10}" y="${y(v) + 4}" text-anchor="end">${o.fmt(v)}</text>`;
+    let skip = -99; for (let i = o.from; i <= o.end; i++) { const d = dateOf(i); if (d.getDate() !== 1 || x(i) - skip < 44 || x(i) > W - 34) continue; skip = x(i); s += `<text class="ui-chart__tick" x="${x(i)}" y="${H - 6}">${MON[d.getMonth()].slice(0, 3)}</text>`; }
+    if (o.min) s += [[o.max, `Shelf holds ${o.max}`], [o.min, `Reorder at ${o.min}`]].map(([v, t]) => `<line class="limit" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ui-chart__tick halo" x="${L + 6}" y="${y(v) - 6}">${t}</text>`).join('');
+    if (o.end > TODAY) { const X = x(TODAY + 1); s += `<line class="today" x1="${X}" x2="${X}" y1="${T}" y2="${H - B}"/><text class="ui-chart__tick" x="${X}" y="${T - 10}" text-anchor="middle">Today</text>`; }
+    H1.forEach((h, i) => { const a = x(h.from), b = x(h.to + 1), Y = y(h.v), cut = x(TODAY + 1), c = i === seen ? ' is-seen' : '', p = H1[i - 1]; if (joined && p) s += `<line class="riser${h.from > TODAY ? ' is-ahead' : ''}" x1="${a}" x2="${a}" y1="${y(p.v)}" y2="${Y}"/>`; if (a < cut) s += `<path class="step${c}" d="M${a} ${Y}H${Math.min(b, cut)}"/>`; if (b > cut + .5) s += `<path class="step is-ahead${c}" d="M${Math.max(a, cut)} ${Y}H${b}"/>`; });
+    if (what === 'price') H1.forEach((h, i) => { const a = x(h.from), late = h.from <= TODAY && h.to >= TODAY && o.end > TODAY, b = late ? x(TODAY + 1) : x(h.to + 1), last = i && i === H1.length - 1, low = H1[i - 1]?.v > h.v && H1[i + 1]?.v > h.v, mid = (a + b) / 2; if (b - a > (late ? 40 : 28) || low || last) s += `<text class="ui-chart__label halo" x="${clamp(mid, L + 16, W - R - 16)}" y="${low ? y(h.v) + 20 : y(h.v) - 9}" text-anchor="middle">${o.fmt(h.v)}</text>`; });
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s; const k = seen ?? now(), h = H1[k]; plot.setAttribute('aria-valuenow', k + 1); plot.setAttribute('aria-valuetext', `${o.fmt(h.v)}, ${since(h)}. ${h.why}`);
+    if (seen === null) { tip.hidden = true; return; } const p = H1[seen - 1], open = h.to >= TODAY; placeTip(tip, clamp((x(h.from) + x(h.to + 1)) / 2, 0, W), W, `<b>${since(h)[0].toUpperCase()}${since(h).slice(1)}</b><div class="ui-s1">${o.name}<b>${o.fmt(h.v)}</b></div>${open ? h.from > TODAY ? '' : `<div>So far<b>${len({ from: h.from, to: TODAY })}</b></div>` : `<div>Held for<b>${len(h)}</b></div>`}${p ? `<div>Before<b>${o.fmt(p.v)}</b></div>` : ''}<p>${h.why}</p>`);
+  }
+  /* The pointer finds the hold under it. A hold of a few days is thin, so it catches 12 px on each side of its middle. */
+  const find = (px) => { const o = S(), k = (plot.clientWidth - 56) / (o.end - o.from + 1), d = clamp(geo.d(px), o.from, o.end), thin = what === 'price' ? H1.findIndex((h) => (h.to - h.from + 1) * k < 24 && Math.abs(48 + ((h.from + h.to + 1) / 2 - o.from) * k - px) <= 12) : -1; return thin >= 0 ? thin : H1.findIndex((h) => h.from <= d && h.to >= d); };
+  Object.entries({ role: 'slider', tabindex: 0, 'aria-valuemin': 1 }).forEach(([k, v]) => plot.setAttribute(k, v));
+  const point = reader(plot, { count: () => H1.length, at: find, read: (i) => { seen = i; draw(); }, start: now });
+  $('#what').addEventListener('ui:change', (e) => { what = e.detail.value; point.go(null); words(); draw(); }); $('#join').addEventListener('change', (e) => { joined = e.target.checked; draw(); });
+  if (ui.state === 'flat-parts-only') { joined = false; $('#join').checked = false; } $$('#what button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === what)); words();
+  views((v) => { const c = v === 'chart'; plot.hidden = !c; $('#join').closest('label').hidden = !c; $('#numbers').hidden = c; draw(); }, ui.state === 'table' ? 'table' : 'chart'); new ResizeObserver(draw).observe(plot); if (ui.state === 'hold-read') point.go(4);
+</script>
+</body>
+</html>

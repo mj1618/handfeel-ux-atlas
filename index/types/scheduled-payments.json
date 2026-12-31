@@ -4,7 +4,7 @@
  "section": "accounting",
  "usefulness": 37,
  "job": "See what leaves the account next, stop or move it, and choose who gets paid.",
- "summary": "Upcoming payments as a list, a calendar or by type, and three ways to pick or add a payee.",
+ "summary": "Upcoming payments as list, calendar or by type, subscriptions found for you, and three ways to pick a payee.",
  "aka": [
   "standing orders list",
   "standing orders and direct debits",
@@ -23,7 +23,12 @@
   "recipient list",
   "beneficiaries",
   "add payee",
-  "confirmation of payee"
+  "confirmation of payee",
+  "subscription tracker",
+  "subscription manager",
+  "subscriptions finder",
+  "recurring charges",
+  "cancel subscriptions"
  ],
  "tags": [
   "money",
@@ -61,6 +66,11 @@
    "if": "Somebody is paid for the first time",
    "use": "new-payee-form",
    "because": "The name is checked with the bank before the money can go wrong."
+  },
+  {
+   "if": "People have lost track of what they pay for every month",
+   "use": "subscriptions-found",
+   "because": "It finds them in past payments, shows the yearly cost and leads to cancelling."
   }
  ],
  "compare": {
@@ -120,6 +130,14 @@
     "Money to a wrong account",
     "Good: one column",
     "High: bank name check"
+   ],
+   "subscriptions-found": [
+    "Find and cancel",
+    "What subscriptions cost a year",
+    "About 30 subscriptions",
+    "Paying for forgotten things",
+    "Good: one column",
+    "High: finding charges, cancelling"
    ]
   }
  },
@@ -142,7 +160,9 @@
   "The list has no word about the balance, so running short is a surprise",
   "Two payees with nearly the same name and no account number beside them",
   "The name check is a green tick for \"could not check\"",
-  "The recent list changes order while somebody is about to press"
+  "The recent list changes order while somebody is about to press",
+  "A list of subscriptions that ends at the list. Say how to cancel each one, and watch if they charge again.",
+  "Calling every repeated payment a subscription. Let people take one off the list."
  ],
  "usedIn": [
   "banking-screen",
@@ -218,9 +238,137 @@
    "howUsed": "Why a calendar shows two large bills in one week that a list hides",
    "accessed": "2026-12-31",
    "verified": true
+  },
+  {
+   "title": "Copilot Money",
+   "url": "https://copilot.money/",
+   "publisher": "Copilot Money",
+   "howUsed": "Finds recurring payments in bank data and shows them beside the budget.",
+   "accessed": "2026-12-31",
+   "verified": true
   }
  ],
  "variants": [
+  {
+   "id": "subscriptions-found",
+   "name": "Subscriptions found for you",
+   "usefulness": 41,
+   "idea": "Regular charges picked out of past payments, with the yearly cost, price rises and a way to cancel.",
+   "bestFor": "Bank and budgeting apps that see a year of payments, and firms that look at what software costs them.",
+   "avoidWhen": "You only have a few weeks of payments, or only know what people set up themselves.",
+   "tradeoffs": {
+    "gains": [
+     "Finds what people have forgotten, without typing anything",
+     "The yearly sum makes a small monthly price real",
+     "Price rises and ended trials come first"
+    ],
+    "costs": [
+     "Some finds are wrong, and yearly charges are found late",
+     "Cancelling differs for every company",
+     "Needs access to about a year of payments"
+    ]
+   },
+   "seenIn": [
+    "Rocket Money",
+    "Copilot Money"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "What all subscriptions cost, in large figures, with how far back it looked; a month or a year",
+     "“Look at these first”: ended trials, price rises and yearly renewals, each with its reason",
+     "“Other subscriptions” and “Bills”, each group with its sum",
+     "Row: name, price and next charge, yearly cost, Cancel. Bills have no Cancel",
+     "“Cancelled”, with what is saved, after the first one",
+     "“Add one that is missing”"
+    ],
+    "flow": [
+     "Read the yearly sum",
+     "Look at the first group: why it is there stands in the row",
+     "Press a name to see 12 months of charges",
+     "Press Cancel. Either the app writes to the company for you, or it lists the steps and opens the page of the company",
+     "The row moves to “Cancelled” and the sum goes down. If they charge again, the app says so"
+    ],
+    "behaviour": [
+     "A charge counts after it came twice at about the same distance, or once with a trial or a yearly renewal before it",
+     "Order: most expensive a year first, in every group",
+     "Sums that vary say “about” and use the last 12 months",
+     "Bills (energy, insurance, phone) are kept apart and are not in the large figure",
+     "For you: the message can be read before it goes. Notice periods and the last payment are named",
+     "On their page only: steps first, then “I have cancelled”. Blocking the card is offered as the last way, with the warning that the contract goes on",
+     "Undo right after cancelling, and on the row while the company has not answered",
+     "“Not a subscription” takes a wrong find off the list for good, with Undo"
+    ],
+    "states": [
+     "Default: six subscriptions and three bills",
+     "Charges open: 12 months as bars, next charge, a reminder",
+     "Cancel for you",
+     "Cancel on their page",
+     "Cancelled: two of them, waiting or watched",
+     "Still looking: how many payments are read",
+     "None found: how far back it looked"
+    ],
+    "keyboard": [
+     "Tab: month or year, then name and Cancel of each row",
+     "Enter on a name: its charges",
+     "Escape: close, back to the row",
+     "In the cancel dialog the focus is on “Keep it”"
+    ],
+    "phone": "One column. Cancel stands below the name, the cost at the right. Dialogs come up from the bottom.",
+    "a11y": [
+     "Cancel is named with the company",
+     "The bars have a text: how many charges, from and to",
+     "The new sum is a status",
+     "The reason is text, not only a colour"
+    ],
+    "copy": [
+     "“6 subscriptions cost you a year”",
+     "“Went up from $13.99 in October”, “Free trial ended”",
+     "“They ask for 30 days’ notice, so $64.00 on 31 December still goes out.”",
+     "“Waiting for their yes”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same list; a message three days before a trial ends or a yearly charge"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "Once a year: everything you pay for, with a link to cancel each"
+    }
+   ],
+   "alternatives": [
+    "by-type",
+    "upcoming-payments-list",
+    "transaction-history-pages"
+   ],
+   "states": [
+    "default",
+    "charges-open",
+    "cancel-for-you",
+    "cancel-on-their-page",
+    "cancelled",
+    "still-looking",
+    "none-found"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "banking",
+    "accounting"
+   ],
+   "linkedFrom": [],
+   "path": "web/accounting/scheduled-payments/subscriptions-found.html",
+   "preview": "web/accounting/scheduled-payments/previews/subscriptions-found.jpg",
+   "previewSize": [
+    1200,
+    900
+   ],
+   "previewPhone": "web/accounting/scheduled-payments/previews/subscriptions-found-phone.jpg"
+  },
   {
    "origin": "sourced",
    "width": "full",
@@ -339,6 +487,10 @@
     "empty"
    ],
    "linkedFrom": [
+    {
+     "ref": "scheduled-payments/subscriptions-found",
+     "as": "alternative"
+    },
     {
      "ref": "scheduled-payments/by-type",
      "as": "alternative"
@@ -568,7 +720,12 @@
     "no-direct-debits",
     "stopped-ones"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "scheduled-payments/subscriptions-found",
+     "as": "alternative"
+    }
+   ],
    "path": "web/accounting/scheduled-payments/by-type.html",
    "preview": "web/accounting/scheduled-payments/previews/by-type.jpg",
    "previewSize": [

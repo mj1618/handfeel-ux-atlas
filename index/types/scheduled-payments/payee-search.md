@@ -3,7 +3,7 @@
 
 Type a name, an account number or what it was for. The list narrows, or offers to add them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long lists: businesses, landlords, families with years of saved payees

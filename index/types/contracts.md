@@ -4,7 +4,7 @@
 Know what was agreed, with whom and when it ends.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: agreements, agreement document, contract management, contract repository, CLM, contract register, renewals, service agreements.
+7 options, most useful first. Usefulness 39 of 100, which is how likely a normal product needs this. Also called: agreements, agreement document, contract management, contract repository, CLM, contract register, renewals, service agreements, contract editor, clause library, contract builder, contract template, contract drafting, contract authoring, fallback clauses, contract obligation tracker, obligation tracker, obligation management, key dates, contract key dates, contract compliance, deliverables.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If contracts renew by themselves and people forget to stop them: **Contract renewal queue** (`contract-renewal-queue`). It asks for one decision at a time and says what happens if nobody answers.
 - If you plan a year and want to see which contracts end together: **Contract timeline** (`contract-timeline`). Bars on one calendar show gaps and clusters that a list of dates hides.
 - If contracts are changed by amendments while they run: **Contract with amendments** (`contract-with-amendments`). It shows the terms that apply today and which document set each of them.
+- If you write similar contracts and the words must stay approved: **Contract editor with clause library** (`built-from-clauses`). Clauses come from a library, and whatever differs is marked and approved before sending.
+- If contracts ask for reports, certificates or notices during the year: **Contract obligations list** (`duties-and-dates`). Each duty has a date, a person and the sentence that proves it.
 
 ## Compare
 
@@ -22,7 +24,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Contracts list | Which contracts do we have? | Search or the next date | Dozens | Yes, in the drawer | Good: cards | Low |
 | Contract page | What exactly was agreed? | One contract | One | Yes, at the top | Good for reading | Medium: text and anchors |
 | Contract renewal queue | Renew it or end it? | The soonest last day | One, with the queue beside it | Yes, that is its job | Very good | Medium: notice and reminders |
+| Contract editor with clause library | What should it say? | Approved clauses | One, being written | No, it is before signing | Fair: fill in and approve | High: library, blanks, compare |
 | Contract timeline | What ends when? | A calendar | About 30 | Yes, in the drawer | Works, a computer is better | Medium: drawing bars |
+| Contract obligations list | Who must do what? | What is late | All, as duties | Yes, tick it done | Good: list, then sentence | Medium, plus reading the texts |
 | Contract with amendments | What applies today? | Today, or an earlier date | One | No, it is for reading | Good | High: terms kept as data |
 
 ## Options
@@ -42,12 +46,22 @@ One contract to read: next date on top, clauses in the middle, parties and signa
 Contracts that need an answer, one at a time: let it renew, ask for new terms or end it. Best for: Teams with contracts that renew by themselves, looked at once a week or month. Avoid when: Only a few contracts end each year. A reminder and the list are enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/contract-renewal-queue.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/contracts/previews/contract-renewal-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/contracts/previews/contract-renewal-queue-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/contracts/contract-renewal-queue.html)
 
-### 4. Contract timeline (`contract-timeline`)
+### 4. Contract editor with clause library (`built-from-clauses`)
+
+Put a contract together from approved clauses, fill in the blanks and see what differs. Best for: Teams that write the same kinds of contracts often, with a few changes per customer. Avoid when: Every contract is new, or the other side sends theirs. Then a text editor with tracked changes fits better.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/built-from-clauses.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/contracts/previews/built-from-clauses.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/contracts/previews/built-from-clauses-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/contracts/built-from-clauses.html)
+
+### 5. Contract timeline (`contract-timeline`)
 
 Contracts as bars on a calendar, with a mark on the last day to give notice. Best for: Planning a year: seeing which contracts end together and how much money that is. Avoid when: There are more than about 30 contracts, or people want to find one by name.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/contract-timeline.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/contracts/previews/contract-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/contracts/previews/contract-timeline-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/contracts/contract-timeline.html)
 
-### 5. Contract with amendments (`contract-with-amendments`)
+### 6. Contract obligations list (`duties-and-dates`)
+
+What each side has promised and by when, each with the sentence it comes from. Best for: Contracts with reports, certificates, price notices and services due through the year. Avoid when: Contracts only run and end. The renewal queue covers that.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/duties-and-dates.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/contracts/previews/duties-and-dates.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/contracts/previews/duties-and-dates-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/contracts/duties-and-dates.html)
+
+### 7. Contract with amendments (`contract-with-amendments`)
 
 The terms that apply today, each with the document that set it. Pick a date to go back. Best for: Long contracts whose price, scope or hours are changed while they run. Avoid when: Contracts are replaced by new ones and never amended.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/contract-with-amendments.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/contracts/previews/contract-with-amendments.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/contracts/previews/contract-with-amendments-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/contracts/contract-with-amendments.html)
@@ -63,6 +77,8 @@ The terms that apply today, each with the document that set it. Pick a date to g
 - The first contract open beside three amendments, so people quote a price that no longer applies.
 - Saying signed when it was only sent or opened.
 - Contracts of people who left the company without anybody to look after them.
+- A changed clause that looks like the standard. Mark it, show the difference and let somebody approve it.
+- Duties read by software and trusted at once. A person checks each against its sentence first.
 
 ## Often used with it
 

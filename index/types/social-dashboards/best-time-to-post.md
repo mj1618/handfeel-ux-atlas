@@ -73,6 +73,6 @@ Days across, hours down, so every field is wide enough for a finger. The best th
 
 ## Also consider
 
-- [Heat map by hour and weekday](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/hour-weekday-heatmap.md) in Heat maps, scatter plots and histograms: Seven rows of 24 hours, darker for more; press a cell for the orders behind it.
+- [Heat map by hour and weekday](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/hour-weekday-heatmap.md) in Heat maps, scatter plots, histograms and risk matrix: Seven rows of 24 hours, darker for more; press a cell for the orders behind it.
 - [Post queue with fixed times](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/post-queue.md) in Post and broadcast composers: Set the times once; every new post takes the next free one.
 - [Social media calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/social-media-calendar.md) in Post and broadcast composers: Weeks or months of posts, one row per network; drag a post to another day.

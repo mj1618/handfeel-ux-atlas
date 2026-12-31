@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes from an AI reader</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the writing field: the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .stage { box-sizing: border-box; max-width: 768px; margin: 0 auto; padding: 40px 24px; }
+  .wf { border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); }
+  .wf:has(> .wf__text > textarea:focus) { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .wf__text { position: relative; min-width: 0; }
+  .wf__text > textarea, .wf__back { display: block; box-sizing: border-box; width: 100%; margin: 0; padding: 16px 20px; border: 0; font: inherit; font-size: var(--fs-16); line-height: 27px; letter-spacing: normal; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .wf__text > textarea { position: absolute; inset: 0; height: 100%; resize: none; overflow: hidden; outline: 0; border-radius: 12px; background: none; color: var(--text); }
+  .wf__text > textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .wf__back { min-height: var(--min, 140px); color: transparent; }
+  .wf__back mark { padding: 3px 0; margin: 0; border-radius: 3px; font: inherit; color: transparent; background: none; box-shadow: none; text-decoration: none; }
+  .wf__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 48px; box-sizing: border-box; padding: 7px 8px; border-top: 1px solid var(--line); }
+  .wf__foot p { margin: 0; min-width: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .wf__foot > p:first-child, .wf__foot > [hidden] + p { padding-left: 12px; } .wf__foot .is-end { margin-left: auto; }
+  .steps { display: inline-flex; align-items: center; gap: 0; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .steps[hidden] { display: none; }
+  /* a panel that stands under the words it is about; on a phone it stands at the bottom edge */
+  .float { position: absolute; z-index: 4; box-sizing: border-box; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .float[hidden] { display: none; }
+  @media (max-width: 640px) {
+    .float { position: fixed; inset: auto 8px 8px !important; width: auto !important; max-height: 60vh; overflow: auto; }
+    .stage:has(.float:not([hidden])) { padding-bottom: 60vh; }
+  }
+  @media (pointer: coarse), (max-width: 640px) { .wf__foot .ui-kbd { display: none; } }
+  @media (max-width: 640px) { .stage { padding: 20px 16px; } .wf__text > textarea, .wf__back { padding: 14px 16px; line-height: 26px; } }
+  /* ---- this option ---- */
+  .stage { max-width: 1120px; } .cols { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 32px; align-items: start; } .left { display: grid; gap: 12px; min-width: 0; }
+  .wf__back mark.is-note { background: color-mix(in oklab, var(--warn) 20%, var(--surface)); } .wf__back mark.is-on { background: color-mix(in oklab, var(--warn) 42%, var(--surface)); }
+  .side { min-width: 0; } .side > header { display: flex; align-items: center; gap: 8px; min-height: 28px; } .side h2 { margin: 0 auto 0 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .side h2:focus { outline: 0; }
+  .who { display: flex; align-items: center; gap: 8px; margin-top: 6px; } .who > .ui-btn:first-child { flex: 1; min-width: 0; justify-content: flex-start; } .who > .ui-btn:first-child > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; } .who > .ui-btn:first-child .ui-icon:last-child { margin-left: auto; }
+  .notes { display: grid; margin: 12px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .note { display: grid; gap: 6px; padding: 14px 12px 12px; border-bottom: 1px solid var(--line); scroll-margin: 80px; } .note.is-on { background: color-mix(in oklab, var(--warn) 9%, var(--surface)); } .note p { margin: 0; line-height: 20px; text-wrap: pretty; overflow-wrap: anywhere; }
+  .note .q { border: 0; padding: 0; background: none; font: inherit; color: var(--text-muted); text-align: left; cursor: pointer; font-size: var(--fs-13); line-height: 20px; min-height: 24px; } .note .q:hover { color: var(--text); text-decoration: underline; } .note .next { display: grid; grid-template-columns: 16px 1fr; gap: 8px; font-weight: var(--fw-medium); } .note .next .ui-icon { margin-top: 2px; color: var(--text-muted); } .note > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; }
+  .note.is-shut { padding-block: 8px; } .note.is-shut > p { color: var(--text-muted); } .line { display: flex; align-items: center; gap: 8px; } .line span { flex: 1; min-width: 0; }
+  .sum { margin: 12px 0 0; line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .load { display: grid; gap: 12px; margin-top: 20px; } .load p { margin: 0; color: var(--text-muted); }
+  .dock { display: none; }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 20px; } .who { flex-wrap: wrap; } .who > .ui-btn:first-child { flex: 1 1 200px; }
+    .dock:not([hidden]) { position: fixed; z-index: 4; inset: auto 8px 8px; display: grid; gap: 10px; padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .dock p { margin: 0; line-height: 20px; } .dock .ui-btn { justify-self: start; } .note button.q { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main>
+<!-- handfeel:component:start -->
+<div class="stage"><div class="cols">
+  <div class="left"><div class="ui-field"><label class="ui-label" for="text">Description <span class="ui-label__hint">Flat 5, 14 Alder Street</span></label>
+    <div class="wf"><div class="wf__text"><div class="wf__back" id="back" aria-hidden="true"></div><textarea id="text" spellcheck="true"></textarea></div><div class="wf__foot"><p id="count"></p><p class="is-end">The AI never changes your text</p></div></div></div></div>
+  <aside class="side" aria-label="Notes from an AI reader"><header><h2 id="h" tabindex="-1">Who should read it?</h2></header>
+    <div class="who"><button class="ui-btn" type="button" id="pick" data-ui-menu="readers"><i data-ui-icon="user"></i><span id="pick-n"></span><i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn ui-btn--primary" type="button" id="read">Read it</button></div><div id="out"></div></aside>
+</div></div>
+<div class="dock" id="dock" hidden></div>
+<!-- handfeel:component:end -->
+</main>
+<div class="ui-menu ui-menu--sheet" id="readers" popover aria-label="Reader"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="own" aria-labelledby="own-t"><button class="ui-sheet__grip" type="button"></button><form id="own-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="own-t">Describe your reader</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="own-i">Who reads it, and what do they watch for?</label><textarea class="ui-textarea" id="own-i" rows="3" autofocus aria-describedby="own-e">Somebody in a wheelchair, who wants to know if they can get in</textarea><p class="ui-error" id="own-e" hidden>Say in a few words who reads it</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Read it like this</button></div></form></dialog>
+<script>
+/* ---- the writing field: a real text area, with a copy of its words behind it that carries the marks. Your typing and its undo are never touched. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const text = $('#text'), back = $('#back');
+let marks = []; // [{ from, to, cls, id }]
+function paint() {
+  const t = text.value; let at = 0, h = '';
+  for (const m of [...marks].sort((a, b) => a.from - b.from)) { if (m.from < at || m.to > t.length || m.from >= m.to) continue; h += `${esc(t.slice(at, m.from))}<mark class="${m.cls}" data-m="${m.id ?? ''}">${esc(t.slice(m.from, m.to))}</mark>`; at = m.to; }
+  back.innerHTML = `${h}${esc(t.slice(at))}\u200b`;
+}
+/* Puts words in as if they were typed, so one undo takes them out again. */
+let byMe = false;
+function put(from, to, words) {
+  byMe = true; text.focus({ preventScroll: true }); text.setSelectionRange(from, to);
+  if (!document.execCommand(words ? 'insertText' : 'delete', false, words)) { text.setRangeText(words, from, to, 'end'); text.dispatchEvent(new Event('input', { bubbles: true })); }
+  byMe = false;
+}
+const words = (s) => (s.match(/\S+/g) ?? []).length;
+/* Stands the panel under the marked words, and on a phone brings the words above it. */
+function seat(el, id, wide) {
+  const parts = $$(`mark[data-m="${id}"]`, back).flatMap((m) => [...m.getClientRects()]); if (!parts.length) return;
+  const box = back.getBoundingClientRect(), last = parts.at(-1), left = Math.min(...parts.map((p) => p.left)) - box.left;
+  el.style.top = `${last.bottom - box.top + 6}px`; el.style.width = wide ? `${box.width - 24}px` : ''; el.style.left = wide ? '12px' : `${Math.max(8, Math.min(left - 8, box.width - el.offsetWidth - 8))}px`;
+  if (innerWidth <= 640) { const top = parts[0].top, room = innerHeight - el.offsetHeight - 24; if (last.bottom > room || top < 0) scrollBy({ top: top - 72 }); }
+}
+
+/* ---- this option: the AI reads the whole text as somebody and says what that person thinks. It never writes in the field. ---- */
+const id = (s) => document.getElementById(s), narrow = matchMedia('(max-width: 860px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+const DRAFT = 'This flat has a lot of charm. It is on the second floor of a quiet brick building, and the living room gets sun for most of the day.\n\nThe kitchen was renovated in 2021, with space for a small table. Both bedrooms have built-in wardrobes. There is a balcony over the garden.\n\nTrams stop at the corner, and the shops on Harrow Road are close. Viewings are on Thursdays from 4 pm.';
+/* Each note: the words it is about (none: the whole text), what this reader thinks, and one step to take. gone: what is missing, until the text says it. */
+const READERS = {
+  rent: ['Somebody looking for a flat', 'Wants to know quickly if it is worth a visit', 'I would go and see it. The sun and the quiet building speak for it.', [['', 'I read to the end and still do not know the rent.', 'Put the rent and the first day in the first two sentences', /\$\s?\d{3}/], ['has a lot of charm', 'Every advert says this. I cannot picture anything.', 'Name one thing people see when they come in'], ['are close', 'Two minutes or twenty?', 'Give the walk in minutes'], ['on Thursdays from 4 pm', 'I work then, so I would give up here.', 'Say whom to write to for another day']]],
+  child: ['A parent with a small child', 'Looks for safety, noise and space', 'A quiet house and a garden. That is what we look for.', [['second floor', 'With a pram this decides everything for me.', 'Say if there is a lift'], ['balcony over the garden', 'How high is the railing? And may children play down there?', 'Say who can use the garden'], ['Trams stop at the corner', 'Good for school, but do we hear them at night?', 'Say which side the bedrooms are on']]],
+  edit: ['An editor: order and flow', 'Looks at the whole, not at spelling', 'Short sentences and no empty words after the first one. Keep that.', [['has a lot of charm', 'The first sentence is the weakest one. The sun is your best fact.', 'Start with the living room'], ['There is a balcony over the garden', 'It comes last in a paragraph about rooms, and is easily missed.', 'Move it next to the living room'], ['Viewings are on Thursdays from 4 pm', 'The step to take is hidden behind the trams.', 'Give it a line of its own']]],
+  lines: ['A careful reader: sentence by sentence', 'Stops where the words are vague or say it twice', 'Easy to read aloud. Three places made me stop.', [['a lot of charm', 'Vague.', 'Use a fact instead'], ['for most of the day', 'Morning or afternoon? It matters for a living room.', 'Say from when to when'], ['small table', 'For two or for four?', 'Say how many people can sit there']]],
+};
+const OWN = (w) => [w, 'Your own reader', /wheel|stair|walk|step/i.test(w) ? 'The building sounds right, but I cannot tell if I get in.' : 'I read it with that in mind.', /wheel|stair|walk|step/i.test(w) ? [['second floor', 'Without a lift I can stop reading.', 'Say if there is a lift, and how wide it is'], ['balcony', 'Is there a step at the door?', 'Say if it is level'], ['', 'Nothing about the way in from the street.', 'Say how many steps there are at the front door', /front door|steps?\b/i]] : [['has a lot of charm', 'This tells me nothing about what I look for.', 'Say in one sentence why it suits this reader']]];
+let who = 'rent', notes = [], on = null, timer = 0, readAs = '';
+const R = () => READERS[who], find = (n) => (n.q ? text.value.indexOf(n.q) : -1), open = () => notes.filter((n) => !n.shut);
+function mark() { marks = open().filter((n) => find(n) >= 0).map((n) => ({ from: find(n), to: find(n) + n.q.length, cls: `is-note${on === n.k ? ' is-on' : ''}`, id: n.k })); paint(); id('count').textContent = `${words(text.value)} words`; }
+const state = (n) => (n.shut ? '' : n.q ? (find(n) < 0 ? 'changed' : '') : n.gone?.test(text.value) ? 'changed' : '');
+function row(n) {
+  const s = state(n), q = n.q ? `“${esc(n.q)}”` : 'About the whole text';
+  if (n.shut) return `<li class="note is-shut" data-k="${n.k}"><p class="line">${icon(n.shut === 'done' ? 'check' : 'x', 'sm')}<span>${n.shut === 'done' ? 'Done' : 'Ignored'}: ${esc(n.next)}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-do="back">Undo</button></p></li>`;
+  return `<li class="note${on === n.k ? ' is-on' : ''}" data-k="${n.k}">${n.q && !s ? `<button class="q" type="button" data-do="go" aria-label="Show in the text: ${esc(n.q)}">${q}</button>` : `<span class="q" style="cursor:default;text-decoration:none">${q}</span>`}<p>${esc(n.say)}</p><p class="next">${icon('arrow-right', 'sm')}<span>${esc(n.next)}</span></p><div>${s ? '<span class="ui-small ui-muted" style="flex:1 1 100%">You have changed this part. Is it settled?</span>' : ''}${n.q && !s ? '<button class="ui-btn ui-btn--sm" type="button" data-do="write">Work on it</button>' : ''}<button class="ui-btn ui-btn--sm" type="button" data-do="done">Done</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-do="skip">Ignore</button></div></li>`;
+}
+function draw() { mark(); const n = open().length; id('h').textContent = n ? `${n} ${n === 1 ? 'note' : 'notes'} on your text` : 'No notes left'; id('out').innerHTML = `<p class="sum">${esc(readAs[2])}</p><ol class="notes">${notes.map(row).join('')}</ol>${n ? '' : '<p class="sum">You have been through all of them. Let somebody else read it, or publish.</p>'}`; id('read').textContent = 'Read again'; id('read').classList.remove('ui-btn--primary'); }
+function menu() { id('pick-n').textContent = R()[0]; id('readers').innerHTML = Object.entries(READERS).map(([k, r]) => `<button class="ui-menu__item" type="button" role="menuitemradio" aria-checked="${k === who}" data-r="${k}">${icon('check')}<span class="ui-two ui-two--wrap"><span>${esc(r[0])}</span><small>${esc(r[1])}</small></span></button>`).join('') + `<div class="ui-menu__sep"></div><button class="ui-menu__item" type="button" data-r="new">${icon('plus')}<span>Describe your own reader</span></button>`; }
+function before() { notes = []; on = null; mark(); id('h').textContent = 'Who should read it?'; id('read').textContent = 'Read it'; id('read').classList.add('ui-btn--primary'); id('read').removeAttribute('aria-busy'); id('out').innerHTML = `<p class="sum">${esc(R()[1])}. You get a few notes beside your text, each with one thing you could do.</p>`; }
+function take() { readAs = R(); on = null; notes = R()[3].map(([q, say, next, gone], k) => ({ k, q, say, next, gone })).filter((n) => (n.q ? find(n) >= 0 : !n.gone.test(text.value))).sort((a, b) => find(a) - find(b)); draw(); }
+function read(stay) {
+  clearTimeout(timer); id('dock').hidden = true; const n = words(text.value); notes = []; on = null; mark();
+  if (n < 20) { id('h').textContent = 'Too short to judge'; id('out').innerHTML = `<p class="sum">${n ? `This has ${n} ${n === 1 ? 'word' : 'words'}. ` : ''}A reader needs about 20. Write a first version, then ask again.</p>`; return; }
+  id('h').textContent = 'Reading'; id('out').innerHTML = `<div class="load"><p role="status">${esc(R()[0])} reads ${n} words. You can go on writing.</p><span class="ui-skel" style="width:90%"></span><span class="ui-skel" style="width:70%"></span><span class="ui-skel" style="width:82%"></span><button class="ui-btn ui-btn--sm" type="button" data-do="stop" style="justify-self:start">Stop</button></div>`;
+  if (!stay) timer = setTimeout(() => { take(); ui.say(id('h').textContent); }, 1700);
+}
+const fail = () => { id('h').textContent = 'The text could not be read'; id('out').innerHTML = `<p class="sum">Your text is unchanged. The connection to the AI was lost.</p><p style="margin:12px 0 0"><button class="ui-btn" type="button" data-do="again">Try again</button></p>`; };
+/* Shows the words of a note in the text. On a phone the note comes along at the bottom edge. */
+function show(n, edit) {
+  on = n.k; draw(); const m = $(`mark[data-m="${n.k}"]`, back), at = find(n);
+  if (edit) { text.focus({ preventScroll: true }); text.setSelectionRange(at, at + n.q.length); }
+  const r = m.getBoundingClientRect(); if (narrow.matches || r.top < 60 || r.bottom > innerHeight - 60) scrollBy({ top: r.top - (narrow.matches ? 90 : innerHeight / 3), behavior: calm.matches ? 'auto' : 'smooth' });
+  if (narrow.matches) { id('dock').hidden = false; id('dock').innerHTML = `<p>${esc(n.say)}</p><p><b>${esc(n.next)}</b></p><button class="ui-btn" type="button" id="up">Back to the notes</button>`; id('up').onclick = () => { id('dock').hidden = true; const l = $(`[data-k="${n.k}"]`, id('out')); l.scrollIntoView({ block: 'center' }); $('button', l)?.focus({ preventScroll: true }); }; if (!edit) id('up').focus({ preventScroll: true }); }
+  else if (!edit) $(`[data-k="${n.k}"] [data-do="go"]`, id('out'))?.focus({ preventScroll: true });
+}
+id('out').addEventListener('click', (e) => {
+  const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; if (d === 'stop') { clearTimeout(timer); before(); id('read').focus(); return; } if (d === 'again') { read(); return; }
+  const n = notes.find((x) => x.k === +e.target.closest('[data-k]').dataset.k); if (d === 'go' || d === 'write') return show(n, d === 'write');
+  n.shut = d === 'done' ? 'done' : d === 'skip' ? 'skip' : ''; if (on === n.k) on = null; draw(); $(`[data-k="${n.k}"] button`, id('out')).focus({ preventScroll: true }); ui.say(id('h').textContent);
+});
+/* Typing never waits for the notes: they look again at the text and say when their words are gone. */
+let kept = ''; text.addEventListener('input', () => { const now = notes.map(state).join(); if (now !== kept) { kept = now; if (notes.length) draw(); } mark(); });
+text.addEventListener('click', () => { const c = text.selectionStart, n = open().find((x) => find(x) >= 0 && c >= find(x) && c <= find(x) + x.q.length); if (!n || n.k === on || text.selectionStart !== text.selectionEnd) return; on = n.k; draw(); if (narrow.matches) show(n, false); else $(`[data-k="${n.k}"]`, id('out')).scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+id('readers').addEventListener('click', (e) => { const r = e.target.closest('[data-r]')?.dataset.r; if (!r) return; ui.hide(id('readers')); if (r === 'new') return ui.open('own', id('pick')); who = r; menu(); read(); });
+id('own-f').onsubmit = (e) => { e.preventDefault(); const w = id('own-i').value.trim(); id('own-e').hidden = !!w; if (!w) return id('own-i').focus(); READERS.own = OWN(w); who = 'own'; menu(); ui.close('own'); read(); };
+id('read').onclick = () => read();
+document.addEventListener('ui:state', () => { const s = ui.state; clearTimeout(timer); id('dock').hidden = true; delete READERS.own; who = 'rent'; text.value = s === 'too-short' ? 'Sunny flat near the tram.' : DRAFT; if (s === 'own-reader') { READERS.own = OWN('Somebody in a wheelchair, who wants to know if they can get in'); who = 'own'; } menu();
+  if (s === 'choose-a-reader') before(); else if (s === 'reading') read(true); else if (s === 'too-short') read(); else if (s === 'failed') { before(); fail(); } else { take(); if (s === 'default' || !s) { on = 1; draw(); } if (s === 'worked-through') { text.value = text.value.replace('has a lot of charm', 'has oak floors and high ceilings'); notes[0].shut = 'done'; notes[2].shut = 'skip'; draw(); } } });
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
  "name": "Point of sale and till screens",
  "section": "commerce-admin",
  "job": "Ring up a sale for the person at the counter, take the money, and close the cash drawer.",
- "summary": "Till screens: product tiles, barcode scanning, amount keypad, table bills, payment with change and cash closing.",
+ "summary": "Till screens: tiles, barcodes, amount keypad, open sales, customers, line changes, table bills, payment, cash closing.",
  "usefulness": 50,
  "aka": [
   "POS",
@@ -18,7 +18,30 @@
   "end of day",
   "cash up",
   "Z report",
-  "restaurant POS"
+  "restaurant POS",
+  "park a sale",
+  "hold and recall",
+  "held sales",
+  "parked orders",
+  "open tickets",
+  "POS park sale",
+  "open sales",
+  "multiple carts",
+  "suspend sale",
+  "customer lookup",
+  "POS customer attach",
+  "add customer to sale",
+  "loyalty at checkout",
+  "member card",
+  "loyalty points",
+  "house account",
+  "store credit account",
+  "numpad modes",
+  "POS numpad",
+  "quantity keypad",
+  "price override",
+  "line discount",
+  "change quantity at the till"
  ],
  "tags": [
   "touch",
@@ -62,6 +85,21 @@
    "if": "Cash is taken and has to add up at the end of the day",
    "use": "cash-drawer-closing",
    "because": "Counting before comparing gives an honest figure."
+  },
+  {
+   "if": "Customers step out of the queue and come back",
+   "use": "put-a-sale-aside",
+   "because": "Each open sale is a tab with a name, and starting the next one needs no Hold button."
+  },
+  {
+   "if": "Regulars collect points, have own prices or pay by the month",
+   "use": "customer-on-the-sale",
+   "because": "The customer is added in one search, and prices and points follow by themselves."
+  },
+  {
+   "if": "Quantities, prices or discounts change on many lines",
+   "use": "one-pad-for-the-line",
+   "because": "One large pad does all three, and the limit for discounts is built in."
   }
  ],
  "compare": {
@@ -128,6 +166,33 @@
     "Differences and their reasons",
     "Good, count then result",
     "Does not apply"
+   ],
+   "put-a-sale-aside": [
+    "Between two customers",
+    "One, as with tiles",
+    "Products with groups",
+    "Easy: tabs are known",
+    "Sales per product",
+    "Good, two tabs fit",
+    "No, needs the payment screen"
+   ],
+   "customer-on-the-sale": [
+    "Who is buying",
+    "Two, or scan the card",
+    "Customers, price rules",
+    "Easy, can be skipped",
+    "Sales per customer",
+    "Good, search fills it",
+    "No, but can go on account"
+   ],
+   "one-pad-for-the-line": [
+    "Changing a line",
+    "None to scan, two to change",
+    "Products, limits for discounts",
+    "Medium: look at the mode",
+    "Discounts and who gave them",
+    "Good, pad below the lines",
+    "No, needs the payment screen"
    ]
   }
  },
@@ -140,7 +205,8 @@
   "Sounds for a good scan and a failed one",
   "Digits that fill from the right (700 is $7.00) or a typed decimal point",
   "Coins counted by weight on a scale, or by the roll",
-  "Discount per line, per sale, or from a code"
+  "Discount for the whole sale or from a code, beside the one per line",
+  "Open sales as a list with name and time behind a Hold button, as in the product tiles, or as tabs on top"
  ],
  "pitfalls": [
   "A total that is small or out of sight. Cashier and customer both look for it all the time.",
@@ -152,7 +218,8 @@
   "Forgetting that cash is rounded where small coins do not exist, while cards are not.",
   "Hiding that the till is offline, or blocking everything. Say what still works and what is at risk.",
   "Showing the expected cash before the count. People then count until it fits.",
-  "Small targets. Staff press with one hand while looking at the customer: 44 px at least, 60 for the main ones."
+  "Small targets. Staff press with one hand while looking at the customer: 44 px at least, 60 for the main ones.",
+  "A set-aside sale without a name. Three times \"11:42 am\" helps nobody when the customer comes back."
  ],
  "usedIn": [
   "shop-orders-screen",
@@ -303,6 +370,46 @@
    "howUsed": "What the float is, why drawers come up short or over, and why every difference is written down with a reason.",
    "accessed": "2026-12-28",
    "verified": true
+  },
+  {
+   "title": "Open tickets",
+   "url": "https://help.loyverse.com/help/open-tickets",
+   "publisher": "Loyverse",
+   "howUsed": "A sale is saved instead of paid. The name is the time until somebody types one, and the list is sorted by name, total, time or employee and can be searched. Basis for put-a-sale-aside.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Parking transactions",
+   "url": "https://help.myob.com.au/exo/help/exo87/mergedProjects/POS/desktop/Parking_Transactions.htm",
+   "publisher": "MYOB",
+   "howUsed": "A sale is parked and opened again later, also on another till.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Loyalty programmes in the point of sale",
+   "url": "https://www.odoo.com/documentation/18.0/applications/sales/point_of_sale/pricing/loyalty.html",
+   "publisher": "Odoo",
+   "howUsed": "Points show once a customer is set, and are used from a reward button. Basis for customer-on-the-sale.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Change line item",
+   "url": "https://help.sap.com/doc/837c0d21848d4727919446d4dda976e6/6.0/en-US/submodules/pos-client/topics/userguide/change_line_item.html",
+   "publisher": "SAP",
+   "howUsed": "The cashier selects a line, chooses quantity, price or discount and types the value on one keypad. Basis for one-pad-for-the-line.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Discounts in the point of sale",
+   "url": "https://www.odoo.com/documentation/18.0/applications/sales/point_of_sale/pricing/discounts.html",
+   "publisher": "Odoo",
+   "howUsed": "The percent key of the pad sets the discount of the chosen line.",
+   "accessed": "2026-12-31",
+   "verified": true
   }
  ],
  "variants": [
@@ -430,6 +537,10 @@
    "linkedFrom": [
     {
      "ref": "point-of-sale/payment-with-change",
+     "as": "alternative"
+    },
+    {
+     "ref": "point-of-sale/put-a-sale-aside",
      "as": "alternative"
     }
    ],
@@ -827,7 +938,12 @@
     "commerce",
     "booking"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "point-of-sale/one-pad-for-the-line",
+     "as": "alternative"
+    }
+   ],
    "path": "web/commerce-admin/point-of-sale/amount-keypad.html",
    "preview": "web/commerce-admin/point-of-sale/previews/amount-keypad.jpg",
    "previewSize": [
@@ -970,7 +1086,7 @@
      "as": "alternative"
     },
     {
-     "ref": "till-and-table/table-waitlist",
+     "ref": "point-of-sale/put-a-sale-aside",
      "as": "alternative"
     }
    ],
@@ -981,6 +1097,229 @@
     800
    ],
    "previewPhone": "web/commerce-admin/point-of-sale/previews/table-plan-with-open-bills-phone.jpg"
+  },
+  {
+   "origin": "sourced",
+   "id": "put-a-sale-aside",
+   "name": "Open sales as tabs",
+   "usefulness": 36,
+   "idea": "Every unfinished sale is a tab on top, so the next customer is served while one fetches her purse.",
+   "bestFor": "Counters where people forget something, ask for a price or are served two at a time.",
+   "avoidWhen": "Bills stay open for hours or belong to tables. Then use the table plan.",
+   "tradeoffs": {
+    "gains": [
+     "No Hold button to remember",
+     "Waiting sales stay in sight",
+     "One press to go back"
+    ],
+    "costs": [
+     "Takes a row of the screen",
+     "More than about five need a list"
+    ]
+   },
+   "seenIn": [
+    "Loyverse",
+    "MYOB"
+   ],
+   "spec": {
+    "anatomy": [
+     "Row of tabs under the top bar: name, below it the sum and how long ago",
+     "\"New sale\" at the end, and \"All 9\" when they do not fit",
+     "Left: product tiles with search. Right: the open sale with its name, lines, total and Pay"
+    ],
+    "flow": [
+     "Press \"New sale\": the old one stays as a tab, no question asked",
+     "Press the pencil and write a name, such as Grace, blue coat",
+     "Press a tab to go on with that sale",
+     "Pay: the tab closes and an empty sale opens"
+    ],
+    "behaviour": [
+     "Leaving a sale puts it aside by itself. An empty sale without a name is not kept",
+     "Without a name it is called Sale 1048",
+     "\"All\" opens a list, oldest first, with a search over names and products. Enter opens the first",
+     "Open on another till: it is locked and says where, with \"Take it over\"",
+     "Delete has Undo for 10 seconds",
+     "Only one empty sale at a time"
+    ],
+    "states": [
+     "Default: three sales, one open",
+     "New sale: empty",
+     "Name it: the field in place of the name",
+     "Many: nine sales, list with search",
+     "Open on another till: locked"
+    ],
+    "keyboard": [
+     "N starts a new sale",
+     "Left and right arrow change the tab",
+     "Enter saves the name, Escape leaves it as it was"
+    ],
+    "phone": "Two tabs fit, the rest scrolls sideways or stands in \"All\". The sale is a sheet over the products.",
+    "a11y": [
+     "Tabs with tablist and tab, the name and the sum are read",
+     "The lock is written, not only a symbol"
+    ],
+    "copy": [
+     "\"Sale 1048\"",
+     "\"$11.70, 11 min ago\"",
+     "\"Open on Till 2\"",
+     "\"Take it over\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Tabs scroll, the list opens from the bottom"
+    },
+    {
+     "formFactor": "till display",
+     "ref": "",
+     "how": "Name and sum on a strip above the products"
+    },
+    {
+     "formFactor": "paper",
+     "ref": "",
+     "how": "A slip with a number clipped to the goods"
+    }
+   ],
+   "alternatives": [
+    "point-of-sale/table-plan-with-open-bills",
+    "point-of-sale/product-tiles-with-cart"
+   ],
+   "states": [
+    "default",
+    "new-sale",
+    "name-it",
+    "many",
+    "on-another-till"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/point-of-sale/put-a-sale-aside.html",
+   "preview": "web/commerce-admin/point-of-sale/previews/put-a-sale-aside.jpg",
+   "previewSize": [
+    1020,
+    680
+   ],
+   "previewPhone": "web/commerce-admin/point-of-sale/previews/put-a-sale-aside-phone.jpg"
+  },
+  {
+   "origin": "sourced",
+   "id": "customer-on-the-sale",
+   "name": "Customer lookup at the till",
+   "usefulness": 35,
+   "idea": "Find the customer by phone, name or card: points, own prices and account join the sale.",
+   "bestFor": "Shops with points, member prices or customers who pay by the month.",
+   "avoidWhen": "Nobody gets a better price or points. Then asking only slows the queue.",
+   "tradeoffs": {
+    "gains": [
+     "Prices and points come by themselves",
+     "New customers in ten seconds",
+     "The sale is in their history"
+    ],
+    "costs": [
+     "One more question per sale",
+     "Phone numbers on a screen others can see"
+    ]
+   },
+   "seenIn": [
+    "Odoo"
+   ],
+   "spec": {
+    "anatomy": [
+     "\"Add customer\" on top of the cart",
+     "Search in place of the tiles: \"Who is it?\", one field, Skip",
+     "Hits: name, phone number with the middle hidden, last visit, points",
+     "Customer strip: name, points, \"Use points\", remove",
+     "Lines with the member price, foot with savings, points earned and Pay"
+    ],
+    "flow": [
+     "Press \"Add customer\", type part of the phone number or name, Enter adds the first hit",
+     "Or scan the member card at any time: the customer is added at once",
+     "Lines take the member price, the foot says how much was saved",
+     "\"Use points\" takes them off the total",
+     "Nobody found: \"New customer\" with the number filled in"
+    ],
+    "behaviour": [
+     "Digits search phone and card, letters search names",
+     "Phone numbers are shown as 04•• ••• 156",
+     "An empty field lists who was here lately",
+     "Can be added before, during or after ringing up. Prices change for all lines",
+     "Removing the customer puts the old prices back, with Undo",
+     "Customers with an account get \"Put on their account\" beside Pay",
+     "A new number that exists already shows that customer instead"
+    ],
+    "states": [
+     "Default: searching, three hits",
+     "Member: points and member prices",
+     "Points used",
+     "On account: trade prices and monthly bill",
+     "Nobody found",
+     "New customer"
+    ],
+    "keyboard": [
+     "The search has the focus when it opens, Enter adds the first hit, arrows choose another",
+     "Escape goes back to the products"
+    ],
+    "phone": "The search fills the screen. The strip stands above the cart in the sheet.",
+    "a11y": [
+     "The number of hits is announced",
+     "After adding, the focus is on Pay"
+    ],
+    "copy": [
+     "\"Who is it?\"",
+     "\"Can pay $12.00 with points\"",
+     "\"This card belongs to nobody\"",
+     "\"Earns 16 points\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Search on the whole screen, card scanned with the camera"
+    },
+    {
+     "formFactor": "customer display",
+     "ref": "",
+     "how": "The customer types the phone number"
+    },
+    {
+     "formFactor": "wallet pass",
+     "ref": "",
+     "how": "Member card as a code to scan"
+    }
+   ],
+   "alternatives": [
+    "customer-profiles",
+    "comboboxes"
+   ],
+   "states": [
+    "default",
+    "member",
+    "points-used",
+    "on-account",
+    "nobody-found",
+    "new-customer"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "booking"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/point-of-sale/customer-on-the-sale.html",
+   "preview": "web/commerce-admin/point-of-sale/previews/customer-on-the-sale.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/commerce-admin/point-of-sale/previews/customer-on-the-sale-phone.jpg"
   },
   {
    "id": "cash-drawer-closing",
@@ -1121,6 +1460,116 @@
     800
    ],
    "previewPhone": "web/commerce-admin/point-of-sale/previews/cash-drawer-closing-phone.jpg"
+  },
+  {
+   "origin": "sourced",
+   "id": "one-pad-for-the-line",
+   "name": "Quantity, price and discount keypad",
+   "usefulness": 32,
+   "idea": "Choose a line, choose what to change, type the number: one pad for quantity, price and discount.",
+   "bestFor": "Counters that sell in numbers, bargain or mark down damaged goods all day.",
+   "avoidWhen": "Most lines are one piece at the listed price. Plus and minus on the line are enough.",
+   "tradeoffs": {
+    "gains": [
+     "No windows open and close",
+     "Large keys for a finger",
+     "The old value stays in sight"
+    ],
+    "costs": [
+     "The mode has to be looked at before typing",
+     "Takes a third of the screen"
+    ]
+   },
+   "seenIn": [
+    "Odoo",
+    "SAP"
+   ],
+   "spec": {
+    "anatomy": [
+     "Left: field to scan or type, then the lines with Qty, Product, Each, Discount and Amount",
+     "The chosen line is marked, and the value that the pad changes is outlined",
+     "Right: name of the line, three modes with their present value: Quantity, Price, Discount",
+     "Pad with digits, point and backspace, percent or dollars for the discount",
+     "Total and Pay below"
+    ],
+    "flow": [
+     "Scan a product: its line is chosen and the pad stands on Quantity",
+     "Type 12: the line changes with every digit",
+     "Press Discount and type 10, or switch to dollars",
+     "\"Back to normal\" puts quantity, price and discount back"
+    ],
+    "behaviour": [
+     "The first digit replaces the value, the next ones follow it",
+     "Changed price: the old one stays struck through",
+     "Up to 20 percent is allowed, above it a colleague with more rights has to press \"Malik allows more\"",
+     "Quantity 0 and then backspace, or going to another line, takes the line off, with Undo",
+     "A new product goes back to Quantity"
+    ],
+    "states": [
+     "Default: discount of a line",
+     "Quantity",
+     "Price: changed by hand",
+     "Over the limit: a colleague has to allow it",
+     "Empty: nothing scanned yet"
+    ],
+    "keyboard": [
+     "Digits, point and backspace work like the pad",
+     "Q, P and D change the mode",
+     "Up and down choose the line, Delete takes it off, / goes to the search"
+    ],
+    "phone": "Lines above, pad below. It keeps its height in all three modes, so the keys do not move.",
+    "a11y": [
+     "Modes are buttons with their value in the name",
+     "The new amount of the line is announced"
+    ],
+    "copy": [
+     "\"Priya can give up to 20%\"",
+     "\"Malik allows more\"",
+     "\"Back to normal\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Pad in the lower half, lines above"
+    },
+    {
+     "formFactor": "keyboard",
+     "ref": "",
+     "how": "Letters for the mode, then the number"
+    },
+    {
+     "formFactor": "touch bar or key pad",
+     "ref": "",
+     "how": "Real number pad with three extra keys"
+    }
+   ],
+   "alternatives": [
+    "number-fields",
+    "point-of-sale/amount-keypad"
+   ],
+   "states": [
+    "default",
+    "quantity",
+    "price",
+    "over-the-limit",
+    "empty"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/point-of-sale/one-pad-for-the-line.html",
+   "preview": "web/commerce-admin/point-of-sale/previews/one-pad-for-the-line.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/commerce-admin/point-of-sale/previews/one-pad-for-the-line-phone.jpg"
   }
  ],
  "created": "2026-12-28",

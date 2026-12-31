@@ -3,7 +3,7 @@
 
 Paste the table you make by hand; its figures show which live report it is.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Builders ask which measure you mean. People cannot say: is their "sales" before or after refunds, with GST? This finds the definition that gives their figures. Closest: tools that turn a spreadsheet into a dashboard. They show the pasted figures, not where they come from. A search in December 2026 found no product that does this. It fails when the old table has corrections by hand: then nothing agrees, and the page must say so.
@@ -86,6 +86,7 @@ Pasting works, but few people have a table there. The result reads well: verdict
 - [Natural-language report builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/ask-and-check.md): Ask in your own words; next to the answer you see how each word was understood.
 - [Paste from spreadsheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/paste-it.md) in Imports and exports: Copy cells, paste them into a box, and see them as rows right below.
 - [Column and grouping report builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/column-report-builder.md): Tick the columns you want and group the rows; every record stays visible with subtotals.
+- Alternative to [Data source picker with test and preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/choose-and-test-the-data.md): Pick an app, a file or a table, test the connection and look at the first rows before you build.
 
 ## Tested by agents, not by people
 

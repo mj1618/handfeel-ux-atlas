@@ -92,9 +92,9 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Map layers panel `map-layers-panel` | component | 31 | mapped |  | 0 of 2 | Turn kinds of things on the map on and off |
 | Photo search by content `photo-search-by-content` | component | 31 | mapped |  | 0 of 2 | Find pictures by what is in them |
 | Platform export presets `platform-export-presets` | component | 31 | mapped |  | 0 of 2 | Pick where it will be shown; size and format follow |
-| Quick add from edge `quick-add-from-edge` | component | 31 | mapped |  | 0 of 0 | Hover a side and click to add the next connected box |
+| Quick add from edge `quick-add-from-edge` | component | 31 | built | `diagram-editors` | 1 of 1 | Hover a side and click to add the next connected box |
 | Snapping settings `snapping-settings` | component | 31 | mapped |  | 0 of 3 | Choose what things stick to and turn it off for a moment |
-| Stacking order controls `stacking-order-controls` | component | 31 | mapped |  | 0 of 0 | Move a thing in front of or behind another |
+| Stacking order controls `stacking-order-controls` | component | 31 | built | `canvas-editors` | 1 of 1 | Move a thing in front of or behind another |
 | Paragraph and character styles `text-styles` | component | 31 | mapped |  | 0 of 3 | Named type settings used everywhere |
 | Add a stop to a route `add-a-stop-to-a-route` | component | 30 | reviewed | `maps` | 1 of 2 | Add, order and drop stops on the way |
 | Annotation on a live screen `annotation-on-a-live-screen` | component | 30 | mapped |  | 0 of 0 | Draw on what is being shown in a call |
@@ -104,41 +104,41 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Color extraction palette `color-extraction-palette` | component | 30 | reviewed | `colour-pickers` | 1 of 1 | Pull the main colours out of a picture |
 | Comparison snapshots `comparison-snapshots` | component | 30 | mapped |  | 0 of 2 | Keep several states of the work to compare or return to |
 | Component library in design tools `component-library-in-design-tools` | component | 30 | mapped |  | 0 of 2 | Reusable parts that update everywhere |
-| Controls that appear on the object `controls-that-appear-on-the-object` | component | 30 | mapped |  | 0 of 0 | The handle for a setting shows on the thing itself |
-| Device frame preview `device-frame-preview` | component | 30 | mapped |  | 0 of 3 | See the page at phone, tablet and desktop width |
+| Controls that appear on the object `controls-that-appear-on-the-object` | component | 30 | built | `design-value-fields` | 1 of 1 | The handle for a setting shows on the thing itself |
+| Device frame preview `device-frame-preview` | component | 30 | built | `draft-previews` | 1 of 4 | See the page at phone, tablet and desktop width |
 | Draw a search area `draw-a-search-area` | component | 30 | reviewed | `maps` | 1 of 3 | Draw where you want to live |
 | Editor for locked templates `editor-for-locked-templates` | component | 30 | mapped |  | 0 of 0 | Only the parts left open can be changed |
 | Export presets and slices `export-presets-and-slices` | component | 30 | mapped |  | 0 of 2 | Send out several sizes and formats in one go |
 | Flip and mirror an object `flip-object` | element | 30 | mapped |  | 0 of 3 | Turn a shape, picture or symbol over, left to right or top to bottom |
-| Group and ungroup `group-and-ungroup` | component | 30 | mapped |  | 0 of 0 | Treat several things as one |
-| Hide all panels `hide-all-panels` | component | 30 | mapped |  | 0 of 2 | One key clears everything away but the work |
+| Group and ungroup `group-and-ungroup` | component | 30 | built | `canvas-editors` | 1 of 1 | Treat several things as one |
+| Hide all panels `hide-all-panels` | component | 30 | reviewed | `app-shells` | 1 of 3 | One key clears everything away but the work |
 | Identify by photo `identify-by-photo` | component | 30 | mapped |  | 0 of 3 | A photo gives likely names and how sure it is |
 | Instant quote from a file `instant-quote-from-a-file` | flow | 30 | mapped |  | 0 of 0 | Upload a drawing or model, choose material, see the price |
-| Lock and unlock objects `lock-and-unlock-objects` | component | 30 | mapped |  | 0 of 0 | Stop things from being chosen or moved |
+| Lock and unlock objects `lock-and-unlock-objects` | component | 30 | built | `canvas-editors` | 1 of 1 | Stop things from being chosen or moved |
 | Logo maker `logo-maker` | screen | 30 | mapped |  | 0 of 0 | Name, style, then choices |
 | Meme maker `meme-maker` | component | 30 | mapped |  | 0 of 0 | Quick words over a picture |
-| One-tap enhance `one-tap-enhance` | component | 30 | mapped |  | 0 of 0 | One button sets light and colour |
+| One-tap enhance `one-tap-enhance` | component | 30 | built | `image-editors` | 1 of 1 | One button sets light and colour |
 | Pan tool `pan-tool` | component | 30 | mapped |  | 0 of 3 | Move the view without moving the work |
 | Pen tool `pen-tool` | component | 30 | mapped |  | 0 of 3 | Set points and pull curves to draw an exact outline |
 | Photo import `photo-import` | flow | 30 | mapped |  | 0 of 0 | Bring pictures from a phone, camera or other service |
-| Photo info panel `photo-info-panel` | component | 30 | mapped |  | 0 of 0 | Camera, place, date and caption of a picture |
-| Playhead and scrubber `playhead-and-scrubber` | component | 30 | mapped |  | 0 of 3 | The line you drag to move through time |
+| Photo info panel `photo-info-panel` | component | 30 | reviewed | `media-library-pages` | 1 of 1 | Camera, place, date and caption of a picture |
+| Playhead and scrubber `playhead-and-scrubber` | component | 30 | built | `media-players` | 1 of 4 | The line you drag to move through time |
 | Privacy zone on map `privacy-zone-on-map` | component | 30 | mapped |  | 0 of 2 | Hides where somebody lives |
 | Prototype player `prototype-player` | screen | 30 | mapped |  | 0 of 2 | Click through a design as if it were real |
 | Radius selector `radius-selector` | component | 30 | reviewed | `maps` | 1 of 3 | How far around to look |
 | Room planner `room-planner` | screen | 30 | mapped |  | 0 of 3 | Place furniture in your own room |
-| Route options compare `route-options-compare` | component | 30 | mapped |  | 0 of 2 | Several ways with time, cost and changes |
+| Route options compare `route-options-compare` | component | 30 | built | `journey-planners` | 1 of 3 | Several ways with time, cost and changes |
 | Scanned text review `scanned-text-review` | component | 30 | mapped |  | 0 of 2 | Check and correct words read from a picture |
 | Screenshot tool `screenshot-tool` | flow | 30 | mapped |  | 0 of 4 | Captures an area, window or screen as picture or film |
 | Share arrival time `share-arrival-time` | component | 30 | mapped |  | 0 of 0 | Friends see where you are and when you come |
 | Shared style and variable editor `shared-style-and-variable-editor` | component | 30 | mapped |  | 0 of 2 | Table of named colours, sizes and type with modes |
 | Size readout while drawing `size-readout-while-drawing` | component | 30 | mapped |  | 0 of 0 | Width, height or angle beside the pointer |
-| Sticky note `sticky-note` | component | 30 | mapped |  | 0 of 0 | A coloured note that grows with its words |
+| Sticky note `sticky-note` | component | 30 | built | `text-snippets` | 1 of 1 | A coloured note that grows with its words |
 | Subject selection `subject-selection` | component | 30 | mapped |  | 0 of 4 | Click a thing and its outline is found |
 | Text on photo editor `text-on-photo-editor` | component | 30 | mapped |  | 0 of 2 | Words on a picture: font, colour, place |
 | Transform fields panel `transform-fields-panel` | component | 30 | mapped |  | 0 of 0 | Exact place, size and angle as numbers |
 | Video timeline `video-timeline` | component | 30 | reviewed | `ripple-storyline-timeline` | 0 of 3 | Clips laid out against time |
-| Virtual tour `virtual-tour` | screen | 30 | mapped |  | 0 of 10 | Walk room to room with floor map |
+| Virtual tour `virtual-tour` | screen | 30 | built | `model-and-plan-viewers` | 1 of 11 | Walk room to room with floor map |
 | Watermark tool `watermark-tool` | component | 30 | mapped |  | 0 of 3 | Put a name or logo on pictures |
 | Colour visualiser `colour-visualiser` | component | 29 | mapped |  | 0 of 4 | Shows a paint, floor or fabric in a room |
 | EV trip planner `ev-trip-planner` | screen | 29 | reviewed | `charge-stop-balancer` | 0 of 0 | A route with charging stops and battery left |
@@ -153,9 +153,9 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Clip finder `clip-finder` | component | 28 | mapped |  | 0 of 0 | Offers the best short parts of a long recording |
 | Colour value fields `colour-value-fields` | component | 28 | reviewed | `colour-pickers` | 1 of 1 | Type a colour as hex, RGB, HSL or CMYK |
 | Controller button hints `controller-button-hints` | component | 28 | mapped |  | 0 of 0 | The right button signs for the pad in use |
-| Design file page list `design-file-page-list` | component | 28 | mapped |  | 0 of 0 | Switch between the pages of one file |
-| Distance measuring between objects `distance-measuring-between-objects` | component | 28 | mapped |  | 0 of 0 | Hold a key to see the gaps between things |
-| Filter preview dialog `filter-preview-dialog` | component | 28 | mapped |  | 0 of 0 | Settings beside a preview with a before switch |
+| Design file page list `design-file-page-list` | component | 28 | built | `canvas-editors` | 1 of 1 | Switch between the pages of one file |
+| Distance measuring between objects `distance-measuring-between-objects` | component | 28 | built | `canvas-editors` | 1 of 1 | Hold a key to see the gaps between things |
+| Filter preview dialog `filter-preview-dialog` | component | 28 | built | `image-editors` | 1 of 1 | Settings beside a preview with a before switch |
 | Follow a person `follow-a-person` | component | 28 | built | `sync-presence` | 1 of 1 | Lock your view to what somebody else looks at |
 | Guides `guides` | component | 28 | mapped |  | 0 of 3 | Lines pulled from the rulers to line things up with |
 | Health bar `health-bar` | component | 28 | mapped |  | 0 of 4 | How much life is left |
@@ -168,7 +168,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Map from a table of places `map-from-a-table-of-places` | component | 28 | mapped |  | 0 of 2 | Rows with addresses or coordinates become pins; check the ones not found |
 | Nearby departures board `nearby-departures-board` | page | 28 | mapped |  | 0 of 3 | Lines close by with minutes to go |
 | Old photo repair `old-photo-repair` | component | 28 | mapped |  | 0 of 1 | Mends scratches and adds colour |
-| Open in another maps app `open-in-another-maps-app` | component | 28 | mapped |  | 0 of 0 | Hands the way over to the app you like |
+| Open in another maps app `open-in-another-maps-app` | component | 28 | reviewed | `maps` | 1 of 1 | Hands the way over to the app you like |
 | Photo map `photo-map` | page | 28 | mapped |  | 0 of 0 | Pictures at the place they were taken |
 | Photo multi-select `photo-multi-select` | component | 28 | mapped |  | 0 of 0 | Drag over many pictures to choose them |
 | Podcast recorder `podcast-recorder` | screen | 28 | mapped |  | 0 of 0 | Record guests far away, each with own level |
@@ -176,7 +176,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Render queue `render-queue` | component | 28 | mapped |  | 0 of 2 | Exports waiting, running and done |
 | Same-pose progress photo capture `same-pose-progress-photo-capture` | component | 28 | mapped |  | 0 of 3 | Outline of the last photo helps to take the same one |
 | Save slots `save-slots` | screen | 28 | reviewed | `confirmations-on-console` | 0 of 3 | Kept games with picture, place and time |
-| Shape library `shape-library` | component | 28 | mapped |  | 0 of 3 | Ready shapes to drag onto the surface |
+| Shape library `shape-library` | component | 28 | built | `diagram-editors` | 1 of 4 | Ready shapes to drag onto the surface |
 | Tint and shade scale maker `tint-and-shade-scale-maker` | component | 28 | mapped |  | 0 of 0 | Even light to dark steps of one colour |
 | Title screen `title-screen` | screen | 28 | mapped |  | 0 of 2 | The first picture, waiting for a press |
 | Tool group flyout `tool-group-flyout` | component | 28 | mapped |  | 0 of 0 | Related tools share one button; hold it for the rest |

@@ -3,7 +3,7 @@
 
 The month’s depreciation as one amount, what differs from last month, and one button to post.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accountants who book depreciation monthly or quarterly and want to check it in a minute.
@@ -78,3 +78,4 @@ Total and the button first, full width. The column "Book value before" is left o
 - [Fixed asset register](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/fixed-asset-register.md): Every asset with its cost, depreciation so far and book value, with a total per class.
 - [Period close checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/period-close-checklist.md) in Financial reports and ledgers: A list of checks with proof under each, and a lock on the month when all are done.
 - [Journal entry form](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/journal-entry-form.md) in Financial reports and ledgers: Lines with debit and credit that must come out equal; what is missing is always shown.
+- Alternative to [Asset value year by year](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/value-year-by-year.md): One asset with its value for each coming year. Switch the method and compare before you choose.

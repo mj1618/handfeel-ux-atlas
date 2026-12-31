@@ -3,7 +3,7 @@
 
 Name, contact and a few questions beside the chosen time, with how long it is kept for you.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics, salons, trades, restaurants and advisers whose customers book without an account.
@@ -86,3 +86,4 @@ The time comes first in a block of its own, then the form in one column with a f
 - [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md): Show how long is left, and what happens then.
 - Alternative to [Booking for someone else](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms/for-somebody-else.md): Who comes and who books are asked apart, and you choose who gets the reminder.
 - Alternative to [Main guest only](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/main-guest-only.md) in Traveller details and places: One name, an email and a phone. The other guests are counted, not named.
+- Alternative to [Driver first, then the car](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms/driver-first.md): Age and licence come first, so you see only cars you can take, at your real daily price.

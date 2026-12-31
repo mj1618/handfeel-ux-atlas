@@ -3,7 +3,7 @@
 
 Fill in customer, dates and a wide table of lines on one page, then review and send.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Accounting products where each line needs an account, a tax rate and a discount, and people make invoices every day.

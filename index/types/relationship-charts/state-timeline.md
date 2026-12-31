@@ -3,7 +3,7 @@
 
 One row per system, with coloured bars as long as each state lasted.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Servers, tills, machines, devices and staff on duty: when was it working, slow or down
@@ -81,3 +81,4 @@ The name and the time up stand above each bar, which takes the full width. Tap a
 - [Uptime history page](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/uptime-history-page.md) in Service status pages: Each service has a row of 90 daily bars; press a day to read what went wrong.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md): Show what has happened to something, and what comes next.
 - [Status history grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/status-history-grid.md): One square for each run or check, in rows; press a square to see what happened.
+- Alternative to [Step line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/holds-then-jumps.md) in Line charts and trends: The line stays flat until the day a value changes, then jumps, so you see how long it held.

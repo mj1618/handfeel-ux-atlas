@@ -1,9 +1,9 @@
 {
  "id": "calendar-parts",
- "name": "Calendar toolbar, mini calendar and events",
+ "name": "Calendar toolbar, mini calendar, events and search",
  "section": "calendar-booking",
- "job": "Move through a calendar, and see, open and change what is in it.",
- "summary": "The parts of a calendar: toolbar, mini calendar, events, all-day row, details in three ways, dragging and sync.",
+ "job": "Move through a calendar, and find, open and change what is in it.",
+ "summary": "The parts of a calendar: toolbar, mini calendar, events, all-day row, details in three ways, search, dragging and sync.",
  "usefulness": 62,
  "aka": [
   "calendar toolbar",
@@ -47,7 +47,12 @@
   "event info panel",
   "event inspector window",
   "pinned event details",
-  "compare two events"
+  "compare two events",
+  "calendar search",
+  "find an event",
+  "event search",
+  "search appointments",
+  "jump to a date"
  ],
  "tags": [
   "calendar",
@@ -59,7 +64,8 @@
   "rsvp",
   "all-day",
   "sync",
-  "feed"
+  "feed",
+  "search"
  ],
  "decide": [
   {
@@ -106,6 +112,11 @@
    "if": "People compare events, or need one event in view while they look at other days",
    "use": "event-window-that-stays",
    "because": "It stays where they put it, and a pinned one keeps its event."
+  },
+  {
+   "if": "People ask when something was or will be, and know a name but not the date",
+   "use": "find-an-event",
+   "because": "A list by date answers it, and one press shows the day."
   }
  ],
  "compare": {
@@ -179,6 +190,13 @@
     "Medium: pin and move",
     "Docked at the bottom",
     "High: moving, focus, several windows"
+   ],
+   "find-an-event": [
+    "Find by word, person, place",
+    "A field, and a list beside",
+    "High",
+    "List first, then the day",
+    "Medium: whole calendar, repeats"
    ]
   }
  },
@@ -207,7 +225,9 @@
   "An all-day row without a limit: five people on leave push the hours off the screen. Show three lines, then “+2 more”.",
   "Leaving out nights or weekends and the events in them without a word. Say how many are hidden and offer to show them.",
   "A calendar feed address with no warning. Whoever has it reads the calendar, so call it private and let people replace it.",
-  "A window that can only be moved by dragging, or that opens over the event it is about."
+  "A window that can only be moved by dragging, or that opens over the event it is about.",
+  "A search that finds only coming events. Half of the questions are about when something was.",
+  "Forty rows for one weekly meeting. Show it once, with the next date and how many more."
  ],
  "usedIn": [
   "booking-screen",
@@ -226,7 +246,8 @@
   "toasts",
   "working-hours",
   "integrations",
-  "connect-and-verify"
+  "connect-and-verify",
+  "search-boxes"
  ],
  "sources": [
   {
@@ -390,6 +411,14 @@
    "howUsed": "Details in the sidebar, as a popover that goes away, or as a movable floating window; and a separate window that stays while you go on. Basis for event-window-that-stays.",
    "accessed": "2026-12-31",
    "verified": true
+  },
+  {
+   "title": "Search for events in Google Calendar",
+   "url": "https://support.google.com/calendar/answer/37176",
+   "publisher": "Google Calendar Help",
+   "howUsed": "Results while typing, filters for people, place and dates, at most 200 events, and past events that need a date range. Basis for find-an-event.",
+   "accessed": "2026-12-31",
+   "verified": true
   }
  ],
  "variants": [
@@ -503,6 +532,10 @@
     {
      "ref": "calendar-parts/all-day-row-and-now-line",
      "as": "alternative"
+    },
+    {
+     "ref": "calendar-parts/find-an-event",
+     "as": "alternative"
     }
    ],
    "path": "web/calendar-booking/calendar-parts/calendar-toolbar.html",
@@ -615,7 +648,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "calendar-parts/find-an-event",
+     "as": "alternative"
+    }
+   ],
    "path": "web/calendar-booking/calendar-parts/mini-calendar.html",
    "preview": "web/calendar-booking/calendar-parts/previews/mini-calendar.jpg",
    "previewSize": [
@@ -991,6 +1029,125 @@
     720
    ],
    "previewPhone": "web/calendar-booking/calendar-parts/previews/all-day-row-and-now-line-phone.jpg"
+  },
+  {
+   "id": "find-an-event",
+   "name": "Find an event",
+   "usefulness": 55,
+   "origin": "sourced",
+   "idea": "Type a word, person or place. Coming and past events are listed by date; press one to jump there.",
+   "bestFor": "Any calendar that is used for more than a few weeks",
+   "avoidWhen": "Only the coming days count. A list of the next events is enough",
+   "tradeoffs": {
+    "gains": [
+     "Answers \"when was that?\" without turning pages",
+     "The day around the event is seen at once",
+     "One field for titles, people and places"
+    ],
+    "costs": [
+     "Needs the whole calendar, not only the weeks on screen",
+     "Repeats and private events need rules"
+    ]
+   },
+   "seenIn": [
+    "Google Calendar: search with filters for people, place and dates"
+   ],
+   "spec": {
+    "anatomy": [
+     "Search field with the hint \"Find an event, person or place\", a clear button and the key /",
+     "All, Title, Person, Place",
+     "Results: \"Coming, 5\", next one first; then \"Past, 6\", latest first",
+     "A row: day and month with weekday under it, title, time, and where the word was found",
+     "Beside it the calendar. After a jump: \"9 of 11 found\", up, down, and Today"
+    ],
+    "flow": [
+     "Type. The list changes with every letter",
+     "Press a row, or arrow down and Enter: the calendar shows that day, the event is framed",
+     "Up and down go to the event before or after in the list",
+     "Today goes back to now; the list stays",
+     "Nothing typed: words searched before and the people met most"
+    ],
+    "behaviour": [
+     "Every word must begin a word in the title, a name, the place or the notes",
+     "The word is marked where it was found, also in the second line",
+     "A repeating event is one row with its next date and how many more follow",
+     "The year is written when it is not this year",
+     "Cancelled events are found, struck through",
+     "Private events of others are never found",
+     "Looks back half a year first; older years with one press",
+     "Escape empties the field"
+    ],
+    "states": [
+     "Default: a person found in 11 events",
+     "Nothing typed",
+     "Nothing found, with the way to look further",
+     "By place",
+     "Jumped to a past event"
+    ],
+    "keyboard": [
+     "/: into the field",
+     "Down and Up: through the results",
+     "Enter: jump to the day",
+     "Escape: empty the field"
+    ],
+    "phone": "The list fills the screen. A press shows the day, with \"Back to 11 events\" and up and down.",
+    "a11y": [
+     "A search field that controls a list of options",
+     "The number found and the day jumped to are read out",
+     "Marked words are bold as well as underlined"
+    ],
+    "copy": [
+     "\"No event with “dentist”\", then what was searched",
+     "\"next one first\" and \"latest first\" beside the groups"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "calendars-on-phone",
+     "how": "A magnifier on top opens the list on the whole screen"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"When did I last see Priya?\" is answered with one date"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Dictate a name, get the next and the last date"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "The search of the system opens the event in the calendar"
+    }
+   ],
+   "alternatives": [
+    "mini-calendar",
+    "calendar-toolbar",
+    "search-boxes/narrows-the-list"
+   ],
+   "states": [
+    "default",
+    "nothing-typed",
+    "nothing-found",
+    "by-place",
+    "jumped"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/calendar-parts/find-an-event.html",
+   "preview": "web/calendar-booking/calendar-parts/previews/find-an-event.jpg",
+   "previewSize": [
+    1020,
+    646
+   ],
+   "previewPhone": "web/calendar-booking/calendar-parts/previews/find-an-event-phone.jpg"
   },
   {
    "id": "drag-to-create-and-move",

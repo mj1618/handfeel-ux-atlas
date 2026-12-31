@@ -67,7 +67,7 @@ Under 860 px: six day buttons on top, today chosen, and the classes of that day 
 
 ## The same job elsewhere
 
-- phone: One day at a time, with the days on top. See [Class timetable with Book buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/class-timetable.md) in Classes and guest lists: A week of days on top, the classes of one day below, each with places left and one button.
+- phone: One day at a time, with the days on top. See [Class timetable with Book buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/class-timetable.md) in Classes, guest lists and helpers: A week of days on top, the classes of one day below, each with places left and one button.
 - print: One landscape page for the door and the desk.
 - tv: On a screen in the hall: today only, the next class on top.
 
@@ -76,6 +76,6 @@ Under 860 px: six day buttons on top, today chosen, and the classes of that day 
 - [Times by class](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/times-by-class.md): One row per class, days across, times in the cells. Good for "when is yoga?"
 - [Timetable with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/timetable-with-filters.md): All classes of the next seven days as a list. Narrow it by kind, teacher or time of day.
 - [Week timetable](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues/week-timetable.md) in Course catalogues: Monday to Saturday side by side, morning to evening. Press a class for teacher and price.
-- [Class timetable with Book buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/class-timetable.md) in Classes and guest lists: A week of days on top, the classes of one day below, each with places left and one button.
+- [Class timetable with Book buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/class-timetable.md) in Classes, guest lists and helpers: A week of days on top, the classes of one day below, each with places left and one button.
 - Alternative to [Today and tomorrow](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/today-and-tomorrow.md): The next class is the headline. Below it what is left today, and tomorrow beside it.
 - Alternative to [This week at school](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/this-week-at-school.md) in School and club websites: The heading says what your class needs tomorrow. Below it are five days: bring, events, lunch.

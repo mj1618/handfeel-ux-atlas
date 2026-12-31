@@ -3,7 +3,7 @@
 
 The amount as it was paid, and below it the value in your currency with the day of the rate.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bills, payouts, expenses and bank lines from more than one country.
@@ -79,3 +79,4 @@ The same two lines on the right, the name wraps on the left. The calculation is 
 - [Full numbers, lined up](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text/full-and-lined-up.md): Every digit and the same decimals, right aligned, with minus, zero and no figure kept apart.
 - [Two lines in one cell](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-cells/two-facts-in-one-cell.md) in Table cells: The main fact on top, a quieter second fact below, so half as many columns are needed.
 - [Currency input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/typed-money.md) in Number, money and slider fields: Type or paste an amount any way; it is formatted as money when you leave.
+- Alternative to [Unit and currency switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text/in-other-units.md): A switch over the figures shows them in other units or currency. Press one to see all.

@@ -192,9 +192,9 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Who is the booking for `who-is-it-for` | component | 36 | built | `booking-forms` | 1 of 2 | Book for yourself, a child or somebody else |
 | Work in progress limit `wip-limit` | component | 36 | reviewed | `kanban` `wip-limit-kanban` | 1 of 3 | A column warns when it holds too much |
 | Booking report `booking-figures` | page | 35 | built | `booking-reports` | 3 of 6 | How full the diary is, missed visits and what brings most |
-| Search in a calendar `calendar-search` | component | 35 | mapped |  | 0 of 2 | Find an event by word, person or place, past or coming |
+| Search in a calendar `calendar-search` | component | 35 | built | `calendar-parts` | 1 of 2 | Find an event by word, person or place, past or coming |
 | Equipment booking `equipment-booking` | flow | 35 | built | `court-and-equipment-booking` | 4 of 4 | Reserve a tool or machine and bring it back |
-| Booking for a group `group-booking` | flow | 35 | mapped |  | 0 of 3 | One person books for many, with names and needs later |
+| Booking for a group `group-booking` | flow | 35 | built | `booking-forms` | 1 of 3 | One person books for many, with names and needs later |
 | Risk register `risk-register` | page | 35 | built | `risk-and-compliance` | 3 of 3 | Risks by chance and harm, with what is done about each |
 | Save changes back to the template `save-changes-to-template` | component | 35 | mapped |  | 0 of 3 | After changing one run of a template, asks if the template should change too |
 | Daily site log `daily-log` | screen | 34 | mapped |  | 0 of 4 | People, weather, work and trouble of one day |
@@ -220,22 +220,22 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Short-notice list for staff `short-notice-list` | screen | 32 | built | `filling-appointment-gaps` | 2 of 2 | Who can come early when a slot opens, best match first |
 | Finish a sprint `sprint-close` | flow | 32 | mapped |  | 0 of 2 | Say what was done and where unfinished work goes |
 | Date header of a timeline `timeline-date-axis` | component | 32 | built | `gantt` | 1 of 3 | Months, weeks and days above bars that stay while scrolling |
-| Venue page `venue-page` | page | 32 | mapped |  | 0 of 2 | A place with its rooms, size, way there and hire |
-| Volunteer shift sign-up `volunteer-sign-up` | component | 32 | mapped |  | 0 of 3 | Pick a job and hour from those still open |
+| Venue page `venue-page` | page | 32 | built | `venue-hire` | 1 of 2 | A place with its rooms, size, way there and hire |
+| Volunteer shift sign-up `volunteer-sign-up` | component | 32 | built | `group-bookings` | 1 of 3 | Pick a job and hour from those still open |
 | Deadlines calendar `year-ahead-deadlines` | page | 32 | reviewed | `task-lists` | 2 of 2 | Filings, renewals and other fixed dates of the year |
 | Homework planner `homework-planner` | screen | 31 | reviewed | `course-home-pages` `education-screen` | 2 of 2 | Work due by day and subject, with handing in |
 | Merge or split log entries `merge-or-split-log-entries` | component | 31 | mapped |  | 0 of 3 | Joins two records of one activity, or cuts one into parts |
 | Parts and hours used on a job `parts-used` | component | 31 | mapped |  | 0 of 2 | Add materials and time to a job from the van |
 | Two by two grid `two-axis-grid` | component | 31 | mapped |  | 0 of 3 | Place items by two measures to decide what comes first |
 | Away days in planning `away-calendar-overlay` | component | 30 | mapped |  | 0 of 2 | Shows leave and holidays while work is given out |
-| Close or archive a project `close-project` | flow | 30 | mapped |  | 0 of 2 | End a project, deal with open work and keep what was learned |
-| Many homes in one calendar `multi-property-calendar` | screen | 30 | mapped |  | 0 of 2 | All holiday homes by day with bookings and price |
+| Close or archive a project `close-project` | flow | 30 | built | `project-settings` | 1 of 3 | End a project, deal with open work and keep what was learned |
+| Many homes in one calendar `multi-property-calendar` | screen | 30 | built | `holiday-rental-hosting` | 1 of 3 | All holiday homes by day with bookings and price |
 | Pass an approval to someone else `pass-on-approval` | component | 30 | mapped |  | 0 of 3 | This is not mine to decide: hand it on, or ask another opinion first |
 | Priority score table `priority-score` | component | 30 | mapped |  | 0 of 2 | Rank ideas by reach, effect, certainty and effort |
-| Procedure checklist `procedure-checklist` | component | 30 | mapped |  | 0 of 0 | Step through a procedure and tick |
+| Procedure checklist `procedure-checklist` | component | 30 | built | `inspections` | 1 of 1 | Step through a procedure and tick |
 | Hire calendar by item `rental-stock-calendar` | screen | 30 | mapped |  | 0 of 3 | How many of each item are free on each day |
 | Gantt with people or machines `resource-gantt` | component | 30 | built | `gantt` | 1 of 2 | Bars by the person or machine that does them, with load below |
-| Apply a new rule to what is already there `run-rule-on-existing` | component | 30 | mapped |  | 0 of 3 | After making a rule, asks if older items should be sorted by it too |
+| Apply a new rule to what is already there `run-rule-on-existing` | component | 30 | built | `automation-runs` | 1 of 4 | After making a rule, asks if older items should be sorted by it too |
 | Photo report from site `site-photo-report` | flow | 30 | mapped |  | 0 of 6 | Pictures with notes, place and time turned into a report |
 | Too much work warning `team-load-warning` | component | 30 | mapped |  | 0 of 3 | Says while planning that a person or day is over the limit |
 | Code changes on a task `code-links` | component | 29 | mapped |  | 0 of 1 | Branches, changes and builds tied to a task |

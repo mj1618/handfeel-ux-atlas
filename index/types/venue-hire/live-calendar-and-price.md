@@ -3,7 +3,7 @@
 
 Drag your event on the rooms’ day. Set-up time and the exact price follow, then book.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Meeting rooms, studios and pitches with fixed prices and few rules.
@@ -78,4 +78,6 @@ Rooms stand side by side and the hours run down. Tap a time to place the block, 
 - [Venue hire enquiry form](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/venue-enquiry-form.md): Describe the event, see a guide price, send the request and wait for a yes.
 - [Rooms and hours grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/rooms-and-hours-grid.md) in Seat, desk and room finders: Rooms down the side, hours across; press or drag in a gap to book it.
 - [Guest chooses how long](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/guest-chooses-how-long.md) in Booking pages and time slots: First how long, with the price; then only days and start times where that length fits.
+- Alternative to [Group booking by number of people](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/by-number-of-people.md): Type how many come: rooms and menus that fit stay, each with a price per person and in total.
+- Alternative to [Venue rooms by size and seating plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/rooms-by-size-and-layout.md): A table of rooms and seating plans says how many fit; press a number to see the floor plan.
 - Alternative to [Repeating hire with a list of dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/repeating-hire.md): Set the rhythm once, see every date, and decide only about the ones that clash.

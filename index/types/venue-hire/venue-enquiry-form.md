@@ -3,7 +3,7 @@
 
 Describe the event, see a guide price, send the request and wait for a yes.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Halls, schools, clubs and function rooms where a person decides about each event.
@@ -81,4 +81,5 @@ One column. From and until stay side by side, the set-ups stand two by two. The 
 - [Live calendar with instant price](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/live-calendar-and-price.md): Drag your event on the rooms’ day. Set-up time and the exact price follow, then book.
 - [Hire approval with deposit](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/approval-and-deposit.md): Staff check a request, set price and deposit, approve, and see who has not paid.
 - [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md): Tell a business what you want, once, and know what happens next and when.
+- Alternative to [Group booking by number of people](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/by-number-of-people.md): Type how many come: rooms and menus that fit stay, each with a price per person and in total.
 - Alternative to [Permit application](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers/permit-application.md) in Documents made from answers: Kind, place, plans, fee: four steps with the price and the decision date beside them.

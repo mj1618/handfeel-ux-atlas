@@ -3,7 +3,7 @@
  "name": "Radar, Sankey, diverging and state charts",
  "section": "charts",
  "job": "See a profile, a flow, a gap to plan or the times something was down, at a glance.",
- "summary": "Radar, Sankey, diverging bars, butterfly, state timeline and status history grid.",
+ "summary": "Radar, Sankey, diverging bars, agree or disagree bars, butterfly, state timeline and status history grid.",
  "usefulness": 39,
  "aka": [
   "spider chart",
@@ -21,7 +21,15 @@
   "uptime chart",
   "status over time",
   "state bars",
-  "status squares"
+  "status squares",
+  "likert chart",
+  "likert scale chart",
+  "diverging stacked bar",
+  "diverging stacked bar chart",
+  "opinion scale chart",
+  "agree disagree chart",
+  "survey results chart",
+  "sentiment bars"
  ],
  "tags": [
   "chart",
@@ -29,7 +37,10 @@
   "flow",
   "variance",
   "status",
-  "comparison"
+  "comparison",
+  "survey",
+  "opinion",
+  "stacked"
  ],
  "decide": [
   {
@@ -46,6 +57,11 @@
    "if": "Amounts split and join on their way from start to end",
    "use": "sankey-diagram",
    "because": "Band width shows the large ways, and one press follows a single group."
+  },
+  {
+   "if": "Several survey questions have the same answers from disagree to agree",
+   "use": "agree-or-disagree-bars",
+   "because": "Agree to the right, disagree to the left: the questions rank themselves."
   },
   {
    "if": "You need to know when something was down, and for how long",
@@ -120,6 +136,14 @@
     "No",
     "28 runs, 14 on phones",
     "14 newest runs"
+   ],
+   "agree-or-disagree-bars": [
+    "Do people agree?",
+    "Same five answers per question",
+    "In the pieces, sums at ends",
+    "A little",
+    "About 15 questions",
+    "Question above its bar"
    ]
   }
  },
@@ -127,7 +151,6 @@
   "Radar: number of rings, labels on the rings, thicker lines",
   "Radar with small charts side by side, one for each thing, when there are more than three",
   "Diverging bars in one colour when over and under are equally good",
-  "Diverging stacked bars for answers from “disagree” to “agree”, with the neutral answers in the middle",
   "Butterfly with age groups: a population pyramid",
   "Sankey for money: income on the left, costs and profit on the right",
   "Sankey bands in the colour of their start, for up to four starts",
@@ -146,7 +169,8 @@
   "A Sankey that loses amounts between two stages without saying where they went",
   "A failure of two minutes that is too thin to see. Give it at least 4 px",
   "Counting closing hours as down time",
-  "Colour alone for states. Add words or signs"
+  "Colour alone for states. Add words or signs",
+  "Leaving out neutral answers in a chart of opinions. 30% agree and 34% disagree looks like a fight, although 35% do not mind"
  ],
  "usedIn": [
   "dashboards",
@@ -154,14 +178,17 @@
   "financial-reports",
   "budgets-forecasts",
   "status-pages",
-  "long-jobs"
+  "long-jobs",
+  "form-responses"
  ],
  "goesWith": [
   "bar-share-charts",
   "chart-cards",
   "chart-legends-tooltips",
   "comparisons",
-  "segmented-controls"
+  "segmented-controls",
+  "form-responses",
+  "surveys"
  ],
  "sources": [
   {
@@ -233,6 +260,22 @@
    "url": "https://www.home-assistant.io/dashboards/history-graph/",
    "publisher": "Home Assistant",
    "howUsed": "States of several things over the last 24 hours, with a chosen number of hours.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "The case against diverging stacked bars",
+   "url": "https://www.datawrapper.de/blog/divergingbars",
+   "publisher": "Datawrapper",
+   "howUsed": "What is hard to read in them, and why neutral answers must stay in the chart. Reason for the bold sums and for neutral set apart.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Likert scale",
+   "url": "https://en.wikipedia.org/wiki/Likert_scale",
+   "publisher": "Wikipedia",
+   "howUsed": "Bars centred on the neutral answer, agreement to the right.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -460,6 +503,10 @@
    "linkedFrom": [
     {
      "ref": "customer-paths/attribution-by-channel",
+     "as": "alternative"
+    },
+    {
+     "ref": "relationship-charts/agree-or-disagree-bars",
      "as": "alternative"
     },
     {
@@ -702,7 +749,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "trend-charts/holds-then-jumps",
+     "as": "alternative"
+    }
+   ],
    "path": "web/charts/relationship-charts/state-timeline.html",
    "preview": "web/charts/relationship-charts/previews/state-timeline.jpg",
    "previewSize": [
@@ -710,6 +762,131 @@
     610
    ],
    "previewPhone": "web/charts/relationship-charts/previews/state-timeline-phone.jpg"
+  },
+  {
+   "id": "agree-or-disagree-bars",
+   "name": "Agree or disagree bars (Likert chart)",
+   "usefulness": 35,
+   "idea": "Each question is one bar: agreement grows to the right of neutral, disagreement to the left.",
+   "bestFor": "Several questions with the same five answers: customer, staff and course surveys",
+   "avoidWhen": "There is one question, or the exact share of each single answer counts: use bars from one edge",
+   "tradeoffs": {
+    "gains": [
+     "The place of the bar answers first: more agree or more disagree",
+     "Questions can be ranked by either side",
+     "How strong the opinion is stays visible",
+     "One line per question, so ten fit on a screen"
+    ],
+    "costs": [
+     "The outer pieces have no common edge and are hard to compare",
+     "Neutral answers in the middle push both sides outwards",
+     "Needs a word of explanation the first time"
+    ]
+   },
+   "seenIn": [
+    "Financial Times Visual Vocabulary (diverging stacked bar)",
+    "HH package for R (Likert plots)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title that says the result: “It looked like the pictures”: 83% agree; below it the survey, month and number of answers",
+     "Neutral in the middle or Set apart, and Sort by",
+     "Key with five colours: two shades for disagree, grey, two shades for agree",
+     "One row per question: its words at the left, then the bar on a line that runs through all rows",
+     "In each piece its share; at both ends in bold the sum of disagree and of agree"
+    ],
+    "flow": [
+     "Read the bold numbers from top to bottom",
+     "Sort by Most disagree: the rows change places and the title names the worst",
+     "Set apart: agree and disagree start at the line, and neutral moves to a column of its own",
+     "Press a question: two thinner bars open below it, online and shop",
+     "Point at a piece: answer, people and share"
+    ],
+    "behaviour": [
+     "With neutral in the middle half of it lies on each side of the line. Set apart, both sides start at the line and can be compared exactly",
+     "One scale for all rows, also for the opened ones, whatever is sorted or opened",
+     "The bold sums are worked out from people, then rounded, so they can differ by 1 from the pieces",
+     "A piece under 32 px has no number inside; the box and the opened rows have it",
+     "Fewer than 30 answers: show people, not percent, and say so in the line under the title",
+     "As asked keeps the order of the survey",
+     "Turn a question that is asked the other way round (“I had to wait too long”) before drawing, and say it"
+    ],
+    "states": [
+     "Neutral in the middle, most agree first",
+     "Neutral apart, in its own column",
+     "Most disagree first",
+     "Question open: online and shop below it",
+     "Few answers: 9 people, counted"
+    ],
+    "keyboard": [
+     "Tab: neutral, sort, then each question",
+     "Enter or Space on a question: opens and closes its split"
+    ],
+    "phone": "The question stands above its bar, which takes the whole width. Numbers inside small pieces drop out, the bold sums stay.",
+    "a11y": [
+     "Each bar reads all five answers with their shares",
+     "Two colours that stay apart without colour vision, and the darker shade is always the stronger answer",
+     "Each question is a button that says whether it is open"
+    ],
+    "copy": [
+     "Use the words of the survey, not numbers from 1 to 5",
+     "“My order came when you said”, the sentence people answered",
+     "Always the number of answers under the title"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Question above its bar"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "Five questions at most, bold sums large"
+    },
+    {
+     "formFactor": "paper",
+     "ref": "",
+     "how": "As it is, with neutral set apart"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“83 percent say it looked like the pictures, 7 percent do not”"
+    }
+   ],
+   "alternatives": [
+    "form-responses/question-summary",
+    "relationship-charts/diverging-bar-chart",
+    "relationship-charts/butterfly-chart",
+    "form-responses/compare-groups"
+   ],
+   "states": [
+    "default",
+    "neutral-apart",
+    "most-disagree",
+    "question-open",
+    "few-answers"
+   ],
+   "height": 500,
+   "width": "container",
+   "apps": [
+    "analytics",
+    "hr",
+    "education",
+    "support",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/charts/relationship-charts/agree-or-disagree-bars.html",
+   "preview": "web/charts/relationship-charts/previews/agree-or-disagree-bars.jpg",
+   "previewSize": [
+    1024,
+    522
+   ],
+   "previewPhone": "web/charts/relationship-charts/previews/agree-or-disagree-bars-phone.jpg"
   },
   {
    "id": "status-history-grid",
@@ -924,6 +1101,10 @@
     "any"
    ],
    "linkedFrom": [
+    {
+     "ref": "relationship-charts/agree-or-disagree-bars",
+     "as": "alternative"
+    },
     {
      "ref": "slope-and-dumbbell-charts/dumbbell-chart",
      "as": "alternative"

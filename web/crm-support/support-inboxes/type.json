@@ -3,7 +3,7 @@
   "name": "Support inboxes and tickets",
   "section": "crm-support",
   "job": "Let a support team answer the right customer next, with the order and history at hand.",
-  "summary": "Three panes, a table, tabs, next ticket by itself, one answer for many, handing over, rules for who gets what.",
+  "summary": "Three panes, a table, tabs, next ticket by itself, one answer for many, handing over, routing rules, reply time targets.",
   "usefulness": 64,
   "aka": [
     "help desk",
@@ -32,7 +32,16 @@
     "ticket routing",
     "distribute cases",
     "allocate work",
-    "hand out work"
+    "hand out work",
+    "SLA",
+    "SLA policy",
+    "SLA policies",
+    "SLA policy editor",
+    "service time targets",
+    "service levels",
+    "reply time targets",
+    "response time goals",
+    "business hours"
   ],
   "tags": [
     "support",
@@ -49,7 +58,9 @@
     "transfer",
     "routing",
     "rules",
-    "workload"
+    "workload",
+    "targets",
+    "working hours"
   ],
   "decide": [
     {
@@ -91,6 +102,11 @@
       "if": "The same kinds of tickets, leads or orders go to the same people every day",
       "use": "routing-rules",
       "because": "A list of rules hands them out in turn or by who has the least to do, and passes over who is away or full."
+    },
+    {
+      "if": "You promise customers a time, or want to know which one you can promise",
+      "use": "reply-time-targets",
+      "because": "Times by priority and working hours, tried on last month’s tickets before you save."
     }
   ],
   "compare": {
@@ -166,6 +182,14 @@
         "Waiting ones handed out together",
         "Best: by itself, with limits",
         "Rules as blocks"
+      ],
+      "reply-time-targets": [
+        "Sets the time others sort by",
+        "Late ones of last month",
+        "Does not apply",
+        "All priorities in one table",
+        "Says how soon, not who",
+        "Result first, rows as blocks"
       ]
     }
   },
@@ -191,7 +215,8 @@
     "Closing a ticket tells nobody that a new message opens it again, so people keep tickets open to be safe.",
     "Red everywhere. Only late is red. Less than an hour is amber. Everything else is grey.",
     "Handing over without a note. The colleague reads forty messages, or asks the customer again.",
-    "A rule that sends tickets to somebody on holiday. Pass over who is away, and say what happens when nobody is left."
+    "A rule that sends tickets to somebody on holiday. Pass over who is away, and say what happens when nobody is left.",
+    "A target that nobody tried. Work out how many of last month’s tickets would have missed it before you promise it."
   ],
   "usedIn": [
     "record-pages",
@@ -211,7 +236,9 @@
     "record-pages",
     "customer-account-pages",
     "rule-builders",
-    "team-schedulers"
+    "team-schedulers",
+    "countdowns",
+    "status-trackers"
   ],
   "sources": [
     {
@@ -348,6 +375,22 @@
       "publisher": "Odoo",
       "howUsed": "Assignment rules per team and person, a way to skip somebody, and a button that hands out waiting leads now.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Service level agreements (SLA)",
+      "url": "https://www.odoo.com/documentation/18.0/applications/services/helpdesk/overview/sla.html",
+      "publisher": "Odoo",
+      "howUsed": "A policy has a team, a priority, tags and a target in working hours; the deadline is put on the ticket. Informed reply-time-targets.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Set SLA goals in help desk",
+      "url": "https://knowledge.hubspot.com/help-desk/set-sla-goals-in-help-desk",
+      "publisher": "HubSpot",
+      "howUsed": "Time to first reply, next reply and close for each priority, when it is due soon, and a schedule in which it counts. Informed reply-time-targets.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1301,6 +1344,128 @@
         "commerce",
         "property",
         "logistics"
+      ]
+    },
+    {
+      "id": "reply-time-targets",
+      "name": "Reply time targets (SLA policies)",
+      "usefulness": 47,
+      "idea": "Set reply and solve times by priority, and see how many of last month’s tickets would be late.",
+      "bestFor": "Support teams that promise a time, or want to know which time they can promise",
+      "avoidWhen": "One or two people answer everything the same day: a sorted list is enough",
+      "tradeoffs": {
+        "gains": [
+          "A promise is tried on real tickets before it is made",
+          "One table for all priorities, no list of rules to read",
+          "Nights and weekends do not make a ticket late",
+          "Each late ticket can be opened, so the number is believed"
+        ],
+        "costs": [
+          "Needs a month of tickets with their times",
+          "Priority has to be right, or the target is wrong",
+          "A target alone answers nobody: people and rules do"
+        ]
+      },
+      "seenIn": [
+        "HubSpot (SLA goals by priority)",
+        "Odoo Helpdesk (SLA policies with working hours)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title and one line on what the two times mean",
+          "A table with a row per priority: Urgent, High, Normal, Low, each with one line on what belongs there. First reply within and Solved within are a number and a unit. At the right how many of last month were late",
+          "The clock runs: In working hours or Day and night. For working hours the days, opening and closing time and the time zone",
+          "A switch: stop the clock while we wait for the customer",
+          "At the side: “29 late of 412 tickets, 7%”, a bar for each priority, and See the late ones",
+          "A bar with Discard and Save targets as soon as something differs"
+        ],
+        "flow": [
+          "Read the result: with these targets 29 of 412 tickets in November were late",
+          "Change High from 2 hours to 1 hour. The number follows while you type: 47 late, 18 more than with the saved targets",
+          "Press 13 late in a row. A panel lists those tickets, the latest first, with how late and whether it was the reply or the solution",
+          "Switch to Day and night: 253 late. Nobody answers at night, so the promise would not hold",
+          "Press Save targets. Undo for 10 seconds"
+        ],
+        "behaviour": [
+          "Late is a ticket whose first reply or whose solution came after its time. It counts once",
+          "In working hours only minutes on the chosen days between opening and closing count. One day is one working day, here 8.5 hours. Public holidays do not count",
+          "A ticket that arrives on Saturday starts on Monday at 9:00 am",
+          "While the customer has to answer, the clock stands still, and it goes on when they write",
+          "The result is always worked out from the whole last month, never from a sample",
+          "New targets count for tickets that arrive from now on. Those already open keep theirs",
+          "Solved can never be shorter than the first reply. The row says so, and Save is off",
+          "A row left empty has no target and its tickets are never late",
+          "In the inbox the time left comes from here: amber in the last quarter, red when it is over"
+        ],
+        "states": [
+          "Default: four targets and the result for November",
+          "Stricter: changed, with the difference to the saved targets",
+          "Day and night: the days and hours go away, many more are late",
+          "Late ones: the list in a panel",
+          "Cannot be: solved is shorter than the reply, the result waits",
+          "None: empty fields and what to do first"
+        ],
+        "keyboard": [
+          "Tab: number, unit, number, unit, then the late ones of that row",
+          "Ctrl+Z in a number takes the change back, and the result follows",
+          "Escape: closes the panel, the focus goes back to the button"
+        ],
+        "phone": "The result comes first. Each priority is a block with the two times beside each other. The bars go away, the late ones per row stay.",
+        "a11y": [
+          "Every field is named with its row: “High, first reply within”",
+          "The result is a live region",
+          "Late is said in words and numbers, not by colour"
+        ],
+        "copy": [
+          "“First reply within 2 hours”, not “FRT 2h”",
+          "“of 412 tickets, 7%. That is 18 more than with the saved targets”",
+          "“The clock runs in working hours”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Read the targets and the result. Changing them is work for a desk"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "For the team: “2 tickets late in 15 minutes”"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "On the wall: answered in time today, and what runs out next"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "Each month: how many were late, by priority, and the three latest"
+        }
+      ],
+      "alternatives": [
+        "routing-rules",
+        "ticket-table-for-managers",
+        "rule-builders/test-on-past",
+        "countdowns/time-left-in-a-list"
+      ],
+      "states": [
+        "default",
+        "stricter",
+        "day-and-night",
+        "late-ones",
+        "cannot-be",
+        "none"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "support",
+        "property",
+        "hr",
+        "any"
       ]
     }
   ],

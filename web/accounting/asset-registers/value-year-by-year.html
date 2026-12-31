@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset value year by year</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  [tabindex="-1"]:focus { outline: 0; }
+  .part { display: grid; gap: var(--sp-3); min-width: 0; } .part > h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  /* this option */
+  .ui-page { max-width: 1080px; margin-inline: auto; } .ui-page > * { min-width: 0; } h1, p { margin: 0; }
+  .ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); margin: 0; padding: 0; border: 0; } .ways legend { padding: 0; margin-bottom: var(--sp-2); font-weight: var(--fw-medium); }
+  .ways .ui-choice__text b { font-weight: var(--fw-strong); } .ways .ui-choice { align-items: start; }
+  .fig { font-variant-numeric: tabular-nums; color: var(--text); font-weight: var(--fw-medium); white-space: nowrap; }
+  .nums { display: grid; grid-template-columns: 200px 200px minmax(0, 1fr); gap: var(--sp-5); align-items: start; }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-8); align-items: start; }
+  figure[data-on="1"] .ui-chart__line.ui-s1, figure[data-on="2"] .ui-chart__line.ui-s2, figure[data-on="3"] .ui-chart__line.ui-s3 { stroke-width: 4; } figure .ui-chart__line { stroke-width: 1.5; }
+  .fold { display: inline-flex; align-items: center; gap: var(--sp-2); padding: 0; min-height: 28px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-align: left; } .fold .ui-icon { transition: rotate var(--dur-2); color: var(--text-muted); flex: none; } .fold[aria-expanded="true"] .ui-icon { rotate: 90deg; }
+  tr.sub td { color: var(--text-muted); } tr.sub td:first-child { padding-left: 36px; } tfoot td { font-weight: var(--fw-strong); border-top: 1px solid var(--text); } td.is-on, th.is-on { font-weight: var(--fw-strong); color: var(--text); }
+  .thead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); } .thead h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+ .body .ui-chart { position: sticky; top: var(--sp-6); }
+  @media (max-width: 860px) { .body { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .body .ui-chart { position: static; } .nums { grid-template-columns: 1fr 1fr; } .nums > p { grid-column: 1 / -1; } }
+  @media (max-width: 640px) { .ways { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); } .fold { min-height: 44px; } .ui-table td, .ui-table th { padding-inline: 0 var(--sp-2); } .ui-table :last-child { padding-right: 0; } .ui-table.is-all { font-size: var(--fs-13); } tr.sub td:first-child { padding-left: 24px; } .ui-pagehead__actions { width: 100%; order: 3; } .ui-pagehead__actions > .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#register">Fixed assets</a></li></ol></nav><div class="ui-pagehead__title"><h1 id="h" tabindex="-1"></h1></div><div class="ui-pagehead__actions" id="act"></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <form id="f" class="ui-stack ui-stack--lg" novalidate>
+    <fieldset class="ways" id="ways"><legend>How it loses value</legend></fieldset>
+    <div class="nums">
+      <div class="ui-field"><label class="ui-label" for="yrs">Spread over</label><div class="ui-control"><input class="ui-input ui-input--num" id="yrs" inputmode="numeric" autocomplete="off" aria-describedby="yrs-e"><span class="ui-control__affix">years</span></div><p class="ui-error" id="yrs-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="ui-field"><label class="ui-label" for="end">Worth at the end</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="end" inputmode="decimal" autocomplete="off" aria-describedby="end-e"></div><p class="ui-error" id="end-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    </div>
+  </form>
+  <div class="ui-alert" id="fixed" hidden><i data-ui-icon="lock"></i><div class="ui-alert__body"><p class="ui-alert__title">Straight line over 8 years, chosen in February 2025</p><p>21 months are posted, so the method stays. To change it from now on, add a revaluation in the register.</p></div></div>
+  <div class="body">
+    <figure class="ui-chart" id="c"></figure>
+    <section class="part"><div class="thead"><h2 id="t-h">Year by year</h2><label class="ui-choice" id="all-l"><input class="ui-switch" type="checkbox" role="switch" id="all"><span>Compare all three</span></label></div><table class="ui-table ui-table--compact" id="t"></table><p class="ui-small ui-muted" id="rest"></p></section>
+  </div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), E = ui.escape, MON = ui.date.MONTHS;
+const cents = n => Math.round(n * 100) / 100, m2 = n => ui.money(n, ''), whole = n => ui.money(n).replace(/\.\d\d$/, '');
+const ym = s => Number(s.slice(0, 4)) * 12 + Number(s.slice(5, 7)) - 1;
+/* the pallet wrapper is new; the van is in the books. The same two things stand in the other options */
+const WRAP = { tag: 'MS-0112', name: 'Pallet wrapper', cost: 8640, bought: '2026-12-14', life: 10 }, VAN = { tag: 'MS-0102', name: 'Delivery van, tail lift', cost: 61900, bought: '2025-02-10', life: 8, posted: ym('2026-11') };
+const WAYS = [['even', 'Straight line', 'The same every year'], ['fall', 'Falling rate', 'Most in the first years'], ['mix', 'Falling, then even', 'Most first, and all gone at the end']];
+let A = WRAP, way = 'even', life = 10, end = 0, all = false, open = new Set(), added = false;
+/* years run from July to June and are named by the June; the first month is the one after the purchase */
+function plan(w) {
+  const start = ym(A.bought) + 1, stop = start + life * 12, rows = [], r = 2 / life; let book = A.cost;
+  for (let y = Math.floor((start + 6) / 12); y * 12 - 6 < stop; y++) {
+    const a = Math.max(start, y * 12 - 6), b = Math.min(stop, y * 12 + 6), n = b - a, left = stop - a, even = w === 'even' ? (A.cost - end) / (life * 12) * n : (book - end) / left * n, fall = book * r * n / 12;
+    let d = cents(w === 'even' ? even : w === 'fall' ? fall : Math.max(fall, even)); if (b === stop && w !== 'fall') d = cents(book - end); d = Math.max(0, Math.min(d, cents(book - end)));
+    book = cents(book - d); rows.push({ y, from: a, n, d, book });
+  }
+  return rows;
+}
+const months = r => { const one = cents(r.d / r.n); return Array.from({ length: r.n }, (_, i) => ({ t: `${MON[(r.from + i) % 12]} ${Math.floor((r.from + i) / 12)}`, at: r.from + i, d: i === r.n - 1 ? cents(r.d - one * (r.n - 1)) : one })); };
+const nameOf = w => WAYS.find(x => x[0] === w)[1];
+function head() {
+  $('#h').textContent = A.name; $('#lead').textContent = `${A.tag}. Bought ${+A.bought.slice(8)} ${MON[+A.bought.slice(5, 7) - 1]} ${A.bought.slice(0, 4)} for ${ui.money(A.cost)}`;
+  $('#act').innerHTML = A.posted ? '' : added ? `<button class="ui-btn" id="undo" type="button">Take it out again</button><span class="ui-btn ui-btn--done" aria-disabled="true">${ui.icon('check')}In the register</span>` : `<button class="ui-btn ui-btn--primary" id="add" type="button">Add to register</button>`;
+  $('#f').hidden = !!A.posted; $('#fixed').hidden = !A.posted; $('#all-l').hidden = !!A.posted;
+}
+function cards() {
+  if ($('#ways').children.length < 2) $('#ways').insertAdjacentHTML('beforeend', WAYS.map(([k, n, why]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="way" value="${k}"><span class="ui-choice__text"><b>${n}</b><span class="ui-small ui-muted">${why}</span><span class="ui-small" data-say="${k}"></span></span></label>`).join(''));
+  for (const [k] of WAYS) { const p = plan(k), half = p[Math.floor(p.length / 2) - 1]; $(`[data-say="${k}"]`).innerHTML = `<span class="fig">${whole(half.book)}</span> left in June ${half.y}, <span class="fig">${whole(p.at(-1).book)}</span> at the end`; $(`input[value="${k}"]`).checked = k === way; }
+}
+function draw() {
+  cards(); const p = plan(way), P = A.posted ? [plan(way)] : WAYS.map(([k]) => plan(k)), names = A.posted ? ['Book value'] : WAYS.map(x => x[1]);
+  $('#c').dataset.on = A.posted ? 1 : WAYS.findIndex(x => x[0] === way) + 1;
+  ui.chart($('#c'), { type: 'line', format: 'money', height: 300, labels: ['Bought', ...p.map(r => String(r.y))], series: P.map((q, i) => ({ name: names[i], values: [A.cost, ...q.map(r => Math.round(r.book))], colour: i + 1 })) });
+  if (!$('#c figcaption')) $('#c').insertAdjacentHTML('afterbegin', '<figcaption>Book value at the end of each June</figcaption>');
+  $('#t-h').textContent = all ? 'Book value year by year' : A.posted ? 'Year by year' : `${nameOf(way)}, year by year`; $('#t').classList.toggle('is-all', all);
+  if (all) { $('#t').innerHTML = `<thead><tr><th>To June</th>${WAYS.map(([k, n]) => `<th class="is-num${k === way ? ' is-on' : ''}" style="white-space:normal">${n}</th>`).join('')}</tr></thead><tbody>${p.map((r, i) => `<tr><td>${r.y}</td>${WAYS.map(([k], j) => `<td class="is-num${k === way ? ' is-on' : ''}">${m2(P[j][i].book)}</td>`).join('')}</tr>`).join('')}</tbody>`; }
+  else $('#t').innerHTML = `<thead><tr><th>Year to June</th><th class="is-num">Loses</th><th class="is-num">Book value after</th></tr></thead><tbody>${p.map(r => { const on = open.has(r.y), done = A.posted && r.from + r.n - 1 <= A.posted, part = A.posted && !done && r.from <= A.posted; return `<tr><td><button class="fold" type="button" data-y="${r.y}" aria-expanded="${on}">${ui.icon('chevron-right', 'sm')}${r.y}${r.n < 12 ? ` <span class="ui-small ui-muted">${r.n} months${done ? ", posted" : ""}</span>` : done ? ' <span class="ui-small ui-muted">posted</span>' : ''}${part ? ' <span class="ui-small ui-muted">posted to November</span>' : ''}</button></td><td class="is-num">${m2(r.d)}</td><td class="is-num">${m2(r.book)}</td></tr>` + (on ? months(r).reduce((o, x) => { o.b = cents(o.b - x.d); o.h += `<tr class="sub"><td>${x.t}</td><td class="is-num">${m2(x.d)}</td><td class="is-num">${m2(o.b)}</td></tr>`; return o; }, { b: cents(r.book + r.d), h: '' }).h : ''); }).join('')}</tbody><tfoot><tr><td>Together</td><td class="is-num">${m2(cents(p.reduce((s, r) => s + r.d, 0)))}</td><td class="is-num">${m2(p.at(-1).book)}</td></tr></tfoot>`;
+  const left = cents(p.at(-1).book - end); $('#rest').textContent = way === 'fall' && left > 0 && !A.posted ? `A falling rate never reaches ${end ? 'the end value' : 'zero'}: ${ui.money(left)} is still to go after ${life} years. “Falling, then even” takes it all.` : ''; $('#rest').hidden = !$('#rest').textContent;
+}
+const wrong = (id, say) => { const p = $(`#${id}-e`), i = $(`#${id}`); p.hidden = !say; $('span', p).textContent = say || ''; say ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); return !say; };
+const num = s => { const t = String(s).replace(/[$,\s]/g, ''); return /^\d+(\.\d+)?$/.test(t) ? +t : NaN; };
+function read() {
+  const y = num($('#yrs').value), e = $('#end').value.trim() ? num($('#end').value) : 0;
+  const a = wrong('yrs', Number.isInteger(y) && y >= 2 && y <= 40 ? '' : 'Write whole years, from 2 to 40'), b = wrong('end', isNaN(e) ? 'Write an amount, such as 500' : e >= A.cost ? `Less than the ${whole(A.cost)} it cost` : '');
+  if (!a || !b) return false; if (y !== life || e !== end) { life = y; end = e; draw(); } return true;
+}
+$('#f').addEventListener('change', e => { if (e.target.name === 'way') { way = e.target.value; draw(); ui.say(`${nameOf(way)}: ${$(`[data-say="${way}"]`).textContent}`); } else { read(); if (e.target.id === 'end' && !e.target.hasAttribute('aria-invalid')) ui.write(e.target, m2(end)); } });
+$('#f').addEventListener('submit', e => { e.preventDefault(); read(); });
+$('#all').addEventListener('change', e => { all = e.target.checked; draw(); });
+$('#t').addEventListener('click', e => { const b = e.target.closest('.fold'); if (!b) return; const y = +b.dataset.y; open.has(y) ? open.delete(y) : open.add(y); draw(); $(`[data-y="${y}"]`).focus(); });
+function lock(on) { added = on; $('#f').querySelectorAll('input').forEach(i => i.disabled = on); head(); }
+$('#act').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'undo') { lock(false); $('#add').focus(); return; } if (!read()) return $('[aria-invalid="true"]').focus(); lock(true); $('#undo').focus(); ui.toast(`${A.name}: ${nameOf(way).toLowerCase()} over ${life} years. The first month is January`); });
+$('.ui-crumbs').addEventListener('click', e => { e.preventDefault(); ui.toast('The register is its own page: “Fixed asset register”'); });
+function start() {
+  const s = ui.state; A = s === 'in-the-books' ? VAN : WRAP; life = A.life; end = s === 'worth-something-left' ? 1200 : 0; way = s === 'falling-rate' ? 'fall' : s === 'worth-something-left' ? 'mix' : 'even'; all = s === 'all-three'; open = new Set(s === 'months-open' ? [2027] : []);
+  $('#yrs').value = s === 'years-wrong' ? '100' : life; $('#end').value = m2(end); $('#all').checked = all; lock(s === 'added'); draw(); wrong('yrs', ''); wrong('end', ''); if (s === 'years-wrong') read();
+}
+start(); document.addEventListener('ui:state', () => setTimeout(start, 0));
+</script>
+</body>
+</html>

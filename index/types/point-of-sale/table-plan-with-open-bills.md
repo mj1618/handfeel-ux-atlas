@@ -3,7 +3,7 @@
 
 Start from a plan of the room; press a table to see its bill, add to it, split it or take payment.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
 Rebuild it with the product's own components. 
 
 - Best for: Restaurants, bars and cafes with table service, where a bill stays open for an hour.
@@ -94,7 +94,7 @@ The list replaces the plan, with tables that wait on top. A table opens over the
 - [Payment screen with change](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/payment-with-change.md): Card is one button; cash has one button per likely note, each showing the change to give.
 - Alternative to [Floor plan with the arrivals list](https://mj1618.github.io/handfeel-ux-atlas/index/types/guest-check-in/floor-plan-with-arrivals.md) in Checking guests in: Choose a party on the left. The tables that fit are outlined, and the best one is filled.
 - Alternative to [Order at the table by QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table/order-at-the-table.md) in Till and table service: The code opens the menu for your table; send dishes to the kitchen and pay at the end.
-- Alternative to [Table waitlist](https://mj1618.github.io/handfeel-ux-atlas/index/types/till-and-table/table-waitlist.md) in Till and table service: One row per party: how many, minutes waited of those promised, then Text or Seat.
+- Alternative to [Open sales as tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/put-a-sale-aside.md): Every unfinished sale is a tab on top, so the next customer is served while one fetches her purse.
 
 ## Tested by agents, not by people
 

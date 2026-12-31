@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Special assistance request</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } h1:focus { outline: 0; }
+  .page { width: min(980px, 100% - 48px); margin-inline: auto; padding-block: 32px 48px; }
+  .top { margin-bottom: 20px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 2px; color: var(--text-muted); } .who { max-width: 320px; margin-bottom: 24px; }
+  .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .sides { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; } .sum { position: sticky; top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); display: grid; gap: 16px; } .sum h2 { font-size: 16px; line-height: 24px; }
+  .pairs li { display: flex; justify-content: space-between; gap: 4px 16px; padding: 8px 0; border-top: 1px solid var(--line); } .pairs li > :first-child { min-width: 0; } .pairs li > :last-child { flex: none; font-variant-numeric: tabular-nums; } .pairs .is-none { color: var(--text-muted); }
+  /* the way there: one stop after the other on a line */
+  .stop { position: relative; padding: 0 0 28px 40px; } .stop::before { content: ""; position: absolute; left: 11px; top: 28px; bottom: -4px; border-left: 2px solid var(--line-press); } .stop:last-child::before { display: none; } .stop:last-child { padding-bottom: 0; }
+  .dot { position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line-field); display: grid; place-items: center; font-size: 12px; font-weight: 600; background: var(--surface); } .dot.is-on { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .dot.is-warn { background: var(--warn); border-color: var(--warn); color: var(--surface); }
+  .stop__h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; margin-bottom: 10px; } .stop__h h2 { font-size: 16px; line-height: 28px; } .stop__h p { line-height: 28px; font-size: var(--fs-13); color: var(--text-muted); }
+  .more { margin: 4px 0 10px 28px; padding: 14px 16px; border-radius: var(--r-md); background: var(--surface-2); display: grid; gap: 14px; } .more legend { font-weight: var(--fw-medium); margin-bottom: 6px; padding: 0; } .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .also .ui-link { min-height: 24px; } .also { margin: 0 0 8px 28px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .got { display: grid; gap: 12px; } .got li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; } .got .ui-icon { margin-top: 1px; } .got .is-wait .ui-icon { color: var(--text-muted); } .got .is-no .ui-icon { color: var(--warn); } .got small { display: block; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); } .got b { font-weight: var(--fw-medium); } .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .late { margin-bottom: 24px; }
+  @media (max-width: 860px) { .page { width: calc(100% - 32px); padding-block: 20px 24px; } .top h1 { font-size: 22px; line-height: 30px; } .sides { grid-template-columns: minmax(0, 1fr); gap: 28px; } .sum { position: static; } .who { max-width: none; } }
+  @media (max-width: 480px) { .stop { padding-left: 36px; } .more, .also { margin-left: 0; } .pair { grid-template-columns: minmax(0, 1fr); } .acts .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top"><h1 id="h" tabindex="-1">What help do you need on the way?</h1><p id="lead">Tick it at each place. It costs nothing, and you do not have to say why.</p></header>
+  <div class="ui-alert ui-alert--warn late" id="late" hidden><i data-ui-icon="clock"></i><div class="ui-alert__body"><p class="ui-alert__title">Your flight leaves in 20 hours</p><p>Places need 48 hours to plan. Send this, and also call <a class="ui-link" style="white-space:nowrap" href="tel:1800975711">1800 975 711</a>, so that nobody misses it.</p></div></div>
+  <div class="sides">
+    <div><div class="ui-field who" id="whoField"><label class="ui-label" for="who">Who needs help?</label><span class="ui-select"><select id="who"><option value="Tess">Tess Elizabeth Moran</option><option value="Daniel" selected>Daniel O’Rourke Moran</option><option value="Ivy">Ivy Moran, 8 years</option></select></span></div>
+      <ol id="trip"></ol></div>
+    <aside class="sum" aria-label="Your request"><h2 id="sumH"></h2><ul class="pairs" id="sumL"></ul>
+      <div class="ui-choices" id="keep"><label class="ui-choice"><input class="ui-check" type="checkbox" id="back" checked><span class="ui-choice__text"><span>The same on the way back</span><span class="ui-small ui-muted">Fri 19 March, 4:40 pm</span></span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="save"><span class="ui-choice__text"><span>Fill this in for my next trip</span><span class="ui-small ui-muted">Kept in your profile until you delete it</span></span></label></div>
+      <div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="send" type="button">Ask for this help</button><p class="ui-error" id="none" hidden role="alert"><i data-ui-icon="alert sm"></i><span>Tick at least one thing first.</span></p></div>
+      <p class="fine" id="when">Each place answers by Wed 30 December. We write to you, and it shows here.</p></aside>
+  </div>
+</main>
+<script>
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+  /* The trip of the other options in this type: Sydney to Auckland, Friday 12 March 2027. */
+  const STOPS = [
+    { id: 'dep', place: 'Sydney Airport', when: 'Fri 12 March, from 7:15 am', items: [['wheel', 'Wheelchair to the gate', ''], ['guide', 'Somebody to walk with me', 'Through check-in and security, up to the gate'], ['quiet', 'A quiet place to wait', '']], yes: 'Meet at the help point inside Door 4, 7:15 am' },
+    { id: 'board', place: 'Getting on the plane', when: '8:35 am', items: [['lift', 'A lift instead of the stairs', ''], ['first', 'Board before the others', ''], ['seat', 'Help from the door to my seat', '']], yes: 'The crew knows. Be at the gate by 8:25 am' },
+    { id: 'air', place: 'On board', when: '9:15 am to 2:25 pm', items: [['own', 'Bring my own wheelchair or walker', 'It travels free, on top of your bags'], ['toilet', 'Help to the toilet door', ''], ['dog', 'My assistance dog travels with me', ''], ['print', 'Safety card in large print or braille', '']], yes: 'Written on the crew’s list for seat 6C' },
+    { id: 'arr', place: 'Auckland Airport', when: '2:25 pm', items: [['wheel', 'Wheelchair to the exit', ''], ['guide', 'Somebody to walk with me', 'Through passport control and customs'], ['bags', 'Help to lift my bags off the belt', '']], yes: 'Somebody waits at the plane door with your name' }];
+  const at = (stop, kind) => $(`#${stop}-${kind}`), on = (s) => s.items.filter(([k]) => at(s.id, k).checked), total = () => STOPS.reduce((t, s) => t + on(s).length, 0);
+  const WALK = `<fieldset class="ui-choices"><legend>How far can you walk?</legend>${[['Short ways, and I can climb stairs'], ['Short ways, but no stairs'], ['I cannot walk']].map(([t], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="walk" value="${i}"${i === 1 ? ' checked' : ''}><span>${t}</span></label>`).join('')}</fieldset>`;
+  const OWN = `<div class="pair"><div class="ui-field"><label class="ui-label" for="kind">What is it?</label><span class="ui-select"><select id="kind"><option>Folding wheelchair</option><option value="e">Electric wheelchair</option><option>Walker</option></select></span></div><div class="ui-field"><label class="ui-label" for="kg">Weight</label><div class="ui-control"><input class="ui-input ui-input--num" id="kg" inputmode="decimal" value="14"><span class="ui-control__affix">kg</span></div></div></div><div class="ui-field" id="bat" hidden><label class="ui-label" for="battery">Battery</label><span class="ui-select"><select id="battery"><option>Lithium, can be taken out</option><option>Lithium, built in</option><option>Gel or dry</option></select></span><p class="ui-help">It is on the label. The airline has to know it before it loads the chair.</p></div>`;
+  let form = '', asked = false;
+  $('#trip').innerHTML = STOPS.map((s, n) => `<li class="stop" id="s-${s.id}"><span class="dot" aria-hidden="true">${n + 1}</span><div class="stop__h"><h2 id="h-${s.id}">${s.place}</h2><p>${s.when}</p></div><div class="ui-choices" role="group" aria-labelledby="h-${s.id}">${s.items.map(([k, name, note]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" id="${s.id}-${k}" data-stop="${s.id}" data-kind="${k}"><span class="ui-choice__text"><span>${name}</span>${note ? `<span class="ui-small ui-muted">${note}</span>` : ''}</span></label>${k === 'own' ? `<div class="more" id="own" hidden>${OWN}</div>` : ''}${k === 'wheel' ? `<div class="more" data-walk="${s.id}" hidden></div>` : ''}${s.id === 'dep' && (k === 'wheel' || k === 'guide') ? `<p class="also" data-also="${k}" hidden>Also at Auckland Airport? <button class="ui-link" type="button">Add it there too</button></p>` : ''}`).join('')}</div><ul class="got" hidden></ul></li>`).join('');
+  const walk = document.createRange().createContextualFragment(WALK).firstElementChild; $('[data-walk=dep]').append(walk);
+  /* Only shows and hides: nothing that somebody is using is drawn again. */
+  function draw() {
+    const dep = at('dep', 'wheel').checked, arr = at('arr', 'wheel').checked, home = dep || !arr ? 'dep' : 'arr';
+    if (walk.parentElement.dataset.walk !== home) $(`[data-walk=${home}]`).append(walk); $('[data-walk=dep]').hidden = !dep; $('[data-walk=arr]').hidden = !arr || dep;
+    $('#own').hidden = !at('air', 'own').checked; $('#bat').hidden = $('#kind').value !== 'e';
+    ['wheel', 'guide'].forEach((k) => { $(`[data-also=${k}]`).hidden = !at('dep', k).checked || at('arr', k).checked; });
+    $('#sumH').textContent = `Help for ${$('#who').value}`; if (total()) $('#none').hidden = true;
+    $('#sumL').innerHTML = STOPS.map((s) => { const n = on(s).length; return `<li class="${n ? '' : 'is-none'}"><span>${s.place}</span><span>${n ? many(n, 'thing') : 'None'}</span></li>`; }).join('');
+    STOPS.forEach((s) => $(`#s-${s.id} .dot`).classList.toggle('is-on', !asked && on(s).length > 0));
+  }
+  /* After sending: the same places, each with its answer. */
+  function answers(open, no) {
+    asked = true; const list = STOPS.filter((s) => on(s).length), sure = list.filter((s) => !open.includes(s.id) && s.id !== no).length;
+    $('#h').textContent = sure === list.length ? `Everything is confirmed for ${$('#who').value}` : no ? 'One thing is not possible' : 'Your request is sent';
+    $('#lead').textContent = `${sure} of ${many(list.length, 'place')} confirmed. ${sure === list.length ? 'You need nothing else on the day.' : no ? 'Choose what to do about the quiet room.' : 'The others answer by Wed 30 December.'}`;
+    STOPS.forEach((s) => {
+      const li = $(`#s-${s.id}`), items = on(s), wait = open.includes(s.id), bad = s.id === no; $('.ui-choices', li).hidden = true; const dot = $('.dot', li); dot.className = `dot${bad ? ' is-warn' : items.length && !wait ? ' is-on' : ''}`; dot.innerHTML = bad ? '!' : items.length && !wait ? ui.icon('check', 'sm') : STOPS.indexOf(s) + 1;
+      const ul = $('.got', li); ul.hidden = false;
+      ul.innerHTML = !items.length ? '<li><span></span><span class="ui-muted">Nothing asked here</span></li>' : items.map(([k, name]) => (bad && k === 'quiet' ? `<li class="is-no">${ui.icon('alert')}<div><b>${name}</b><small>The quiet room is closed for building work until April.</small><div class="acts"><button class="ui-btn ui-btn--sm" type="button" data-fix="first">Board before the others instead</button><button class="ui-btn ui-btn--sm" type="button" data-fix="">Leave it out</button></div></div></li>` : `<li class="${wait ? 'is-wait' : ''}">${ui.icon(wait ? 'clock' : 'check')}<div><b>${name}</b></div></li>`)).join('') + `<li><span></span><small>${wait ? 'Waiting for an answer' : `Confirmed. ${s.yes}`}</small></li>`;
+    });
+    $('#whoField').hidden = $('#keep').hidden = $('#none').hidden = true; $('#send').className = 'ui-btn ui-btn--block'; $('#send').textContent = 'Change the request';
+    $('#when').innerHTML = `${$('#back').checked ? 'Also asked for the way back on Fri 19 March. ' : ''}Questions on the day: <a class="ui-link" style="white-space:nowrap" href="tel:1800975711">1800 975 711</a>`;
+  }
+  function edit() {
+    asked = false; $$('.stop').forEach((li, i) => { $('.ui-choices', li).hidden = false; $('.got', li).hidden = true; $('.dot', li).className = 'dot'; $('.dot', li).textContent = i + 1; });
+    $('#h').textContent = 'What help do you need on the way?'; $('#lead').textContent = 'Tick it at each place. It costs nothing, and you do not have to say why.'; $('#whoField').hidden = $('#keep').hidden = false; $('#send').className = 'ui-btn ui-btn--primary ui-btn--lg ui-btn--block'; $('#send').textContent = 'Ask for this help'; $('#when').textContent = 'Each place answers by Wed 30 December. We write to you, and it shows here.'; draw();
+  }
+  document.addEventListener('change', (e) => { if (e.target.id !== 'kg') draw(); });
+  $('#trip').addEventListener('click', (e) => {
+    const also = e.target.closest('[data-also] button'), fix = e.target.closest('[data-fix]');
+    if (also) { const k = also.parentElement.dataset.also; at('arr', k).checked = true; draw(); at('dep', k).focus({ preventScroll: true }); ui.say('Added at Auckland Airport'); }
+    if (fix) { at('dep', 'quiet').checked = false; if (fix.dataset.fix) at('board', 'first').checked = true; draw(); answers([]); $('#h').focus(); }
+  });
+  $('#send').addEventListener('click', () => {
+    if (asked) { edit(); $('#h').focus(); } else if (!total()) { $('#none').hidden = false; $('.ui-check').focus(); } else { answers(['dep', 'arr']); $('#h').focus(); scrollTo(0, 0); }
+  });
+  const s = ui.state, tick = (list) => list.forEach((id) => { $(`#${id}`).checked = true; });
+  if (s !== 'empty') tick(['dep-wheel', 'board-lift', 'air-own', ...(s === 'default' ? [] : ['arr-wheel', 'arr-bags']), ...(s === 'not-possible' ? ['dep-quiet'] : [])]);
+  $('#late').hidden = s !== 'too-late'; if (s === 'too-late') $('#when').textContent = 'Usually answered within 4 hours.';
+  draw(); if (s === 'sent') answers(['dep', 'arr']); if (s === 'all-confirmed') answers([]); if (s === 'not-possible') answers([], 'dep');
+</script>
+</body>
+</html>

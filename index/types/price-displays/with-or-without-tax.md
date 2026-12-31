@@ -72,3 +72,4 @@ The switch is in the menu or on top of the list, with the same words.
 
 - [Variant order table](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/variant-order-table.md) in Product pages: Every size and colour is a row. Type how many of each, then add all at once.
 - [Purchase order checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/on-account.md) in Checkouts: Companies give an order number instead of a card, and a manager approves.
+- Alternative to [Unit and currency switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text/in-other-units.md) in Numbers, money and changes as text: A switch over the figures shows them in other units or currency. Press one to see all.

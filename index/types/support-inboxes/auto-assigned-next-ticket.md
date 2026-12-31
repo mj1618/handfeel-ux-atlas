@@ -3,7 +3,7 @@
 
 No list to choose from: the most urgent ticket opens by itself, then the next one.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Large teams with many similar tickets, new agents, and shifts with a promised reply time.

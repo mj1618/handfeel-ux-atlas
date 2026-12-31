@@ -3,7 +3,7 @@
 
 One square for each run or check, in rows; press a square to see what happened.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Nightly jobs, backups, imports, tests, daily checks and habits: anything at fixed times
@@ -76,6 +76,6 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Also consider
 
-- [Calendar heat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/calendar-heatmap.md) in Heat maps, scatter plots and histograms: Every day of the year is a small square, in columns of weeks, darker for more.
+- [Calendar heat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/calendar-heatmap.md) in Heat maps, scatter plots, histograms and risk matrix: Every day of the year is a small square, in columns of weeks, darker for more.
 - [Uptime history page](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages/uptime-history-page.md) in Service status pages: Each service has a row of 90 daily bars; press a day to read what went wrong.
 - [State timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/state-timeline.md): One row per system, with coloured bars as long as each state lasted.

@@ -76,5 +76,5 @@ Same size. The title wraps to two lines and the tile stays in the middle of the 
 
 - [Dates and times as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md): Show when something happened or will happen, so it is understood at once.
 - [Day headings with times](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text/day-headings.md) in Dates and times as text: The list is split by day: Today, Yesterday, Thursday 24 December. Rows show only a time.
-- [Calendar toolbar, mini calendar and events](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md): Move through a calendar, and see, open and change what is in it.
+- [Calendar toolbar, mini calendar, events and search](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md): Move through a calendar, and find, open and change what is in it.
 - [Event listing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages.md): Find an event to go to, on a day that suits you and near enough.

@@ -93,7 +93,7 @@ The picture stays at the top, about a third of the screen, and the choices scrol
 - [Line items with sections and subtotals](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/sections-and-extras.md) in Repeating rows and line items: Lines are grouped under headings with subtotals; some can be optional extras.
 - Alternative to [From price](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays/from-price.md) in Prices and sale badges: Shows the lowest price until you have chosen, then the exact one.
 - Alternative to [Required accessory check](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products/required-accessory-check.md) in Related products and add-ons: Lists what the product cannot run without; for each, add one that fits or say you have it.
-- Alternative to [Build your own box](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen/build-your-own-box.md) in Storefront: finding and buying: Choose a box size and fill its places. The price is fixed from the start.
+- Alternative to [Product configurator with rules (CPQ)](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/parts-that-fit.md) in Quotes and approvals by customers: Pick part after part. What does not fit is crossed out with the reason, and the price follows.
 
 ## Tested by agents, not by people
 

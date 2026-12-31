@@ -90,7 +90,7 @@ The amount with a full-width button. The sentence becomes three lines, words lef
 - [Payment method manager](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages/cards-on-file.md) in Billing, payment methods and cancelling: A list of saved cards that says which one is charged next and which one is the backup.
 - [Failed payment recovery](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages/payment-failed.md) in Billing, payment methods and cancelling: Says what failed and until when all works, with a box beside it to pay right there.
 - Alternative to [Cost estimate before you run it](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/estimate-before-run.md): Beside the button stands what this run will cost, and it changes with every setting.
-- Alternative to [Redeem a code](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/redeem-code.md) in Subscription changes: pause, renew, reactivate, redeem: Enter a code or open its link, see what changes on your bill, then use it.
+- Alternative to [Redeem a code](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/redeem-code.md) in Subscription changes: pause, renew, restore, refund: Enter a code or open its link, see what changes on your bill, then use it.
 - Alternative to [Try it once free](https://mj1618.github.io/handfeel-ux-atlas/index/types/locked-features/try-once-free.md) in Locked features: The paid thing works once with your own data. After that it asks for the plan.
 
 ## Tested by agents, not by people

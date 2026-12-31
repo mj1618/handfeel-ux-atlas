@@ -3,8 +3,8 @@
 
 See how a number changes over time, and read any point exactly.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: trend-charts/range-with-from-and-to, trend-charts/bars-and-line, trend-charts/find-one-line-among-many.
-12 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: line chart, line graph, area chart, time series, trend chart, multi-line chart, year over year chart, small multiples, annotated chart, forecast chart, chart with range slider, stacked area chart, stacked area graph, 100% stacked area chart, indexed chart, rebased chart, percent change chart, growth comparison chart, combo chart, combination chart, bar and line chart, column and line chart, dual axis chart, two axis chart, highlight a line, search in a chart, find a series, one line in colour, grey lines chart, spaghetti chart, range selector, chart range selector, range buttons, period buttons, period tabs, date range chart, from and to dates, 1M 3M 6M YTD 1Y All, stock chart range, time range picker.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: trend-charts/range-with-from-and-to, trend-charts/bars-and-line, trend-charts/smooth-line-over-daily-values, trend-charts/find-one-line-among-many, trend-charts/holds-then-jumps.
+14 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: line chart, line graph, area chart, time series, trend chart, multi-line chart, year over year chart, small multiples, annotated chart, forecast chart, chart with range slider, stacked area chart, stacked area graph, 100% stacked area chart, indexed chart, rebased chart, percent change chart, growth comparison chart, combo chart, combination chart, bar and line chart, column and line chart, dual axis chart, two axis chart, highlight a line, search in a chart, find a series, one line in colour, grey lines chart, spaghetti chart, range selector, chart range selector, range buttons, period buttons, period tabs, date range chart, from and to dates, 1M 3M 6M YTD 1Y All, stock chart range, time range picker, rolling average, moving average, 7-day average, smoothed line, smooth line chart, trend line over daily values, running mean, step line chart, step chart, stepped line, stepped line graph, stock level chart, price history chart, staircase chart, rate history.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -12,6 +12,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you show one number over time: **Line chart** (`single-line`). One line with a readable scale answers it. Add more only when somebody asks a second question.
 - If people look at the same number over the last month, the last year, or dates they already know: **Line chart with range buttons and dates** (`range-with-from-and-to`). The usual spans take one press, and any other is typed beside them.
 - If people ask whether this is better than last year: **Period comparison line chart** (`this-and-last`). Business figures have seasons. In the test it took the same days last year to see that the drop in December was normal.
+- If daily numbers jump so much that nobody sees the direction: **Rolling average over daily values** (`smooth-line-over-daily-values`). The line averages whole weeks, and the pale days behind it keep it honest.
+- If a value holds for a while and then jumps: price, rate, stock: **Step line chart** (`holds-then-jumps`). Flat parts show how long each value held. A normal line would draw a slope that never happened.
 - If two to six named things share one unit: **Multi-line chart with direct labels** (`several-named-lines`). Names at the line ends are read faster than a legend, and the lines can be compared directly.
 - If an amount and its rate belong together, such as sales and margin: **Combo chart** (`bars-and-line`). Bars and a line cannot be confused, and one look gives both. If the overlap confuses, put two charts above each other.
 - If the parts add up to a total, and the total matters as much: **Stacked area chart** (`stacked-area`). One point gives the total and every share. Only the lowest band and the total can be followed by eye, so take lines when each part counts.
@@ -32,11 +34,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Multi-line chart with direct labels | Which one grows, which shrinks? | Two to six, rest grey | Point: values beside the names | Only says it is unfinished | One series per name | Good up to five |
 | Combo chart | How do two numbers go together? | Bars and one line | Point: both, and their result | Only says it is unfinished | Two numbers per period | Good, both scales stay |
 | Stacked area chart | What is the total made of? | Two to five bands, rest grey | Point: amount and share of each | Only says it is unfinished | Parts that add up, none negative | Good up to five |
+| Rolling average over daily values | Which way is it going? | One, over daily bars | Point: average and that day | Only days later, as designed | Daily, some weeks or more | Very good |
 | Line chart with one line highlighted by search | Where does mine stand? | Dozens in grey, a few lit | Point: the lit lines | Only says it is unfinished | One series per name | Good, names beside the chart |
 | Annotated line chart | Why did it jump? | One | Point, or press a note | Only if somebody wrote a note | Somebody who writes notes | Good, with a list below |
 | Small multiples | Which one behaves differently? | Seven to forty | Point once: all, and the sum | Open one: year before in grey | One series per name | Good, but long |
 | Forecast chart with range | What comes next? | One, and a range | Point: forecast and range | Yes: inside the range or not | A full year or more | Good, but only 13 past weeks |
 | Indexed line chart | Which grew most since then? | Two to six, and the total | Point: percent and rounded amount | Yes, with 12 months per point | Two years for 12-month points | Good, start is typed |
+| Step line chart | What was it, and how long? | One | Point: value, dates, days held | Yes: every step is real | Date and value of each change | Very good |
 | Line chart with range zoom | What happened that week? | One, or two stretches | Choose a stretch, then point | Yes, after choosing a year earlier | Long, daily or finer | Works, exact dates are typed |
 
 ## Options
@@ -71,32 +75,42 @@ Bars for one number, a line for another, on the same months, each with its own n
 Coloured bands add up to the total; press a band to put it at the bottom. Best for: Two to five parts of one total over at least ten or so dates: sales by channel, costs by kind, visits by source, storage by team. Avoid when: Each part matters by itself, parts overtake each other, or values can be negative: use lines. Fewer than about ten dates: use stacked columns. In the test: The whole comes first, the parts follow with amount and share. By eye you can trust the top and the bottom, for the rest you point.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/stacked-area.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/stacked-area.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/stacked-area-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/stacked-area.html)
 
-### 7. Line chart with one line highlighted by search (`find-one-line-among-many`)
+### 7. Rolling average over daily values (`smooth-line-over-daily-values`)
+
+A smooth line runs over pale daily bars, and you choose how many days it averages. Best for: Daily numbers that jump with weekdays, weather or chance: sales, visits, cases, calls, energy. Avoid when: The jump itself is the news, or there are fewer than about three times as many days as the average holds.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/smooth-line-over-daily-values.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/smooth-line-over-daily-values.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/smooth-line-over-daily-values-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/smooth-line-over-daily-values.html)
+
+### 8. Line chart with one line highlighted by search (`find-one-line-among-many`)
 
 All lines are grey. Type a name and its line lights up, with the rest still there to compare. Best for: Dozens of products, shops or people on one chart, where each reader looks for a certain one. Avoid when: There are six lines or fewer: name them all at their ends instead.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/find-one-line-among-many.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/find-one-line-among-many.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/find-one-line-among-many-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/find-one-line-among-many.html)
 
-### 8. Annotated line chart (`with-what-happened`)
+### 9. Annotated line chart (`with-what-happened`)
 
 Notes above the line mark what happened; press one to compare before and after. Best for: Explaining jumps to people who were not there: launches, price changes, outages, campaigns. Avoid when: Nobody will write the notes, or the chart is a small tile. In the test: The only one that says why. The reason is read before the number.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/with-what-happened.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/with-what-happened.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/with-what-happened-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/with-what-happened.html)
 
-### 9. Small multiples (`small-multiples`)
+### 10. Small multiples (`small-multiples`)
 
 One small chart for each thing, in a grid; pointing at one reads the same week in all. Best for: Seven to forty things of one kind: product types, shops, regions, servers, staff. Avoid when: There are only two to six: one chart with named lines compares them better. In the test: The eye goes along the shapes and stops at the odd one. Questions about the whole need the table.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/small-multiples.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/small-multiples.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/small-multiples-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/small-multiples.html)
 
-### 10. Forecast chart with range (`what-may-come`)
+### 11. Forecast chart with range (`what-may-come`)
 
 The line goes on past today as a dashed line inside a band that gets wider. Best for: Planning stock, staff and cash from figures with a yearly pattern. Avoid when: There is less than a year of data, or nobody can say how the forecast is made. In the test: Made for looking ahead. The likely range is easier to believe than one number, and ticking a plan answers at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/what-may-come.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/what-may-come.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/what-may-come-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/what-may-come.html)
 
-### 11. Indexed line chart (`common-start`)
+### 12. Indexed line chart (`common-start`)
 
 Every line starts at 0% and shows how much it grew since the day you pick. Best for: Comparing the growth of things of very different size: a small and a large shop, channels, plans, regions, funds. Avoid when: The amounts themselves are the question, there is only one line, or some things have no value at the start. In the test: One question, answered at once: who grew most. Everything else takes longer than in the other charts, and what a point holds must be read first.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/common-start.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/common-start.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/common-start-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/common-start.html)
 
-### 12. Line chart with range zoom (`zoom-into-a-stretch`)
+### 13. Step line chart (`holds-then-jumps`)
+
+The line stays flat until the day a value changes, then jumps, so you see how long it held. Best for: Prices, interest and tax rates, stock levels, plan limits, settings, staff on duty. Avoid when: The value moves a little all the time, such as sales or temperature: a normal line is right.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/holds-then-jumps.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/holds-then-jumps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/holds-then-jumps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/holds-then-jumps.html)
+
+### 14. Line chart with range zoom (`zoom-into-a-stretch`)
 
 A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in. Best for: Years of daily data, or anything finer: sales, energy, prices, traffic, measurements. Avoid when: There are fewer than about 60 points. A period menu is enough then. In the test: A tool more than a picture. It asks for a choice first and then answers questions the others cannot.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/zoom-into-a-stretch.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/zoom-into-a-stretch.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/previews/zoom-into-a-stretch-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/charts/trend-charts/zoom-into-a-stretch.html)
@@ -120,6 +134,8 @@ A slim chart of all the data below; drag its handles, or drag on the chart, to z
 - Growth measured from an odd day: a holiday or a sale as the start makes every line look wrong. Start from a longer average
 - Names or bands that change places when pressed, without a pause: the second half of a double press then hits another one
 - Moving a chosen date to the end of its week or month without saying so
+- A rolling average without saying over how many days, or one that averages fewer days at its start
+- A slope between two prices. On no day did the product cost the amount in between: use steps
 
 ## Test results
 
@@ -164,6 +180,6 @@ Goals:
 
 ## Often used with it
 
-[Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Health record and test result pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Chart legends, tooltips and goal lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md), [Chart cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards.md), [Dashboard designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-designs.md), [To-do cards and insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [Heat maps, scatter plots and histograms](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md)
+[Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Analytics report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Health record and test result pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md), [Chart legends, tooltips and goal lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md), [Chart cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards.md), [Dashboard designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-designs.md), [To-do cards and insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [Heat maps, scatter plots, histograms and risk matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=trend-charts. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.json

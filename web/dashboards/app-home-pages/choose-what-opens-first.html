@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose what opens first</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  [hidden] { display: none !important; }
+  body { background: var(--surface); } h1, h2, h3, p, ul { margin: 0; } p { text-wrap: pretty; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 32px 56px; align-items: start; max-width: 1040px; } .left { display: grid; gap: 28px; min-width: 0; } h2 { font-size: var(--fs-16); line-height: 24px; }
+  .ways { display: grid; gap: 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .way { padding: 16px; border-top: 1px solid var(--line); } .way:first-child { border-top: 0; } .way:has(.ui-radio:checked) { background: var(--wash-accent); } .way .more { margin: 10px 0 0 28px; }
+  .way b { font-weight: var(--fw-medium); } .now { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .pic { position: sticky; top: 24px; display: grid; gap: 12px; } .pic button.shot { display: block; width: 100%; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; } .shot:hover { border-color: var(--text-muted); }
+  .mini { display: grid; grid-template-columns: 76px minmax(0, 1fr); min-height: 212px; } .mini .bar { background: var(--surface-2); border-right: 1px solid var(--line); padding: 12px 8px; display: grid; gap: 7px; align-content: start; } .mini .bar i { height: 8px; border-radius: 3px; background: var(--line-press); } .mini .bar i.on { background: var(--primary); } .mini .in { padding: 14px; display: grid; gap: 9px; align-content: start; min-width: 0; } .mini strong { font-size: var(--fs-16); line-height: 22px; } .mini .ln { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 8px; align-items: center; } .mini .ln i { width: 12px; height: 12px; border: 1.5px solid var(--line-field); border-radius: 3px; } .mini .ln span { font-size: var(--fs-12); line-height: 18px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .open { display: grid; gap: 20px; max-width: 760px; } .open:focus { outline: 0; } .open li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); } .open ul { padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .first { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 10px 14px; border-radius: var(--r-lg); background: var(--surface-2); font-size: var(--fs-13); } .first p { flex: 1 1 220px; }
+  .roles .ui-select { width: 100%; min-width: 150px; }
+  @media (max-width: 1100px) { .cols { grid-template-columns: minmax(0, 1fr); } .pic { position: static; max-width: 420px; } } @media (max-width: 860px) { .ui-page { padding-bottom: 96px; } }
+  @media (max-width: 640px) { .way .more { margin-left: 0; } .roles td, .roles th { padding-inline: 6px; } .roles th:last-child, .roles td:last-child { display: none; } }
+</style>
+</head>
+<body>
+<div class="ui-app">
+  <aside class="ui-sidebar">
+    <button class="ui-switcher" type="button"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">B</span><span class="ui-switcher__text"><b>Brightwell</b><small class="ui-muted">30 people</small></span></button>
+    <nav aria-label="Main" data-nav></nav>
+    <div class="ui-sidebar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--4" aria-hidden="true">TH</span><span class="ui-two"><span>Tamsin Hale</span><small>Project manager</small></span></span></div>
+  </aside>
+  <main class="ui-main"><div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate" id="tb">Settings</span></div><div class="ui-page" id="page"></div></main>
+</div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Brightwell</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close the menu"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><nav aria-label="All places" data-nav></nav></div></dialog>
+<div class="ui-menu ui-menu--sheet" id="more" popover aria-label="This page"><button class="ui-menu__item" type="button" id="pin"><i data-ui-icon="home"></i><span>Open this page first</span></button><button class="ui-menu__item" type="button" data-ui-copy="https://brightwell.example/page"><i data-ui-icon="link"></i><span>Copy link</span></button></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], ic = ui.icon, page = $('#page');
+/* the pages of Brightwell, with the first lines of each */
+const PG = {
+  home: ['Home', 'home', [['Approve the printing quote', 'Was due Wed 23 Dec'], ['Project meeting', '11:00 am'], ['Send the workshop agenda', 'By 12:00 pm'], ['Confirm the test sessions', 'By 5:00 pm']]],
+  work: ['My work', 'list-check', [['Approve the printing quote, $1,180.00', 'Was due Wed 23 Dec'], ['Send the workshop agenda to the team', 'By 12:00 pm'], ['Confirm the test sessions, 4 to 8 January', 'By 5:00 pm'], ['Check 4 product pages', 'Today']]],
+  updates: ['Updates', 'history', [['Marguerite moved Thursday’s test', 'Yesterday'], ['Joss moved Pricing to the top', 'Yesterday'], ['Dele recorded a payment', 'Yesterday']]],
+  projects: ['Projects', 'folder', [['Website redesign', 'Launches Fri 22 Jan'], ['Customer conference', 'Mon 8 Feb'], ['Price list 2027', 'Starts Fri 12 Mar'], ['Office move', 'Fri 3 Sep']]],
+  calendar: ['Calendar', 'calendar', [['Project meeting', '11:00 am'], ['Design workshop', '2:00 pm'], ['Call with Harbour Street Bakery', '4:00 pm']]],
+  customers: ['Customers', 'building', [['Harbour Dental Group', 'Fremantle'], ['Harbour Street Bakery', 'Fremantle'], ['Old Harbour Foods', 'Geelong']]],
+  invoices: ['Invoices', 'receipt', [['INV-2046', 'Paid'], ['INV-2047', 'Sent'], ['INV-2048', 'Draft']]],
+  budget: ['Website budget', 'table', [['Design', '$12,400'], ['Hosting', '$2,180'], ['Stock photos', '$640'], ['Testing', '$3,900']]] };
+const MAIN = ['home', 'work', 'updates', 'projects', 'calendar', 'customers', 'invoices'], S = ui.state, admin = S === 'for-roles', gone = S === 'page-gone';
+let ROLES = [['Project manager', 6, 'work', 2], ['Sales', 9, 'customers', 1], ['Accounts', 4, 'invoices', 0], ['Everybody else', 11, 'home', 3]];
+let way = S === 'last-page' ? 'last' : S === 'one-page' || gone ? 'one' : 'role', one = gone ? 'budget' : 'projects', last = 'budget', phone = 'same', here = null;
+const roleTo = () => ROLES[0][2], target = () => way === 'role' ? roleTo() : way === 'last' ? last : gone && one === 'budget' ? roleTo() : one;
+const name = (k) => PG[k][0];
+const nav = (k) => $$('[data-nav]').forEach((n) => { n.innerHTML = `<ul class="ui-nav">${MAIN.map((m) => `<li><a class="ui-nav__item" href="#${m}" ${m === k ? 'aria-current="page"' : ''}>${ic(PG[m][1])}<span>${name(m)}</span></a></li>`).join('')}<li><a class="ui-nav__item" href="#settings" ${k === 'settings' ? 'aria-current="page"' : ''}>${ic('settings')}<span>Settings</span></a></li></ul>`; });
+const mini = (k) => `<span class="mini"><span class="bar">${MAIN.map((m) => `<i class="${m === k ? 'on' : ''}"></i>`).join('')}</span><span class="in"><strong>${name(k)}</strong>${PG[k][2].map((l) => `<span class="ln"><i></i><span>${l[0]}</span></span>`).join('')}</span></span>`;
+const radio = (v, t, sub, more = '') => `<div class="way"><label class="ui-choice"><input class="ui-radio" type="radio" name="way" value="${v}" ${way === v ? 'checked' : ''}><span class="ui-choice__text"><b>${t}</b><span class="now" data-sub="${v}">${sub}</span></span></label>${more}</div>`;
+const subs = () => ({ role: `For project managers that is ${name(roleTo())}. Brightwell can change it.`, last: `Right now that is ${name(last)}, from yesterday 5:40 pm.`, one: 'You choose which one.' });
+function settings() {
+  here = null; nav('settings'); $('#tb').textContent = 'Settings'; const s = subs();
+  page.innerHTML = `<header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#settings">Settings</a></li><li aria-current="page">Start page</li></ol></nav><div class="ui-pagehead__title"><h1>${admin ? 'Start page for each role' : 'What opens first'}</h1></div><p class="ui-pagehead__lead">${admin ? 'People see it after sign-in, unless they chose their own.' : 'The page you see after sign-in, and when you press the logo.'}</p></header>${admin ? roles() : `<div class="cols"><div class="left">
+    ${gone ? `<div class="ui-alert ui-alert--warn" id="gone">${ic('alert')}<div class="ui-alert__body"><p class="ui-alert__title">You can no longer open Website budget</p><p>Dele Okonjo closed it yesterday. Until you choose another page, ${name(roleTo())} opens.</p></div></div>` : ''}
+    <div class="ways" role="radiogroup" aria-label="What opens first">${radio('role', 'The page for my role', s.role)}${radio('last', 'The page I had open last', s.last)}${radio('one', 'Always the same page', s.one, `<div class="more" id="which" ${way === 'one' ? '' : 'hidden'}><span class="ui-select"><select id="one" aria-label="Page that always opens">${(gone ? ['budget'] : []).concat(MAIN).map((k) => `<option value="${k}" ${k === one ? 'selected' : ''}>${name(k)}${gone && k === 'budget' ? ', closed to you' : ''}</option>`).join('')}${MAIN.includes(one) || gone ? '' : `<option value="${one}" selected>${name(one)}</option>`}</select></span></div>`)}</div>
+    <div class="ui-field" style="max-width:320px"><label class="ui-label" for="ph">On the phone</label><span class="ui-select"><select id="ph"><option value="same">Same as here</option>${MAIN.map((k) => `<option value="${k}" ${phone === k ? 'selected' : ''}>${name(k)}</option>`).join('')}</select></span></div></div>
+    <section class="pic" aria-label="What you will see"><h2 id="pic-t" aria-live="polite"></h2><button class="shot" type="button" id="shot"></button><button class="ui-btn" type="button" id="try">Try it</button></section></div>`}`;
+  if (!admin) fresh();
+}
+const roles = () => `<div class="ui-tablewrap" style="max-width:760px"><table class="ui-table roles"><thead><tr><th>Role</th><th>Opens first</th><th class="is-num">Chose their own</th></tr></thead><tbody>${ROLES.map((r, i) => `<tr><td><span class="ui-two"><span>${r[0]}</span><small>${r[1]} people</small></span></td><td><span class="ui-select"><select data-role="${i}" aria-label="${r[0]} open first">${MAIN.map((k) => `<option value="${k}" ${k === r[2] ? 'selected' : ''}>${name(k)}</option>`).join('')}</select></span></td><td class="is-num">${r[3]}</td></tr>`).join('')}</tbody></table></div>`;
+function fresh() { const t = target(); $('#pic-t').textContent = `${name(t)} opens first`; $('#shot').innerHTML = mini(t); $('#shot').setAttribute('aria-label', `Picture of ${name(t)}. Press to open it`); $('#which').hidden = way !== 'one'; }
+function open(k, first) {
+  here = k; nav(k); $('#tb').textContent = name(k); if (!first) last = k;
+  const why = { role: 'It is the page for your role.', last: 'You had it open last.', one: 'You chose it.' }[way];
+  page.innerHTML = `<div class="open" id="open" tabindex="-1">${first ? `<div class="first"><p><b>This opens first.</b> ${why}</p><button class="ui-btn ui-btn--sm" type="button" id="change">Change</button></div>` : ''}<header class="ui-pagehead"><div class="ui-pagehead__title"><h1>${name(k)}</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--icon" type="button" data-ui-menu="more" data-ui-align="end" aria-label="More for this page">${ic('more')}</button></div></header><ul>${PG[k][2].map((l) => `<li><span>${l[0]}</span><span class="ui-muted ui-small">${l[1]}</span></li>`).join('')}</ul></div>`;
+  $('#pin span').textContent = way === 'one' && one === k ? 'This page opens first' : 'Open this page first'; $('#pin').disabled = way === 'one' && one === k; scrollTo(0, 0);
+}
+page.addEventListener('change', (e) => {
+  const t = e.target; if (t.name === 'way') { const was = way; way = t.value; fresh(); saved(() => { way = was; }); }
+  if (t.id === 'one') { const was = one; one = t.value; if ($('#gone')) $('#gone').hidden = one !== 'budget'; fresh(); saved(() => { one = was; }); }
+  if (t.id === 'ph') { const was = phone; phone = t.value; saved(() => { phone = was; }, phone === 'same' ? 'The phone opens the same page' : `The phone opens ${name(phone)} first`); }
+  if (t.dataset.role) { const r = ROLES[+t.dataset.role], was = r[2]; r[2] = t.value; ui.toast(`${r[0]}: ${name(t.value)} opens first for ${r[1] - r[3]} people`, { action: 'Undo', onAction() { r[2] = was; t.value = was; } }); }
+});
+const saved = (back, text) => ui.toast(text || `Saved. ${name(target())} opens first`, { action: 'Undo', onAction() { back(); settings(); ($('input[name="way"]:checked') || page).focus(); } });
+page.addEventListener('click', (e) => { if (e.target.closest('#try, #shot')) { open(target(), true); $('#open').focus(); } if (e.target.closest('#change')) { settings(); $('input[name="way"]:checked').focus(); } });
+$('#pin').addEventListener('click', () => { const was = [way, one], k = here; ui.hide($('#more')); way = 'one'; one = k; ui.toast(`${name(k)} opens first from now on`, { action: 'Undo', onAction() { [way, one] = was; } }); $('[data-ui-menu="more"]').focus(); $('#pin').disabled = true; $('#pin span').textContent = 'This page opens first'; });
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); const k = a.hash.slice(1); if (a.closest('dialog')) ui.close('nav'); if (k === 'settings') settings(); else if (PG[k]) { open(k); $('#open').focus({ preventScroll: true }); } });
+if (S === 'after-sign-in') open(target(), true); else settings();
+</script>
+</body>
+</html>

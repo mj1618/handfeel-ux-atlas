@@ -3,7 +3,7 @@
 
 New lines arrive at the bottom while you watch. Scroll up and it pauses.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md
 Rebuild it with the product's own components. 
 
 - Best for: Watching what happens right now: after a release, while testing, during a fault.
@@ -92,6 +92,7 @@ Time, level and part on the first line, the text under it in at most two lines. 
 - [Job log with folding steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/step-log.md): The output of one run, folded into its steps. The step that failed is already open.
 - Alternative to [Auto-scroll to newest (stick to bottom)](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/stays-at-the-newest-line.md) in Scroll areas, sticky parts and back to top: Follows new lines until you scroll up, then offers a jump back down.
 - Alternative to [Running log with timer and summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces/running-log.md) in AI run traces: Stages with a clock and the last log lines while it works. When it is done it folds into a result.
+- Alternative to [Event check for your own device](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/events-from-my-device.md): Click through your site and watch each expected event get a tick or a fault. Only your device is shown.
 
 ## Tested by agents, not by people
 

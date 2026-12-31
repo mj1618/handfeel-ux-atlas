@@ -3,7 +3,7 @@
 
 The total, then every account with its balance, in groups. Press one for its payments.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to twenty accounts, and people who come for different ones: online banking, accounting products, treasury
@@ -91,7 +91,7 @@ One column, with the total on the first screen. A line keeps the name and one am
 - [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
 - Alternative to [Account balance card](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/balance-card.md) in Sending and asking for money: One large figure: what you can really spend. Balance, pending and overdraft stand under it.
 - Alternative to [Bank accounts and feeds list](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts/bank-accounts-and-feeds.md) in Chart of accounts: Linked accounts with bank and book balance, last update, and Reconnect where a feed stopped.
-- Alternative to [Net worth overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/net-worth-overview.md): Everything you have less everything you owe, month by month, with each part below.
+- Alternative to [Investments with gain and share](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages/holdings-with-gain.md): Every fund and share with what you paid, what it is worth, its gain and its share of the whole.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Special price with proof</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, p, ul, dl, dd { margin: 0; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); }
+  .brand svg { width: 28px; height: 28px; color: var(--primary); }
+  @media (max-width: 860px) { .top { padding: 0 var(--sp-4); } }
+  @media (max-width: 480px) { .top__who { display: none; } }
+  .ui-page { max-width: 880px; margin-inline: auto; width: 100%; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } h1:focus { outline: 0; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .lead { margin-top: 4px; color: var(--text-muted); max-width: 62ch; text-wrap: pretty; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; align-items: start; } .left { display: grid; gap: 28px; min-width: 0; } .left section { display: grid; gap: 12px; } .left section[hidden] { display: none; }
+  .who .ui-choice { align-items: center; min-height: 60px; } .who .ui-choice__text { flex: 1; min-width: 0; } .who .off small { display: block; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); } .who .off { margin-left: auto; text-align: right; white-space: nowrap; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .proof { display: grid; gap: 14px; justify-items: start; } .proof > .ui-field, .proof > .ui-drop, .proof > .ui-alert { width: 100%; } .line { display: flex; align-items: flex-end; gap: 8px; width: 100%; } .line .ui-field { flex: 1; min-width: 0; }
+  .ok { display: flex; gap: 10px; align-items: flex-start; line-height: 20px; } .ok .ui-icon { flex: none; color: var(--good); } .ok--wait .ui-icon { color: var(--text-muted); } .ok p { min-width: 0; overflow-wrap: anywhere; }
+  .now { display: grid; gap: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px; } .now.is-yours { background: var(--wash-accent); }
+  .now h2 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; } .big s { display: block; color: var(--text-muted); font-variant-numeric: tabular-nums; } .big b { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .big span { white-space: nowrap; }
+  .now dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; padding-block: 12px; border-block: 1px solid var(--line); } .now dt { color: var(--text-muted); } .now dd { text-align: right; text-wrap: pretty; }
+  .strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; padding: 8px 16px 16px; font-size: var(--fs-13); color: var(--text-muted); } .strip .ui-btn[aria-pressed="true"] { color: var(--text); background: var(--wash-2); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 24px; } .ui-page { gap: 20px; } .line { flex-wrap: wrap; } .line .ui-field { flex: 1 1 100%; } .line .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="5"/><path d="M8.5 10.5l2 2 3.5-4M17 10.5h3M8.5 18.5l2 2 3.5-4M17 18.5h3" stroke-linecap="round" stroke-linejoin="round"/></svg>Worklist</span>
+  <span class="ui-row"><span class="top__who ui-small ui-muted ui-truncate">Harrow and Finch</span><span class="ui-avatar ui-avatar--3" role="img" aria-label="Signed in as Imogen Kaur">IK</span></span>
+</header>
+<main class="ui-page">
+  <header><h1 id="title" tabindex="-1">Special prices</h1><p class="lead" id="lead">For students and teachers, not-for-profits and new companies. The same Pro plan for less.</p></header>
+  <div class="two">
+    <div class="left"><section><h2 id="q1">Which one are you?</h2><div class="ui-choices ui-choices--list who" role="radiogroup" aria-labelledby="q1" id="who"></div></section>
+      <section id="proof" aria-labelledby="q2"><h2 id="q2" tabindex="-1"></h2><div class="proof" id="body"></div></section></div>
+    <aside class="now" id="now" aria-label="Your price"></aside>
+  </div>
+</main>
+<div class="strip" role="group" aria-label="Demo, not part of the product" id="strip"><span>Demo:</span></div>
+<script>
+/* The same business and prices as in every option of this type: Pro is $48.00 a month, a year costs ten months. */
+const $ = (s, r = document) => r.querySelector(s), id = (s) => document.getElementById(s), { icon, escape: esc, money } = ui, FULL = 48, today = ui.date.today(), long = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]} ${d.getFullYear()}`, NEXT = long(ui.date.addMonths(today, 12));
+const WHO = {
+  school: { name: 'Student or teacher', what: 'Proof: your school email, or a paper', off: 50, ask: 'Show that you are at a school', until: 'then we ask again' },
+  charity: { name: 'Not-for-profit', what: 'Proof: your registration number', off: 25, ask: 'Show that you are registered', until: 'then we ask again' },
+  start: { name: 'New company', what: 'Proof: start date, under 2 years old', off: 50, ask: 'Show when you started', until: 'then the normal price' },
+};
+const SCHOOLS = { 'harrowcollege.example': 'Harrow College', 'fitzroytafe.example': 'Fitzroy TAFE' };
+let who = 'school', step = 'ask', proof = '', way = 'email', mail = '', old = false; // step: ask, code, paper, yours, waiting, no, started
+const price = () => FULL * (100 - WHO[who].off) / 100, busy = (b, then) => { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); if (b.isConnected) then(); }, 650); };
+const bad = (i, text) => { const e = id(i.id + '-e'); e.hidden = !text; e.innerHTML = text ? `${icon('alert', 'sm')}<span>${text}</span>` : ''; if (text) { i.setAttribute('aria-invalid', 'true'); i.focus(); ui.say(e.textContent); } else i.removeAttribute('aria-invalid'); return !!text; };
+const field = (i, label, value, attrs, help, act) => `<form class="line" id="f" novalidate><div class="ui-field"><label class="ui-label" for="${i}">${label}</label><input class="ui-input" id="${i}" value="${esc(value)}" ${attrs} aria-describedby="${i}-h ${i}-e"></div><button class="ui-btn ui-btn--lg${i === 'x' ? '' : ' ui-btn--primary'}">${act}</button></form><div><p class="ui-help" id="${i}-h">${help}</p><p class="ui-error" id="${i}-e" hidden></p></div>`;
+const ok = (t, wait) => `<div class="ok${wait ? ' ok--wait' : ''}">${icon(wait ? 'clock' : 'check-circle')}<p>${t}</p></div>`;
+
+function list() { id('who').innerHTML = Object.entries(WHO).map(([k, w]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="${k}"${k === who ? ' checked' : ''}><span class="ui-choice__text"><span>${w.name}</span><span class="ui-small ui-muted">${w.what}</span></span><span class="off">${money(FULL * (100 - w.off) / 100)}<small>${w.off}% off</small></span></label>`).join(''); }
+/* The price is on the page before anybody proves anything. The proof only makes it theirs. */
+function card() {
+  const w = WHO[who], mine = ['yours', 'started', 'renew'].includes(step), wait = step === 'waiting', p = price();
+  id('now').classList.toggle('is-yours', mine);
+  id('now').innerHTML = step === 'no' ? `<h2>Pro</h2><div class="big"><b>${money(FULL)}</b> <span>a month</span></div><dl><dt>For</dt><dd>Up to 24 people</dd><dt>Price</dt><dd>The normal one</dd></dl><button class="ui-btn ui-btn--lg ui-btn--block" type="button" id="full">See all plans</button>`
+    : `<h2>Pro${mine ? '<span class="ui-badge ui-badge--good">Yours</span>' : wait ? '<span class="ui-badge">Being checked</span>' : ''}</h2><div class="big"><s><span class="ui-sr">Normal price </span>${money(FULL)}</s><b>${money(p)}</b> <span>a month</span></div>
+      <dl><dt>For</dt><dd>Up to 24 people</dd><dt>Lasts</dt><dd>Until ${step === 'renew' ? '27 January 2027' : NEXT}, ${w.until}</dd><dt>Later</dt><dd>${who === 'start' ? `${money(FULL)} a month` : `${money(p)} again with new proof, else ${money(FULL)}`}</dd></dl>
+      ${mine && step !== 'renew' ? (step === 'started' ? ok('Pro is on. The receipt is in your email.') : `<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" id="go">Start Pro for ${money(p)}</button><p class="ui-small ui-muted">Including GST. Cancel any time.</p>`) : `<p class="ui-small ui-muted">${step === 'renew' ? 'You pay this today.' : wait ? 'Until we answer, Pro is free.' : 'You pay nothing until your proof is checked.'}</p>`}`;
+  if (id('go')) id('go').onclick = (e) => busy(e.currentTarget, () => { step = 'started'; card(); proofPart(); id('title').focus(); ui.toast(`You are on Pro for ${money(p)} a month`, { kind: 'good' }); });
+  if (id('full')) id('full').onclick = () => ui.toast('This opens the plans. See Pricing cards in this index.');
+}
+function proofPart(focus) {
+  const w = WHO[who], b = id('body'), h = id('q2'); h.textContent = w.ask;
+  if (step === 'renew') { h.textContent = 'Are you still at Harrow College?'; b.innerHTML = `<div class="ui-alert ui-alert--warn">${icon('clock')}<div class="ui-alert__body"><p class="ui-alert__title">Your price ends in 30 days</p><p>Prove it once more by 27 January and you keep ${money(price())}. If not, Pro costs ${money(FULL)} from then.</p></div></div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="same">Send a code to imogen@harrowcollege.example</button><button class="ui-btn ui-btn--link" type="button" id="left">I have left the school</button>`; id('same').classList.add('ui-btn--wrap'); id('same').onclick = (e) => busy(e.currentTarget, () => { mail = 'imogen@harrowcollege.example'; to('code'); }); id('left').onclick = () => to('no', 'left'); }
+  else if (step === 'yours' || step === 'started') { h.textContent = 'Proof'; b.innerHTML = `${ok(proof)}${step === 'yours' ? '<button class="ui-btn ui-btn--link" type="button" id="again">Use another proof</button>' : ''}`; if (id('again')) id('again').onclick = () => { way = 'email'; to('ask'); }; }
+  else if (step === 'waiting') { h.textContent = 'We are looking at your paper'; b.innerHTML = `${ok(`<b>${esc(proof)}</b><br>A person checks it by Wednesday 30 December. We email you the answer.`, true)}<button class="ui-btn ui-btn--link" type="button" id="paper2">Send a different paper</button>`; id('paper2').onclick = () => { way = 'paper'; to('ask'); }; }
+  else if (step === 'no') { h.textContent = proof === 'left' ? 'Thank you for telling us' : 'This price does not fit your company'; b.innerHTML = proof === 'left' ? `<p>You keep ${money(price())} until 27 January 2027. After that Pro costs ${money(FULL)} a month, or you can choose Starter for $24.00.</p>` : `<div class="ui-alert ui-alert--warn">${icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">You started on ${esc(proof)}</p><p>The price is for companies under 2 years old. Nothing was charged.</p></div></div><button class="ui-btn" type="button" id="fix">Change the date</button>`; if (id('fix')) id('fix').onclick = () => to('ask'); }
+  else if (step === 'code') { h.textContent = 'Check your school email'; b.innerHTML = `<p>We sent 6 digits to <b>${esc(mail)}</b>.</p>${field('c', 'Code', '', 'inputmode="numeric" autocomplete="one-time-code" maxlength="12"', 'For this demo: 480 216', 'Check')}<button class="ui-btn ui-btn--link" type="button" id="other">Use another email</button>`;
+    id('other').onclick = () => to('ask'); id('f').onsubmit = (e) => { e.preventDefault(); const v = id('c').value.replace(/\D/g, ''); if (bad(id('c'), v.length === 6 ? '' : v ? `The code has 6 digits, this has ${v.length}` : 'Type the 6 digits from the email')) return; busy($('button', e.target), () => { if (bad(id('c'), v === '480216' ? '' : 'That code does not match. Look for the newest email')) return; proof = `${SCHOOLS[mail.split('@')[1]]}, by email to <b>${esc(mail)}</b>`; to('yours'); }); }; }
+  else if (who === 'school' && way === 'paper') { b.innerHTML = `<label class="ui-drop">${icon('upload')}<b>Drop a paper here</b><span>Student card, timetable or letter with your name and this year. PDF or photo, up to 10 MB</span><input type="file" accept="image/*,.pdf" aria-label="Choose a paper"></label><p class="ui-error" id="d-e" role="alert" hidden></p><p class="ui-small ui-muted">Cover your student number and photo if you like. We delete the paper after the check.</p><div class="ui-row ui-row--wrap"><button class="ui-btn" type="button" id="sample">Use a sample paper</button><button class="ui-btn ui-btn--link" type="button" id="bymail">I have a school email</button></div>`;
+    const take = (n) => { proof = n; to('waiting'); }; id('sample').onclick = () => take('Student card 2027.jpg'); id('bymail').onclick = () => { way = 'email'; to('ask'); }; $('.ui-drop', b).addEventListener('ui:files', (e) => { const f = e.detail.files[0]; if (!f) return; const no = !/\.(pdf|jpe?g|png|heic|webp)$/i.test(f.name) ? 'That is not a PDF or a photo' : f.size > 10485760 ? 'That file is larger than 10 MB' : ''; id('d-e').hidden = !no; id('d-e').textContent = no; if (!no) take(f.name); }); }
+  else if (who === 'school') { b.innerHTML = `${field('m', 'School email', mail, 'type="email" autocomplete="email" placeholder="you@school.example"', 'For this demo: imogen@harrowcollege.example', 'Send a code')}<button class="ui-btn ui-btn--link" type="button" id="paper">No school email? Send a paper</button>`;
+    id('paper').onclick = () => { way = 'paper'; to('ask'); }; id('f').onsubmit = (e) => { e.preventDefault(); const v = id('m').value.trim(), at = v.split('@')[1]; if (bad(id('m'), /^\S+@\S+\.\S+$/.test(v) ? '' : 'Type your whole school email, like you@school.example')) return; busy($('button', e.target), () => { mail = v; if (bad(id('m'), SCHOOLS[at] ? '' : `We do not know ${esc(at)} as a school. Send a paper instead, it takes up to 2 days`)) return; to('code'); }); }; }
+  else if (who === 'charity') { b.innerHTML = field('n', 'Business number (ABN)', '', 'inputmode="numeric" maxlength="20" placeholder="11 digits"', 'We look it up in the public register. For this demo: 51 824 753 556', 'Look it up'); id('f').onsubmit = (e) => { e.preventDefault(); const v = id('n').value.replace(/\D/g, ''); if (bad(id('n'), v.length === 11 ? '' : v ? `An ABN has 11 digits, this has ${v.length}` : 'Type your ABN')) return; busy($('button', e.target), () => { if (bad(id('n'), v === '51824753556' ? '' : 'The register has no not-for-profit with this number')) return; proof = '<b>Harrow and Finch Community Fund</b>, registered as a not-for-profit since 2018'; to('yours'); }); }; }
+  else { b.innerHTML = field('s', 'Start date of the company', old ? '4 March 2019' : '', 'placeholder="12 May 2025"', 'As in the business register. Under 2 years old, and not part of a larger company', 'Check it'); id('f').onsubmit = (e) => { e.preventDefault(); const d = ui.date.parse(id('s').value, today); if (bad(id('s'), d && d <= today ? '' : d ? 'That day is still to come' : 'Write it like 12 May 2025')) return; busy($('button', e.target), () => { if (d < ui.date.addMonths(today, -24)) { proof = long(d); return to('no'); } proof = `Started on <b>${long(d)}</b>, as in the business register`; to('yours'); }); }; }
+  if (focus) { ($('input:not([type=file])', b) ?? h).focus({ preventScroll: true }); ui.settle(b); }
+}
+function to(s, p) { step = s; if (p) proof = p; proofPart(true); card(); }
+id('who').addEventListener('change', (e) => { who = e.target.value; step = 'ask'; proof = ''; way = 'email'; proofPart(); card(); ui.say(`${money(price())} a month instead of ${money(FULL)}`); });
+const STATES = { default: ['Choose', {}], 'code-sent': ['Code sent', { step: 'code', mail: 'imogen@harrowcollege.example' }], proved: ['Proved', { step: 'yours', proof: 'Harrow College, by email to <b>imogen@harrowcollege.example</b>' }], 'send-a-paper': ['Send a paper', { way: 'paper' }], 'being-checked': ['Being checked', { step: 'waiting', proof: 'Student card 2027.jpg' }], 'not-for-you': ['Does not fit', { who: 'start', step: 'no', proof: '4 March 2019' }], 'ends-soon': ['Ends soon', { step: 'renew' }] };
+id('strip').insertAdjacentHTML('beforeend', Object.entries(STATES).map(([k, [n]]) => `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="${k}">${n}</button>`).join(''));
+id('strip').onclick = (e) => { const b = e.target.closest('[data-go]'); if (b) ui.setState(b.dataset.go); };
+document.addEventListener('ui:state', () => { const k = STATES[ui.state] ? ui.state : 'default', o = STATES[k][1]; who = o.who ?? 'school'; step = o.step ?? 'ask'; proof = o.proof ?? ''; way = o.way ?? 'email'; mail = o.mail ?? ''; old = k === 'not-for-you'; document.querySelectorAll('[data-go]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.go === k)); list(); proofPart(); card(); });
+</script>
+</body>
+</html>

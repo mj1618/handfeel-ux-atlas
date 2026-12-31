@@ -4,7 +4,7 @@
 Say how far an AI answer can be trusted, why it failed and what it will not do.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: AI caveat, AI can make mistakes, AI disclosure, AI transparency notice, AI error state, model overloaded, rate limit message, fallback model, confidence score, certainty, uncertain words, token alternatives, capability notice, guardrail message, policy block, incognito chat, temporary chat.
+9 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: AI caveat, AI can make mistakes, AI disclosure, AI transparency notice, AI error state, model overloaded, rate limit message, fallback model, confidence score, certainty, uncertain words, token alternatives, capability notice, guardrail message, policy block, incognito chat, temporary chat, automated decision, explanation of a decision, explainability panel, right to explanation, adverse action notice, why was I declined.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people meet the assistant for the first time, or ask it for things it cannot do: **What this AI can and cannot do** (`what-it-can-and-cannot-do`). It answers “what is this good for?” before the first disappointment, and each line can be tried.
 - If the AI must say no: rules, rights, risky advice: **AI refusal message** (`ai-refusal-message`). A bare no ends the work. This one says why and offers what is possible, or a person.
 - If people ask about private things, or on a shared account: **Private AI chat** (`private-ai-chat`). They know before the first word that nothing is kept, and see it all the time.
+- If a computer decided about a person: a loan, a price, a job, an account: **Automatic decision explained** (`decision-explained`). They learn the reasons, what would change them, and how to reach a person.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | AI error message with retry | Why no answer came | When it fails | Try again, go on, change | Read, work has stopped | Medium: keep partial answers |
 | AI limit: wait or use another model | When it works again | At the limit | Other model, or send later | Read, work has stopped | Medium: queue and limits |
 | AI confidence label | How sure, and why | On each value | Pick, correct, confirm | Read when few are doubtful | Medium: tested cut-offs |
+| Automatic decision explained | Why it decided this | With the decision | Try, correct, ask a person | Read, it is about them | Large: true reasons, a person |
 | AI refusal message | What it will not do | After such a question | Take the way on, ask a person | Read | Medium: a way on per rule |
 | What this AI can and cannot do | What it is for, and not | Before the first question | Press a line to try it | Read once | Small |
 | Private AI chat | Nothing is kept | The whole chat | Switch on, keep, leave | Seen all the time | Medium: must be true everywhere |
@@ -53,22 +55,27 @@ Says when the model is back, and offers another one now or your question sent th
 A word such as Sure, Check or Guess on each value. Press it to see why and to fix it. Best for: Values read from documents, matches, forecasts and sorted emails. Avoid when: You have never measured how often “sure” is right.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/ai-confidence-label.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/previews/ai-confidence-label.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/previews/ai-confidence-label-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/ai-confidence-label.html)
 
-### 5. AI refusal message (`ai-refusal-message`)
+### 5. Automatic decision explained (`decision-explained`)
+
+Tells a person why a computer decided so, what would change it, and how to ask a human. Best for: Credit, trade accounts, insurance, job applications, blocked accounts and payments, benefits. Avoid when: It is a tip or a sorting that nobody is hurt by. A short “Why am I seeing this?” is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/decision-explained.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/previews/decision-explained.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/previews/decision-explained-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/decision-explained.html)
+
+### 6. AI refusal message (`ai-refusal-message`)
 
 Says what it will not do and why in one sentence, then offers what works or a person. Best for: Assistants with rules about money, people, law, health or private data. Avoid when: It cannot do something for technical reasons; that is an error.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/ai-refusal-message.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/previews/ai-refusal-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/previews/ai-refusal-message-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/ai-refusal-message.html)
 
-### 6. What this AI can and cannot do (`what-it-can-and-cannot-do`)
+### 7. What this AI can and cannot do (`what-it-can-and-cannot-do`)
 
 Two lists before the first question: what it does well, to try at once, and what it cannot do. Best for: An assistant inside a product, at its first use. Avoid when: A tool with one function; its button says it all.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/what-it-can-and-cannot-do.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/previews/what-it-can-and-cannot-do.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/previews/what-it-can-and-cannot-do-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/what-it-can-and-cannot-do.html)
 
-### 7. Private AI chat (`private-ai-chat`)
+### 8. Private AI chat (`private-ai-chat`)
 
 Switched on before you start: the page looks different, and the chat is not saved or remembered. Best for: General assistants, shared accounts, personal questions at work. Avoid when: Records must be kept by law, or you cannot promise it for every part of the system.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/private-ai-chat.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/previews/private-ai-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/previews/private-ai-chat-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/private-ai-chat.html)
 
-### 8. Uncertain words marked in the text (`uncertain-words-marked`)
+### 9. Uncertain words marked in the text (`uncertain-words-marked`)
 
 Doubtful words are shaded in the text. Press one to choose another reading or type it. Best for: Transcripts, scans turned into text, translations, notes from calls. Avoid when: The doubt is about facts, not words; then use a confidence label.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/uncertain-words-marked.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/previews/uncertain-words-marked.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/previews/uncertain-words-marked-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-notices/uncertain-words-marked.html)
@@ -89,6 +96,8 @@ Doubtful words are shaded in the text. Press one to choose another reading or ty
 - Refusing the whole job because of one part.
 - A “private” chat that keeps a copy somewhere and does not say so.
 - Turning an ordinary chat into a private one after it has started. What was said is already saved.
+- A decision without its reasons: “You do not meet our criteria”. Name the facts, the limit and what would change it.
+- “Ask a person” that leads to the same computer. A named person has to look, with a day for the answer.
 
 ## Often used with it
 

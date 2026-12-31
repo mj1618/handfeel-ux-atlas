@@ -78,4 +78,4 @@ The number fills the top. Each door is two lines, with its button at the right.
 ## Also consider
 
 - [Ticket scanner with a full-screen yes or no](https://mj1618.github.io/handfeel-ux-atlas/index/types/guest-check-in/scanner-with-full-screen-answer.md): Hold up a ticket: the whole screen turns green, red or amber, with two words and a sound.
-- [Guest list with RSVP counts](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/guest-list-with-counts.md) in Classes and guest lists: Large counts for coming, maybe, no answer and not coming. Press one to see and write to them.
+- [Guest list with RSVP counts](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/guest-list-with-counts.md) in Classes, guest lists and helpers: Large counts for coming, maybe, no answer and not coming. Press one to see and write to them.

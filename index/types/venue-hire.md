@@ -4,13 +4,15 @@
 Book several things for one time and know the price.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: venue hire request, hall booking, room hire, space hire, building hire, function room enquiry, multi-resource booking, linked resources, ticket type editor, ticket tiers, allocation, sales window, organiser tools.
+11 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: venue hire request, hall booking, room hire, space hire, building hire, function room enquiry, multi-resource booking, linked resources, ticket type editor, ticket tiers, allocation, sales window, organiser tools, group booking, private dining, party booking, group menu, price per person, hire our space, school visits, venue page, venue information, hall page, room capacity chart, capacity table, seating plans, room layouts, floor plan, conference rooms.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
 - If you look at each event before you say yes: **Venue hire enquiry form** (`venue-enquiry-form`). The form collects what you need, and the guide price stops hopeless requests.
+- If people first want to know which room holds them, and how: **Venue rooms by size and seating plan** (`rooms-by-size-and-layout`). Every room and seating plan is one number, and the floor plan proves it.
 - If prices are fixed and the calendar is up to date: **Live calendar with instant price** (`live-calendar-and-price`). The hirer sees free times and the exact price, and books without waiting.
+- If groups ask “what does it cost for 30 people?”, with food: **Group booking by number of people** (`by-number-of-people`). The number comes first. Only rooms and menus that fit are left, with both prices.
 - If clubs and classes hire the same hours every week: **Repeating hire with a list of dates** (`repeating-hire`). Every real date is listed, and only the clashes need a decision.
 - If your staff answer hire requests and collect deposits: **Hire approval with deposit** (`approval-and-deposit`). Checks, price and answer are on one screen, and unpaid holds stand out.
 - If a booking needs a person, a room and a device, and any will do: **Times that fit person, room and equipment** (`times-that-fit-all`). Nobody has to compare calendars. Only times that work are offered.
@@ -27,6 +29,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Times that fit person, room and equipment | Hirer or staff | Times that work | At once | On the button | Good | Medium |
 | Live calendar with instant price | Hirer | Free times in every room | At once | Exact, line by line | Good, hours run down | High |
 | Ticket types as rows with limits | Organiser | Sold so far | On sale dates | One per ticket | Good | Medium |
+| Group booking by number of people | Hirer | Number of people | Staff say yes | Per person and in total | Very good, total stays visible | Medium |
+| Venue rooms by size and seating plan | Hirer or visitor | How many fit where | Not booked here | No | Good, plan below the numbers | Medium |
 | Hire approval with deposit | Venue staff | Next request and its checks | Deposit is paid | Can be changed | Good, list then request | Medium |
 | Repeating hire with a list of dates | Hirer | Dates that clash | Staff say yes | For all dates | Good, total stays visible | Medium |
 | Availability rows that show what blocks | Staff who plan | Why a time fails | At once | No | Fair, three narrow columns | High |
@@ -55,27 +59,37 @@ Drag your event on the rooms’ day. Set-up time and the exact price follow, the
 One row for each kind of ticket with price, number and sale dates. Open a row to change it. Best for: Talks, dinners, classes and fairs with two to six kinds of ticket. Avoid when: The price only rises with time, or seats are numbered.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/ticket-rows-with-limits.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/ticket-rows-with-limits.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/ticket-rows-with-limits-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/ticket-rows-with-limits.html)
 
-### 5. Hire approval with deposit (`approval-and-deposit`)
+### 5. Group booking by number of people (`by-number-of-people`)
+
+Type how many come: rooms and menus that fit stay, each with a price per person and in total. Best for: Restaurants with private rooms, hotels, clubs, museums and halls that sell room and food together. Avoid when: The room is hired bare, or the day is the hard part: begin with the calendar.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/by-number-of-people.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/by-number-of-people.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/by-number-of-people-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/by-number-of-people.html)
+
+### 6. Venue rooms by size and seating plan (`rooms-by-size-and-layout`)
+
+A table of rooms and seating plans says how many fit; press a number to see the floor plan. Best for: Venue pages of hotels, conference centres, libraries, halls and offices with more than one room. Avoid when: There is one room with one set-up, or people already know the room and only need a day.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/rooms-by-size-and-layout.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/rooms-by-size-and-layout.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/rooms-by-size-and-layout-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/rooms-by-size-and-layout.html)
+
+### 7. Hire approval with deposit (`approval-and-deposit`)
 
 Staff check a request, set price and deposit, approve, and see who has not paid. Best for: Venues where a person says yes to each hire and a deposit makes it firm. Avoid when: Everything can be booked and paid at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/approval-and-deposit.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/approval-and-deposit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/approval-and-deposit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/approval-and-deposit.html)
 
-### 6. Repeating hire with a list of dates (`repeating-hire`)
+### 8. Repeating hire with a list of dates (`repeating-hire`)
 
 Set the rhythm once, see every date, and decide only about the ones that clash. Best for: Clubs, classes and teams that take the same room for a term or a season. Avoid when: Hires are almost always for one day.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/repeating-hire.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/repeating-hire.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/repeating-hire-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/repeating-hire.html)
 
-### 7. Availability rows that show what blocks (`rows-show-what-blocks`)
+### 9. Availability rows that show what blocks (`rows-show-what-blocks`)
 
 A row for each person, room and device. Move a frame and see what is in the way. Best for: Planners who need these people and this room, and can swap one of them. Avoid when: Customers book by themselves, or there are more than about eight rows.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/rows-show-what-blocks.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/rows-show-what-blocks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/rows-show-what-blocks-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/rows-show-what-blocks.html)
 
-### 8. Early bird price levels that open in turn (`price-levels-in-turn`)
+### 10. Early bird price levels that open in turn (`price-levels-in-turn`)
 
 Early bird, standard, last chance: when one is sold out or over, the next opens by itself. Best for: Conferences, festivals and courses that reward people who buy early. Avoid when: Every buyer pays the same, or tickets differ in what they give.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/price-levels-in-turn.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/price-levels-in-turn.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/price-levels-in-turn-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/price-levels-in-turn.html)
 
-### 9. Seat plan with price colours (`seat-plan-with-prices`)
+### 11. Seat plan with price colours (`seat-plan-with-prices`)
 
 Choose a price and paint seats or whole rows with it. The income adds up beside it. Best for: Theatres, halls and stadium stands with numbered seats. Avoid when: People sit where they like. Rows of tickets are enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/seat-plan-with-prices.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/seat-plan-with-prices.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/previews/seat-plan-with-prices-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/venue-hire/seat-plan-with-prices.html)
@@ -92,9 +106,11 @@ Choose a price and paint seats or whole rows with it. The income adds up beside 
 - More tickets on sale than the room holds, because each row looks fine alone.
 - Letting two price levels overlap, or leaving days with none.
 - Changing the price of seats or tickets that are already sold.
+- A price per person without the room in it, or a total nobody can divide in their head. Show both.
+- One capacity per room. A hall for 180 in rows holds 108 at tables, and that is what a dinner needs.
 
 ## Often used with it
 
-[Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Plan your visit pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md), [Repeat and weekday pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md), [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md), [Form sent and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages.md), [Booking and ticket sales reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports.md)
+[Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Plan your visit pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md), [Repeat and weekday pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md), [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md), [Form sent and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages.md), [Restaurant menus and dish options](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Booking and ticket sales reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=venue-hire. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.json

@@ -3,7 +3,7 @@
 
 Set the lines and the rhythm once, and see the real dates and amounts, sent and to come.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Rent, retainers, support plans and lessons: the same customer, about the same amount, every week or month.
@@ -86,6 +86,7 @@ The form first, then the dates below it. The bar at the bottom says when the fir
 - [Billing overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages/next-charge-on-top.md) in Billing, payment methods and cancelling: Your next payment in large type, who pays and how beside it, and all invoices below.
 - [Full-page invoice form](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/full-page-form.md): Fill in customer, dates and a wide table of lines on one page, then review and send.
 - Alternative to [Recurrence editor with date preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/repeats-as-dates.md) in Event forms and repeats: Set how often it repeats and see every real date beside it. Fix the odd one right there.
+- Alternative to [Payment terms in parts](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/terms-in-parts.md): Say how much is due when, such as 30% now and the rest in 30 days, and see dates and sums.
 
 ## Tested by agents, not by people
 

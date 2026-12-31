@@ -4,7 +4,7 @@
 Know what the business owns, where it is, who has it and what it is worth.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: asset register, fixed asset register, asset management, asset ledger, asset list, equipment list, equipment tracking, IT asset management, inventory of equipment, assets and requests, depreciation schedule.
+7 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: asset register, fixed asset register, asset management, asset ledger, asset list, equipment list, equipment tracking, IT asset management, inventory of equipment, assets and requests, depreciation schedule, amortisation table, amortization schedule, depreciation calculator, compare depreciation methods.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If shared things go out for days and must return: **Equipment check-out and return** (`equipment-check-out`). One scan sends a thing out or takes it back, and late ones stand on top.
 - If depreciation is booked every month: **Depreciation run** (`depreciation-run`). It shows what differs from last month before anything is posted, and can be undone.
 - If somebody must prove that the things on the list exist: **Asset audit by scanning** (`asset-audit-scan`). You walk through a room and only what was not found is left on the list.
+- If you choose how a new asset loses value, or explain it: **Asset value year by year** (`value-year-by-year`). It shows every coming year and what another method would do, before anything is posted.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Asset register | Where is it, who has it? | Office manager, IT | Search or a filter | Daily | Good | Medium |
 | Assets by person | What does this person have? | HR, IT | A person | When somebody joins or leaves | Good: list, then person | Low |
 | Equipment check-out and return | What is out, what is late? | Whoever runs the store room | A label or a name | Many times a day | Good | Medium: labels and due dates |
+| Asset value year by year | What will it be worth? | Accountant, owner | One asset | At purchase, and at budget time | Good, chart then table | Medium: three methods, part years |
 | Depreciation run | What do we post this month? | Accountant | The total for the month | Once a month | Works, rarely needed | High: posting and undoing |
 | Asset audit by scanning | Is it really there? | Anybody with a phone | A place | Once or twice a year | Made for it | Medium: camera, no signal |
 
@@ -49,12 +51,17 @@ Pick a person and see all they have. For somebody leaving it becomes a list to t
 Scan a thing: if it is here it goes out, if it is out it comes back. Late ones are on top. Best for: A store room or front desk that lends cameras, tools, projectors or keys for hours or weeks. Avoid when: Things are given for good, or must be reserved weeks ahead: then use a booking calendar.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/equipment-check-out.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/asset-registers/previews/equipment-check-out.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/asset-registers/previews/equipment-check-out-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/asset-registers/equipment-check-out.html)
 
-### 5. Depreciation run (`depreciation-run`)
+### 5. Asset value year by year (`value-year-by-year`)
+
+One asset with its value for each coming year. Switch the method and compare before you choose. Best for: Deciding how a new machine, van or fit-out is written off, and showing an owner or auditor what is to come. Avoid when: All assets follow one fixed rule and nobody chooses. Then the short table in the register is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/value-year-by-year.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/asset-registers/previews/value-year-by-year.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/asset-registers/previews/value-year-by-year-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/asset-registers/value-year-by-year.html)
+
+### 6. Depreciation run (`depreciation-run`)
 
 The month’s depreciation as one amount, what differs from last month, and one button to post. Best for: Accountants who book depreciation monthly or quarterly and want to check it in a minute. Avoid when: The product posts by itself every month and nobody checks. Then show the result in the register.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/depreciation-run.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/asset-registers/previews/depreciation-run.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/asset-registers/previews/depreciation-run-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/asset-registers/depreciation-run.html)
 
-### 6. Asset audit by scanning (`asset-audit-scan`)
+### 7. Asset audit by scanning (`asset-audit-scan`)
 
 Walk through a room and scan labels. What is on the list but not found is left at the end. Best for: The yearly check for insurers and auditors, and after a move. One person with a phone per place. Avoid when: You count quantities of the same product: that is a stock count.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers/asset-audit-scan.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/asset-registers/previews/asset-audit-scan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/asset-registers/previews/asset-audit-scan-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/asset-registers/asset-audit-scan.html)
@@ -71,9 +78,10 @@ Walk through a room and scan labels. What is on the list but not found is left a
 - Making people return and then check out again to pass a thing on. Offer "Hand to someone else".
 - Calling everything that was not scanned missing. It may be on the road: let people choose.
 - A leaver whose list closes while a laptop is still out.
+- Choosing a depreciation method by its name. Show the first years and what is left at the end for each.
 
 ## Often used with it
 
-[Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Chart of accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Offboarding](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding.md), [Reporting a problem and putting it right](https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports.md), [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md), [Court and equipment booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md), [Risk registers and compliance checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md)
+[Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Chart of accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Offboarding](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding.md), [Reporting a problem and putting it right](https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports.md), [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md), [Court and equipment booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md), [Risk registers and compliance checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=asset-registers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.json

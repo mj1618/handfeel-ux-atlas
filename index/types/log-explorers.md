@@ -3,8 +3,8 @@
 
 Find out what went wrong in a system, when it began and whom it hit.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 44 of 100, which is how likely a normal product needs this. Also called: log viewer, log explorer, request log, API log, live tail, tail logs, error tracking, issue list, build log, job output, trace waterfall, distributed tracing, span view, observability, BubbleUp, stack trace.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: log-explorers/events-from-my-device.
+8 options, most useful first. Usefulness 44 of 100, which is how likely a normal product needs this. Also called: log viewer, log explorer, request log, API log, live tail, tail logs, error tracking, issue list, build log, job output, trace waterfall, distributed tracing, span view, observability, BubbleUp, stack trace, event stream, live events, event debugger, debug view, tracking plan check, test events, event tester, tag debugger.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a job, import or build ran through and failed somewhere: **Job log with folding steps** (`step-log`). Its output folds into steps, and the failed one is open.
 - If one request is slow and several systems take part in it: **Trace waterfall** (`trace-waterfall`). Bars show which step took the time, with its usual time marked.
 - If only some requests fail and nobody sees the pattern: **What failures have in common** (`failure-comparison`). It checks every field and names the ones the failures share.
+- If you have just built in events or a release changed them: **Event check for your own device** (`events-from-my-device`). It shows only your own clicks and says which event is missing, wrong or sent twice.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Live log stream | What is happening now? | No | One written line | Low | Needs filters or a sample | Usable for a quick look | Medium: steady scrolling |
 | Log histogram with drill-in | When did it begin? | Lines, not people | One written line | Medium | Very good, counts are cheap | Good, tap and drag handles | Medium |
 | Job log with folding steps | Where did this run stop? | Yes, orders in this run | One line of output | Medium | One run only | Good | Low |
+| Event check for your own device | Does my site send it right? | No, one device only | One event you caused | Very good: ticks and words | Shows only your own | Good, three views to switch | Medium: list of expected events |
 | Trace waterfall | Which step was slow? | No | One step of one request | Medium | One request only | Usable, bars under names | High: every system must report |
 | What failures have in common | What do the failures share? | Requests, not people | One field, chosen against others | Good: the answer is a sentence | Good, on a sample | Good, boxes are fiddly | High: needs rich fields |
 
@@ -56,12 +58,17 @@ Bars show lines per minute. Drag over the peak to read just those, and what was 
 The output of one run, folded into its steps. The step that failed is already open. Best for: Imports, exports, nightly jobs, builds and releases: anything that runs through and ends. Avoid when: Many things happen at the same time and there is no beginning and end. In the test: Opens on the answer. Everything that worked stays folded away, and the first sentence says no harm was done.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/step-log.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/previews/step-log.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/previews/step-log-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/step-log.html)
 
-### 6. Trace waterfall (`trace-waterfall`)
+### 6. Event check for your own device (`events-from-my-device`)
+
+Click through your site and watch each expected event get a tick or a fault. Only your device is shown. Best for: Setting up analytics, adverts or webhooks, and checking them after each release. Avoid when: You look for a fault that customers have: then you need the log of everybody.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/events-from-my-device.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/previews/events-from-my-device.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/previews/events-from-my-device-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/events-from-my-device.html)
+
+### 7. Trace waterfall (`trace-waterfall`)
 
 Every step of one request as a bar, placed by when it started and how long it took. Best for: One slow or broken request that passes through several systems. Avoid when: You want to know how often it happens, or only one system is involved. In the test: The clearest answer of all to why this one request took so long, and no answer to anything wider.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/trace-waterfall.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/previews/trace-waterfall.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/previews/trace-waterfall-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/trace-waterfall.html)
 
-### 7. What failures have in common (`failure-comparison`)
+### 8. What failures have in common (`failure-comparison`)
 
 Choose the bad requests, and see which facts they share that the others do not. Best for: Faults that hit only some people, when nobody can say which. Avoid when: Everything fails, very few requests are concerned, or requests carry few facts. In the test: A bold sentence that nobody else gives you: these three things together. The chart looks harder than it is.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/failure-comparison.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/previews/failure-comparison.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/previews/failure-comparison-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/log-explorers/failure-comparison.html)
@@ -80,6 +87,7 @@ Choose the bad requests, and see which facts they share that the others do not. 
 - Codes without words. "504" needs "Card provider timed out" beside it.
 - Hiding holes. Missing lines, lost connections and unrecorded time get a visible mark, or people draw wrong conclusions.
 - Drawing thousands of rows at once. Show some hundreds, load more on request, and keep copying of text possible.
+- Testing with a stream of everybody’s events. Nobody finds their own click in it: listen to one device.
 
 ## Test results
 
@@ -112,6 +120,6 @@ Goals:
 
 ## Often used with it
 
-[Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Automation overviews and runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs.md), [Alerts and monitoring](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md), [Service status pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md), [Analytics screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Code blocks and snippets](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination.md), [Dates and times as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md), [Scroll areas, sticky parts and back to top](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md), [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [Error pages and deployments](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking.md), [AI run traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces.md)
+[Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Automation overviews and runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs.md), [Alerts and monitoring](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md), [Service status pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md), [Analytics screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Code blocks and snippets](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination.md), [Dates and times as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md), [Scroll areas, sticky parts and back to top](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md), [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [Error pages and deployments](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking.md), [AI run traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=log-explorers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.json

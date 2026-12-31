@@ -96,8 +96,8 @@ One day at a time, with the week as a row of days. A tap opens a sheet at the bo
 - [Week time grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/week-with-hours.md) in Calendars: Days side by side, hours down the side; draw a box to add an event.
 - [Quick-create dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
 - [Popover form](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/tiny-form.md) in Tooltips and popovers: Press a button and one or two fields open right beside it. Save, and you carry on.
-- Alternative to [Event details popover](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts/event-details-popover.md) in Calendar toolbar, mini calendar and events: Press an event and a small card opens beside it with the facts, your answer and Edit.
-- Alternative to [Drag to create, move and stretch](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts/drag-to-create-and-move.md) in Calendar toolbar, mini calendar and events: Drag free time to create an event, drag an event to move it, drag its edge to stretch it.
+- Alternative to [Event details popover](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts/event-details-popover.md) in Calendar toolbar, mini calendar, events and search: Press an event and a small card opens beside it with the facts, your answer and Edit.
+- Alternative to [Drag to create, move and stretch](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts/drag-to-create-and-move.md) in Calendar toolbar, mini calendar, events and search: Drag free time to create an event, drag an event to move it, drag its edge to stretch it.
 
 ## Tested by agents, not by people
 

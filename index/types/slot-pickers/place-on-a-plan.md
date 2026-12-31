@@ -91,7 +91,7 @@ The plan fills the width, with places at least 60 px. The number of people, the 
 - [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md): Choose a place to rent, visit or collect from, by where it is and what it offers.
 - Alternative to [Timed entry tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers/date-and-time-first.md) in Ticket type and quantity pickers: Choose the day, then an entry time with places left, then how many people.
 - Alternative to [Seat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/seat-map.md) in Seat, desk and room finders: All seats on one plan; press the free ones you want.
-- Alternative to [Guest list by table, with plus ones](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/guests-by-table.md) in Classes and guest lists: Parties without a seat on the left, tables with free seats on the right. Press one, then the other.
+- Alternative to [Guest list by table, with plus ones](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/guests-by-table.md) in Classes, guest lists and helpers: Parties without a seat on the left, tables with free seats on the right. Press one, then the other.
 
 ## Tested by agents, not by people
 

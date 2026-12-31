@@ -91,6 +91,6 @@ The table keeps its three columns, with smaller figures. Names wrap in the first
 ## Also consider
 
 - [Renewal or cancelled email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/renewal-email.md): Says what renews or ends, on which day and for how much, with one button to change it.
-- [Renewal reminder](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/renewal-reminder.md) in Subscription changes: pause, renew, reactivate, redeem: Two weeks before the charge: the day, the sum, the card, and three ways to answer.
+- [Renewal reminder](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/renewal-reminder.md) in Subscription changes: pause, renew, restore, refund: Two weeks before the charge: the day, the sum, the card, and three ways to answer.
 - [Approve or decline by email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/approval-email.md): The facts and two buttons, Approve and Decline. One more press on a page confirms.
 - [Promotion with an end date](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/promotion-with-an-end.md) in Newsletters and promotion emails: A large headline with the offer, the last day right below it, one button and the terms.

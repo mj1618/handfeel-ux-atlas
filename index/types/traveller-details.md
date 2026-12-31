@@ -4,7 +4,7 @@
 Name places and people the way a carrier needs them, without mistakes that cost money.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-10 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: airport picker, airport autocomplete, where to field, airport or city picker, autosuggest place field, station picker, passenger details, passenger details form, guest details, travel booking form, lead guest, travel companions, passport scan, event checkout, ticket booking, ticket purchase, buy tickets.
+11 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: airport picker, airport autocomplete, where to field, airport or city picker, autosuggest place field, station picker, passenger details, passenger details form, guest details, travel booking form, lead guest, travel companions, passport scan, event checkout, ticket booking, ticket purchase, buy tickets, special assistance, passenger assistance, wheelchair request, accessibility support for a trip, travel assistance request, assistance request form.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If passport details are needed and people are on a phone: **Scan the passport to fill the form** (`scan-passport-to-fill`). One picture fills six fields, and the doubtful sign is pointed out.
 - If friends or colleagues travel together and one person books: **A link for each traveller** (`link-for-each-traveller`). Nobody has to collect passport numbers in a chat.
 - If it is a hotel, a table or a car, and one name is enough: **Main guest only** (`main-guest-only`). Four fields. The others give their names on arrival.
+- If somebody needs a wheelchair, a guide or a lift on the way: **Special assistance request** (`say-what-help-you-need`). They tick it place by place, and see which place has confirmed.
 - If people choose the date and a kind of seat, and the event may sell out: **Ticket checkout with a hold timer** (`ticket-checkout-with-timer`). One question for each step, and the time left is in view from the seats to the payment.
 - If which seat it is matters, as in a theatre or cinema: **Seats first, then pay on one page** (`seats-first-then-pay`). The plan is the page. Everything else is one short sheet.
 - If the event is free: **Free ticket in one step** (`free-ticket-in-one-step`). No basket, card or clock. Name, email, done.
@@ -34,6 +35,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Free ticket in one step | Name and email | 2 | Free events | Yes | People who stay away |
 | A link for each traveller | An address each | 1 each | Groups | Yes | Late answers |
 | Several airports in one field | Several places | One city | Finding a lower price | Yes, as a sheet | Too much to read |
+| Special assistance request | Help at each place | None, only ticks | Needing help on the way | Yes | A place that never answers |
 
 ## Options
 
@@ -87,6 +89,11 @@ Everybody fills in their own passport by link. You see who is done, but not thei
 Tick all airports within a distance. Each shows how far it is and what it usually saves. Best for: People who hunt for a good price and live between several airports. Avoid when: Most people know their airport. A second choice only slows them.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/several-airports-field.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/previews/several-airports-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/previews/several-airports-field-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/several-airports-field.html)
 
+### 11. Special assistance request (`say-what-help-you-need`)
+
+Go through the trip place by place, tick the help you need, then see who confirmed it. Best for: Airlines, trains, coaches and tours where different teams help at each place. Avoid when: Everything happens in one place with one team: a note field in the booking is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details/say-what-help-you-need.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/previews/say-what-help-you-need.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/previews/say-what-help-you-need-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/traveller-details/say-what-help-you-need.html)
+
 ## Pitfalls
 
 - A place that was typed but not chosen, and is taken for something else. Choose the only match, or ask.
@@ -101,9 +108,10 @@ Tick all airports within a distance. Each shows how far it is and what it usuall
 - A clock before anything is held. That is pressure, not information.
 - Asking for details of every guest when one name will do.
 - Fees that appear on the last page.
+- One field “Special needs” at the end. Nobody knows what to write, and nobody confirms it.
 
 ## Often used with it
 
-[Travel search forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md), [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Name, title, email, username and web address fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields.md), [Fields for hard-to-type things](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers.md), [Flight fares and baggage](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices.md)
+[Travel search forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Ticket type and quantity pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers.md), [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md), [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Name, title, email, username and web address fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields.md), [Booking payment, extras and rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras.md), [Booking details forms and widgets](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-forms.md), [Fields for hard-to-type things](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers.md), [Flight fares and baggage](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=traveller-details. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/traveller-details.json

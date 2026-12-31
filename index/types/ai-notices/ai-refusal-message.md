@@ -3,7 +3,7 @@
 
 Says what it will not do and why in one sentence, then offers what works or a person.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Assistants with rules about money, people, law, health or private data.
@@ -82,3 +82,4 @@ Same text; long buttons wrap, the person’s button goes under the name.
 - [Allow once or always](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/allow-once-or-always.md) in AI approvals and permissions: A small question in the chat: allow this action once, always, or not at all.
 - [What this AI can and cannot do](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/what-it-can-and-cannot-do.md): Two lists before the first question: what it does well, to try at once, and what it cannot do.
 - [No-access page: ask or switch account](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
+- Alternative to [Automatic decision explained](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/decision-explained.md): Tells a person why a computer decided so, what would change it, and how to ask a human.

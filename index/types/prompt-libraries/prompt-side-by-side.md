@@ -3,7 +3,7 @@
 
 The same input goes to two to four prompts or models; the answers stand beside each other.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Choosing between two versions of a prompt, or between a cheap and a careful model.
@@ -80,3 +80,4 @@ One column at a time with A and B at the top, which stay there while you scroll.
 - [Prompt test table](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/prompt-test-table.md): Rows are cases, columns are versions; every answer passes or fails, and the total is on top.
 - [Side-by-side diff](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/side-by-side-diff.md) in Versions and suggested changes: Old version left, new version right, line by line, with unchanged lines folded away.
 - [Regenerate and compare answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/try-again-and-compare.md) in AI answers and sources: Try again keeps every answer. See two side by side, with the differences marked, and go on from one.
+- Alternative to [Prompt versions with one live](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/prompt-versions.md): Every change is a version with a note. One is live, and the difference shows before you switch.

@@ -3,8 +3,8 @@
 
 Price a job for a customer, and let them ask, choose, accept and sign.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 59 of 100, which is how likely a normal product needs this. Also called: proposal, estimate, quotation, e-signature, contract signing, quote builder, quote approval page, online quote, CPQ, sign and accept, request changes, instant estimate, pricing options.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: quotes/discount-needs-a-yes, quotes/parts-that-fit.
+9 options, most useful first. Usefulness 59 of 100, which is how likely a normal product needs this. Also called: proposal, estimate, quotation, e-signature, contract signing, quote builder, quote approval page, online quote, CPQ, sign and accept, request changes, instant estimate, pricing options, product configurator, CPQ configurator, product configurator with rules, configure price quote, compatibility rules, discount approval, margin approval, quote approval, discount approval log.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a contract needs initials, answers and a signature in several places: **Guided contract signing** (`guided-contract-signing`). Next goes from place to place, so nothing is missed.
 - If visitors want a price before they talk to anybody: **Instant quote form** (`instant-quote-form`). A few answers give an honest range at any hour.
 - If customers say it is too expensive, or go quiet: **Quote that fits a budget** (`fit-to-budget`). They type what they can spend and see what they would give up.
+- If what you sell is put together from parts that do not all go together: **Product configurator with rules (CPQ)** (`parts-that-fit`). Choices that do not fit are blocked with the reason, so a quote that cannot be built never goes out.
+- If sellers may give discounts, but only up to a limit: **Discount approval with margin** (`discount-needs-a-yes`). The manager sees the margin before and after, and can allow a smaller discount in one step.
 
 ## Compare
 
@@ -27,6 +29,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Good, better, best packages | Customer | Which package, which extras | Yes, by choosing | One | Three versions, or templates | Long: cards under each other |
 | Instant quote form | Visitor | What the job is roughly | Yes, with each answer | None: a visit follows | None, after the set-up | Good: price stays below |
 | Quote with change requests | Customer, then seller | Which lines should differ | Yes, in a new version | Two or more | An answer per request | Good: one line at a time |
+| Discount approval with margin | Manager, then seller | Nothing: it is decided inside | Yes, by the discount | Before the first round | One look, one press | Good: answers stay below |
+| Product configurator with rules (CPQ) | Seller, or customer in showroom | Which parts, among those that fit | Yes, with each part | Before the first round | None, once rules are written | Good: price and button stay |
 | Quote that fits a budget | Customer | How much, and what to drop | Yes, by typing a budget | One | A cheaper choice per line | Good: total stays below |
 
 ## Options
@@ -61,7 +65,17 @@ Answer a few questions and watch a price range get narrower beside them. Best fo
 Say on each line what should differ. The next version shows only what changed. Best for: Offers that go back and forth: renovation, design, events, software projects. Avoid when: The answer is yes or no, or the wish is so big that a call is quicker. In the test: Good for a talk about details: each wish has its line and gets its answer. But every round means waiting for the seller.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/ask-for-a-change.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/previews/ask-for-a-change.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/previews/ask-for-a-change-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/ask-for-a-change.html)
 
-### 7. Quote that fits a budget (`fit-to-budget`)
+### 7. Discount approval with margin (`discount-needs-a-yes`)
+
+A big discount goes to the manager, who sees the margin before and after and agrees or sends it back. Best for: Sales teams of three and more, where sellers may give some discount themselves and a manager answers for the margin. Avoid when: The person who writes the quote also decides: then the margin beside the lines is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/discount-needs-a-yes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/previews/discount-needs-a-yes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/previews/discount-needs-a-yes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/discount-needs-a-yes.html)
+
+### 8. Product configurator with rules (CPQ) (`parts-that-fit`)
+
+Pick part after part. What does not fit is crossed out with the reason, and the price follows. Best for: Things made of parts with rules: showers, kitchens, doors, machines, computers, vehicles, service bundles. Avoid when: Any line can stand beside any other: then a plain list of lines is quicker.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/parts-that-fit.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/previews/parts-that-fit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/previews/parts-that-fit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/parts-that-fit.html)
+
+### 9. Quote that fits a budget (`fit-to-budget`)
 
 New idea, not seen in a product yet. Type what you can spend, and see which lines change and what you give up. Best for: Jobs over a few thousand dollars where parts can be simpler or done by the customer. Avoid when: Nothing can be left out, or the seller would rather talk about money in person. In the test: The only page that answers "two thousand too much" by itself, with a firm price and what it costs you. Keeping one thing can change many others.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/fit-to-budget.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/previews/fit-to-budget.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/previews/fit-to-budget-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/quotes/fit-to-budget.html)
@@ -77,6 +91,7 @@ New idea, not seen in a product yet. Type what you can spend, and see which line
 - A forwarded link lets anybody accept. Name the person who can sign, and let others read.
 - Drawing is the only way to sign. Typing must always work, for keyboards and for shaky hands.
 - Silence after sending. Tell the seller when it was opened, and never write "delivered" or "read" when you only know "sent".
+- A choice that does not fit is only grey, or gone. Say why, and what would have to change.
 
 ## Test results
 
@@ -109,6 +124,6 @@ Goals:
 
 ## Often used with it
 
-[CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md), [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Pay an invoice online](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md), [Order entry by staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md)
+[CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md), [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Pay an invoice online](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Price lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md), [Order entry by staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=quotes. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.json

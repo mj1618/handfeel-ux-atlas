@@ -3,7 +3,7 @@
  "name": "Traveller details and places",
  "section": "calendar-booking",
  "job": "Name places and people the way a carrier needs them, without mistakes that cost money.",
- "summary": "Airport and station fields, passenger forms, passport scan, saved travellers, and ticket checkouts with a hold timer.",
+ "summary": "Airport fields, passenger forms, passport scan, saved travellers, help on the way, and ticket checkouts with a timer.",
  "usefulness": 46,
  "aka": [
   "airport picker",
@@ -22,7 +22,13 @@
   "event checkout",
   "ticket booking",
   "ticket purchase",
-  "buy tickets"
+  "buy tickets",
+  "special assistance",
+  "passenger assistance",
+  "wheelchair request",
+  "accessibility support for a trip",
+  "travel assistance request",
+  "assistance request form"
  ],
  "tags": [
   "travel",
@@ -30,7 +36,9 @@
   "passenger",
   "passport",
   "tickets",
-  "checkout"
+  "checkout",
+  "accessibility",
+  "assistance"
  ],
  "decide": [
   {
@@ -67,6 +75,11 @@
    "if": "It is a hotel, a table or a car, and one name is enough",
    "use": "main-guest-only",
    "because": "Four fields. The others give their names on arrival."
+  },
+  {
+   "if": "Somebody needs a wheelchair, a guide or a lift on the way",
+   "use": "say-what-help-you-need",
+   "because": "They tick it place by place, and see which place has confirmed."
   },
   {
    "if": "People choose the date and a kind of seat, and the event may sell out",
@@ -107,7 +120,8 @@
   "A clock that runs out and throws away what was typed.",
   "A clock before anything is held. That is pressure, not information.",
   "Asking for details of every guest when one name will do.",
-  "Fees that appear on the last page."
+  "Fees that appear on the last page.",
+  "One field “Special needs” at the end. Nobody knows what to write, and nobody confirms it."
  ],
  "usedIn": [
   "travel-search-forms",
@@ -120,7 +134,8 @@
   "payment-fields",
   "countdowns",
   "my-bookings-pages",
-  "personal-details-fields"
+  "personal-details-fields",
+  "booking-extras"
  ],
  "sources": [
   {
@@ -250,6 +265,30 @@
    "howUsed": "The payer gives their own billing details and the name of the person who stays. Basis for booking for somebody else.",
    "accessed": "2026-12-29",
    "verified": true
+  },
+  {
+   "title": "Accessibility and assistance",
+   "url": "https://www.airnewzealand.co.nz/special-assistance",
+   "publisher": "Air New Zealand",
+   "howUsed": "Help comes from the airline, the airport or another provider depending on the place, so the request goes through the trip place by place.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Passenger Assistance",
+   "url": "https://passengerassistance.com/",
+   "publisher": "Transreport",
+   "howUsed": "Choose needs in advance, the train company confirms them, and a profile keeps them for the next journey.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Specific needs assistance",
+   "url": "https://www.qantas.com/au/en/travel-info/specific-needs.html",
+   "publisher": "Qantas",
+   "howUsed": "A request form covers wheelchair support at the airport, mobility aids and medical equipment.",
+   "accessed": "2026-12-31",
+   "verified": true
   }
  ],
  "compare": {
@@ -330,6 +369,13 @@
     "Free events",
     "Yes",
     "People who stay away"
+   ],
+   "say-what-help-you-need": [
+    "Help at each place",
+    "None, only ticks",
+    "Needing help on the way",
+    "Yes",
+    "A place that never answers"
    ]
   }
  },
@@ -708,7 +754,12 @@
    "apps": [
     "booking"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "traveller-details/say-what-help-you-need",
+     "as": "alternative"
+    }
+   ],
    "path": "web/calendar-booking/traveller-details/passenger-details-form.html",
    "preview": "web/calendar-booking/traveller-details/previews/passenger-details-form.jpg",
    "previewSize": [
@@ -1055,7 +1106,12 @@
     "booking",
     "hr"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "traveller-details/say-what-help-you-need",
+     "as": "alternative"
+    }
+   ],
    "path": "web/calendar-booking/traveller-details/saved-travellers.html",
    "preview": "web/calendar-booking/traveller-details/previews/saved-travellers.jpg",
    "previewSize": [
@@ -1528,9 +1584,141 @@
     600
    ],
    "previewPhone": "web/calendar-booking/traveller-details/previews/several-airports-field-phone.jpg"
+  },
+  {
+   "id": "say-what-help-you-need",
+   "name": "Special assistance request",
+   "usefulness": 35,
+   "idea": "Go through the trip place by place, tick the help you need, then see who confirmed it.",
+   "bestFor": "Airlines, trains, coaches and tours where different teams help at each place",
+   "avoidWhen": "Everything happens in one place with one team: a note field in the booking is enough",
+   "tradeoffs": {
+    "gains": [
+     "Nobody has to know which team does what: they think of the trip",
+     "Reminds people of help they would have forgotten, such as at the other end",
+     "Each place answers for itself, so a gap is seen weeks before the day",
+     "No question about an illness, only about the help"
+    ],
+    "costs": [
+     "Longer than one tick in the booking",
+     "Needs answers from several teams, and somebody to chase them",
+     "A place that says no needs a real alternative"
+    ]
+   },
+   "seenIn": [
+    "Air New Zealand (help before and during the trip, arranged by situation)",
+    "Passenger Assistance app (needs chosen in advance, the train company confirms, needs kept in a profile)",
+    "Qantas (request form for wheelchairs, mobility aids and medical equipment)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title “What help do you need on the way?” and one line: it costs nothing, and you do not have to say why",
+     "Who needs help: a menu with the people in the booking",
+     "The trip as a line of four places, each with its number, name and time: first airport, getting on the plane, on board, last airport",
+     "Under each place three or four checkboxes in plain words",
+     "Under a ticked wheelchair: “How far can you walk?” with three answers. Under “Bring my own wheelchair or walker”: kind, weight and, for an electric one, the battery",
+     "Box at the side: number of things per place, “The same on the way back”, “Fill this in for my next trip”, Ask for this help"
+    ],
+    "flow": [
+     "Tick Wheelchair to the gate: the question about walking opens under it",
+     "“Also at Auckland Airport?” appears. One press ticks it there too",
+     "Tick Bring my own wheelchair, choose Electric: the battery question appears",
+     "Press Ask for this help: the same four places stay, now with an answer at each",
+     "A place that cannot help says why and offers something else. One press takes it, or leaves it out",
+     "Change the request brings the ticks back as they were"
+    ],
+    "behaviour": [
+     "The walking question is asked once, at the first place with a wheelchair, and moves on when that tick goes",
+     "Help that also exists at a later place is offered there, never added in silence",
+     "Three answers for a place: confirmed with where and when to meet, waiting with the day of the answer, not possible with a reason and a way out",
+     "A number in the line turns into a tick when that place has confirmed everything",
+     "Under 48 hours before leaving, a notice on top gives a phone number. The request can still be sent",
+     "Kept for the next trip only when the person ticks it, and it can be deleted in the profile",
+     "Nothing ticked: the focus goes to the first checkbox and the reason stands under the button"
+    ],
+    "states": [
+     "Three things ticked, two of them with their questions open",
+     "Empty: nothing ticked, every place says None",
+     "Sent: two places confirmed, two waiting",
+     "All confirmed: where to be at each place",
+     "Not possible: the quiet room is closed, with two ways out",
+     "Too late: less than 48 hours, with a phone number"
+    ],
+    "keyboard": [
+     "Tab: through the places in the order of the trip",
+     "Space: ticks. The question that opens is the next stop",
+     "Arrow keys: between the answers about walking"
+    ],
+    "phone": "One column. The box with the button comes last, after the four places. The answers to a refusal are full-width buttons.",
+    "a11y": [
+     "Each place is a group named by its heading",
+     "Added help at another place is read out",
+     "After sending, the focus goes to the title, which says how it stands",
+     "Tick, clock and warning sign always stand beside words",
+     "Works without a pointer and at 200% text, because the people who need it most depend on that"
+    ],
+    "copy": [
+     "Name the help, not the condition: “A lift instead of the stairs”",
+     "“Short ways, but no stairs” instead of the airline’s codes",
+     "“Confirmed. Meet at the help point inside Door 4, 7:15 am”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same list, one place after the other"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "On the day: where to meet next, and one press to say “I am here”"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“I need a wheelchair to the gate in Sydney.” It asks about the other end"
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "",
+     "how": "At the station or airport: scan the booking, then “I am here” calls the helper"
+    }
+   ],
+   "alternatives": [
+    "traveller-details/passenger-details-form",
+    "booking-extras",
+    "traveller-details/saved-travellers",
+    "flight-and-ride-status"
+   ],
+   "states": [
+    "default",
+    "empty",
+    "sent",
+    "all-confirmed",
+    "not-possible",
+    "too-late"
+   ],
+   "height": 880,
+   "width": "full",
+   "apps": [
+    "booking",
+    "logistics",
+    "health"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/traveller-details/say-what-help-you-need.html",
+   "preview": "web/calendar-booking/traveller-details/previews/say-what-help-you-need.jpg",
+   "previewSize": [
+    1200,
+    880
+   ],
+   "previewPhone": "web/calendar-booking/traveller-details/previews/say-what-help-you-need-phone.jpg"
   }
  ],
  "linkedFrom": [
+  "booking-forms",
   "field-helpers",
   "fare-choices"
  ],

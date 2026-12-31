@@ -3,7 +3,7 @@
   "name": "Prompt libraries and playgrounds",
   "section": "ai",
   "job": "Try, keep and share the prompts that work.",
-  "summary": "Save prompts with blanks, start them from a chat or an item, test and compare them, let them run by themselves.",
+  "summary": "Save prompts with blanks, start them from a chat or an item, test, compare and version them, let them run by themselves.",
   "usefulness": 43,
   "aka": [
     "prompt library",
@@ -30,7 +30,14 @@
     "one-click prompt",
     "contextual AI action",
     "suggested AI action",
-    "run prompt on a record"
+    "run prompt on a record",
+    "prompt management",
+    "prompt versioning",
+    "prompt history",
+    "prompt registry",
+    "prompt release label",
+    "prompt A/B test",
+    "prompt rollback"
   ],
   "tags": [
     "ai",
@@ -89,6 +96,11 @@
       "if": "The same few jobs are done on each message, order or product",
       "use": "jobs-that-suit-the-item",
       "because": "The usual job is a button on the item. Nobody opens a library or writes anything."
+    },
+    {
+      "if": "A prompt works inside a product, and a bad change has to be taken back in seconds",
+      "use": "prompt-versions",
+      "because": "One version is live, the difference is shown, and going back is one press."
     }
   ],
   "compare": {
@@ -172,6 +184,14 @@
         "No",
         "Very good",
         "Medium: a job for each kind"
+      ],
+      "prompt-versions": [
+        "Change a live prompt safely",
+        "Teams with prompts in a product",
+        "Save a version, see the difference",
+        "Yes, with shared traffic",
+        "Good for looking and going back",
+        "Medium: versions, labels, word differences"
       ]
     }
   },
@@ -189,7 +209,8 @@
     "Comparing two answers and calling one better. One run proves little; use several cases",
     "A schedule in a time zone nobody named",
     "A scheduled task sends or changes something by itself on its first run. Let people try it once",
-    "Results that say nothing new every day. Offer “only when there is something”"
+    "Results that say nothing new every day. Offer “only when there is something”",
+    "Saving a prompt puts it live at once. Keep saving and going live apart"
   ],
   "usedIn": [
     "ai-assistant-pages",
@@ -206,7 +227,9 @@
     "launchers",
     "versions-suggestions",
     "buttons",
-    "record-pages"
+    "record-pages",
+    "experiments-rollouts",
+    "releases"
   ],
   "sources": [
     {
@@ -304,6 +327,30 @@
       "url": "https://help.gitkraken.com/kepler/actions/",
       "publisher": "GitKraken",
       "howUsed": "A named prompt on a split button; the kind of item decides which one is on the button, the arrow lists all that apply, a setting chooses the default for each kind or none. Basis for \"AI action button on an item\".",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Prompt version control",
+      "url": "https://langfuse.com/docs/prompt-management/features/prompt-version-control",
+      "publisher": "Langfuse",
+      "howUsed": "Versions keep their number, a label says which one is used, and going back means moving the label.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "A/B testing of prompts",
+      "url": "https://langfuse.com/docs/prompt-management/features/a-b-testing",
+      "publisher": "Langfuse",
+      "howUsed": "Two labelled versions run side by side, with results for each.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Dynamic release labels",
+      "url": "https://docs.promptlayer.com/features/prompt-registry/dynamic-release-labels",
+      "publisher": "PromptLayer",
+      "howUsed": "Shares of the traffic add up to 100%.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1201,6 +1248,112 @@
       "apps": [
         "any",
         "support"
+      ]
+    },
+    {
+      "id": "prompt-versions",
+      "name": "Prompt versions with one live",
+      "usefulness": 35,
+      "idea": "Every change is a version with a note. One is live, and the difference shows before you switch.",
+      "bestFor": "Prompts inside a product or a team tool, where a changed word reaches customers at once.",
+      "avoidWhen": "A prompt is only used by the person who wrote it. An undo and a copy do the job.",
+      "tradeoffs": {
+        "gains": [
+          "Going back takes one press, not a search for the old text",
+          "Everybody sees who changed what, and why",
+          "A new version can be tried on part of the traffic"
+        ],
+        "costs": [
+          "One more step between writing and using",
+          "Shared traffic needs hundreds of replies before it says anything"
+        ]
+      },
+      "seenIn": [
+        "Langfuse: numbered versions, and a label such as production that is moved from one to another",
+        "PromptLayer: release labels with traffic shares, such as 90% and 10%"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Top line: which version is live, since when, and how it does.",
+          "List of versions, newest first: number, note, who, when, share of replies sent unchanged, label Live.",
+          "The chosen one: changes against the live version, word by word, or the whole text.",
+          "Menu: compare with another version.",
+          "Foot: Make version 4 live, and Share the traffic. For an older one: Go back to version 2."
+        ],
+        "flow": [
+          "Press New version, change the text, say in a few words what is new, save. Nothing goes live yet.",
+          "Look at the difference to the live version.",
+          "Make it live, or give it a share of the replies first.",
+          "Look at both results, then give all to one of them."
+        ],
+        "behaviour": [
+          "A version is never changed after saving. Editing starts a new one.",
+          "Exactly one is live, or two share the traffic. The live one cannot be deleted.",
+          "Going live works from the next reply on. A message offers Undo.",
+          "A new version without a change, or without a note, is not saved.",
+          "While the traffic is shared, results are shown with their counts, and an early lead is not called a winner.",
+          "Without the right to publish, the button becomes \"Suggest it to\" and the name of who may.",
+          "Blanks such as {name} are marked. A version that loses one says so."
+        ],
+        "states": [
+          "newest against live (default)",
+          "traffic shared",
+          "older against live",
+          "first version",
+          "gone back",
+          "only looking"
+        ],
+        "keyboard": [
+          "Up and Down in the list choose a version",
+          "Tab: list, changes or text, compare menu, actions",
+          "Arrow keys move the share by 5%",
+          "Escape closes a dialog"
+        ],
+        "phone": "The list comes first. A version opens as its own view with Versions as the way back, and the actions stick to the bottom.",
+        "a11y": [
+          "Added and removed words are ins and del, with underline and strike as well as colour.",
+          "Live is a word, not only a dot.",
+          "The slider says both shares: \"25% use version 4\".",
+          "After a version is made live, the message is announced."
+        ],
+        "copy": [
+          "\"Make version 4 live\", not \"Deploy\".",
+          "The note answers \"What is new?\": \"Shorter, says sorry only once\".",
+          "Say when it counts: \"from the next reply on\"."
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Look, compare and go back. Writing a new version is desk work."
+        },
+        {
+          "formFactor": "chat message",
+          "ref": "",
+          "how": "A message to the team when another version goes live, with the note and a link to go back."
+        }
+      ],
+      "alternatives": [
+        "prompt-libraries/prompt-side-by-side",
+        "prompt-libraries/prompt-test-table",
+        "versions-suggestions/version-history"
+      ],
+      "states": [
+        "default",
+        "sharing",
+        "compare-older",
+        "first-version",
+        "gone-back",
+        "only-looking"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "any",
+        "support",
+        "commerce"
       ]
     },
     {

@@ -74,5 +74,5 @@ The warning and the free times stand right under the time fields. The strip foll
 ## Also consider
 
 - [Clash list for a plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-helpers/clash-list.md): All double bookings of a week in one list, each with an answer to press.
-- [Drag to create, move and stretch](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts/drag-to-create-and-move.md) in Calendar toolbar, mini calendar and events: Drag free time to create an event, drag an event to move it, drag its edge to stretch it.
+- [Drag to create, move and stretch](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts/drag-to-create-and-move.md) in Calendar toolbar, mini calendar, events and search: Drag free time to create an event, drag an event to move it, drag its edge to stretch it.
 - [Meeting time finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/find-a-time-for-all.md) in Event forms and repeats: Add people and a length. It offers the best times and shows everybody’s day side by side.

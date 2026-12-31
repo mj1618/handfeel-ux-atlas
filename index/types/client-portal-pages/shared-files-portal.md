@@ -3,7 +3,7 @@
 
 Missing documents on top, each with its own upload box. Shared folders below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Accountants, lawyers, lenders and HR, where work waits for papers and both sides send files.
@@ -90,6 +90,7 @@ Each request stacks, with the upload as a button that says "Choose a file or pho
 - [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
 - [Files with a readme](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages/readme-and-files.md) in Project home pages: Folders and files come first, and the readme below them explains where to start.
 - [Next step first](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/next-step-first-portal.md): The most urgent request is open on the page, ready to answer. The rest waits below.
+- Alternative to [Photo proofing gallery](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/choose-your-photos.md): The client marks favourites with a heart, sees how many are included, and sends the choice.
 
 ## Tested by agents, not by people
 

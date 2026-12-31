@@ -3,7 +3,7 @@
 
 The same fault is one line, with how many people it hit, since when, and who has it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams that decide every day what to repair first, and want to know when a repaired fault returns.

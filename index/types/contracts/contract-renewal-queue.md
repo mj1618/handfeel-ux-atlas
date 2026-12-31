@@ -3,7 +3,7 @@
 
 Contracts that need an answer, one at a time: let it renew, ask for new terms or end it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams with contracts that renew by themselves, looked at once a week or month.
@@ -77,3 +77,4 @@ The queue is the first screen. Choosing one opens its page with "All contracts" 
 
 - [Contracts list](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/contracts-list.md): All contracts in a table that says what comes next for each, with the soonest date on top.
 - [Approvals inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
+- Alternative to [Contract obligations list](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/duties-and-dates.md): What each side has promised and by when, each with the sentence it comes from.

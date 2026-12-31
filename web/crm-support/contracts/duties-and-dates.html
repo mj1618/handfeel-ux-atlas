@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contract obligations list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  .open { padding: 0; min-height: 24px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+  tr[data-id] { cursor: pointer; } tr[data-id]:hover .open { text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; }
+  .bad { color: var(--bad); } .warn { color: var(--warn); } .wraps, .wraps > * { white-space: normal !important; overflow-wrap: anywhere; }
+  [tabindex="-1"]:focus { outline: 0; } .ui-dialog__head > .ui-two { flex: 1; min-width: 0; }
+  .ask { display: grid; gap: var(--sp-3); margin-bottom: var(--sp-5); } .ask p { margin: 0; } .ask b { font-size: var(--fs-16); line-height: 24px; }
+  .ask .ui-row { flex-wrap: wrap; }
+  /* this option */
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--sp-8); align-items: start; } .ui-toolbar { margin: 0; } .ui-toolbar .ui-control { flex: 1 1 220px; max-width: 320px; }
+  .grp { margin: 20px 0 0; padding-bottom: 6px; border-bottom: 1px solid var(--line-press); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .grp span { font-weight: var(--fw-regular); color: var(--text-muted); margin-left: 6px; } .grp:first-child { margin-top: 0; }
+  .d { display: grid; grid-template-columns: 44px minmax(0, 1fr) 112px 32px; gap: 0 12px; align-items: center; min-height: 64px; border-bottom: 1px solid var(--line); } .d:hover { background: var(--wash-1); } .d.is-on { background: var(--wash-accent); } .d label { display: grid; place-items: center; align-self: stretch; cursor: pointer; }
+  .d__t { min-width: 0; padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .d__t b { display: block; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .d__t small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; overflow-wrap: anywhere; } .d__w { text-align: right; font-variant-numeric: tabular-nums; } .d__w small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .d.is-done .d__t b { text-decoration: line-through; color: var(--text-muted); font-weight: var(--fw-regular); } .none { color: var(--text-muted); }
+  .src { position: sticky; top: 16px; display: grid; gap: 16px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .src h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .src p { margin: 0; } .src blockquote { margin: 0; line-height: 24px; } .src blockquote mark { font-weight: var(--fw-medium); } .src .cap { font-size: var(--fs-13); color: var(--text-muted); margin-bottom: 4px; } .src .ui-fields { gap: 12px; } .drawer .src { position: static; border: 0; padding: 0; background: none; }
+  .check { padding: 16px 0; border-bottom: 1px solid var(--line); display: grid; gap: 10px; } .check blockquote { margin: 0; line-height: 24px; } .check p { margin: 0; }
+  @media (max-width: 1000px) { .two { grid-template-columns: minmax(0, 1fr); } .two > .src { display: none; } }
+  @media (max-width: 640px) { .ui-toolbar .ui-control { max-width: none; } .d { grid-template-columns: 44px minmax(0, 1fr) auto; } .d > .ui-avatar { display: none; } .d__w { max-width: 96px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Duties from contracts</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="ui-tabs" role="tablist" aria-label="Duties"><button class="ui-tab" role="tab" data-value="us" aria-controls="panel">We have to <span class="ui-tab__n" id="n-us"></span></button><button class="ui-tab" role="tab" data-value="them" aria-controls="panel">They have to <span class="ui-tab__n" id="n-them"></span></button><button class="ui-tab" role="tab" data-value="check" aria-controls="panel">Found, to check <span class="ui-tab__n" id="n-check"></span></button></div>
+  <div id="panel" role="tabpanel" class="ui-stack">
+    <div class="ui-toolbar" id="tools"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find a duty" placeholder="Duty, contract or words"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><span class="ui-select"><select id="who" aria-label="Looked after by"><option value="">Everybody</option><option>Priya Raghunathan</option><option>Sam Whitford</option><option>Leo Marchetti</option><option value="-">Nobody yet</option></select></span><label class="ui-choice"><input class="ui-check" type="checkbox" id="done"><span>Show done</span></label></div>
+    <div class="two"><div id="list"></div><section class="src" id="src" aria-label="Where it comes from"></section></div>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer drawer" id="dr" aria-label="Where it comes from"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Where it comes from</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="src" id="src2"></div></div></dialog>
+<script>
+/* one business, the same in every option of this type: Brightwater Cleaning, its customers and suppliers */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, D = ui.date;
+const TODAY = '2026-12-28', add = (s, n) => D.iso(D.addDays(D.fromIso(s), n)), gap = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5);
+const day = (s, year = true) => { const [y, m, d] = s.split('-').map(Number); return `${d} ${D.MONTHS[m - 1].slice(0, 3)}${year ? ' ' + y : ''}`; };
+const again = c => D.iso(D.addDays(D.addMonths(D.fromIso(add(c.end, 1)), 12), -1)), inDays = n => n === 0 ? 'today' : n === 1 ? 'tomorrow' : n < 0 ? `${-n} days ago` : n < 60 ? `in ${n} days` : `in ${Math.round(n / 30.4)} months`, cash = n => ui.money(n).replace(/\.00$/, '');
+/* number, with, what, customer or supplier, a year, start, end, renews by itself, days of notice, looked after by, state, signer */
+const CONTRACTS = [
+  ['CT-118', 'Harbour View Medical Centre', 'Office cleaning, 3 floors', 'c', 86400, '2024-03-01', '2027-02-28', 1, 60, 'Priya Raghunathan'],
+  ['CT-096', 'Northgate Fleet Hire', 'Lease of 3 vans', 's', 31200, '2023-04-01', '2027-03-31', 1, 90, 'Sam Whitford'],
+  ['CT-128', 'Cobalt Rostering', 'Roster software, 45 people', 's', 4320, '2025-03-01', '2027-02-28', 1, 30, 'Sam Whitford'],
+  ['CT-131', 'Kestrel Logistics', 'Warehouse cleaning', 'c', 52800, '2025-02-01', '2027-01-31', 0, 30, 'Priya Raghunathan'],
+  ['CT-109', 'Puretex Laundry', 'Uniform washing', 's', 7800, '2024-05-15', '2027-05-14', 1, 60, 'Sam Whitford'],
+  ['CT-140', 'Okafor and Daughters Accountants', 'Weekly office cleaning', 'c', 9360, '2025-07-01', '2027-06-30', 1, 30, 'Leo Marchetti'],
+  ['CT-137', 'Clearpath Insurance', 'Public liability cover', 's', 5640, '2026-08-01', '2027-07-31', 1, 30, 'Sam Whitford'],
+  ['CT-144', 'Association of Independent Retail Pharmacies and Health Stores', 'Window cleaning, 14 sites', 'c', 22500, '2025-10-01', '2027-09-30', 1, 60, 'Leo Marchetti'],
+  ['CT-125', 'Bellbird Primary School', 'Daily cleaning in term time', 'c', 64000, '2025-01-01', '2027-12-31', 0, 90, 'Priya Raghunathan'],
+  ['CT-133', 'Riverside Council Library', 'Evening cleaning', 'c', 41200, '2025-04-01', '2028-03-31', 0, 90, 'Leo Marchetti'],
+  ['CT-150', 'Marlow and Finch Architects', 'Office cleaning', 'c', 14400, '2027-02-01', '2029-01-31', 1, 60, 'Leo Marchetti', 'sign', 'Jonas Marlow', '2026-12-21'],
+  ['CT-151', 'Sunrise Childcare Centres', 'Daily cleaning, 2 centres', 'c', 38700, '2027-01-18', '2029-01-17', 1, 60, 'Priya Raghunathan', 'sign', 'Amara Nwosu', '2026-12-23'],
+  ['CT-087', 'Tidewater Hotel', 'Carpet cleaning', 'c', 12000, '2023-12-01', '2026-11-30', 0, 30, 'Leo Marchetti', 'ended']
+].map(([id, who, what, side, year, start, end, renews, notice, owner, state = 'on', signer = '', sent = '']) => ({ id, who, what, side, year, start, end, renews, notice, owner, state, signer, sent, plan: '' }));
+const byId = id => CONTRACTS.find(c => c.id === id), actBy = c => c.renews ? add(c.end, -c.notice) : c.end;
+/* the one line that says what comes next, and how loud it is */
+function next(c) {
+  const n = gap(TODAY, actBy(c)), tone = n <= 7 ? 'bad' : n <= 45 ? 'warn' : '';
+  if (c.state === 'sign') return { a: `Waiting for ${c.signer} to sign`, b: `Sent ${day(c.sent, false)}`, tone: '' };
+  if (c.state === 'ended') return { a: `Ended ${day(c.end)}`, b: '', tone: '' };
+  if (c.plan === 'end') return { a: `Ends ${day(c.end)}`, b: c.renews ? 'Notice given' : 'Not renewed', tone: '' };
+  if (c.plan === 'renew') return { a: `Renews ${day(add(c.end, 1))}`, b: 'Decided', tone: '' };
+  if (c.renews) return n <= 90 ? { a: `Give notice by ${day(actBy(c), n > 200)}`, b: `${inDays(n)}, or it renews for a year`, tone } : { a: `Renews ${day(add(c.end, 1))}`, b: `Notice by ${day(actBy(c))}`, tone: '' };
+  return { a: `Ends ${day(c.end)}`, b: `${inDays(n)}${n <= 90 ? ', does not renew' : ''}`, tone };
+}
+const open90 = c => c.state === 'on' && !c.plan && gap(TODAY, actBy(c)) <= 90;
+function plan(c, how, after) { const old = c.plan; c.plan = how; after(); ui.toast(how === 'renew' ? `${c.who} will renew` : `${c.who} will end ${day(c.end)}`, { ms: 10000, action: 'Undo', onAction() { c.plan = old; after(); } }); }
+/* this option. A duty: contract, who (us, them), what, due, repeats every n months, owner, clause, sentences of the clause, which one says it, done */
+const P = 'Priya Raghunathan', S = 'Sam Whitford', L = 'Leo Marchetti';
+const make = () => [
+  ['CT-118', 'us', 'Tell them about the new price', '2026-12-01', 12, P, '3. Price', ['The customer pays $7,200 a month, plus GST.', 'The price may rise once a year on 1 March, by no more than 3 percent.', 'Brightwater writes to the customer 90 days before.'], 2, '90 days before 1 March 2027'],
+  ['CT-125', 'us', 'Send the staff list with police checks', '2026-12-30', 6, P, '6. Staff', ['Only checked staff work while children are at school.', 'Brightwater sends an up-to-date list with police checks before each half of the school year.'], 1, 'Before the half year that starts in January'],
+  ['CT-096', 'us', 'Return the mileage of the 3 vans', '2026-12-31', 3, '', '4. Use', ['Each van may drive 30,000 km a year.', 'The lessee reports the mileage of each van at the end of every quarter.'], 1, 'End of the quarter'],
+  ['CT-118', 'us', 'Send the insurance certificate', '2027-01-15', 12, S, '6. Liability', ['Brightwater is insured for public liability up to $20 million.', 'It sends the new certificate by 15 January each year.'], 1, 'By 15 January each year'],
+  ['CT-144', 'us', 'Clean the outside windows at all 14 sites', '2027-01-29', 3, L, '1. Services', ['Shop windows inside are cleaned once a month.', 'Windows outside are cleaned at every site once each quarter.'], 1, 'Once each quarter'],
+  ['CT-137', 'us', 'Report the number of staff', '2027-02-01', 12, S, '5. What we must know', ['The premium depends on the number of staff.', 'The insured reports the number of staff every year by 1 February.'], 1, 'By 1 February each year'],
+  ['CT-133', 'us', 'Meet the library manager', '2027-03-15', 6, L, '7. Quality', ['Both sides meet twice a year to look at the quality of the cleaning.', 'Brightwater invites the library manager and brings the list of complaints.'], 0, 'Twice a year'],
+  ['CT-109', 'them', 'Replace worn uniforms', '2026-12-21', 6, S, '3. Condition', ['Uniforms stay the property of Puretex.', 'Puretex replaces worn uniforms twice a year, in June and by 21 December.'], 1, 'By 21 December'],
+  ['CT-128', 'them', 'Send the report on outages', '2027-01-10', 3, S, '8. Service level', ['The software is available 99.5 percent of the time.', 'Cobalt sends a report on outages within 10 days after each quarter.'], 1, '10 days after the quarter'],
+  ['CT-131', 'them', 'Name a contact for night access', '2027-01-04', 0, P, '2. Access', ['Kestrel opens the warehouse for the cleaners.', 'It names a contact for night access and tells Brightwater when that person changes.'], 1, 'Asked for by Priya'],
+].map(([c, side, what, due, every, owner, clause, text, at, why], id) => ({ id, c, side, what, due, every, owner, clause, text, at, why, done: '' }));
+const FOUND = () => [
+  { c: 'CT-151', what: 'Send the cleaning plan to both centres', due: '2027-01-11', every: 0, owner: P, clause: '1. Services', text: ['Brightwater cleans both centres every weekday after 6 pm.', 'It sends a cleaning plan to each centre one week before the first day.'], at: 1, why: 'One week before 18 January 2027' },
+  { c: 'CT-151', what: 'Give a list of the products used', due: '', every: 12, owner: P, clause: '4. Products', text: ['Only products that are safe near children are used.', 'Brightwater gives the centres a list of these products and renews it every year.'], at: 1, why: 'No date in the contract' },
+];
+const EVERY = { 0: 'Once', 3: 'Every quarter', 6: 'Twice a year', 12: 'Every year' }, initials = n => n.split(' ').map(w => w[0]).join(''), tone = { [P]: 1, [S]: 2, [L]: 3 };
+let A, F, tab = 'us', on = null, q = '';
+const wide = matchMedia('(min-width: 1001px)'), late = d => !d.done && gap(TODAY, d.due) < 0, says = n => n < 0 ? `${-n} days late` : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `In ${n} days`;
+const GR = [['Late', d => late(d)], ['This week', d => gap(TODAY, d.due) <= 6], ['January', d => d.due < '2027-02-01'], ['Later', () => true]];
+const clauseText = d => d.text.map((t, i) => i === d.at ? `<mark>${E(t)}</mark>` : E(t)).join(' ');
+function source() { const d = A.find(x => x.id === on), html = !d ? '<p class="ui-muted">Choose a duty to see the sentence it comes from.</p>' : `<h2>${E(d.what)}</h2><div><p class="cap">${E(byId(d.c).who)}, ${d.c}, clause ${d.clause}</p><blockquote>${clauseText(d)}</blockquote></div><p class="ui-small ui-muted">${E(d.why)}. ${EVERY[d.every]}.</p>
+  <div class="ui-fields"><div class="ui-field"><label class="ui-label">Looked after by</label><span class="ui-select"><select data-own aria-label="Looked after by">${['', P, S, L].map(n => `<option value="${n}" ${n === d.owner ? 'selected' : ''}>${n || 'Nobody yet'}</option>`).join('')}</select></span></div><div class="ui-field"><label class="ui-label">Due</label><div class="ui-control" data-ui-date data-due><input class="ui-input" aria-label="Due" data-value="${d.due}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div>
+  <div class="ui-row ui-row--wrap"><button class="ui-btn ${d.done ? '' : 'ui-btn--primary'}" type="button" data-k="done">${d.done ? 'Not done after all' : d.side === 'us' ? 'Mark as done' : 'They did it'}</button>${d.side === 'them' && !d.done ? '<button class="ui-btn" type="button" data-k="remind">Remind them</button>' : ''}<button class="ui-btn ui-btn--ghost" type="button" data-k="open">Open contract</button></div>`;
+  $('#src').innerHTML = wide.matches ? html : ''; $('#src2').innerHTML = wide.matches ? '' : html; }
+const rowOf = d => `<div class="d ${d.id === on && wide.matches ? 'is-on' : ''} ${d.done ? 'is-done' : ''}" data-id="${d.id}"><label><input class="ui-check" type="checkbox" ${d.done ? 'checked' : ''} aria-label="Done: ${E(d.what)}"></label><button class="d__t" type="button" ${d.id === on && wide.matches ? 'aria-current="true"' : ''}><b>${ui.mark(d.what, q)}</b><small>${ui.mark(byId(d.c).who, q)}</small></button><span class="d__w"><span class="${late(d) ? 'bad ui-strong' : gap(TODAY, d.due) < 7 && !d.done ? 'ui-strong' : ''}">${d.done ? 'Done' : day(d.due, d.due > '2027-12')}</span><small>${d.done ? day(d.done, false) : says(gap(TODAY, d.due))}</small></span>${d.owner ? `<span class="ui-avatar ui-avatar--sm ui-avatar--${tone[d.owner]}" data-ui-tip="${d.owner}" data-ui-tip-side="left" role="img" aria-label="${d.owner}">${initials(d.owner)}</span>` : '<span class="ui-avatar ui-avatar--sm ui-avatar--none" data-ui-tip="Nobody yet" data-ui-tip-side="left" role="img" aria-label="Nobody yet"><i data-ui-icon="user sm"></i></span>'}</div>`;
+const listed = () => { const w = $('#who').value; return A.filter(d => d.side === tab && (!d.done || $('#done').checked) && (!w || (w === '-' ? !d.owner : d.owner === w)) && ui.matches(`${d.what} ${byId(d.c).who} ${d.c} ${d.text.join(' ')}`, q)).sort((a, b) => (a.done ? 1 : 0) - (b.done ? 1 : 0) || (a.due < b.due ? -1 : 1)); };
+function draw() { const f = document.activeElement, fk = f?.closest?.('.d')?.dataset.id, fc = f?.matches?.('.ui-check'), l = listed();
+  for (const s of ['us', 'them']) $('#n-' + s).textContent = A.filter(d => d.side === s && !d.done).length; $('#n-check').textContent = F.length;
+  const lt = A.filter(d => d.side === 'us' && late(d)).length, wk = A.filter(d => d.side === 'us' && !d.done && !late(d) && gap(TODAY, d.due) <= 6).length; $('#lead').textContent = `${lt ? `${lt} late, ` : 'Nothing late, '}${wk} due this week. Every duty shows the sentence it comes from.`;
+  $('#tools').hidden = tab === 'check'; $('.two').style.gridTemplateColumns = tab === 'check' ? 'minmax(0, 760px)' : ''; $('#src').hidden = tab === 'check';
+  if (tab === 'check') { $('#list').innerHTML = F.length ? `<p class="ui-muted" style="margin:0">Read from the contracts you added this month. Nothing counts until a person has checked it.</p>${F.map((d, i) => `<section class="check" data-f="${i}"><p class="cap ui-small ui-muted">${E(byId(d.c).who)}, clause ${d.clause}</p><blockquote>${clauseText(d)}</blockquote><div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="fw${i}">What has to be done</label><input class="ui-input" id="fw${i}" value="${E(d.what)}"></div><div class="ui-field is-half"><label class="ui-label" for="fd${i}">Due <span class="ui-label__hint">${E(d.why)}</span></label><div class="ui-control" data-ui-date><input class="ui-input" id="fd${i}" ${d.due ? `data-value="${d.due}"` : 'placeholder="Choose a date"'}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" hidden><i data-ui-icon="alert sm"></i><span>Choose a date first</span></p></div></div><div class="ui-row"><button class="ui-btn" type="button" data-yes>Add this duty</button><button class="ui-btn ui-btn--ghost" type="button" data-no>Not a duty</button></div></section>`).join('')}` : '<div class="ui-empty"><h3>Everything is checked</h3><p>When you add a contract, its duties turn up here first.</p></div>'; return; }
+  $('#src').hidden = !l.length; let used = new Set(), html = GR.map(([t, is]) => { const g = l.filter(d => !d.done && !used.has(d) && is(d)); g.forEach(d => used.add(d)); return g.length ? `<h2 class="grp">${t}<span>${g.length}</span></h2>${g.map(rowOf).join('')}` : ''; }).join(''); const dn = l.filter(d => d.done); if (dn.length) html += `<h2 class="grp">Done<span>${dn.length}</span></h2>${dn.map(rowOf).join('')}`;
+  $('#list').innerHTML = html || `<div class="ui-empty"><h3>${q || $('#who').value ? 'No duty fits' : 'Nothing left to do'}</h3>${q || $('#who').value ? '<div class="ui-empty__actions"><button class="ui-btn" type="button" id="clear">Show all duties</button></div>' : '<p>The next ones turn up when their date comes near.</p>'}</div>`;
+  if (fk && !document.activeElement?.closest?.('.d')) $(`.d[data-id="${fk}"] ${fc ? '.ui-check' : '.d__t'}`)?.focus({ preventScroll: true }); }
+function finish(d) { const was = { ...d }; if (d.done) { A = A.filter(x => x.from !== d.id); d.done = ''; draw(); source(); return; } d.done = TODAY; let next = null; if (d.every) { next = { ...was, id: 100 + A.length, from: d.id, due: D.iso(D.addMonths(D.fromIso(was.due), d.every)) }; A.push(next); }
+  draw(); source(); ui.toast(next ? `Done. Next time: ${day(next.due)}` : 'Done', { action: 'Undo', ms: 8000, onAction() { d.done = ''; if (next) A = A.filter(x => x !== next); draw(); source(); } }); }
+$('#list').addEventListener('click', e => { if (e.target.closest('#clear')) { $('#q').value = q = ''; $('#who').value = ''; draw(); return $('#q').focus(); }
+  const s = e.target.closest('[data-f]'); if (s && e.target.closest('[data-yes], [data-no]')) { const i = +s.dataset.f, d = F[i], yes = e.target.closest('[data-yes]'), due = $('[data-ui-date]', s).uiValue; if (yes && !due) { $('.ui-error', s).hidden = false; return $(`#fd${i}`).focus(); } const was = [...F]; F.splice(i, 1); let n = null; if (yes) { n = { ...d, id: 200 + A.length, side: 'us', done: '', what: $(`#fw${i}`).value.trim() || d.what, due }; A.push(n); } draw(); ($('#list [data-yes]') || $('.ui-tab[aria-selected="true"]')).focus({ preventScroll: true }); ui.settle($('#list')); return ui.toast(yes ? `Added for ${day(due)}` : 'Left out', { action: 'Undo', onAction() { F = was; A = A.filter(x => x !== n); draw(); } }); }
+  const r = e.target.closest('.d'); if (!r || e.target.closest('label')) return; on = +r.dataset.id; draw(); source(); if (!wide.matches) ui.open('dr', $(`.d[data-id="${on}"] .d__t`)); });
+$('#list').addEventListener('change', e => { const r = e.target.closest('.d'); if (r) finish(A.find(d => d.id === +r.dataset.id)); });
+$('#list').addEventListener('keydown', e => { if (!['ArrowDown', 'ArrowUp'].includes(e.key) || !e.target.matches('.d__t')) return; e.preventDefault(); const b = $$('.d__t'), n = b[b.indexOf(e.target) + (e.key === 'ArrowDown' ? 1 : -1)]; if (n) { n.focus(); if (wide.matches) { on = +n.closest('.d').dataset.id; draw(); source(); } } });
+for (const s of ['#src', '#src2']) { $(s).addEventListener('change', e => { if (e.target.matches('[data-own]')) { const d = A.find(x => x.id === on); d.owner = e.target.value; draw(); ui.toast(d.owner ? `${d.owner} looks after it now` : 'Nobody looks after it'); } }); $(s).addEventListener('ui:change', e => { if (e.target.matches('[data-due]') && e.detail.value) { A.find(x => x.id === on).due = e.detail.value; draw(); } });
+  $(s).addEventListener('click', e => { const k = e.target.closest('[data-k]')?.dataset.k, d = A.find(x => x.id === on); if (k === 'done') { if ($('#dr').open) ui.close('dr'); finish(d); } if (k === 'remind') { e.target.closest('button').outerHTML = '<button class="ui-btn ui-btn--done" aria-disabled="true"><i data-ui-icon="check"></i>Reminder sent</button>'; ui.say('Reminder sent'); } if (k === 'open') ui.toast(`Opens ${d.c} at clause ${d.clause}`); }); }
+$('#q').addEventListener('input', () => { q = $('#q').value.trim(); draw(); }); $('#who').addEventListener('change', draw); $('#done').addEventListener('change', draw);
+$('.ui-tabs').addEventListener('ui:change', e => { if (tab === e.detail.value) return; tab = e.detail.value; on = tab === 'check' ? null : listed()[0]?.id ?? null; draw(); source(); });
+wide.addEventListener('change', () => { if ($('#dr').open) ui.close('dr'); draw(); source(); });
+function begin() { const s = ui.state; A = make(); F = FOUND(); q = $('#q').value = ''; $('#done').checked = false; on = 0; if (s === 'nobody-looks-after-it') { $('#who').value = '-'; on = 2; } if (s === 'done') { A[0].done = '2026-12-28'; A[1].done = '2026-12-22'; $('#done').checked = true; } if (s === 'nothing-found') q = $('#q').value = 'swimming pool'; if (s === 'nothing-left') { A = []; F = []; on = null; }
+  draw(); source(); setTimeout(() => { if (s === 'they-have-to') $('[data-value="them"]').click(); if (s === 'to-check') $('[data-value="check"]').click(); }); }
+document.addEventListener('ui:state', begin); begin();
+</script>
+</body>
+</html>

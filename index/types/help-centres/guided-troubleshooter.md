@@ -3,7 +3,7 @@
 
 One question at a time leads to the likely cause and its cure, or to a person.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md
 Rebuild it with the product's own components. 
 
 - Best for: A fault with 5 to 15 known causes that people cannot tell apart by themselves.

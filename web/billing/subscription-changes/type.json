@@ -1,10 +1,10 @@
 {
   "id": "subscription-changes",
-  "name": "Subscription changes: pause, renew, reactivate, redeem",
+  "name": "Subscription changes: pause, renew, restore, refund",
   "section": "billing",
   "usefulness": 46,
-  "job": "Pause, renew, come back to or start a plan, and know what is paid and when.",
-  "summary": "Pause a plan, confirm a new one, warn before a renewal, redeem a code, come back after leaving.",
+  "job": "Pause, renew, come back to or start a plan, get money back, and know what is paid and when.",
+  "summary": "Pause a plan, confirm a new one, warn before a renewal, redeem a code, restore a purchase, get money back.",
   "aka": [
     "pause subscription",
     "skip a month",
@@ -27,7 +27,16 @@
     "promo code",
     "voucher",
     "gift code",
-    "activation code"
+    "activation code",
+    "restore purchases",
+    "recover subscription",
+    "already subscribed",
+    "already paid",
+    "subscription refund",
+    "refund request",
+    "money-back request",
+    "refund policy",
+    "billing dispute"
   ],
   "tags": [
     "subscription",
@@ -35,7 +44,9 @@
     "renewal",
     "pause",
     "promo code",
-    "retention"
+    "retention",
+    "refund",
+    "paywall"
   ],
   "decide": [
     {
@@ -72,6 +83,16 @@
       "if": "The new plan has many functions and people use one of them",
       "use": "new-features-checklist",
       "because": "Each function is switched on in its row, so it gets used in the first week."
+    },
+    {
+      "if": "Somebody wants back a payment that was already made",
+      "use": "ask-for-money-back",
+      "because": "A clear rule answers most at once; the others get a name and a day."
+    },
+    {
+      "if": "People who have paid see the price again, on a new phone or with another sign-in",
+      "use": "restore-a-purchase",
+      "because": "It finds the purchase and names the account, so nobody pays twice."
     }
   ],
   "compare": {
@@ -131,6 +152,20 @@
         "No",
         "Set up in the row",
         "Medium: a small form each"
+      ],
+      "ask-for-money-back": [
+        "After a charge nobody wanted",
+        "How much do I get, when?",
+        "No, it gives it back",
+        "Choose a payment, get it back",
+        "Medium: rule, queue, answers"
+      ],
+      "restore-a-purchase": [
+        "At a locked page, after paying",
+        "Where is what I paid for?",
+        "No",
+        "Look for my purchase",
+        "Medium: store, accounts, moving"
       ]
     }
   },
@@ -156,7 +191,10 @@
     "Asking people to come back without saying whether their data is still there",
     "Starting a new billing period when somebody undoes a cancellation inside the paid one",
     "A red or sad screen when renewal is turned off. It is a setting",
-    "Charging a card that has expired and writing afterwards"
+    "Charging a card that has expired and writing afterwards",
+    "Showing the price again to somebody who has paid, with no way to say so",
+    "\"Nothing to restore\" as the last word. Say what was searched, and which other account it may be under",
+    "A refund page that sends a form into nowhere: no sum, no date, no name"
   ],
   "usedIn": [
     "billing-pages",
@@ -171,7 +209,9 @@
     "usage-limits",
     "banners",
     "toasts",
-    "setup-checklists"
+    "setup-checklists",
+    "locked-features",
+    "returns-refunds"
   ],
   "sources": [
     {
@@ -244,6 +284,30 @@
       "publisher": "SaaSFrame",
       "howUsed": "Captured checklists with progress, a reason per task and a way to dismiss them. Here the same form is used after an upgrade.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Restoring purchases",
+      "url": "https://www.revenuecat.com/docs/getting-started/restoring-purchases",
+      "publisher": "RevenueCat",
+      "howUsed": "Restore on a press, a quiet check at the start, only purchases of the same store account, and moving a purchase to another user.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Request a refund for apps or content",
+      "url": "https://support.apple.com/en-us/118223",
+      "publisher": "Apple",
+      "howUsed": "Choose the reason, then the purchase, an answer within 24 to 48 hours, and a page with the status.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Refund and cancel payments",
+      "url": "https://docs.stripe.com/refunds",
+      "publisher": "Stripe",
+      "howUsed": "Whole or part of a payment, back to the same card only, about 5 to 10 business days, a reference number to give to the bank.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -974,6 +1038,219 @@
         "some-done",
         "all-done",
         "member"
+      ]
+    },
+    {
+      "id": "ask-for-money-back",
+      "name": "Ask for money back",
+      "usefulness": 45,
+      "origin": "sourced",
+      "idea": "Pick a payment and see at once what you get back, or by which day a person decides.",
+      "bestFor": "Plans that renew by themselves, where people notice the charge afterwards.",
+      "avoidWhen": "Goods have to come back, or staff pay out the money. Use returns-refunds.",
+      "tradeoffs": {
+        "gains": [
+          "People know the sum and the day before they press",
+          "Simple cases need nobody in support",
+          "Fewer disputes at the bank"
+        ],
+        "costs": [
+          "The rule has to be decided and kept",
+          "Some take the money who would have stayed",
+          "Somebody has to answer the rest in time"
+        ]
+      },
+      "seenIn": [
+        "Apple: reason, purchase, answer in 24 to 48 hours",
+        "Stripe: whole or partial refunds with a reference for the bank"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title, and the rule in two sentences: up to 14 days all of it at once, after that a person within 2 working days",
+          "Payments as a list to choose from: what it was for, sum, day, days ago, card. The newest is chosen",
+          "Too old ones stay in the list, cannot be chosen, and say why and whom to call",
+          "Reason (a menu) and a text box",
+          "Beside it the answer: the sum in large figures, or the day of the answer. Card, days until it arrives, what happens to the plan, one button"
+        ],
+        "flow": [
+          "Choose the payment. The answer beside it changes at once",
+          "Choose a reason. \"Charged twice\" keeps the plan running",
+          "Within the rule: press \"Get $48.00 back\". It is approved at once, with a reference",
+          "Outside it: write what happened, press \"Send my request\". A page shows who reads it and by when",
+          "The answer: all, a part with the reason in plain words, or no. A part can be taken with one press, or a second person looks"
+        ],
+        "behaviour": [
+          "Rule in the demo: up to 14 days, all of it, at once. 15 to 120 days, a person. Older, by phone",
+          "The reason never changes a refund inside the rule",
+          "The text is optional inside the rule and needed for a person",
+          "The answer day skips weekends and public holidays",
+          "The money goes back to the same card, in 5 to 10 working days",
+          "No answer by the promised day means yes",
+          "A request can be added to or taken back, with Undo"
+        ],
+        "states": [
+          "Default: inside the rule, sum shown",
+          "A person decides: day instead of sum",
+          "Reason or text missing",
+          "Paid back: three steps with dates and a bank reference",
+          "Waiting: who reads it, until when",
+          "Partly refused: why, the sum offered, ask somebody else"
+        ],
+        "keyboard": [
+          "Up and Down: change the payment",
+          "Enter in a field: sends",
+          "Focus goes to the first missing field, or to the result title"
+        ],
+        "phone": "One column: payments, reason, text, then the answer with the button at the end.",
+        "a11y": [
+          "The new sum or day is read out when the payment changes",
+          "Errors stand at the field and say what to do"
+        ],
+        "copy": [
+          "\"Get $48.00 back\", never \"Submit\"",
+          "\"Answer by Wednesday 30 December\", never \"as soon as possible\"",
+          "A refusal begins with what the person can have"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same in one column. For a store purchase the app opens the refund page of the store"
+        },
+        {
+          "formFactor": "chat",
+          "ref": "",
+          "how": "\"Get my last payment back\" shows sum and date with one button"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The page in the web account, opened from Billing"
+        }
+      ],
+      "alternatives": [
+        "auto-renew-switch",
+        "pause-subscription",
+        "returns-refunds/refund-by-amount"
+      ],
+      "states": [
+        "default",
+        "a-person-decides",
+        "reason-missing",
+        "paid-back",
+        "waiting",
+        "partly-refused"
+      ],
+      "height": 640,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "restore-a-purchase",
+      "name": "Restore a purchase",
+      "usefulness": 37,
+      "origin": "sourced",
+      "idea": "\"Already paid?\" beside the price looks for your purchase and says which account has it.",
+      "bestFor": "Apps sold through a store as well as the web, and teams with several sign-ins.",
+      "avoidWhen": "A plan always hangs on one sign-in. Then signing in is all it takes.",
+      "tradeoffs": {
+        "gains": [
+          "Nobody pays twice",
+          "\"I paid and it is locked\" is solved without support",
+          "The other account is named, not guessed"
+        ],
+        "costs": [
+          "Store, card and account data have to be joined",
+          "Moving a purchase needs a check against theft"
+        ]
+      },
+      "seenIn": [
+        "Apps sold in app stores: Restore purchases on the paywall",
+        "RevenueCat: a check at the start and a restore button"
+      ],
+      "spec": {
+        "anatomy": [
+          "What is locked, as the title, and the address of the person signed in",
+          "Two boxes of the same size: the price with its button, and \"Already paid?\" with \"Restore my purchase\"",
+          "Under the second: where we look, and that nothing is charged",
+          "The result takes the place of both boxes"
+        ],
+        "flow": [
+          "The page looks by itself first. If this account has the plan, no price is shown at all",
+          "Otherwise press \"Restore my purchase\". The button is busy for a second or two",
+          "On this account: it is on again, go on with what was locked",
+          "On another account: day, card and the shortened address. Sign in there, or move it here with a code sent to that address",
+          "Ended: when, last payment, and the price below",
+          "Nothing found: another email address, the app store, or a receipt to a person"
+        ],
+        "behaviour": [
+          "Looks at the account, the store account of this device and the card, never charges",
+          "The price goes away as long as buying again would be a mistake: found, or no answer",
+          "Another address is shown shortened. A typed address gets the same answer whether it is known or not, and the details go there by email",
+          "Moving needs a 6 digit code from the other address. Then the plan stops there",
+          "A message to support carries what was searched"
+        ],
+        "states": [
+          "Default: price and \"Already paid?\"",
+          "Found by itself: no price",
+          "On another account: two ways on",
+          "Ended: date and price",
+          "Nothing found: three usual reasons",
+          "Cannot check: do not pay yet, try again"
+        ],
+        "keyboard": [
+          "Tab: price button, then Restore",
+          "Focus goes to the result title, or into the code field",
+          "Enter: looks up the typed address"
+        ],
+        "phone": "The boxes stand under each other, price first. In a store app the button asks the store on the device.",
+        "a11y": [
+          "\"Looking for your purchase\" is read out",
+          "The result title gets the focus"
+        ],
+        "copy": [
+          "\"Already paid?\", not only \"Restore\"",
+          "\"Nothing is charged\" beside the button",
+          "\"We could not check\" is not \"nothing found\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A text button at the foot of the paywall and in Settings; the store answers with its own sign-in"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same two boxes side by side"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "\"Already paid?\" shows a code to enter on the phone"
+        }
+      ],
+      "alternatives": [
+        "reactivate-subscription",
+        "redeem-code",
+        "locked-features"
+      ],
+      "states": [
+        "default",
+        "found-by-itself",
+        "on-another-account",
+        "ended",
+        "nothing-found",
+        "cannot-check"
+      ],
+      "height": 560,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     }
   ],

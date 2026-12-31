@@ -3,8 +3,8 @@
 
 Let someone make a correct invoice and send it to the customer.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: invoice-editors/send-invoice-panel, invoice-editors/one-bill-for-several-jobs.
-8 options, most useful first. Usefulness 74 of 100, which is how likely a normal product needs this. Also called: create invoice, new invoice, invoice form, invoice builder, invoice generator, invoice maker, billing form, invoice template, invoice preview, wysiwyg invoice, recurring invoice, repeating invoice, batch invoicing, bulk invoicing, bill for time, unbilled hours, credit note, tax invoice, send invoice, email invoice, send invoice dialog, schedule invoice, invoice email, send later, consolidated invoice, combined invoice, one invoice for several jobs, one invoice for multiple projects, project invoice, invoice grouped by job, collective invoice.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: invoice-editors/send-invoice-panel, invoice-editors/correct-a-sent-invoice, invoice-editors/one-bill-for-several-jobs, invoice-editors/terms-in-parts.
+10 options, most useful first. Usefulness 74 of 100, which is how likely a normal product needs this. Also called: create invoice, new invoice, invoice form, invoice builder, invoice generator, invoice maker, billing form, invoice template, invoice preview, wysiwyg invoice, recurring invoice, repeating invoice, batch invoicing, bulk invoicing, bill for time, unbilled hours, credit note, tax invoice, send invoice, email invoice, send invoice dialog, schedule invoice, invoice email, send later, consolidated invoice, combined invoice, one invoice for several jobs, one invoice for multiple projects, project invoice, invoice grouped by job, collective invoice, correct invoice, cancel and rebill, corrective invoice, credit and rebill, revise invoice, amend invoice, payment terms, instalment terms, installment plan, split payment terms, early payment discount, deposit and balance, net 30, payment schedule.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one person bills dozens of customers in one sitting: **Batch invoicing** (`many-in-one-go`). It shows the few odd ones first and handles failed emails.
 - If invoices are short, rare and thought of as a document: **WYSIWYG invoice editor** (`write-on-the-invoice`). One page to understand and few presses, but it costs more to build.
 - If one customer has several jobs open and wants one bill: **One bill for several jobs** (`one-bill-for-several-jobs`). Each job keeps its heading and sum, and one can come off without starting again.
+- If an invoice is with the customer and something in it is wrong: **Correct an invoice already sent** (`correct-a-sent-invoice`). It shows the difference first, then makes the credit note and the right invoice together.
+- If the money comes in parts, or early payers get a discount: **Payment terms in parts** (`terms-in-parts`). Real dates and sums show at once, and the last part always takes the rest.
 
 ## Compare
 
@@ -27,9 +29,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Send invoice panel | A finished invoice | Always, beside the panel | None, it only sends | One at a time | Not here: edit, then resend | Medium: timing, bounced emails |
 | WYSIWYG invoice editor | The empty invoice | It is the form | Five, printed ones | Medium | Copy that cancels it | High: undo, editing in place |
 | Invoice from unbilled work | Work already logged | After making the draft | Quantity and price | Very fast | Cancel and bill again | Medium, needs logged work |
+| Correct an invoice already sent | The invoice as sent | One press on each paper | Quantity and price | One at a time | Its whole purpose | High: linked papers, money paid |
 | One bill for several jobs | A customer's open jobs | Always, beside the jobs | None, only ticks | Very fast for one customer | Not here: only the draft | Medium, needs work by job |
 | Recurring invoice | A rule and lines | Preview for each date | Six, in a dialog | Once, then by itself | Corrected one cancels it | High: dates and exceptions |
 | Batch invoicing | Everybody's plan | Preview for each customer | Quantity, price, extra lines | Fastest for dozens | Corrected one cancels it | High: queue, failures, checks |
+| Payment terms in parts | The sum of an invoice | The words printed on it | None, only parts and dates | Kept for the customer | Not here | Medium: dates and rounding |
 
 ## Options
 
@@ -58,20 +62,30 @@ Click any part of the finished invoice and type there. There is no separate form
 Tick the hours, products and costs not billed yet, and the invoice writes itself. Best for: Businesses that log work first and bill later: agencies, trades, IT support, clinics, law firms. Avoid when: Nothing is logged before billing, or every invoice is the same: use a form or a recurring invoice. In the test: The least typing when the work is logged. You decide what goes on it instead of writing it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/from-work-done.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/previews/from-work-done.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/previews/from-work-done-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/from-work-done.html)
 
-### 6. One bill for several jobs (`one-bill-for-several-jobs`)
+### 6. Correct an invoice already sent (`correct-a-sent-invoice`)
+
+Change what was wrong and see the difference. Credit note and right invoice go out together. Best for: Any product that sends invoices: a wrong quantity, price, name or order number noticed after sending. Avoid when: The invoice is still a draft, or only the email bounced. Then edit it, or send it again.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/correct-a-sent-invoice.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/previews/correct-a-sent-invoice.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/previews/correct-a-sent-invoice-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/correct-a-sent-invoice.html)
+
+### 7. One bill for several jobs (`one-bill-for-several-jobs`)
 
 Tick a customer's open jobs and get one invoice, with a heading and a sum for each job. Best for: Trades, agencies, IT support and lawyers who do several jobs a month for the same customer. Avoid when: Each job has its own order number and payer at the customer, or its own payment terms: bill them one by one.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/one-bill-for-several-jobs.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/previews/one-bill-for-several-jobs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/previews/one-bill-for-several-jobs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/one-bill-for-several-jobs.html)
 
-### 7. Recurring invoice (`by-itself-every-month`)
+### 8. Recurring invoice (`by-itself-every-month`)
 
 Set the lines and the rhythm once, and see the real dates and amounts, sent and to come. Best for: Rent, retainers, support plans and lessons: the same customer, about the same amount, every week or month. Avoid when: The amount depends on what was used or done, or cards are charged by themselves: that is a subscription. In the test: Set once and trust it: the list of real dates shows at once if the rule is wrong.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/by-itself-every-month.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/previews/by-itself-every-month.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/previews/by-itself-every-month-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/by-itself-every-month.html)
 
-### 8. Batch invoicing (`many-in-one-go`)
+### 9. Batch invoicing (`many-in-one-go`)
 
 Bill all customers together: look at the few odd ones first, then send the rest. Best for: A monthly run for dozens or hundreds of customers with plans, fees or rents, checked by one person. Avoid when: Fewer than about ten invoices, or each one is written by hand: then the invoice list with bulk send is enough. In the test: Fast and safe for the crowd, a little slower for one customer. The odd ones first is what earns trust.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/many-in-one-go.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/previews/many-in-one-go.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/previews/many-in-one-go-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/many-in-one-go.html)
+
+### 10. Payment terms in parts (`terms-in-parts`)
+
+Say how much is due when, such as 30% now and the rest in 30 days, and see dates and sums. Best for: Trades, agencies and wholesalers who take a deposit, bill in stages or reward early payment. Avoid when: Everybody pays everything within the same number of days. A due date on the invoice is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/terms-in-parts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/previews/terms-in-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/previews/terms-in-parts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/invoice-editors/terms-in-parts.html)
 
 ## Pitfalls
 
@@ -90,6 +104,7 @@ Bill all customers together: look at the few odd ones first, then send the rest.
 - Sending later without looking at the due date. An invoice that waits a week has a week less to be paid, unless the date moves with it.
 - Showing “Sent” when the email came back. Say “Not delivered” and open the address.
 - One bill for several jobs without a heading and a sum for each. The customer cannot tell what to approve, and holds back all of it.
+- Payment terms as a code such as “2/10 net 30”. Show the dates and the sums, also on the invoice.
 
 ## Test results
 
@@ -120,6 +135,6 @@ Goals:
 
 ## Often used with it
 
-[Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md), [Icons, logos and illustrations](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md), [Numbers, money and changes as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.md), [Pay an invoice online](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md)
+[Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Icons, logos and illustrations](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md), [Numbers, money and changes as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.md), [Pay an invoice online](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=invoice-editors. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.json

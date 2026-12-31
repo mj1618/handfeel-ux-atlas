@@ -72,4 +72,4 @@ Five narrow columns with their amounts, products as cards, Decide opens a sheet.
 
 - [Recommendations ranked by impact](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/ranked-by-what-it-brings.md) in To-do cards and insights: Ideas in order of the money they bring, each ready to accept, with its actual result later.
 - [Sale price list](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts/sale-price-list.md) in Discounts and gift cards: A table of products with old price, sale price and what you keep on each.
-- [Histogram](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/histogram.md) in Heat maps, scatter plots and histograms: Columns count how many values fall in each range, with the middle one marked.
+- [Histogram](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/histogram.md) in Heat maps, scatter plots, histograms and risk matrix: Columns count how many values fall in each range, with the middle one marked.

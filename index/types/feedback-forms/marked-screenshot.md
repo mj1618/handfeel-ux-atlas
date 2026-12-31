@@ -3,7 +3,7 @@
 
 Press or draw on a picture of the page to show what is wrong, and cover what is private.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reports about how something looks or a wrong figure, trial versions, and work with agencies
@@ -84,3 +84,4 @@ The picture on top, the form under it. One tap marks a part; there is no drawing
 - [Image annotation](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/annotate.md) in Image editors: Draw arrows, boxes and text on the photo, and cover what is private.
 - [Feedback button with a small panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms/feedback-button-with-panel.md): A button on every page opens a small panel with one text field. The page address goes along.
 - Alternative to [Record the screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/record-the-screen.md) in File uploads: Press Record screen, show what happens, press Stop. The clip is attached, ready to watch and send.
+- Alternative to [Suggest a correction on the page](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms/correct-this-page.md): Mark the wrong sentence, write it right and send it. The owner accepts it with one press.

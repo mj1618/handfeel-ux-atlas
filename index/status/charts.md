@@ -131,7 +131,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Wall display `wall-display` | screen | 37 | reviewed | `dashboards` `dashboards-on-tv` | 1 of 2 | Large live figures for a room, no mouse |
 | Attendance dashboard `attendance-dashboard` | page | 36 | built | `attendance` | 3 of 3 | Who is in, late or away, today and by month |
 | Auto-refresh control `auto-refresh-control` | element | 36 | built | `live-charts` | 2 of 4 | How often to load again, or pause |
-| Colour scale key `colour-scale-key` | element | 36 | mapped |  | 0 of 3 | Read a value from a shade |
+| Colour scale key `colour-scale-key` | element | 36 | built | `chart-legends-tooltips` | 1 of 4 | Read a value from a shade |
 | Customer report `customer-report` | page | 36 | built | `digests` | 2 of 3 | Buyers by orders, spend and last visit |
 | Live shop view `live-visitors` | screen | 36 | built | `live-charts` | 2 of 2 | Who is in the shop now, carts and orders on a map or globe |
 | Quadrant chart `quadrant-chart` | component | 36 | built | `pattern-charts` | 1 of 3 | Place items in four named boxes by two scales |
@@ -144,11 +144,11 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Status monitoring board `status-monitoring-board` | screen | 36 | built | `alert-watch` | 1 of 3 | Every service or place with its state and trend |
 | Uptime bars `uptime-bars` | component | 36 | reviewed | `status-pages` | 1 of 2 | One small bar a day: was the service up |
 | Attribution report `attribution-report` | page | 35 | built | `customer-paths` | 2 of 3 | Which channels get credit for a sale |
-| Risk matrix `risk-matrix` | component | 35 | mapped |  | 0 of 6 | Place risks by how likely and how bad they are |
+| Risk matrix `risk-matrix` | component | 35 | built | `pattern-charts` | 1 of 7 | Place risks by how likely and how bad they are |
 | Customer journey map `customer-journey-map` | component | 34 | built | `customer-paths` | 1 of 2 | The stages a person goes through, what they do and feel |
 | Dashboard templates `dashboard-templates` | screen | 34 | built | `dashboard-designs` | 0 of 3 | Start from a ready-made board for your job |
-| Data source picker `data-source-picker` | screen | 34 | mapped |  | 0 of 3 | Connect or choose the data a report uses |
-| Diverging stacked bar `diverging-stacked-bar` | component | 34 | mapped |  | 0 of 2 | Agree to disagree answers to either side of neutral |
+| Data source picker `data-source-picker` | screen | 34 | built | `report-builders` | 1 of 4 | Connect or choose the data a report uses |
+| Diverging stacked bar `diverging-stacked-bar` | component | 34 | built | `relationship-charts` | 1 of 3 | Agree to disagree answers to either side of neutral |
 | Keyboard-readable chart `keyboard-readable-chart` | component | 34 | reviewed | `trend-charts` | 1 of 3 | Move through the points with keys and hear each value |
 | Leaderboard by figures `leaderboard-by-figures` | component | 34 | built | `stacked-lists` | 1 of 7 | People, shops or teams ranked by a result |
 | User flow chart `user-flow-chart` | component | 34 | built | `customer-paths` | 3 of 4 | The routes people take through pages or steps |
@@ -161,11 +161,11 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Logistics dashboard `logistics-dashboard` | page | 32 | reviewed | `logistics-screen` | 2 of 2 | Vehicles, parcels and delays |
 | Personal finance dashboard `personal-finance-dashboard` | page | 32 | reviewed | `bank-overview-pages` | 1 of 3 | Balance, spending and budgets of a person |
 | Platform admin dashboard `platform-admin-dashboard` | page | 32 | built | `admin-panels` | 1 of 3 | Clients, plans and income of a whole platform |
-| Rolling average chart `rolling-average-chart` | component | 32 | mapped |  | 0 of 2 | A smooth line over noisy daily values |
+| Rolling average chart `rolling-average-chart` | component | 32 | built | `trend-charts` | 1 of 3 | A smooth line over noisy daily values |
 | Slicer `slicer` | component | 32 | built | `dashboard-filters` | 4 of 6 | A filter that lives on the page as its own block |
 | Slope chart `slope-chart` | component | 32 | built | `slope-and-dumbbell-charts` | 1 of 2 | How each item moved between two moments |
 | Stacked or grouped switch `stacked-or-grouped-switch` | element | 32 | built | `chart-tools` | 1 of 3 | Change how bars of several series stand |
-| Step line chart `step-line-chart` | component | 32 | mapped |  | 0 of 3 | A value that holds, then jumps, such as price or stock |
+| Step line chart `step-line-chart` | component | 32 | built | `trend-charts` | 1 of 4 | A value that holds, then jumps, such as price or stock |
 | About the data note `about-the-data-note` | section | 30 | mapped |  | 0 of 3 | Where the numbers come from, how they were counted and when |
 | Content dashboard `content-dashboard` | page | 30 | mapped |  | 0 of 3 | Posts, readers and comments, and what does well |
 | Notebook `data-notebook` | screen | 30 | reviewed | `analytics-report-pages` | 1 of 4 | Text, code and results in one page, to follow and repeat |
@@ -174,7 +174,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Realtime analytics page `realtime-analytics-page` | page | 30 | reviewed | `analytics-report-pages` | 1 of 2 | Who is here now, on which pages and from where |
 | Recruitment dashboard `recruitment-dashboard` | page | 30 | mapped |  | 0 of 2 | Openings, candidates, stages and time to hire |
 | Sales forecast board `sales-forecast-board` | screen | 30 | mapped |  | 0 of 2 | Expected sales by person: sure, likely, possible |
-| Search ranking dashboard `search-ranking-dashboard` | page | 30 | mapped |  | 0 of 2 | Where pages rank in search and what changed |
+| Search ranking dashboard `search-ranking-dashboard` | page | 30 | built | `seo-tools` | 1 of 3 | Where pages rank in search and what changed |
 | Security dashboard `security-dashboard` | page | 30 | mapped |  | 0 of 3 | Risks, alerts and open problems |
 | Set a goal for a figure `set-a-goal-for-a-figure` | flow | 30 | mapped |  | 0 of 3 | Say what number to reach, by when, and who owns it |
 | AI usage and cost page `ai-usage-and-cost-page` | page | 29 | mapped |  | 0 of 3 | Requests, tokens and cost by model and person |
@@ -190,7 +190,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Metric definitions `metric-definitions` | screen | 29 | mapped |  | 0 of 4 | What a number means and how it is made |
 | Pareto chart `pareto-chart` | component | 29 | mapped |  | 0 of 2 | Ranked bars with a running share, to find the few that matter |
 | Payroll dashboard `payroll-dashboard` | page | 29 | mapped |  | 0 of 2 | Pay runs, totals and dates due |
-| Places by country list `places-by-country-list` | component | 29 | mapped |  | 0 of 2 | Countries or cities ranked beside a map |
+| Places by country list `places-by-country-list` | component | 29 | reviewed | `maps` | 1 of 3 | Countries or cities ranked beside a map |
 | Print version of a dashboard `print-version-of-a-dashboard` | page | 29 | mapped |  | 0 of 2 | A board laid out for paper or PDF |
 | Property dashboard `property-dashboard` | page | 29 | reviewed | `property-screen` | 2 of 3 | Homes, rent, repairs and leases that end |
 | Trend line on a scatter `trend-line-on-a-scatter` | element | 29 | mapped |  | 0 of 3 | Fitted line that shows the overall direction |

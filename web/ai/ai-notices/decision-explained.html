@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatic decision explained</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } [tabindex="-1"]:focus { outline: 0; }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .words { border: 0; padding: 2px 0; min-height: 24px; background: none; font: inherit; font-size: var(--fs-13); color: var(--text); text-align: left; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; } .words:hover { text-decoration-color: currentColor; }
+  /* ---- this option ---- */
+  .one { max-width: 680px; margin: 0 auto; padding: 40px 32px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .one > section, .one > header { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } .one [hidden] { display: none; }
+  .by { display: flex; gap: var(--sp-2); color: var(--text-muted); } .by .ui-icon { flex: none; }
+  .why li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 0 var(--sp-2); align-items: start; padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .why li:last-child { border-bottom: 1px solid var(--line); } .why li > span { font-variant-numeric: tabular-nums; color: var(--text-muted); } .why b { font-weight: var(--fw-strong); } .why p { color: var(--text-muted); }
+  .try { display: grid; gap: var(--sp-4); padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); } .try__r { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--sp-4); align-items: end; } .res { display: flex; align-items: flex-start; gap: var(--sp-2); min-height: 40px; padding-bottom: 2px; } .res .ui-icon { flex: none; } .res.is-yes .ui-icon { color: var(--good); }
+  .again { padding-top: var(--sp-5); border-top: 1px solid var(--line-press); } details summary { cursor: pointer; min-height: 32px; font-weight: var(--fw-medium); } .used { width: 100%; }
+  .ui-dialog__body > * + * { margin-top: var(--sp-4); }
+  @media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .one { padding: 20px 16px 32px; gap: var(--sp-6); } .words { min-height: 44px; } .why li { grid-template-columns: 24px minmax(0, 1fr); } .why .words { grid-column: 2; } .try { padding: var(--sp-4); } .try__r { grid-template-columns: minmax(0, 1fr); } .btns .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="one">
+  <header><p class="fine">Fernhill Dental, trade account at Marlowe Office Supply</p><h1 id="h" tabindex="-1"></h1><p class="by" id="by"></p></header>
+  <section id="state" hidden></section>
+  <section id="why"><h2 id="why-h"></h2><ol class="why" id="reasons"></ol><p class="fine" id="plus"></p></section>
+  <section id="change"><h2>What would change it</h2><div class="try"><div class="try__r"><div class="ui-field"><label class="ui-label" for="amt">If you ask for</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="numeric" autocomplete="off"></div></div><p class="res" id="res" role="status"></p></div><div class="btns" id="take-b"><button class="ui-btn" type="button" id="take"></button></div></div><p>Or ask again from <b>28 July 2027</b>. Your business is 12 months old then. With no other late payment, $5,000 is possible.</p></section>
+  <section class="again" id="again"><h2>Do you think this is wrong?</h2><p class="ui-muted">Someone in our accounts team looks at it and can decide differently. It costs nothing, and you have an answer by Thursday 31 December.</p><div class="btns"><button class="ui-btn ui-btn--primary" type="button" id="ask">Ask a person to look again</button></div></section>
+  <section><details id="det"><summary>Everything the computer looked at</summary><table class="ui-table ui-table--compact used"><thead><tr><th>What</th><th>Value</th><th>From</th></tr></thead><tbody id="facts"></tbody></table><p class="fine" style="margin-top:12px">Not used: your name, your age, where you live, and anything from the web. The rules were last checked by a person on 2 November 2026.</p></details></section>
+</main>
+<!-- handfeel:component:end -->
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg" aria-labelledby="dlg-t"><button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button><form id="f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dlg-t">Ask a person to look again</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="say">What should they know? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="say" rows="4" autofocus></textarea><p class="ui-help">They already see the reasons and your application.</p></div><label class="ui-drop ui-drop--sm"><i data-ui-icon="paperclip"></i><b id="file-n">Add a paper that shows it</b><input type="file" id="file" aria-label="Add a paper that shows it"></label></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), E = ui.escape, W = n => ui.money(n).replace(/\.00$/, '');
+/* two rules: above $1,500 the business must be 12 months old; above $3,000 at most one invoice may have been paid late */
+const AGE = ['Your business is 5 months old', 'For more than $1,500 we ask for 12 months.', 'age'], LATE = ['Two invoices were paid late', 'INV-1981 by 9 days and INV-2003 by 16 days. For more than $3,000 we accept one.', 'late'];
+const FACTS = [['Business started', '28 July 2026', 'Company register'], ['Paid late', '2 of 6 invoices', 'Our books'], ['Open debts', 'None', 'Our books'], ['Orders so far', '14, for $3,860', 'Our books'], ['You asked for', '$5,000, 30 days to pay', 'Your application']];
+let said = '', file = '';
+const stops = n => [n > 1500 && AGE, n > 3000 && LATE].filter(Boolean);
+function paint(yes, limit) {
+  $('#h').textContent = yes ? `Your trade account is open, up to ${W(limit)}` : 'We could not approve your trade account for $5,000'; $('#by').innerHTML = `${ui.icon('settings')}<span>A computer decided this today, 28 December 2026, at 9:14 am. No person has looked at it.</span>`;
+  $('#why-h').textContent = yes ? 'Why it was approved' : 'Why, the main reason first';
+  $('#reasons').innerHTML = (yes ? [['No open debts', 'Nothing was unpaid today.', ''], ['14 orders in 5 months', `For up to ${W(limit)} we ask for three.`, '']] : stops(5000)).map(([t, s, k], i) => `<li><span>${i + 1}</span><div><b>${t}</b><p>${s}</p></div>${k ? `<button class="words" type="button" data-wrong="${k}">This is not right</button>` : ''}</li>`).join('');
+  $('#plus').textContent = yes ? 'For more than that, your business would need to be 12 months old.' : 'What spoke for you: no open debts, and 14 orders in 5 months.'; $('#facts').innerHTML = FACTS.map(r => `<tr>${r.map(c => `<td style="white-space:normal">${c}</td>`).join('')}</tr>`).join('');
+}
+function tryIt() {
+  const t = $('#amt').value.replace(/[$,\s]/g, ''), n = /^\d+(\.\d+)?$/.test(t) ? +t : NaN, r = $('#res'), s = isNaN(n) ? [] : stops(n), ok = !isNaN(n) && n >= 100 && !s.length; r.className = `res${ok ? ' is-yes' : ''}`; $('#take-b').hidden = !ok; $('#take').textContent = ok ? `Take ${W(n)} now` : '';
+  r.innerHTML = isNaN(n) || n < 100 ? '<span class="ui-muted">Write an amount from $100</span>' : ok ? `${ui.icon('check-circle')}<span><b>Approved today</b><br><span class="ui-muted">Both reasons fall away up to $1,500</span></span>` : `${ui.icon('x-circle')}<span><b>Not yet</b><br><span class="ui-muted">${s.length > 1 ? 'Both reasons still count' : 'Only the age of your business still counts'}</span></span>`;
+}
+function asked() {
+  $('#state').hidden = false; $('#again').hidden = $('#change').hidden = true; $('#state').innerHTML = `<h2 id="st-h" tabindex="-1">Maya Brandt looks at it again</h2><ol class="ui-timeline"><li class="is-done"><span>You asked for it${file ? `, with ${E(file)}` : ''}${said ? `<br><span class="ui-muted">${said.startsWith('“') ? E(said) : `“${E(said)}”`}</span>` : ''}</span><time>Today, 9:31 am</time></li><li class="is-now"><b>Maya reads your application</b><time>You can still add something</time></li><li class="is-next"><span>Her answer comes by email</span><time>By Thursday 31 December</time></li></ol><div class="btns"><button class="ui-btn" type="button" id="more">Add something</button><button class="ui-btn ui-btn--ghost" type="button" id="back">Take it back</button></div><p class="fine">Until then the decision below stands. You can order and pay by card.</p>`;
+}
+function person() {
+  $('#h').textContent = 'Your trade account is open, up to $3,000'; $('#by').innerHTML = `${ui.icon('user')}<span>Maya Brandt, accounts, decided this on 30 December 2026. It replaces the decision of the computer.</span>`; $('#again').hidden = $('#change').hidden = $('#why').hidden = true; $('#state').hidden = false;
+  $('#state').innerHTML = `<h2>What Maya wrote</h2><p>“Your practice ran under your own name for four years before July, so I counted that. The two late invoices came while you moved. We look at $5,000 again in March.”</p><dl class="ui-dl ui-dl--rows"><div><dt>First decision</dt><dd>Not approved, $5,000</dd></div><div><dt>Now</dt><dd><b>Approved, $3,000</b></dd></div></dl><p class="fine">Still not right? Reply to Maya’s email, or write to the small business ombudsman.</p>`;
+}
+const ask = t => { $('#say').value = t; file = ''; $('#file-n').textContent = 'Add a paper that shows it'; ui.open('dlg'); const i = $('#say'); i.focus(); i.setSelectionRange(t.length, t.length); };
+$('#amt').addEventListener('input', tryIt); $('#amt').addEventListener('change', () => { const n = +$('#amt').value.replace(/[$,\s]/g, ''); if (n) ui.write($('#amt'), ui.money(n, '').replace(/\.00$/, '')); });
+$('#take').addEventListener('click', () => { const n = +$('#amt').value.replace(/[$,\s]/g, ''); paint(true, n); $('#change').hidden = $('#again').hidden = true; $('#h').focus(); scrollTo(0, 0); });
+$('#ask').addEventListener('click', () => ask('')); $('#reasons').addEventListener('click', e => { const k = e.target.closest('[data-wrong]')?.dataset.wrong; if (k) ask(k === 'age' ? '“Your business is 5 months old” is not right, because ' : '“Two invoices were paid late” is not right, because '); });
+$('#dlg').addEventListener('ui:files', e => { file = e.detail.files?.[0]?.name || ''; if (file) $('#file-n').textContent = file; });
+$('#f').addEventListener('submit', e => { e.preventDefault(); said = $('#say').value.trim(); ui.close('dlg'); asked(); setTimeout(() => { $('#st-h').focus(); scrollTo(0, 0); }); });
+$('#state').addEventListener('click', e => { if (e.target.id === 'more') ask(said); if (e.target.id === 'back') { $('#state').hidden = true; $('#again').hidden = $('#change').hidden = false; $('#ask').focus(); ui.toast('Maya no longer looks at it', { action: 'Undo', onAction: asked }); } });
+function start() {
+  const s = ui.state; said = file = ''; for (const id of ['why', 'change', 'again']) $('#' + id).hidden = false; $('#state').hidden = true; paint(false); $('#amt').value = s === 'try-an-amount' ? '2,500' : '1,500'; tryIt(); $('#det').open = s === 'what-was-used';
+  if (s === 'approved') { paint(true, 1500); $('#change').hidden = $('#again').hidden = true; } if (s === 'asked') { said = 'I ran the same practice under my own name from 2022'; asked(); } if (s === 'a-person-decided') person(); if (s === 'asking') setTimeout(() => ask('“Your business is 5 months old” is not right, because '), 60);
+}
+start(); document.addEventListener('ui:state', () => setTimeout(start, 0));
+document.addEventListener('close', () => setTimeout(() => dispatchEvent(new Event('resize')), 260), true); // a message shown while a sheet slides away settles at once, not under the finger
+</script>
+</body>
+</html>

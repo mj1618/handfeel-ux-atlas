@@ -323,7 +323,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Embedded social post `social-embed` | component | 36 | built | `embeds` | 4 of 4 | Show a post from another network in your page |
 | Social media wall `social-wall` | section | 36 | built | `social-feeds` | 0 of 6 | Posts from your networks on your own site |
 | Film and series home `streaming-home` | page | 36 | built | `streaming-homes` | 6 of 6 | Find something to watch tonight |
-| Suggest an edit to this page `suggest-page-edit` | component | 36 | mapped |  | 0 of 2 | Readers point out a mistake where they see it |
+| Suggest an edit to this page `suggest-page-edit` | component | 36 | built | `feedback-forms` | 1 of 2 | Readers point out a mistake where they see it |
 | Read a page in another language `translated-page` | component | 36 | built | `translations` | 5 of 6 | Translate a page or show two languages |
 | Translation panel `translation-panel` | component | 36 | built | `translations` | 1 of 1 | Text in two languages, with which word went where |
 | Webinar host console `webinar-console` | screen | 36 | built | `meeting-controls` | 2 of 2 | Run a talk for many: speakers, questions, polls, chat |
@@ -382,16 +382,16 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | TV programme guide `tv-programme-guide` | page | 33 | built | `streaming-homes` | 1 of 4 | Grid of channels by time with what is on now |
 | Upgrade guide `upgrade-guide` | page | 33 | reviewed | `changelog-pages` | 1 of 1 | Move from an old version to the new one |
 | Border picker `border-picker` | component | 32 | built | `table-borders-and-styles` | 3 of 3 | Choose which sides of a cell, table or paragraph get a line, and how it looks |
-| Client photo gallery `client-photo-gallery` | page | 32 | mapped |  | 0 of 6 | Give a customer pictures to pick from and download |
+| Client photo gallery `client-photo-gallery` | page | 32 | built | `client-portal-pages` | 1 of 7 | Give a customer pictures to pick from and download |
 | E-book reader `ebook-reader` | screen | 32 | mapped |  | 0 of 4 | Read a whole book with your place kept |
 | Mark own post as sensitive `own-content-rating` | component | 32 | mapped |  | 0 of 4 | The person who posts says that it holds nudity, violence or a spoiler, so others can filter it |
-| Personal space `personal-space` | page | 32 | mapped |  | 0 of 0 | A place with your own things |
+| Personal space `personal-space` | page | 32 | reviewed | `app-home-pages` | 1 of 1 | A place with your own things |
 | Petition page `petition` | page | 32 | mapped |  | 0 of 6 | Read a demand, sign it and pass it on |
 | Play queue `play-queue` | component | 32 | reviewed | `video-pages` | 1 of 2 | See and change what plays next |
 | Presenter view `presenter-view` | screen | 32 | mapped |  | 0 of 2 | Notes, next slide and clock for the speaker only |
 | Screen recorder `screen-recorder` | screen | 32 | built | `uploads` | 1 of 6 | Record the screen with your voice |
 | Table style gallery `table-style-gallery` | component | 32 | built | `table-borders-and-styles` | 3 of 3 | Give a whole table a ready look, with parts to switch on or off |
-| Accessibility check panel `accessibility-check-panel` | component | 31 | mapped |  | 0 of 3 | Faults with their place and the rule behind them |
+| Accessibility check panel `accessibility-check-panel` | component | 31 | built | `reading-settings` | 1 of 4 | Faults with their place and the rule behind them |
 | Bulk rename `bulk-rename` | screen | 31 | mapped |  | 0 of 2 | Rename many files by a rule, with a preview |
 | Export or archive a conversation `chat-export` | flow | 31 | mapped |  | 0 of 3 | Take a chat out as a file, for records or proof |
 | Contact card in a message `contact-message` | component | 31 | mapped |  | 0 of 0 | Pass on a person's details in the chat |
@@ -402,11 +402,11 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Make or edit a playlist `playlist-editor` | flow | 31 | mapped |  | 0 of 3 | Add, sort and share songs |
 | Figures of one post `post-insights` | component | 31 | mapped |  | 0 of 2 | How many saw, liked and passed it on |
 | Running header, page numbers and repeats `printed-page-parts` | component | 31 | mapped |  | 0 of 3 | Keep long printed papers readable |
-| Reading or watching history `reading-history` | page | 31 | mapped |  | 0 of 3 | Go back to something seen before, or clear it |
+| Reading or watching history `reading-history` | page | 31 | built | `back-and-history` | 1 of 4 | Go back to something seen before, or clear it |
 | Receive something shared from another app `receive-shared-item` | flow | 31 | mapped |  | 0 of 2 | Catch a link or picture sent into your app |
 | Nobody answered yet `reply-reminder` | component | 31 | built | `reminders` | 1 of 3 | Bring back a message that got no answer |
-| Review with score box `review-article` | component | 31 | mapped |  | 0 of 2 | The verdict of a tester in one box |
-| Read and sign a procedure `sop-read-sign` | flow | 31 | mapped |  | 0 of 2 | Prove that a person read the current version |
+| Review with score box `review-article` | component | 31 | built | `comparisons` | 1 of 3 | The verdict of a tester in one box |
+| Read and sign a procedure `sop-read-sign` | flow | 31 | built | `staff-news` | 1 of 3 | Prove that a person read the current version |
 | Notes at a moment `timed-notes` | component | 31 | reviewed | `video-pages` | 1 of 2 | Write down something at a second of the recording |
 | Tip or member support for a creator `tip-creator` | component | 31 | mapped |  | 0 of 5 | Give money to someone whose work you like |
 | Video channel page `video-channel` | page | 31 | mapped |  | 0 of 0 | All videos of one maker |
@@ -418,11 +418,11 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Password on a file `file-password` | component | 30 | mapped |  | 0 of 0 | Lock a document before sending it |
 | List style menu `list-style-menu` | component | 30 | mapped |  | 0 of 2 | Choose the bullet or numbering style of a list in a document |
 | Movable paywall line in the editor `paywall-break` | component | 30 | mapped |  | 0 of 3 | The writer drags a line in the text: free above it, paid below it |
-| Pictures step by step `pictures-step-by-step` | component | 30 | mapped |  | 0 of 0 | How to do something, picture by picture |
-| Posting rules check `posting-rules-check` | component | 30 | mapped |  | 0 of 4 | Warns while someone writes that a post breaks the rules of the place, before it is sent |
-| Servings scaler `recipe-scaler` | component | 30 | mapped |  | 0 of 3 | Change the number of people, and all amounts follow |
+| Pictures step by step `pictures-step-by-step` | component | 30 | reviewed | `help-centres` | 1 of 1 | How to do something, picture by picture |
+| Posting rules check `posting-rules-check` | component | 30 | built | `support-and-safety-pages` | 1 of 5 | Warns while someone writes that a post breaks the rules of the place, before it is sent |
+| Servings scaler `recipe-scaler` | component | 30 | built | `recipe-pages` | 1 of 4 | Change the number of people, and all amounts follow |
 | Mentions of a brand `social-listening` | screen | 30 | mapped |  | 0 of 3 | Collect, sort and count what is said about a name |
-| Story composer `story-composer` | screen | 30 | mapped |  | 0 of 2 | Photo or film with words and stickers, for a day |
+| Story composer `story-composer` | screen | 30 | built | `stories` | 1 of 3 | Photo or film with words and stickers, for a day |
 | Text selection handles and loupe `text-selection-handles-and-loupe` | component | 30 | mapped |  | 0 of 0 | Enlarged view under your finger while placing the cursor |
 | Thesaurus `thesaurus` | component | 30 | mapped |  | 0 of 2 | Offer words of like meaning for the chosen word and swap it |
 | Print large across several sheets `tiled-print` | component | 30 | mapped |  | 0 of 2 | Splits a big drawing over small pages with marks to join them |
@@ -430,20 +430,20 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Voice channel `voice-channel` | component | 30 | mapped |  | 0 of 2 | A room you drop in and out of without calling anyone |
 | Voicemail list `voicemail` | page | 30 | mapped |  | 0 of 2 | Read or hear messages left on the phone |
 | Artist page `artist-page` | page | 29 | mapped |  | 0 of 2 | Work, dates and news of one artist |
-| Your data is ready email `data-export-email` | page | 29 | mapped |  | 0 of 0 | Hand over a data export safely |
+| Your data is ready email `data-export-email` | page | 29 | reviewed | `transactional-emails` | 1 of 1 | Hand over a data export safely |
 | Disappearing messages `disappearing-messages` | component | 29 | mapped |  | 0 of 3 | Messages that delete themselves after a time or one view |
-| Page cover and icon `document-cover-icon` | component | 29 | mapped |  | 0 of 0 | Give a page a face so it is found faster |
+| Page cover and icon `document-cover-icon` | component | 29 | built | `picture-fields` | 1 of 1 | Give a page a face so it is found faster |
 | Drop zone for files to sort later `document-inbox` | component | 29 | mapped |  | 0 of 3 | Files land in a shared or private tray first and are named and filed in the right place later |
 | Easy read or signed version `easy-read-version` | page | 29 | reviewed | `reading-level-slider` | 0 of 4 | The same content in plain words, large print or signs |
-| Embedded report `embedded-report` | section | 29 | mapped |  | 0 of 3 | Ready-made charts of one product shown inside another |
+| Embedded report `embedded-report` | section | 29 | built | `digests` | 1 of 4 | Ready-made charts of one product shown inside another |
 | Fill the gap `gap-fill` | component | 29 | mapped |  | 0 of 3 | Complete a sentence |
 | Questions under a lesson `lesson-discussion` | component | 29 | mapped |  | 0 of 2 | Ask where you got stuck, see what others asked |
 | My notes beside a lesson `lesson-notes` | component | 29 | mapped |  | 0 of 2 | Write while you learn and find it by lesson |
 | Line and paragraph spacing menu `line-spacing-menu` | component | 29 | mapped |  | 0 of 2 | Sets the space between lines and around paragraphs of a document |
 | Music library `music-library` | screen | 29 | mapped |  | 0 of 3 | Albums, artists and songs you own or follow |
 | Share with somebody nearby `nearby-share` | flow | 29 | mapped |  | 0 of 3 | Hand a file or card to the person next to you |
-| Notice board `notice-board` | page | 29 | mapped |  | 0 of 0 | Notices for a group |
-| Page setup `page-setup` | screen | 29 | mapped |  | 0 of 2 | Paper size, margins and direction |
+| Notice board `notice-board` | page | 29 | built | `site-sections` | 1 of 1 | Notices for a group |
+| Page setup `page-setup` | screen | 29 | mapped, brief ready |  | 0 of 2 | Paper size, margins and direction |
 | Referral message `referral-invite-email` | page | 29 | mapped |  | 0 of 0 | Ask a friend to join with a gift for both |
 | Translator `translator` | screen | 29 | mapped |  | 0 of 3 | Translate words, a talk or what the camera sees |
 | Picture quality menu `video-quality-menu` | component | 29 | mapped |  | 0 of 2 | Choose sharper or saving data |

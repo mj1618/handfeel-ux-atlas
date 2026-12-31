@@ -3,7 +3,7 @@
  "name": "Asset registers",
  "section": "accounting",
  "job": "Know what the business owns, where it is, who has it and what it is worth.",
- "summary": "Fixed asset register, asset list, depreciation run, check-out, assets by person and audit.",
+ "summary": "Fixed asset register, asset list, value year by year, depreciation run, check-out, assets by person and audit.",
  "usefulness": 41,
  "aka": [
   "asset register",
@@ -16,7 +16,11 @@
   "IT asset management",
   "inventory of equipment",
   "assets and requests",
-  "depreciation schedule"
+  "depreciation schedule",
+  "amortisation table",
+  "amortization schedule",
+  "depreciation calculator",
+  "compare depreciation methods"
  ],
  "tags": [
   "assets",
@@ -56,6 +60,11 @@
    "if": "Somebody must prove that the things on the list exist",
    "use": "asset-audit-scan",
    "because": "You walk through a room and only what was not found is left on the list."
+  },
+  {
+   "if": "You choose how a new asset loses value, or explain it",
+   "use": "value-year-by-year",
+   "because": "It shows every coming year and what another method would do, before anything is posted."
   }
  ],
  "compare": {
@@ -115,6 +124,14 @@
     "Once or twice a year",
     "Made for it",
     "Medium: camera, no signal"
+   ],
+   "value-year-by-year": [
+    "What will it be worth?",
+    "Accountant, owner",
+    "One asset",
+    "At purchase, and at budget time",
+    "Good, chart then table",
+    "Medium: three methods, part years"
    ]
   }
  },
@@ -124,7 +141,7 @@
   "Columns for serial number, warranty end or supplier, off by default",
   "A picture of the thing in the row",
   "QR code or barcode on the label, printed from the register",
-  "Depreciation by units used or by a falling rate next to the even one",
+  "Depreciation by units used, such as kilometres or hours",
   "Import from a spreadsheet, export for the accountant",
   "A reminder by email the day before something is due back"
  ],
@@ -138,7 +155,8 @@
   "Items that are written off but still in use vanish from the list. Keep them with a book value of zero.",
   "Making people return and then check out again to pass a thing on. Offer \"Hand to someone else\".",
   "Calling everything that was not scanned missing. It may be on the road: let people choose.",
-  "A leaver whose list closes while a laptop is still out."
+  "A leaver whose list closes while a laptop is still out.",
+  "Choosing a depreciation method by its name. Show the first years and what is left at the end for each."
  ],
  "usedIn": [
   "accounting-screen",
@@ -151,7 +169,8 @@
   "financial-reports",
   "team-members",
   "data-tables",
-  "imports-exports"
+  "imports-exports",
+  "trend-charts"
  ],
  "sources": [
   {
@@ -191,6 +210,14 @@
    "url": "https://knowledge.cheqroom.com/helpcenter/how-to-create-and-manage-check-outs-and-check-ins",
    "publisher": "Cheqroom",
    "howUsed": "A check-out has a due date, turns overdue, can be extended, and things are added and returned by scanning, also only some of them. Basis for check-out and return.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Prime cost (straight line) and diminishing value methods",
+   "url": "https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/depreciation-and-capital-expenses-and-allowances/general-depreciation-rules-capital-allowances/prime-cost-straight-line-and-diminishing-value-methods",
+   "publisher": "Australian Taxation Office",
+   "howUsed": "Explains both methods, shows them in one graph for the same asset and points to a tool that compares the results.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -310,7 +337,12 @@
    "apps": [
     "accounting"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "asset-registers/value-year-by-year",
+     "as": "alternative"
+    }
+   ],
    "path": "web/accounting/asset-registers/fixed-asset-register.html",
    "preview": "web/accounting/asset-registers/previews/fixed-asset-register.jpg",
    "previewSize": [
@@ -698,6 +730,124 @@
    "previewPhone": "web/accounting/asset-registers/previews/equipment-check-out-phone.jpg"
   },
   {
+   "id": "value-year-by-year",
+   "name": "Asset value year by year",
+   "usefulness": 34,
+   "idea": "One asset with its value for each coming year. Switch the method and compare before you choose.",
+   "bestFor": "Deciding how a new machine, van or fit-out is written off, and showing an owner or auditor what is to come.",
+   "avoidWhen": "All assets follow one fixed rule and nobody chooses. Then the short table in the register is enough.",
+   "tradeoffs": {
+    "gains": [
+     "Each method shows what is left half-way and at the end, before you choose",
+     "A chart and a table with the same years, side by side",
+     "Part years at the start and the end are plain to see"
+    ],
+    "costs": [
+     "One asset at a time",
+     "Three methods need explaining to people who only want “the usual”",
+     "Local tax rules may allow fewer choices"
+    ]
+   },
+   "seenIn": [
+    "Odoo",
+    "Australian Taxation Office depreciation tool"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Name of the asset, its number, the day it was bought and what it cost; “Add to register” at the right",
+     "“How it loses value”: three cards to choose from, each with one line on how it works and two figures: what is left half-way and at the end",
+     "Two fields: spread over (years) and worth at the end ($)",
+     "Left: a line chart of the book value at the end of each June, one line per method, the chosen one thicker",
+     "Right: a table by year with what it loses and the book value after, a sum in the last row, and the switch “Compare all three”"
+    ],
+    "flow": [
+     "Read the three cards and choose one. Chart, table and heading follow at once",
+     "Change years or end value; every figure follows when you leave the field",
+     "Press a year to see its months",
+     "Switch on “Compare all three” to see the book values of all methods next to each other",
+     "Press “Add to register”. The fields lock, the button says “In the register”, and “Take it out again” stands beside it"
+    ],
+    "behaviour": [
+     "Straight line: cost less end value, divided by the months, the same each month",
+     "Falling rate: 2 divided by the years, taken each year from what is left. It never reaches zero, and a line under the table says how much is still to go",
+     "Falling, then even: the falling amount as long as it is larger than an even split of what is left; from then on the even split",
+     "It starts in the month after the purchase. The first and last year show how many months they hold",
+     "Never below the end value. Amounts are rounded to the cent and the last month takes the rest",
+     "Years: whole, 2 to 40. The end value must be less than the cost",
+     "An asset that is already in the books has no choice of method: posted years are marked, and a note says when and what was chosen"
+    ],
+    "states": [
+     "Default: new asset, straight line over 10 years",
+     "Falling rate: with the amount that is never written off",
+     "All three: one column per method",
+     "Months open: a year with its months",
+     "Worth something left: the line ends above zero",
+     "Years wrong: the field says what is allowed, the last right figures stay",
+     "In the books: posted years marked, method locked",
+     "Added: fields locked, with a way back"
+    ],
+    "keyboard": [
+     "Arrow keys: move between the three methods, figures follow",
+     "Tab: years, end value, switch, then the years of the table",
+     "Enter or Space on a year: open or close its months",
+     "Enter in a field: work it out now"
+    ],
+    "phone": "One column: name, button, method cards below each other, fields side by side, chart, table. In the comparison the table has four narrow columns.",
+    "a11y": [
+     "The methods are a radio group; the new figures are read out after a change",
+     "The chart has a table for screen readers and the table below shows the same values",
+     "Year buttons have aria-expanded",
+     "Errors are linked to their field"
+    ],
+    "copy": [
+     "“$4,752 left in June 2031, $0 at the end”",
+     "“A falling rate never reaches zero: $939.30 is still to go after 10 years.”",
+     "“21 months are posted, so the method stays.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same page in one column; the chart scrolls with a finger to read a year"
+    },
+    {
+     "formFactor": "print",
+     "ref": "",
+     "how": "One page per asset with chart, method and table, for the auditor"
+    }
+   ],
+   "alternatives": [
+    "fixed-asset-register",
+    "depreciation-run",
+    "trend-charts"
+   ],
+   "states": [
+    "default",
+    "falling-rate",
+    "all-three",
+    "months-open",
+    "worth-something-left",
+    "years-wrong",
+    "in-the-books",
+    "added"
+   ],
+   "height": 900,
+   "width": "container",
+   "apps": [
+    "accounting"
+   ],
+   "linkedFrom": [],
+   "path": "web/accounting/asset-registers/value-year-by-year.html",
+   "preview": "web/accounting/asset-registers/previews/value-year-by-year.jpg",
+   "previewSize": [
+    1064,
+    888
+   ],
+   "previewPhone": "web/accounting/asset-registers/previews/value-year-by-year-phone.jpg"
+  },
+  {
    "id": "depreciation-run",
    "name": "Depreciation run",
    "usefulness": 33,
@@ -797,7 +947,12 @@
    "apps": [
     "accounting"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "asset-registers/value-year-by-year",
+     "as": "alternative"
+    }
+   ],
    "path": "web/accounting/asset-registers/depreciation-run.html",
    "preview": "web/accounting/asset-registers/previews/depreciation-run.jpg",
    "previewSize": [

@@ -113,7 +113,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | AI trace viewer `llm-trace-viewer` | screen | 37 | built | `ai-run-traces` | 4 of 4 | See each model and tool call of a run with time, text and cost |
 | Thinking effort control `reasoning-effort` | element | 37 | built | `ai-mode-controls` | 2 of 3 | Trade speed for care in one step |
 | Questions the AI could not answer `unanswered-questions` | screen | 37 | built | `assistant-setup` | 1 of 2 | Find gaps in the sources from what people asked |
-| Explanation of an automatic decision `automated-decision-explainer` | component | 36 | mapped |  | 0 of 3 | Tell someone how a machine decided and how to object |
+| Explanation of an automatic decision `automated-decision-explainer` | component | 36 | built | `ai-notices` | 1 of 3 | Tell someone how a machine decided and how to object |
 | DNS records editor `dns-records` | screen | 36 | built | `domain-settings` | 3 of 3 | List, check and edit DNS lines |
 | Queued messages to an AI `queued-messages` | component | 36 | built | `ai-run-traces` | 1 of 4 | Write the next requests while it is still busy |
 | Undo log of an agent `agent-undo-log` | component | 35 | built | `agent-controls` | 2 of 2 | Take back single things an agent did |
@@ -128,8 +128,8 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | AI text generator `text-generator` | page | 35 | built | `ai-generators` | 3 of 3 | Choose kind, tone and length and get a text |
 | Assistant gallery `agent-gallery` | page | 34 | built | `assistant-pickers` | 2 of 2 | Pick a ready assistant and see what it is good at |
 | Test bench for an assistant `agent-test-simulation` | screen | 34 | built | `assistant-setup` | 2 of 3 | Let made-up customers try an assistant before real ones do |
-| AI chat with several people `ai-chat-with-several-people` | screen | 34 | mapped |  | 0 of 2 | Colleagues join one running AI task, all give instructions and see the same answers |
-| Notes on a draft from an AI reader `ai-draft-notes` | component | 34 | mapped |  | 0 of 3 | An AI reads a whole text and leaves remarks beside it, each with a next step to take or ignore |
+| AI chat with several people `ai-chat-with-several-people` | screen | 34 | built | `ai-assistant-pages` | 1 of 2 | Colleagues join one running AI task, all give instructions and see the same answers |
+| Notes on a draft from an AI reader `ai-draft-notes` | component | 34 | built | `writing-help` | 1 of 3 | An AI reads a whole text and leaves remarks beside it, each with a next step to take or ignore |
 | AI slide maker `ai-slide-maker` | flow | 34 | built | `ai-generators` | 3 of 3 | From a topic to an outline to slides |
 | Assistant tone and style settings `assistant-tone-settings` | component | 34 | built | `chatbot-builders` | 2 of 3 | Set how an assistant speaks, with a sample answer |
 | Conversation log of an assistant `bot-conversation-log` | screen | 34 | built | `assistant-reports` | 3 of 3 | Read what an assistant told people, and find the bad ones |
@@ -140,18 +140,18 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Form made from a table `form-made-from-a-table` | screen | 34 | built | `form-builders` | 1 of 1 | Choose fields to ask and share a link |
 | Formula from words `formula-from-words` | component | 34 | mapped |  | 0 of 2 | Say what to work out and get a formula with an explanation |
 | Insert a value from elsewhere `insert-variable` | component | 34 | built | `message-templates` | 3 of 3 | Put live data into a text field as a chip |
-| Link or video to summary `link-summary` | flow | 34 | mapped |  | 0 of 2 | Paste an address and get the main points |
+| Link or video to summary `link-summary` | flow | 34 | built | `ai-summaries` | 1 of 2 | Paste an address and get the main points |
 | Low-code app builder `low-code-app-builder` | screen | 34 | built | `page-builders` | 0 of 3 | Make an internal tool from parts and data |
 | AI model library `model-library` | page | 34 | built | `assistant-pickers` | 3 of 3 | Find a model by job, price, size and score |
 | Model settings panel `model-settings-panel` | component | 34 | built | `prompt-libraries` | 1 of 4 | Tune length, freedom and format of answers |
-| Prompt versions `prompt-versions` | screen | 34 | mapped |  | 0 of 3 | Keep old wordings, compare them and choose the live one |
+| Prompt versions `prompt-versions` | screen | 34 | built | `prompt-libraries` | 1 of 3 | Keep old wordings, compare them and choose the live one |
 | Query bar with tokens `query-bar` | component | 34 | reviewed | `search-boxes` `table-filters` | 2 of 2 | Type field and value, with help while typing |
 | Query written from a question `query-from-words` | component | 34 | built | `code-editors` | 2 of 4 | Say it in words, check the query and why |
 | Repository page `repository-page` | page | 34 | reviewed | `project-home-pages` | 0 of 2 | What a project is, its files and its last changes |
 | Request inspector `request-log` | screen | 34 | reviewed | `log-explorers` | 1 of 2 | One call: what was sent, what came back, how long |
 | Roll back `rollback` | flow | 34 | built | `releases` | 2 of 2 | Return to an earlier version fast and safely |
 | Search across files `search-across-files` | screen | 34 | built | `browser-ide` | 2 of 4 | Find each place in a project and change them safely |
-| Stack trace `stack-trace` | component | 34 | reviewed | `log-explorers` | 0 of 2 | Find the own line that led to the fault |
+| Stack trace `stack-trace` | component | 34 | built | `log-explorers` | 0 of 2 | Find the own line that led to the fault |
 | Sync connection setup `sync-connection-setup` | flow | 34 | built | `integrations` | 1 of 1 | Choose both ends, tables and how often |
 | Agent picker `agent-picker` | component | 33 | built | `assistant-pickers` | 3 of 3 | Choose which assistant to ask |
 | Agent run controls `agent-run-controls` | component | 33 | built | `agent-controls` | 2 of 2 | Pause, resume or end a job that is running |
@@ -168,12 +168,12 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Data labelling `data-labelling` | screen | 32 | built | `image-labelling` | 4 of 4 | Mark pictures or text so a machine can learn, fast and alike |
 | Deployment progress `deploy-progress` | screen | 32 | reviewed | `long-jobs` `status-trackers-on-terminal` | 1 of 3 | Follow a version going out and stop it if it is bad |
 | Evaluation results by version `eval-matrix` | screen | 32 | built | `prompt-libraries` | 1 of 4 | Cases down, versions across, better and worse marked |
-| Event stream `event-stream` | screen | 32 | mapped |  | 0 of 2 | Events as they arrive, to check that sending works |
+| Event stream `event-stream` | screen | 32 | built | `log-explorers` | 1 of 2 | Events as they arrive, to check that sending works |
 | Code editor window `ide-layout` | layout | 32 | built | `browser-ide` | 2 of 4 | Files, code, terminal and tools in one window |
 | Image prompt options `image-prompt-options` | component | 32 | built | `ai-generators` | 2 of 3 | Set look, shape and number of pictures beside the words |
 | Incident page `incident-page` | page | 32 | reviewed | `status-pages` | 0 of 6 | Work on an outage together: state, roles, timeline |
 | Uptime check set-up `monitor-setup` | flow | 32 | mapped |  | 0 of 2 | Which address to watch, how often, and whom to tell |
-| Ask about a photo `photo-question` | component | 32 | mapped |  | 0 of 3 | Send a picture and ask what is in it or what to do |
+| Ask about a photo `photo-question` | component | 32 | built | `prompt-boxes` | 1 of 3 | Send a picture and ask what is in it or what to do |
 | Pipeline graph `pipeline-graph` | component | 32 | built | `error-tracking` | 1 of 5 | Stages of a build, what runs next to what, and what failed |
 | Result grid of a query `result-grid-of-a-query` | section | 32 | built | `code-editors` | 1 of 1 | Rows from a query with edit and copy |
 | Status page editor `status-page-editor` | screen | 32 | mapped |  | 0 of 2 | Write an update in a hurry and tell the right people |
@@ -184,34 +184,34 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Terminal in a page `web-terminal` | component | 32 | built | `browser-ide` | 3 of 3 | Type commands in the browser and read the replies |
 | Code run in an answer `code-in-answer` | component | 31 | mapped |  | 0 of 3 | See the code an AI wrote, its output and its chart in one reply |
 | Content origin details `content-origin-details` | component | 31 | mapped |  | 0 of 3 | Where a picture came from and what was changed |
-| Diagram from text `diagram-from-text` | component | 31 | mapped |  | 0 of 3 | Write lines, get a drawing |
+| Diagram from text `diagram-from-text` | component | 31 | built | `diagram-editors` | 1 of 4 | Write lines, get a drawing |
 | Extension marketplace `extension-marketplace` | page | 31 | reviewed | `integrations` | 1 of 5 | Find, check and add a plug-in |
 | File access permissions editor `file-access-permissions-editor` | component | 31 | mapped |  | 0 of 1 | Owner, groups and rights to a file |
 | Receipt of an AI run `run-receipt` | component | 31 | mapped |  | 0 of 2 | What a finished run used, changed and cost |
 | Where the AI runs `ai-processing-location` | component | 30 | mapped |  | 0 of 2 | Choose between on this device, mixed or cloud, with what each one sends and costs |
-| API request builder `api-request-builder` | screen | 30 | mapped |  | 0 of 3 | Put a call together and send it |
+| API request builder `api-request-builder` | screen | 30 | built | `api-explorers` | 1 of 4 | Put a call together and send it |
 | Branch in a flow `branch-step` | component | 30 | mapped |  | 0 of 3 | Go one way or the other by a rule |
 | Recognition result `classification-result` | component | 30 | mapped |  | 0 of 3 | Likely matches with how sure each is |
 | Code completion list `code-completion-list` | component | 30 | mapped |  | 0 of 2 | Offer names that fit here, with a word of help |
 | Commit history `commit-list` | screen | 30 | mapped |  | 0 of 3 | What changed, by whom and when |
-| Data table explorer for analysis `data-table-explorer-for-analysis` | component | 30 | mapped |  | 0 of 0 | Sort, filter and summarise with charts on heads |
+| Data table explorer for analysis `data-table-explorer-for-analysis` | component | 30 | built | `file-viewers` | 1 of 1 | Sort, filter and summarise with charts on heads |
 | Database connection form `database-connection-form` | flow | 30 | mapped |  | 0 of 2 | Choose kind, enter host and test |
 | Error underline in code `error-squiggle` | element | 30 | mapped |  | 0 of 3 | Mark the exact wrong place and say why |
 | Resolve, ignore or assign `error-triage-bar` | component | 30 | reviewed | `triage-queues` | 2 of 3 | Decide what happens with a fault, and until when |
-| Form and code switch `form-code-switch` | component | 30 | mapped |  | 1 of 3 | Edit the same settings as fields or as text |
+| Form and code switch `form-code-switch` | component | 30 | built | `code-editors` | 2 of 4 | Edit the same settings as fields or as text |
 | Generation queue `generation-queue` | component | 30 | mapped |  | 1 of 2 | Waiting, running and finished media jobs, to use again |
 | Node graph editor `node-graph-editor` | screen | 30 | reviewed | `automation-builders` | 2 of 7 | Connect boxes with lines to say how things flow |
 | Open in an AI app `open-in-ai-app` | element | 30 | mapped |  | 0 of 2 | Send this page to the assistant someone already uses |
-| Preview link `preview-link` | component | 30 | mapped |  | 0 of 2 | See a change on its own address before it is live |
+| Preview link `preview-link` | component | 30 | built | `error-tracking` | 1 of 3 | See a change on its own address before it is live |
 | Code problems panel `problems-panel` | component | 30 | mapped |  | 0 of 2 | All faults in one list; press one to go there |
 | Pull request list `pull-request-list` | screen | 30 | mapped |  | 0 of 2 | Which changes wait, for whom, and since when |
 | Fields and types view `schema-display` | component | 30 | mapped |  | 0 of 3 | Which fields data has, of what kind, and which are needed |
 | Server page `server-details` | page | 30 | mapped |  | 0 of 2 | Load, state and actions of one machine |
 | Service overview `service-overview` | screen | 30 | mapped |  | 0 of 2 | Is one service well: load, errors, speed |
 | Test question set `test-question-set` | screen | 30 | mapped |  | 0 of 3 | Keep questions with wanted answers to test against |
-| Version number label `version-label` | element | 29 | mapped |  | 0 of 0 | Say which release is running |
+| Version number label `version-label` | element | 29 | built | `about-and-version` | 1 of 1 | Say which release is running |
 | Vulnerabilities list `vulnerability-list` | screen | 29 | mapped |  | 0 of 3 | Known weak spots by danger, with the version that fixes them |
-| Rights picker for a key or app `access-scopes-picker` | component | 28 | mapped |  | 0 of 3 | Give a key only what it needs |
+| Rights picker for a key or app `access-scopes-picker` | component | 28 | reviewed | `integrations` | 1 of 4 | Give a key only what it needs |
 | Agent run replay `agent-run-replay` | component | 28 | reviewed | `agent-filmstrip-scrubber` | 0 of 2 | Watch again what an agent did, step by step |
 | AI text check `ai-content-detector` | screen | 28 | mapped |  | 0 of 3 | Estimate whether a text or picture was made by a machine |
 | AI interviewer `ai-interviewer` | screen | 28 | mapped |  | 0 of 3 | An AI asks, follows up and records the answers |
@@ -219,7 +219,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Assistant orb `assistant-orb` | element | 28 | reviewed | `voice-attention-ring` | 0 of 7 | Moving ball: an assistant listens, thinks or speaks. We only have it inside voice-barge-in-live |
 | Branch picker `branch-picker` | component | 28 | mapped |  | 0 of 2 | Search, switch or make a branch |
 | Parts palette `builder-component-palette` | component | 28 | mapped |  | 0 of 3 | Find a ready part and drag it in |
-| Business glossary `business-glossary` | screen | 28 | mapped |  | 0 of 0 | Agreed meanings with owner |
+| Business glossary `business-glossary` | screen | 28 | built | `glossary-pages` | 1 of 1 | Agreed meanings with owner |
 | Chat outline `chat-outline` | component | 28 | mapped |  | 0 of 2 | Jump between the questions of a long chat |
 | Theme generator `colour-theme-maker` | screen | 28 | mapped |  | 0 of 2 | Make a set of colours from one and check contrast |
 | Connection details helper `connection-string` | component | 28 | built | `code-blocks` | 2 of 2 | Copy the line that connects, for your language |
@@ -227,17 +227,17 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Data pipeline `data-pipeline-canvas` | screen | 28 | mapped |  | 0 of 3 | Where data comes from, what happens to it, where it goes |
 | Data source connection `data-source-card` | component | 28 | reviewed | `integrations` | 1 of 2 | Is the source connected, and when did it last run |
 | Developer home `developer-home` | screen | 28 | mapped |  | 0 of 2 | Keys, recent calls, errors and next steps for a developer |
-| Open files tabs `editor-tabs` | component | 28 | mapped |  | 0 of 4 | Move between open files and see which are not saved |
-| Versions by environment `environment-versions` | screen | 28 | mapped |  | 0 of 3 | Which version is where, and move it on |
+| Open files tabs `editor-tabs` | component | 28 | reviewed | `tabs` | 1 of 5 | Move between open files and see which are not saved |
+| Versions by environment `environment-versions` | screen | 28 | built | `error-tracking` | 1 of 4 | Which version is where, and move it on |
 | Expression editor `expression-editor` | component | 28 | mapped |  | 0 of 2 | Write a formula and see its value now |
 | Browser extension popup `extension-popup` | screen | 28 | mapped |  | 0 of 3 | Small window from the browser bar |
 | Draft and live flow `flow-publish-switch` | element | 28 | mapped |  | 0 of 3 | Change a flow without breaking the one that runs |
-| Live preview frame `live-preview-frame` | component | 28 | mapped |  | 0 of 3 | The running page with its address, size and reload beside the work |
+| Live preview frame `live-preview-frame` | component | 28 | built | `draft-previews` | 1 of 4 | The running page with its address, size and reload beside the work |
 | Merge box `merge-box` | component | 28 | mapped |  | 0 of 3 | What still blocks a change, and the button to take it in |
-| Request method label `method-label` | element | 28 | mapped |  | 0 of 2 | GET, POST and the answer code at a glance |
-| Mini pipeline graph `mini-pipeline-graph` | component | 28 | mapped |  | 0 of 0 | Stages of a run as small icons |
+| Request method label `method-label` | element | 28 | built | `api-explorers` | 1 of 3 | GET, POST and the answer code at a glance |
+| Mini pipeline graph `mini-pipeline-graph` | component | 28 | reviewed | `status-trackers` | 1 of 1 | Stages of a run as small icons |
 | Package page `package-page` | page | 28 | mapped |  | 0 of 1 | How to install a code package, its versions and health |
-| Point at an AI result to change it `point-and-edit-result` | component | 28 | mapped |  | 0 of 3 | Press a part of the result and act on it, no typing |
+| Point at an AI result to change it `point-and-edit-result` | component | 28 | built | `app-builders` | 1 of 4 | Press a part of the result and act on it, no typing |
 | AI summary of a code change `pr-ai-summary` | component | 28 | mapped |  | 0 of 3 | What changed and where to look first, in plain words |
 | AI product photo `product-photo-maker` | screen | 28 | mapped |  | 0 of 3 | Put an item into a clean or staged scene |
 | Release page `release-page` | page | 28 | mapped |  | 1 of 2 | What a version brings and the files to get |

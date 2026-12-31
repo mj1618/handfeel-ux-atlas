@@ -3,8 +3,8 @@
 
 Ring up a sale for the person at the counter, take the money, and close the cash drawer.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: POS, POS system, till, cash register, register, checkout counter, cashier screen, in-person payment, cash drawer, end of day, cash up, Z report, restaurant POS.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: point-of-sale/put-a-sale-aside, point-of-sale/customer-on-the-sale, point-of-sale/one-pad-for-the-line.
+9 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: POS, POS system, till, cash register, register, checkout counter, cashier screen, in-person payment, cash drawer, end of day, cash up, Z report, restaurant POS, park a sale, hold and recall, held sales, parked orders, open tickets, POS park sale, open sales, multiple carts, suspend sale, customer lookup, POS customer attach, add customer to sale, loyalty at checkout, member card, loyalty points, house account, store credit account, numpad modes, POS numpad, quantity keypad, price override, line discount, change quantity at the till.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people order first and pay later, at a table or by name: **Table plan with open bills** (`table-plan-with-open-bills`). Every open bill has a place, and shows who is waiting.
 - If you need the step after any of these: taking the money: **Payment screen with change** (`payment-with-change`). Card, cash and split are one press each, with the change worked out.
 - If cash is taken and has to add up at the end of the day: **Cash drawer closing** (`cash-drawer-closing`). Counting before comparing gives an honest figure.
+- If customers step out of the queue and come back: **Open sales as tabs** (`put-a-sale-aside`). Each open sale is a tab with a name, and starting the next one needs no Hold button.
+- If regulars collect points, have own prices or pay by the month: **Customer lookup at the till** (`customer-on-the-sale`). The customer is added in one search, and prices and points follow by themselves.
+- If quantities, prices or discounts change on many lines: **Quantity, price and discount keypad** (`one-pad-for-the-line`). One large pad does all three, and the limit for discounts is built in.
 
 ## Compare
 
@@ -25,7 +28,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Barcode-first till | Ringing up | None, just scan | Products with codes, a scanner | Easy until a code fails | Sales per product, stock | Good with the camera | No, needs the payment screen |
 | Amount keypad | Ringing up | Its digits, then Next amount | None | Easy, prices by heart | Amounts and rough groups | Made for it | No, needs the payment screen |
 | Table plan with open bills | Ringing up over time | Two before the product itself | Products and a room plan | Medium: bills have stages | Products, tables, waiting time | Good, list replaces the plan | By item or equal parts |
+| Open sales as tabs | Between two customers | One, as with tiles | Products with groups | Easy: tabs are known | Sales per product | Good, two tabs fit | No, needs the payment screen |
+| Customer lookup at the till | Who is buying | Two, or scan the card | Customers, price rules | Easy, can be skipped | Sales per customer | Good, search fills it | No, but can go on account |
 | Cash drawer closing | End of the day | One field per coin | A known float | Easy, step by step | Differences and their reasons | Good, count then result | Does not apply |
+| Quantity, price and discount keypad | Changing a line | None to scan, two to change | Products, limits for discounts | Medium: look at the mode | Discounts and who gave them | Good, pad below the lines | No, needs the payment screen |
 
 ## Options
 
@@ -54,10 +60,25 @@ Type each price on a large number pad and charge the sum; no product list needed
 Start from a plan of the room; press a table to see its bill, add to it, split it or take payment. Best for: Restaurants, bars and cafes with table service, where a bill stays open for an hour. Avoid when: People pay when they order. Then the table is one step too many. In the test: The room reads at a glance. Single sales take longer, and shared bills are easy.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/table-plan-with-open-bills.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/table-plan-with-open-bills.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/table-plan-with-open-bills-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/table-plan-with-open-bills.html)
 
-### 6. Cash drawer closing (`cash-drawer-closing`)
+### 6. Open sales as tabs (`put-a-sale-aside`)
+
+Every unfinished sale is a tab on top, so the next customer is served while one fetches her purse. Best for: Counters where people forget something, ask for a price or are served two at a time. Avoid when: Bills stay open for hours or belong to tables. Then use the table plan.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/put-a-sale-aside.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/put-a-sale-aside.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/put-a-sale-aside-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/put-a-sale-aside.html)
+
+### 7. Customer lookup at the till (`customer-on-the-sale`)
+
+Find the customer by phone, name or card: points, own prices and account join the sale. Best for: Shops with points, member prices or customers who pay by the month. Avoid when: Nobody gets a better price or points. Then asking only slows the queue.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/customer-on-the-sale.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/customer-on-the-sale.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/customer-on-the-sale-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/customer-on-the-sale.html)
+
+### 8. Cash drawer closing (`cash-drawer-closing`)
 
 Count notes and coins, then see if the drawer is short or over, and what goes to the bank. Best for: The end of a shift or a day at any till that takes cash. Avoid when: Nobody pays in cash. Then a daily list of card payments is enough. In the test: Honest and unhurried. It asks for the count first, then says short or over in words.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/cash-drawer-closing.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/cash-drawer-closing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/cash-drawer-closing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/cash-drawer-closing.html)
+
+### 9. Quantity, price and discount keypad (`one-pad-for-the-line`)
+
+Choose a line, choose what to change, type the number: one pad for quantity, price and discount. Best for: Counters that sell in numbers, bargain or mark down damaged goods all day. Avoid when: Most lines are one piece at the listed price. Plus and minus on the line are enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/one-pad-for-the-line.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/one-pad-for-the-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/previews/one-pad-for-the-line-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/point-of-sale/one-pad-for-the-line.html)
 
 ## Pitfalls
 
@@ -71,6 +92,7 @@ Count notes and coins, then see if the drawer is short or over, and what goes to
 - Hiding that the till is offline, or blocking everything. Say what still works and what is at risk.
 - Showing the expected cash before the count. People then count until it fits.
 - Small targets. Staff press with one hand while looking at the customer: 44 px at least, 60 for the main ones.
+- A set-aside sale without a name. Three times "11:42 am" helps nobody when the customer comes back.
 
 ## Test results
 

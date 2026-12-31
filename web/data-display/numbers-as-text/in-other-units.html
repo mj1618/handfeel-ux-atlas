@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same figures in other units</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  [hidden] { display: none !important; }
+  body { background: var(--surface); }
+  .stage { max-width: 1080px; margin: 0 auto; padding: 32px 24px; }
+  .cap { margin: 0 0 4px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 8px; min-height: 40px; } .head h2 { margin: 0 auto 0 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+  .note { margin: 12px 0 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .foot { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; margin-top: 12px; } .foot .note { margin: 0; flex: 1 1 260px; }
+  .ui-table tfoot td { border-top: 1px solid var(--line-field); font-weight: var(--fw-strong); } .ui-table td { vertical-align: middle; }
+  .v { min-height: 28px; padding: 0 4px; margin: 0 -4px 0 0; border: 0; border-radius: var(--r-sm); background: none; color: inherit; font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; text-align: right; white-space: nowrap; text-decoration: underline dotted; text-decoration-color: var(--line-field); text-underline-offset: 4px; } .v:hover, .v[aria-expanded="true"] { background: var(--wash-2); } .v:has(small) { padding-block: 4px; text-decoration: none; } .v small { display: block; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .sw { display: grid; gap: 0; margin: 0; } .sw > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); } .sw dt { font-size: var(--fs-13); color: var(--text-muted); } .sw dd { margin: 0; } .sw .val { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .sw .by { grid-row: 1 / 3; grid-column: 2; }
+  #both h3 { margin: 0 0 8px; font-size: var(--fs-14); } #both dl { display: grid; gap: 4px; margin: 0; } #both dl div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; } #both dt { color: var(--text-muted); } #both dd { margin: 0; font-variant-numeric: tabular-nums; text-align: right; } #both .is-src { font-weight: var(--fw-strong); } #both .note { margin-top: 8px; }
+  @media (min-width: 641px) { #both { width: 320px; } }
+  @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+  @media (max-width: 640px) { .stage { padding: 16px; } .ui-table :is(th, td) { padding-inline: 4px; } .v { min-height: 44px; } .head h2 { flex: 1 0 100%; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="two">
+  <section aria-label="December by sales channel">
+    <div class="head"><h2>Sales in December</h2><span class="ui-segment" role="group" aria-label="Currency" id="cur"><button type="button" data-value="AUD">AUD</button><button type="button" data-value="USD">USD</button><button type="button" data-value="EUR">EUR</button></span><span class="ui-segment" role="group" aria-label="Weight" id="wt"><button type="button" data-value="kg">kg</button><button type="button" data-value="lb">lb</button></span></div>
+    <div class="ui-tablewrap"><table class="ui-table"><thead><tr><th scope="col">Channel</th><th scope="col" class="is-num" id="h1"></th><th scope="col" class="is-num" id="h2"></th></tr></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table></div>
+    <div class="foot"><p class="note" id="note" aria-live="polite"></p><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="two"><span>Show both</span></label></div>
+  </section>
+  <section aria-label="Other figures with a switch"><h3 class="cap">The same switch on one figure</h3><dl class="sw" id="sw"></dl></section>
+</div>
+<div class="ui-popover ui-popover--sheet" id="both" popover aria-labelledby="bh"><h3 id="bh"></h3><dl id="bl"></dl><p class="note" id="bn"></p></div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+// December 2026 of one wholesaler, the same figures in every option of this type. kg: what was sent
+const ROWS = [
+  { name: 'Online shop', sales: 1204330.4, kg: 18420 },
+  { name: 'Wholesale', sales: 868015, kg: 31250 },
+  { name: 'Marketplace', sales: 96480.75, kg: 2140.5 },
+  { name: 'Shop counter', sales: 4218.6, kg: 0 },
+  { name: 'Gift cards', sales: 0, kg: null },
+  { name: 'Refunds', sales: -38902.15, kg: 512.4 } ];
+const $ = (id) => document.getElementById(id), sum = (k) => ROWS.reduce((t, r) => t + (r[k] || 0), 0);
+// units that the figures were NOT recorded in are always worked out from the recorded one, never from each other
+const CUR = { AUD: [1, 'A$'], USD: [0.6536, 'US$'], EUR: [0.6154, '€'] }, WT = { kg: [1, 'kg', 1], lb: [2.2046226, 'lb', 0] };
+const n = (x, d) => (Math.round(x * 10 ** d) < 0 ? '−' : '') + Math.abs(x).toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d });
+const cash = (x, c, sign) => (x < 0 ? '−' : '') + (sign ? CUR[c][1] : '') + n(Math.abs(x) * CUR[c][0], c === 'AUD' ? 2 : 0);
+const mass = (x, u, name) => x == null ? '–' : n(x * WT[u][0], WT[u][2]) + (name ? ' ' + u : '');
+let cur = 'AUD', wt = 'kg', two = false;
+try { const s = JSON.parse(sessionStorage.getItem('units') || 'null'); if (s && ui.state === 'default' && !/preview/.test(location.search)) ({ cur, wt } = s); } catch { /* private window */ }
+if (ui.state === 'us') { cur = 'USD'; wt = 'lb'; } if (ui.state === 'both') { two = true; cur = 'USD'; wt = 'lb'; }
+const cell = (label, i, k, big, small) => '<button type="button" class="v" data-i="' + i + '" data-k="' + k + '" aria-haspopup="dialog">' + '<span class="ui-sr">' + label + ': </span>' + big + (two && small ? '<small>' + small + '</small>' : '') + '</button>';
+const other = { cur: () => cur === 'AUD' ? 'USD' : 'AUD', wt: () => wt === 'kg' ? 'lb' : 'kg' };
+const line = (r, i) => '<tr><td>' + r.name + '</td><td class="is-num">' + cell(r.name, i, 'sales', cash(r.sales, cur), cash(r.sales, other.cur(), true)) + '</td><td class="is-num">' + (r.kg == null ? '<span aria-hidden="true">–</span><span class="ui-sr">nothing to weigh</span>' : cell(r.name, i, 'kg', mass(r.kg, wt), mass(r.kg, other.wt(), true))) + '</td></tr>';
+function draw() {
+  for (const [id, v] of [['cur', cur], ['wt', wt]]) $(id).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v));
+  $('h1').textContent = 'Sales, ' + cur; $('h2').textContent = 'Sent, ' + wt; $('two').checked = two;
+  $('tb').innerHTML = ROWS.map(line).join(''); $('tf').innerHTML = line({ name: 'Total', sales: sum('sales'), kg: sum('kg') }, 9);
+  $('note').textContent = cur === 'AUD' ? 'Recorded in Australian dollars and kilograms. Press a figure to see it in the others.' : 'Worked out from Australian dollars at the rate of 28 Dec: 1 AUD = ' + CUR[cur][0].toFixed(4) + ' ' + cur + '. No cents, because it is not what was paid.';
+}
+const keep = () => { try { sessionStorage.setItem('units', JSON.stringify({ cur, wt })); } catch { /* private window */ } };
+$('cur').addEventListener('ui:change', (e) => { cur = e.detail.value; keep(); draw(); }); $('wt').addEventListener('ui:change', (e) => { wt = e.detail.value; keep(); draw(); });
+$('two').addEventListener('change', (e) => { two = e.target.checked; draw(); });
+function open(b) {
+  const r = +b.dataset.i === 9 ? { name: 'Total', sales: sum('sales'), kg: sum('kg') } : ROWS[+b.dataset.i], money = b.dataset.k === 'sales';
+  const l = money ? Object.keys(CUR).map((c) => [c === 'AUD' ? 'Recorded, AUD' : c, cash(r.sales, c, true), c === 'AUD']) : [['Recorded, kg', mass(r.kg, 'kg', true), true], ['Pounds', mass(r.kg, 'lb', true)], ['Tonnes', n(r.kg / 1000, 2) + ' t']];
+  $('bh').textContent = r.name + (money ? ', sales' : ', sent'); $('bl').innerHTML = l.map((x) => '<div class="' + (x[2] ? 'is-src' : '') + '"><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>').join('');
+  $('bn').textContent = money ? 'Rate of 28 Dec. Yesterday’s figure in another currency can differ.' : '1 kg = 2.2046 lb'; ui.show($('both'), b, { align: 'end' });
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('.v'); if (b) open(b); });
+// one figure, one switch beside it
+const ONE = [['Price of the plan', [['month', '$29.00 a month'], ['year', '$348.00 a year']], ['Month', 'Year']], ['Parcel', [['cm', '30 × 20 × 15 cm'], ['in', '11.8 × 7.9 × 5.9 in']], ['cm', 'in']], ['Distance to the depot', [['km', '42 km'], ['mi', '26 miles']], ['km', 'mi']], ['Store room', [['c', '18 °C'], ['f', '64 °F']], ['°C', '°F']], ['Time worked', [['h', '7 h 45 min'], ['d', '7.75 hours']], ['h min', 'Decimal']]];
+$('sw').innerHTML = ONE.map((o, i) => '<div><dt>' + o[0] + '</dt><dd class="val" id="one' + i + '" aria-live="polite">' + o[1][0][1] + '</dd><dd class="by"><span class="ui-segment" role="group" aria-label="' + o[0] + ' in" data-one="' + i + '">' + o[1].map((x, j) => '<button type="button" data-value="' + j + '" aria-pressed="' + !j + '">' + o[2][j] + '</button>').join('') + '</span></dd></div>').join('');
+$('sw').addEventListener('ui:change', (e) => { const s = e.target.closest('[data-one]'); if (s) $('one' + s.dataset.one).textContent = ONE[s.dataset.one][1][+e.detail.value][1]; });
+draw();
+addEventListener('load', () => { if (ui.state === 'one-figure') open(document.querySelector('.v[data-i="1"]')); });
+</script>
+</body>
+</html>

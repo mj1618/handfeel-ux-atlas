@@ -3,7 +3,7 @@
 
 Answers three fixed questions beside the original; press an answer to see its place.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Project threads, orders, cases and handovers, where somebody has to act on the result.
@@ -87,3 +87,4 @@ One pane at a time, with a switch on top: Summary or Conversation. An answer cha
 - [Meeting summary with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/summary-with-transcript.md) in Meeting notes and action items: Press any line of the summary and the transcript beside it shows the words behind it.
 - [Summary card above the record](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries/summary-card-on-top.md): Three lines stand above a long record, each with a button to the sentence it came from.
 - [Search across documents with AI](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/ask-the-whole-archive.md) in AI answers and sources: One question reads every document and shows how many say what. Press a number to read them.
+- Alternative to [Summary from a link or video](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries/summary-from-a-link.md): Paste an address. Points come back, each with its minute in the video or its place in the page.

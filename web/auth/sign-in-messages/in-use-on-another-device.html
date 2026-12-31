@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In use on another device</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+  h1, h2, h3, p, ul, ol, dl { margin: 0; } h1:focus, h2:focus { outline: 0; }
+  .door { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; padding: 32px 20px 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  .mark { width: 28px; height: 28px; flex: none; border-radius: 7px; background: var(--primary); color: var(--on-primary); }
+  .card { width: 100%; max-width: 540px; align-self: start; margin-top: 28px; padding: 36px 40px 32px; border: 1px solid var(--line); border-radius: calc(var(--r-lg) + 6px); background: var(--surface); }
+  .sign { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 20px; border-radius: 50%; background: var(--surface-2); color: var(--text); } .sign--bad { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); color: var(--bad); } .sign--warn { background: color-mix(in oklab, var(--warn) 14%, var(--surface)); color: var(--warn); } .sign--good { background: color-mix(in oklab, var(--good) 13%, var(--surface)); color: var(--good); }
+  .card h1 { font-size: 28px; line-height: 36px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; overflow-wrap: anywhere; }
+  .lead { margin-top: 8px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; overflow-wrap: anywhere; } .lead b { color: var(--text); font-weight: var(--fw-medium); }
+  .acts { display: grid; gap: 8px; margin-top: 24px; } .acts--two { grid-template-columns: repeat(2, minmax(0, 1fr)); } .acts .ui-btn { min-width: 0; }
+  .more { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); display: grid; gap: 12px; } .more h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .line { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; } .line > :first-child { min-width: 0; flex: 1 1 120px; text-wrap: pretty; }
+  .fine { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; overflow-wrap: anywhere; }
+  .linkish { padding: 0; border: 0; background: none; font: inherit; text-align: start; cursor: pointer; min-height: 28px; }
+  .form { display: grid; gap: 16px; margin-top: 20px; } .oneline { display: flex; align-items: flex-end; gap: 8px; } .oneline .ui-field { flex: 1; min-width: 0; }
+  .facts { margin-top: 20px; border-top: 1px solid var(--line); } .facts > div { display: grid; grid-template-columns: 24px 88px minmax(0, 1fr); gap: 0 12px; padding: 11px 0; border-bottom: 1px solid var(--line); } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; overflow-wrap: anywhere; } .facts .ui-icon { color: var(--text-muted); } .facts small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  /* The strip that belongs to the demo, not to the product */
+  .demo { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; margin-top: 24px; font-size: var(--fs-13); color: var(--text-muted); } .demo .ui-btn[aria-pressed="true"] { color: var(--text); background: var(--wash-2); }
+  @media (max-width: 640px) { .door { padding: 20px 16px 12px; } .card { margin-top: 20px; padding: 24px 20px; } .card h1 { font-size: 24px; line-height: 32px; } .sign { margin-bottom: 14px; width: 44px; height: 44px; } .linkish { min-height: 44px; } .facts > div { grid-template-columns: 24px 72px minmax(0, 1fr); } }
+  @media (max-width: 420px) { .acts--two { grid-template-columns: minmax(0, 1fr); } }
+  .people { margin-top: 20px; } .people .ui-list__row { padding-inline: 0; } .people small { white-space: normal; }
+  .what { display: flex; gap: 10px; margin-top: 20px; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); line-height: 20px; } .what .ui-icon { flex: none; } .what p { min-width: 0; text-wrap: pretty; } .what--warn { background: color-mix(in oklab, var(--warn) 12%, var(--surface)); } .what--warn .ui-icon { color: var(--warn); }
+  .wait { margin-top: 20px; display: grid; gap: 8px; } .wait b { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div class="door"><div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 11h14M16 11v12M20 17l3 3 0-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tallyfield</span></div>
+<main class="card" id="card"></main>
+<div class="demo" role="group" aria-label="Demo, not part of the product"><span>Demo:</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="default" aria-pressed="false">In use</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="typing-there" aria-pressed="false">Typing there now</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="asked" aria-pressed="false">Asked to finish</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="quiet-there" aria-pressed="false">Left open yesterday</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="ended-here" aria-pressed="false">The other screen</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="all-seats-taken" aria-pressed="false">All seats taken</button></div></div>
+<script>
+const id = (s) => document.getElementById(s), $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+  const MAIL = 'dana@fernbank.example', PW = 'blue-kettle-42';
+  /* The demo's clock starts at 2:14 pm and can be moved on */
+  const clock = { extra: 0, now() { return (14 * 60 + 14) * 60000 + this.extra + performance.now(); }, text(ms = this.now()) { const m = Math.floor(ms / 60000) % 1440, h = Math.floor(m / 60); return (h % 12 || 12) + ':' + String(m % 60).padStart(2, '0') + '\u00a0' + (h < 12 ? 'am' : 'pm'); } };
+  const left = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  let tick = () => {}; setInterval(() => tick(), 250);
+  const busy = (b) => new Promise((ok) => { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ok(); }, 500); });
+  const mailLike = (v) => /^\S+@\S+\.\S+$/.test(v);
+  const wrong = (input, text) => { const e = id(input.id + '-e'); e.hidden = !text; e.innerHTML = text ? ui.icon('alert', 'sm') + '<span>' + text + '</span>' : ''; if (text) { input.setAttribute('aria-invalid', 'true'); input.focus(); if (input.type === 'password') input.select(); ui.say(e.textContent); } else input.removeAttribute('aria-invalid'); return !!text; };
+  const pass = (i, label, value, auto, help = '') => '<div class="ui-field"><label class="ui-label" for="' + i + '">' + label + '</label><div class="ui-control"><input class="ui-input" id="' + i + '" type="password" value="' + value + '" autocomplete="' + auto + '" aria-describedby="' + i + '-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="' + i + '" aria-label="Show password">' + ui.icon('eye') + '</button></div>' + (help ? '<p class="ui-help">' + help + '</p>' : '') + '<p class="ui-error" id="' + i + '-e" hidden></p></div>';
+  const sign = (icon, kind = '') => '<span class="sign' + (kind ? ' sign--' + kind : '') + '">' + ui.icon(icon) + '</span>';
+  const intro = (icon, kind, h, lead) => sign(icon, kind) + '<h1 tabindex="-1">' + h + '</h1><p class="lead">' + lead + '</p>';
+  const btn = (i, t, kind = 'primary', extra = '') => '<button class="ui-btn' + (kind ? ' ui-btn--' + kind : '') + ' ui-btn--lg ui-btn--block" type="button" id="' + i + '"' + extra + '>' + t + '</button>';
+  const link = (i, t) => '<button class="ui-link linkish" type="button" id="' + i + '">' + t + '</button>';
+  /* Every view is one page: the new title takes the focus, so it is read out */
+  const put = (html, move = true) => { tick = () => {}; id('card').innerHTML = html; if (move) { scrollTo(0, 0); $('h1', id('card')).focus({ preventScroll: true }); ui.settle(id('card')); } };
+  const inside = (h, lead, move) => put(intro('check', 'good', h, lead) + '<div class="acts">' + btn('restart', 'Start the demo again', '') + '</div>', move), restart = () => ui.setState('default');
+  document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) ui.setState(g.dataset.go); if (e.target.closest('#restart')) restart(); if (e.target.closest('a[href="#x"]')) e.preventDefault(); });
+  const start = (views) => document.addEventListener('ui:state', () => { clock.extra = 0; const s = views[ui.state] ? ui.state : 'default'; $$('[data-go]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.go === s)); views[s](); });
+  const signIn = (mail, note, done, bad) => { put('<h1 tabindex="-1">Sign in</h1>' + (note ? '<p class="lead">' + note + '</p>' : '') + '<form class="form" id="si" novalidate><div class="ui-field"><label class="ui-label" for="si-m">Email</label><input class="ui-input" id="si-m" type="email" autocomplete="username" value="' + mail + '" aria-describedby="si-m-e"><p class="ui-error" id="si-m-e" hidden></p></div>' + pass('si-p', 'Password', mail && !bad ? PW : '', 'current-password') + '<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="si-b">Sign in</button></form>'); id('si').onsubmit = async (e) => { e.preventDefault(); if (wrong(id('si-m'), mailLike(id('si-m').value.trim()) ? '' : 'Type your whole email, like name@example.com')) return; if (wrong(id('si-p'), id('si-p').value ? '' : 'Type your password')) return; await busy(id('si-b')); if (id('si-p').value === PW && id('si-m').value.trim() === MAIL) done(); else if (bad) bad(); else wrong(id('si-p'), 'That email and password do not match'); }; };
+
+  /* One place at a time. The page says where the account is open and what a press does to that place. */
+  const facts = (rows) => '<dl class="facts">' + rows.map(([ic, k, v, small]) => '<div>' + ui.icon(ic) + '<dt>' + k + '</dt><dd>' + v + (small ? '<small>' + small + '</small>' : '') + '</dd></div>').join('') + '</dl>';
+  const note = (ic, t, kind = '') => '<div class="what' + (kind ? ' what--' + kind : '') + '">' + ui.icon(ic) + '<p>' + t + '</p></div>';
+  const HERE = 'Dana’s laptop', THERE = 'Reception computer';
+  const moved = (extra = 'Invoice 2046 opens where you left it there.') => { put(intro('check', 'good', 'You are in, on this laptop', 'Tallyfield is closed on the ' + THERE.toLowerCase() + '. ' + extra) + '<div class="acts">' + btn('see', 'See what the other screen shows', '') + btn('restart', 'Start the demo again', '') + '</div>'); id('see').onclick = () => ui.setState('ended-here'); };
+  const stay = () => { put(intro('laptop', '', 'Still open on the ' + THERE.toLowerCase(), 'Nothing changed there, and you are not signed in here. You can close this page.') + '<div class="acts">' + btn('again', 'Use it here after all', '') + '</div>'); id('again').onclick = () => ui.setState('default'); };
+  const take = (b, extra) => busy(id(b)).then(() => moved(extra));
+  const more = '<div class="more"><div class="line"><p>Need both at once?</p><button class="ui-btn" type="button" id="seat">Ask for a second seat</button></div><div class="line"><p>Not you at the other one?</p><button class="ui-btn" type="button" id="not">Secure my account</button></div></div>';
+  const wireMore = () => {
+    id('seat').onclick = async () => { const b = id('seat'); await busy(b); b.outerHTML = '<span class="ui-badge ui-badge--good" id="seat" tabindex="-1">Asked Marcus</span>'; id('seat').focus(); ui.say('Marcus Cole was asked for a second seat'); };
+    id('not').onclick = () => { put(intro('mail', '', 'Check your email', 'We signed the other device out and sent a link to <b>' + MAIL + '</b> for a new password.') + '<div class="acts">' + btn('restart', 'Start the demo again', '') + '</div>'); };
+  };
+  const inUse = () => {
+    put(intro('monitor', '', 'Tallyfield is open on another device', 'Your seat works in one place at a time.')
+      + facts([['monitor', 'Open on', THERE, 'Chrome on Windows, Geelong'], ['clock', 'Last used', '2 minutes ago', '2:12 pm'], ['file', 'Page', 'Invoice 2046', 'Everything is saved']])
+      + '<div class="acts">' + btn('take', 'Use it here instead') + btn('stay', 'Leave it running there', '') + '</div><p class="fine" style="margin-top:12px">“Use it here” signs the other one out. Nothing on it is lost.</p>' + more, false);
+    id('take').onclick = () => take('take'); id('stay').onclick = stay; wireMore();
+  };
+  const typing = () => {
+    put(intro('edit', 'warn', 'Somebody is typing on the other device', 'Your seat works in one place at a time.')
+      + facts([['monitor', 'Open on', THERE, 'Chrome on Windows, Geelong'], ['clock', 'Last used', 'Just now', 'A key was pressed 4 seconds ago'], ['file', 'Page', 'New invoice for Harbour Bakery', '3 lines, not saved yet']])
+      + '<div class="acts">' + btn('ask', 'Ask them to finish') + btn('take', 'Use it here now', '') + btn('stay', 'Leave it running there', '') + '</div><p class="fine" style="margin-top:12px">If you go on here now, we keep the invoice as a draft.</p>', false);
+    id('ask').onclick = async () => { await busy(id('ask')); ui.setState('asked'); }; id('take').onclick = () => take('take', 'The invoice for Harbour Bakery is kept as a draft.'); id('stay').onclick = stay;
+  };
+  const asked = (move) => {
+    const end = clock.now() + 60000; let reply = clock.now() + 9000;
+    put(intro('clock', '', 'We asked them to finish', 'The other screen shows: “Dana’s laptop would like to go on. Save and close?”') + '<div class="wait"><progress class="ui-progress" id="bar" max="60" value="60" aria-label="Time left to answer"></progress><p>They have <b id="left">1:00</b>. After that you can go on here.</p></div><div class="acts">' + btn('take', 'Use it here now', '') + btn('stay', 'Stop asking', '') + '</div><p class="fine" style="margin-top:12px">Their invoice is kept as a draft either way.</p>', move);
+    id('take').onclick = () => take('take', 'The invoice for Harbour Bakery is kept as a draft.'); id('stay').onclick = typing2;
+    tick = () => { const ms = end - clock.now(); id('left').textContent = left(ms); id('bar').value = ms / 1000; if (reply && clock.now() > reply && !document.hidden) { reply = 0; moved('They saved the invoice for Harbour Bakery and closed it.'); } };
+  };
+  const typing2 = () => ui.setState('typing-there');
+  const quiet = () => { put(intro('check', 'good', 'You are signed in', 'Nobody had used Tallyfield on the ' + THERE.toLowerCase() + ' since yesterday, 5:40 pm. So we closed it there and did not ask.') + '<div class="acts">' + btn('go', 'Go to my invoices') + '</div><div class="more"><div class="line"><p>Should it stay open there?</p><button class="ui-btn" type="button" id="undo">Open it there again</button></div></div>', false); id('go').onclick = () => inside('Your invoices', 'The list opens as usual.'); id('undo').onclick = async () => { await busy(id('undo')); stay(); }; };
+  const other = () => {
+    put(intro('laptop', '', 'Tallyfield is now open on another device', 'You, or somebody with your password, went on there at 2:14 pm.')
+      + facts([['laptop', 'Open on', HERE, 'Safari on a Mac, Geelong'], ['file', 'Page', 'Invoice 2046', 'Everything is saved']])
+      + '<div class="acts">' + btn('take', 'Use it here again') + btn('not', 'That was not me', 'danger-quiet') + '</div>', false);
+    id('take').onclick = async () => { await busy(id('take')); inside('You are in, on the reception computer', 'Tallyfield is closed on the laptop. Invoice 2046 opens where you left it.'); };
+    id('not').onclick = () => put(intro('mail', '', 'Check your email', 'We signed the other device out and sent a link to <b>' + MAIL + '</b> for a new password.') + '<div class="acts">' + btn('restart', 'Start the demo again', '') + '</div>');
+  };
+  const seats = () => {
+    const P = [['MC', 2, 'Marcus Cole', 'Used just now'], ['PN', 5, 'Priya Nair', 'Used 6 minutes ago'], ['RD', 4, THERE, 'Quiet for 48 minutes']];
+    put(intro('users', '', 'All 3 seats are in use', 'Fernbank Dental can have three people in Tallyfield at the same time.')
+      + '<ul class="ui-list people">' + P.map(([a, c, n, t], i) => '<li class="ui-list__row"><span class="ui-avatar ui-avatar--' + c + '" aria-hidden="true">' + a + '</span><span class="ui-two"><span>' + n + '</span><small>' + t + '</small></span>' + (i === 2 ? '<span class="ui-list__end"><button class="ui-btn ui-btn--sm" type="button" id="free">Take this seat</button></span>' : '') + '</li>').join('') + '</ul>'
+      + '<div class="acts">' + btn('tell', 'Tell me when a seat is free') + btn('more', 'Ask Marcus for a fourth seat', '') + '</div><p class="fine" style="margin-top:12px">A seat that is quiet for 30 minutes can be taken. Work on it is saved.</p>', false);
+    id('free').onclick = async () => { await busy(id('free')); moved('Its work is saved.'); };
+    const done = (b, t) => async () => { await busy(id(b)); id(b).outerHTML = '<div class="what" id="' + b + '" tabindex="-1">' + ui.icon('check') + '<p>' + t + '</p></div>'; id(b).focus(); };
+    id('tell').onclick = done('tell', 'We email you as soon as a seat is free, and keep it for you for 5 minutes.'); id('more').onclick = done('more', 'Marcus got your question. A fourth seat costs $9.00 a month.');
+  };
+  start({ default: inUse, 'typing-there': typing, asked: () => asked(false), 'quiet-there': quiet, 'ended-here': other, 'all-seats-taken': seats });
+</script>
+</body>
+</html>

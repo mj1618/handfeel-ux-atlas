@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask for money back</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } p { text-wrap: pretty; } fieldset { min-width: 0; padding: 0; border: 0; } legend { padding: 0; margin-bottom: 8px; font-weight: var(--fw-strong); }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); } h2 { font-size: var(--fs-16); line-height: 24px; }
+[tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+.ui-page { max-width: 960px; margin-inline: auto; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--sp-8); align-items: start; } .left { display: grid; gap: var(--sp-6); }
+.ui-choice__text { flex: 1; min-width: 0; } .line { display: flex; justify-content: space-between; gap: var(--sp-3); } .line b { flex: none; font-weight: var(--fw-medium); }
+.ans { display: grid; gap: var(--sp-4); padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .ans > p:first-child { font-weight: var(--fw-medium); color: var(--text-muted); }
+.sum { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .sum small { font-size: var(--fs-16); }
+.one { display: grid; gap: var(--sp-5); max-width: 600px; padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+@media (max-width: 800px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .ans, .one { padding: var(--sp-4); } .acts .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-stack ui-stack--lg">
+  <header class="ui-stack ui-stack--sm"><h1>Ask for money back</h1><p class="ui-muted">Up to 14 days after a payment you get all of it, at once. After that a person decides within 2 working days.</p></header>
+  <form class="two" id="f" novalidate>
+    <div class="left">
+      <fieldset><legend>Which payment?</legend><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Which payment?" id="pays"></div></fieldset>
+      <div class="ui-field"><label class="ui-label" for="why">What is the reason?</label><span class="ui-select"><select id="why"><option value="">Choose one</option><option value="forgot">I forgot to cancel</option><option value="twice">I was charged twice</option><option value="broken">Something did not work</option><option value="mistake">I bought it by mistake</option><option value="other">Another reason</option></select></span><p class="ui-error" id="why-e" hidden><i data-ui-icon="alert sm"></i><span>Choose a reason. It helps us, and it does not change a refund within 14 days</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="note"><span id="note-l">Anything to add</span> <span class="ui-label__hint" id="note-o">Optional</span></label><textarea class="ui-textarea" id="note" rows="3" aria-describedby="note-e"></textarea><p class="ui-error" id="note-e" hidden><i data-ui-icon="alert sm"></i><span>Write a sentence or two, so the person can decide without asking back</span></p></div>
+    </div>
+    <section class="ans" aria-label="The answer"><p id="k"></p><div id="big" aria-live="polite"></div><dl class="ui-dl ui-dl--rows" id="d"></dl><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go"></button><p class="ui-small ui-muted" id="fine"></p></section>
+  </form>
+  <section class="one" id="one" hidden></section>
+</main>
+<script>
+const $ = s => document.querySelector(s), S = ui.state ?? 'default', m = ui.money, D = ui.date, today = D.today(), esc = ui.escape;
+const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const date = d => d.getDate() + ' ' + MON[d.getMonth()], wday = d => DAY[d.getDay()] + ' ' + date(d);
+/* working days: no weekends, no New Year's Day */
+const work = (d, n) => { while (n) { d = D.addDays(d, 1); if (d.getDay() % 6 && D.iso(d) !== '2027-01-01') n--; } return d; };
+const P = { dec: { t: 'Studio, 14 December to 14 January', on: '14 December', ago: 14, sum: 48, plan: 'Studio' }, add: { t: 'Time tracking add-on, one year', on: '20 December', ago: 8, sum: 144, plan: 'Time tracking' }, nov: { t: 'Studio, 14 November to 14 December', on: '14 November', ago: 44, sum: 48, plan: 'Studio' }, mar: { t: 'Studio, set-up help', on: '14 March', ago: 289, sum: 90, old: true } };
+let pay = S === 'a-person-decides' || S === 'reason-missing' ? 'nov' : 'dec', part = 0;
+$('#pays').innerHTML = Object.entries(P).map(([k, p]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="pay" value="${k}"${k === pay ? ' checked' : ''}${p.old ? ' disabled' : ''}><span class="ui-choice__text"><span class="line"><span>${p.t}</span><b class="ui-num">${m(p.sum)}</b></span><span class="ui-small ui-muted">Paid ${p.on}, ${p.old ? 'more than 120 days ago. Call us on 03 5550 1420' : `${p.ago} days ago, card ending 4471`}</span></span></label>`).join('');
+const person = () => P[pay].ago > 14, keeps = () => $('#why').value === 'twice';
+const by = work(today, 2), from = work(today, 5), to = work(today, 10);
+function draw() { const p = P[pay], h = person();
+  $('#k').textContent = h ? 'A person decides' : 'You get back at once';
+  $('#big').innerHTML = h ? `<p class="ui-title">Answer by ${wday(by)}</p>` : `<p class="sum">${m(p.sum)}</p>`;
+  $('#d').innerHTML = (h ? [['Not at once', `Paid ${p.ago} days ago, over 14`], ['You ask for', m(p.sum)], ['Until then', 'Nothing changes']] : [['Goes to', 'Card ending 4471'], ['Arrives', `${from.getDate()} to ${date(to)}`], [p.plan, keeps() ? 'Goes on as it is' : 'Ends today']]).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('#go').textContent = h ? 'Send my request' : `Get ${m(p.sum)} back`; $('#fine').textContent = h ? 'We answer by email to imogen@harrowfinch.example.' : keeps() ? 'Only the second payment goes back.' : `Your invoices and customers stay. You can start ${p.plan} again at any time.`;
+  $('#note-l').textContent = h ? 'What happened?' : 'Anything to add'; $('#note-o').hidden = h; }
+const wrong = (id, on) => { $(`#${id}-e`).hidden = !on; on ? $(`#${id}`).setAttribute('aria-invalid', 'true') : $(`#${id}`).removeAttribute('aria-invalid'); return on; };
+$('#pays').addEventListener('change', e => { pay = e.target.value; wrong('note', false); draw(); });
+$('#why').addEventListener('change', () => { wrong('why', false); draw(); }); $('#note').addEventListener('input', () => { if (!$('#note-e').hidden && $('#note').value.trim().length > 9) wrong('note', false); });
+const check = () => { const a = wrong('why', !$('#why').value), b = wrong('note', person() && $('#note').value.trim().length < 10); return a ? $('#why') : b ? $('#note') : null; };
+$('#f').addEventListener('submit', e => { e.preventDefault(); const g = $('#go'); if (g.getAttribute('aria-busy')) return; const bad = check(); if (bad) return bad.focus(); g.setAttribute('aria-busy', 'true'); setTimeout(() => { g.removeAttribute('aria-busy'); one(person() ? 'asked' : 'back'); }, 700); });
+const steps = l => `<ol class="ui-timeline">${l.map(([c, t, w]) => `<li class="${c}"><${c === 'is-now' ? 'b' : 'span'}>${t}</${c === 'is-now' ? 'b' : 'span'}><time>${w}</time></li>`).join('')}</ol>`;
+const O = {
+  back: p => [`${m(part || p.sum)} is on its way back`, `Reference RF-3308. ${keeps() || part ? `${p.plan} goes on as it is.` : `${p.plan} ended today, and nothing more is charged.`}`, steps([['is-done', part ? 'Agreed with Joanna from billing' : 'Approved by the 14 day rule', 'Today, 10:40 am'], ['is-now', 'Sent to your bank', 'Today, 10:40 am'], ['is-next', 'On the card ending 4471', `Between ${date(from)} and ${date(to)}, depending on your bank`]]) + '<p class="ui-small ui-muted">Not there by then? Give your bank the number 7412 0093 5521.</p>', '<button class="ui-btn" data-do="home">Back to billing</button>'],
+  asked: p => ['A person is looking at it', `You asked for ${m(p.sum)}, paid on ${p.on}. Reference RF-3308.`, steps([['is-done', 'Request sent', 'Today, 10:40 am'], ['is-now', 'Joanna from billing reads it', `Answer by ${wday(by)}, 5 pm`], ['is-next', 'If yes, the money goes to the card ending 4471', '5 to 10 working days']]) + '<p class="ui-small ui-muted">No answer by then? You get the money without another word from you.</p>', '<button class="ui-btn" data-do="more">Add something</button><button class="ui-btn ui-btn--ghost" data-do="undo">Take the request back</button>'],
+  no: p => ['We cannot pay back all of it', `Joanna answered today, 9:05 am, about ${m(p.sum)} from ${p.on}.`, '<p>“You sent 31 invoices with Studio in that month, so I cannot give back the whole sum. You wrote that reminders failed for two weeks. For those I can give back half.”</p><dl class="ui-dl ui-dl--rows"><div><dt>You can have</dt><dd class="ui-num"><b>$24.00</b></dd></div><div><dt>Goes to</dt><dd>Card ending 4471</dd></div></dl>', '<button class="ui-btn ui-btn--primary" data-do="half">Take $24.00</button><button class="ui-btn" data-do="second">Ask somebody else to look</button>'] };
+function one(k, focus = true) { const [t, s, b, a] = O[k](P[pay]), el = $('#one'); $('#f').hidden = true; document.querySelector('header').hidden = true; el.hidden = false; el.innerHTML = `<div class="ui-stack ui-stack--sm"><h1 class="ui-title" tabindex="-1">${t}</h1><p>${s}</p></div>${b}<div class="acts">${a}</div>`; if (focus) { ui.settle(el); el.querySelector('h1').focus(); scrollTo(0, 0); } }
+const form = () => { $('#one').hidden = true; $('#f').hidden = false; document.querySelector('header').hidden = false; };
+$('#one').addEventListener('click', e => { const a = e.target.closest('[data-do]')?.dataset.do; if (!a) return; if (a === 'home') ui.toast('This opens billing'); if (a === 'more') { form(); $('#note').focus(); ui.toast('Add it here and send again. We keep your place'); }
+  if (a === 'undo') { form(); $('#go').focus(); ui.toast('Request taken back', { action: 'Undo', onAction() { one('asked'); } }); } if (a === 'half') { part = 24; one('back'); } if (a === 'second') one('asked'); });
+if (S === 'a-person-decides' || S === 'waiting') { $('#why').value = 'broken'; $('#note').value = 'Reminders were not sent from 16 to 30 November, so three customers paid late.'; } if (S === 'paid-back') $('#why').value = 'forgot';
+if (S === 'waiting' || S === 'partly-refused') pay = 'nov', $('[value=nov]').checked = true;
+draw(); if (S === 'reason-missing') check(); if (S === 'paid-back') one('back', false); if (S === 'waiting') one('asked', false); if (S === 'partly-refused') one('no', false);
+</script>
+</body>
+</html>

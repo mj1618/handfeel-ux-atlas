@@ -1,9 +1,9 @@
 {
  "id": "pattern-charts",
- "name": "Heat maps, scatter plots and histograms",
+ "name": "Heat maps, scatter plots, histograms and risk matrix",
  "section": "charts",
  "job": "See when it is busy, how values are spread, and which things do not fit the rest.",
- "summary": "Heat map by hour, calendar, scatter plot, histogram, box plot, matrix heat map.",
+ "summary": "Heat map by hour, calendar, scatter plot, histogram, box plot, matrix heat map, risk matrix.",
  "usefulness": 56,
  "aka": [
   "heatmap",
@@ -22,7 +22,15 @@
   "range chart",
   "correlation matrix",
   "cross table",
-  "pivot heatmap"
+  "pivot heatmap",
+  "risk matrix",
+  "risk heat map",
+  "risk heatmap",
+  "likelihood and impact grid",
+  "impact likelihood matrix",
+  "5x5 matrix",
+  "priority matrix",
+  "risk assessment matrix"
  ],
  "tags": [
   "chart",
@@ -30,7 +38,9 @@
   "distribution",
   "correlation",
   "outliers",
-  "matrix"
+  "matrix",
+  "risk",
+  "drag"
  ],
  "decide": [
   {
@@ -62,6 +72,11 @@
    "if": "Two lists cross: product and region, page and device",
    "use": "matrix-heatmap",
    "because": "Shade and number together find strong pairs, and “more than expected” removes the effect of size."
+  },
+  {
+   "if": "A team weighs risks by how likely and how bad they are",
+   "use": "risk-matrix",
+   "because": "Names on a 5 by 5 grid show what comes first, and an arrow shows what a measure changed."
   }
  ],
  "compare": {
@@ -121,6 +136,14 @@
     "Written in every cell",
     "“Expected” needs a line",
     "Up to eight columns"
+   ],
+   "risk-matrix": [
+    "What do we tackle first?",
+    "A named risk",
+    "A list and two opinions each",
+    "Score in square and panel",
+    "No",
+    "Numbers, names below"
    ]
   }
  },
@@ -149,20 +172,23 @@
   "Reading cause into a scatter plot",
   "A matrix of plain counts: it mostly shows which rows and columns are large",
   "Cells that can only be read by hovering: no finger, no keyboard",
-  "Shades that carry dark text on a dark cell"
+  "Shades that carry dark text on a dark cell",
+  "A risk matrix as proof. Two opinions multiplied stay opinions: use it to talk, not to calculate"
  ],
  "usedIn": [
   "analytics-report-pages",
   "dashboards",
   "rosters",
-  "financial-reports"
+  "financial-reports",
+  "risk-and-compliance"
  ],
  "goesWith": [
   "trend-charts",
   "bar-share-charts",
   "date-ranges",
   "stat-tiles",
-  "segmented-controls"
+  "segmented-controls",
+  "risk-and-compliance"
  ],
  "sources": [
   {
@@ -227,6 +253,22 @@
    "publisher": "Microsoft",
    "howUsed": "Size as a third number, and many points at once.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Risk matrix",
+   "url": "https://en.wikipedia.org/wiki/Risk_matrix",
+   "publisher": "Wikipedia",
+   "howUsed": "Likelihood against severity, levels from low to very high, and the limits of the method.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Risk heatmap",
+   "url": "https://www.amcharts.com/demos/risk-heatmap/",
+   "publisher": "amCharts",
+   "howUsed": "A 5 by 5 grid coloured by rating, with circles that carry a value such as the number of risks.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -569,7 +611,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "pattern-charts/risk-matrix",
+     "as": "alternative"
+    }
+   ],
    "path": "web/charts/pattern-charts/scatter-plot.html",
    "preview": "web/charts/pattern-charts/previews/scatter-plot.jpg",
    "previewSize": [
@@ -692,6 +739,133 @@
    "previewPhone": "web/charts/pattern-charts/previews/calendar-heatmap-phone.jpg"
   },
   {
+   "id": "risk-matrix",
+   "name": "Risk matrix with drag to move",
+   "usefulness": 43,
+   "idea": "Named risks stand on a grid of how likely and how bad; drag one and see where it stood before.",
+   "bestFor": "A meeting where a team places its risks and agrees what a measure has changed",
+   "avoidWhen": "There are more than about 30 risks, or the figures are known: then a list sorted by amount says more",
+   "tradeoffs": {
+    "gains": [
+     "Everybody sees at once what needs attention first",
+     "Placing a risk together starts the right discussion",
+     "The old place stays visible, so work that helped can be seen",
+     "The score follows the place, nobody does sums"
+    ],
+    "costs": [
+     "Likely and bad are opinions, and the grid makes them look exact",
+     "Different risks land on the same number",
+     "A full square gets crowded"
+    ]
+   },
+   "seenIn": [
+    "Common in risk registers and project plans (Wikipedia)",
+    "amCharts (circles with counts in 5 by 5 squares)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title that says the result: “Too many returns: the one very high risk”",
+     "At the right: Before and after, and Risks or Number",
+     "Grid of 5 by 5: how likely upwards (Rare to Almost certain), how bad to the right (Tiny to Severe); each square shows its score in the corner",
+     "Four levels as shades with a key: low 1 to 4, medium 5 to 9, high 10 to 14, very high 15 and more",
+     "Each risk as a pill with number and name; a dashed circle with an arrow marks its place before",
+     "Panel: name, who looks after it, score and level, what it was, two menus for its place, and What changed"
+    ],
+    "flow": [
+     "Press a risk: it turns dark, its old place and arrow appear, and the panel shows it",
+     "Drag it to another square: the square under it gets a frame, and on letting go score, level, title and arrow follow",
+     "Write in What changed which measure was behind it",
+     "A note offers Undo",
+     "Press Before and after: all moved risks show their arrows",
+     "Press Number: each square shows how many are in it; press one for the list"
+    ],
+    "behaviour": [
+     "Score = how likely times how bad, 1 to 25",
+     "Under 4 px of movement it is a press, not a drag. Let go outside the grid and it goes back",
+     "The place before is the one of the last move. Moving again replaces it and asks for a new reason",
+     "Pills in one square stand below each other and never on top; the rows of the grid grow together",
+     "Arrows pass behind the other pills",
+     "The two menus in the panel do the same as dragging",
+     "Order and shades are for attention, not for sums: do not add up scores"
+    ],
+    "states": [
+     "Main supplier moved from 20 to 12, with its arrow",
+     "Before and after: three arrows",
+     "Numbers: a count per square, and the two risks of one square",
+     "Not moved yet: no old place, no reason field",
+     "Empty: the grid with an invitation to add the first risk"
+    ],
+    "keyboard": [
+     "Tab: from risk to risk, then the panel. Enter: choose",
+     "Space: pick up. Arrow keys: move the frame. Space or Enter: put down. Escape: leave it where it was"
+    ],
+    "phone": "Risks are circles with their number, 28 px with a 36 px target, and can be dragged with a finger. Names and menus are in the panel below the grid.",
+    "a11y": [
+     "Each risk is a button that reads name, both words, score and level",
+     "Picking up, every step and putting down are read out",
+     "The focus stays on the risk after it has moved",
+     "Level is written in the panel and in the key, not only shown as a shade"
+    ],
+    "copy": [
+     "Words with a meaning everybody shares: agree once what “Likely” is, such as “once a year”",
+     "“Was 20 very high”, then the reason, so the arrow explains itself",
+     "Name a risk as an event: “Main supplier is late”, not “Supply chain”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Numbered circles on the grid, details below"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Flat on the table in a meeting: drag with a finger"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "On the wall in a meeting: names large, before and after on"
+    },
+    {
+     "formFactor": "paper",
+     "ref": "",
+     "how": "Grid with numbers, and the list with scores beside it"
+    }
+   ],
+   "alternatives": [
+    "risk-and-compliance/risk-heat-map",
+    "risk-and-compliance/risk-register",
+    "pattern-charts/scatter-plot",
+    "pattern-charts/matrix-heatmap"
+   ],
+   "states": [
+    "default",
+    "before-and-after",
+    "numbers",
+    "not-moved-yet",
+    "empty"
+   ],
+   "height": 820,
+   "width": "container",
+   "apps": [
+    "projects",
+    "logistics",
+    "health",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/charts/pattern-charts/risk-matrix.html",
+   "preview": "web/charts/pattern-charts/previews/risk-matrix.jpg",
+   "previewSize": [
+    1104,
+    832
+   ],
+   "previewPhone": "web/charts/pattern-charts/previews/risk-matrix-phone.jpg"
+  },
+  {
    "id": "matrix-heatmap",
    "name": "Matrix heat map",
    "usefulness": 41,
@@ -796,11 +970,11 @@
      "as": "alternative"
     },
     {
-     "ref": "session-replays/click-heatmap",
+     "ref": "chart-legends-tooltips/colour-scale-key",
      "as": "alternative"
     },
     {
-     "ref": "stock-dashboards/stock-value-by-place",
+     "ref": "pattern-charts/risk-matrix",
      "as": "alternative"
     }
    ],
@@ -920,6 +1094,7 @@
  ],
  "created": "2026-12-28",
  "linkedFrom": [
+  "chart-legends-tooltips",
   "session-replays"
  ],
  "path": "web/charts/pattern-charts",

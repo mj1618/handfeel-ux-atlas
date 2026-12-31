@@ -3,7 +3,7 @@
 
 Tickets about the same fault are linked, and one answer goes to all of them.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Outages, wrong charges, a late courier: one cause and many people who write.

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service catalogue</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  [hidden] { display: none !important; }
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl { margin: 0; } ul { padding: 0; list-style: none; } p { text-wrap: pretty; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 32px 32px 64px; display: grid; gap: var(--sp-6); } .wrap:focus { outline: 0; }
+  .wrap h1 { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); }
+  .top { display: grid; gap: var(--sp-4); } .top .ui-control { max-width: 560px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+  .cats { display: flex; flex-wrap: wrap; gap: 8px; } .cats button[aria-pressed="true"] { border-color: var(--accent); background: var(--wash-accent); }
+  .grp { display: grid; gap: var(--sp-3); } .grp h2 { font-size: var(--fs-16); line-height: var(--lh-16); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+  .item { display: grid; grid-template-rows: auto 1fr auto; gap: 4px; width: 100%; min-height: 148px; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; } .item:hover { background: var(--wash-1); }
+  .item b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .item > span { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 8px; margin-top: 10px; align-items: center; font-size: var(--fs-13); line-height: 20px; } .facts .ui-icon { color: var(--text-muted); } .facts b { font-size: var(--fs-13); line-height: 20px; }
+  .ask { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px 64px; align-items: start; } .ask form { display: grid; gap: var(--sp-5); max-width: 560px; }
+  .side { padding: 20px; border-radius: var(--r-lg); background: var(--surface-2); display: grid; gap: var(--sp-4); } .side h2 { font-size: var(--fs-16); line-height: 24px; } .side .day { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); }
+  .mine { border-top: 1px solid var(--line); } .mine li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); align-items: center; }
+  .done { display: grid; gap: var(--sp-4); max-width: 640px; } .none { display: grid; gap: 12px; justify-items: start; padding: 24px 0; }
+  .ui-table .ui-link { text-align: left; font-weight: var(--fw-medium); }
+  @media (max-width: 860px) { .wrap { padding: 20px 16px 48px; } .wrap h1 { font-size: 22px; line-height: 28px; } .ask { grid-template-columns: minmax(0, 1fr); } .item { min-height: 0; } .cats button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#start"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">F</span>Fernway Printers staff</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#start">Home</a><a class="ui-tab" href="#start">People</a><a class="ui-tab" href="#start" aria-current="page">Help</a></nav><div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--3" role="img" aria-label="Noor Haddad, you">NH</span></div></header>
+<div class="ui-topbar"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#start" aria-label="Back to help"><i data-ui-icon="arrow-left"></i></a><span class="ui-truncate">Fernway Printers staff</span></div>
+<main class="wrap" id="main" tabindex="-1"></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), esc = ui.escape, ic = ui.icon, main = $('#main'), BOSS = 'Imogen Hart';
+const CATS = { most: 'Asked for most', kit: 'Computers and phones', access: 'Access and software', place: 'Workplace', people: 'Pay and people' };
+/* days: working days for the work itself. yes: who agrees. ask: what has to be filled in */
+const reason = { id: 'why', label: 'What do you need it for?', kind: 'text', hint: 'One sentence is enough' };
+const ITEMS = [
+  { id: 'laptop', cat: 'kit', most: 1, name: 'Laptop', text: 'A new one, or a swap for one that is slow or broken', words: 'computer notebook mac pc', days: 3, yes: [BOSS], by: 'IT', ask: [{ id: 'model', label: 'Which one?', kind: 'pick', of: [['Light, 13 inch', '$1,450'], ['Standard, 15 inch', '$1,690'], ['For drawings and video, 16 inch', '$3,280', 'Finance']] }, { id: 'old', label: 'What happens to the old one?', kind: 'select', of: ['I send it back', 'I have none yet', 'It is lost or stolen'] }, reason] },
+  { id: 'shared', cat: 'access', most: 1, name: 'Access to a shared folder', text: 'Read or change files of another team', words: 'permission drive files rights login', days: 0, yes: ['The owner of the folder'], by: 'IT', ask: [{ id: 'folder', label: 'Which folder?', kind: 'line', eg: 'Sales, price lists 2027' }, { id: 'how', label: 'What do you need to do?', kind: 'pick', of: [['Read files', ''], ['Read and change files', '']] }, reason] },
+  { id: 'leave', cat: 'people', most: 1, name: 'Letter that confirms your job', text: 'For a rental, a loan or a visa', words: 'employment proof bank landlord certificate', days: 1, yes: [], by: 'Pay and people', ask: [{ id: 'for', label: 'Who is it for?', kind: 'line', eg: 'Ray White Brunswick' }, { id: 'pay', label: 'Should it show your pay?', kind: 'pick', of: [['No', ''], ['Yes', '']] }] },
+  { id: 'phone', cat: 'kit', name: 'Work phone', text: 'A phone with a number, for people who take calls', words: 'mobile sim iphone android', days: 4, yes: [BOSS], by: 'IT', ask: [{ id: 'num', label: 'Number', kind: 'pick', of: [['A new number', ''], ['Keep my number', '']] }, reason] },
+  { id: 'screen', cat: 'kit', name: 'Screen, keyboard or headset', text: 'For your desk, here or at home', words: 'monitor mouse accessories dock', days: 2, yes: [], by: 'IT', ask: [{ id: 'what', label: 'What do you need?', kind: 'pick', of: [['Screen, 27 inch', '$390'], ['Keyboard and mouse', '$110'], ['Headset', '$160']] }] },
+  { id: 'app', cat: 'access', name: 'Software licence', text: 'Any program that is not on your computer yet', words: 'program app install subscription photoshop excel', days: 1, yes: [BOSS], by: 'IT', ask: [{ id: 'which', label: 'Which program?', kind: 'line', eg: 'Name and version, if you know it' }, reason] },
+  { id: 'door', cat: 'place', name: 'Key card', text: 'A new card, or doors added to the one you have', words: 'door entry badge building lost', days: 1, yes: [], by: 'Front desk', ask: [{ id: 'doors', label: 'Which doors?', kind: 'pick', of: [['Office only', ''], ['Office and warehouse', '', 'Warehouse lead']] }] },
+  { id: 'desk', cat: 'place', name: 'Standing desk or special chair', text: 'If you have pain, or work at the desk all day', words: 'ergonomic back furniture', days: 10, yes: [BOSS], by: 'Front desk', ask: [{ id: 'what', label: 'What do you need?', kind: 'pick', of: [['Standing desk', '$680'], ['Chair with back support', '$540']] }, reason] },
+  { id: 'card', cat: 'people', name: 'Company credit card', text: 'For people who buy for their team', words: 'pay purchase visa money', days: 5, yes: [BOSS, 'Finance'], by: 'Finance', lock: 'Only team leads can have one. Imogen Hart has the card for your team.', ask: [] },
+];
+let q = ui.state === 'nothing-found' ? 'parking spot' : '', cat = 'all', view = ui.state === 'table' ? 'table' : 'cards', now = null, vals = {}, sent = [{ name: 'Headset', at: 'Asked 22 Dec', st: 'Ready to collect at IT', done: 1 }];
+/* working days, without weekends and 1 January */
+const addWork = (n) => { let d = ui.date.today(); while (n > 0) { d = ui.date.addDays(d, 1); if (d.getDay() % 6 && ui.date.iso(d) !== '2027-01-01') n--; } return d; };
+const day = (d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+const extra = (i) => i.ask.flatMap((a) => (a.of || []).filter((o) => o[2] && vals[a.id] === o[0]).map((o) => o[2]));
+const yes = (i) => [...i.yes, ...(i === now ? extra(i) : [])], total = (i) => i.days + yes(i).length;
+const long = (i) => total(i) === 0 ? 'Today' : `About ${total(i)} working ${total(i) === 1 ? 'day' : 'days'}`, agrees = (i) => i.lock ? 'Only for team leads' : yes(i).length ? `${yes(i).map((p) => p === BOSS ? 'Your manager' : p).join(' and ').replace(/and The/, 'and the')} ${yes(i).length > 1 ? 'agree' : 'agrees'}` : 'Nobody has to agree';
+const card = (i) => `<li><button class="item" type="button" data-open="${i.id}"><b>${ui.mark(i.name, q)}</b><span>${ui.mark(i.text, q)}</span><span class="facts">${ic('clock', 'sm')}<b>${long(i)}</b>${ic(i.lock ? 'lock' : yes(i).length ? 'user' : 'check', 'sm')}<span>${agrees(i)}</span></span></button></li>`;
+const table = (l) => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow" data-ui-sort><thead><tr><th><button class="ui-sort">What${ic('arrow-down')}</button></th><th>Kind</th><th><button class="ui-sort">How long${ic('arrow-down')}</button></th><th>Who agrees</th></tr></thead><tbody>${l.map((i) => `<tr><td data-m="title"><button class="ui-link" type="button" data-open="${i.id}">${ui.mark(i.name, q)}</button></td><td>${CATS[i.cat]}</td><td data-m="end" data-value="${total(i)}">${long(i)}</td><td data-m="meta">${agrees(i)}</td></tr>`).join('')}</tbody></table></div>`;
+function results() {
+  const l = ITEMS.filter((i) => (cat === 'all' || i.cat === cat) && (!q || ui.matches(`${i.name} ${i.text} ${i.words}`, q))), box = $('#list');
+  if (!l.length) box.innerHTML = `<div class="none"><h2 class="ui-title">Nothing called “${esc(q)}”</h2><p class="ui-muted">Ask in your own words. The front desk reads it and answers by tomorrow.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--wrap" type="button" data-free>Ask for “${esc(q)}”</button><button class="ui-btn" type="button" data-clear>Show everything</button></div></div>`;
+  else if (view === 'table') box.innerHTML = table(l);
+  else if (q || cat !== 'all') box.innerHTML = `<ul class="cards">${l.map(card).join('')}</ul>`;
+  else box.innerHTML = Object.entries(CATS).map(([k, n]) => { const g = l.filter((i) => k === 'most' ? i.most : i.cat === k && !i.most); return g.length ? `<section class="grp"><h2>${n}</h2><ul class="cards">${g.map(card).join('')}</ul></section>` : ''; }).join('');
+  ui.say(`${l.length} found`);
+}
+function list() {
+  now = null; vals = {};
+  main.innerHTML = `<div class="top"><h1>What do you need?</h1><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Laptop, access, key card" aria-label="Find something to ask for" value="${esc(q)}" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear">${ic('x', 'sm')}</button></div>
+    <div class="row"><div class="cats" role="group" aria-label="Kind">${[['all', 'All'], ...Object.entries(CATS).slice(1)].map(([k, n]) => `<button class="ui-btn ui-btn--sm" type="button" data-cat="${k}" aria-pressed="${cat === k}">${n}</button>`).join('')}</div><span class="ui-segment" role="group" aria-label="Show as" id="view"><button type="button" data-value="cards" aria-pressed="${view === 'cards'}">Cards</button><button type="button" data-value="table" aria-pressed="${view === 'table'}">Table</button></span></div></div>
+    <div id="list" class="ui-stack ui-stack--lg"></div>
+    <section class="grp"><h2>You asked for</h2><ul class="mine">${sent.map((s) => `<li><span class="ui-two ui-two--wrap"><span>${esc(s.name)}</span><small>${s.at}</small></span><span class="ui-status ${s.done ? 'ui-status--done' : 'ui-status--part'}">${s.st}</span></li>`).join('')}</ul></section>`;
+  results();
+}
+const field = (a) => a.kind === 'pick' ? `<fieldset class="ui-choices ui-choices--list" data-f="${a.id}"><legend>${a.label}</legend>${a.of.map((o) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${a.id}" value="${esc(o[0])}" ${vals[a.id] === o[0] ? 'checked' : ''}><span class="ui-choice__text"><span>${o[0]}</span>${o[1] || o[2] ? `<span class="ui-small ui-muted">${[o[1], o[2] && `${o[2]} has to agree too`].filter(Boolean).join('. ')}</span>` : ''}</span></label>`).join('')}<p class="ui-error" hidden>${ic('alert', 'sm')}<span>Choose one</span></p></fieldset>`
+  : `<div class="ui-field" data-f="${a.id}"><label class="ui-label" for="f-${a.id}">${a.label}</label>${a.kind === 'select' ? `<span class="ui-select"><select id="f-${a.id}" name="${a.id}">${a.of.map((o) => `<option>${o}</option>`).join('')}</select></span>` : a.kind === 'line' ? `<input class="ui-input" id="f-${a.id}" name="${a.id}" placeholder="${a.eg}">` : `<textarea class="ui-textarea" id="f-${a.id}" name="${a.id}" rows="3" aria-describedby="h-${a.id}"></textarea><p class="ui-help" id="h-${a.id}">${a.hint}</p>`}<p class="ui-error" hidden>${ic('alert', 'sm')}<span>Fill this in, so that nobody has to ask you</span></p></div>`;
+const plan = (i, sentNow) => { const who = yes(i); return `<ol class="ui-timeline"><li class="${sentNow ? 'is-done' : 'is-now'}"><span>You ask</span><time>Today</time></li>${who.map((p, n) => `<li class="${sentNow && !n ? 'is-now' : 'is-next'}"><span>${p} ${sentNow && !n ? 'is asked now' : 'agrees'}</span><time>Usually within a day</time></li>`).join('')}<li class="${sentNow && !who.length ? 'is-now' : 'is-next'}"><span>${i.by} ${i.days > 1 ? 'orders it and sets it up' : 'does it'}</span><time>${i.days ? `${i.days} working ${i.days === 1 ? 'day' : 'days'}` : 'The same day'}</time></li></ol>`; };
+const side = () => { $('#side').innerHTML = `<div><h2>Expect it by</h2><p class="day">${total(now) ? day(addWork(total(now))) : 'Today'}</p></div>${plan(now)}`; };
+function open(i, focus = true) {
+  now = i; vals = {}; if (i.id === 'laptop') vals.model = 'Standard, 15 inch';
+  const back = `<nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#start">What do you need?</a></li><li aria-current="page">${i.name}</li></ol></nav>`;
+  main.innerHTML = i.lock ? `${back}<div class="done"><h1>${i.name}</h1><div class="ui-alert">${ic('lock')}<div class="ui-alert__body"><p class="ui-alert__title">You cannot ask for this one</p><p>${i.lock}</p></div></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" type="button" data-toast="Message to Imogen Hart started">Write to Imogen</button><button class="ui-btn" type="button" data-back>Back to the list</button></div></div>`
+    : `${back}<div><h1>${i.name}</h1><p class="ui-muted">${i.text}</p></div><div class="ask"><form id="form" novalidate>${i.ask.map(field).join('')}<div class="ui-form__actions"><button class="ui-btn ui-btn--primary">Ask for ${i.name.length < 16 ? i.name.toLowerCase() : 'it'}</button><button class="ui-btn" type="button" data-back>Cancel</button></div></form><aside class="side" id="side" aria-live="polite" aria-label="What happens next"></aside></div>`;
+  if (!i.lock) side(); scrollTo(0, 0); if (focus) main.focus();
+}
+function done(i) {
+  const by = total(i) ? day(addWork(total(i))) : 'today', first = yes(i)[0];
+  sent.unshift({ name: i.name, at: 'Asked today', st: first ? `Waits for ${first.replace('The', 'the')}` : `With ${i.by}` });
+  main.innerHTML = `<div class="done"><h1>Asked. Expect it by ${by}</h1><p class="ui-muted">Request 5127, ${esc(i.name.toLowerCase())}. You get an email when it moves on.</p>${plan(i, true)}<div class="ui-row"><button class="ui-btn ui-btn--primary" type="button" data-back>Back to the list</button><button class="ui-btn" type="button" data-undo>Take it back</button></div></div>`;
+  scrollTo(0, 0); main.focus(); ui.settle(main);
+}
+main.addEventListener('input', (e) => { if (e.target.id === 'q') { q = e.target.value.trim(); results(); return; } const f = e.target.closest('[data-f]'); if (!f) return; vals[f.dataset.f] = e.target.value; $('.ui-error', f).hidden = true; e.target.removeAttribute('aria-invalid'); if (e.target.type === 'radio') side(); });
+main.addEventListener('ui:change', (e) => { if (e.target.closest('#view')) { view = e.detail.value; results(); } });
+main.addEventListener('submit', (e) => { e.preventDefault(); let bad; for (const a of now.ask) { if (a.kind === 'select' || String(vals[a.id] || '').trim()) continue; const f = $(`[data-f="${a.id}"]`), i = $('input, textarea', f); $('.ui-error', f).hidden = false; i.setAttribute('aria-invalid', 'true'); bad ||= i; } if (bad) bad.focus(); else done(now); });
+main.addEventListener('click', (e) => {
+  const b = e.target.closest('button, a'); if (!b) return; const d = b.dataset;
+  if (d.open) { const was = d.open; open(ITEMS.find((i) => i.id === was)); }
+  if (d.cat) { cat = d.cat; main.querySelectorAll('[data-cat]').forEach((x) => x.setAttribute('aria-pressed', x === b)); results(); }
+  if ('back' in d) { const id = now?.id; list(); scrollTo(0, 0); ($(`[data-open="${id}"]`) || $('#q')).focus(); }
+  if ('clear' in d) { q = ''; cat = 'all'; list(); $('#q').focus(); }
+  if ('free' in d) { const w = q; q = ''; sent.unshift({ name: w, at: 'Asked today, in your own words', st: 'With the front desk' }); list(); ui.toast(`Asked for “${w}”`); $('#q').focus(); }
+  if ('undo' in d) { sent.shift(); list(); ui.toast('Taken back. Nobody has started on it.'); $('#q').focus(); }
+  if (d.toast) ui.toast(d.toast);
+});
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) { e.preventDefault(); if (now || !$('#q')) { list(); $('#q').focus(); } } });
+list(); if (ui.state === 'form') open(ITEMS[0], false); if (ui.state === 'locked') open(ITEMS.at(-1), false); if (ui.state === 'sent') { open(ITEMS[0], false); done(ITEMS[0]); }
+</script>
+</body>
+</html>

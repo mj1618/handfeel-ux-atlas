@@ -3,7 +3,7 @@
 
 List on the left, the chosen item on the right.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md
 Rebuild it with the product's own components. 
 
 - Best for: Reading and answering items one after another: enquiries, messages, tickets, applications

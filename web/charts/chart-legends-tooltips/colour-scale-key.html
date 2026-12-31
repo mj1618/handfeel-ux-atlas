@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour scale legend that filters</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 320px; min-width: 0; } .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .tools .ui-segment button { white-space: nowrap; }
+  .ui-chart__tip { z-index: 4; pointer-events: none; } .ui-chart__tip p { margin: 2px 0 0; color: var(--text-muted); } .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .foot b { color: var(--text); font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } }
+
+  /* this option */
+  .key { display: grid; gap: 4px; max-width: 460px; width: 100%; } .key__band { position: relative; height: 44px; } .smooth, .steps { position: absolute; inset: 12px 0 12px; border-radius: 4px; }
+  .smooth { background: linear-gradient(to right in oklab, var(--lo), var(--hi)); --lo: color-mix(in oklab, var(--c1) 10%, var(--surface)); --hi: color-mix(in oklab, var(--c1) 88%, var(--text)); box-shadow: inset 0 0 0 1px var(--line-press); }
+  .veil { position: absolute; top: 12px; bottom: 12px; background: repeating-linear-gradient(135deg, var(--line-press) 0 1px, var(--surface) 1px 6px); border: 1px solid var(--line-press); } .veil--a { left: 0; border-radius: 4px 0 0 4px; } .veil--b { right: 0; border-radius: 0 4px 4px 0; }
+  .grip { position: absolute; top: 0; width: 44px; height: 44px; margin-left: -22px; border: 0; padding: 0; background: none; cursor: ew-resize; touch-action: none; z-index: 2; } .grip::after { content: ""; position: absolute; left: 17px; top: 5px; width: 10px; height: 34px; border-radius: 5px; background: var(--surface); border: 2px solid var(--text); box-sizing: border-box; } .grip:hover::after { background: var(--surface-2); } .grip:focus-visible { outline: 0; } .grip:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .mid { position: absolute; top: 12px; bottom: 12px; cursor: grab; touch-action: none; } .mid:active { cursor: grabbing; }
+  .mark { position: absolute; top: -1px; width: 0; height: 0; margin-left: -6px; border: 6px solid transparent; border-top: 9px solid var(--text); z-index: 1; pointer-events: none; }
+  .ends { position: relative; height: 20px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .ends span { position: absolute; white-space: nowrap; } .ends b { color: var(--text); font-weight: var(--fw-strong); }
+  .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; inset: 0; } .step { border: 0; padding: 0; background: none; font: 13px/18px var(--font-ui); color: var(--text); cursor: pointer; display: grid; gap: 4px; align-content: start; font-variant-numeric: tabular-nums; min-height: 44px; } .step i { display: block; height: 20px; border-radius: 4px; background: color-mix(in oklab, var(--hi) var(--m), var(--lo)); box-shadow: inset 0 0 0 1px var(--line-press); --lo: color-mix(in oklab, var(--c1) 10%, var(--surface)); --hi: color-mix(in oklab, var(--c1) 88%, var(--text)); } .step[aria-pressed=false] i { background: repeating-linear-gradient(135deg, var(--line-press) 0 1px, var(--surface) 1px 6px); } .step[aria-pressed=false] { color: var(--text-muted); text-decoration: line-through; }
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 32px; } .bar > .key { flex: 1 1 320px; } .count { margin: 0; line-height: 20px; } .count .ui-btn { margin-left: 4px; }
+  .plot { position: relative; } .heat { display: grid; grid-template-columns: 116px repeat(12, minmax(0, 1fr)); gap: 3px; --lo: color-mix(in oklab, var(--c1) 10%, var(--surface)); --hi: color-mix(in oklab, var(--c1) 88%, var(--text)); } .heat [role=row] { display: contents; } .heat [role=rowheader], .heat [role=columnheader] { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); align-self: center; white-space: nowrap; } .heat [role=columnheader] { text-align: center; } .heat [role=columnheader]:first-child { text-align: left; }
+  .cell { height: 32px; border-radius: 3px; background: color-mix(in oklab, var(--hi) var(--m), var(--lo)); cursor: default; } .cell.is-out { background: none; box-shadow: inset 0 0 0 1px var(--line); } .cell:hover, .cell:focus-visible, .cell.is-near { outline: 2px solid var(--text); outline-offset: 0; }
+  @media (max-width: 640px) { .heat { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px; } .heat [role=rowheader] { grid-column: 1 / -1; margin-top: 6px; } .heat [role=columnheader] { font-size: 12px; } .heat [role=columnheader]:first-child { display: none; } .cell { height: 26px; } .count { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1>Sales per month and channel</h1><p>December 2025 to November 2026</p></div><div class="tools"><span class="ui-segment" id="kind" role="group" aria-label="Colour scale"><button type="button" data-value="smooth" aria-pressed="true">Smooth</button><button type="button" data-value="steps" aria-pressed="false">Steps</button></span></div></header>
+  <div class="bar"><div class="key" id="key" role="group" aria-label="Colour scale: sales per month"></div><p class="count" id="count" aria-live="polite"></p></div>
+  <div class="plot" id="plot"><div class="heat" id="heat" role="grid" aria-label="Sales by channel and month"></div><div class="ui-chart__tip" hidden></div></div>
+</main>
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+  const dollars = (n) => `$${Math.round(n).toLocaleString('en-AU')}`, k = (n) => (n ? `$${n / 1000}k` : '$0');
+  /* A homewares business. Net sales per month in dollars, December 2025 to November 2026. The same numbers in every option of this type. */
+  const MON = ['Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'], wave = (from, to, seed) => MON.map((_, i) => Math.round((from + (to - from) * i / 11) * (1 + .09 * Math.sin(i * 1.7 + seed)) / 10) * 10);
+  const ROWS = [['Online store', [41280, 33940, 32610, 36150, 38420, 43070, 40360, 44910, 47830, 45240, 63480, 51690]], ['City shop', [38110, 27460, 26020, 28730, 29380, 30120, 27940, 26860, 28510, 29070, 36900, 34900]], ['Wholesale', [14320, 15870, 17440, 16980, 19260, 20110, 22870, 21340, 23950, 25610, 26420, 24180]], ['Marketplaces', wave(9200, 19800, 1)], ['Airport shop', wave(12400, 11600, 2)], ['Phone orders', wave(8200, 5100, 3)], ['Market stalls', wave(3100, 4600, 4)], ['Gift cards', wave(1700, 2900, 5)]];
+  const TOP = 65000, EDGES = [0, 5000, 10000, 20000, 40000, TOP], ALL = ROWS.flatMap(([, v]) => v), month = (i) => `${ui.date.MONTHS[(i + 11) % 12]} ${i ? 2026 : 2025}`;
+  let kind = 'smooth', lo = 0, hi = TOP, off = new Set(), roving = [0, 0];
+  const stepOf = (v) => EDGES.findIndex((e, i) => v >= e && v < EDGES[i + 1]), kept = (v) => (kind === 'steps' ? !off.has(stepOf(v)) : v >= lo && v <= hi), shade = (v) => (kind === 'steps' ? stepOf(v) * 25 : v / TOP * 100);
+  const key = $('#key'), heat = $('#heat'), tip = $('.ui-chart__tip');
+  heat.innerHTML = `<div role="row"><span role="columnheader">Channel</span>${MON.map((m) => `<span role="columnheader" aria-label="${m}"><span class="mm">${m}</span></span>`).join('')}</div>` + ROWS.map(([name, v], y) => `<div role="row"><span role="rowheader">${name}</span>${v.map((_, x) => `<span class="cell" role="gridcell" data-y="${y}" data-x="${x}" tabindex="${y || x ? -1 : 0}"></span>`).join('')}</div>`).join('');
+  const cells = $$('.cell', heat), val = (c) => ROWS[c.dataset.y][1][c.dataset.x];
+  function paint() {
+    cells.forEach((c) => { const v = val(c), yes = kept(v); c.classList.toggle('is-out', !yes); c.style.setProperty('--m', `${shade(v)}%`); c.setAttribute('aria-label', `${ROWS[c.dataset.y][0]}, ${month(+c.dataset.x)}: ${dollars(v)}${yes ? '' : ', outside the range'}`); });
+    const l = ALL.filter(kept), all = l.length === ALL.length; $('#count').innerHTML = `<b>${all ? `All ${ALL.length} squares` : l.length ? `${l.length} of ${ALL.length} squares` : 'No square'}</b> ${all ? 'shown' : l.length ? `in this range, ${dollars(l.reduce((t, v) => t + v, 0))} together` : 'in this range'}${all ? '' : ' <button class="ui-btn ui-btn--sm" type="button" id="all">Show all</button>'}`;
+  }
+  /* Smooth: a band with two ends. Moves by $1,000; the band is made once and only its parts move. */
+  function drawKey() {
+    if (kind === 'steps') { key.innerHTML = `<div class="key__band"><div class="steps">${EDGES.slice(0, 5).map((e, i) => `<button class="step" type="button" data-i="${i}" style="--m:${i * 25}%"><i></i>${i === 4 ? `${k(e)}+` : `${i ? e / 1000 : '$0'}–${EDGES[i + 1] / 1000}k`}</button>`).join('')}</div><span class="mark" hidden></span></div>`; steps(); return; }
+    key.innerHTML = '<div class="key__band"><div class="smooth"></div><div class="veil veil--a"></div><div class="veil veil--b"></div><div class="mid"></div><span class="mark" hidden></span><button class="grip" type="button" role="slider" data-e="lo" aria-label="Lowest sales shown"></button><button class="grip" type="button" role="slider" data-e="hi" aria-label="Highest sales shown"></button></div><div class="ends"><span data-t="lo"></span><span data-t="hi"></span></div>'; move();
+  }
+  const steps = () => $$('.step').forEach((b) => b.setAttribute('aria-pressed', !off.has(+b.dataset.i)));
+  function move() {
+    const a = lo / TOP * 100, b = hi / TOP * 100; $('.veil--a').style.width = `${a}%`; $('.veil--b').style.width = `${100 - b}%`; $('.veil--a').hidden = !lo; $('.veil--b').hidden = hi === TOP; Object.assign($('.mid').style, { left: `${a}%`, right: `${100 - b}%` });
+    [['lo', lo, 0, hi], ['hi', hi, lo, TOP]].forEach(([e, v, min, max]) => { const g = $(`[data-e=${e}]`); g.style.left = `${v / TOP * 100}%`; Object.entries({ valuemin: min, valuemax: max, valuenow: v, valuetext: dollars(v) }).forEach(([n, x]) => g.setAttribute(`aria-${n}`, x)); });
+    const l = $('[data-t=lo]'), h = $('[data-t=hi]'), W = key.clientWidth; l.innerHTML = lo ? `<b>${k(lo)}</b>` : '$0'; h.innerHTML = hi < TOP ? `<b>${k(hi)}</b>` : k(TOP);
+    let x = clamp(a / 100 * W - l.offsetWidth / 2, 0, W - l.offsetWidth), z = clamp(b / 100 * W - h.offsetWidth / 2, 0, W - h.offsetWidth); if (z < x + l.offsetWidth + 8) { z = Math.min(W - h.offsetWidth, x + l.offsetWidth + 8); x = Math.max(0, z - l.offsetWidth - 8); } l.style.left = `${x}px`; h.style.left = `${z}px`;
+  }
+  const setEnds = (a, b) => { lo = a; hi = b; move(); paint(); }, snap = (v) => Math.round(v / 1000) * 1000;
+  key.addEventListener('pointerdown', (e) => {
+    const g = e.target.closest('.grip'), m = e.target.closest('.mid'); if (e.button || !g && !m) return; e.preventDefault(); const el = g || m, W = $('.key__band').clientWidth, x0 = e.clientX, a = lo, b = hi; g?.focus({ preventScroll: true }); el.setPointerCapture(e.pointerId); near();
+    const go = (ev) => { const d = (ev.clientX - x0) / W * TOP; if (!g) { const s = snap(clamp(d, -a, TOP - b)); setEnds(a + s, b + s); } else if (g.dataset.e === 'lo') setEnds(clamp(snap(a + d), 0, hi - 1000), hi); else setEnds(lo, clamp(snap(b + d), lo + 1000, TOP)); }, end = () => { el.removeEventListener('pointermove', go); };
+    el.addEventListener('pointermove', go); el.addEventListener('pointerup', end, { once: true }); el.addEventListener('pointercancel', end, { once: true });
+  });
+  key.addEventListener('keydown', (e) => { const g = e.target.closest('.grip'); if (!g) return; const d = { ArrowLeft: -1000, ArrowDown: -1000, ArrowRight: 1000, ArrowUp: 1000, PageDown: -5000, PageUp: 5000, Home: -TOP, End: TOP }[e.key]; if (!d) return; e.preventDefault(); g.dataset.e === 'lo' ? setEnds(clamp(lo + d, 0, hi - 1000), hi) : setEnds(lo, clamp(hi + d, lo + 1000, TOP)); });
+  key.addEventListener('click', (e) => { const b = e.target.closest('.step'); if (!b) return; const i = +b.dataset.i; off.has(i) ? off.delete(i) : off.add(i); steps(); paint(); });
+  /* The other way round: point at the scale and the months near that value get a frame. */
+  const near = (v) => cells.forEach((c) => c.classList.toggle('is-near', v !== undefined && kept(val(c)) && (kind === 'steps' ? stepOf(val(c)) === v : Math.abs(val(c) - v) < 1500)));
+  key.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' || e.buttons) return; const s = e.target.closest('.step'), r = $('.key__band').getBoundingClientRect(); if (kind === 'steps') near(s ? +s.dataset.i : undefined); else near(e.target.closest('.mid') ? (e.clientX - r.left) / r.width * TOP : undefined); }); key.addEventListener('pointerleave', () => near());
+  function read(c) {
+    const mark = $('.mark', key); tip.hidden = mark.hidden = !c; if (!c) return; const v = val(c), i = stepOf(v), p = $('#plot').getBoundingClientRect(), r = c.getBoundingClientRect();
+    mark.style.left = kind === 'steps' ? `${i * 20 + 10}%` : `${v / TOP * 100}%`; tip.innerHTML = `<b>${ROWS[c.dataset.y][0]}, ${month(+c.dataset.x)}</b><div>${dollars(v)}</div>${kept(v) ? '' : '<p>Outside the range you kept</p>'}`;
+    const w = tip.offsetWidth, h = tip.offsetHeight; tip.style.left = `${clamp(r.left - p.left + r.width / 2 - w / 2, 0, p.width - w)}px`; tip.style.top = `${r.top - p.top - h - 8}px`;
+  }
+  heat.addEventListener('pointerover', (e) => { const c = e.target.closest('.cell'); if (c) read(c); }); heat.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') read(null); }); document.addEventListener('pointerdown', (e) => { if (!heat.contains(e.target)) read(null); });
+  heat.addEventListener('focusin', (e) => { if (e.target.matches('.cell:focus-visible')) read(e.target); }); heat.addEventListener('focusout', () => read(null));
+  heat.addEventListener('keydown', (e) => { const d = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0], Home: [0, -12], End: [0, 12] }[e.key]; if (e.key === 'Escape') read(null); if (!d) return; e.preventDefault(); const y = clamp(+e.target.dataset.y + d[0], 0, 7), x = clamp(+e.target.dataset.x + d[1], 0, 11), n = cells[y * 12 + x]; e.target.tabIndex = -1; n.tabIndex = 0; n.focus(); read(n); });
+  $('#count').addEventListener('click', (e) => { if (!e.target.closest('#all')) return; lo = 0; hi = TOP; off.clear(); drawKey(); paint(); $('.grip, .step', key).focus({ preventScroll: true }); });
+  const set = (v) => { kind = v; $$('#kind button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); drawKey(); paint(); }; $('#kind').addEventListener('ui:change', (e) => set(e.detail.value));
+  const narrow = matchMedia('(max-width: 640px)'), names = () => $$('.mm').forEach((m, i) => { m.textContent = narrow.matches ? MON[i][0] : MON[i]; }); narrow.addEventListener('change', names); names();
+  const s = ui.state; if (s === 'default') [lo, hi] = [20000, 45000]; if (s === 'nothing-in-range') [lo, hi] = [57000, 61000]; if (s === 'steps-off') off = new Set([0, 1]);
+  set(s.startsWith('steps') ? 'steps' : 'smooth'); new ResizeObserver(() => { if (kind === 'smooth') move(); }).observe(key); if (s === 'month-read') read(cells[8]);
+</script>
+</body>
+</html>

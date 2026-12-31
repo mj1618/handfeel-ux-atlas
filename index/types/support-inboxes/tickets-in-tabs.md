@@ -3,7 +3,7 @@
 
 Each ticket opens in its own tab, with its draft kept and a dot when the customer writes.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: People with two to six live chats at once, and long cases that are open all day.

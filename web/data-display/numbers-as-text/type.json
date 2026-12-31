@@ -3,7 +3,7 @@
   "name": "Numbers, money and changes as text",
   "section": "data-display",
   "job": "Write amounts, percentages and big numbers so that nobody misreads them.",
-  "summary": "Six ways: full and lined up, short with exact, money with currency, change with arrow, plain words, ranges.",
+  "summary": "Seven ways: lined up, short with exact, with currency, with arrow, plain words, ranges, in other units.",
   "usefulness": 70,
   "aka": [
     "number format",
@@ -23,13 +23,23 @@
     "rounding",
     "estimate",
     "range",
-    "accounting format"
+    "accounting format",
+    "unit switch",
+    "metric or imperial",
+    "currency switch",
+    "per month or year",
+    "unit system switch",
+    "measurement units",
+    "unit converter",
+    "kg or lb"
   ],
   "tags": [
     "money",
     "table",
     "text",
-    "percent"
+    "percent",
+    "units",
+    "currency"
   ],
   "decide": [
     {
@@ -61,6 +71,11 @@
       "if": "The figure is a forecast, a sample or not finished",
       "use": "estimates-and-ranges",
       "because": "A guess with cents looks like a fact. \"About\" and a range say how far to trust it."
+    },
+    {
+      "if": "Readers of the same page think in different units or currencies",
+      "use": "in-other-units",
+      "because": "They switch the figures in place, and the recorded one is always one press away."
     }
   ],
   "compare": {
@@ -113,6 +128,13 @@
         "With care",
         "Yes",
         "Forecasts, samples, live counts"
+      ],
+      "in-other-units": [
+        "Exact as recorded, else rounded",
+        "The same figure, other unit",
+        "Within one unit",
+        "Yes, in a unit you know",
+        "Reports, products, recipes, routes"
       ]
     }
   },
@@ -140,7 +162,8 @@
     "Rounded parts that do not add up to the rounded total, without a word about it",
     "M for thousand in finance and for million elsewhere: choose one and never mix",
     "An estimate with cents",
-    "The format of the server in place of that of the reader: 1.234 is a thousand in Germany and one and a bit in Australia"
+    "The format of the server in place of that of the reader: 1.234 is a thousand in Germany and one and a bit in Australia",
+    "Converting a converted figure. Work out every unit from the recorded one, or there and back gives another number"
   ],
   "usedIn": [
     "stat-tiles",
@@ -155,7 +178,9 @@
     "stat-tiles",
     "date-time-text",
     "description-lists",
-    "number-fields"
+    "number-fields",
+    "segmented-controls",
+    "price-displays"
   ],
   "sources": [
     {
@@ -236,6 +261,22 @@
       "publisher": "Shopify",
       "howUsed": "Numerals throughout, commas from four digits, avoid shortening, and the code after the amount.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Measurement units UX: change display, not data",
+      "url": "https://screensdesign.com/articles/mobile-measurement-unit-preferences-ux/",
+      "publisher": "ScreensDesign",
+      "howUsed": "A unit setting changes how a stored quantity is shown, never the quantity; people mix units, so let them choose per kind. Informed in-other-units.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Currency reference",
+      "url": "https://support.google.com/analytics/answer/9796179",
+      "publisher": "Google",
+      "howUsed": "Tells the local currency of a transaction from the reporting currency that figures are shown in. Informed in-other-units.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -897,6 +938,122 @@
         "health",
         "banking",
         "commerce"
+      ]
+    },
+    {
+      "id": "in-other-units",
+      "name": "Unit and currency switch",
+      "usefulness": 46,
+      "idea": "A switch over the figures shows them in other units or currency. Press one to see all.",
+      "bestFor": "Reports, products and tools read in several countries or trades",
+      "avoidWhen": "Everybody reads the same unit: set it once in the settings",
+      "tradeoffs": {
+        "gains": [
+          "Nobody has to work it out or open a converter",
+          "The recorded figure stays one press away",
+          "The choice is kept, so it is made once",
+          "The same switch works for a table and for one figure"
+        ],
+        "costs": [
+          "People quote a figure without its unit",
+          "A converted amount changes with the rate",
+          "Two switches on one page take room"
+        ]
+      },
+      "seenIn": [
+        "Google Analytics (reporting currency)",
+        "Mobile apps with a unit setting (ScreensDesign)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Over the table, at the right: AUD, USD, EUR and kg, lb as two switches",
+          "Table: the unit stands once in the heading, “Sales, USD”, “Sent, lb”",
+          "Every figure has a dotted line below and can be pressed. A panel shows the recorded one in bold, then the others",
+          "Below: which one is recorded, the rate with its day, and the switch Show both",
+          "One figure alone: the switch stands beside it: month or year, cm or in, km or mi, °C or °F"
+        ],
+        "flow": [
+          "Press USD: all amounts change in place, the heading says USD, and the note names the rate",
+          "Press AUD: exactly the recorded figures are back",
+          "Press one amount: AUD, USD and EUR below each other",
+          "Switch on Show both: the other one stands small under each figure"
+        ],
+        "behaviour": [
+          "Every other unit is worked out from the recorded figure, never from a converted one. There and back gives the same number",
+          "Recorded money has cents, converted money has none, because nobody paid that amount",
+          "Kilograms with one decimal, pounds with none",
+          "A total is converted from the recorded total, not added up from rounded lines",
+          "Only the way it is shown changes. What is stored stays in the recorded unit",
+          "The choice is kept for the person. Money and weight are kept apart: many want dollars and kilograms",
+          "Nothing jumps: rows keep their height and the numbers stay on the right",
+          "Show both: the recorded one is small below, or the first other one when the recorded one is on top"
+        ],
+        "states": [
+          "Default: as recorded, AUD and kg",
+          "US: USD and lb, with the rate",
+          "Both: two lines per figure",
+          "One figure: the panel with all units"
+        ],
+        "keyboard": [
+          "Tab: to each switch and each figure",
+          "Enter on a figure: opens the panel. Escape closes it, the focus goes back"
+        ],
+        "phone": "The switches stand under the title. The panel is a sheet from the bottom. Figures to press are 44 px high.",
+        "a11y": [
+          "Each switch is a group with a name: Currency, Weight",
+          "The buttons say whether they are pressed",
+          "The note with unit and rate is announced after a change",
+          "A figure is a button that starts with the name of its row"
+        ],
+        "copy": [
+          "Unit in the heading, “Sales, USD”, or on the figure when it stands alone, “US$567,335”",
+          "“Recorded, AUD”, not “base currency”",
+          "“1 AUD = 0.6536 USD”, with the day"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same switch, the panel as a sheet"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Turn the crown or press the figure to change the unit"
+        },
+        {
+          "formFactor": "car",
+          "ref": "",
+          "how": "Follows the country: at the border km/h becomes mph, with a note"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“How much is that in pounds?” answers with both"
+        }
+      ],
+      "alternatives": [
+        "amount-with-currency",
+        "number-fields/measure-with-its-unit",
+        "segmented-controls/choose-one-view",
+        "price-displays/with-or-without-tax"
+      ],
+      "states": [
+        "default",
+        "us",
+        "both",
+        "one-figure"
+      ],
+      "height": 660,
+      "width": "container",
+      "apps": [
+        "analytics",
+        "commerce",
+        "logistics",
+        "health",
+        "any"
       ]
     }
   ],

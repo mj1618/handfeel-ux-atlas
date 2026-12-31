@@ -11,7 +11,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Accounting: invoices, bills, bank, reports
 
 - Screens: order-history-pages, approvals, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, automation-runs, stock-dashboards
-- Parts: bills-expenses, bank-reconciliation, financial-reports, company-cards, chart-of-accounts, tax-returns, expense-logs, closing-the-books
+- Parts: invoice-editors, bank-reconciliation, financial-reports, chart-of-accounts, tax-returns, asset-registers, expense-logs, closing-the-books
 
 ## CRM: contacts, deals, quotes
 
@@ -30,8 +30,8 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Booking: appointments, reservations, calendars
 
-- Screens: checkouts, baskets, slot-pickers, my-bookings-pages, rewards-referrals, point-of-sale, availability-results-pages, booking-reports
-- Parts: working-hours, payouts, seat-maps, traveller-details, queues-check-in, court-and-equipment-booking, guest-check-in, place-facts-and-photos
+- Screens: checkouts, baskets, slot-pickers, my-bookings-pages, point-of-sale, rewards-referrals, availability-results-pages, booking-reports
+- Parts: payouts, travel-search-forms, seat-maps, traveller-details, queues-check-in, court-and-equipment-booking, guest-check-in, place-facts-and-photos
 
 ## Banking: accounts, payments, cards
 

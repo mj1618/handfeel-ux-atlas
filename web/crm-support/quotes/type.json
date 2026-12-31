@@ -3,7 +3,7 @@
   "name": "Quotes and approvals by customers",
   "section": "crm-support",
   "job": "Price a job for a customer, and let them ask, choose, accept and sign.",
-  "summary": "Building a quote with your margin, and the page where a customer reads, chooses, changes, accepts or signs.",
+  "summary": "Building and configuring a quote, discounts that need a yes, and the page where a customer decides and signs.",
   "usefulness": 59,
   "aka": [
     "proposal",
@@ -18,7 +18,16 @@
     "sign and accept",
     "request changes",
     "instant estimate",
-    "pricing options"
+    "pricing options",
+    "product configurator",
+    "CPQ configurator",
+    "product configurator with rules",
+    "configure price quote",
+    "compatibility rules",
+    "discount approval",
+    "margin approval",
+    "quote approval",
+    "discount approval log"
   ],
   "tags": [
     "quote",
@@ -30,7 +39,11 @@
     "estimate",
     "contract",
     "trades",
-    "agency"
+    "agency",
+    "configurator",
+    "rules",
+    "discount",
+    "manager"
   ],
   "decide": [
     {
@@ -67,6 +80,16 @@
       "if": "Customers say it is too expensive, or go quiet",
       "use": "fit-to-budget",
       "because": "They type what they can spend and see what they would give up."
+    },
+    {
+      "if": "What you sell is put together from parts that do not all go together",
+      "use": "parts-that-fit",
+      "because": "Choices that do not fit are blocked with the reason, so a quote that cannot be built never goes out."
+    },
+    {
+      "if": "Sellers may give discounts, but only up to a limit",
+      "use": "discount-needs-a-yes",
+      "because": "The manager sees the margin before and after, and can allow a smaller discount in one step."
     }
   ],
   "compare": {
@@ -134,6 +157,22 @@
         "One",
         "A cheaper choice per line",
         "Good: total stays below"
+      ],
+      "parts-that-fit": [
+        "Seller, or customer in showroom",
+        "Which parts, among those that fit",
+        "Yes, with each part",
+        "Before the first round",
+        "None, once rules are written",
+        "Good: price and button stay"
+      ],
+      "discount-needs-a-yes": [
+        "Manager, then seller",
+        "Nothing: it is decided inside",
+        "Yes, by the discount",
+        "Before the first round",
+        "One look, one press",
+        "Good: answers stay below"
       ]
     }
   },
@@ -157,7 +196,8 @@
     "Cost or margin reaches the customer in a PDF or a web address. Keep it out of the customer page, not only hidden in it.",
     "A forwarded link lets anybody accept. Name the person who can sign, and let others read.",
     "Drawing is the only way to sign. Typing must always work, for keyboards and for shaky hands.",
-    "Silence after sending. Tell the seller when it was opened, and never write \"delivered\" or \"read\" when you only know \"sent\"."
+    "Silence after sending. Tell the seller when it was opened, and never write \"delivered\" or \"read\" when you only know \"sent\".",
+    "A choice that does not fit is only grey, or gone. Say why, and what would have to change."
   ],
   "usedIn": [
     "crm-screen",
@@ -174,7 +214,9 @@
     "change-history",
     "customer-profiles",
     "comparisons",
-    "status-trackers"
+    "status-trackers",
+    "approvals",
+    "price-lists"
   ],
   "sources": [
     {
@@ -319,6 +361,38 @@
       "publisher": "Bolster",
       "howUsed": "Clients choose packages and priced options per line and the total follows. The closest thing found to fit-to-budget, but without a target sum.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Activating or hiding building blocks with rules",
+      "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_4124359628.html",
+      "publisher": "Oracle NetSuite",
+      "howUsed": "An incompatible answer is dimmed with a small red cross; if it was chosen before, its label turns red. Informed parts-that-fit.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Product variants",
+      "url": "https://www.odoo.com/documentation/18.0/applications/sales/sales/products_prices/products/variants.html",
+      "publisher": "Odoo",
+      "howUsed": "Attribute values can be excluded from products they do not go with. Informed parts-that-fit.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Manage quote approvals",
+      "url": "https://knowledge.hubspot.com/quotes/manage-quote-approvals",
+      "publisher": "HubSpot",
+      "howUsed": "An approver sees the reason for approval, approves, or requests changes with a comment; the creator is told, edits and submits again. The history is kept. Informed discount-needs-a-yes.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Margins",
+      "url": "https://www.odoo.com/documentation/18.0/applications/sales/sales/sales_quotations/margin.html",
+      "publisher": "Odoo",
+      "howUsed": "Margin as an amount and a percentage at the foot of each quotation, from price and cost. Informed discount-needs-a-yes.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1213,6 +1287,248 @@
         "projects",
         "property",
         "booking"
+      ]
+    },
+    {
+      "id": "parts-that-fit",
+      "name": "Product configurator with rules (CPQ)",
+      "usefulness": 43,
+      "idea": "Pick part after part. What does not fit is crossed out with the reason, and the price follows.",
+      "bestFor": "Things made of parts with rules: showers, kitchens, doors, machines, computers, vehicles, service bundles",
+      "avoidWhen": "Any line can stand beside any other: then a plain list of lines is quicker",
+      "tradeoffs": {
+        "gains": [
+          "A quote that cannot be built never goes out",
+          "New sellers know as much as old ones",
+          "The reason is where the question comes up",
+          "One press repairs a choice that does not fit"
+        ],
+        "costs": [
+          "Somebody has to write and keep the rules",
+          "A wrong rule blocks a sale, and nobody notices",
+          "Hard to show with more than about ten groups on one page"
+        ]
+      },
+      "seenIn": [
+        "NetSuite CPQ (incompatible answers are dimmed and crossed)",
+        "Odoo (excluded attribute values)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title, and one line that says what crossed out means",
+          "One numbered group for each part: Size, Floor, Drain, Glass, Shower head, Metal parts. Each choice is a card with name, price and one fact",
+          "A choice that does not fit: crossed out, a lock, the reason in one sentence and a button “Take it with 1,200 by 900 mm”",
+          "At the side, always in view: a drawing of what is chosen so far, the price without GST, the parts with their prices, and one button",
+          "The button says what is left: “Choose 3 more”, “Go to what does not fit”, “Add to quote Q-1048”"
+        ],
+        "flow": [
+          "Choose the size, then the floor. The drawing and the price follow at once",
+          "In Drain the long one is crossed out: “Acrylic trays only have a round drain”",
+          "Press “Take it with stone tray”: floor and drain change together, and a message offers Undo",
+          "Go back and choose a smaller size: the card says before “Then the sliding door does not fit”. The door stays, is marked red and says why",
+          "Press Choose 2 more: the page goes to the next part that is missing",
+          "When all fit, press Add to quote. It becomes one line with its parts"
+        ],
+        "behaviour": [
+          "A rule is a pair of parts and a sentence. An earlier part blocks a later one. An earlier one can always be changed: its card names what will no longer fit",
+          "Nothing is taken away by itself. What no longer fits stays, marked, until somebody chooses",
+          "“Take it with” changes one other part, the first that goes with everything else. If two would have to change, there is only the reason",
+          "A part can bring another along: a rain shower adds the bigger mixing valve for $140, and the list says that it was added by itself",
+          "The price is the sum of the parts chosen so far, also while some are missing",
+          "It can be added only when every group has a choice and no two clash",
+          "No choice is made in advance, except from an earlier quote"
+        ],
+        "states": [
+          "Default: three of six chosen, two groups have choices that do not fit",
+          "Empty: nothing chosen, nothing blocked, $0.00",
+          "Clash: a door that no longer fits after the size was changed",
+          "Ready: all six fit, the button adds it",
+          "Added: a note with the line and the price"
+        ],
+        "keyboard": [
+          "Tab: from group to group, and to each Take it with",
+          "Arrow keys: between the choices of a group. Blocked ones are passed over",
+          "Enter on the button: to the next missing part, or adds it"
+        ],
+        "phone": "One card per row. The drawing and the list of parts come after the groups. Price, what is left and the button stay in a bar at the bottom.",
+        "a11y": [
+          "Each group is a fieldset with its name as the legend",
+          "A blocked choice is text, not a disabled control, so that its reason is read out",
+          "A clash is announced as an alert",
+          "The drawing has a text that names the chosen parts"
+        ],
+        "copy": [
+          "The reason names the limit: “A sliding door needs 1,200 mm or more”, not “Not available”",
+          "“Take it with stone tray” says what else changes"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "One part per screen, the price below, the drawing on top"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "In the showroom: press a part in the drawing to change it"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“A sliding door needs 1,200 millimetres. Shall I take the wider one?”"
+        },
+        {
+          "formFactor": "vr",
+          "ref": "",
+          "how": "Stand in the room at full size and change a part by pointing at it"
+        }
+      ],
+      "alternatives": [
+        "lines-and-margin",
+        "good-better-best",
+        "product-pages/product-configurator",
+        "multi-step-forms/numbered-steps"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "clash",
+        "ready",
+        "added"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "crm",
+        "commerce",
+        "property",
+        "any"
+      ]
+    },
+    {
+      "id": "discount-needs-a-yes",
+      "name": "Discount approval with margin",
+      "usefulness": 45,
+      "idea": "A big discount goes to the manager, who sees the margin before and after and agrees or sends it back.",
+      "bestFor": "Sales teams of three and more, where sellers may give some discount themselves and a manager answers for the margin",
+      "avoidWhen": "The person who writes the quote also decides: then the margin beside the lines is enough",
+      "tradeoffs": {
+        "gains": [
+          "The manager decides in one look: before, after, lowest",
+          "A smaller discount ends the back and forth in one step",
+          "Sellers know their limit before they ask",
+          "Each answer is kept with the margin it led to"
+        ],
+        "costs": [
+          "The customer waits for somebody inside",
+          "Needs costs that are right",
+          "A limit that is too tight sends everything to the manager"
+        ]
+      },
+      "seenIn": [
+        "HubSpot (approve, or request changes with a comment)",
+        "Odoo (margin on every quotation)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Manager: the waiting quotes at the left with job, discount and the margin it leads to",
+          "Title in words: “Marco asks for 18% off”, with job, customer and a link to the quote",
+          "Table with two columns, before and with the discount: price without GST, our cost, we earn, margin. The margin is the largest figure",
+          "A bar for the new margin with a mark at the lowest allowed, 15%",
+          "The reason the seller gave, with name and time",
+          "Agree to 18% (filled), Send back with 15%, Refuse. Then the earlier answers",
+          "Seller: the discount with the same table, a line that says who has to agree, the reason, and one button"
+        ],
+        "flow": [
+          "The seller types 18%. The margin falls to 12.1%, and the page says “Elena has to agree. You can give up to 15% yourself”",
+          "He writes one sentence and presses Ask Elena for 18%. Nothing goes to the customer",
+          "The manager opens the request and sees 27.9% before and 12.1% after",
+          "Send back opens a field that already holds 15%, the most that keeps the limit. The margin follows while she types another number",
+          "She sends it back. The seller sees “Elena allows 15%, not 18%” with what the customer would pay, and one button: Use 15% and send",
+          "Agree and Refuse work the same way. Refuse asks for one sentence"
+        ],
+        "behaviour": [
+          "The limit is a margin, not a percentage of discount: 14% off can be fine on one job and a loss on another",
+          "Only quotes under the limit go to the manager. All others are sent at once",
+          "The proposed smaller discount is the largest one, in steps of half a per cent, that still keeps the limit",
+          "A discount sent back can be used without asking again. A higher one starts a new request",
+          "A yes holds for this price only. If the lines change afterwards, it is asked again",
+          "Each answer can be undone until the seller has sent the quote",
+          "The customer never sees margin, cost or the request"
+        ],
+        "states": [
+          "Default: the manager with three requests, the first one open",
+          "Smaller: the field with a smaller discount and its margin",
+          "Agreed: a note with Undo",
+          "Refused: the seller reads why",
+          "Asking: the seller with the discount and the reason",
+          "Sent back: the seller with one button to use the smaller one",
+          "Nothing waiting: a line on what comes here, and the earlier answers"
+        ],
+        "keyboard": [
+          "Tab: list, figures, reason, then the three answers",
+          "Enter in the discount field: sends it back",
+          "After an answer the focus is on the result"
+        ],
+        "phone": "The request comes first, the other ones below it. The three answers stay at the bottom of the screen.",
+        "a11y": [
+          "The table has headings for rows and columns",
+          "The bar says margin and limit in words",
+          "The margin of a typed discount is announced",
+          "Below the limit is said in words, not only in red"
+        ],
+        "copy": [
+          "The button carries the number: “Agree to 18%”, “Send back with 15%”",
+          "“Lowest 15%”, not “threshold”",
+          "To the seller: what the customer pays, not only the percentage"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A message with before and after, and the three answers under it"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "“18% off, margin 12%”: agree, or send back with 15%"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "The table, the reason and links to the three answers"
+        },
+        {
+          "formFactor": "chat",
+          "ref": "",
+          "how": "A card in the sales channel, answered in place. The card then shows the answer"
+        }
+      ],
+      "alternatives": [
+        "lines-and-margin",
+        "approvals/limits-decide-who",
+        "approvals/yes-no-or-ask",
+        "approvals/approve-with-conditions"
+      ],
+      "states": [
+        "default",
+        "smaller",
+        "agreed",
+        "refused",
+        "asking",
+        "sent-back",
+        "nothing-waiting"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "crm",
+        "commerce",
+        "any"
       ]
     }
   ],

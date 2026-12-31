@@ -3,7 +3,7 @@
 
 Bars go right when over plan and left when under, from one line in the middle.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sales against plan, budget against actual, change since last year, profit and loss by month
@@ -78,4 +78,5 @@ The name stands above its bar and the bar takes the full width. The sales and pl
 - [Waterfall chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/how-it-got-here.md) in Bar and share charts: Steps up and down lead from the old total to the new one.
 - [Butterfly chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/butterfly-chart.md): Two groups share one list of names in the middle; their bars grow to the left and right.
 - Alternative to [Attribution report by channel](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-paths/attribution-by-channel.md) in Customer paths and attribution: One row per channel with the sales it gets by two rules, and the difference between them.
+- Alternative to [Agree or disagree bars (Likert chart)](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/agree-or-disagree-bars.md): Each question is one bar: agreement grows to the right of neutral, disagreement to the left.
 - Alternative to [Difference chart for two groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/slope-and-dumbbell-charts/difference-chart.md) in Slope, dumbbell and group comparison charts: Bars go left or right of a middle line and show how much one group differs.

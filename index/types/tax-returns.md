@@ -4,7 +4,7 @@
 See where each figure comes from, fix what is odd and lodge in time.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: tax return preparation, tax report, VAT return, GST return, BAS, activity statement, sales tax return, lodge tax, file tax return, tax filing, tax calendar.
+6 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: tax return preparation, tax report, VAT return, GST return, BAS, activity statement, sales tax return, lodge tax, file tax return, tax filing, tax calendar, tax organiser, tax organizer, client questionnaire, document request list, tax document checklist.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If an owner without an accountant does it a few times a year: **Step-by-step tax return** (`step-by-step-return`). One plain question at a time, and nobody has to know what box 6 means.
 - If the books are mostly right and only the odd entries need a person: **Checks before lodging** (`checks-before-lodging`). It shows only what looks wrong, with proof and the effect on what is paid.
 - If there are several kinds of return, or they are lodged or paid late: **Tax returns and due dates** (`returns-and-due-dates`). It says what to do next, keeps lodged and paid apart, and shows if the money is there.
+- If an accountant needs answers and papers from a client first: **Questions and papers from the client** (`questions-for-the-client`). The answers decide which papers are asked for, and both sides see what is missing.
 
 ## Compare
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Step-by-step tax return | A plain question | Owners, a few times a year | Folded under each question | One question for each | Very good | Medium |
 | Tax returns and due dates | The next due date | Owners, firms with many returns | Not here: opens the return | Only a count | Good | Low |
 | Tax form look-alike | The official form | Accountants, people who sign | One press, in the margin | By eye | Fair, a long form | High: a form per country |
+| Questions and papers from the client | Questions to the client | Clients, and their accountant | Not here: collects the papers | Missing papers and answers | Very good, with the camera | Medium: rules, files, two views |
 | Checks before lodging | What looks wrong | Bookkeepers and busy owners | Only for odd entries | Its whole purpose | Good | High: good checks |
 
 ## Options
@@ -47,7 +49,12 @@ Every return by due date: what to do next, what is lodged, what is paid, and wha
 The official form on screen, filled from the books; press a figure to see what it is made of. Best for: Accountants and owners who know the form, compare it with paper or have to sign it. Avoid when: The form changes often, or people do not know it and only want to get it done.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/tax-form-look-alike.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/tax-form-look-alike.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/tax-form-look-alike-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/tax-form-look-alike.html)
 
-### 5. Checks before lodging (`checks-before-lodging`)
+### 5. Questions and papers from the client (`questions-for-the-client`)
+
+The client answers short questions, and the list of papers to send grows or shrinks to fit. Best for: Accounting and bookkeeping firms that collect the same kind of papers from many clients each year. Avoid when: The books hold everything already, or people fill in their return themselves. Use step by step then.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/questions-for-the-client.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/questions-for-the-client.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/questions-for-the-client-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/questions-for-the-client.html)
+
+### 6. Checks before lodging (`checks-before-lodging`)
 
 Only the entries that look wrong, each with proof, a fix and what it does to the tax. Best for: Books that are mostly right, and people who check many returns. Avoid when: The checks are weak: an empty list then promises more than it knows.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/checks-before-lodging.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/checks-before-lodging.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/checks-before-lodging-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/checks-before-lodging.html)
@@ -63,9 +70,10 @@ Only the entries that look wrong, each with proof, a fix and what it does to the
 - Hiding that cents are dropped, so the entries and the box seem to disagree.
 - Greying out Lodge without a word when somebody may not lodge. Offer to ask the person who may.
 - Leaving out empty boxes. A zero is an answer too.
+- Sending every client the same list of forty papers. Ask first, and only list what the answers call for.
 
 ## Often used with it
 
-[Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Chart of accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Closing the books](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books.md)
+[Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Chart of accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Closing the books](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=tax-returns. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.json

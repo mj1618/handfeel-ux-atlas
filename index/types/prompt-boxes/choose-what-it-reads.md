@@ -3,7 +3,7 @@
 
 Type @ to add customers, reports or files to the question, and see how much still fits.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Exact questions over certain papers: contracts, email threads, reports
@@ -85,9 +85,9 @@ Each row has two lines, name over size. The list opened by @ is nearly as wide a
 - [Full-page drop target](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/full-page-drop-target.md) in File uploads: Drag files anywhere over the page; a frame and one line say where they will go.
 - [AI project workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/ai-project-workspace.md) in AI assistant pages: One page holds the files, instructions and chats of one project.
 - [Slash menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
+- Alternative to [Ask about a photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/ask-about-a-photo.md): Take or drop a photo, press the spot you mean and ask. The answer marks its places in the photo.
+- Alternative to [Summary from a link or video](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries/summary-from-a-link.md) in AI summaries: Paste an address. Points come back, each with its minute in the video or its place in the page.
 - Alternative to [Context window meter](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-mode-controls/context-meter.md) in AI mode and model controls: A ring in the box shows how full the chat is. Press it to see what takes the room and free some.
-- Alternative to [Replace private data with stand-ins](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-checks/stand-ins.md) in Checks before a prompt is sent: The AI gets “Person 1” instead of the name. The answer comes back with the real one.
-- Alternative to [Token and cost counter](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-checks/token-counter.md) in Checks before a prompt is sent: Under the box: what this message will cost, and how much still fits.
 
 ## Tested by agents, not by people
 

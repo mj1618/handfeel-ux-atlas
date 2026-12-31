@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find an event</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- an event, in every option of this type ---- */
+  body { background: var(--surface); }
+  .is-meet { --k: var(--c1); } .is-job { --k: var(--c3); } .is-away { --k: var(--c6); }
+  .e { position: relative; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; min-width: 0; overflow: hidden; padding: 4px 8px; border: 1px solid transparent; border-radius: 6px; background: color-mix(in oklab, var(--k) 18%, var(--surface)); color: var(--text); font-size: var(--fs-13); line-height: 17px; text-align: left; cursor: pointer; }
+  .e:hover { background: color-mix(in oklab, var(--k) 28%, var(--surface)); } .e:focus-visible { z-index: 3; outline-offset: 0; }
+  .e b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--l, 1); flex: none; overflow: hidden; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .e time, .e small { display: block; flex: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--fs-12); line-height: 16px; font-variant-numeric: tabular-nums; }
+  .e .ui-icon { flex: none; width: 13px; height: 13px; display: inline-block; vertical-align: -2px; margin-right: 4px; }
+  .e.is-short { flex-direction: row; align-items: center; gap: 6px; padding-block: 0; } .e.is-short b { display: block; flex: 0 1 auto; min-width: 0; white-space: nowrap; text-overflow: ellipsis; } .e.is-thin { font-size: var(--fs-12); line-height: 14px; } .e.is-thin time, .e.is-narrow time { display: none; }
+  .e.is-wait { background: var(--surface); border: 1.5px dashed color-mix(in oklab, var(--k) 80%, var(--text)); } .e.is-wait:hover { background: color-mix(in oklab, var(--k) 10%, var(--surface)); }
+  .e.is-maybe { background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--k) 24%, var(--surface)) 0 5px, color-mix(in oklab, var(--k) 9%, var(--surface)) 5px 10px); }
+  .e.is-off, .e.is-no { background: var(--surface); border-color: var(--line-press); color: var(--text-muted); } .e.is-off b, .e.is-no b { text-decoration: line-through; } .e.is-off:hover, .e.is-no:hover { background: var(--wash-1); }
+  .e.is-past { background: color-mix(in oklab, var(--k) 9%, var(--surface)); color: var(--text-muted); }
+  .e.is-on { z-index: 4; color: var(--text); border-color: var(--k); box-shadow: 0 0 0 1px var(--k); background: color-mix(in oklab, var(--k) 30%, var(--surface)); }
+  /* ---- a few days by the hour ---- */
+  .bar { display: flex; align-items: center; gap: var(--sp-3); min-height: 36px; } .bar h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .bar__end { margin-left: auto; }
+  .g { --gut: 54px; position: relative; display: grid; grid-template-columns: var(--gut) repeat(var(--n), minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: clip; background: var(--surface); }
+  .g__hd { display: flex; align-items: center; gap: 6px; height: 44px; padding-left: 8px; border-bottom: 1px solid var(--line-press); color: var(--text-muted); font-size: var(--fs-13); } .g__hd b { display: grid; place-items: center; min-width: 28px; height: 28px; border-radius: 14px; color: var(--text); font-size: var(--fs-16); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; } .g__hd[aria-current] b { background: var(--primary); color: var(--on-primary); }
+  .g__gut { position: relative; } .g__gut span { position: absolute; right: 8px; translate: 0 -50%; color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .g__col { position: relative; height: calc(var(--hours) * var(--hour)); border-left: 1px solid var(--line); background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--hour) - 1px), var(--line) calc(var(--hour) - 1px) var(--hour)); }
+  .g__col > .e { position: absolute; margin: 1px 3px; }
+  .g__now { position: absolute; z-index: 2; left: 0; right: 0; height: 2px; margin-top: -1px; background: var(--bad); pointer-events: none; } .g__now::before { content: ""; position: absolute; left: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: inherit; }
+  .g__shut { position: absolute; inset: 0; display: grid; place-items: start center; padding-top: 16px; background: var(--bg); color: var(--text-muted); font-size: var(--fs-13); text-align: center; }
+  @media (max-width: 640px) { .g { --gut: 46px; } .g__gut span { right: 6px; } .g__hd { height: 48px; } }
+  /* ---- this option ---- */
+  [hidden] { display: none !important; } .wrap { display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: var(--sp-6); max-width: 1220px; margin: 0 auto; padding: var(--sp-5) var(--sp-8) var(--sp-8); align-items: start; }
+  .find { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } .find h2 { margin: 0; } .find .ui-segment { justify-self: start; }
+  .res { max-height: none; overflow: visible; padding: 0; } .res .grp { display: flex; justify-content: space-between; padding: 14px 8px 6px; font-size: var(--fs-13); font-weight: var(--fw-strong); } .res .grp span { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .hit { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 12px; align-items: start; min-height: 60px; padding: 10px 8px; border-top: 1px solid var(--line); border-radius: 0; cursor: pointer; } .hit__d { display: grid; font-variant-numeric: tabular-nums; } .hit__d b { font-weight: var(--fw-medium); line-height: 20px; white-space: nowrap; } .hit__d small, .hit__t small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .hit__t { display: grid; min-width: 0; } .hit__t > span { font-weight: var(--fw-medium); line-height: 20px; overflow-wrap: anywhere; } .hit__t > span.is-off { text-decoration: line-through; } .hit[aria-selected="true"] { background: var(--wash-accent); }
+  .none { padding: 24px 8px; display: grid; gap: 12px; justify-items: start; } .none p, .foot { margin: 0; } .foot { padding: 10px 8px; border-top: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); } .day { display: grid; gap: var(--sp-3); min-width: 0; position: sticky; top: var(--sp-5); } .bar h1 { flex: 1; min-width: 0; } .count { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  #back { display: none; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: var(--sp-3) var(--sp-3) var(--sp-6); } .wrap.is-day .find, .wrap:not(.is-day) .day { display: none; } #back { display: inline-flex; justify-self: start; } .find .ui-kbd { display: none; } .bar { flex-wrap: wrap; } .bar h1 { flex: 1 1 100%; } .count { flex: 1; } .find .ui-segment { justify-self: stretch; } .find .ui-segment button { flex: 1; padding-inline: 6px; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="wrap">
+  <section class="find" aria-labelledby="find-l"><h2 class="ui-sr" id="find-l">Find an event</h2>
+    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Find an event, person or place" aria-label="Find an event, person or place" data-ui-key="/" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="res"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button><kbd class="ui-kbd">/</kbd></div>
+    <span class="ui-segment" role="group" aria-label="Look in" id="in"><button type="button" data-value="all" aria-pressed="true">All</button><button type="button" data-value="title" aria-pressed="false">Title</button><button type="button" data-value="who" aria-pressed="false">Person</button><button type="button" data-value="where" aria-pressed="false">Place</button></span>
+    <div><div class="ui-listbox res" id="res" role="listbox" aria-label="Events found"></div><div id="none" class="none" hidden></div><p class="foot" id="foot"></p></div></section>
+  <section class="day" aria-label="Calendar"><button class="ui-btn" type="button" id="back"><i data-ui-icon="arrow-left"></i><span></span></button>
+    <header class="bar"><h1 id="title" aria-live="polite"></h1><span class="count" id="count"></span><span class="ui-btn-group" role="group" aria-label="Events found" id="step"><button class="ui-btn ui-btn--icon" data-go="-1" aria-label="Event before"><i data-ui-icon="chevron-up"></i></button><button class="ui-btn ui-btn--icon" data-go="1" aria-label="Next event"><i data-ui-icon="chevron-down"></i></button></span><button class="ui-btn" id="today">Today</button></header>
+    <div id="g"></div></section>
+</main>
+<script>
+{
+  /* ---- the same small calendar in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], D = ui.date, esc = ui.escape;
+  const NOW = 10 * 60 + 40, TODAY = '2026-12-28';
+  const hm = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}${m % 60 ? `:${String(m % 60).padStart(2, '0')}` : ''}`, half = (m) => (m % 1440 < 720 ? 'am' : 'pm'), at = (m) => `${hm(m)} ${half(m)}`;
+  const span = (a, b) => (half(a) === half(b) ? `${hm(a)} – ${at(b)}` : `${at(a)} – ${at(b)}`);
+  const dayName = (d, long) => { const x = D.fromIso(d), n = D.DAYS[x.getDay()]; return `${long ? n : n.slice(0, 3)} ${x.getDate()} ${long ? D.MONTHS[x.getMonth()] : D.MONTHS[x.getMonth()].slice(0, 3)}`; };
+  const KIND = { meet: 'Meetings', job: 'Client work', away: 'Time off' };
+  /* id, day, from, to, title, kind, answer, people, place, notes, repeats */
+  const PR = 'Priya Raghunathan', MO = 'Malik Osei', RM = 'Rosa Marchetti', DA = 'Dele Adeyemi', JW = 'Joanna Whitcombe-Harrington';
+  let EV = [
+    ['kick', '2026-09-08', 600, 690, 'Kick-off, library shelves for Bellbird Primary School', 'job', 'yes', [PR, MO], '22 Bell Street, Preston'], ['rosa1', '2026-09-24', 750, 810, 'Lunch with Rosa', 'meet', 'yes', [RM], 'Corner Cafe'], ['des1', '2026-10-07', 810, 900, 'Colour samples', 'job', 'yes', [PR, JW], 'Meeting room 1'],
+    ['okaf', '2026-10-20', 660, 720, 'Supplier call, Okafor and Daughters', 'job', 'yes', [MO], 'Video call', 'Price list for oak and birch.'], ['rev0', '2026-11-12', 600, 690, 'Project review with Bellbird Primary School', 'job', 'yes', [PR, MO], 'Video call', 'Shelves arrive in week 50.'], ['one', '2026-11-26', 900, 945, 'Priya, one to one', 'meet', 'yes', [PR], 'My desk'],
+    ['fit', '2026-12-10', 540, 660, 'Fitting at Shearwater Clinic', 'job', 'yes', [RM], '14 Alma Road, St Kilda'], ['xmas', '2026-12-18', 720, 900, 'Team lunch', 'meet', 'yes', [PR, MO, DA, JW], 'Corner Cafe'],
+    ['team', '2026-12-28', 540, 570, 'Team meeting', 'meet', 'yes', [MO, PR, DA], 'Meeting room 2', '', 'Every Monday, 12 more dates'], ['site', '2026-12-28', 660, 750, 'Site visit, Shearwater Clinic', 'job', 'yes', [RM], '14 Alma Road, St Kilda', 'Bring the floor plan and the sample board.'], ['inv', '2026-12-28', 840, 885, 'Invoice review', 'meet', 'yes', [], 'My desk'],
+    ['rev', '2026-12-29', 600, 690, 'Project review with Bellbird Primary School', 'job', 'wait', [PR, MO, JW], 'Video call', 'The delivery date for the library shelves, and two change requests.'], ['lunch', '2026-12-29', 750, 810, 'Lunch with Rosa', 'meet', 'yes', [RM], 'Corner Cafe'], ['bud', '2026-12-29', 870, 960, 'Budget planning 2027', 'meet', 'yes', [MO, PR], 'Meeting room 1'],
+    ['int', '2026-12-30', 570, 630, 'Private', 'meet', 'yes', [], ''], ['sup', '2026-12-30', 660, 720, 'Supplier call, Okafor and Daughters', 'job', 'off', [MO], 'Video call'], ['des', '2026-12-30', 810, 900, 'Design review', 'job', 'maybe', [PR, JW], 'Video call', '', 'Every second Wednesday, 6 more dates'], ['stock', '2026-12-31', 540, 690, 'Stocktake', 'job', 'yes', [DA, MO], 'Warehouse'], ['call', '2026-12-31', 780, 810, 'Call with the bank', 'meet', 'yes', [], 'Phone'],
+    ['hand', '2027-01-21', 600, 720, 'Handover, Bellbird Primary School', 'job', 'yes', [PR, RM], '22 Bell Street, Preston'], ['fair', '2027-02-10', 540, 1020, 'Furniture fair', 'job', 'maybe', [JW], 'Exhibition Centre, hall 4'], ['year', '2027-03-04', 840, 930, 'Yearly talk with Priya', 'meet', 'yes', [PR], 'Meeting room 1']
+  ].map(([id, d, a, b, t, k, st, who, where, note = '', rep]) => ({ id, d, a, b, t, k, st, who, where, note, rep, priv: id === 'int' }));
+  const ev = (id) => EV.find((e) => e.id === id);
+  const STATE = { wait: 'waiting for your answer', maybe: 'you answered maybe', no: 'you declined', off: 'cancelled' };
+  /** The class names of a block from its length, its width and its state. */
+  const look = (e, px, wide) => `e is-${e.k} ${e.st !== 'yes' ? `is-${e.st}` : ''} ${px < 20 ? 'is-short is-thin' : px < 40 ? 'is-short' : ''} ${wide < 70 ? 'is-narrow' : ''}`;
+  const says = (e) => `${e.t}, ${dayName(e.d, true)}, ${span(e.a, e.b)}${STATE[e.st] ? `, ${STATE[e.st]}` : ''}${e.rep ? ', repeats' : ''}`;
+  const inside = (e, px, narrow) => `<b style="--l:${Math.max(1, Math.floor((px - 26) / 17))}">${e.priv ? ui.icon('lock', 'sm') : ''}${esc(e.t)}</b><time>${e.rep && !narrow ? ui.icon('refresh', 'sm') : ''}${px < 40 ? at(e.a) : span(e.a, e.b)}</time>`;
+  /** Events that touch share the width of the day. */
+  function lanes(list) {
+    const out = new Map(); let group = [], end = -1;
+    const close = () => { const n = Math.max(1, ...group.map((g) => g.lane + 1)); group.forEach((g) => out.set(g.e.id, [g.lane / n, 1 / n])); group = []; };
+    for (const e of [...list].sort((x, y) => x.a - y.a || y.b - x.b)) {
+      if (e.a >= end) { close(); end = -1; }
+      let lane = 0; while (group.some((g) => g.lane === lane && g.e.b > e.a)) lane++;
+      group.push({ e, lane }); end = Math.max(end, e.b);
+    }
+    close(); return out;
+  }
+  function drawGrid(el, days, { from = 8, to = 17, hour = 56, tab } = {}) {
+    Object.assign(el.dataset, { from, hour }); el.className = 'g'; el.style.cssText = `--n:${days.length};--hours:${to - from};--hour:${hour}px`;
+    const keep = document.activeElement?.closest?.('.e')?.dataset.e;
+    el.innerHTML = `<div class="g__hd"></div>${days.map((d) => `<div class="g__hd"${d === TODAY ? ' aria-current="date"' : ''}>${D.DAYS[D.fromIso(d).getDay()].slice(0, 3)} <b>${D.fromIso(d).getDate()}</b></div>`).join('')}
+      <div class="g__gut" aria-hidden="true">${Array.from({ length: to - from - 1 }, (_, i) => `<span style="top:${(i + 1) * hour}px">${at((from + i + 1) * 60)}</span>`).join('')}</div>
+      ${days.map((d) => { const list = EV.filter((e) => e.d === d).sort((x, y) => x.a - y.a), l = lanes(list);
+        return `<div class="g__col" data-d="${d}" role="group" aria-label="${dayName(d, true)}">${d === '2027-01-01' ? '<div class="g__shut">New Year’s Day<br>Office closed</div>' : ''}${list.map((e) => { const px = (e.b - e.a) / 60 * hour - 2, [x, w] = l.get(e.id);
+          return `<button type="button" class="${look(e, px, w * 160)}" data-e="${e.id}" tabindex="-1" aria-label="${esc(says(e))}" style="top:${(e.a / 60 - from) * hour}px;height:${px}px;left:${x * 100}%;width:calc(${w * 100}% - 6px)">${inside(e, px, w < 1)}</button>`; }).join('')}${d === TODAY ? `<div class="g__now" style="top:${(NOW / 60 - from) * hour}px"></div>` : ''}</div>`; }).join('')}`;
+    const all = $$('.e', el), first = all.find((b) => b.dataset.e === (tab ?? keep)) ?? all[0]; if (first) first.tabIndex = 0;
+    if (keep) $(`[data-e="${keep}"]`, el)?.focus({ preventScroll: true });
+  }
+  /** Arrow keys between events: up and down in a day, left and right to the nearest one in the next day that has any. */
+  function walk(el, key) {
+    const b = document.activeElement.closest('.e'); if (!b || !el.contains(b)) return null;
+    const col = b.closest('.g__col'), list = $$('.e', col), i = list.indexOf(b); let to;
+    if (key === 'ArrowDown') to = list[i + 1]; if (key === 'ArrowUp') to = list[i - 1];
+    if (key === 'ArrowRight' || key === 'ArrowLeft') { let c = col; do c = key === 'ArrowRight' ? c.nextElementSibling : c.previousElementSibling; while (c && !$('.e', c)); if (c) to = $$('.e', c).sort((x, y) => Math.abs(x.offsetTop - b.offsetTop) - Math.abs(y.offsetTop - b.offsetTop))[0]; }
+    if (!to) return null; $$('.e', el).forEach((x) => { x.tabIndex = x === to ? 0 : -1; }); to.focus(); return to.dataset.e;
+  }
+  const q = $('#q'), res = $('#res'), g = $('#g'), wrap = $('#wrap'), many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  let where = 'all', hits = [], cur = null, first = TODAY, recent = ['shearwater', 'bank'];
+  /* What a word is found in, best place first. A private event is found by nobody's word: it shows only that time is taken */
+  const parts = (e) => (e.priv ? [] : [['title', e.t], ['who', e.who.join(', ')], ['where', e.where], ['note', e.note]].filter((p) => where === 'all' || p[0] === where));
+  const words = (t) => t.trim().toLowerCase().split(/\s+/).filter(Boolean), has = (t, w) => t.toLowerCase().split(/[\s,-]+/).some((x) => x.startsWith(w));
+  const match = (e, ws) => ws.every((w) => parts(e).some((p) => has(p[1], w)));
+  const why = (e, ws) => { const p = parts(e).filter((x) => x[0] !== 'title' && ws.some((w) => has(x[1], w)))[0]; const names = (l) => { const f = l.filter((n) => ws.some((w) => has(n, w))), r = l.length - f.length; return `with ${ui.mark(f.join(', '), q.value)}${r ? `, +${r}` : ''}`; }; return !p ? (e.where ? esc(e.where) : '') : p[0] === 'who' ? names(e.who) : ui.mark(p[1], q.value); };
+  const row = (e, ws) => { const x = D.fromIso(e.d), y = x.getFullYear() !== 2026 || e.d < '2026-07' ? ` ${x.getFullYear()}` : ''; return `<div class="ui-option hit" role="option" id="h-${e.id}" data-id="${e.id}" aria-selected="${cur === e.id}"><span class="hit__d"><b>${x.getDate()} ${D.MONTHS[x.getMonth()].slice(0, 3)}</b><small>${e.d === TODAY ? 'Today' : D.DAYS[x.getDay()].slice(0, 3)}${y}</small></span><span class="hit__t"><span class="${e.st === 'off' ? 'is-off' : ''}">${ui.mark(e.t, where === 'all' || where === 'title' ? q.value : '')}</span><small>${e.st === 'off' ? 'Cancelled, ' : ''}${span(e.a, e.b)}${why(e, ws) ? `, ${why(e, ws)}` : ''}</small>${e.rep ? `<small>${e.rep}</small>` : ''}</span></div>`; };
+  const nav = ui.listbox(q, res, { first: false, pick(o) { if (o.dataset.word) { ui.write(q, o.dataset.word); search(); q.focus(); } else jump(o.dataset.id, true); } });
+  const later = (e) => e.d > TODAY || (e.d === TODAY && e.b > NOW);
+  function search() { const ws = words(q.value), none = $('#none');
+    if (!ws.length) { hits = []; cur = null; none.hidden = true; res.hidden = false; $('#in').hidden = true; $('#foot').textContent = 'Finds words in titles, people, places and notes.'; res.innerHTML = `<div class="grp">Searched before</div>${recent.map((w) => `<div class="ui-option" role="option" data-word="${w}">${ui.icon('clock')}<span class="ui-option__text">${w}</span></div>`).join('')}<div class="grp">People you meet most</div>${[PR, MO, RM].map((p) => `<div class="ui-option" role="option" data-word="${p}">${ui.icon('user')}<span class="ui-option__text">${p}</span></div>`).join('')}`; nav.refresh(); step(); return; }
+    $('#in').hidden = false; const found = EV.filter((e) => match(e, ws)), next = found.filter(later).sort((a, b) => (a.d + a.a / 1e4 < b.d + b.a / 1e4 ? -1 : 1) || 0), past = found.filter((e) => !later(e)).reverse();
+    next.sort((a, b) => a.d.localeCompare(b.d) || a.a - b.a); past.sort((a, b) => b.d.localeCompare(a.d) || b.a - a.a); hits = [...next, ...past]; if (!hits.some((e) => e.id === cur)) cur = null;
+    res.innerHTML = [['Coming', next, 'next one first'], ['Past', past, 'latest first']].filter((x) => x[1].length).map(([n, l, o]) => `<div class="grp">${n}, ${l.length}<span>${o}</span></div>${l.map((e) => row(e, ws)).join('')}`).join('');
+    res.hidden = !hits.length; none.hidden = !!hits.length; $('#foot').textContent = hits.length ? 'All events since July 2026.' : ''; if (!hits.length) { const n = where === 'all' ? 0 : EV.filter((e) => { const w = where; where = 'all'; const m = match(e, ws); where = w; return m; }).length; none.innerHTML = `<p><b>No event with “${esc(q.value.trim())}”${where === 'all' ? '' : ` as ${{ title: 'title', who: 'person', where: 'place' }[where]}`}</b><br><span class="ui-muted">${n ? `${many(n, 'event')} if you look everywhere.` : 'We looked at titles, people, places and notes since July 2026.'}</span></p><button class="ui-btn" type="button" id="wide">${n ? 'Look everywhere' : 'Look in older years too'}</button>`; }
+    nav.refresh(); step(); ui.say(hits.length ? `${many(hits.length, 'event')} found` : 'No event found'); }
+  function step() { const i = hits.findIndex((e) => e.id === cur), on = i >= 0; $('#step').hidden = $('#count').hidden = !on; $('#count').textContent = on ? `${i + 1} of ${hits.length} found` : ''; $$('[data-go]').forEach((b) => b.setAttribute('aria-disabled', b.dataset.go < 0 ? i <= 0 : i === hits.length - 1)); $('#back span').textContent = hits.length ? `Back to ${many(hits.length, 'event')}` : 'Back to search'; }
+  /* The day of the event and the days after it. Its block is framed and rolled into view */
+  function draw() { const n = innerWidth < 640 ? 1 : innerWidth < 1100 ? 2 : 3, days = Array.from({ length: n }, (_, i) => D.iso(D.addDays(D.fromIso(first), i))); drawGrid(g, days, { hour: 56, tab: cur ?? undefined }); const x = D.fromIso(first); $('#title').textContent = `${dayName(first, true)} ${x.getFullYear()}`; const b = cur && $(`[data-e="${cur}"].e`, g); if (b) b.classList.add('is-on'); return b; }
+  function jump(id, list) { const e = ev(id); cur = id; first = e.d; $$('.hit', res).forEach((o) => o.setAttribute('aria-selected', o.dataset.id === id)); wrap.classList.add('is-day'); step(); const b = draw(); b?.scrollIntoView({ block: 'nearest' }); const w = q.value.trim().toLowerCase(); if (w) recent = [w, ...recent.filter((x) => x !== w)].slice(0, 3); if (innerWidth <= 900 && list) b?.focus(); ui.say(`${e.t}, ${dayName(e.d, true)}`); }
+  q.addEventListener('input', search); q.addEventListener('keydown', (e) => { if (e.key === 'Escape' && q.value) { e.preventDefault(); ui.write(q, ''); search(); } });
+  $('#in').addEventListener('ui:change', (e) => { where = e.detail.value; search(); });
+  $('#none').addEventListener('click', (e) => { if (e.target.id !== 'wide') return; if (where !== 'all') $('#in [data-value="all"]').click(); else { e.target.setAttribute('aria-busy', 'true'); setTimeout(() => { $('#none').innerHTML = `<p><b>Nothing since January 2019 either</b><br><span class="ui-muted">Try one word less, or the name of a person who was there.</span></p>`; }, 900); } q.focus(); });
+  $('#step').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (!b || b.getAttribute('aria-disabled') === 'true') return; const i = hits.findIndex((x) => x.id === cur); jump(hits[i + +b.dataset.go].id); });
+  $('#today').onclick = () => { first = TODAY; cur = null; $$('.hit', res).forEach((o) => o.setAttribute('aria-selected', 'false')); step(); draw(); };
+  $('#back').onclick = () => { wrap.classList.remove('is-day'); const o = $(`#h-${cur}`); o?.scrollIntoView({ block: 'center' }); q.focus({ preventScroll: true }); };
+  g.addEventListener('click', (e) => { const b = e.target.closest('.e'); if (b) ui.toast(`${ev(b.dataset.e).t}: the details open beside it`); }); g.addEventListener('keydown', (e) => { if (e.key.startsWith('Arrow') && walk(g, e.key)) e.preventDefault(); });
+  let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; draw(); } });
+  const S = ui.state ?? 'default'; q.value = { 'nothing-typed': '', 'nothing-found': 'dentist', 'by-place': 'corner' }[S] ?? 'priya'; if (S === 'by-place') { where = 'where'; $$('#in button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'where')); }
+  search(); draw(); if (S === 'jumped') jump('rev0'); $('.ui-control [data-ui-clear]').hidden = !q.value;
+}
+</script>
+</body>
+</html>

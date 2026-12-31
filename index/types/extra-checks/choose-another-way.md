@@ -3,7 +3,7 @@
 
 A list of every way to sign in, with what you need and how long each takes.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md
 Rebuild it with the product's own components. 
 
 - Best for: Everybody with more than one method, and the day the phone is gone

@@ -3,8 +3,8 @@
 
 Get every order packed, sent and settled on time, and notice the few that need a decision.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: order-handling/change-the-state-in-the-list, order-handling/look-in-without-leaving-the-list, order-handling/change-goods-after-the-sale.
-10 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: order management, OMS, fulfilment, fulfillment, order fulfilment, orders admin, order dashboard, pick and pack, pick, pack and ship, dispatch, shipping labels, packing station, picking list, wave picking, click and collect, warehouse packing, order queue, order fulfilment queue, pick list, cut-off time, packing slip, expandable order row, order preview, quick view of an order, change order status, bulk status change, order status dropdown, edit order, add product to an order, change an order after payment, row details, mark as shipped in bulk, supplementary invoice, order amendment.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: order-handling/change-the-state-in-the-list, order-handling/look-in-without-leaving-the-list, order-handling/change-goods-after-the-sale, order-handling/take-the-reserved-money.
+11 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: order management, OMS, fulfilment, fulfillment, order fulfilment, orders admin, order dashboard, pick and pack, pick, pack and ship, dispatch, shipping labels, packing station, picking list, wave picking, click and collect, warehouse packing, order queue, order fulfilment queue, pick list, cut-off time, packing slip, expandable order row, order preview, quick view of an order, change order status, bulk status change, order status dropdown, edit order, add product to an order, change an order after payment, row details, mark as shipped in bulk, supplementary invoice, order amendment, capture payment, manual capture, authorise and capture, authorize and capture, authorised payments, partial capture, card hold, void authorisation.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people look into many orders just to answer a question: **Order list with expandable rows** (`look-in-without-leaving-the-list`). Items, address and payment open under the row, and the list stays where it was.
 - If orders go back and forth between your own statuses: **Order list with a status menu** (`change-the-state-in-the-list`). Every status is in the menu of the row, and ticked orders change together.
 - If customers add or drop items after paying, and each sale has an invoice: **Edit order with invoice choice** (`change-goods-after-the-sale`). It shows which papers and which sum come out before you save.
+- If cards are only reserved at checkout and charged when you send: **Card holds to capture** (`take-the-reserved-money`). It shows which hold ends first, and takes all of it, a part or nothing.
 
 ## Compare
 
@@ -34,6 +35,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Bulk shipping labels | A chosen batch | Buying labels in one go | 20 to 250 per batch | Product weights, courier account | Works, better at a desk | High: courier errors |
 | Batch picking list | 10 to 30 orders together | Less walking | 30 or more | Shelf codes, cart with boxes | Made for it | Medium |
 | Packing queue with cut-off line | Today's packing queue | Knowing who misses the van | 20 to 150 | Time per order, pick-up time | Good | Medium: a fair estimate |
+| Card holds to capture | Orders with a card hold | Charging when it is sent | 5 to 100 | A payment provider with holds | Good, one card each | Medium: refusals and ends |
 
 ## Options
 
@@ -87,6 +89,11 @@ Fetch items for 20 orders in one walk; the screen says which box gets how many. 
 New idea, not seen in a product yet. A line in the packing queue shows which orders will still make today's van. Best for: Small teams with a fixed collection time and more orders on busy days than they can always pack. Avoid when: The courier comes several times a day, or orders take very different times to pack: the line would jump about. In the test: The only one that answers the question everybody has at noon. The line needs no explanation.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/courier-cut-off-line.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/courier-cut-off-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/courier-cut-off-line-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/courier-cut-off-line.html)
 
+### 11. Card holds to capture (`take-the-reserved-money`)
+
+Money reserved on cards, sorted by when the hold ends, to take in full, in part or not at all. Best for: Shops that charge when the parcel leaves: made to order, back orders, goods that may turn out missing. Avoid when: The card is charged at checkout. Then there is nothing to take later.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/take-the-reserved-money.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/take-the-reserved-money.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/take-the-reserved-money-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/take-the-reserved-money.html)
+
 ## Pitfalls
 
 - One status for everything. Payment, parcels and returns change on their own, so an order can be paid, half sent and part refunded.
@@ -101,6 +108,7 @@ New idea, not seen in a product yet. A line in the packing queue shows which ord
 - An email to the customer that nobody knew would go out. Say it beside the button.
 - Undo that is gone after a few seconds and nothing behind it. A parcel ticked off by mistake is noticed minutes later, so a sent order needs its own way back.
 - A changed order without a word about the invoice. Say which paper changes, before saving.
+- Money that is only reserved shown as paid. The hold ends after some days, so show until when.
 
 ## Test results
 

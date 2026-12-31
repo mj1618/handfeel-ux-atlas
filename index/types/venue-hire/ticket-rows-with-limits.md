@@ -3,7 +3,7 @@
 
 One row for each kind of ticket with price, number and sale dates. Open a row to change it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Talks, dinners, classes and fairs with two to six kinds of ticket.
@@ -77,5 +77,5 @@ A row is two lines: name and price, then dates and sold. The open form takes the
 - [Early bird price levels that open in turn](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/price-levels-in-turn.md): Early bird, standard, last chance: when one is sold out or over, the next opens by itself.
 - [Seat plan with price colours](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/seat-plan-with-prices.md): Choose a price and paint seats or whole rows with it. The income adds up beside it.
 - [Ticket types with quantity buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers/rows-with-counters.md) in Ticket type and quantity pickers: One row for each kind: who it is for, the price, and minus and plus. The total follows.
-- [Create an event in steps, with a preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/event-setup-steps.md) in Classes and guest lists: Four short steps: event, tickets, questions, publish. The public page grows beside them.
+- [Create an event in steps, with a preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/event-setup-steps.md) in Classes, guest lists and helpers: Four short steps: event, tickets, questions, publish. The public page grows beside them.
 - Alternative to [Event sales dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-reports/event-sales-dashboard.md) in Booking and ticket sales reports: Tickets sold in large, a line towards the event day beside last year’s, and seats left by ticket.

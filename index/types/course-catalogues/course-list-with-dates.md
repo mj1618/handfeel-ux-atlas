@@ -73,7 +73,7 @@ Each row is a small card: course and price on top, then time and start, then lev
 ## Also consider
 
 - [Week timetable](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues/week-timetable.md): Monday to Saturday side by side, morning to evening. Press a class for teacher and price.
-- [Class timetable with Book buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/class-timetable.md) in Classes and guest lists: A week of days on top, the classes of one day below, each with places left and one button.
+- [Class timetable with Book buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/class-timetable.md) in Classes, guest lists and helpers: A week of days on top, the classes of one day below, each with places left and one button.
 - [Course page with start dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-sales-pages/choose-a-start-date.md) in Course sales pages: Choose a group by day and time, see its six dates and the places left, then join it.
 - Alternative to [Course cards with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues/course-cards-with-filters.md): Cards with the next class and the price. Tick subject, level and time to narrow them.
 - Alternative to [Timetable with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/timetable-with-filters.md) in Public timetables: All classes of the next seven days as a list. Narrow it by kind, teacher or time of day.

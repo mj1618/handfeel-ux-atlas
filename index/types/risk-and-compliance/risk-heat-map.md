@@ -75,5 +75,6 @@ The map takes the full width with cells of about 58 px, only Rare and Almost cer
 ## Also consider
 
 - [Risk register with a matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance/risk-register.md): A table of risks, the biggest first, with a small chance and harm matrix that filters it.
-- [Heat maps, scatter plots and histograms](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md): See when it is busy, how values are spread, and which things do not fit the rest.
+- [Heat maps, scatter plots, histograms and risk matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts.md): See when it is busy, how values are spread, and which things do not fit the rest.
 - [Status updates rolled up](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-portfolios/status-updates-rollup.md) in Project portfolios: The leads’ own words on one page: what needs your decision first, what is fine in one line.
+- Alternative to [Risk matrix with drag to move](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/risk-matrix.md) in Heat maps, scatter plots, histograms and risk matrix: Named risks stand on a grid of how likely and how bad; drag one and see where it stood before.

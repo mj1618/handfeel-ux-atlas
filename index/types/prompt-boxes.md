@@ -3,8 +3,8 @@
 
 Let someone ask an AI for something, with what it needs to know, and stay in charge.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: prompt-boxes/model-picker.
-9 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: AI input, prompt input, chat composer, chat input, ask AI, assistant input, AI message box, prompt field, context chips, prompt starters, voice input, dictation, clarifying questions, ask user question, model picker, model selector, model switcher, LLM selector, reasoning effort, thinking level, auto mode.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: prompt-boxes/model-picker, prompt-boxes/ask-about-a-photo.
+10 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: AI input, prompt input, chat composer, chat input, ask AI, assistant input, AI message box, prompt field, context chips, prompt starters, voice input, dictation, clarifying questions, ask user question, model picker, model selector, model switcher, LLM selector, reasoning effort, thinking level, auto mode, image question, ask about an image, photo search, vision chat, AI vision, picture question, bounding boxes, circle to search.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one request runs for a minute or longer: **Interrupt and redirect** (`steer-while-it-works`). A forgotten detail can be added without losing the finished part.
 - If questions are about figures, and a wrong period or tax basis would go unnoticed: **Prompt with visible assumptions** (`shows-its-assumptions`). What was not said is shown before the answer. It was the only option that asked which of two customers was meant.
 - If people ask on a phone, away from a desk: **Voice input** (`talk-to-it`). Long requests need no typing, and a misheard name is caught before sending.
+- If people stand in front of something they cannot name or describe: **Ask about a photo** (`ask-about-a-photo`). They press the spot in a photo, and the answer marks what it means.
 
 ## Compare
 
@@ -29,6 +30,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Prompt suggestions | The suggestion | A full request to change | Strong: requests to pick | Stop, then ask again | Very good: little typing | Low, plus good examples |
 | Prompt with attached context | You, item by item | Every item and its size | Search for things to add | Stop, then ask again | Fine up to three items | High: search, sizes, limits |
 | Model picker | You, in words | Which model answers | Says what each is for | Stop, then ask again | Good, menu in a sheet | Medium: choosing well automatically |
+| Ask about a photo | You, with a photo | The photo and your ring | Press the spot, no words needed | Photo stays, one line | Very good: camera in hand | High: places found in photos |
 | Interrupt and redirect | You, while it runs | What is waiting to be read | Progress shows what is happening | Change course, stop, carry on | Box stays under the list | High: work in small steps |
 | Voice input | You, by voice | The words it heard | None | Stop, then ask again | Best here | Medium: permission, errors, checking |
 | Prompt with visible assumptions | It fills the gaps | How it read you | Shows what can be set | Stop, then ask again | Fine, but tall | High: reading questions reliably |
@@ -65,17 +67,22 @@ Type @ to add customers, reports or files to the question, and see how much stil
 A small menu in the box: Automatic, Fast, Balanced or Thorough, each with what it is good for. Best for: General assistants where people ask both quick and hard questions, and cost or waiting differs. Avoid when: One model does it all, or people cannot tell the difference: choose for them and leave it out.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/model-picker.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/previews/model-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/previews/model-picker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/model-picker.html)
 
-### 7. Interrupt and redirect (`steer-while-it-works`)
+### 7. Ask about a photo (`ask-about-a-photo`)
+
+Take or drop a photo, press the spot you mean and ask. The answer marks its places in the photo. Best for: Things that are hard to name: damage, parts, shelves, plants, labels, error lights. Avoid when: The photo is only sent along, such as a receipt. A normal attachment in the box is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/ask-about-a-photo.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/previews/ask-about-a-photo.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/previews/ask-about-a-photo-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/ask-about-a-photo.html)
+
+### 8. Interrupt and redirect (`steer-while-it-works`)
 
 Type while it works to change what comes next, or stop it and keep what is done. Best for: Work of one minute or more, in steps whose results are useful one by one. Avoid when: Answers of a few seconds, or a step that cannot be changed once it has begun. In the test: Correcting work that has already begun feels safe: you see when it was read and what it changed.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/steer-while-it-works.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/previews/steer-while-it-works.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/previews/steer-while-it-works-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/steer-while-it-works.html)
 
-### 8. Voice input (`talk-to-it`)
+### 9. Voice input (`talk-to-it`)
 
 Press Speak, see your words appear, fix the doubtful one, then send. Best for: Phones, field work, busy hands, and long requests that are tiring to type. Avoid when: Open offices, private subjects, and codes or numbers that must be exact. In the test: Good for a long sentence. The check of the doubtful name is what makes it safe to use.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/talk-to-it.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/previews/talk-to-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/previews/talk-to-it-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/talk-to-it.html)
 
-### 9. Prompt with visible assumptions (`shows-its-assumptions`)
+### 10. Prompt with visible assumptions (`shows-its-assumptions`)
 
 New idea, not seen in a product yet. While you type, it lists what it will use, marks what it assumed, and lets you change it. Best for: Questions about figures and letters to customers, where period, basis or a mistaken name changes the result. Avoid when: Open writing and chat, where nothing can be set. In the test: You see how you were understood before it answers. The idea held up on names as well as on figures.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/shows-its-assumptions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/previews/shows-its-assumptions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/previews/shows-its-assumptions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-boxes/shows-its-assumptions.html)
@@ -99,6 +106,7 @@ New idea, not seen in a product yet. While you type, it lists what it will use, 
 - Asking what could be looked up, or asking every time: people stop reading and press the way past it
 - Questions as text in the chat, which people must remember and answer in prose
 - A list of model names and version numbers without a word on what each is good for
+- A small mark with a sure tone. Make frames roomy, and say when a part of the photo cannot be read
 
 ## Test results
 
@@ -133,6 +141,6 @@ Goals:
 
 ## Often used with it
 
-[AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md), [Agents at work](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Writing and filling-in help](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md), [AI product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen.md), [AI settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md), [AI warnings and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md), [Speaking instead of typing](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields.md)
+[AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md), [Agents at work](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md), [AI shopping and picture search](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-shopping.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Writing and filling-in help](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md), [AI product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen.md), [AI settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md), [AI warnings and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md), [Speaking instead of typing](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=prompt-boxes. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.json

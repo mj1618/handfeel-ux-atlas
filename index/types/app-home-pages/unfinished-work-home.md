@@ -3,7 +3,7 @@
 
 Lists what you started and never finished, and what each thing still needs.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Recent lists show what was opened and task lists show what has a date. A quote written and never sent is in neither, and its writer thinks it went out. Existing pages keep one kind: Asana shows comments that were not sent, Slack keeps unsent messages under Drafts & sent, Moonpig shows card designs, Singpass shows app drafts. We found none that gathers all kinds and names the missing step. It fails if every abandoned try is listed, so old ones fold away.

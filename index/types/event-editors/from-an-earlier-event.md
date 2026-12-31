@@ -79,7 +79,7 @@ The list stands under the title with full-width rows, with the last date on its 
 
 ## Also consider
 
-- [Copy last year’s event](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/copy-past-event.md) in Classes and guest lists: Last time beside this time: choose the new date, check the prices and the old dates in the text.
+- [Copy last year’s event](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/copy-past-event.md) in Classes, guest lists and helpers: Last time beside this time: choose the new date, check the prices and the old dates in the text.
 - [Recurrence editor with date preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/repeats-as-dates.md): Set how often it repeats and see every real date beside it. Fix the odd one right there.
 - [Full event form](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/full-event-form.md): One page with every field: title, time, repeat, place and notes, with the people beside it.
 - [Natural language quick add](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/type-a-sentence.md): Type “Lunch with Priya tomorrow 12:30” and watch it turn into an event below.

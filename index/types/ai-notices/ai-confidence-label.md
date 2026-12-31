@@ -3,7 +3,7 @@
 
 A word such as Sure, Check or Guess on each value. Press it to see why and to fix it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Values read from documents, matches, forecasts and sorted emails.
@@ -83,3 +83,4 @@ Field name above the value, label at the right with a 40 px target. The reason c
 - [AI field suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/drafts-in-the-fields.md) in Writing and filling-in help: Empty fields get a suggested answer with its source; accept them one by one or all at once.
 - [Answer with citations](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
 - Alternative to [AI disclaimer](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/ai-disclaimer.md): A short line that says the AI can be wrong, and best of all names what to check.
+- Alternative to [Automatic decision explained](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/decision-explained.md): Tells a person why a computer decided so, what would change it, and how to ask a human.

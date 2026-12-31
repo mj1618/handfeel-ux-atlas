@@ -92,7 +92,7 @@ Three days at a time with the same rows, 44 px buttons and arrows. Hour labels s
 - [Arrival window picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/arrival-windows.md): Pick a two-hour window for a visit or delivery, with the price of each one.
 - [Week time grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/week-with-hours.md) in Calendars: Days side by side, hours down the side; draw a box to add an event.
 - Alternative to [Booking calendar on the home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/booking-first-page.md) in Small business website pages: The next free times are on the first screen. Press one, add name and mobile, done.
-- Alternative to [Book several classes with a class pack](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/class-pack-credits.md) in Classes and guest lists: Credits left as a bar on top. Tick the classes you want and book them together.
+- Alternative to [Book several classes with a class pack](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/class-pack-credits.md) in Classes, guest lists and helpers: Credits left as a bar on top. Tick the classes you want and book them together.
 - Alternative to [Time with time zone](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/time-and-place.md) in Date and time fields: One row per person with their city and local time; change one and the other follows.
 
 ## Tested by agents, not by people

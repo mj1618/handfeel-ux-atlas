@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask about a photo</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the prompt box: the same in every option of this type ---- */
+  body { background: var(--surface); } h1, h2, p { margin: 0; }
+  .pb { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px; border: 1px solid var(--line-field); border-radius: 14px; background: var(--surface); cursor: text; }
+  .pb:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .pb.is-over { outline: 2px dashed var(--accent); outline-offset: -1px; border-color: transparent; background: var(--wash-accent); }
+  .pb__text { position: relative; }
+  .pb__in, .pb__back { display: block; box-sizing: border-box; width: 100%; margin: 0; padding: 2px 6px; border: 0; font: inherit; font-size: var(--fs-16); line-height: 26px; letter-spacing: normal; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .pb__in { position: relative; min-height: var(--min, 56px); max-height: 212px; resize: none; outline: 0; background: none; color: var(--text); overflow-y: hidden; scrollbar-width: thin; }
+  .pb__in::placeholder { color: var(--text-muted); opacity: 1; }
+  .pb__back { position: absolute; inset: 0; overflow: hidden; color: transparent; pointer-events: none; } .pb__back mark { padding: 3px 0; font-weight: inherit; text-decoration: none; box-shadow: none; border-radius: 4px; color: transparent; background: color-mix(in oklab, var(--accent) 16%, var(--surface)); }
+  .pb__foot { display: flex; align-items: center; gap: var(--sp-1); min-width: 0; min-height: 32px; } .pb__foot > * { flex: none; }
+  .pb__start, .pb__end { display: flex; align-items: center; gap: var(--sp-1); min-width: 0; } .pb__start { flex: 1 1 auto; } .pb__start .ui-btn--ghost, .pb__end .ui-btn--ghost { color: var(--text-muted); }
+  .pb__count { margin-right: var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .pb__count.is-bad { color: var(--bad); font-weight: var(--fw-medium); }
+  .pb__send.is-stop { width: auto; padding-inline: 12px; }
+  .pb__note { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 20px; margin: 8px 0 0; padding-inline: 4px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .pb__note:empty { display: none; } .pb__note .ui-icon { flex: none; } .pb__note.is-bad { color: var(--bad); } .pb__note.is-warn .ui-icon { color: var(--warn); }
+  .pb__note span { min-width: 0; } .pb__note > .ui-icon + span { max-width: calc(100% - 28px); }
+  .words { border: 0; padding: 2px 0; background: none; font: inherit; color: var(--text); text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; min-height: 24px; text-align: left; } .words + .words { margin-left: 10px; } .words:hover { text-decoration-color: currentColor; }
+  .tray { display: flex; flex-wrap: wrap; gap: 6px; } .tray[hidden] { display: none; }
+  .tray .ui-token { height: 30px; max-width: 100%; gap: 6px; font-weight: var(--fw-regular); } .tray .ui-token > .ui-icon { width: 16px; height: 16px; flex: none; color: var(--text-muted); } .tray .ui-token > button { height: 30px; } .tray .ui-token > span { overflow: hidden; text-overflow: ellipsis; } .tray .ui-token small { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .tray .ui-token--bad :is(small, .ui-icon) { color: var(--bad); }
+  /* ---- this option: the photo stays, the questions and answers stand beside it ---- */
+  .page { max-width: 1120px; margin: 0 auto; padding: 32px 24px; } .page[hidden], .two[hidden] { display: none; }
+  .start { max-width: 640px; margin: 0 auto; display: grid; gap: 16px; } .start .ui-drop { min-height: 220px; align-content: center; justify-content: center; } .start .ui-row { justify-content: center; flex-wrap: wrap; }
+  .two { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .photo { position: sticky; top: 24px; margin: 0; display: grid; gap: 8px; min-width: 0; } .photo figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .photo figcaption .ui-btn { margin-right: -8px; }
+  .pic { position: relative; border-radius: var(--r-lg); overflow: hidden; cursor: crosshair; touch-action: manipulation; } .pic:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; } .pic > svg, .pic > img { display: block; width: 100%; height: auto; }
+  .hit { position: absolute; padding: 0; border: 2px solid var(--surface); border-radius: 10px; background: none; box-shadow: 0 0 0 2px var(--strong); cursor: pointer; font: inherit; } .hit b { position: absolute; left: -2px; top: -2px; min-width: 26px; height: 26px; display: grid; place-items: center; border-radius: 8px 0 8px 0; background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); font-weight: var(--fw-strong); } .hit:hover, .hit.is-on { box-shadow: 0 0 0 4px var(--accent); } .hit.is-on b, .hit:hover b { background: var(--primary); color: var(--on-primary); } .hit:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+  .ring { position: absolute; width: 64px; height: 64px; translate: -50% -50%; border-radius: 50%; border: 3px solid var(--accent); box-shadow: 0 0 0 3px var(--surface), inset 0 0 0 3px var(--surface); pointer-events: none; } .ring.is-aim { border-style: dashed; }
+  .talk { display: grid; gap: 20px; min-width: 0; } .talk .ui-bubble--me { justify-self: end; max-width: 88%; } .talk .ui-bubble--me small { display: block; font-size: var(--fs-13); } .reply { display: grid; gap: 12px; line-height: 24px; min-width: 0; } .reply p { overflow-wrap: anywhere; text-wrap: pretty; } .reply ol { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .say { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 12px; width: 100%; padding: 10px 8px; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; line-height: 22px; color: inherit; text-align: left; cursor: pointer; } .say:hover, .say.is-on { background: var(--wash-accent); } .say i { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 8px; background: var(--strong); color: var(--on-strong); font-style: normal; font-size: var(--fs-13); font-weight: var(--fw-strong); } .say.is-on i, .say:hover i { background: var(--primary); color: var(--on-primary); } .say b { font-weight: var(--fw-strong); } .say span span { display: block; color: var(--text-muted); }
+  .from, .doing { font-size: var(--fs-13); color: var(--text-muted); } .doing { display: flex; align-items: center; gap: 8px; } .side { display: grid; gap: 20px; min-width: 0; } .more { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cam { position: relative; overflow: hidden; border-radius: var(--r-md); background: var(--strong); } .cam svg { display: block; width: 100%; height: auto; scale: 1.12; animation: hand 5s ease-in-out infinite alternate; } @keyframes hand { from { translate: -1.5% 1%; } to { translate: 1.5% -1%; } } @media (prefers-reduced-motion: reduce) { .cam svg { animation: none; } } .shut { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto; display: block; border: 4px solid var(--surface-float); box-shadow: 0 0 0 3px var(--text); background: var(--primary); cursor: pointer; } .shut:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; }
+  @media (max-width: 860px) { .page { padding: 16px 16px 24px; } .two { grid-template-columns: minmax(0, 1fr); gap: 16px; } .photo { top: 0; z-index: 2; background: var(--surface); padding-block: 8px; } .photo .pic { max-width: 440px; width: 100%; margin: 0 auto; } }
+</style>
+</head>
+<body>
+<main class="page">
+<!-- handfeel:component:start -->
+  <div class="start" id="start"><label class="ui-drop"><i data-ui-icon="image"></i><b>Drop a photo here</b><span>or choose one, up to 20 MB. You can also paste it</span><input type="file" accept="image/*" aria-label="Choose a photo"></label><p class="ui-error" id="bad" role="alert" hidden></p><div class="ui-row"><button class="ui-btn ui-btn--lg" type="button" id="cam-go"><i data-ui-icon="mobile"></i>Take a photo</button><button class="ui-btn ui-btn--lg" type="button" id="sample"><i data-ui-icon="image"></i>Use the shelf photo</button></div></div>
+  <div class="two" id="two" hidden>
+    <figure class="photo"><div class="pic" id="pic" tabindex="0" role="application" aria-label="Photo. Arrow keys move a ring, Enter marks the spot"></div><figcaption><span id="cap"></span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="change">Other photo</button></figcaption></figure>
+    <div class="side"><div class="talk" id="talk" role="region" aria-label="Questions and answers"></div><div class="more" id="more"></div>
+      <div><form class="pb" id="f" novalidate><div class="tray" id="tray" hidden><span class="ui-token"><span>The spot you marked</span><button type="button" id="unmark" aria-label="Remove the spot"><i data-ui-icon="x sm"></i></button></span></div><textarea class="pb__in" id="q" rows="1" aria-label="Your question about the photo" placeholder="Ask about this photo"></textarea><div class="pb__foot"><div class="pb__start"></div><div class="pb__end"><button class="ui-btn ui-btn--primary ui-btn--icon" id="send" aria-label="Send"><i data-ui-icon="arrow-up"></i></button></div></div></form></div></div>
+  </div>
+<!-- handfeel:component:end -->
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="cam" aria-labelledby="cam-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="cam-t">Take a photo</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="cam" id="cam-v"></div><button class="shut" type="button" id="shut" aria-label="Take the photo" autofocus></button><p class="ui-small ui-muted" style="text-align:center">The demo shows a drawn shelf. Your camera stays off.</p></div></dialog>
+<script>
+/* ---- the business: Northside Supplies, a wholesaler, as in every option of this type. The photo shows a shelf in its store. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], id = (s) => document.getElementById(s), { icon, escape: esc } = ui;
+const m = (a, n, b = '--surface') => `color-mix(in oklab, var(${a}) ${n}%, var(${b}))`, f = (c) => `style="fill:${c}"`;
+const bottle = (x, bad) => `<g${bad ? ` transform="rotate(7 ${x + 17} 190)"` : ''}><path d="M${x + 11} 84h12v18q11 6 11 20v68H${x}v-68q0-14 11-20z" ${f(m('--c1', 48))}/><rect x="${x + 9}" y="74" width="16" height="13" rx="2" ${f(m('--text', 72))}/><rect x="${x}" y="134" width="34" height="32" ${f(m('--surface', 90, '--text'))}/><path d="M${x + 6} 143h22M${x + 6} 151h14" style="stroke:${m('--text', 45)};stroke-width:3"/>${bad ? `<path d="M${x + 27} 104l-10 22 9 14-12 20 8 26" style="fill:none;stroke:var(--text);stroke-width:3"/>` : ''}</g>`;
+const tub = (x, y) => `<g><path d="M${x} ${y}h62l-5 40h-52z" ${f(m('--c4', 42))}/><rect x="${x - 3}" y="${y - 8}" width="68" height="10" rx="3" ${f(m('--c4', 72))}/><rect x="${x + 14}" y="${y + 10}" width="34" height="18" ${f(m('--surface', 90, '--text'))}/></g>`;
+const SHELF = `<svg viewBox="0 0 640 440" role="img" aria-label="Two shelves in a store. Above: six bottles, one of them cracked, and a carton. Below: three tubs, an empty place and a dark box."><rect width="640" height="440" ${f(m('--text', 13))}/><path d="M0 0h640v52H0z" ${f(m('--text', 20))}/>${[34, 74, 114, 154, 194].map((x) => bottle(x)).join('')}${bottle(250, true)}<path d="M262 190q34-9 128 1l-6 9H250z" ${f(m('--c1', 40))}/><g><path d="M352 84h206v106H352z" ${f(m('--c2', 34, '--surface-2'))}/><path d="M352 84h206v16H352z" ${f(m('--c2', 50, '--surface-2'))}/><path d="M440 84h26v44h-26z" ${f(m('--surface', 70, '--c2'))}/><path d="M352 190v-38q16-8 28 4t30 8q14 4 18 26z" ${f(m('--text', 46, '--c2'))}/><rect x="450" y="144" width="104" height="30" rx="3" ${f('var(--surface)')}/><text x="458" y="164" ${f('var(--text)')} font-size="17" font-weight="600">Paper trays</text></g><rect y="190" width="640" height="16" ${f(m('--text', 58))}/><rect y="206" width="640" height="9" ${f(m('--text', 30))}/>${tub(44, 344)}${tub(118, 344)}${tub(81, 296)}<path d="M238 384V356h148v28" style="fill:none;stroke:${m('--text', 38)};stroke-width:3;stroke-dasharray:7 7"/><path d="M470 278h170v106H470z" ${f('oklch(from var(--text) .36 .01 h)')}/><path d="M508 318h70v30h-70z" ${f('oklch(from var(--text) .43 .01 h)')}/><rect y="384" width="640" height="16" ${f(m('--text', 58))}/><rect y="400" width="640" height="40" ${f(m('--text', 26))}/><path d="M14 0h14v440H14zM612 0h14v440h-14z" ${f(m('--text', 50))}/></svg>`;
+/* What can be found in the photo, where it is (in percent), and what is known about it in the stock list */
+const THINGS = {
+  crack: { at: [38, 15, 9, 30], name: 'Cracked bottle', what: 'A 750 ml bottle, cracked from the neck down. It leaks.', act: 'Take it out first. The puddle has reached the carton.', cost: 'A new one costs $1.10, and $1.24 from 1 January.' },
+  bottles: { at: [4.6, 15.5, 31, 29], name: '5 whole bottles', what: '750 ml bottles, all closed and dry.', act: 'Nothing to do. The minimum is 24, so order more this week.', cost: 'They cost $1.10 each, and $1.24 from 1 January.' },
+  trays: { at: [54, 18, 34, 27], name: 'Wet carton', what: 'Paper trays, 200 in a carton. The lower left corner is wet.', act: 'Open it and throw away the wet ones. Usually that is the lowest layer.', cost: 'A carton costs $38.00.' },
+  tubs: { at: [6, 64, 24, 25], name: '3 tubs', what: '2 litre tubs with lids.', act: 'Nothing is wrong with them.', cost: 'They cost $2.40 each.' },
+  gap: { at: [36, 78, 26, 11], name: 'Empty place', what: 'Tubs stood here. Your stock list says 11, I see 3.', act: 'Count again, or order 8.', cost: '8 tubs cost $19.20.' },
+  dark: { at: [73, 62, 24, 27], name: 'Dark box', what: 'It is too dark to read the label, so I will not guess.', act: 'Take a photo from closer, with the light on.', cost: '', unsure: true },
+};
+const over = (p) => Object.keys(THINGS).find((k) => { const [x, y, w, h] = THINGS[k].at; return p.x >= x && p.x <= x + w && p.y >= y && p.y <= y + h; });
+/* A prepared answer: one sentence, then the places it is about */
+function answer(q, p) {
+  if (own) return { text: 'This demo knows only its own photo of the shelf. A real one would answer about yours here, with the places marked.', list: [] };
+  const t = q.toLowerCase(), cost = /cost|price|much|order/.test(t), one = (k) => [k, cost && THINGS[k].cost ? THINGS[k].cost : THINGS[k].act];
+  if (p) { const k = over(p); return k ? { text: THINGS[k].what, list: [one(k)], unsure: THINGS[k].unsure } : { text: 'At this spot I see only the shelf itself. Mark a thing on it, or ask about the whole photo.', list: [] }; }
+  if (/how many|count|left|bottles?\b|tubs?\b/.test(t) && !/broken|wrong/.test(t)) return { text: 'I count 5 whole bottles, 1 cracked one and 3 tubs. Things behind the front row do not show.', list: ['bottles', 'crack', 'tubs'].map(one) };
+  if (/label|dark|box|read/.test(t)) return { text: THINGS.dark.what, list: [one('dark')], unsure: true };
+  if (/cost|price|order/.test(t)) return { text: 'To fill the shelf again you need bottles, tubs and one carton of trays.', list: ['bottles', 'gap', 'trays'].map(one) };
+  if (/broken|wrong|damage|do\b|wet|leak|what/.test(t)) return { text: 'One bottle is broken, and it has made the carton beside it wet.', list: ['crack', 'trays', 'gap'].map(one) };
+  return { text: 'The photo does not show that. I see bottles, tubs, a carton of paper trays and one dark box.', list: [] };
+}
+
+/* ---- the photo and its marks ---- */
+let own = '', spot = null, aim = null, found = [], timer = 0;
+const pic = id('pic'), q = id('q');
+function marks() {
+  $$('.hit, .ring', pic).forEach((x) => x.remove());
+  if (spot) pic.insertAdjacentHTML('beforeend', `<span class="ring" style="left:${spot.x}%;top:${spot.y}%"></span>`); if (aim) pic.insertAdjacentHTML('beforeend', `<span class="ring is-aim" style="left:${aim.x}%;top:${aim.y}%"></span>`);
+  if (!spot) found.forEach(([k], i) => { const [x, y, w, h] = THINGS[k].at; pic.insertAdjacentHTML('beforeend', `<button class="hit" type="button" data-k="${k}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%" aria-label="${i + 1}, ${THINGS[k].name}"><b>${i + 1}</b></button>`); });
+  id('tray').hidden = !spot; q.placeholder = spot ? 'What do you want to know about this spot?' : 'Ask about this photo';
+  id('cap').textContent = spot ? 'Press another place to move the ring' : 'Press the spot you mean, then ask';
+}
+const light = (k) => { $$('.hit').forEach((x) => x.classList.toggle('is-on', x.dataset.k === k)); $$('.reply:last-child .say').forEach((x) => x.classList.toggle('is-on', x.dataset.k === k)); };
+const photo = (src) => { own = src ?? ''; pic.innerHTML = own ? `<img src="${own}" alt="Your photo">` : SHELF; spot = aim = null; found = []; id('talk').innerHTML = ''; id('start').hidden = true; id('two').hidden = false; ideas(['What is wrong here?', 'How many bottles are left?']); marks(); };
+const ideas = (l) => { id('more').innerHTML = own ? '' : l.map((t) => `<button class="ui-btn ui-btn--sm" type="button" data-q="${esc(t)}">${esc(t)}</button>`).join(''); };
+const put = (p) => { spot = p; aim = null; marks(); ui.say(`Marked${!own && over(p) ? `: ${THINGS[over(p)].name}` : ''}`); };
+pic.onclick = (e) => { const h = e.target.closest('.hit'); if (h) { light(h.dataset.k); const s = $(`.reply:last-child .say[data-k="${h.dataset.k}"]`); s?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; } const r = pic.getBoundingClientRect(); if (e.detail) { put({ x: (e.clientX - r.left) / r.width * 100, y: (e.clientY - r.top) / r.height * 100 }); if (!matchMedia('(pointer: coarse)').matches) q.focus({ preventScroll: true }); } };
+pic.onkeydown = (e) => { if (e.target !== pic) return; const d = { ArrowLeft: [-3, 0], ArrowRight: [3, 0], ArrowUp: [0, -4], ArrowDown: [0, 4] }[e.key]; if (d) { e.preventDefault(); const c = aim ?? spot ?? { x: 50, y: 50 }; aim = { x: Math.min(97, Math.max(3, c.x + d[0])), y: Math.min(96, Math.max(4, c.y + d[1])) }; marks(); } if (e.key === 'Enter' && aim) { e.preventDefault(); put(aim); q.focus(); } if (e.key === 'Escape' && (aim || spot)) { aim = spot = null; marks(); } };
+pic.onmouseover = (e) => { const h = e.target.closest('.hit'); if (h) light(h.dataset.k); }; id('unmark').onclick = () => { spot = null; marks(); q.focus(); };
+
+/* ---- asking ---- */
+const size = () => { q.style.height = 'auto'; q.style.height = `${Math.min(212, q.scrollHeight)}px`; id('send').setAttribute('aria-disabled', !q.value.trim() && !spot); }; q.oninput = size;
+const reply = (a) => `<p><b>${esc(a.text)}</b></p>${a.list.length ? `<ol>${a.list.map(([k, t], i) => `<li><button class="say" type="button" data-k="${k}"><i>${i + 1}</i><span><b>${THINGS[k].name}</b><span>${esc(t)}</span></span></button></li>`).join('')}</ol>` : ''}${a.unsure ? `<div><button class="ui-btn" type="button" data-closer>Take a closer photo</button></div>` : ''}${own || !a.list.length ? '' : '<p class="from">From this photo and your stock list, today</p>'}`;
+function ask(text, now) {
+  const p = spot, el = document.createElement('div'); clearTimeout(timer); $('.doing', id('talk'))?.closest('.reply').remove();
+  id('talk').insertAdjacentHTML('beforeend', `<div class="ui-bubble ui-bubble--me">${esc(text)}${p ? '<small>About the spot you marked</small>' : ''}</div>`); el.className = 'reply'; id('talk').append(el); id('more').innerHTML = '';
+  const done = () => { const a = answer(text, p); found = a.list; spot = null; el.innerHTML = reply(a); marks(); ideas(p ? ['What is wrong here?', 'How many bottles are left?'] : ['What does it cost to fill the shelf?', 'What is in the dark box?']); if (!now) { ui.say(a.text); const g = el.getBoundingClientRect(); if (g.bottom > innerHeight) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } };
+  if (now) return done(); found = []; marks(); el.innerHTML = '<p class="doing"><span class="ui-spinner" aria-hidden="true"></span>Looking at the photo</p>'; timer = setTimeout(done, 1300);
+}
+id('f').onsubmit = (e) => { e.preventDefault(); const t = q.value.trim() || (spot ? 'What is this?' : ''); if (!t) return q.focus(); q.value = ''; size(); ask(t); };
+q.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !matchMedia('(pointer: coarse)').matches) { e.preventDefault(); id('f').requestSubmit(); } };
+id('more').onclick = (e) => { const b = e.target.closest('[data-q]'); if (b) { ask(b.dataset.q); q.focus({ preventScroll: true }); } };
+id('talk').addEventListener('click', (e) => { const s = e.target.closest('.say'); if (s) { const r = s.closest('.reply'); if (r !== id('talk').lastElementChild) { found = $$('.say', r).map((x) => [x.dataset.k]); spot = null; marks(); $$('.say').forEach((x) => x.classList.toggle('is-on', x === s)); $(`.hit[data-k="${s.dataset.k}"]`)?.classList.add('is-on'); } else { if (!$('.hit') || spot) { spot = null; marks(); } light(s.dataset.k); } } if (e.target.closest('[data-closer]')) ui.open('cam', e.target); });
+id('talk').addEventListener('mouseover', (e) => { const s = e.target.closest('.reply:last-child .say'); if (s) light(s.dataset.k); });
+
+/* ---- getting a photo in: drop, choose, paste, camera ---- */
+const wrong = (t) => { id('bad').hidden = !t; id('bad').innerHTML = t ? `${icon('alert', 'sm')}<span>${esc(t)}</span>` : ''; };
+const file = (x) => { if (!x) return; if (!x.type.startsWith('image/')) return wrong(`${x.name} is not a photo. Use JPG, PNG or HEIC.`); if (x.size > 20971520) return wrong(`${x.name} is larger than 20 MB. A smaller one shows just as much.`); wrong(''); photo(URL.createObjectURL(x)); q.focus(); };
+$('.ui-drop').addEventListener('ui:files', (e) => file(e.detail.files[0])); addEventListener('paste', (e) => { const x = [...e.clipboardData.files][0]; if (x) { e.preventDefault(); file(x); } });
+id('sample').onclick = () => { wrong(''); photo(); q.focus({ preventScroll: true }); }; id('cam-v').innerHTML = SHELF; id('cam-go').onclick = (e) => ui.open('cam', e.currentTarget);
+id('shut').onclick = () => { ui.close('cam'); photo(); q.focus({ preventScroll: true }); }; id('change').onclick = () => { clearTimeout(timer); id('two').hidden = true; id('start').hidden = false; $('.ui-drop input').focus(); };
+document.addEventListener('ui:state', () => { const s = ui.state; clearTimeout(timer); wrong(''); q.value = ''; if ($('#cam').open) ui.close('cam'); photo(); if (s === 'no-photo-yet' || s === 'file-refused' || s === 'camera') { id('two').hidden = true; id('start').hidden = false; }
+  if (s === 'file-refused') wrong('Delivery note.docx is not a photo. Use JPG, PNG or HEIC.'); if (s === 'camera') queueMicrotask(() => ui.open('cam')); if (s === 'spot-marked') { spot = { x: 60, y: 41 }; q.value = 'Can I still sell these?'; marks(); } if (s === 'too-dark') { spot = { x: 85, y: 76 }; ask('What is this?', true); } if (!s || s === 'default') { ask('What is wrong here, and what should I do?', true); light('crack'); } size(); });
+</script>
+</body>
+</html>

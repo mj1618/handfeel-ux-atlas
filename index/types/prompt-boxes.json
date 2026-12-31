@@ -3,7 +3,7 @@
  "name": "Prompt boxes",
  "section": "ai",
  "job": "Let someone ask an AI for something, with what it needs to know, and stay in charge.",
- "summary": "Nine ways: plain box, page context, suggestions, model choice, files, steering, voice, assumptions, questions.",
+ "summary": "Ten ways: plain box, page context, suggestions, model choice, files, photo, steering, voice, assumptions, questions.",
  "usefulness": 70,
  "aka": [
   "AI input",
@@ -26,7 +26,15 @@
   "LLM selector",
   "reasoning effort",
   "thinking level",
-  "auto mode"
+  "auto mode",
+  "image question",
+  "ask about an image",
+  "photo search",
+  "vision chat",
+  "AI vision",
+  "picture question",
+  "bounding boxes",
+  "circle to search"
  ],
  "tags": [
   "ai",
@@ -81,6 +89,11 @@
    "if": "People ask on a phone, away from a desk",
    "use": "talk-to-it",
    "because": "Long requests need no typing, and a misheard name is caught before sending."
+  },
+  {
+   "if": "People stand in front of something they cannot name or describe",
+   "use": "ask-about-a-photo",
+   "because": "They press the spot in a photo, and the answer marks what it means."
   }
  ],
  "compare": {
@@ -164,6 +177,14 @@
     "Stop, then ask again",
     "Fine, but tall",
     "High: reading questions reliably"
+   ],
+   "ask-about-a-photo": [
+    "You, with a photo",
+    "The photo and your ring",
+    "Press the spot, no words needed",
+    "Photo stays, one line",
+    "Very good: camera in hand",
+    "High: places found in photos"
    ]
   }
  },
@@ -195,7 +216,8 @@
   "Answering “I will keep that in mind” to a message that was not understood",
   "Asking what could be looked up, or asking every time: people stop reading and press the way past it",
   "Questions as text in the chat, which people must remember and answer in prose",
-  "A list of model names and version numbers without a word on what each is good for"
+  "A list of model names and version numbers without a word on what each is good for",
+  "A small mark with a sure tone. Make frames roomy, and say when a part of the photo cannot be read"
  ],
  "usedIn": [
   "ai-assistant-pages",
@@ -208,7 +230,9 @@
   "ai-permissions",
   "message-composers",
   "uploads",
-  "launchers"
+  "launchers",
+  "camera-capture",
+  "ai-shopping"
  ],
  "sources": [
   {
@@ -369,6 +393,32 @@
    "publisher": "Microsoft",
    "howUsed": "Auto in the picker of the chat input, pinned models, and defaults set by an organisation.",
    "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "ChatGPT image inputs FAQ",
+   "url": "https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq",
+   "product": "ChatGPT",
+   "publisher": "OpenAI",
+   "howUsed": "Photos in the prompt, further questions about the same one, and the advice to mark the area you mean.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "AI Vision",
+   "url": "https://kokonutui.com/docs/ai/ai-vision",
+   "publisher": "Kokonut UI",
+   "howUsed": "Things that are found are traced in the photo and tied to the words of the answer.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Circle to Search",
+   "url": "https://support.google.com/android/answer/14508957?hl=en",
+   "product": "Android",
+   "publisher": "Google",
+   "howUsed": "Pointing at a thing replaces naming it, then a question can be added.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -1058,15 +1108,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "prompt-boxes/ask-about-a-photo",
+     "as": "alternative"
+    },
+    {
+     "ref": "ai-summaries/summary-from-a-link",
+     "as": "alternative"
+    },
+    {
      "ref": "ai-mode-controls/context-meter",
-     "as": "alternative"
-    },
-    {
-     "ref": "prompt-checks/stand-ins",
-     "as": "alternative"
-    },
-    {
-     "ref": "prompt-checks/token-counter",
      "as": "alternative"
     }
    ],
@@ -1221,6 +1271,122 @@
     414
    ],
    "previewPhone": "web/ai/prompt-boxes/previews/model-picker-phone.jpg"
+  },
+  {
+   "id": "ask-about-a-photo",
+   "name": "Ask about a photo",
+   "usefulness": 51,
+   "idea": "Take or drop a photo, press the spot you mean and ask. The answer marks its places in the photo.",
+   "bestFor": "Things that are hard to name: damage, parts, shelves, plants, labels, error lights.",
+   "avoidWhen": "The photo is only sent along, such as a receipt. A normal attachment in the box is enough.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody has to know the word for what they see",
+     "Marks show at once if the AI looked at the right thing",
+     "Works standing in front of it, with a phone"
+    ],
+    "costs": [
+     "Places can be a little off, so marks have to be roomy",
+     "Dark or blurred photos give answers that sound too sure"
+    ]
+   },
+   "seenIn": [
+    "ChatGPT: photos in the prompt; people mark an area before they upload it",
+    "Circle to Search on Android: circle a thing on the screen and ask about it",
+    "Kokonut UI AI Vision: traces what it sees and puts the cut-out into the sentence"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Start: a field to drop, choose or paste a photo, and Take a photo.",
+     "The photo, large, on the left. Below it one line on what to press, and Other photo.",
+     "A ring where somebody pressed, and the chip \"The spot you marked\" in the box.",
+     "Answer: one sentence, then numbered points. The same numbers stand as frames on the photo.",
+     "Below: what it was made from (\"this photo and your stock list\"), two further questions, the box."
+    ],
+    "flow": [
+     "Take, drop, choose or paste a photo.",
+     "Ask about all of it, or press a spot first and ask about that.",
+     "Read the points. Hover or press one, and its frame lights up; press a frame, and its point lights up.",
+     "Ask further. The photo stays, nothing has to be sent again."
+    ],
+    "behaviour": [
+     "A press on the photo sets the ring, a second one moves it, the cross on the chip takes it away.",
+     "Send with a ring and no words asks \"What is this?\".",
+     "Pressing a point of an older answer brings its frames back.",
+     "What cannot be read is said openly, with a button for a closer photo.",
+     "Counting: say that only the front row shows.",
+     "A file that is no photo, or over 20 MB, is refused with its name and the reason.",
+     "Before the camera opens, say why it is needed. If it is refused, dropping and choosing still work."
+    ],
+    "states": [
+     "answered with marks (default)",
+     "no photo yet",
+     "spot marked",
+     "too dark to read",
+     "camera",
+     "file refused"
+    ],
+    "keyboard": [
+     "Arrow keys on the photo move a ring, Enter sets it, Escape takes it away",
+     "Tab goes through the frames and the points",
+     "Enter sends, Shift+Enter makes a new line"
+    ],
+    "phone": "The photo sticks to the top, answers scroll below it. Take a photo opens the camera in a sheet with one big button. Enter makes a new line; the arrow sends.",
+    "a11y": [
+     "Each frame is a button with its number and name, \"1, Cracked bottle\".",
+     "Number and place are given in words, never by colour alone.",
+     "The ring can be set by keyboard, and what is under it is announced.",
+     "The live camera picture does not move when less motion is asked for."
+    ],
+    "copy": [
+     "\"It is too dark to read the label, so I will not guess.\"",
+     "\"I count 5 whole bottles\", then what cannot be seen.",
+     "Name the thing and the next step: \"Take it out first\"."
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "camera-capture/select-text-in-photo",
+     "how": "The camera opens first, and the question comes after the shutter."
+    },
+    {
+     "formFactor": "desktop app",
+     "ref": "",
+     "how": "A shortcut takes a picture of part of the screen and puts it in the box."
+    }
+   ],
+   "alternatives": [
+    "prompt-boxes/choose-what-it-reads",
+    "prompt-boxes/talk-to-it",
+    "ai-answers/ask-about-selected-text"
+   ],
+   "states": [
+    "default",
+    "no-photo-yet",
+    "spot-marked",
+    "too-dark",
+    "camera",
+    "file-refused"
+   ],
+   "height": 760,
+   "width": "container",
+   "apps": [
+    "any",
+    "commerce",
+    "logistics",
+    "property",
+    "support"
+   ],
+   "linkedFrom": [],
+   "path": "web/ai/prompt-boxes/ask-about-a-photo.html",
+   "preview": "web/ai/prompt-boxes/previews/ask-about-a-photo.jpg",
+   "previewSize": [
+    1120,
+    586
+   ],
+   "previewPhone": "web/ai/prompt-boxes/previews/ask-about-a-photo-phone.jpg"
   },
   {
    "id": "steer-while-it-works",

@@ -3,7 +3,7 @@
  "name": "Sign-in messages: link sent, expired, locked, failed",
  "section": "auth",
  "job": "Tell people at the door what happened and give them the way on.",
- "summary": "Small pages around sign-in: email sent, dead link, locked, failed, account exists, suspended, signed out.",
+ "summary": "Small pages around sign-in: email sent, dead link, locked, failed, account exists, suspended, signed out, in use.",
  "usefulness": 58,
  "aka": [
   "check your email page",
@@ -38,7 +38,16 @@
   "use another sign-in method",
   "account linking",
   "account conflict",
-  "popup blocked"
+  "popup blocked",
+  "concurrent session",
+  "one session only",
+  "already signed in elsewhere",
+  "signed in on another device",
+  "session limit",
+  "use here",
+  "take over session",
+  "all seats in use",
+  "you were signed out"
  ],
  "tags": [
   "account",
@@ -87,6 +96,11 @@
    "if": "An unpaid bill or a broken rule closes the account",
    "use": "account-suspended",
    "because": "People need the reason, what still works, until when their data is safe, and a way to object."
+  },
+  {
+   "if": "An account may be used in one place at a time, or a team has a fixed number of seats",
+   "use": "in-use-on-another-device",
+   "because": "People move over in one press, and the work on the other screen is saved first."
   }
  ],
  "compare": {
@@ -153,6 +167,13 @@
     "Go on the old way",
     "You, by forgetting",
     "Email me a link"
+   ],
+   "in-use-on-another-device": [
+    "Account already open somewhere else",
+    "Which device, and unsaved work",
+    "Use it here instead",
+    "You, or somebody sharing",
+    "Ask them, or wait a minute"
    ]
   }
  },
@@ -183,7 +204,8 @@
   "\"Authentication failed\" or \"AADSTS50105\" as the whole message. Put the code in small print for support, and a sentence and a button on top.",
   "Sending people back to the provider with the same wrong account. Ask it to show its list of accounts.",
   "Joining two accounts because the addresses look the same, without proof that both are one person.",
-  "A help page for people who cannot sign in, behind the sign-in."
+  "A help page for people who cannot sign in, behind the sign-in.",
+  "Ending the other session without saving there, or without telling that screen why."
  ],
  "usedIn": [
   "banking-screen",
@@ -198,7 +220,8 @@
   "transactional-emails",
   "profile-security",
   "error-pages",
-  "app-authorisation"
+  "app-authorisation",
+  "seats-licences"
  ],
  "sources": [
   {
@@ -311,6 +334,15 @@
    "publisher": "Clerk",
    "howUsed": "When two ways of signing in are joined by themselves, when the address must be proved first, and when they stay apart.",
    "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Spotify Connect",
+   "url": "https://support.spotify.com/us/article/spotify-connect/",
+   "product": "Spotify",
+   "publisher": "Spotify",
+   "howUsed": "The device in use is named, and people move to another one by choosing it.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -897,7 +929,12 @@
     "banking",
     "health"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "sign-in-messages/in-use-on-another-device",
+     "as": "alternative"
+    }
+   ],
    "path": "web/auth/sign-in-messages/signed-out.html",
    "preview": "web/auth/sign-in-messages/previews/signed-out.jpg",
    "previewSize": [
@@ -1136,6 +1173,10 @@
     {
      "ref": "security-settings/sign-in-history",
      "as": "equivalent"
+    },
+    {
+     "ref": "sign-in-messages/in-use-on-another-device",
+     "as": "alternative"
     }
    ],
    "path": "web/auth/sign-in-messages/was-this-you.html",
@@ -1145,6 +1186,118 @@
     760
    ],
    "previewPhone": "web/auth/sign-in-messages/previews/was-this-you-phone.jpg"
+  },
+  {
+   "id": "in-use-on-another-device",
+   "name": "In use on another device",
+   "usefulness": 46,
+   "idea": "Says where the account is open and what is unsaved there, then lets you go on here.",
+   "bestFor": "Licences for one place at a time: accounting, tills, medical records, streaming.",
+   "avoidWhen": "Several places at once do no harm. Let people in and list their devices in the profile.",
+   "tradeoffs": {
+    "gains": [
+     "People move from desk to laptop without a call",
+     "Unsaved work on the other screen is not lost",
+     "A shared sign-in shows itself, and a second seat is offered"
+    ],
+    "costs": [
+     "The other place has to answer quickly, or its state is a guess",
+     "Somebody with the password can push the owner out"
+    ]
+   },
+   "seenIn": [
+    "Spotify Connect: one account, and you choose which device plays"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title: \"Tallyfield is open on another device\".",
+     "Facts: which device, when it was last used, what is open there.",
+     "Filled button: Use it here instead. Below: Leave it running there.",
+     "Two links: ask for a second seat, secure my account.",
+     "Team version: the list of seats in use, who has each and how long it has been quiet."
+    ],
+    "flow": [
+     "Sign in. The other place is open, so this page comes before the product.",
+     "Press Use it here instead. The other one saves, closes and says why.",
+     "You are in, on the page that was open there.",
+     "If somebody is typing there, ask them to finish. They get one minute, then you can go on."
+    ],
+    "behaviour": [
+     "If the other place has been quiet for a while, do not ask. Sign in and say what was closed, with a way back.",
+     "The other place saves before it closes. Its page says who took over, when, and offers to take it back.",
+     "Nobody has to close anything on the other device by hand.",
+     "A closed laptop lid or a lost connection counts as quiet after some minutes, never as in use for ever.",
+     "All seats taken: only a seat that has been quiet for 30 minutes can be taken. Others can be waited for.",
+     "Asking for another seat goes to the person who pays, with the price.",
+     "\"That was not me\" leads to a new password and ends all other places."
+    ],
+    "states": [
+     "open elsewhere, saved (default)",
+     "somebody is typing there",
+     "asked, one minute",
+     "quiet there, signed in at once",
+     "what the other screen shows",
+     "all seats taken"
+    ],
+    "keyboard": [
+     "Enter: use it here instead",
+     "Tab: leave it, second seat, secure my account",
+     "The focus goes to the title of the next page"
+    ],
+    "phone": "The same card, edge to edge. Facts stand under each other, and both buttons fill the width.",
+    "a11y": [
+     "The title is the h1 and takes the focus.",
+     "The minute is announced at the start and at the end, not each second.",
+     "The device is named in words, not only by its icon."
+    ],
+    "copy": [
+     "\"Open on another device\", not \"Session limit exceeded\".",
+     "Name the device as people do: \"Reception computer\".",
+     "Say what happens to the work: \"It is saved first\"."
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The other device gets a notice with Keep it here, and the app moves over by itself if nobody answers."
+    },
+    {
+     "formFactor": "television",
+     "ref": "",
+     "how": "\"Playing on another television\" with Play here."
+    }
+   ],
+   "alternatives": [
+    "profile-security/where-you-are-signed-in",
+    "sign-in-messages/signed-out",
+    "sign-in-messages/was-this-you"
+   ],
+   "states": [
+    "default",
+    "typing-there",
+    "asked",
+    "quiet-there",
+    "ended-here",
+    "all-seats-taken"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "any",
+    "accounting",
+    "health",
+    "content"
+   ],
+   "linkedFrom": [],
+   "path": "web/auth/sign-in-messages/in-use-on-another-device.html",
+   "preview": "web/auth/sign-in-messages/previews/in-use-on-another-device.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/auth/sign-in-messages/previews/in-use-on-another-device-phone.jpg"
   },
   {
    "id": "account-suspended",

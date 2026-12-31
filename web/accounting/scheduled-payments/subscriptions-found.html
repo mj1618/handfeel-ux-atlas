@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscriptions found for you</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; } h2, h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } [tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+  /* this option */
+  .page { max-width: 860px; margin-inline: auto; padding-bottom: 120px; } .page > * { min-width: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-4); } .big { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .sec { display: grid; gap: var(--sp-1); } .hd { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-4); padding-bottom: 6px; } .hd span { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rows { margin: 0; padding: 0; list-style: none; } .rows li { display: grid; grid-template-columns: 36px minmax(0, 1fr) 130px 84px; align-items: center; gap: 2px var(--sp-4); min-height: 64px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .rows .open { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; min-height: 24px; overflow-wrap: anywhere; } .rows .open:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-press); }
+  .rows small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .why { color: var(--warn); font-weight: var(--fw-medium); } .a { text-align: right; font-variant-numeric: tabular-nums; } .a b { font-weight: var(--fw-medium); } .do { text-align: right; }
+  .saved { padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); } .ui-dialog__body > * + * { margin-top: var(--sp-4); } .say { padding: var(--sp-3); border-radius: var(--r-md); background: var(--surface-2); white-space: pre-line; } .steps { margin: 0; padding-left: 20px; display: grid; gap: var(--sp-2); } details summary { cursor: pointer; min-height: 28px; }
+  .bars { display: grid; grid-template-columns: repeat(12, 1fr); align-items: end; gap: 4px; height: 96px; } .bars i { display: block; height: calc(var(--v) * 1%); min-height: 2px; background: var(--c1); border-radius: 2px 2px 0 0; } .bars i.no { background: var(--line-press); } .ax { display: flex; justify-content: space-between; margin-top: 4px !important; color: var(--text-muted); font-size: var(--fs-12); }
+  .look { display: grid; gap: var(--sp-3); max-width: 480px; }
+  @media (max-width: 640px) { .rows li { grid-template-columns: 36px minmax(0, 1fr) auto; } .do { grid-column: 2 / -1; text-align: left; } .rows li > .ui-avatar { align-self: start; margin-top: 2px; } .rows .open { min-height: 32px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <h1 class="ui-sr" id="h" tabindex="-1">Subscriptions</h1>
+  <div id="app" class="ui-stack ui-stack--lg">
+    <div class="top"><div><p class="ui-muted" id="t1"></p><p class="big" id="n" role="status"></p><p class="ui-small ui-muted" id="t2"></p></div><span class="ui-segment" role="group" aria-label="Show costs" id="per"><button type="button" aria-pressed="false" data-value="m">A month</button><button type="button" aria-pressed="true" data-value="y">A year</button></span></div>
+    <div id="lists" class="ui-stack ui-stack--lg"></div>
+    <p><button class="ui-btn" type="button" id="missed"><i data-ui-icon="plus"></i>Add one that is missing</button></p>
+  </div>
+  <div id="busy" class="look" hidden><h2>Looking through your payments</h2><progress class="ui-progress" max="412" value="260" aria-label="Payments read"></progress><p class="ui-muted">260 of 412 payments read, back to October 2025. You can leave this page.</p><span class="ui-skel" style="width:70%"></span><span class="ui-skel" style="width:90%"></span><span class="ui-skel" style="width:60%"></span></div>
+  <div id="none" hidden><div class="ui-empty"><i data-ui-art="search"></i><h3>No regular charges found</h3><p>We looked at the last 14 months of your account ending 4471. A charge shows here once it has come twice.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" id="missed2">Add one yourself</button></div></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg" aria-labelledby="dlg-t"><button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button><div id="d"></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), E = ui.escape, M = n => ui.money(n), c2 = n => Math.round(n * 100) / 100;
+/* k: s subscription, b bill. how: us (we write to them), page (only on their own page). y: what the last 12 months cost, for sums that vary */
+const ALL = [
+  { id: 'slide', n: 'Slide Studio', k: 's', a: 22, next: '18 January', since: 'December 2026', how: 'page', why: 'Free trial ended', h: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22], steps: ['Sign in and open Account, then Plan', 'Press “End plan” at the bottom', 'Say no to the offer that follows'] },
+  { id: 'lantern', n: 'Lantern Films', k: 's', a: 16.99, next: '9 January', since: 'March 2023', how: 'page', why: 'Went up from $13.99 in October', h: [13.99, 13.99, 13.99, 13.99, 13.99, 13.99, 13.99, 13.99, 13.99, 16.99, 16.99, 16.99], steps: ['Sign in and open Membership', 'Press “Cancel membership”', 'You can watch until 9 January'] },
+  { id: 'news', n: 'Penfold News', k: 's', a: 129, yearly: true, next: '8 January', since: 'January 2025', how: 'us', why: 'Renews in 11 days, once a year', h: [129, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+  { id: 'gym', n: 'Harbour Gym', k: 's', a: 64, next: '31 December', since: 'February 2024', how: 'us', notice: 'They ask for 30 days’ notice, so $64.00 on 31 December still goes out. After that nothing more.', h: Array(12).fill(64) },
+  { id: 'tempo', n: 'Tempo Music', k: 's', a: 12.99, next: '12 January', since: 'June 2021', how: 'us', h: Array(12).fill(12.99) },
+  { id: 'cloud', n: 'Cloudkeep Storage', k: 's', a: 4.49, next: '20 January', since: 'May 2022', how: 'us', h: Array(12).fill(4.49) },
+  { id: 'energy', n: 'Ridgeway Energy', k: 'b', a: 186.4, varies: true, next: '29 December', since: 'July 2020', h: [148.2, 131.6, 126.9, 139.4, 162.8, 188.1, 201.3, 192.7, 160.5, 137.2, 142.1, 186.4] },
+  { id: 'insure', n: 'Beacon Insurance', k: 'b', a: 92.3, next: '28 January', since: 'January 2022', h: Array(12).fill(92.3) },
+  { id: 'mobile', n: 'Northline Mobile', k: 'b', a: 49, next: '4 January', since: 'August 2021', h: Array(12).fill(49) }];
+let P, gone, per = 'y', cur;
+const year = p => p.varies ? c2(p.h.reduce((a, b) => a + b, 0)) : c2(p.a * (p.yearly ? 1 : 12)), cost = p => per === 'y' ? year(p) : c2(year(p) / 12), sum = l => c2(l.reduce((s, p) => s + cost(p), 0));
+const face = p => `<span class="ui-avatar ui-avatar--square" aria-hidden="true">${p.n.split(' ').map(w => w[0]).join('').slice(0, 2)}</span>`;
+const charge = p => p.varies ? `about ${M(c2(year(p) / 12))} a month` : `${M(p.a)} ${p.yearly ? 'a year' : 'a month'}`;
+const li = p => `<li data-id="${p.id}">${face(p)}<div><button class="open" type="button" data-open>${E(p.n)}</button><small>${p.why ? `<span class="why">${p.why}</span> · ` : ''}${charge(p)}${p.next ? `, next on ${p.next}` : ''}</small></div><div class="a"><b>${M(cost(p))}</b><small>${per === 'y' ? 'a year' : 'a month'}</small></div><div class="do">${p.k === 's' ? `<button class="ui-btn ui-btn--sm" type="button" data-cancel aria-label="Cancel ${E(p.n)}">Cancel</button>` : ''}</div></li>`;
+const sec = (t, l) => l.length ? `<section class="sec"><div class="hd"><h2>${t}</h2><span>${M(sum(l))}</span></div><ul class="rows">${l.map(li).join('')}</ul></section>` : '';
+function draw() {
+  const s = P.filter(p => p.k === 's').sort((a, b) => year(b) - year(a)), b = P.filter(p => p.k === 'b').sort((x, y) => year(y) - year(x)), w = per === 'y' ? 'a year' : 'a month';
+  $('#t1').textContent = `${s.length === 1 ? '1 subscription costs' : `${s.length} subscriptions cost`} you ${w}`; $('#n').textContent = M(sum(s)); $('#t2').textContent = 'Found in 14 months of payments from your account and card ending 4471';
+  const g = gone.length ? `<section class="sec"><div class="hd"><h2>Cancelled</h2><span>${M(sum(gone))} saved</span></div><ul class="rows">${gone.map(p => `<li data-id="${p.id}">${face(p)}<div><span class="ui-strong" style="font-weight:500">${E(p.n)}</span><small>${p.how === 'us' ? `<b>Waiting for their yes.</b> We wrote to them today. ${p.notice ? 'Last payment 31 December' : `Nothing more from ${p.next}`}` : 'You cancelled on their page today'}. If they charge again, we tell you</small></div><div class="a"></div><div class="do"><button class="ui-btn ui-btn--sm" type="button" data-back aria-label="Put ${E(p.n)} back">Undo</button></div></li>`).join('')}</ul></section>` : '';
+  $('#lists').innerHTML = sec('Look at these first', s.filter(p => p.why)) + g + sec(s.some(p => p.why) ? 'Other subscriptions' : 'Subscriptions', s.filter(p => !p.why)) + sec('Bills', b);
+}
+const head = t => `<div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dlg-t">${t}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close">${ui.icon('x')}</button></div>`, show = h => { $('#d').innerHTML = h; if (!$('#dlg').open) ui.open('dlg'); };
+function cancel(p) {
+  cur = p; const last = p.yearly || p.notice ? '' : `<p>You can use it until ${p.next}.</p>`;
+  show(p.how === 'us' ? head(`Cancel ${E(p.n)}?`) + `<div class="ui-dialog__body"><p>We write to them for you. You save <b>${M(year(p))} a year</b>.</p>${p.notice ? `<p>${p.notice}</p>` : p.yearly ? `<p>The ${M(p.a)} on ${p.next} does not go out.</p>` : last}<details><summary>Read the message</summary><p class="say">Please end my contract${p.notice ? ' with 30 days’ notice from 28 December 2026' : ` before ${p.next}`} and confirm it by email.\n\nSam Ellery, customer since ${p.since}</p></details></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--primary" type="button" data-yes>Cancel ${E(p.n)}</button></div>`
+    : head(`Cancel ${E(p.n)}`) + `<div class="ui-dialog__body"><p>${E(p.n)} takes a cancellation only on its own page. You save <b>${M(year(p))} a year</b>.</p><ol class="steps">${p.steps.map(s => `<li>${s}</li>`).join('')}</ol><p class="ui-small ui-muted">Did it not work? <button class="ui-link" type="button" data-block style="border:0;background:none;padding:0;font:inherit;cursor:pointer">Block their charges on my card</button>. The contract itself goes on then.</p></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-yes>I have cancelled</button><button class="ui-btn ui-btn--primary" type="button" data-page autofocus>${ui.icon('external')}Open their page</button></div>`);
+}
+function charges(p) {
+  cur = p; const top = Math.max(...p.h), n = p.h.filter(Boolean).length; show(head(E(p.n)) + `<div class="ui-dialog__body"><p><b>${charge(p)}</b>${p.varies ? `, ${M(year(p))} in the last 12 months` : p.yearly ? '' : `, ${M(year(p))} a year`}</p><div><div class="bars" role="img" aria-label="${n} ${n === 1 ? 'charge' : 'charges'} in 12 months, from ${M(Math.min(...p.h.filter(Boolean)))} to ${M(top)}">${p.h.map(v => `<i class="${v ? '' : 'no'}" style="--v:${v / top * 100}" title="${v ? M(v) : 'No charge'}"></i>`).join('')}</div><p class="ax"><span>Jan</span><span>Dec 2026</span></p></div><dl class="ui-dl ui-dl--rows"><div><dt>Paid since</dt><dd>${p.since}</dd></div><div><dt>Next charge</dt><dd>${p.next || 'Not known yet'}</dd></div><div><dt>Paid from</dt><dd>${p.k === 'b' ? 'Account' : 'Card'} ending 4471</dd></div></dl><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-tell ${p.tell ? 'checked' : ''}><span>Tell me 3 days before each charge</span></label></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--ghost is-start" type="button" data-not>Not a ${p.k === 'b' ? 'bill' : 'subscription'}</button>${p.k === 's' ? '<button class="ui-btn" type="button" data-cancel2>Cancel it</button>' : '<button class="ui-btn" type="button" data-ui-close>Close</button>'}</div>`);
+}
+const take = (from, p) => { const i = from.indexOf(p); from.splice(i, 1); return i; };
+function cancelled(p) { const was = p.why; take(P, p); gone.unshift(p); draw(); const undo = () => { if (!gone.includes(p)) return; take(gone, p); P.push(p); p.why = was; draw(); }; ui.toast(`${p.n}: ${M(year(p))} a year saved`, { ms: 10000, replace: true, action: 'Undo', onAction: undo }); $('#h').focus(); }
+$('#per').addEventListener('ui:change', e => { per = e.detail.value; draw(); });
+$('#lists').addEventListener('click', e => { const r = e.target.closest('li'); if (!r) return; const p = [...P, ...gone].find(x => x.id === r.dataset.id); if (e.target.closest('[data-cancel]')) cancel(p); else if (e.target.closest('[data-back]')) { take(gone, p); P.push(p); draw(); $(`[data-id="${p.id}"] button`).focus(); ui.toast(p.how === 'us' ? `We told ${p.n} that you stay` : `${p.n} is back in the list`); } else if (e.target.closest('[data-open]')) charges(p); });
+const SEEN = [['Fernside Swim School', 38, '2 payments, 3 weeks apart'], ['City Bike Hire', 9.5, '1 payment on 21 December'], ['Orchard Fruit Box', 27, '1 payment on 17 December']];
+const missed = () => show(head('Which payment comes back every month?') + `<div class="ui-dialog__body"><ul class="ui-list ui-list--flush">${SEEN.map(([n, a, s], i) => P.some(p => p.n === n) ? '' : `<li><button class="ui-list__row" type="button" data-add="${i}" style="width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer"><span class="ui-two ui-two--wrap ui-list__main"><span>${n}</span><small>${s}</small></span><span class="ui-list__end ui-num">${M(a)}</span></button></li>`).join('')}</ul></div>`);
+$('#missed').onclick = $('#missed2').onclick = missed;
+$('#d').addEventListener('change', e => { if (e.target.matches('[data-tell]')) cur.tell = e.target.checked; });
+$('#d').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if ('yes' in b.dataset) { ui.close('dlg'); cancelled(cur); } if ('page' in b.dataset) { ui.toast(`This opens the page of ${cur.n} in a new tab`, { replace: true }); b.classList.remove('ui-btn--primary'); $('[data-yes]').classList.add('ui-btn--primary'); } if ('cancel2' in b.dataset) { cancel(cur); $('#d [autofocus]').focus(); } if ('block' in b.dataset) { ui.close('dlg'); cur.why = 'Charges blocked, contract goes on'; draw(); ui.toast(`${cur.n} can no longer charge your card`); }
+  if ('not' in b.dataset) { const p = cur; ui.close('dlg'); take(P, p); draw(); $('#h').focus(); ui.toast(`${p.n} is off the list`, { replace: true, action: 'Undo', onAction() { P.push(p); draw(); } }); }
+  if (b.dataset.add) { const [n, a] = SEEN[b.dataset.add]; P.push({ id: 'x' + b.dataset.add, n, k: 's', a, next: '', since: 'December 2026', how: 'us', h: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, a] }); ui.close('dlg'); $('#none').hidden = true; $('#app').hidden = false; draw(); ui.toast(`${n} added`); } });
+function start() {
+  const s = ui.state, get = id => P.find(p => p.id === id); P = ALL.map(p => ({ ...p })); gone = []; per = 'y'; if (s === 'none-found') P = [];
+  if (s === 'cancelled') gone = [P.splice(P.indexOf(get('cloud')), 1)[0], P.splice(P.indexOf(get('slide')), 1)[0]];
+  draw(); $('#app').hidden = ['none-found', 'still-looking'].includes(s); $('#none').hidden = s !== 'none-found'; $('#busy').hidden = s !== 'still-looking'; setTimeout(() => { if (s === 'cancel-for-you') cancel(get('gym')); if (s === 'cancel-on-their-page') cancel(get('lantern')); if (s === 'charges-open') charges(get('lantern')); }, 60);
+}
+start(); document.addEventListener('ui:state', () => setTimeout(start, 0));
+document.addEventListener('close', () => setTimeout(() => dispatchEvent(new Event('resize')), 260), true); // a message shown while a sheet slides away settles at once, not under the finger
+</script>
+</body>
+</html>

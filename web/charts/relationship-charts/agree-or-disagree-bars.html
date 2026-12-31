@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agree or disagree bars</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 320px; min-width: 0; } .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .tools .ui-segment button { white-space: nowrap; }
+  .ui-chart__tip { z-index: 4; pointer-events: none; } .ui-chart__tip p { margin: 2px 0 0; color: var(--text-muted); } .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .foot b { color: var(--text); font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } }
+
+  /* this option */
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); line-height: 20px; } .legend li { display: flex; align-items: center; gap: 6px; } .legend i { width: 14px; height: 14px; border-radius: 3px; background: var(--f); }
+  .a0 { --f: color-mix(in oklab, var(--c2) 80%, var(--text)); --t: var(--surface); } .a1 { --f: color-mix(in oklab, var(--c2) 28%, var(--surface)); --t: var(--text); } .a2 { --f: color-mix(in oklab, var(--text) 13%, var(--surface)); --t: var(--text); } .a3 { --f: color-mix(in oklab, var(--c1) 27%, var(--surface)); --t: var(--text); } .a4 { --f: color-mix(in oklab, var(--c1) 90%, var(--text)); --t: var(--surface); }
+  .rows { position: relative; margin: 0; padding: 0; list-style: none; } .q { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 0 16px; align-items: center; } .name { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 48px; padding: 6px 4px; border: 0; border-radius: var(--r-sm); background: none; font: inherit; line-height: 19px; color: var(--text); text-align: left; cursor: pointer; } .name:hover { background: var(--wash-1); } .name .ui-icon { flex: none; color: var(--text-muted); transition: rotate var(--dur-2); } .name[aria-expanded=true] .ui-icon { rotate: 90deg; } .name[aria-expanded=true] { font-weight: var(--fw-strong); }
+  .track { position: relative; align-self: stretch; min-height: 48px; } .track::before { content: ""; position: absolute; left: var(--zero); top: 0; bottom: 0; border-left: 1.5px solid var(--line-field); } .seg { position: absolute; top: 9px; height: 30px; left: var(--x); width: var(--w); background: var(--f); color: var(--t); display: grid; place-items: center; font-size: var(--fs-13); font-variant-numeric: tabular-nums; overflow: hidden; box-shadow: inset -1px 0 0 var(--surface); } @media (prefers-reduced-motion: no-preference) { .seg, .end { transition: left var(--dur-3) var(--ease-out), width var(--dur-3) var(--ease-out); } } .seg:hover { filter: brightness(.92); }
+  .end { position: absolute; top: 14px; left: var(--x); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; white-space: nowrap; } .end--l { translate: calc(-100% - 8px) 0; } .end--r { translate: 8px 0; }
+  .cap { color: var(--text-muted); font-size: var(--fs-13); } .cap .track { min-height: 26px; } .cap .track::before { top: 22px; } .cap .end { top: 2px; font-size: var(--fs-13); font-weight: var(--fw-regular); }
+  .sub .track { min-height: 34px; } .sub .seg { top: 6px; height: 22px; font-size: 12px; } .sub .end { top: 7px; font-size: var(--fs-13); } .sub > span:first-child { padding-left: 26px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .open { padding-bottom: 10px; } .rows > li + li { border-top: 1px solid var(--line); } .rows > .cap + li { border-top: 0; }
+  @media (max-width: 700px) { .q { grid-template-columns: minmax(0, 1fr); } .name { min-height: 44px; padding: 8px 0 2px; } .track { min-height: 40px; } .seg { top: 4px; height: 28px; } .end { top: 8px; } .cap > span:first-child { display: none; } .sub > span:first-child { padding: 6px 0 0; } .sub .track { min-height: 30px; } .sub .seg { top: 2px; } .sub .end { top: 3px; } .sort { width: 100%; } .sort .ui-select { flex: 1; } }
+  .sort { display: flex; align-items: center; gap: 8px; } .sort label { color: var(--text-muted); white-space: nowrap; } .plot { position: relative; }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div><div class="tools"><span class="ui-segment" id="mid" role="group" aria-label="Neutral answers"><button type="button" data-value="middle" aria-pressed="true">Neutral in the middle</button><button type="button" data-value="apart" aria-pressed="false">Set apart</button></span><span class="sort"><label for="by">Sort by</label><span class="ui-select"><select id="by"><option value="agree">Most agree</option><option value="disagree">Most disagree</option><option value="asked">As asked</option></select></span></span></div></header>
+  <ul class="legend" aria-label="Answers" id="legend"></ul>
+  <div class="plot" id="plot"><ul class="rows" id="rows"></ul><div class="ui-chart__tip" hidden></div></div>
+  <p class="foot" id="foot"></p>
+</main>
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], sum = (a) => a.reduce((t, v) => t + v, 0), clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+  /* Customer survey of the homewares shop in this type: 262 answers from online customers, 150 from the city shop. From strongly disagree to strongly agree. */
+  const ANSWERS = ['Strongly disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly agree'], FEW = ui.state === 'few-answers';
+  let Q = [['The website was easy to use', [8, 16, 30, 118, 90], [6, 12, 34, 62, 36]], ['My order came when you said', [38, 61, 33, 84, 46], [6, 10, 38, 60, 36]], ['The price was fair', [14, 36, 62, 104, 46], [6, 18, 32, 64, 30]], ['Sending something back was simple', [44, 58, 84, 52, 24], [16, 24, 62, 32, 16]], ['It looked like the pictures', [6, 18, 28, 120, 90], [2, 4, 12, 66, 66]], ['Somebody helped when I had a question', [20, 32, 98, 76, 36], [2, 6, 18, 58, 66]], ['I would buy here again', [9, 14, 41, 110, 88], [3, 6, 20, 60, 61]]];
+  if (FEW) Q = [['The website was easy to use', [0, 1, 1, 2, 1], [0, 0, 1, 1, 2]], ['My order came when you said', [1, 1, 0, 2, 1], [0, 1, 1, 1, 1]], ['I would buy here again', [0, 0, 1, 3, 1], [0, 1, 0, 1, 2]]];
+  Q = Q.map(([name, a, b], i) => ({ i, name, all: a.map((v, k) => v + b[k]), parts: [['Bought online', a], ['Bought in the shop', b]] }));
+  const N = sum(Q[0].all), share = (v) => { const t = sum(v); return v.map((n) => n / t * 100); }, yes = (v) => { const p = share(v); return p[3] + p[4]; }, no = (v) => { const p = share(v); return p[0] + p[1]; }, whole = (n) => `${Math.round(n)}%`;
+  let mid = ui.state === 'neutral-apart' ? 'apart' : 'middle', by = ui.state === 'most-disagree' ? 'disagree' : 'agree', open = new Set(ui.state === 'question-open' ? [1] : []);
+  /* One scale for every row, also the opened ones, so bars can be compared. Places are in percent of the track. */
+  function geometry() {
+    const w = $('#plot').clientWidth, track = w > 684 ? w - 266 : w, room = 46 / track * 100, rows = Q.flatMap((q) => [q.all, ...q.parts.map((p) => p[1])]).map(share), half = mid === 'middle' ? .5 : 0;
+    const L = Math.max(...rows.map((p) => p[0] + p[1] + p[2] * half)), R = Math.max(...rows.map((p) => p[3] + p[4] + p[2] * half)), M = mid === 'apart' ? Math.max(...rows.map((p) => p[2])) : 0, gap = M ? 2.5 : 0, k = (100 - room * (M ? 3 : 2) - gap) / (L + R + M), zero = room + L * k;
+    return { k, zero, px: track / 100, apart: M ? zero + R * k + room + gap : null };
+  }
+  function bar(v, g) {
+    const p = share(v), out = [], put = (i, x) => out.push([i, x, p[i] * g.k]), h = g.apart === null ? p[2] * g.k / 2 : 0;
+    put(1, g.zero - h - p[1] * g.k); put(0, g.zero - h - (p[0] + p[1]) * g.k); put(2, g.apart ?? g.zero - h); put(3, g.zero + h); put(4, g.zero + h + p[3] * g.k); out.sort((a, b) => a[0] - b[0]);
+    const text = (i, w) => (w * g.px < (FEW ? 16 : 32) ? '' : FEW ? v[i] : whole(p[i])), end = (n, t) => (FEW ? sum(t) : whole(n));
+    return `<div class="track" style="--zero:${g.zero}%" role="img" aria-label="${ANSWERS.map((a, i) => `${a} ${FEW ? v[i] : whole(p[i])}`).join(', ')}">${out.filter(([i]) => v[i]).map(([i, x, w]) => `<span class="seg a${i}" data-i="${i}" data-n="${v[i]}" data-p="${p[i]}" style="--x:${x}%;--w:${w}%">${text(i, w)}</span>`).join('')}<span class="end end--l" style="--x:${g.zero - h - (p[0] + p[1]) * g.k}%">${end(no(v), v.slice(0, 2))}</span><span class="end end--r" style="--x:${g.zero + h + (p[3] + p[4]) * g.k}%">${end(yes(v), v.slice(3))}</span></div>`;
+  }
+  function draw() {
+    const g = geometry(), focus = document.activeElement?.closest?.('.name')?.dataset.q, list = [...Q].sort((a, b) => (by === 'agree' ? yes(b.all) - yes(a.all) : by === 'disagree' ? no(b.all) - no(a.all) : a.i - b.i)), last = [...Q].sort((a, b) => no(b.all) - no(a.all))[0], first = [...Q].sort((a, b) => yes(b.all) - yes(a.all))[0];
+    $('#t').textContent = FEW ? 'Only 9 answers so far' : by === 'disagree' ? `“${last.name}”: ${whole(no(last.all))} disagree` : `“${first.name}”: ${whole(yes(first.all))} agree`; $('#sub').textContent = FEW ? 'Customer survey, December 2026. Shown as people, not percent, until there are 30' : `Customer survey, December 2026, ${N} answers`;
+    $('#rows').innerHTML = `<li class="q cap" aria-hidden="true"><span></span><div class="track" style="--zero:${g.zero}%"><span class="end end--l" style="--x:${g.zero}%">← Disagree</span><span class="end end--r" style="--x:${g.zero}%">Agree →</span>${g.apart === null ? '' : `<span class="end" style="--x:${g.apart}%">Neutral</span>`}</div></li>` + list.map((q) => { const o = open.has(q.i); return `<li class="${o ? 'open' : ''}"><div class="q"><button class="name" type="button" data-q="${q.i}" aria-expanded="${o}">${ui.icon('chevron-right', 'sm')}<span>${q.name}</span></button>${bar(q.all, g)}</div>${o ? q.parts.map(([n, v]) => `<div class="q sub"><span>${n}, ${sum(v)}</span>${bar(v, g)}</div>`).join('') : ''}</li>`; }).join('');
+    $('#foot').textContent = `${mid === 'middle' ? 'Neutral answers lie half on each side of the line.' : 'Neutral answers stand on their own at the right.'} The bold numbers add up both kinds of agree or disagree. Press a question to split it.`;
+    if (focus !== undefined) $(`.name[data-q="${focus}"]`)?.focus({ preventScroll: true });
+  }
+  const tip = $('.ui-chart__tip'); function read(s) { $('.ui-chart__tip').hidden = !s; if (!s) return; const p = $('#plot').getBoundingClientRect(), r = s.getBoundingClientRect(); tip.innerHTML = `<b>${ANSWERS[s.dataset.i]}</b><div>${s.dataset.n} ${s.dataset.n === '1' ? 'person' : 'people'}, ${whole(+s.dataset.p)}</div>`; tip.style.left = `${clamp(r.left - p.left + r.width / 2 - tip.offsetWidth / 2, 0, p.width - tip.offsetWidth)}px`; tip.style.top = `${r.top - p.top - tip.offsetHeight - 6}px`; }
+  $('#rows').addEventListener('pointerover', (e) => read(e.target.closest('.seg'))); $('#rows').addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') read(null); }); document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.seg')) read(null); });
+  $('#rows').addEventListener('click', (e) => { const b = e.target.closest('.name'); if (!b) return; const i = +b.dataset.q; open.has(i) ? open.delete(i) : open.add(i); draw(); });
+  $('#mid').addEventListener('ui:change', (e) => { mid = e.detail.value; read(null); draw(); }); $('#by').addEventListener('change', (e) => { by = e.target.value; draw(); });
+  $('#legend').innerHTML = ANSWERS.map((a, i) => `<li class="a${i}"><i></i>${a}</li>`).join(''); $('#by').value = by; $$('#mid button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === mid)); new ResizeObserver(draw).observe($('#plot')); draw();
+</script>
+</body>
+</html>

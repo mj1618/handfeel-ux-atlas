@@ -3,8 +3,8 @@
 
 Find the answer to a problem yourself, or reach a person without starting over.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-9 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: help center, help centre, knowledge base, support portal, support center, self-service support, help article, how-to article, help widget, in-app help, troubleshooter, decision tree, my tickets, customer portal, support hub, report a problem with an order, order help page, support ticket list, contextual help.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: help-centres/things-to-ask-for.
+10 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: help center, help centre, knowledge base, support portal, support center, self-service support, help article, how-to article, help widget, in-app help, troubleshooter, decision tree, my tickets, customer portal, support hub, report a problem with an order, order help page, support ticket list, contextual help, service catalogue, service catalog, request catalogue, service directory, software catalog, IT request form, employee help desk.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you sell several products that differ a lot: **Help centre by product or audience** (`help-centre-by-product-or-audience`). After the choice nobody can read the steps for another model.
 - If people can only say “it does not work”: **Guided troubleshooter** (`guided-troubleshooter`). Four answers led to the cause, and the person who takes over gets all of them.
 - If the article is a task done by hand: **Step-by-step help article** (`steps-to-follow`). It keeps the place, and says what to do when one step goes wrong.
+- If people come to order something, such as a laptop, access or a key card: **Service catalogue** (`things-to-ask-for`). It is the only one that takes orders: each entry says who agrees, how long it takes and asks only what is needed.
 
 ## Compare
 
@@ -31,6 +32,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Help with an order | Start page | Pick an order | No | On every page, knows the order | Shops, travel, delivery | High: needs live order data |
 | My support requests | List and conversation | See whose turn it is | No | It is the person | Matters that take days | Low, if staff keep status |
 | Help centre by product or audience | Start page | Pick product or role | No | Below lists and on articles | Products that differ a lot | Medium: tag every article |
+| Service catalogue | List of requests | Pick what they need | No, search words and groups | Own words, when nothing fits | 10 to 100 things to order | Medium: owner, time, questions each |
 | Guided troubleshooter | Questions | Answer one question | No | From every question and cure | Faults with 5 to 15 causes | High: test every path |
 
 ## Options
@@ -75,7 +77,12 @@ Everything you asked support, sorted by whose turn it is, with the thing they ne
 First pick your product or your role; then you see only the articles that fit. Best for: Several products that differ a lot, or groups with other needs, such as guests and hosts. Avoid when: One product, or articles that are mostly the same for all. In the test: One question first, then a short list in which everything fits your model.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/help-centre-by-product-or-audience.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-centres/previews/help-centre-by-product-or-audience.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-centres/previews/help-centre-by-product-or-audience-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-centres/help-centre-by-product-or-audience.html)
 
-### 9. Guided troubleshooter (`guided-troubleshooter`)
+### 9. Service catalogue (`things-to-ask-for`)
+
+A list of things you can ask for. Each says who agrees and how long it takes. Best for: Staff of about 50 and more who ask IT, people and workplace teams for the same things again and again. Avoid when: People mostly have questions or faults: then they need articles, and an empty catalogue only stands in the way.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/things-to-ask-for.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-centres/previews/things-to-ask-for.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-centres/previews/things-to-ask-for-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-centres/things-to-ask-for.html)
+
+### 10. Guided troubleshooter (`guided-troubleshooter`)
 
 One question at a time leads to the likely cause and its cure, or to a person. Best for: A fault with 5 to 15 known causes that people cannot tell apart by themselves. Avoid when: General questions, or a fault with one usual cure. Then say the cure. In the test: Only looking and answering, one thing at a time. Slow if you already know the cause.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/guided-troubleshooter.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-centres/previews/guided-troubleshooter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-centres/previews/guided-troubleshooter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/help-centres/guided-troubleshooter.html)
@@ -92,6 +99,7 @@ One question at a time leads to the likely cause and its cure, or to a person. B
 - Background first. The first sentence is the answer, or the thing to try first.
 - Suggested articles that move while somebody types a message. They press the wrong one.
 - No link to the requests somebody already has. They type “what happened to my question” into the search and send it a second time.
+- A catalogue in the words of the teams: “Hardware provisioning”. Name the thing people want, and give each entry the other words they type.
 
 ## Test results
 
@@ -128,6 +136,6 @@ Goals:
 
 ## Often used with it
 
-[Storefront: finding and buying](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen.md), [Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Service status pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md), [Icons, logos and illustrations](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md), [Images and captions](https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md), [Page layouts, grids and sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts.md), [Text styles and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md)
+[Storefront: finding and buying](https://mj1618.github.io/handfeel-ux-atlas/index/types/storefront-screen.md), [Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Service status pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md), [Icons, logos and illustrations](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos.md), [Images and captions](https://mj1618.github.io/handfeel-ux-atlas/index/types/images.md), [Page layouts, grids and sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts.md), [Text styles and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=help-centres. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.json

@@ -3,7 +3,7 @@
 
 The page says 1.20M. Point, press or focus shows 1,204,330.40, ready to copy.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tiles, charts, profiles and overviews, where the size matters and not the cents.

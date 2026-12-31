@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk matrix</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 320px; min-width: 0; } .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .tools .ui-segment button { white-space: nowrap; }
+  .ui-chart__tip { z-index: 4; pointer-events: none; } .ui-chart__tip p { margin: 2px 0 0; color: var(--text-muted); } .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .foot b { color: var(--text); font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } }
+
+  /* this option */
+  .demo { max-width: 1120px; } .cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; } .cols > * { min-width: 0; }
+  .wrap { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 4px 4px; } .up { writing-mode: vertical-rl; rotate: 180deg; justify-self: center; align-self: center; } .up, .across { font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); } .across { grid-column: 2; text-align: center; } .a2 { display: none; }
+  .grid { position: relative; display: grid; grid-template-columns: 72px repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(5, 1fr) auto; gap: 3px; } .grid .ax { font-size: var(--fs-13); line-height: 17px; color: var(--text-muted); align-self: center; } .grid .ax--x { text-align: center; padding-top: 4px; }
+  .cell { position: relative; min-height: 78px; border-radius: 4px; padding: 6px 6px 20px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px; background: color-mix(in oklab, var(--_c, var(--text)) var(--m, 5%), var(--surface)); min-width: 0; } .l1 { --m: 5%; } .l2 { --_c: var(--warn); --m: 13%; } .l3 { --_c: var(--warn); --m: 30%; } .l4 { --_c: var(--bad); --m: 26%; }
+  .cell.is-over { outline: 2px solid var(--accent); outline-offset: 0; } .score { position: absolute; right: 7px; bottom: 3px; font-size: 12px; line-height: 16px; color: var(--text); font-variant-numeric: tabular-nums; }
+  .risk { position: relative; display: flex; align-items: center; gap: 6px; max-width: 100%; min-height: 28px; padding: 3px 8px 3px 4px; border: 1px solid var(--line-field); border-radius: 14px; background: var(--surface); color: var(--text); font: var(--fw-medium) 13px/16px var(--font-ui); text-align: left; cursor: grab; touch-action: none; z-index: 2; } .risk i { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--surface-2); font: 600 12px/1 var(--font-ui); font-variant-numeric: tabular-nums; } .risk span { min-width: 0; overflow-wrap: anywhere; } .risk:hover { border-color: var(--text); } .risk[aria-pressed=true] { background: var(--strong); color: var(--on-strong); border-color: var(--strong); } .risk[aria-pressed=true] i { background: color-mix(in oklab, var(--on-strong) 22%, var(--strong)); } .risk.is-held { cursor: grabbing; z-index: 5; box-shadow: var(--shadow); }
+  .was { position: relative; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1.5px dashed var(--text); font: 600 12px/1 var(--font-ui); color: var(--text); font-style: normal; z-index: 1; } .paths { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; } .paths path { fill: none; stroke: var(--text); stroke-width: 1.75; }
+  .count { width: 100%; min-height: 52px; border: 0; background: none; font: 600 22px/28px var(--font-ui); color: var(--text); cursor: pointer; border-radius: 4px; padding: 0; } .count:hover, .count[aria-pressed=true] { outline: 2px solid var(--text); } .count:focus-visible { outline: 2px solid var(--accent); }
+  .levels { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); margin: 0; padding: 0; list-style: none; } .levels li { display: flex; align-items: center; gap: 6px; } .levels i { width: 16px; height: 12px; border-radius: 3px; background: color-mix(in oklab, var(--_c, var(--text)) var(--m), var(--surface)); box-shadow: inset 0 0 0 1px var(--line-press); }
+  .side { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 16px; } .side h2 { margin: 0; font-size: 16px; line-height: 24px; } .side p { margin: 0; } .now { font-size: 24px; line-height: 32px; font-weight: 600; } .side ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; } .pick { width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 8px; padding: 8px 4px; min-height: 36px; border-radius: var(--r-sm); cursor: pointer; } .pick:hover { background: var(--wash-1); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 960px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+  @media (max-width: 760px) { .grid { grid-template-columns: 58px repeat(5, minmax(0, 1fr)); gap: 2px; } .grid .ax { font-size: 12px; line-height: 15px; overflow-wrap: anywhere; } .cell { min-height: 64px; padding: 3px 3px 16px; gap: 3px; } .score { right: 4px; bottom: 1px; } .risk { padding: 0; width: 28px; height: 28px; justify-content: center; } .risk::before { content: ""; position: absolute; inset: -4px; } .risk span { display: none; } .risk i { background: none; } .risk[aria-pressed=true] i { background: none; } .wrap { grid-template-columns: minmax(0, 1fr); } .a1 { display: none; } .a2 { display: inline; } .up { writing-mode: initial; rotate: none; justify-self: start; } .across { grid-column: 1; text-align: right; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div><div class="tools"><button class="ui-btn ui-btn--toggle" type="button" id="before" aria-pressed="false">Before and after</button><span class="ui-segment" id="show" role="group" aria-label="Show"><button type="button" data-value="names" aria-pressed="true">Risks</button><button type="button" data-value="count" aria-pressed="false">Number</button></span></div></header>
+  <div class="cols"><div style="display:grid;gap:12px"><div class="wrap"><span class="up" aria-hidden="true">How likely <span class="a1">→</span><span class="a2">↑</span></span><div class="grid" id="grid" role="group" aria-label="Risks by how likely and how bad"></div><span class="across" aria-hidden="true">How bad →</span></div><ul class="levels"><li class="l1"><i></i>Low, 1 to 4</li><li class="l2"><i></i>Medium, 5 to 9</li><li class="l3"><i></i>High, 10 to 14</li><li class="l4"><i></i>Very high, 15 and more</li></ul><p class="foot" id="foot"></p></div>
+    <section class="side" id="side" aria-label="Chosen risk"></section></div>
+</main>
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n)), many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+  /* The risks of the online homewares shop in this type. l: how likely, b: how bad, 1 to 5. was: the place before the last measure. */
+  const LIKELY = ['Rare', 'Unlikely', 'Possible', 'Likely', 'Almost certain'], BAD = ['Tiny', 'Small', 'Medium', 'Large', 'Severe'], LEVEL = ['Low', 'Medium', 'High', 'Very high'];
+  const RISKS = [
+    { id: 1, name: 'Main supplier is late', l: 3, b: 4, was: [5, 4], did: 'Second supplier for bedding signed', when: '14 December', who: 'Petra Hruska' }, { id: 2, name: 'Card payments fail', l: 2, b: 5, who: 'Vikram Menon' }, { id: 3, name: 'Customer data stolen', l: 2, b: 5, was: [3, 5], did: 'Two-step sign-in for all staff', when: '2 November', who: 'Vikram Menon' },
+    { id: 4, name: 'Water in the warehouse', l: 1, b: 4, who: 'Gus Pemberton' }, { id: 5, name: 'Parcel prices rise', l: 5, b: 2, who: 'Petra Hruska' }, { id: 6, name: 'Only one person knows payroll', l: 3, b: 3, who: 'Halina Zielinska' }, { id: 7, name: 'Too many returns', l: 5, b: 3, who: 'Simone Castellanos' }, { id: 8, name: 'Stock count is wrong', l: 4, b: 2, was: [4, 3], did: 'Count one shelf a day', when: '9 October', who: 'Gus Pemberton' }, { id: 9, name: 'Fake reviews', l: 2, b: 2, who: 'Simone Castellanos' }];
+  if (ui.state === 'empty') RISKS.length = 0;
+  let sel = ui.state === 'empty' ? null : 1, mode = 'names', all = false, cell = null, held = null; const grid = $('#grid'), side = $('#side'), R = (id) => RISKS.find((r) => r.id === id), level = (n) => (n >= 15 ? 3 : n >= 10 ? 2 : n >= 5 ? 1 : 0), say = (l, b) => `${LIKELY[l - 1].toLowerCase()}, ${BAD[b - 1].toLowerCase()}`;
+  let s = ''; for (let l = 5; l; l--) { s += `<span class="ax">${LIKELY[l - 1]}</span>`; for (let b = 1; b < 6; b++) s += `<div class="cell l${level(l * b) + 1}" data-l="${l}" data-b="${b}"><span class="score">${l * b}</span></div>`; } grid.innerHTML = `${s}<span></span>${BAD.map((t) => `<span class="ax ax--x">${t}</span>`).join('')}<svg class="paths" aria-hidden="true"></svg>`;
+  const at = (l, b) => $(`.cell[data-l="${l}"][data-b="${b}"]`);
+  /* A button for each risk is made once and then moved from cell to cell, so the focus stays on it. */
+  const chips = new Map(RISKS.map((r) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'risk'; b.dataset.id = r.id; b.innerHTML = `<i>${r.id}</i><span>${r.name}</span>`; return [r.id, b]; }));
+  function draw() {
+    const focus = document.activeElement, names = mode === 'names'; $$('.was, .count', grid).forEach((e) => e.remove()); $('#before').disabled = !names || !RISKS.length;
+    RISKS.forEach((r) => { const c = chips.get(r.id); if (names) { const home = at(r.l, r.b); if (c.parentElement !== home) home.insertBefore(c, $('.score', home)); c.setAttribute('aria-pressed', sel === r.id); c.setAttribute('aria-label', `${r.id}, ${r.name}: ${say(r.l, r.b)}, ${r.l * r.b} ${LEVEL[level(r.l * r.b)].toLowerCase()}`); if (r.was && (all || sel === r.id)) { const w = document.createElement('i'); w.className = 'was'; w.dataset.of = r.id; w.textContent = r.id; w.title = `${r.name}, before`; at(...r.was).append(w); } } else c.remove(); });
+    if (!names) $$('.cell', grid).forEach((c) => { const n = RISKS.filter((r) => r.l === +c.dataset.l && r.b === +c.dataset.b).length; if (n) c.insertAdjacentHTML('afterbegin', `<button class="count" type="button" aria-pressed="${cell === c}" aria-label="${LIKELY[c.dataset.l - 1]}, ${BAD[c.dataset.b - 1].toLowerCase()}: ${many(n, 'risk')}">${n}</button>`); });
+    if (chips.has(+focus?.dataset?.id) && document.activeElement !== focus) focus.focus({ preventScroll: true }); lines();
+    const top = RISKS.filter((r) => r.l * r.b >= 15), less = RISKS.filter((r) => r.was && r.was[0] * r.was[1] > r.l * r.b).length; $('#t').textContent = !RISKS.length ? 'No risks yet' : top.length === 1 ? `${top[0].name}: the one very high risk` : top.length ? `${top.length} risks are very high` : 'No risk is very high'; $('#sub').textContent = RISKS.length ? `${many(RISKS.length, 'risk')}, ${less} lower than before. Online shop, 28 December 2026` : 'Online shop, 28 December 2026';
+    $('#foot').textContent = names && RISKS.length ? 'Drag a risk to another square after a measure. By keyboard: Space, arrow keys, Space.' : names ? '' : 'Press a number to see its risks.';
+  }
+  function lines() {
+    const g = grid.getBoundingClientRect(), mid = (e) => { const r = e.getBoundingClientRect(); return [r.left - g.left + r.width / 2, r.top - g.top + r.height / 2, r.width / 2, r.height / 2]; };
+    $('.paths').innerHTML = '<defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" style="fill:var(--text);stroke:none"/></marker></defs>' + $$('.was', grid).map((w) => { const c = chips.get(+w.dataset.of), [x, y] = mid(w), [X, Y, a, b] = mid(c), dx = X - x, dy = Y - y, d = Math.hypot(dx, dy); if (d < 44) return ''; const k = Math.min(a / Math.abs(dx || .01), b / Math.abs(dy || .01)), r = 14 / d; return `<path marker-end="url(#tip)" d="M${x + dx * r} ${y + dy * r}L${X - dx * k - dx / d * 3} ${Y - dy * k - dy / d * 3}"/>`; }).join('');
+  }
+  function panel() {
+    if (!RISKS.length) { side.innerHTML = '<div><h2>Start with what worries you</h2><p class="ui-muted">Write down a risk, then say how likely it is and how bad it would be. It takes its place by itself.</p></div><button class="ui-btn ui-btn--primary" type="button" data-first>Add the first risk</button>'; return; }
+    if (mode === 'count') { const l = cell ? RISKS.filter((r) => at(r.l, r.b) === cell) : []; side.innerHTML = cell ? `<div><h2>${LIKELY[cell.dataset.l - 1]}, ${BAD[cell.dataset.b - 1].toLowerCase()}</h2><p class="ui-muted">${many(l.length, 'risk')}, ${cell.dataset.l * cell.dataset.b} ${LEVEL[level(cell.dataset.l * cell.dataset.b)].toLowerCase()}</p></div><ul>${l.map((r) => `<li><button class="pick" type="button" data-go="${r.id}"><b>${r.id}</b><span>${r.name}</span></button></li>`).join('')}</ul>` : '<p class="ui-muted">Press a number to see the risks behind it.</p>'; return; }
+    const r = R(sel), n = r.l * r.b, w = r.was && r.was[0] * r.was[1], opts = (l, v) => l.map((t, i) => `<option value="${i + 1}"${i + 1 === v ? ' selected' : ''}>${i + 1} ${t}</option>`).join('');
+    side.innerHTML = `<div><h2>${r.id}. ${r.name}</h2><p class="ui-muted">Looked after by ${r.who}</p></div><div><p class="now">${n} ${LEVEL[level(n)].toLowerCase()}</p>${r.was ? `<p class="ui-muted">Was ${w} ${LEVEL[level(w)].toLowerCase()}, ${say(...r.was)}</p>` : '<p class="ui-muted">Not moved yet</p>'}</div>
+      <div class="pair"><div class="ui-field"><label class="ui-label" for="sl">How likely</label><span class="ui-select"><select id="sl">${opts(LIKELY, r.l)}</select></span></div><div class="ui-field"><label class="ui-label" for="sb">How bad</label><span class="ui-select"><select id="sb">${opts(BAD, r.b)}</select></span></div></div>${r.was ? `<div class="ui-field"><label class="ui-label" for="did">What changed <span class="ui-label__hint">${r.when}</span></label><input class="ui-input" id="did" value="${ui.escape(r.did || '')}" placeholder="The measure behind the move"></div>` : ''}`;
+  }
+  const choose = (id) => { sel = id; draw(); panel(); };
+  function moveTo(r, l, b) {
+    if (r.l === l && r.b === b) { draw(); return; } const old = { l: r.l, b: r.b, was: r.was, did: r.did, when: r.when }; sel = r.id; Object.assign(r, { l, b, was: [old.l, old.b], did: '', when: 'today' }); draw(); panel(); const a = old.l * old.b, n = l * b, text = `${r.name}: ${a} to ${n}, ${LEVEL[level(n)].toLowerCase()}`; ui.say(text);
+    ui.toast(text, { action: 'Undo', onAction() { Object.assign(r, old); choose(r.id); } });
+  }
+  /* Dragging: from 4 px on it is a drag, below that a press. */
+  let dragged = false; const cellAt = (x, y) => $$('.cell', grid).find((c) => { const r = c.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; }), over = (c) => $$('.cell', grid).forEach((k) => k.classList.toggle('is-over', k === c));
+  grid.addEventListener('pointerdown', (e) => {
+    const c = e.target.closest('.risk'); dragged = false; if (!c || e.button) return; if (held) drop(false); const r = R(+c.dataset.id), x = e.clientX, y = e.clientY; c.setPointerCapture(e.pointerId);
+    const go = (ev) => { const dx = ev.clientX - x, dy = ev.clientY - y; if (!dragged && Math.hypot(dx, dy) < 4) return; if (!dragged) { dragged = true; if (sel !== r.id) choose(r.id); $('.paths').innerHTML = ''; } c.classList.add('is-held'); c.style.translate = `${dx}px ${dy}px`; over(cellAt(ev.clientX, ev.clientY)); };
+    const end = (ev) => { c.removeEventListener('pointermove', go); c.removeEventListener('pointerup', end); c.removeEventListener('pointercancel', end); if (!dragged) return; const to = ev.type === 'pointerup' && cellAt(ev.clientX, ev.clientY); c.style.translate = ''; c.classList.remove('is-held'); over(); if (to) moveTo(r, +to.dataset.l, +to.dataset.b); else draw(); };
+    c.addEventListener('pointermove', go); c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
+  });
+  grid.addEventListener('click', (e) => { const c = e.target.closest('.risk'), n = e.target.closest('.count'); if (c && !dragged) choose(+c.dataset.id); if (n) { cell = n.parentElement; draw(); panel(); $('.count', cell).focus({ preventScroll: true }); } });
+  /* Keyboard: Space picks up, arrows show where it would go, Space puts it down, Escape leaves it. */
+  function drop(yes) { const { r, l, b } = held; chips.get(r.id).classList.remove('is-held'); held = null; over(); if (yes) moveTo(r, l, b); else ui.say('Left where it was'); }
+  grid.addEventListener('keydown', (e) => {
+    const c = e.target.closest('.risk'); if (!c) return; const d = { ArrowUp: [1, 0], ArrowDown: [-1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+    if (e.key === ' ') { e.preventDefault(); if (held) { drop(true); return; } const r = R(+c.dataset.id); if (sel !== r.id) choose(r.id); held = { r, l: r.l, b: r.b }; c.classList.add('is-held'); over(at(r.l, r.b)); ui.say(`${r.name} picked up. Arrow keys move it, Space puts it down.`); }
+    else if (held && d) { e.preventDefault(); held.l = clamp(held.l + d[0], 1, 5); held.b = clamp(held.b + d[1], 1, 5); over(at(held.l, held.b)); ui.say(`${say(held.l, held.b)}, ${held.l * held.b}`); } else if (held && e.key === 'Escape') { e.preventDefault(); drop(false); } else if (held && e.key === 'Enter') { e.preventDefault(); drop(true); }
+  });
+  grid.addEventListener('keyup', (e) => { if (e.key === ' ' && e.target.closest('.risk')) e.preventDefault(); }); grid.addEventListener('focusout', () => { if (held) setTimeout(() => { if (held && document.activeElement !== chips.get(held.r.id)) drop(false); }); });
+  side.addEventListener('change', (e) => { const id = e.target.id, r = R(sel); if (id === 'did') { r.did = e.target.value; ui.say('Saved'); } else if (id === 'sl' || id === 'sb') { moveTo(r, +$('#sl').value, +$('#sb').value); $(`#${id}`).focus({ preventScroll: true }); } });
+  side.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) { setMode('names'); choose(+g.dataset.go); chips.get(sel).focus({ preventScroll: true }); } if (e.target.closest('[data-first]')) { const r = { id: 1, name: 'Main supplier is late', l: 3, b: 3, who: 'Petra Hruska' }, c = document.createElement('button'); RISKS.push(r); c.type = 'button'; c.className = 'risk'; c.dataset.id = 1; c.innerHTML = `<i>1</i><span>${r.name}</span>`; chips.set(1, c); choose(1); c.focus({ preventScroll: true }); } });
+  function setMode(v) { mode = v; $$('#show button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); draw(); panel(); }
+  $('#show').addEventListener('ui:change', (e) => setMode(e.detail.value)); $('#before').addEventListener('click', () => { all = !all; $('#before').setAttribute('aria-pressed', all); draw(); });
+  const st = ui.state; if (st === 'before-and-after') { all = true; $('#before').setAttribute('aria-pressed', true); } if (st === 'numbers') cell = at(2, 5); if (st === 'not-moved-yet') sel = 7;
+  setMode(st === 'numbers' ? 'count' : 'names'); new ResizeObserver(lines).observe(grid);
+</script>
+</body>
+</html>

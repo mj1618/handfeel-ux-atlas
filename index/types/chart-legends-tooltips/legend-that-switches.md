@@ -3,7 +3,7 @@
 
 Press a name in the legend to hide or show its line, or press Only to see it alone.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Four to twelve lines, or one large line that presses the others flat
@@ -80,6 +80,6 @@ The list stands below the chart, 44 px per row, with Only always visible. No hov
 - [Direct labels on the lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/names-on-the-lines.md): Each line has its name and latest value at its end, so there is no legend.
 - [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/several-named-lines.md) in Line charts and trends: Each line has its name and value at its end; press one to turn the others grey.
 - [Small multiples](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/small-multiples.md) in Line charts and trends: One small chart for each thing, in a grid; pointing at one reads the same week in all.
+- Alternative to [Colour scale legend that filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/colour-scale-key.md): A band from pale to dark shows what each shade means; drag its ends to keep only that range.
 - Alternative to [Line chart with one line highlighted by search](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/find-one-line-among-many.md) in Line charts and trends: All lines are grey. Type a name and its line lights up, with the rest still there to compare.
 - Alternative to [Pause or lock a filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/pause-or-lock-a-filter.md) in Filters: Each filter has a tick to switch it off for now and a lock that keeps it when you clear.
-- Alternative to [Selectable data tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/data-tiles-as-legend.md) in Chart controls: type, time step, breakdown and records: Each total is a tile in the colour of its line; press it to add the line or take it away.

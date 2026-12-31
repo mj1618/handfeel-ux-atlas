@@ -3,7 +3,7 @@
 
 Shows when, where and on what device. No signs it out and helps you secure the account.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accounts with money, customers or messages in them, after a sign-in from a new device or place.
@@ -87,3 +87,4 @@ The same card, edge to edge with 16 px of air. Buttons fill the width and stand 
 - [Active sessions list](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
 - [Push approval with number matching](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/approve-on-your-phone.md) in Second factor and extra checks: The screen shows a number; press the same number in the app on your phone.
 - [Step-up authentication](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/just-before-it-matters.md) in Second factor and extra checks: A dialog asks you to confirm it is you, only when you do something risky.
+- Alternative to [In use on another device](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages/in-use-on-another-device.md): Says where the account is open and what is unsaved there, then lets you go on here.

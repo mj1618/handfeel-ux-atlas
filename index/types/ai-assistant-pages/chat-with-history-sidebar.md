@@ -3,7 +3,7 @@
 
 One conversation fills the page. All earlier ones are in a list at the side.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: A general assistant, asked about many different things in a day
@@ -102,7 +102,7 @@ Only the conversation is on the page. A menu button at the top left opens the wh
 - [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md): Get an answer from an AI, see how far to trust it, and use it.
 - [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md): Move around the product and still have room for the work.
 - Alternative to [Assistant side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/assistant-side-panel.md): A chat panel beside your app knows the open record and can change it.
-- Alternative to [Batch prompt table](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/batch-prompt-table.md): A table where the AI fills a whole column, one answer for each row.
+- Alternative to [AI chat with several people](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/chat-with-several-people.md): Colleagues ask in the same chat, with a name on every request. One person owns it and pays.
 
 ## Tested by agents, not by people
 

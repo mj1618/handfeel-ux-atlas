@@ -76,5 +76,5 @@ Opens with the phone map, since it fits. Pins are pressed, there is no pointer l
 
 - [Clicks by element](https://mj1618.github.io/handfeel-ux-atlas/index/types/session-replays/clicks-by-element.md): Every button, field and photo carries its number of presses, ranked in a table.
 - [Scroll map](https://mj1618.github.io/handfeel-ux-atlas/index/types/session-replays/scroll-map.md): Colour bands and one line show how many of 100 visitors got that far down.
-- [Matrix heat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/matrix-heatmap.md) in Heat maps, scatter plots and histograms: One list down, one across, a number in each cell, shaded by how strong the pair is.
+- [Matrix heat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/matrix-heatmap.md) in Heat maps, scatter plots, histograms and risk matrix: One list down, one across, a number in each cell, shaded by how strong the pair is.
 - Alternative to [Eye tracking: order of looks and heat](https://mj1618.github.io/handfeel-ux-atlas/index/types/session-replays/eye-tracking.md): Numbered circles show what a test person looked at, in which order and for how long.

@@ -3,7 +3,7 @@
 
 Scan a QR code with your app, type one code to test it, save ten recovery codes.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md
 Rebuild it with the product's own components. 
 
 - Best for: Turning the second step on, and moving it to another phone

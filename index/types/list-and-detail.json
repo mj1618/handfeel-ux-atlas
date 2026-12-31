@@ -3,7 +3,7 @@
  "name": "List with detail and split views",
  "section": "app-shells",
  "job": "Go through many items and look closely at one, without going back and forth.",
- "summary": "Two or three panes, a side peek over a table, dividers you can drag, and docked windows.",
+ "summary": "Two or three panes, a side peek over a table, movable dividers, docked windows, a card that grows into its page.",
  "usefulness": 86,
  "aka": [
   "master-detail",
@@ -18,7 +18,16 @@
   "docked windows",
   "inspector",
   "email client layout",
-  "docked composer"
+  "docked composer",
+  "shared element transition",
+  "view transition",
+  "page transition",
+  "animated transition",
+  "route transition",
+  "container transform",
+  "zoom transition",
+  "hero animation",
+  "expanding card"
  ],
  "tags": [
   "layout",
@@ -53,6 +62,11 @@
    "if": "A call or a half-written reply has to go on while people look things up",
    "use": "docked-side-work",
    "because": "The window stays open on every page, and nothing written is lost."
+  },
+  {
+   "if": "Items are chosen by their picture and then need the whole page",
+   "use": "grows-into-its-page",
+   "because": "The movement shows where the page came from, and going back lands on the same card."
   },
   {
    "if": "You are not sure",
@@ -109,6 +123,14 @@
     "720 px, one window",
     "One full-screen window",
     "Windows cover the page"
+   ],
+   "grows-into-its-page": [
+    "Cards, or one full page",
+    "Next: 1. By list: 2",
+    "None, cards",
+    "Any",
+    "Very good, one card wide",
+    "Movement that is slow or everywhere"
    ]
   }
  },
@@ -135,7 +157,8 @@
   "A search inside one folder or stage says \"nothing found\" although the item is in another one. Say where you looked and offer to look everywhere.",
   "On a phone the browser's Back leaves the app instead of closing the open item. Make opening an item a step in the history.",
   "Coming back to a half-written reply puts the cursor before the first word, and the next words land in the wrong place. Put it after the last word.",
-  "A table loses its sorting on a phone together with its column heads. Offer the order as a menu."
+  "A table loses its sorting on a phone together with its column heads. Offer the order as a menu.",
+  "A movement on every change of page. Keep it for a card and its own page, about 300 ms, and drop it when less motion is asked for."
  ],
  "usedIn": [
   "page-examples/help-desk-screen",
@@ -152,7 +175,10 @@
   "empty-states",
   "toasts",
   "sidebars",
-  "app-shells"
+  "app-shells",
+  "cards",
+  "card-grids",
+  "back-and-history"
  ],
  "sources": [
   {
@@ -233,6 +259,22 @@
    "publisher": "Salesforce",
    "howUsed": "A bar of tools fixed at the bottom that stays while people move around the app, desktop only.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "View Transition API",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API",
+   "publisher": "MDN",
+   "howUsed": "A movement between two views keeps people in context and makes the wait feel shorter.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Same-document view transitions for single-page applications",
+   "url": "https://developer.chrome.com/docs/web-platform/view-transitions/same-document",
+   "publisher": "Chrome for Developers",
+   "howUsed": "Parts with the same name travel, the rest fades. A name may exist only once at a time.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -830,6 +872,120 @@
     646
    ],
    "previewPhone": "web/app-shells/list-and-detail/previews/dividers-you-can-move-phone.jpg"
+  },
+  {
+   "id": "grows-into-its-page",
+   "name": "The card grows into its page",
+   "usefulness": 50,
+   "idea": "The pressed card grows into its page, and shrinks back to its place in the list.",
+   "bestFor": "Items people know by their picture: homes, products, recipes, photos, projects.",
+   "avoidWhen": "People go through dozens of items one after another. A movement each time holds them up.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody wonders where they are or where the item went",
+     "The page has the full width",
+     "Little code: the browser draws the way between two states"
+    ],
+    "costs": [
+     "The list is gone while the page is open",
+     "A slow page behind a quick movement looks broken"
+    ]
+   },
+   "seenIn": [
+    "Chrome’s guide to view transitions: a small picture grows into the large one of the detail page"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Cards with a picture, a name, two lines and the state.",
+     "The page: the same picture and name, larger, then facts, text and reply.",
+     "Above it: back to the list, \"4 of 9\", Previous and Next."
+    ],
+    "flow": [
+     "Press a card. It grows to the page within 0.3 seconds, and the rest fades.",
+     "Read and answer. Previous and Next change the item without the movement.",
+     "Back, Escape or the browser’s Back: the page shrinks into the card it belongs to.",
+     "The list stands where it was, with that card outlined for a moment."
+    ],
+    "behaviour": [
+     "Three things travel: the box, the picture and the name. All else fades, or it gets restless.",
+     "Around 300 ms, quick at first and gentle at the end. A press during it is never lost.",
+     "Picture, name and facts are there at once, from the card. Only what takes time gets grey lines.",
+     "The address changes with the item, so a link opens the page straight away, without a movement.",
+     "After Next, going back shrinks to the card of the item that is open now, scrolled into view.",
+     "If the card is gone meanwhile, the page only fades, and a message says why.",
+     "With less motion set on the device, and in browsers that cannot do it, the page simply changes.",
+     "Each of the three names may exist only once on the page, so give them to the pressed card alone.",
+     "Plainer kinds: the page slides in from the right and back out, or both only fade. Try them in the demo."
+    ],
+    "states": [
+     "list of cards (default)",
+     "half way",
+     "open",
+     "letter still on its way",
+     "answered by a colleague meanwhile",
+     "nothing found"
+    ],
+    "keyboard": [
+     "Enter on a card opens it, and the focus goes to the name",
+     "Escape goes back, and the focus returns to the card",
+     "J and K: next and previous"
+    ],
+    "phone": "Best here: one card fills the width and grows by only a little. The swipe back of the phone works, because opening is a step in the history.",
+    "a11y": [
+     "Cards are links, so they open in a new tab too.",
+     "No movement with prefers-reduced-motion.",
+     "The focus moves to the heading of the page, and back to the card.",
+     "The drawing of the cottage is decoration; the name says which one it is."
+    ],
+    "copy": [
+     "Back carries the name of the list: \"Enquiries\".",
+     "\"Idris has just answered this\", not \"Item unavailable\"."
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Built into the system: zoom transitions on iOS, container transform on Android. The page can be dragged down to shrink it."
+    },
+    {
+     "formFactor": "desktop app",
+     "ref": "",
+     "how": "A window that grows out of its icon."
+    }
+   ],
+   "alternatives": [
+    "list-and-detail/two-panes",
+    "list-and-detail/peek-from-a-table",
+    "cards/clickable-card",
+    "cards/opens-in-place"
+   ],
+   "states": [
+    "default",
+    "half-way",
+    "open",
+    "letter-on-its-way",
+    "taken-meanwhile",
+    "nothing-found"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "any",
+    "property",
+    "booking",
+    "commerce",
+    "content"
+   ],
+   "linkedFrom": [],
+   "path": "web/app-shells/list-and-detail/grows-into-its-page.html",
+   "preview": "web/app-shells/list-and-detail/previews/grows-into-its-page.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/app-shells/list-and-detail/previews/grows-into-its-page-phone.jpg"
   },
   {
    "id": "docked-side-work",

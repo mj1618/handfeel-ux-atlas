@@ -3,7 +3,7 @@
 
 All open tickets in a table, with each person’s load beside it, to share out the work.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Team leads who check a few times a day what is late and who has too much.
@@ -93,7 +93,7 @@ The people become a menu at the top right. Rows turn into cards: tick, name, sub
 - [Swimlane board](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/rows-by-person.md) in Kanban boards: Statuses across, people down. Drop a card in another row to give it to them.
 - Alternative to [Support manager dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen/support-manager-dashboard.md) in Help desk pages: Who waits too long, what everybody writes about, and who has too much, with a button for each.
 - Alternative to [Linked incident tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/linked-incident-tickets.md): Tickets about the same fault are linked, and one answer goes to all of them.
-- Alternative to [Hand over a conversation](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/hand-over-a-conversation.md): Pass an open chat to a colleague or team, with a note on what is known and what to do.
+- Alternative to [Reply time targets (SLA policies)](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/reply-time-targets.md): Set reply and solve times by priority, and see how many of last month’s tickets would be late.
 
 ## Tested by agents, not by people
 

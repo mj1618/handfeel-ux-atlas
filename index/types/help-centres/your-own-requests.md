@@ -3,7 +3,7 @@
 
 Everything you asked support, sorted by whose turn it is, with the thing they need on top.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md
 Rebuild it with the product's own components. 
 
 - Best for: Matters that take days: repairs, refunds, claims, account changes, business customers.
@@ -88,6 +88,7 @@ Lines put the status under the subject. In a request the needed thing is on the 
 - [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - [Help with an order](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/start-from-your-order.md): Pick the order it is about, then what is wrong. The answer has your dates and amounts.
 - [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
+- Alternative to [Service catalogue](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/things-to-ask-for.md): A list of things you can ask for. Each says who agrees and how long it takes.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Type each price on a large number pad and charge the sum; no product list needed.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md
 Rebuild it with the product's own components. 
 
 - Best for: Market stalls, trades, repairs and one-person businesses with changing prices.
@@ -86,6 +86,7 @@ This is its natural size. Keys fill the lower half within reach of the thumb, wi
 - [Currency input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/typed-money.md) in Number, money and slider fields: Type or paste an amount any way; it is formatted as money when you leave.
 - [Calculator field](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/sums-in-the-field.md) in Number, money and slider fields: Type a sum such as 12*45+20 and the field works it out.
 - [Payment screen with change](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/payment-with-change.md): Card is one button; cash has one button per likely note, each showing the change to give.
+- Alternative to [Quantity, price and discount keypad](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/one-pad-for-the-line.md): Choose a line, choose what to change, type the number: one pad for quantity, price and discount.
 
 ## Tested by agents, not by people
 

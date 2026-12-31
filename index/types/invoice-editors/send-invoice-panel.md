@@ -3,7 +3,7 @@
 
 The finished invoice stays in view while a panel beside it asks who gets it, what to say and when.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The step after any invoice editor, for quotes, statements and reminders too, when people want to see what goes out.
@@ -97,3 +97,4 @@ The panel is the whole page. On top stand amount, customer and due date with “
 - [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md): Let someone write a message to the right person and send it without regret.
 - [Receipt email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/receipt-email.md) in Transactional emails: The whole receipt is in the email: items, total, tax and address. No click needed.
 - [Reminder check before sending](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/reminder-check-before-sending.md) in Payments in and reminders: Today's reminders in one list. Those to people who seem to have paid are held back, with the proof.
+- Alternative to [Correct an invoice already sent](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/correct-a-sent-invoice.md): Change what was wrong and see the difference. Credit note and right invoice go out together.

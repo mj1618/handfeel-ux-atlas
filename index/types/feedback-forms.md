@@ -4,7 +4,7 @@
 Let people tell the makers what is good, wrong or missing, in a few seconds.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: feedback widget, feedback form, feedback button, send feedback, give feedback, bug report form, report a problem, suggestion box, feature request, feature voting, user feedback, visual feedback, idea board, emoji feedback.
+7 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: feedback widget, feedback form, feedback button, send feedback, give feedback, bug report form, report a problem, suggestion box, feature request, feature voting, user feedback, visual feedback, idea board, emoji feedback, edit this page, suggest an edit, suggest an edit or report, suggest a correction, report a mistake, report a typo, flag, flag listing, report abuse, was this wrong.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you want many small opinions on one new feature: **Emoji faces, then a comment** (`faces-then-words`). One press counts as an answer. Words are a bonus.
 - If many customers ask for the same things: **Feature request board with votes** (`feature-request-board`). Votes replace the tenth copy of one idea, and people see they are not alone.
 - If people say that feedback disappears into a hole: **My feedback, with status and replies** (`my-feedback-list`). Each message keeps its status and the answer, also when it is no. Add it to one of the others.
+- If readers find mistakes in your help pages or listings: **Suggest a correction on the page** (`correct-this-page`). They send the right sentence instead of a complaint, and you accept it with one press.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Feature request board with votes | Search, then one vote | What most people want | At every change of status | Every customer | Votes read as promises |
 | Emoji faces, then a comment | One press | A mood, sometimes a reason | No, and it says so | Only the team | Little to act on |
 | My feedback, with status and replies | None, it is for reading | Replies to their answers | Yes, kept in one place | The person and the team | Empty if nobody answers |
+| Suggest a correction on the page | Mark, then write | The corrected sentence | Yes, with a date | Only the team | Nobody looks at them |
 
 ## Options
 
@@ -58,6 +60,11 @@ Press one of five faces. That counts as an answer, and a comment field opens und
 
 A list of all you sent, each with Received, Planned, Done or Not now and the answer. Best for: Products with regular customers who write more than once, and trial groups. Avoid when: Nobody will keep the statuses true: a list full of Received is worse than none.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms/my-feedback-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/feedback-forms/previews/my-feedback-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/feedback-forms/previews/my-feedback-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/feedback-forms/my-feedback-list.html)
+
+### 7. Suggest a correction on the page (`correct-this-page`)
+
+Mark the wrong sentence, write it right and send it. The owner accepts it with one press. Best for: Help pages, listings and handbooks, where readers spot mistakes before the owner does. Avoid when: Everybody may edit the page. Then let them edit it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms/correct-this-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/feedback-forms/previews/correct-this-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/feedback-forms/previews/correct-this-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/crm-support/feedback-forms/correct-this-page.html)
 
 ## Pitfalls
 

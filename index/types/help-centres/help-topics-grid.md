@@ -3,7 +3,7 @@
 
 Eight topics as cards, each with the three articles people read most.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md
 Rebuild it with the product's own components. 
 
 - Best for: 20 to 200 articles in 6 to 12 clear topics, and people who do not know what a thing is called.

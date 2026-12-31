@@ -83,5 +83,5 @@ The same form without a frame, full-width button, links below each other. The ke
 ## Also consider
 
 - [Sign in to activate](https://mj1618.github.io/handfeel-ux-atlas/index/types/licence-keys/sign-in-to-activate.md): No key: sign in in the browser, check that both show the same code, and say yes.
-- [Redeem a code](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/redeem-code.md) in Subscription changes: pause, renew, reactivate, redeem: Enter a code or open its link, see what changes on your bill, then use it.
+- [Redeem a code](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/redeem-code.md) in Subscription changes: pause, renew, restore, refund: Enter a code or open its link, see what changes on your bill, then use it.
 - [Offline activation](https://mj1618.github.io/handfeel-ux-atlas/index/types/licence-keys/offline-activation.md): Carry a file or a short code to a device that is online, and bring the answer back.

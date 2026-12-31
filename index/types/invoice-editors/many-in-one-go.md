@@ -3,7 +3,7 @@
 
 Bill all customers together: look at the few odd ones first, then send the rest.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: A monthly run for dozens or hundreds of customers with plans, fees or rents, checked by one person.

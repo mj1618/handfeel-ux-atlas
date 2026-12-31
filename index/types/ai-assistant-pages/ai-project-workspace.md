@@ -3,7 +3,7 @@
 
 One page holds the files, instructions and chats of one project.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Weeks of work on the same material, alone or with a few others
@@ -96,7 +96,7 @@ One column. The side column becomes one row under the box, "14 files and instruc
 - [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md): Find how we do things here, see whether it is still right, and correct it when it is not.
 - Alternative to [Prompt home with templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/prompt-home-with-templates.md): A start page with one large question box and ready-made examples to fill in.
 - Alternative to [Prompt with attached context](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/choose-what-it-reads.md) in Prompt boxes: Type @ to add customers, reports or files to the question, and see how much still fits.
-- Alternative to [Chat with your documents](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen/chat-with-your-documents.md) in AI product pages: Ask your own files; each answer opens the exact sentence it comes from, on its page, beside it.
+- Alternative to [AI chat with several people](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/chat-with-several-people.md): Colleagues ask in the same chat, with a name on every request. One person owns it and pays.
 
 ## Tested by agents, not by people
 

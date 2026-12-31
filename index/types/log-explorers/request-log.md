@@ -3,7 +3,7 @@
 
 One line per request. Press one to see beside it what was sent, what came back and why.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md
 Rebuild it with the product's own components. 
 
 - Best for: API, webhook and website logs in ordinary products, where support or developers look up single calls.
@@ -91,7 +91,7 @@ Two lines per request: address and time taken, then result and time. The detail 
 - [Searchable audit log](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/log-for-everyone.md) in Change history and audit logs: One list of everything everybody did, narrowed by name, kind of change and date.
 - Alternative to [API workbench with saved requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers/request-workbench.md) in API explorers: Your saved requests on the left. Type any address and body, press Send, and read the answer.
 - Alternative to [Breadcrumb timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking/breadcrumb-timeline.md) in Error pages and deployments: Every click, page and request before the error, and how many people did the same.
-- Alternative to [Replay from an error](https://mj1618.github.io/handfeel-ux-atlas/index/types/session-replays/replay-from-an-error.md) in Session replays and heat maps: An error opens with the seconds before it, in step with the console and requests.
+- Alternative to [Event check for your own device](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/events-from-my-device.md): Click through your site and watch each expected event get a tick or a fault. Only your device is shown.
 
 ## Tested by agents, not by people
 

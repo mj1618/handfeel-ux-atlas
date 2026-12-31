@@ -88,7 +88,7 @@ The month is at the top, 46 px per week, and the list under it. Rows show the st
 - [Agenda list](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/plain-agenda.md): Only days with something on them, one under the other, starting today.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - [Date input with calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/type-or-pick.md) in Date and time fields: A text field you can type a date into, with a button that opens a calendar.
-- Alternative to [Mini calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts/mini-calendar.md) in Calendar toolbar, mini calendar and events: A small month at the side: dots show busy days, and a press takes the calendar there.
+- Alternative to [Mini calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts/mini-calendar.md) in Calendar toolbar, mini calendar, events and search: A small month at the side: dots show busy days, and a press takes the calendar there.
 
 ## Tested by agents, not by people
 

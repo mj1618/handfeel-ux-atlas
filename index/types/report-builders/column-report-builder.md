@@ -3,7 +3,7 @@
 
 Tick the columns you want and group the rows; every record stays visible with subtotals.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Payroll, orders, invoices, bookings and stock: lists that get checked, printed or sent to the bookkeeper.

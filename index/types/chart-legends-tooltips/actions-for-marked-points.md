@@ -3,7 +3,7 @@
 
 Press a point or drag a frame: the box stays and offers keep only, leave out, group, see orders.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who explore their own figures and meet points that are odd, or belong together.

@@ -3,7 +3,7 @@
 
 Type the lines of a quote and see beside them what you earn. The customer never does.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams who price each job: trades, agencies, wholesale, B2B sales.
@@ -95,7 +95,7 @@ Each line is a row with name, total, quantity and margin. Press it to open a she
 - [Good, better, best packages](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/good-better-best.md): Three versions side by side, extras to tick, and a total that follows.
 - Alternative to [Form with live summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
 - Alternative to [Line items with sections and subtotals](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/sections-and-extras.md) in Repeating rows and line items: Lines are grouped under headings with subtotals; some can be optional extras.
-- Alternative to [Calculation with working](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/calculation-with-working.md) in Checkers and calculators: The answer is a sum you can read; press a line to see its source or change it.
+- Alternative to [Discount approval with margin](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/discount-needs-a-yes.md): A big discount goes to the manager, who sees the margin before and after and agrees or sends it back.
 
 ## Tested by agents, not by people
 

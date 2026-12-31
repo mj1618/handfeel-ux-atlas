@@ -184,7 +184,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Swipe back `swipe-back` | flow | 34 | reviewed | `predictive-back-peek` | 0 of 3 | Goes back from the screen edge, with a look at what you return to |
 | Marquee selection `marquee-selection` | component | 33 | mapped |  | 0 of 5 | Drag round several things to choose them |
 | Search in the sidebar `menu-filter` | component | 33 | reviewed | `search-boxes-on-tablet` | 1 of 3 | Finds a page in a long menu by typing |
-| Transition between pages `page-transition` | flow | 33 | mapped |  | 0 of 4 | Movement that shows how two pages belong together |
+| Transition between pages `page-transition` | flow | 33 | built | `list-and-detail` | 1 of 4 | Movement that shows how two pages belong together |
 | Shortcuts on an app icon `app-shortcuts` | component | 32 | mapped |  | 0 of 3 | Hold an icon for its usual actions |
 | Browser inside an app `browser-style-bar` | component | 32 | mapped |  | 0 of 3 | Opens a web page without leaving the app, with address and close |
 | History page `history-page` | page | 32 | built | `back-and-history` | 3 of 3 | What you opened, by day, with search and removal |
